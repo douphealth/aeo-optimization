@@ -346,11 +346,54 @@ def _row_urls(site: Site, r: dict) -> list[str]:
     return row_urls(r, site)[0][:MAX_PAGES_PER_ROW]
 
 
+def _all_row_urls(site: Site, r: dict) -> list[str]:
+    """The row's pages, one spelling each (norm_url, the first kept): coverage is counted per page (v19 review)."""
+    from ..priority import row_urls
+    seen: dict[str, str] = {}
+    for u in row_urls(r, site)[0]:
+        seen.setdefault(norm_url(u), u)
+    return list(seen.values())
+
+
+def _batch(ctx, site: Site, r: dict, name: str, key: str) -> tuple[list[str], list[dict], int]:
+    """v19 (C28.D): (the URLs to prepare this run, the items of the row's earlier report kept as they are, how many
+    URLs the row lists). A row longer than MAX_PAGES_PER_ROW is prepared over several runs: the URLs its report does
+    not cover yet come first; once every URL is covered, the oldest-checked items are checked again. A URL the row no
+    longer lists leaves the report."""
+    urls = _all_row_urls(site, r)
+    doc = store.read_json(store.data("prepared", site.domain, name), {}) or {}
+    items = doc.get(key) if isinstance(doc, dict) and isinstance(doc.get(key), list) else []
+    have = {norm_url(str(i["url"])): i for i in items if isinstance(i, dict) and i.get("url")}
+    want = {norm_url(u) for u in urls}
+    have = {k: i for k, i in have.items() if k in want}
+    new = [u for u in urls if norm_url(u) not in have]
+    if new:
+        todo = new[:MAX_PAGES_PER_ROW]
+    else:
+        oldest = sorted(have, key=lambda k: (str(have[k].get("checked") or ""), urls.index(next(u for u in urls if norm_url(u) == k))))
+        todo = [str(have[k]["url"]) for k in oldest[:MAX_PAGES_PER_ROW]]
+    redo = {norm_url(u) for u in todo}
+    kept = [i for k, i in have.items() if k not in redo]
+    return todo, kept, len(urls)
+
+
+def _merged(ctx, kept: list[dict], fresh: list[dict], urls_total: int) -> tuple[list[dict], dict, str]:
+    """(the report's items, the result's coverage, a note for the summary when URLs wait for the next run)."""
+    for i in fresh:
+        i["checked"] = str(ctx.day)
+    items = kept + fresh
+    cov = {"covered": len(items), "of": urls_total}
+    rest = urls_total - len(items)
+    return items, cov, (f"; {len(items)} of {urls_total} page(s) covered so far, {rest} next run" if rest > 0 else "")
+
+
 def prepare_og_image(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     out = []
     for r in rows:
         patches = []
-        for u in _row_urls(site, r):
+        name = f"og-image-{r['id']}.json"
+        todo, kept, total = _batch(ctx, site, r, name, "patches")
+        for u in todo:
             pf, _ = page_facts(u)
             pub = _public_post(site, u, "id,featured_media")
             media = int((pub or {}).get("featured_media") or 0)
@@ -365,10 +408,11 @@ def prepare_og_image(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                             "why": ("the post's featured image (REST read)" if img else
                                     "no featured image readable: the owner picks one" if pub else
                                     "post not found in the public REST API")})
-        n = sum(1 for p in patches if p["proposed_og_image"])
-        rel = _write(site.domain, "prepared", f"og-image-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "patches": patches})
+        patches, cov, more = _merged(ctx, kept, patches, total)
+        n = sum(1 for p in patches if p.get("proposed_og_image"))
+        rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
         out.append((r["id"], "done" if n else "partial", f"og:image proposed for {n} of {len(patches)} page(s) from the "
-                    f"featured image; set it in the SEO plugin's social image field", rel, False))
+                    f"featured image; set it in the SEO plugin's social image field{more}", rel, False, cov))
     return out
 
 
@@ -376,7 +420,9 @@ def prepare_one_h1(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     out = []
     for r in rows:
         patches = []
-        for u in _row_urls(site, r):
+        name = f"one-h1-{r['id']}.json"
+        todo, kept, total = _batch(ctx, site, r, name, "patches")
+        for u in todo:
             pf, html = page_facts(u)
             if pf is None:
                 patches.append({"url": u, "h1s": None, "why": WALL})
@@ -389,9 +435,10 @@ def prepare_one_h1(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             patches.append({"url": u, "h1s": len(h1s), "keep": h1s[0] if h1s else "", "demote": diff,
                             "why": "one H1 already" if len(h1s) <= 1 else
                                    "H1s in the post content: edit them to H2; others come from the theme or a plugin"})
+        patches, cov, more = _merged(ctx, kept, patches, total)
         n = sum(1 for p in patches if p.get("demote"))
-        rel = _write(site.domain, "prepared", f"one-h1-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "patches": patches})
-        out.append((r["id"], "done", f"H1->H2 diff for {n} of {len(patches)} page(s)", rel, False))
+        rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
+        out.append((r["id"], "done", f"H1->H2 diff for {n} of {len(patches)} page(s){more}", rel, False, cov))
     return out
 
 
@@ -400,16 +447,20 @@ def prepare_article_schema(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     out = []
     for r in rows:
         patches = []
-        for u in _row_urls(site, r):
+        name = f"article-schema-{r['id']}.json"
+        todo, kept, total = _batch(ctx, site, r, name, "patches")
+        for u in todo:
             pf, _ = page_facts(u)
             if pf is None:
                 patches.append({"url": u, "jsonld": None, "why": WALL})
                 continue
             patches.append({"url": u, "jsonld": article_jsonld(u, pf, site),
                             "why": "built only from the page's own title, H1, dates, author and image"})
-        n = sum(1 for p in patches if p["jsonld"])
-        rel = _write(site.domain, "prepared", f"article-schema-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "patches": patches})
-        out.append((r["id"], "done" if n else "partial", f"Article JSON-LD prepared for {n} of {len(patches)} page(s)", rel, False))
+        patches, cov, more = _merged(ctx, kept, patches, total)
+        n = sum(1 for p in patches if p.get("jsonld"))
+        rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
+        out.append((r["id"], "done" if n else "partial", f"Article JSON-LD prepared for {n} of {len(patches)} page(s){more}",
+                    rel, False, cov))
     return out
 
 
@@ -443,7 +494,9 @@ def prepare_seo_title(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     out = []
     for r in rows:
         props = []
-        for u in _row_urls(site, r):
+        name = f"seo-title-{r['id']}.json"
+        todo, kept, total = _batch(ctx, site, r, name, "proposals")
+        for u in todo:
             pf, html = page_facts(u)
             if pf is None:
                 props.append({"url": u, "title": None, "why": WALL})
@@ -459,10 +512,11 @@ def prepare_seo_title(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                 item["decision"] = {"kind": "seo_meta", "target": u, "decision": "set", "note": json.dumps({"title": t})}
                 item["command"] = f'python -m aeo decide seo_meta {u} "title={safe_t}"'
             props.append(item)
+        props, cov, more = _merged(ctx, kept, props, total)
         n = sum(1 for p in props if p.get("title"))
-        rel = _write(site.domain, "prepared", f"seo-title-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "proposals": props})
+        rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "proposals": props})
         out.append((r["id"], "done" if n else "partial", f"{n} of {len(props)} title(s) proposed from the page's own words "
-                    "(seo_auto's grounding checks), each a one-click seo_meta decision", rel, False))
+                    f"(seo_auto's grounding checks), each a one-click seo_meta decision{more}", rel, False, cov))
     return out
 
 
@@ -662,9 +716,19 @@ def plan_rows(site: Site, day: date) -> dict[str, list[dict]]:
         h = reg.get(handler)
         if h is None or h.mode == "execute":
             continue
-        if not execution.result_for(site.domain, r.get("id"), handler, day, docs):
+        rec = execution.result_for(site.domain, r.get("id"), handler, day, docs)
+        if not rec or _uncovered(site, r, rec, day):
             want.setdefault(handler, []).append(r)
     return want
+
+
+def _uncovered(site: Site, r: dict, rec: dict, day: date) -> bool:
+    """v19 (C28.D): a fresh prepare result that does not cover the row yet (more URLs than one run prepares) or was
+    made for another URL list (the row grew or shrank since) runs again on the next day, not a week later."""
+    if not isinstance(rec.get("of"), int) or str(rec.get("day") or "") >= str(day):
+        return False
+    total = len(_all_row_urls(site, r))
+    return int(rec.get("covered") or 0) < rec["of"] or total != rec["of"]
 
 
 def run(ctx, site: Site) -> dict:
@@ -684,8 +748,10 @@ def run(ctx, site: Site) -> dict:
         except Exception as exc:          # one handler failing never stops the others; recorded, retried next run
             ctx.log(f"[{site.domain}] execute {name}: {type(exc).__name__}: {exc}")
             res = [(r["id"], "failed", f"{type(exc).__name__}: {str(exc)[:200]}", "", False) for r in rows]
-        for row_id, status, summary, prepared, closed in res:
-            execution.record(site.domain, row_id, name, ctx.day, status, summary, prepared, closed)
+        for row_id, status, summary, prepared, closed, *more in res:
+            # a prepare handler adds its coverage ({"covered", "of"}: v19, C28.D) as a sixth element
+            extra = more[0] if more and isinstance(more[0], dict) else None
+            execution.record(site.domain, row_id, name, ctx.day, status, summary, prepared, closed, extra)
             out["closed"] += bool(closed)
             out["failed"] += status == "failed"
         out["handlers"][name] = len(res)

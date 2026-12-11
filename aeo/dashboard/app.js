@@ -1025,6 +1025,12 @@
   };
   function preparedButton(a) {
     if (!a || !a.prepared) return null;
+    // v19 (C28.E): a group row carries every member's findings; one button per report, named by its site
+    if (Array.isArray(a.prepared_all) && a.prepared_all.length > 1) {
+      const btns = a.prepared_all.map((path) => (DATA.prepared_items || []).find((x) => x.path === path)).filter(Boolean)
+        .map((p) => h("button", { type: "button", class: "btn small", onclick: () => openPreparedPanel(p) }, `Inspect ${siteName(p.site)}`));
+      if (btns.length) return h("span", { class: "acts" }, ...btns);
+    }
     const p = (DATA.prepared_items || []).find((x) => x.path === a.prepared);
     if (p) return h("button", { type: "button", class: "btn small", onclick: () => openPreparedPanel(p) }, "Inspect findings");
     const m = String(a.prepared).match(/^data\/helper\/([^/]+)-status\.json$/);

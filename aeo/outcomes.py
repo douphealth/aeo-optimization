@@ -35,6 +35,7 @@ WINDOWS = (7, 28, 90)
 WRITES = ("live", "saved", "unverified")
 FIX_FAILED = {"failed", "error", "unconfirmed"}
 FIX_ROLLED_BACK = {"reverted"}
+UNDO_FIXES = ("unlink", "content_revert", "seo_meta_revert")   # v19 (C28.C): undos in the fixes log, never writes
 PRUNE_FAILED, PRUNE_ROLLED_BACK = {"failed", "interrupted"}, {"unpruned"}
 MERGE_FAILED, MERGE_ROLLED_BACK = {"failed"}, {"unmerged", "owner_restored"}
 OWNER_CLOSE = re.compile(r"via dashboard|closed by hand|owner set the seo|by owner\b|dismissed by|via issue comment|"
@@ -66,18 +67,28 @@ def _list(p) -> list[dict]:
 def verification(domain: str, since: date | None = None) -> dict:
     """{"by_kind": {kind: {live, saved, unverified, writes, rate}}, "total": {...}} from data/fixes/<domain>.json.
     rate None when there was no write."""
+    from .modules.fixer import is_undone, undone_links
     by: dict[str, Counter] = {}
     backed: Counter = Counter()
-    for r in _list(store.data("fixes", f"{domain}.json")):
+    rows = _list(store.data("fixes", f"{domain}.json"))
+    undone = undone_links(rows)
+    for r in rows:
         res = str(r.get("result") or "")
         if res not in WRITES or (since and (_d(r.get("date")) or date.min) < since):
             continue
+        # v19 (C28.C): an owner's unlink is an undo, not a write; the link it removed is rolled back (failures), so
+        # neither waits to show live
+        if r.get("fix") in UNDO_FIXES or is_undone(r, undone):
+            continue
         by.setdefault(str(r.get("fix") or "?"), Counter())[res] += 1
+        # v19 (C28.I): a write nothing will look at again (`final`) stays counted as not live; `final` says how many
+        by[str(r.get("fix") or "?")]["final"] += bool(r.get("final")) and res != "live"
         backed[str(r.get("fix") or "?")] += bool(r.get("backup"))
 
     def row(c: Counter) -> dict:
         w = sum(c[k] for k in WRITES)
-        return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None}
+        return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None,
+                "final": c["final"]}
 
     total = sum(by.values(), Counter())
     # v18 (C27.C): how many writes of each kind carry the backup their rollback needs (outcomes.rollback)
@@ -112,8 +123,12 @@ def rollback(rec: dict, domain: str) -> dict:
 
 def rollbacks(domain: str, since: date | None = None) -> list[dict]:
     """The newest writes (saved, live, unverified) with how each is undone, newest first, at most ROLLBACK_SHOWN."""
-    rows = [r for r in _list(store.data("fixes", f"{domain}.json")) if str(r.get("result") or "") in WRITES
-            and not (since and (_d(r.get("date")) or date.min) < since)]
+    from .modules.fixer import is_undone, undone_links
+    every = _list(store.data("fixes", f"{domain}.json"))
+    undone = undone_links(every)
+    # v19 (C28.C): an undo is not a write to undo, and a write already taken back offers no rollback
+    rows = [r for r in every if str(r.get("result") or "") in WRITES and r.get("fix") not in UNDO_FIXES
+            and not is_undone(r, undone) and not (since and (_d(r.get("date")) or date.min) < since)]
     rows.sort(key=lambda r: str(r.get("at") or r.get("date") or ""), reverse=True)
     return [{"date": str(r.get("date") or ""), "fix": str(r.get("fix") or ""), "url": str(r.get("url") or ""),
              "result": str(r.get("result")), **rollback(r, domain)} for r in rows[:ROLLBACK_SHOWN]]
@@ -134,19 +149,24 @@ def measured(domain: str) -> dict:
 
 def failures(domain: str, since: date | None = None) -> dict:
     """{module: {"failed": n, "rolled_back": n, "writes": n}} for fixer, prune, consolidate, refresh."""
-    def tally(rows, failed, back, writes):
+    from .modules.fixer import is_undone, undone_links
+
+    def tally(rows, failed, back, writes, undone=None):
         out = Counter()
         for r in rows:
             if since and (_d(r.get("date") or r.get("day")) or date.min) < since:
                 continue
             res = str(r.get("result") or "")
+            if undone is not None and r.get("fix") in UNDO_FIXES:
+                continue                 # v19 (C28.C): the undo itself is neither a write nor a failure
             out["failed"] += res in failed
-            out["rolled_back"] += res in back
+            out["rolled_back"] += res in back or (undone is not None and res in WRITES and is_undone(r, undone))
             out["writes"] += res in writes
         return {"failed": out["failed"], "rolled_back": out["rolled_back"], "writes": out["writes"]}
 
-    out = {"fixer": tally(_list(store.data("fixes", f"{domain}.json")), FIX_FAILED, FIX_ROLLED_BACK,
-                          set(WRITES) | FIX_FAILED | FIX_ROLLED_BACK),
+    fixes = _list(store.data("fixes", f"{domain}.json"))
+    out = {"fixer": tally(fixes, FIX_FAILED, FIX_ROLLED_BACK, set(WRITES) | FIX_FAILED | FIX_ROLLED_BACK,
+                          undone_links(fixes)),
            "prune": tally(_list(store.data("prune", f"{domain}.json")), PRUNE_FAILED, PRUNE_ROLLED_BACK,
                           {"noindexed"} | PRUNE_FAILED | PRUNE_ROLLED_BACK),
            "consolidate": tally(_list(store.data("consolidate", f"{domain}.json")), MERGE_FAILED, MERGE_ROLLED_BACK,
@@ -347,8 +367,8 @@ def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
     sites = {d: site(d, rows, day) for d in domains}
     tot = Counter()
     for s in sites.values():
-        for k in WRITES:
-            tot[k] += s["verification"]["total"][k]
+        for k in WRITES + ("final",):
+            tot[k] += s["verification"]["total"].get(k, 0)
     w = sum(tot[k] for k in WRITES)
     fails = Counter()
     for s in sites.values():
@@ -356,7 +376,8 @@ def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
             fails["failed"] += m["failed"]
             fails["rolled_back"] += m["rolled_back"]
     return {"day": str(day), "sites": sites,
-            "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None},
+            "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None,
+                             "final": tot["final"]},
             "failures": dict(fails), "closures_28d": closures(rows, day - timedelta(days=27)),
             "closures_all": closures(rows), "intervention": intervention(rows), "history": history()[-90:]}
 

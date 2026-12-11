@@ -631,6 +631,9 @@ def drop_state(row: dict | None, url: str = "") -> str:
     return ""
 
 
+DROP_CAUSES_MAX = 100     # research findings kept on a sitemap_drop row (drop_causes), most demand first as researched
+
+
 def close_desired_drops(site: Site, day) -> int:
     """Without fetching (C24.F, run by every standup): close an open sitemap_drop row once every stored example is
     back in the last crawl's sitemap or out of it on purpose (drop_desired). A row whose examples a stored crawl saw
@@ -640,10 +643,18 @@ def close_desired_drops(site: Site, day) -> int:
     rows = store.read_json(store.data("crawl", f"{site.domain}-rows.json"), {}) or {}
     in_map = {norm_url("https://" + u) for u in state.get("sitemap_urls") or []} if state.get("sitemap_complete", True) else set()
     done = engine_dropped(site.domain)
-    # what execute's research.sitemap_drops saw on each page (v17): a cause, never proof of intent
+    # what execute's research.sitemap_drops saw on each page (v17): a cause, never proof of intent. v19 (C28.K): dated
+    # per URL, only while the research result is fresh (execution.RESULT_TTL_DAYS), and a stored crawl row of the page
+    # wins over it (the newer evidence); a cause "researched <day>" says how old it is
+    from ..execution import RESULT_TTL_DAYS
+    crawl_day = str(state.get("updated") or "")[:10]
     res = store.read_json(store.data("research", site.domain, "sitemap-drops.json"), {}) or {}
-    researched = {norm_url(x["url"]): str(x.get("cause") or "") for x in res.get("urls") or []
-                  if isinstance(x, dict) and x.get("url") and x.get("http") is not None and not str(x.get("cause", "")).startswith("200 and")}
+    fresh_since = str((day if hasattr(day, "isoformat") else date.fromisoformat(str(day))) - timedelta(days=RESULT_TTL_DAYS))
+    # a URL past the run's fetch cap ("not checked yet", no day) is no finding (v19 review)
+    found = [x for x in res.get("urls") or [] if isinstance(x, dict) and x.get("url") and x.get("day")
+             and not str(x.get("cause") or "").startswith("not checked yet") and str(x["day"]) >= fresh_since]
+    researched = {norm_url(x["url"]): (str(x.get("cause") or ""), str(x["day"]))
+                  for x in found if x.get("http") is not None and not str(x.get("cause", "")).startswith("200 and")}
     n = 0
     for r in store.open_actions(site.domain):
         if r.get("source") != CRAWLER_SOURCE or str(r.get("key") or "") != f"crawler sitemap_drop {site.domain}":
@@ -661,21 +672,48 @@ def close_desired_drops(site: Site, day) -> int:
                 continue
             open_ = True
             row = (rows.get(f"{u}|Googlebot") or rows.get(f"{u.rstrip('/')}/|Googlebot")) if isinstance(rows, dict) else None
-            st = researched.get(norm_url(u)) or drop_state(row if isinstance(row, dict) else None, u)
+            row = row if isinstance(row, dict) and row.get("status") else None
+            cause, when = researched.get(norm_url(u), ("", ""))
+            # the newer evidence wins: the stored crawl (its day) over research of an earlier day, else the research
+            if row is not None and (not cause or crawl_day >= when):
+                st = drop_state(row, u)
+            else:
+                st = f"{cause}, researched {when}" if cause else ""
             if st:
                 gone.append(f"{u} ({st})")
         if not open_:
             if notes:
                 n += store.close_action(r["id"], day, f"re-tested {day} from the stored crawl: " + "; ".join(notes)[:600])
             continue
-        if gone:
-            text = (f"unpublished or noindexed: confirm the {len(gone)} page(s) that left the sitemap are meant to be "
-                    f"gone, e.g. {gone[0]}")
+        # v19 (C28.K): every fresh research finding goes on the row it explains, one cause per URL (the row's own
+        # examples are 2-3 of the site's drops; gearuptofit's research covered 63), never a page back in the sitemap
+        # or out of it on purpose
+        causes = [{"url": str(x["url"]), "cause": str(x.get("cause") or ""), "day": str(x["day"])}
+                  for x in found if norm_url(str(x["url"])) not in in_map and not drop_desired(str(x["url"]), done)][:DROP_CAUSES_MAX]
+        if gone or causes or r.get("drop_causes"):
             with store.LOCK:
                 allr = store.actions()
                 row_ = next((x for x in allr if x.get("id") == r["id"]), None)
-                if row_ is not None and store.refresh_row(row_, str(day), action=text,
-                                                          evidence=f"{day}: a stored crawl saw " + "; ".join(gone)[:500]):
+                changed = False
+                if row_ is not None and gone:
+                    text = (f"unpublished or noindexed: confirm the {len(gone)} page(s) that left the sitemap are meant to be "
+                            f"gone, e.g. {gone[0]}")
+                    tally = Counter(re.sub(r" to /.*", "", c["cause"]) for c in causes)
+                    seen = (f"; research of {len(causes)} dropped page(s): " + ", ".join(f"{k} {v}" for k, v in tally.most_common(4))
+                            if causes else "")
+                    changed = store.refresh_row(row_, str(day), action=text,
+                                                evidence=(f"{day}: " + "; ".join(gone))[:500] + seen[:300])
+                if row_ is not None and causes and row_.get("drop_causes") != causes:
+                    row_["drop_causes"] = causes
+                    changed = True
+                elif row_ is not None and not causes and row_.get("drop_causes"):
+                    # the research went stale (C28.K: used only while fresh): its causes and words leave the row
+                    row_.pop("drop_causes", None)
+                    if ", researched " in str(row_.get("action") or ""):
+                        store.refresh_row(row_, str(day), action=re.sub(r" \([^()]*, researched \d{4}-\d{2}-\d{2}\)", "",
+                                                                         str(row_["action"])))
+                    changed = True
+                if changed:
                     store.save_actions(allr)
     return n
 

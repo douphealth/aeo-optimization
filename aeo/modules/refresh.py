@@ -1212,8 +1212,10 @@ def recheck_saved(site: Site, day: date, items: list[dict] | None = None, limit:
     shows, the record and its data/fixes row become live. Only records that kept what to look for (`expect`)."""
     items = load(site.domain) if items is None else items
     since = str(day - timedelta(days=RECHECK_SAVED_DAYS))
+    ended = final_states(site, day, items, since)
     todo = [r for r in items if r.get("status") == "published" and isinstance(r.get("result"), dict)
             and r["result"].get("status") in ("saved", "unverified") and isinstance(r["result"].get("expect"), dict)
+            and not r["result"].get("final")
             and since <= str(r["result"].get("date") or "") < str(day) and r["result"].get("rechecked") != str(day)][:limit]
     up = 0
     for r in todo:
@@ -1234,9 +1236,43 @@ def recheck_saved(site: Site, day: date, items: list[dict] | None = None, limit:
                 if isinstance(f, dict) and f.get("fix") == "refresh" and str(f.get("detail", "")).startswith(f"{r['id']}:"):
                     f.update(result="live", verified=True, rechecked=str(day))
             store.write_json(store.data("fixes", f"{site.domain}.json"), fixes)
-    if todo:
+    if todo or ended:
         save(site.domain, items)
-    return {"rechecked": len(todo), "live": up}
+    return {"rechecked": len(todo), "live": up, **({"final": ended} if ended else {})}
+
+
+def final_states(site: Site, day: date, items: list[dict], since: str) -> int:
+    """v19 (C28.I): published refreshes left saved or unverified that no later look can settle get their last word
+    (`final`, also on their data/fixes row): one saved before v13 kept what to look for (`expect`; plantastichaven
+    r-3426 and r-3442 of 2026-11-30), or one whose RECHECK_SAVED_DAYS window has ended. The status stays (a write
+    never confirmed live); nothing looks again. Changes `items` in place; returns how many."""
+    done: dict[str, str] = {}
+    for r in items:
+        res = r.get("result") if isinstance(r.get("result"), dict) else None
+        if (r.get("status") != "published" or not res or res.get("status") not in ("saved", "unverified")
+                or res.get("final")):
+            continue
+        if not isinstance(res.get("expect"), dict):
+            why = "no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live"
+        elif str(res.get("date") or "") < since:
+            why = (f"re-check window ended ({RECHECK_SAVED_DAYS} days after the save); last looked "
+                   f"{res.get('rechecked') or 'never'}; never confirmed live")
+        else:
+            continue
+        res.update(final=why, final_on=str(day), detail=f"{res.get('detail', '')}; {why}")
+        done[str(r.get("id"))] = why
+    if done:
+        p = store.data("fixes", f"{site.domain}.json")
+        fixes = store.read_json(p, []) or []
+        touched = False
+        for f in fixes if isinstance(fixes, list) else []:
+            rid = str(f.get("detail", "")).split(":", 1)[0] if isinstance(f, dict) and f.get("fix") == "refresh" else ""
+            if rid in done and f.get("result") in ("saved", "unverified") and not f.get("final"):
+                f.update(final=done[rid], final_on=str(day))
+                touched = True
+        if touched:
+            store.write_json(p, fixes)
+    return len(done)
 
 
 def pace(items: list[dict], day: date) -> str:

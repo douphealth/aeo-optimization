@@ -319,6 +319,35 @@ PARTLY_AI = {"alert": "AI answer comparison", "panel": "answer-engine quota chec
              "answerability": "AI answer-first intros"}
 PARALLEL_STEPS = {"crawl", "publish-index", "indexation", "triage", "bing", "fix", "links", "seo-auto", "execute"}
 SITE_WORKERS = 4
+LAST_RUNS_READ = 8        # newest run records looked at for a step's per-site seconds (slowest_first)
+
+
+def slowest_first(step: str, sites) -> list:
+    """v19 (C28.G): the sites in the order a parallel step should start them: the slowest in the newest run record
+    (by its `finished` time, among the LAST_RUNS_READ newest-named files) that ran this step among others first (a slow site
+    started last decides the step's wall time: mysticaldigits began publish-index 39 s in on 2026-12-11 afternoon,
+    39 + 153 of its 193 s), then the rest in config order. A record of one step alone (`aeo fix`) is a manual run, not
+    a slot's: left out. No record: config order."""
+    sites = list(sites)
+    folder = store.data("runs")
+    try:
+        # the file names start with the run's day: the newest days' records, then the newest `finished` among them
+        files = sorted((p for p in folder.glob("*.json") if p.is_file()), key=lambda p: p.name, reverse=True)[:LAST_RUNS_READ]
+    except OSError:
+        return sites
+    best, seconds = "", {}
+    for p in files:
+        doc = store.read_json(p, None)
+        steps = doc.get("steps") if isinstance(doc, dict) else None
+        per = steps.get(step) if isinstance(steps, dict) and len(steps) > 1 else None
+        when = str(doc.get("finished") or "") if isinstance(doc, dict) else ""
+        if isinstance(per, dict) and per and when > best:
+            got = {d: float(v["seconds"]) for d, v in per.items()
+                   if isinstance(v, dict) and isinstance(v.get("seconds"), (int, float))}
+            if got:
+                best, seconds = when, got
+    order = {s.domain: i for i, s in enumerate(sites)}
+    return sorted(sites, key=lambda s: (-seconds.get(s.domain, 0.0), order[s.domain]))
 
 
 def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> dict:
@@ -426,8 +455,10 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
 
     if step in PARALLEL_STEPS and len(sites) > 1:
         # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
+        start = slowest_first(step, sites)
         with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
-            done = list(pool.map(one, sites))
+            by = {s.domain: r for s, r in zip(start, pool.map(one, start))}
+        done = [by[s.domain] for s in sites]
     elif step == "refresh" and len(sites) > 1:
         # the run's AI budget is shared per site (refresh.ai_share); the order turns daily so no site is always last
         k = ctx.day.toordinal() % len(sites)

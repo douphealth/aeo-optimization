@@ -56,11 +56,12 @@ def test_only_the_engine_link_to_the_target_is_unwrapped():
 def test_unlink_backs_up_saves_and_logs(tmp_path, monkeypatch):
     ctx = _setup(tmp_path, monkeypatch)
     rec = fixer.unlink(ctx, Site(domain="ex.com"), SRC, TGT, apply=True)
-    assert rec["result"] == "saved" and rec["post_id"] == 87992 and "gone from the live page" in rec["detail"]
+    # v19 (C28.C): gone from the served page is the unlink confirmed live
+    assert rec["result"] == "live" and rec["post_id"] == 87992 and "gone from the live page" in rec["detail"]
     assert "aeo-link\" href=\"https://ex.com/running/half-marathon/" not in FakeWP.last
     assert rec["backup"].endswith(".html.gz") and fixer.read_backup(tmp_path / rec["backup"]) == RAW
     log = store.read_json(store.data("fixes", "ex.com.json"))
-    assert log[-1]["fix"] == "unlink" and log[-1]["result"] == "saved"
+    assert log[-1]["fix"] == "unlink" and log[-1]["result"] == "live"
 
 
 def test_dry_run_and_missing_login_change_nothing(tmp_path, monkeypatch):
@@ -77,4 +78,4 @@ def test_an_owner_link_to_the_same_target_is_not_reported_as_the_engine_link(tmp
                            ' and <a class="aeo-link" href="https://ex.com/other/">x</a></p>')
     monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: live)
     rec = fixer.unlink(ctx, Site(domain="ex.com"), SRC, TGT, apply=True)
-    assert rec["result"] == "saved" and "gone from the live page" in rec["detail"]
+    assert rec["result"] == "live" and "gone from the live page" in rec["detail"]

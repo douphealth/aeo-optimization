@@ -58,10 +58,12 @@ drafting:
 # (a Claude-drafted, number-checked "Quick answer" paragraph at the top of pages that do not answer their
 # question).
 # meta_trim, internal_redirect and internal_404 (fixer.py) are on per site, only where the AEO helper keeps modified dates.
+# (v19: every WordPress site since the helper answers on gearuptofit.com and efficientgptprompts.com, 2026-12-10.)
 # prune_noindex (aeo/modules/prune.py) is on per site, only where the site's Google index share is under 50% and the
 # AEO helper runs: it noindexes, reversibly, up to 10 pages a day that had no Google click, under 20 impressions over
-# the 16-month history, no GA4 visit in 90 days and no AI referral (README "Pruning"). Sites under 50% without the
-# helper (gearuptofit.com, efficientgptprompts.com) are reported as "needs helper" and left alone.
+# the 16-month history, no GA4 visit in 90 days and no AI referral (README "Pruning"). gearuptofit.com and
+# efficientgptprompts.com (under 50%; helper live since 2026-12-10) report what prune would do and wait for the owner
+# to add prune_noindex / consolidate to their lists (v19: an owner switch, not switched on by the engine).
 # consolidate (aeo/modules/consolidate.py) is on for the same sites (owner decision 2026-12-08: merge, not just
 # noindex): thin, overlapping posts are folded into the strongest post on the topic and their old address answers
 # 301 to it, through the helper version 4; at most 2 merges a site a day; `aeo unmerge` undoes one (README "Merging").
@@ -132,7 +134,10 @@ sites:
     # SEO fields switch on under the owner's 2026-12-08 decision (missing or cut-off fields only). Nothing is written
     # until the run's own check (seo_auto.waiting_reason) sees the helper's seo_meta and keep_modified and Yoast or Rank Math
     # (an own auto_fix list carries duplicate_draft, as on every site with one: tests/test_v5_resolve.py)
-    auto_fix: [internal_links, affiliate_rel, duplicate_draft, content_tier_a, demand_draft, seo_description, seo_title]
+    # v19 (C28.F): the helper keeps dates here (data/runs/2026-12-11-morning.json fix keep_modified true), so the hygiene
+    # fixes that wait only for that are on, as on every helper site; prune_noindex and consolidate stay the owner's switch
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a,
+               demand_draft, seo_description, seo_title]
 
   - domain: plantastichaven.com
     name: PlantasticHaven
@@ -219,4 +224,7 @@ sites:
     ga4_properties: [546666742]
     # v18: helper v4 answers since 2026-12-10 (mu-plugin); SEO fields as on gearuptofit.com above (same run-time check)
     # (an own auto_fix list carries duplicate_draft, as on every site with one: tests/test_v5_resolve.py)
-    auto_fix: [internal_links, affiliate_rel, duplicate_draft, content_tier_a, demand_draft, seo_description, seo_title]
+    # v19 (C28.F): the helper keeps dates here (data/runs/2026-12-11-morning.json fix keep_modified true), so the hygiene
+    # fixes that wait only for that are on, as on every helper site; prune_noindex and consolidate stay the owner's switch
+    auto_fix: [internal_links, affiliate_rel, meta_trim, internal_redirect, internal_404, duplicate_draft, content_tier_a,
+               demand_draft, seo_description, seo_title]

@@ -128,7 +128,8 @@ def test_corpus_cache_full_then_incremental_with_deletions_and_late_publishes(tm
     wp.calls.clear()
     c = wpcorpus.sync(wp, "example.com", _summary, now=NOW + timedelta(days=1))
     assert c.stats["mode"] == "incremental" and "all_posts" not in wp.calls
-    assert ("modified_after", "2026-12-01T10:00:00") in wp.calls and ("by_ids", "posts", [3]) in wp.calls
+    # v19 (C28.J): the changed and new posts are read by id, nothing else (no modified_after window)
+    assert wp.calls == ["post_index", ("by_ids", "posts", [2, 3])]
     assert set(c.posts) == {"posts:2", "posts:3"} and c.posts["posts:2"]["hash"] == wpcorpus.content_hash("<p>Beta edited.</p>")
     assert c.stats["gone"] == 1 and c.raw["posts:2"] == "<p>Beta edited.</p>"
 
