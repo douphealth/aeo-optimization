@@ -290,6 +290,14 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
                        why=f"the engine's {handler} failed ({str(rec.get('summary') or '')[:160]}): the owner's again")
         else:
             out.update(state="proposed", why=f"the engine runs {handler} ({MODES[cls]}, read-only) before anyone decides")
+            # v21 (C30.I): when the engine looks again: today's run without a current result, else the day it expires
+            nxt = str(day)
+            if rec and rec.get("day"):
+                try:
+                    nxt = str(date.fromisoformat(str(rec["day"])[:10]) + timedelta(days=RESULT_TTL_DAYS))
+                except ValueError:
+                    pass
+            out["next_attempt"] = nxt
     elif cls == AUTO_EXECUTE:
         from .routing import kind_of
         urls, _ = row_urls(r, sx.site)
@@ -327,7 +335,7 @@ def apply_row(r: dict, fields: dict) -> None:
     """Write classify's fields on the row; empty optional fields are dropped (old readers see no change)."""
     for k in ("execution", "handler", "risk", "state", "validation", "rollback"):
         r[k] = fields.get(k, "")
-    for k in ("depends_on", "prepared", "execution_since"):
+    for k in ("depends_on", "prepared", "execution_since", "next_attempt"):
         if fields.get(k):
             r[k] = fields[k]
         else:
