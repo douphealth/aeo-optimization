@@ -26,7 +26,6 @@ from . import store
 
 VERSION = 2                        # 2: entries carry "heads" (H2/H3 texts); an older cache is read again in full
 MAX_AGE = timedelta(days=7)        # older than this (since the last full read): read everything again
-OVERLAP = timedelta(days=1)        # modified_after looks back this far before the newest date seen at the last sync
 RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
 REDIRECT_DAYS = 3                  # ...a 301/308 for this long: the fixer re-checks the final page every run anyway
 OTHER_DAYS = 0                     # ...any other answer (a 404, an error) only the same day (0: today's runs): a 404
@@ -121,18 +120,19 @@ class Cache:
     def incremental(self, wp, summarize, also: set[str]) -> None:
         cached = self.doc["posts"]
         listing = {_key(i["kind"], i["id"]): i for i in wp.post_index()}
+
+        def stamp(e: dict) -> str:
+            return str(e.get("modified_gmt") or e.get("modified") or "")
+        # a post is unchanged only when the listing and the cached copy name the same address and the same, known
+        # modified date; anything unknown (no date on either side, no cached hash) is read again (v19, C28.J)
         changed = {k for k, i in listing.items() if k not in cached or cached[k].get("link") != i["link"]
-                   or (cached[k].get("modified_gmt") or cached[k].get("modified")) != (i.get("modified_gmt") or i.get("modified"))}
+                   or not stamp(i) or not cached[k].get("hash") or stamp(cached[k]) != stamp(i)}
         want = changed | {k for k in listing if k in also or k.split(":", 1)[1] in also
                           or (listing[k].get("link") and listing[k]["link"] in also)}
         got: dict[str, dict] = {}
-        newest = _parse(self.doc.get("max_modified") or "")
-        if changed and newest:            # dated changes: one listing of what moved since the last sync
-            after = (newest - OVERLAP).replace(tzinfo=None).isoformat(timespec="seconds")
-            for post in wp.posts_modified_after(after):
-                k = _key(post["kind"], post["id"])
-                if k in listing:
-                    got[k] = post
+        # v19 (C28.J): only the posts that changed (or were saved with their date kept, `also`) are read, by id, 100 a
+        # request. The former modified_after listing (newest date seen minus a day) also re-read every unchanged post
+        # dated inside that day: gearuptofit read 274 posts for 6 changed on 2026-12-10, 293 for 26 on 12-11.
         rest: dict[str, list] = {}
         for k in sorted(want - set(got)):
             kind, pid = k.split(":", 1)
@@ -149,7 +149,7 @@ class Cache:
                 self.posts[k] = {**cached[k], "link": i["link"]}
             # listed but neither cached nor readable by id: left out until the next sync reads it
         self.stats.update(mode="incremental", listed=len(listing), read=len(got), gone=len(set(cached) - set(listing)),
-                          changed=len(changed))
+                          changed=len(changed), wanted=len(want))
 
     def update(self, post: dict, raw: str, summarize) -> None:
         """After a save: the entry follows the saved content, so the next run does not plan the same edit again."""

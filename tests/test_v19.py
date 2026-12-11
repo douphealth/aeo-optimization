@@ -259,3 +259,109 @@ def test_publish_index_inspections_stay_inside_the_quota_room_and_are_recorded(t
     assert inspected == urls[:2] and leased == urls[:2]
     assert [x["url"] for x in spent] == urls[:2]
     assert list(store.read_json(store.data("publish", "example.com.json"))["inspect"]) == [urls[2]]   # waits for room
+
+
+# ---------------- C28.I: a re-check that can never settle gets a final state, counted as not live ----------------
+
+def test_a_save_past_its_recheck_window_gets_its_last_word_and_stays_not_live(home, monkeypatch):
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-12-01", "url": f"{P}/a/", "fix": "faq_schema", "result": "saved", "rechecked": "2026-12-06",
+         "rechecks": 3, "detail": "x; not confirmed on a cache-bypassing fetch on 2026-12-06 (change not on the page)"}])
+    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: pytest.fail("a closed re-check is not fetched"))
+    fixer.recheck_stored(SITE, date(2026, 12, 16))
+    rec = store.read_json(store.data("fixes", f"{D}.json"), [])[0]
+    assert rec["result"] == "saved" and rec["final_on"] == "2026-12-16"
+    assert "re-check window ended" in rec["final"] and "last seen 2026-12-06: change not on the page" in rec["final"]
+    v = outcomes.verification(D)["total"]
+    assert v["writes"] == 1 and v["live"] == 0 and v["final"] == 1
+    fixer.recheck_stored(SITE, date(2026, 12, 17))           # nothing looks again, nothing is written twice
+    assert store.read_json(store.data("fixes", f"{D}.json"), [])[0]["final_on"] == "2026-12-16"
+
+
+def test_a_refresh_saved_without_expect_is_closed_not_rechecked_forever(home, monkeypatch):
+    from aeo.modules import refresh
+    item = {"id": "r-1-20261130", "url": f"{P}/a/", "status": "published",
+            "result": {"status": "saved", "date": "2026-11-30", "detail": "saved; live page 403"}}
+    store.write_json(store.data("fixes", f"{D}.json"), [
+        {"date": "2026-11-30", "url": f"{P}/a/", "fix": "refresh", "result": "saved", "detail": "r-1-20261130: 15 edits"}])
+    monkeypatch.setattr(refresh, "recheck", lambda url: pytest.fail("nothing to look for"))
+    out = refresh.recheck_saved(SITE, DAY, items=[item])
+    assert out["final"] == 1 and "expect" in item["result"]["final"] and item["result"]["status"] == "saved"
+    row = store.read_json(store.data("fixes", f"{D}.json"), [])[0]
+    assert row["result"] == "saved" and "expect" in row["final"]
+    assert outcomes.verification(D)["total"]["final"] == 1
+
+
+# ---------------- C28.J: the corpus reads only what changed ----------------
+
+def test_the_corpus_reads_only_changed_posts_and_rereads_when_unsure(home):
+    from datetime import datetime, timedelta, timezone
+    from aeo import corpus as wpcorpus
+    from test_fixer_v6 import FakeWP, _post, _summary
+    now = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)
+    same = [_post(i, f"p{i}", f"<p>Post {i}.</p>", "2026-12-08T10:00:00") for i in range(1, 31)]
+    wp = FakeWP(same)
+    wpcorpus.sync(wp, "example.com", _summary, now=now)
+    # next day: one post edited; the other 29 keep the date of the day before (inside the old one-day window)
+    edited = dict(same[0], raw="<p>Post 1 edited.</p>", modified="2026-12-08T18:00:00", modified_gmt="2026-12-08T18:00:00")
+    undated = dict(same[1], modified="", modified_gmt="")
+    wp.posts = [edited, undated] + same[2:]
+    wp.calls.clear()
+    c = wpcorpus.sync(wp, "example.com", _summary, now=now + timedelta(days=1))
+    assert c.stats["read"] == 2 and c.stats["changed"] == 2          # the edit, and the post whose date is unknown
+    assert wp.calls == ["post_index", ("by_ids", "posts", [1, 2])]
+    assert len(c.posts) == 30 and c.raw["posts:1"] == "<p>Post 1 edited.</p>"
+
+
+# ---------------- C28.K: sitemap-drop research goes on its row; newer evidence wins ----------------
+
+def _drop_setup(research_day, cause="noindex"):
+    urls = [f"{P}/gone-{i}/" for i in range(4)]
+    store.write_json(store.data("crawl", f"{D}.json"), {"updated": "2026-12-11", "sitemap_urls": ["a.com/kept/"],
+                                                      "sitemap_complete": True})
+    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{urls[0]}|Googlebot": {"status": 404, "final_url": urls[0]}})
+    store.write_json(store.data("research", D, "sitemap-drops.json"), {"updated": research_day, "urls": [
+        {"url": u, "day": research_day, "http": 200, "robots": "noindex", "cause": cause} for u in urls]})
+    row = store.add_action(D, "pages left the sitemap: confirm", "crawler monitor", "owner", when=date(2026, 12, 1),
+                           key=f"crawler sitemap_drop {D}", link=urls[0])[0]
+    store.update_action(row["id"], examples=[{"url": urls[0], "ua": ""}, {"url": urls[1], "ua": ""}])
+    return row, urls
+
+
+def test_todays_crawl_wins_over_older_research_and_every_finding_is_on_the_row(home):
+    from aeo.modules import crawler
+    row, urls = _drop_setup("2026-12-10")
+    crawler.close_desired_drops(SITE, DAY)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert f"{urls[0]} (unpublished (HTTP 404))" in r["evidence"]            # the crawl of 12-11, not the 12-10 noindex
+    assert f"{urls[1]} (noindex, researched 2026-12-10)" in r["evidence"]
+    assert [c["url"] for c in r["drop_causes"]] == urls and r["drop_causes"][1]["cause"] == "noindex"
+
+
+def test_research_past_its_freshness_is_not_a_cause(home):
+    from aeo.modules import crawler
+    row, urls = _drop_setup("2026-12-01")
+    crawler.close_desired_drops(SITE, DAY)
+    r = next(x for x in store.actions() if x["id"] == row["id"])
+    assert "researched" not in str(r.get("evidence")) and not r.get("drop_causes")
+
+
+# ---------------- C28.L: reports of rows closed long ago are deleted ----------------
+
+def test_housekeeping_deletes_reports_whose_rows_closed_over_30_days_ago(home):
+    from aeo import execution, housekeeping
+    old = store.add_action(D, "old ask", "publish-to-index", "owner", when=date(2026, 10, 1))[0]
+    shared = store.add_action(D, "shared ask", "publish-to-index", "owner", when=date(2026, 10, 1))[0]
+    still = store.add_action(D, "open ask", "publish-to-index", "owner", when=date(2026, 10, 1))[0]
+    store.close_action(old["id"], date(2026, 10, 20), "done by hand")
+    store.close_action(shared["id"], date(2026, 10, 20), "done by hand")
+    for name, rid in (("seo-title-1.json", old["id"]), ("noindex-lift.json", shared["id"]), ("noindex-lift.json", still["id"]),
+                      ("orphan.json", None)):
+        store.write_json(store.data("prepared", D, name), {"updated": "2026-10-10", "row": rid})
+        if rid:
+            execution.record(D, rid, "prepare.x", date(2026, 10, 10), "done", "x", f"data/prepared/{D}/{name}")
+    out = housekeeping.run(DAY, log=lambda *a: None)
+    assert out["reports"] == 1
+    assert not store.data("prepared", D, "seo-title-1.json").exists()
+    assert store.data("prepared", D, "noindex-lift.json").exists()      # one of its rows is open
+    assert store.data("prepared", D, "orphan.json").exists()            # no record names it: kept

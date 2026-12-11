@@ -377,7 +377,7 @@ def test_verification_rate_counts_only_live_as_verified(home):
         {"fix": "meta_trim", "result": "reverted", "date": "2026-12-09"},
         {"fix": "answer_box", "result": "failed", "date": "2026-12-09"}])
     v = outcomes.verification(D)
-    assert v["total"] == {"live": 1, "saved": 1, "unverified": 1, "writes": 3, "rate": 0.333}
+    assert v["total"] == {"live": 1, "saved": 1, "unverified": 1, "writes": 3, "rate": 0.333, "final": 0}   # final: v19 C28.I
     assert v["by_kind"]["internal_links"]["rate"] == 0.5 and v["by_kind"]["meta_trim"]["rate"] == 0.0
     assert outcomes.verification(D, date(2026, 12, 5))["total"]["writes"] == 2
     f = outcomes.failures(D)

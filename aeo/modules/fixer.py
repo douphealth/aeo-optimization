@@ -2661,6 +2661,34 @@ def _old_enough(rec: dict, now: datetime) -> bool:
     return now - at >= UNVERIFIED_AGE
 
 
+def finalize(rec: dict, day, why: str) -> None:
+    """v19 (C28.I): the record's last word. Its result stays what the last look saw (saved: the page without the
+    change; unverified: no page or a wall), so it keeps counting as a write that never showed live; `final` says
+    nothing will look again and why."""
+    rec["final"], rec["final_on"] = why, str(day)
+    rec["detail"] = f"{rec.get('detail', '')}; {why}"
+
+
+def window_ended(history: list, day) -> int:
+    """Close the re-checks of saves whose RECHECK_SAVED_DAYS window has ended after at least one later look
+    (recheck_stored looks at a save never re-checked once, whatever its age): `final` "re-check window ended", with
+    the day and reason of the last look. Returns how many were closed."""
+    if not hasattr(day, "isoformat"):
+        return 0
+    since = str(day - timedelta(days=RECHECK_SAVED_DAYS))
+    n = 0
+    for r in history:
+        if (isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("result") in ("saved", "unverified")
+                and not r.get("final") and r.get("rechecked") and str(r.get("date") or "") < since):
+            last = re.search(r"not confirmed on (?:a cache-bypassing fetch on )?(\d{4}-\d{2}-\d{2}) \(([^)]*)\)$",
+                             str(r.get("detail") or ""))
+            seen = f"{last.group(1)}: {last.group(2)}" if last else f"{r['rechecked']}: {r['result']}"
+            finalize(r, day, f"re-check window ended ({RECHECK_SAVED_DAYS} days after the save, "
+                             f"{int(r.get('rechecks') or 0)} look(s)); last seen {seen}; never confirmed live")
+            n += 1
+    return n
+
+
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
                    until: float | None = None, now: datetime | None = None, wp=None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
@@ -2680,10 +2708,12 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     if not isinstance(history, list):
         return {"rechecked": 0, "live": 0}
     since = str(day - timedelta(days=RECHECK_SAVED_DAYS)) if hasattr(day, "isoformat") else ""
+    if window_ended(history, day):          # v19 (C28.I): written at once, whatever the fetches below do
+        store.write_json(p, history)
     undone = undone_links(history)
     todo = [r for r in history if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
             and not is_undone(r, undone)                                         # v19: the owner unlinked it
-            and r.get("result") in ("saved", "unverified") and str(r.get("rechecked") or "") != str(day)
+            and r.get("result") in ("saved", "unverified") and not r.get("final") and str(r.get("rechecked") or "") != str(day)
             and (str(r.get("date", "")) >= since or not r.get("rechecked"))     # an older save never looked at: once
             and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))]
     # never re-checked first (newest save first), then the least recently re-checked

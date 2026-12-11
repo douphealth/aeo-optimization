@@ -81,11 +81,14 @@ def verification(domain: str, since: date | None = None) -> dict:
         if r.get("fix") in UNDO_FIXES or is_undone(r, undone):
             continue
         by.setdefault(str(r.get("fix") or "?"), Counter())[res] += 1
+        # v19 (C28.I): a write nothing will look at again (`final`) stays counted as not live; `final` says how many
+        by[str(r.get("fix") or "?")]["final"] += bool(r.get("final")) and res != "live"
         backed[str(r.get("fix") or "?")] += bool(r.get("backup"))
 
     def row(c: Counter) -> dict:
         w = sum(c[k] for k in WRITES)
-        return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None}
+        return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None,
+                "final": c["final"]}
 
     total = sum(by.values(), Counter())
     # v18 (C27.C): how many writes of each kind carry the backup their rollback needs (outcomes.rollback)
@@ -360,8 +363,8 @@ def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
     sites = {d: site(d, rows, day) for d in domains}
     tot = Counter()
     for s in sites.values():
-        for k in WRITES:
-            tot[k] += s["verification"]["total"][k]
+        for k in WRITES + ("final",):
+            tot[k] += s["verification"]["total"].get(k, 0)
     w = sum(tot[k] for k in WRITES)
     fails = Counter()
     for s in sites.values():
@@ -369,7 +372,8 @@ def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:
             fails["failed"] += m["failed"]
             fails["rolled_back"] += m["rolled_back"]
     return {"day": str(day), "sites": sites,
-            "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None},
+            "verification": {**{k: tot[k] for k in WRITES}, "writes": w, "rate": round(tot["live"] / w, 3) if w else None,
+                             "final": tot["final"]},
             "failures": dict(fails), "closures_28d": closures(rows, day - timedelta(days=27)),
             "closures_all": closures(rows), "intervention": intervention(rows), "history": history()[-90:]}
 
