@@ -105,8 +105,10 @@ def freshness(domain: str, entries: dict, today: date) -> dict:
     return out
 
 
-# what each live-writing step chooses its pages from (v18, C27.E): such a step writes nothing on a site where one of
-# these sources is older than its cadence (CADENCE_DAYS) or missing; it still runs and reports what it would do
+# what each step judges traffic from (v18, C27.E): on a site where one of these sources is older than its cadence
+# (CADENCE_DAYS) or missing, its traffic-judging writes stop: seo-auto keeps only the reasons an update hold keeps
+# (a missing or cut-off field), refresh drafts nothing new (Tier A and approved refreshes judge no traffic and run),
+# demand writes no WordPress draft
 WRITE_SOURCES = {"seo-auto": ("gsc",), "refresh": ("gsc",), "demand": ("gsc",)}
 
 

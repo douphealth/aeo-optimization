@@ -220,13 +220,17 @@ GA4_SETUP_TEXT = ("GA4 records no revenue: link AdSense or Ad Manager in GA4 (Ad
 
 
 def raise_setup_row(site: Site, res: dict, owner: str, day) -> str:
-    """Open (or keep) the site's GA4 setup row while GA4 records no revenue; close it once it does. Returns
-    "open", "closed" or ""."""
+    """Open (or keep) the site's GA4 setup row while GA4 records no revenue; close it only once GA4 measures revenue
+    above 0 (v18 review): a missing report, no GA4, a 403 or no sessions say nothing about the setup, so the row stays.
+    Returns "open", "closed" or ""."""
     if res.get("ga4_status") == "not_tracked":
         gap = next((g for g in res.get("tracking_gaps") or [] if g.get("key") == "no_revenue_tracking"), {})
         store.add_action(site.domain, GA4_SETUP_TEXT, "revenue", owner, evidence=str(gap.get("evidence") or "")[:300],
                          when=day, key=GA4_SETUP_KEY)
         return "open"
+    total = ((res.get("all_channels") or {}).get("revenue") or {}).get("total") or 0
+    if res.get("ga4_status") != "measured" or not total > 0:
+        return ""
     closed = ""
     for r in store.open_actions(site.domain):
         if r.get("source") == "revenue" and r.get("key") == GA4_SETUP_KEY:

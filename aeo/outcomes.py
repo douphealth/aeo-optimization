@@ -86,21 +86,37 @@ def verification(domain: str, since: date | None = None) -> dict:
 
 
 # how each write kind is undone (v18, C27.C): the backup file is on the record, the command reverts it from that backup
+# the fields each command needs from the record (every one must be present, else the backup is the way back)
 ROLLBACK = {
-    "content_tier_a": "python -m aeo revert-content {id} --site {site}",
-    "seo_title": "python -m aeo decide seo_meta_revert {url}", "seo_description": "python -m aeo decide seo_meta_revert {url}",
-    "internal_links": "python -m aeo unlink {url} <target> --site {site}",
-    "prune_noindex": "python -m aeo unprune {url} --site {site}", "consolidate": "python -m aeo unmerge {url} --site {site}",
+    "content_tier_a": ("python -m aeo revert-content {id} --site {site}", ("id",)),        # tier_a.revert: the ta-… id
+    "seo_title": ("python -m aeo decide seo_meta_revert {url}", ("url",)),
+    "seo_description": ("python -m aeo decide seo_meta_revert {url}", ("url",)),
+    "internal_links": ("python -m aeo unlink {url} {target} --site {site}", ("url", "target")),   # source, target
+    "prune_noindex": ("python -m aeo unprune {url} --site {site}", ("url",)),
+    "consolidate": ("python -m aeo unmerge {url} --site {site}", ("url",)),
 }
+ROLLBACK_SHOWN = 20
 
 
 def rollback(rec: dict, domain: str) -> dict:
-    """{"backup": the record's backup file or None, "command": how to undo it (from the backup, by hand when no
-    command is named)} for one write record."""
-    cmd = ROLLBACK.get(str(rec.get("fix") or ""))
-    return {"backup": rec.get("backup") or None,
-            "command": cmd.format(id=rec.get("id", "<id>"), site=domain, url=rec.get("url", "<url>")) if cmd
-            else ("restore the post from the backup file" if rec.get("backup") else None)}
+    """{"backup", "command"} for one write record: the real undo command when its kind has one and the record holds
+    every field it needs, else "restore from backup <file>", else None (nothing recorded to undo it with)."""
+    spec = ROLLBACK.get(str(rec.get("fix") or ""))
+    backup = rec.get("backup") or None
+    if spec and all(rec.get(k) for k in spec[1]):
+        cmd = spec[0].format(site=domain, **{k: rec[k] for k in spec[1]})
+    else:
+        cmd = f"restore from backup {backup}" if backup else None
+    return {"backup": backup, "command": cmd}
+
+
+def rollbacks(domain: str, since: date | None = None) -> list[dict]:
+    """The newest writes (saved, live, unverified) with how each is undone, newest first, at most ROLLBACK_SHOWN."""
+    rows = [r for r in _list(store.data("fixes", f"{domain}.json")) if str(r.get("result") or "") in WRITES
+            and not (since and (_d(r.get("date")) or date.min) < since)]
+    rows.sort(key=lambda r: str(r.get("at") or r.get("date") or ""), reverse=True)
+    return [{"date": str(r.get("date") or ""), "fix": str(r.get("fix") or ""), "url": str(r.get("url") or ""),
+             "result": str(r.get("result")), **rollback(r, domain)} for r in rows[:ROLLBACK_SHOWN]]
 
 
 def measured(domain: str) -> dict:
@@ -324,7 +340,7 @@ def site(domain: str, rows: list[dict], day: date) -> dict:
     return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
             "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
             "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day),
-            "measured": measured(domain)}
+            "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27))}
 
 
 def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:

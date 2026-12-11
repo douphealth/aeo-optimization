@@ -61,6 +61,8 @@ HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referre
 # /api/detail behind the Cloudflare Access check; functions/private/ answers 404 to direct requests) and data.json is a
 # public summary with no operational detail
 PRIVATE_DIR = "private"
+OPEN_NOTE = ("Private view needs Cloudflare Access (infra/setup_remote.py); until then the full data is public, here and "
+             "in the public GitHub repository.")
 PUBLIC_NOTE = ("Public summary only. The detail (queue, URLs, write records, backups, decisions, prepared patches) "
                "loads after a Cloudflare Access login, through /api/detail. The GitHub repository itself is public: its "
                "data/ folder holds the same records for anyone reading it; making it private is the owner's decision.")
@@ -2202,6 +2204,8 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")
     private = split_public(_config()[5])
+    if not private:
+        payload["privacy"] = {"split": False, "note": OPEN_NOTE}
     dump = lambda doc: json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str)   # noqa: E731
     shutil.rmtree(out / PRIVATE_DIR, ignore_errors=True)
     for name, doc in zip(DATA_FILES, split(payload)):
@@ -2216,7 +2220,10 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         (out / "data.json").write_text(dump(public_summary(payload)), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
-    copied = _copy_previews(out, payload.get("today"))
+    # previews hold page text and URLs: never in a public build whose detail is private (v18 review)
+    copied = [] if private else _copy_previews(out, payload.get("today"))
+    if private:
+        shutil.rmtree(out / "previews", ignore_errors=True)
     for m in mirror:
         target = Path(m)
         if target.resolve() == out.resolve():
@@ -2226,6 +2233,8 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
             if (out / name).exists():
                 shutil.copyfile(out / name, target / name)
         shutil.rmtree(target / PRIVATE_DIR, ignore_errors=True)
+        if private:
+            shutil.rmtree(target / "previews", ignore_errors=True)
         if (out / PRIVATE_DIR).is_dir():
             shutil.copytree(out / PRIVATE_DIR, target / PRIVATE_DIR)
         for rel in copied:

@@ -140,6 +140,8 @@ def test_the_fixer_leases_a_post_before_its_save(chome):
     doc = json.loads(coord.own_path(CD).read_text(encoding="utf-8"))
     assert doc["leases"][0]["kind"] == "edit" and doc["leases"][0]["post_id"] == "5"
     assert c.post_recently_edited(CD, "5", days=0, include_self=False).go    # own lease never holds this engine
+    assert coord.end_run() == 1                                              # cli.entry drops the run's leases at the end
+    assert json.loads(coord.own_path(CD).read_text(encoding="utf-8"))["leases"] == []
 
 
 # ---------------- C27.G indexation first; C27.J low-value group; C27.I revenue ----------------
@@ -220,7 +222,9 @@ def test_revenue_reports_affiliate_clicks_as_a_proxy_never_as_revenue_and_raises
     assert revenue.raise_setup_row(site, res, "owner", RDAY) == "open"
     row = next(r for r in store.open_actions(RD) if r["source"] == "revenue")
     assert routing.group_of({**row, "executor": "owner"}) == "revenue-tracking"
-    assert revenue.raise_setup_row(site, {**res, "ga4_status": "measured", "reason": "GA4 revenue"}, "owner", RDAY) == "closed"
+    assert revenue.raise_setup_row(site, {**res, "ga4_status": "no_data"}, "owner", RDAY) == ""      # says nothing: stays
+    measured = {**res, "ga4_status": "measured", "reason": "GA4 revenue", "all_channels": {"revenue": {"total": 12.5}}}
+    assert revenue.raise_setup_row(site, measured, "owner", RDAY) == "closed"
     assert not [r for r in store.open_actions(RD) if r["source"] == "revenue"]
 
 
@@ -232,14 +236,18 @@ def test_seo_auto_refresh_and_demand_do_not_write_from_stale_search_console_data
     from aeo.modules import demand, refresh
     store.write_json(store.data("connections.json"), {"freshness": {RD: {"gsc": {"end": end, "max_age_days": 5}}}})
     seen = {}
-    monkeypatch.setattr(S, "run", lambda ctx, site, apply=False: seen.setdefault("seo-auto", apply) and {} or {})
-    monkeypatch.setattr(refresh, "run", lambda ctx, site, apply=False, **k: seen.setdefault("refresh", apply) and {} or {})
+    monkeypatch.setattr(S, "run", lambda ctx, site, apply=False, stale="": seen.setdefault("seo-auto", stale) and {} or {})
+    monkeypatch.setattr(refresh, "run", lambda ctx, site, apply=False, draft_new=False, **k:
+                        seen.setdefault("refresh", draft_new) and {} or {})
     monkeypatch.setattr(demand, "run", lambda ctx, site, apply=False: seen.setdefault("demand", apply) and {} or {})
     ctx = SimpleNamespace(day=RDAY, log=lambda m: None, cfg=_rcfg())
     args = SimpleNamespace(autopilot=True, apply=False, no_fix=False, control_failed="", slot="morning", command="autopilot")
     for step in ("seo-auto", "refresh", "demand"):
         out = cli.run_step(step, ctx, [RSITE], args)
-        assert seen[step] is (not held), step
+        if step == "seo-auto":          # held like an update hold: only missing / cut-off fields are written
+            assert bool(seen[step]) is held
+        else:                           # refresh drafts nothing new; demand writes no WordPress draft
+            assert seen[step] is (not held), step
         assert ("stale_hold" in out[RD]) is held
 
 
@@ -335,8 +343,11 @@ def test_without_the_setting_the_build_is_unchanged(rhome, tmp_path):
     assert (out / "pages.json").exists() and not (out / "private").exists()
 
 
-def test_the_portfolio_sites_yaml_publishes_only_the_summary():
+def test_the_portfolio_keeps_the_split_off_until_cloudflare_access_exists_and_says_so(rhome, tmp_path):
     from pathlib import Path
     from aeo import site
     from aeo.config import load
-    assert site.split_public(load(Path(__file__).resolve().parents[1] / "sites.yaml"))
+    assert not site.split_public(load(Path(__file__).resolve().parents[1] / "sites.yaml"))
+    (rhome / "sites.yaml").write_text("sites:\n  - domain: example.com\n    name: Example\n", encoding="utf-8")
+    out = site.build(tmp_path / "dist", today=RDAY)
+    assert json.loads((out / "data.json").read_text(encoding="utf-8"))["privacy"]["note"] == site.OPEN_NOTE

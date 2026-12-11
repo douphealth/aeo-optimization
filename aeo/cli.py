@@ -400,7 +400,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                                  why_not=control_note(failed_control) if failed_control else "--no-fix")
             elif step == "seo-auto":   # titles / descriptions written from the autopilot or --apply, never with --no-fix
                 res = seo_auto.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
-                                   and not getattr(args, "no_fix", False) and not stale)
+                                   and not getattr(args, "no_fix", False), **({"stale": stale} if stale else {}))
             elif step == "consolidate":
                 res = consolidate.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":
@@ -409,8 +409,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 # drafting and Tier A run in the morning chain (and `aeo refresh`), not in the control runs a comment starts
                 tier = morning or getattr(args, "command", "") == "refresh"
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False)
-                                  and not getattr(args, "control_failed", "") and not stale,
-                                  draft_new=getattr(args, "draft", False) or morning, **({"tier_a": True} if tier else {}))
+                                  and not getattr(args, "control_failed", ""),
+                                  draft_new=(getattr(args, "draft", False) or morning) and not stale, **({"tier_a": True} if tier else {}))
             else:
                 res = PER_SITE[step](ctx, site)
         except Exception as exc:  # one site failing must never stop the portfolio
@@ -446,6 +446,17 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
     if step == "revenue":
         out["portfolio"] = revenue.portfolio(ctx.cfg, ctx.day)
     return out
+
+
+def entry(argv: list[str] | None = None) -> int:
+    """`python -m aeo`: main(), then, success or not, this run's coord leases are dropped (v18 review, C27.A)."""
+    try:
+        return main(argv)
+    finally:
+        try:
+            coord.end_run()
+        except Exception as exc:     # never turns a finished run into a failure
+            print(f"coord: leases not released ({type(exc).__name__}: {exc})", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:

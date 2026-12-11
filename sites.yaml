@@ -21,11 +21,11 @@ ai:
   provider: none
   decision: "owner, 2026-12-09"
 
-# The dashboard (aeo/site.py, v18 C27.D): the public data.json is a summary with no operational detail; the full data
-# loads only after a Cloudflare Access login, through /api/detail (functions/api). Remove this to publish everything
-# again. The repository's data/ folder stays public while the repository is (docs/public-data-inventory.md).
-dashboard:
-  public: summary
+# The dashboard's private view (aeo/site.py, v18 C27.D) is off: nothing in this repository records Cloudflare Access as
+# set up on the Pages project (/data.json answered 200 without a login on 2026-12-09, docs/public-data-inventory.md),
+# and without it nobody could load the detail. After infra/setup_remote.py, add
+#   dashboard: {public: summary}
+# to publish only a summary and serve the detail through /api/detail behind the Access login.
 
 # AI answer engines the tracker asks the panel questions. Each runs only while its API key secret is
 # set (and ai.provider is not none). Model ids verified against the providers' docs on 2026-11-28.

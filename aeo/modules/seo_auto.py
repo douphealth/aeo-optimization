@@ -1310,8 +1310,10 @@ def waiting_reason(wp) -> str:
     return "missing " + " and ".join(lacks) + " (never a date move for a title)"
 
 
-def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
-    """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`."""
+def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
+    """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`.
+    `stale` (v18, C27.E: the doctor finds the Search Console data stale): like a Google update hold, only the reasons
+    that judge no traffic (HOLD_SAFE: a missing or cut-off field) run."""
     from .. import control
     from . import refresh as R
     from .fixer import APPLIED, _own_hold, _sibling_hold, own_edits
@@ -1321,6 +1323,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         return {"planned": 0, "reason": "seo_title / seo_description not switched on" if site.wordpress else "not WordPress"}
     plan: dict = {"day": str(ctx.day), "kinds": kinds, "picked": [], "skipped": []}
     held, why = R.hold(ctx.day, site.domain)
+    if stale and not held:
+        held, why = True, stale
     reasons = {k: kind_reasons(ctx.cfg, k) for k in kinds}
     if held and site.domain not in control.settings()["paused"]:
         # a Google update hold stops what judges clicks (no_query, ctr); a field that is missing or cut off judges no

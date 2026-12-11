@@ -1606,6 +1606,8 @@ Built from the 2026-12-11 morning run (`data/runs/2026-12-11-morning.json`) and 
   `store.LOCK`). `record()` drops the lease of what it records; expired leases are dropped on every write.
 - A sibling's unexpired lease in its own `data/coord/<domain>.json` holds the same action (`_decide`); one without a
   readable expiry is ignored. Leases are published with the run's commit: they protect after the push, not during a run.
+  `python -m aeo` ends through `cli.entry`, which calls `coord.end_run()` success or not: every lease of the run is
+  dropped except one whose write is still `saving`, so no finished run publishes a lease that holds a sibling.
 - Fail closed: a save waits when a sibling that publishes a save record (amazon-optimization's `data/edits.csv`, any
   coord file) acts on posts but could not be read this run. A sibling that publishes nothing (404, index-engine today)
   does not hold saves. Inspections and submissions still go ahead and name the unknown sibling (quota, not content).
@@ -1632,12 +1634,19 @@ was not built: the tick has `contents: read` and would need about 24 commits a d
   action counts, build time, a note); the full `data.json`, `pages.json`, `index.json` go to `dist/private/`.
 - `functions/private/[[path]].js` answers 404 to every direct request; `GET /api/detail?file=…` (only those three
   names) returns the file through `env.ASSETS` after the same Access JWT check as the writes, `no-store`.
-- The app loads the summary, then `/api/detail`; without a login it shows the summary and the note. The repository
-  itself is public: `data/` holds the same records for anyone reading GitHub (docs/public-data-inventory.md).
+- The app loads the summary, then `/api/detail`; without a login it shows the summary and how to sign in. Page
+  previews are not copied into a summary build. The repository itself is public: `data/` holds the same records for
+  anyone reading GitHub (docs/public-data-inventory.md).
+- The portfolio's sites.yaml leaves the split **off**: nothing in the repository records Cloudflare Access as set up
+  (`/data.json` answered 200 without a login on 2026-12-09; not re-checked, v18 made no network call), and without it
+  a split would lock the owner out of the detail.
+  Until then the build carries `privacy.note` (`site.OPEN_NOTE`) and the sidebar says the data is public.
 
 ### C27.E Stale sources (`doctor.WRITE_SOURCES`, `doctor.stale_for`, `cli.run_step`)
-seo-auto, refresh and demand pick pages from Search Console: on a site whose `gsc` freshness (doctor record, age judged
-again from its end day) is past its cadence or missing they run without writing (`stale_hold` in the step result).
+seo-auto, refresh and demand judge traffic from Search Console: on a site whose `gsc` freshness (doctor record, age
+judged again from its end day) is past its cadence or missing, seo-auto runs as under an update hold (only a missing or
+cut-off field), refresh drafts nothing new (Tier A and owner-approved refreshes judge no traffic and still run), demand
+writes no WordPress draft; the step result carries `stale_hold`.
 fix re-reads every page live before a save; prune and consolidate keep their own source gates (C13).
 
 ### C27.F seo_auto on a page walled for Googlebot (`seo_auto._look`)
@@ -1663,7 +1672,8 @@ sample size, prompts, locale, schedule) is off by default and active only with a
 GA4 records 0 revenue in every channel on 8 sites (no AdSense / Ad Manager link, no purchase or ad_impression events).
 `affiliate_clicks` (from meta.json `ga4_affiliate`) is a proxy labelled "affiliate clicks, not revenue", never a value
 per visit. While GA4 records no revenue a site has one owner row (key `revenue ga4 no revenue tracking`, same words
-everywhere) grouped into one cross-site `group:revenue-tracking` row; it closes when GA4 records revenue.
+everywhere) grouped into one cross-site `group:revenue-tracking` row; it closes only when GA4 measures revenue above 0 (a missing
+report, a 403 or no sessions say nothing about the setup and leave it open).
 
 ### C27.J Low-value group (`routing.low_value`, `GROUP_MIN`)
 Owner rows at P3/P4 with no value go into one per-site `group:low-value` row once a site has 3; members stay open,

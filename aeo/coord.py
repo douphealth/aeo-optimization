@@ -44,6 +44,8 @@ KEEP_DAYS = 30                 # claims and usage kept in data/coord/<domain>.js
 REFRESH_S = 600                # a save's sibling check re-reads a site's sibling files at most this often
 TIMEOUT = (5, 20)              # connect, read seconds per sibling file
 BUDGET_S = 60.0                # network seconds per run for every sibling file; past it, unread files are unknown
+SAVE_BUDGET_S = 30.0           # v18 review: the save checks' own read budget (a site's edit and coord files)
+SAVE_TRIES = 2                 # reads of one save-record file per run before it counts as unreadable for the run
 MAX_BYTES = 8_000_000          # a sibling file larger than this is not parsed (unknown)
 INSPECT_QUOTA = 2000           # URL Inspection calls per property per day, shared by every engine on the property
 INSPECT_MARGIN = 50            # (https://developers.google.com/webmaster-tools/limits)
@@ -349,6 +351,8 @@ class Coord:
         self._spent = 0.0
         self._files: dict[str, str] = {}
         self._down: dict[str, str] = {}          # repo -> why it is unknown for the rest of the run
+        self._file_fail: dict[str, tuple[int, str]] = {}   # url -> (failed reads this run, why): per file, never per repo
+        self._save_spent = 0.0
         self._siblings: dict[str, list[Claim]] = {}
         self._status: dict[str, dict] = {}
         self._usage: dict[str, dict] = {}         # domain -> repo -> usage a sibling's coord file published
@@ -363,31 +367,74 @@ class Coord:
 
     # ---- reading the siblings ----
 
-    def _get(self, repo: str, path: str) -> str | None:
-        """The file's text, '' when the sibling does not publish it (404), None when it could not be read."""
+    def _get(self, repo: str, path: str, save: bool = False) -> str | None:
+        """The file's text, '' when the sibling does not publish it (404), None when it could not be read. A failed
+        read opens the repo's circuit for ordinary reads; a save check (`save`) reads its own files past that circuit,
+        on its own budget, up to SAVE_TRIES times a run per file (v18 review)."""
         url = RAW.format(repo=repo, path=path)
         if url in self._files:
             return self._files[url]
-        if repo in self._down:
-            return None
-        if self._spent >= self.budget_s:
-            self._down[repo] = f"the {self.budget_s:.0f} s budget for sibling reads was used"
-            return None
+        if save:
+            if self._file_fail.get(url, (0, ""))[0] >= SAVE_TRIES or self._save_spent >= SAVE_BUDGET_S:
+                return None
+        else:
+            if repo in self._down or url in self._file_fail:
+                return None
+            if self._spent >= self.budget_s:
+                self._down[repo] = f"the {self.budget_s:.0f} s budget for sibling reads was used"
+                return None
         began = time.monotonic()
         try:
             status, text = self.fetch(url)
         except Exception as exc:   # an injected fetcher failing must not stop a run either
             status, text = 0, f"{type(exc).__name__}"
-        self._spent += time.monotonic() - began
+        if save:
+            self._save_spent += time.monotonic() - began
+        else:
+            self._spent += time.monotonic() - began
+        if status == 200 and len(text) > MAX_BYTES and path.endswith("edits.csv"):
+            # an append-only save log: its newest rows are at the end, so a too-large file is read from its tail
+            head, _, _ = text.partition("\n")
+            text = head + "\n" + text[-MAX_BYTES:].partition("\n")[2]
         if status == 200 and len(text) <= MAX_BYTES:
             self._files[url] = text
+            self._file_fail.pop(url, None)
         elif status == 404:
             self._files[url] = ""
+            self._file_fail.pop(url, None)
         else:
-            self._down[repo] = "file too large" if status == 200 else (f"HTTP {status}" if status else "no answer")
-            self.log(f"coord: {repo} unknown for this run ({self._down[repo]} on {path})")
+            why = "file too large" if status == 200 else (f"HTTP {status}" if status else "no answer")
+            n = self._file_fail.get(url, (0, ""))[0] + 1
+            self._file_fail[url] = (n, why)
+            if not save:
+                self._down[repo] = why
+            self.log(f"coord: {repo} {path} unreadable ({why})" + ("" if save else "; repo unknown for ordinary reads"))
             return None
         return self._files[url]
+
+    def save_record_failures(self, domain: str) -> list[tuple[str, str]]:
+        """[(repo, why)] for the siblings that save posts and whose save record for this site (their edit feed and coord
+        file) could not be read this run, after the save check's own reads (v18 review: per file and per site, never
+        because another file of the repo failed)."""
+        domain, out, changed = _dom(domain), [], False
+        for repo, sources in self.sources.items():
+            if "edit" not in ACTS.get(repo, ()):
+                continue
+            for tmpl, how in sources:
+                if how not in ("edits", "coord"):
+                    continue
+                path = tmpl.format(d=domain)
+                url = RAW.format(repo=repo, path=path)
+                fresh = url not in self._files
+                text = self._get(repo, path, save=True)
+                if text is None:
+                    out.append((repo, f"{path}: {self._file_fail.get(url, (0, 'unreadable'))[1]}"))
+                elif fresh:
+                    changed = True
+        if changed:                       # a file read only now: the site's claims are read again from the cache
+            with self._lock:
+                self._siblings.pop(domain, None)
+        return out
 
     def siblings(self, domain: str) -> list[Claim]:
         domain = _dom(domain)
@@ -648,16 +695,15 @@ class Coord:
         else:
             k = norm_url(ref)
             match = lambda c: bool(c.url) and norm_url(c.url) == k   # noqa: E731
+        self.siblings(domain)
+        down = self.save_record_failures(domain)
         d = self._decide(_dom(domain), ("edit",), match, days, today, None, include_self)
-        if d.go:
-            # v18 (C27.A), fail closed: a sibling that publishes a record of its saves, but whose record could not be
-            # read this run, may have saved the post: the save waits for a run that can read it
-            down = [r for r, st in self.status(domain).items() if st["state"] == "unknown" and "edit" in st["acts"]
-                    and any(how in ("edits", "coord") for _, how in self.sources.get(r, ()))]
-            if down:
-                why = "; ".join(f"{_short(r)}: {self.status(domain)[r]['note']}" for r in down)
-                return Decision(False, f"a sibling's save record could not be read this run ({why}): the save waits (fail closed)",
-                                down[0], "", d.unknown)
+        if d.go and down:
+            # v18 (C27.A), fail closed: this site's save record of a sibling that saves posts could not be read
+            # (after the save check's own retries): it may have saved the post, so the save waits
+            why = "; ".join(f"{_short(r)} {w}" for r, w in down)
+            return Decision(False, f"a sibling's save record could not be read this run ({why}): the save waits (fail closed)",
+                            down[0][0], "", d.unknown)
         return d
 
     def refresh(self, domain: str) -> bool:
@@ -670,7 +716,10 @@ class Coord:
                 return False
             for repo, srcs in self.sources.items():
                 for tmpl, _ in srcs:
-                    self._files.pop(RAW.format(repo=repo, path=tmpl.format(d=domain)), None)
+                    url = RAW.format(repo=repo, path=tmpl.format(d=domain))
+                    self._files.pop(url, None)
+                    self._file_fail.pop(url, None)         # v18 review: a refresh retries what failed
+                self._down.pop(repo, None)
             self._siblings.pop(domain, None)
             self._refreshed[domain] = time.monotonic()
         self.siblings(domain)
@@ -844,6 +893,36 @@ def reset(**kw) -> Coord:
     with _RUN_LOCK:
         _RUN = Coord(**kw)
         return _RUN
+
+
+def _saving(domain: str) -> set[str]:
+    """Post ids and URLs of this site's writes left in "saving" (a run stopped mid-save): their leases stay."""
+    out: set[str] = set()
+    for name in ("fixes", "prune", "consolidate"):
+        rows = store.read_json(store.data(name, f"{domain}.json"), []) or []
+        for r in rows if isinstance(rows, list) else []:
+            if isinstance(r, dict) and r.get("result") == "saving":
+                out |= {str(r.get("post_id") or ""), str(r.get("url") or "")} - {""}
+    return out
+
+
+def end_run() -> int:
+    """At the end of a run (cli.entry, success or not): drop every lease this run took except those of a write left
+    in "saving", so no leftover lease is published and holds a sibling for hours. Returns how many were dropped."""
+    co = _RUN
+    if co is None:
+        return 0
+    dropped = 0
+    with co._lock:
+        for domain, doc in list(co._own.items()):
+            leases = doc.get("leases") or []
+            if not leases:
+                continue
+            keep = _saving(domain)
+            doc["leases"] = [l for l in leases if str(l.get("post_id") or "") in keep or str(l.get("url") or "") in keep]
+            dropped += len(leases) - len(doc["leases"])
+            co._write_own(domain, doc, co.today)
+    return dropped
 
 
 def should_submit(domain: str, url: str, kind: str = "bing", days: int = 30, changed=None, today=None,

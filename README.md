@@ -14,8 +14,9 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   honoured; a save waits when a sibling's save record cannot be read (fail closed); overlaps after v17's gates counted
   apart (contract C27.A).
 - **Dashboard:** with `dashboard: {public: summary}` the public `data.json` is a summary; the detail loads only after a
-  Cloudflare Access login through `/api/detail`. The repository and its `data/` stay public (C27.D).
-- **Holds and routing:** seo-auto, refresh and demand write nothing from stale Search Console data (C27.E); content asks
+  Cloudflare Access login through `/api/detail`. Off in sites.yaml until Cloudflare Access is set up
+  (`infra/setup_remote.py`). The repository and its `data/` stay public (C27.D).
+- **Holds and routing:** seo-auto, refresh and demand make no traffic-judged write from stale Search Console data (C27.E); content asks
   wait on sites Google barely indexes, and rows on pages with search history lead (C27.G); unvalued P3/P4 rows group.
 - **Fixes:** seo_auto reads a page walled for Googlebot as a browser (plantastichaven: 9 candidates, 0 written on
   12-11); SEO fields listed on gearuptofit.com and efficientgptprompts.com (C27.F).
