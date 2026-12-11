@@ -2560,6 +2560,9 @@ def visible(rec: dict, text: str) -> bool:
         moved, left = rec.get("hrefs") or {}, rec.get("left") or {}
         return bool(moved or left) and all(have[exact_key(u)] >= n for u, n in moved.items()) \
             and all(have[k] <= n for k, n in left.items())
+    if fix == "unlink":
+        # v19 (C28.C): the owner's unlink shows when no engine link to the target is left in the served copy
+        return bool(rec.get("target")) and remove_engine_link(text, rec["target"], rec["url"])[1] == 0
     if fix in ("meta_trim", "seo_meta", "seo_meta_revert") + SEO_AUTO:
         # each field written with text of its own (not empty, no template variable) shows as written
         page, after, checks = parse(rec["url"], text), rec.get("after") or {}, []
@@ -2574,6 +2577,36 @@ def visible(rec: dict, text: str) -> bool:
 RECHECKABLE = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
                "seo_meta")
 RECHECKABLE += ("seo_title", "seo_description")
+RECHECKABLE += ("unlink",)        # v19 (C28.C): an unlink the cache hid at its own check is looked at again
+
+
+def served_elsewhere(rec: dict, live) -> str:
+    """v19 (C28.A): the final address of a fetch that followed a redirect away from the record's page ("" when it
+    stayed). The page served there is another page: the saved post is not what visitors see, so nothing on it can be
+    judged live (an unwrapped link is absent from any other page too)."""
+    final = unbusted(str(getattr(live, "final_url", "") or "").split("#")[0])
+    return final if final and norm_url(final) != norm_url(str(rec.get("url") or "")) else ""
+
+
+def undone_links(history: list) -> dict[tuple[str, str], str]:
+    """v19 (C28.C): (source, target) (norm_url) -> the day of the owner's unlink that removed the engine link, from the
+    fixes log's own `unlink` records (an unlink that saved). The internal_links records of that pair made on or before
+    that day are undone: never re-checked, never counted as a write that waits to show."""
+    out: dict[tuple[str, str], str] = {}
+    for r in history or []:
+        if isinstance(r, dict) and r.get("fix") == "unlink" and r.get("result") in APPLIED and r.get("url") and r.get("target"):
+            k = (norm_url(str(r["url"])), norm_url(str(r["target"])))
+            out[k] = max(out.get(k, ""), str(r.get("date") or ""))
+    return out
+
+
+def is_undone(rec: dict, undone: dict[tuple[str, str], str]) -> bool:
+    if rec.get("undone"):
+        return True
+    if rec.get("fix") != "internal_links" or not rec.get("url") or not rec.get("target"):
+        return False
+    day = undone.get((norm_url(str(rec["url"])), norm_url(str(rec["target"]))))
+    return bool(day) and str(rec.get("date") or "") <= day
 
 
 def judge(rec: dict, live) -> None:
@@ -2582,6 +2615,9 @@ def judge(rec: dict, live) -> None:
     rec["live_status"] = live.status
     if why := _live_ok(live):
         rec.update(result="unverified", detail=f"{rec['detail']}; {why}")
+    elif final := served_elsewhere(rec, live):
+        rec.update(result="saved", served_elsewhere=final,
+                   detail=f"{rec['detail']}; the address redirects to {final}: the saved post is not the page served there")
     elif visible(rec, live.text):
         rec.update(result="live", detail=f"{rec['detail']}; confirmed on a cache-bypassing fetch")
     else:
@@ -2644,14 +2680,19 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     if not isinstance(history, list):
         return {"rechecked": 0, "live": 0}
     since = str(day - timedelta(days=RECHECK_SAVED_DAYS)) if hasattr(day, "isoformat") else ""
+    undone = undone_links(history)
     todo = [r for r in history if isinstance(r, dict) and r.get("fix") in RECHECKABLE and r.get("url")
+            and not is_undone(r, undone)                                         # v19: the owner unlinked it
             and r.get("result") in ("saved", "unverified") and str(r.get("rechecked") or "") != str(day)
             and (str(r.get("date", "")) >= since or not r.get("rechecked"))     # an older save never looked at: once
             and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))]
     # never re-checked first (newest save first), then the least recently re-checked
     fresh = sorted([r for r in todo if not r.get("rechecked")][::-1], key=lambda r: str(r.get("date") or ""), reverse=True)
     again = sorted([r for r in todo if r.get("rechecked")], key=lambda r: str(r.get("rechecked")))
-    todo = (fresh + again)[:limit]
+    # v19 (C28.B): a third of the slots stay for records looked at before, so a day of new saves never starves the
+    # older ones until their RECHECK_SAVED_DAYS window closes (plantastichaven 12-10/12-11: 30 new took all 30)
+    keep = min(len(again), limit // 3)
+    todo = (fresh[:limit - keep] + again)[:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
     if until is None:
@@ -2669,7 +2710,12 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     for rec, live in done:
         rec["rechecked"], rec["rechecks"] = str(day), int(rec.get("rechecks") or 0) + 1
         why = _live_ok(live)
-        if not why and visible(rec, live.text):
+        final = "" if why else served_elsewhere(rec, live)
+        if final:                   # v19 (C28.A): another page answers at this address: never judged live
+            rec["served_elsewhere"] = final
+            why = f"the address redirects to {final}: the saved post is not the page served there"
+        elif not why and visible(rec, live.text):
+            rec.pop("served_elsewhere", None)
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
             continue
@@ -3360,8 +3406,13 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
                    detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
         time.sleep(2)
         live = fetch_as(busted(source), "Googlebot")
-        if live.status == 200 and not is_challenge(live.status, live.headers, live.text):
+        if live.status == 200 and not is_challenge(live.status, live.headers, live.text) and served_elsewhere(rec, live):
+            rec["detail"] += f"; the address redirects to {served_elsewhere(rec, live)}: not judged on another page"
+        elif live.status == 200 and not is_challenge(live.status, live.headers, live.text):
             still = remove_engine_link(live.text, target, source)[1] > 0     # only the engine's own link counts
+            # v19 (C28.C): gone from the served page is the unlink live; a cached copy is looked at again (recheck_stored)
+            if not still:
+                rec["result"] = "live"
             rec["detail"] += "; the live page still shows a link to the target, on a cache-bypassing fetch" if still else "; gone from the live page"
         else:
             rec["detail"] += f"; live page not checked (HTTP {live.status or live.error})"

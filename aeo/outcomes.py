@@ -35,6 +35,7 @@ WINDOWS = (7, 28, 90)
 WRITES = ("live", "saved", "unverified")
 FIX_FAILED = {"failed", "error", "unconfirmed"}
 FIX_ROLLED_BACK = {"reverted"}
+UNDO_FIXES = ("unlink",)          # v19 (C28.C): owner-dispatched undos in the fixes log, never counted as writes
 PRUNE_FAILED, PRUNE_ROLLED_BACK = {"failed", "interrupted"}, {"unpruned"}
 MERGE_FAILED, MERGE_ROLLED_BACK = {"failed"}, {"unmerged", "owner_restored"}
 OWNER_CLOSE = re.compile(r"via dashboard|closed by hand|owner set the seo|by owner\b|dismissed by|via issue comment|"
@@ -66,11 +67,18 @@ def _list(p) -> list[dict]:
 def verification(domain: str, since: date | None = None) -> dict:
     """{"by_kind": {kind: {live, saved, unverified, writes, rate}}, "total": {...}} from data/fixes/<domain>.json.
     rate None when there was no write."""
+    from .modules.fixer import is_undone, undone_links
     by: dict[str, Counter] = {}
     backed: Counter = Counter()
-    for r in _list(store.data("fixes", f"{domain}.json")):
+    rows = _list(store.data("fixes", f"{domain}.json"))
+    undone = undone_links(rows)
+    for r in rows:
         res = str(r.get("result") or "")
         if res not in WRITES or (since and (_d(r.get("date")) or date.min) < since):
+            continue
+        # v19 (C28.C): an owner's unlink is an undo, not a write; the link it removed is rolled back (failures), so
+        # neither waits to show live
+        if r.get("fix") in UNDO_FIXES or is_undone(r, undone):
             continue
         by.setdefault(str(r.get("fix") or "?"), Counter())[res] += 1
         backed[str(r.get("fix") or "?")] += bool(r.get("backup"))
@@ -134,19 +142,24 @@ def measured(domain: str) -> dict:
 
 def failures(domain: str, since: date | None = None) -> dict:
     """{module: {"failed": n, "rolled_back": n, "writes": n}} for fixer, prune, consolidate, refresh."""
-    def tally(rows, failed, back, writes):
+    from .modules.fixer import is_undone, undone_links
+
+    def tally(rows, failed, back, writes, undone=None):
         out = Counter()
         for r in rows:
             if since and (_d(r.get("date") or r.get("day")) or date.min) < since:
                 continue
             res = str(r.get("result") or "")
+            if undone is not None and r.get("fix") in UNDO_FIXES:
+                continue                 # v19 (C28.C): the undo itself is neither a write nor a failure
             out["failed"] += res in failed
-            out["rolled_back"] += res in back
+            out["rolled_back"] += res in back or (undone is not None and res in WRITES and is_undone(r, undone))
             out["writes"] += res in writes
         return {"failed": out["failed"], "rolled_back": out["rolled_back"], "writes": out["writes"]}
 
-    out = {"fixer": tally(_list(store.data("fixes", f"{domain}.json")), FIX_FAILED, FIX_ROLLED_BACK,
-                          set(WRITES) | FIX_FAILED | FIX_ROLLED_BACK),
+    fixes = _list(store.data("fixes", f"{domain}.json"))
+    out = {"fixer": tally(fixes, FIX_FAILED, FIX_ROLLED_BACK, set(WRITES) | FIX_FAILED | FIX_ROLLED_BACK,
+                          undone_links(fixes)),
            "prune": tally(_list(store.data("prune", f"{domain}.json")), PRUNE_FAILED, PRUNE_ROLLED_BACK,
                           {"noindexed"} | PRUNE_FAILED | PRUNE_ROLLED_BACK),
            "consolidate": tally(_list(store.data("consolidate", f"{domain}.json")), MERGE_FAILED, MERGE_ROLLED_BACK,

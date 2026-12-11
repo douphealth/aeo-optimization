@@ -390,7 +390,7 @@ def _evidence(members: list[dict]) -> str:
 
 def member_view(m: dict) -> dict:
     return {k: m.get(k) for k in ("id", "site", "action", "source", "link", "priority", "value", "unit", "confidence",
-                                   "executor", "evidence")}
+                                   "executor", "evidence", "prepared")}
 
 
 def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = None) -> dict:
@@ -438,9 +438,15 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
         since = lead.get("member_since") if isinstance(lead.get("member_since"), dict) else {}
         lead["member_since"] = {str(m["id"]): since.get(str(m["id"]), day_s) for m in members}   # what a decision saw
         lead["member_rows"] = [member_view(m) for m in members]
-        prep = next((str(m.get("prepared") or "") for m in members if m.get("prepared")), "")
-        if prep:
-            lead["prepared"] = prep
+        preps = list(dict.fromkeys(str(m["prepared"]) for m in members if m.get("prepared")))
+        if preps:
+            lead["prepared"] = preps[0]
+        # v19 (C28.E): every member's own findings, not only the first member's (group:entity-facts held 9 sites'
+        # reports and showed gearuptofit's alone)
+        if len(preps) > 1:
+            lead["prepared_all"] = preps
+        else:
+            lead.pop("prepared_all", None)
         watch = name in WATCH_GROUPS
         lead.update({k: best.get(k) for k in ("priority", "value", "unit", "confidence")},
                     basis=(f"best of {len(members)} members: #{best['id']} " + str(best.get("basis") or ""))[:300],

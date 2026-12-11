@@ -637,8 +637,10 @@ def test_no_key_is_not_used_even_when_a_sibling_engine_sent_the_urls(tmp_path, m
     monkeypatch.delenv("INDEXNOW_KEY", raising=False)
     url = "https://example.com/new/"
     _publish(monkeypatch, tmp_path, url)
+    # v19 (C28.H): URL Inspection calls are recorded in the ledger too; IndexNow sends nothing here
     sibling = SimpleNamespace(should_submit=lambda *a, **k: SimpleNamespace(go=False),
-                              record=lambda *a, **k: pytest.fail("nothing to record"))
+                              inspect_room=lambda *a, **k: SimpleNamespace(left=2000, used={}), lease=lambda *a, **k: 0,
+                              record=lambda d, kind, *a, **k: pytest.fail("nothing to record") if kind == "indexnow" else 0)
     monkeypatch.setattr(publish_index.coord, "active", lambda: sibling)
     ctx = Ctx(cfg=SimpleNamespace(owner="owner", repository="", submit_for=lambda s: True), day=ops.DAY, drafter=None,
               log=lambda *a: None, deliver=False)
