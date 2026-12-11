@@ -543,6 +543,10 @@
     if (L.state === "idle") {
       L.state = "loading";
       fetch(L.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((doc) => {
+        // v21 review: a file of another build (a deploy between the two downloads) is never mixed in
+        if (doc && doc.generated && DATA.generated && doc.generated !== DATA.generated) {
+          throw new Error(`${L.file} is from another build (${doc.generated}, this page ${DATA.generated}): reload the page`);
+        }
         if (name === "more") { applyMore(doc); L.state = "ready"; return; }
         const types = Object.assign({}, TYPES, doc.issue_types || {});
         const rows = unpack(doc);

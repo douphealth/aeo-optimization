@@ -66,3 +66,20 @@ def test_unmeasured_revenue_is_missing_never_zero_and_an_owner_value_is_only_an_
     assert sp["estimate"] == {"value_per_visit": 0.02, "source": "owner input, not measured"}
     assert any(m.startswith("affiliate commissions") for m in sp["missing"])
     assert any(m.startswith("GA4 key events") for m in sp["missing"])
+
+
+def test_a_property_without_ad_impressions_keeps_its_key_events(tmp_path, monkeypatch):
+    """v21 review: the 400 retry drops one optional metric at a time, not both."""
+    _setup(tmp_path, monkeypatch)
+
+    def handler(url, body):
+        mets = _names(body, "metrics")
+        if _names(body, "dimensions") == ["sessionDefaultChannelGroup"]:
+            if "publisherAdImpressions" in mets:
+                return Resp({"error": {"code": 400}}, status=400)
+            vals = {"sessions": 800, "totalRevenue": 4, "purchaseRevenue": 0, "totalAdRevenue": 4, "keyEvents": 37}
+            row = {"dimensionValues": [{"value": ORG}], "metricValues": [{"value": str(vals[m])} for m in mets]}
+            return Resp({"rows": [row], "rowCount": 1, "metadata": {"currencyCode": "EUR"}})
+        return Resp({"rows": [], "rowCount": 0})
+    rec = searchdata.pull_ga4_revenue(_site(), FakeGoogle(handler), "123", DAY, log=lambda *a: None)
+    assert rec["channels"][0]["key_events"] == 37 and rec["ad_impressions_available"] is False

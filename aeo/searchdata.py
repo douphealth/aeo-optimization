@@ -829,13 +829,17 @@ def pull_ga4_revenue(site: Site, sess, prop: str, today: date, log=print) -> dic
     rng = [{"startDate": str(start), "endDate": str(end)}]
     metrics = REVENUE_METRICS + [AD_IMPRESSIONS, KEY_EVENTS]
     body = lambda ms: {"dateRanges": rng, "dimensions": [{"name": "sessionDefaultChannelGroup"}], "metrics": [{"name": m} for m in ms]}
-    try:
-        got, md = _ga4_report_meta(sess, prop, body(metrics))
-    except requests.HTTPError as exc:
-        if getattr(exc.response, "status_code", None) != 400:
-            raise
-        metrics = list(REVENUE_METRICS)       # an optional metric is not available here: ask once without both
-        got, md = _ga4_report_meta(sess, prop, body(metrics))
+    # an optional metric this property does not offer answers 400: drop one optional metric at a time (v21 review: a
+    # property without ad impressions keeps its key events), then both
+    tries = [metrics, REVENUE_METRICS + [KEY_EVENTS], REVENUE_METRICS + [AD_IMPRESSIONS], list(REVENUE_METRICS)]
+    for i, ms in enumerate(tries):
+        try:
+            got, md = _ga4_report_meta(sess, prop, body(ms))
+            metrics = ms
+            break
+        except requests.HTTPError as exc:
+            if getattr(exc.response, "status_code", None) != 400 or i == len(tries) - 1:
+                raise
     channels = []
     for row in got:
         vals = dict(zip(metrics, (_num(v.get("value")) for v in row["metricValues"])))

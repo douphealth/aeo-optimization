@@ -199,16 +199,24 @@ def dedupe(changes: list[dict]) -> list[dict]:
     return out
 
 
-def sibling_edits(domain: str) -> dict[str, list[tuple[str, str]]]:
-    """norm_url -> [(day, repo)] of the sibling engines' saves read by this run's coordination ({} outside a run)."""
+SIBLINGS_UNKNOWN = "unknown"
+
+
+def sibling_edits(domain: str) -> dict[str, list[tuple[str, str]]] | str:
+    """norm_url -> [(day, repo)] of the sibling engines' saves read by this run's coordination; SIBLINGS_UNKNOWN when
+    coordination is not running or cannot be read (v21 review: unknown is never "none": what-works does not judge)."""
     from .. import coord
     co = coord.active()
     if co is None:
-        return {}
+        return SIBLINGS_UNKNOWN
     try:
         return co.sibling_edits(domain)
     except Exception:          # unreadable siblings: nothing is known (never guessed)
-        return {}
+        return SIBLINGS_UNKNOWN
+
+
+def _known(sib) -> dict:
+    return sib if isinstance(sib, dict) else {}
 
 
 def sibling_in(sib: dict, url: str, start: str, end: str) -> str:
@@ -261,7 +269,7 @@ def run(ctx: Ctx, site: Site, write: bool = True, why_not: str = "--no-fix") -> 
     changes = state.get("changes", [])
     known = {(c["date"], norm_url(c["url"]), c["type"]) for c in changes}
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
-    sib = sibling_edits(site.domain)
+    sib = _known(sibling_edits(site.domain))   # per change: a confounder when known (listed results, never a switch)
     new = detect_edits(site, audit_rows, day, sib) if audit_rows else []
     for f in store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []:
         if f.get("result") in ("live", "saved", "unverified"):
@@ -819,8 +827,9 @@ def _sum(series: dict, url: str, weeks: list[date], i: int | None) -> float:
     return sum(s[w][i] for w in weeks if w in s)
 
 
-def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, list[tuple[date, str]]]]:
-    """(units: {"kind", "url", "date"} at the first change of a kind on a page; every page's change dates and kinds)."""
+def kind_units(measured: list[dict], site: Site, sib=None) -> tuple[list[dict], dict[str, list[tuple[date, str]]]]:
+    """(units: {"kind", "url", "date"} at the first change of a kind on a page; every page's change dates and kinds).
+    `sib`: sibling_edits(site) (read when not given; unknown adds nothing here, what_works does not judge then)."""
     first: dict[tuple[str, str], dict] = {}
     touched: dict[str, list[tuple[date, str]]] = {}
     rows = list(measured)
@@ -841,7 +850,7 @@ def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, 
                 touched.setdefault(norm_url(str(f["url"])), []).append((d, str(f.get("fix") or "")))
     # v21 (C30.H): a sibling engine's save on a page is a change too: a unit of any kind on it is mixed for the span,
     # and the page is never a control (the per-change measure already marks it confounded)
-    for k, saves in sibling_edits(site.domain).items():
+    for k, saves in _known(sibling_edits(site.domain) if sib is None else sib).items():
         for day_, repo in saves or ():
             d = _day(day_)
             if d:
@@ -895,7 +904,15 @@ def unit_effect(u: dict, series: dict, covered: set[date], touched: dict, metric
 def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = None) -> dict:
     """kind -> {"units", "mixed", "confounded", "waiting", metric -> summarize(), "verdict", "why", "switched_off",
     "index": index_verdicts()}. `log`: the inspection log (inspection_log), for the index and crawl reads."""
-    units, touched = kind_units(measured, site)
+    sib = sibling_edits(site.domain)
+    units, touched = kind_units(measured, site, sib)
+    if not isinstance(sib, dict):
+        # v21 review: without the siblings' saves a sibling's change could sit inside any span: nothing is judged
+        why = ("not judged: the sibling engines' saves could not be read (coordination not running or unreadable), so "
+               "a change of theirs could be mixed into any measurement")
+        return {kind: {"units": sum(u["kind"] == kind for u in units), "mixed": 0, "confounded": 0, "waiting": 0,
+                       "verdict": "not judged", "why": NOT_PER_PAGE.get(kind, why)}
+                for kind in list(WORK_KINDS) + sorted({u["kind"] for u in units} - set(WORK_KINDS))}
     series, covered = search_weeks(site.domain)
     sources = {"clicks": (series, covered, 0), "impressions": (series, covered, 1)}
     bseries, bcovered = bing_weeks(site.domain)

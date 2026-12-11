@@ -33,3 +33,16 @@ def test_each_step_records_its_requests_beside_its_seconds(home, monkeypatch):  
     rec = _record()
     assert set(rec["step_requests"]) == set(rec["step_seconds"])
     assert all(v == {"total": 0, "by_host": {}} for v in rec["step_requests"].values()), "fake steps send nothing"
+
+
+def test_a_resumed_run_keeps_the_first_attempts_request_counts(home, monkeypatch):  # noqa: F811
+    """v21 review: like step_seconds, the earlier attempt's step_requests stay; the retry's go to retry_step_requests."""
+    from test_v13_retry_control import DAY
+    _fake_steps(monkeypatch, fail={"fix": "all"})
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post"]) == 1
+    first = _record()["step_requests"]
+    monkeypatch.setenv("AEO_NOW", f"{DAY}T08:17")
+    _fake_steps(monkeypatch)
+    assert cli.main(["autopilot", "--slot", "auto", "--no-post"]) == 0
+    rec = _record()
+    assert rec["step_requests"] == first and set(rec["retry_step_requests"]) == set(rec["retry_step_seconds"])

@@ -96,3 +96,14 @@ def test_prune_keeps_listed_fields_and_takes_each_rows_status_spec():
     assert firstpaint.prune({"d.com": {"x": 1, "y": 2}}, {"*": {"x": 1}}) == {"d.com": {"x": 1}}
     assert firstpaint.merge({"[]by": "status", "[]": {"a": 1}}, {"[]by": "status", "[]": {"b": 1}}) == \
         {"[]by": "status", "[]": {"a": 1, "b": 1}}
+
+
+def test_a_more_json_of_another_build_is_never_mixed_in(home):  # noqa: F811
+    """v21 review: a deploy between the two downloads leaves data.json of one build and more.json of the next."""
+    data_json = _build(home)
+    p = data_json.parent / "more.json"
+    more = json.loads(p.read_text(encoding="utf-8"))
+    more["generated"] = "2099-01-01T00:00:00Z"
+    p.write_text(json.dumps(more), encoding="utf-8")
+    out = _render(data_json, NOW, "today", "actions")
+    assert "is from another build" in out["views"]["actions"]["main"] and "reload the page" in out["views"]["actions"]["main"]

@@ -27,3 +27,16 @@ def test_an_owner_row_has_no_engine_attempt():
     row = dict(ROW, next_attempt="2026-12-01")
     execution.apply_row(row, f)
     assert "next_attempt" not in row
+
+
+def test_a_partial_prepare_is_tried_again_the_next_day_and_failed_or_skipped_at_expiry():
+    """v21 review: next_attempt follows execute.plan_rows: a prepare that covered 3 of 8 URLs runs again the next day;
+    a failed or skipped result is current until it expires, also once the row went back to the owner."""
+    docs = {"7": {"handler": "validate.refetch", "day": "2026-12-19", "status": "partial", "summary": "3 of 8",
+                  "covered": 3, "of": 8}}
+    f = execution.classify(dict(ROW, execution_since="2026-12-19"), SX, "owner", "", docs, {})
+    assert f["next_attempt"] == "2026-12-20"
+    for st in ("failed", "skipped"):
+        docs = {"7": {"handler": "validate.refetch", "day": "2026-12-15", "status": st, "summary": "x"}}
+        f = execution.classify(dict(ROW, execution_since="2026-12-01"), SX, "owner", "", docs, {})
+        assert f["execution"] == execution.HUMAN and f["next_attempt"] == "2026-12-22", st

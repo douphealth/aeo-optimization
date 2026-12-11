@@ -246,6 +246,21 @@ def _fix_state(domain: str, kind: str, urls: list[str], cache: dict) -> str:
     return "approved"
 
 
+def next_attempt(rec: dict | None, day: date) -> str:
+    """When execute's plan_rows runs the row's handler again (v21, C30.I): today without a current result; the day
+    after the result for a prepare that covered fewer URLs than the row has (modules/execute._uncovered, v19 C28.D);
+    else the day the result expires (RESULT_TTL_DAYS). A failed or skipped result is current too: it waits for expiry."""
+    if not rec or not rec.get("day"):
+        return str(day)
+    try:
+        made = date.fromisoformat(str(rec["day"])[:10])
+    except ValueError:
+        return str(day)
+    if isinstance(rec.get("of"), int) and int(rec.get("covered") or 0) < rec["of"]:
+        return str(max(day, made + timedelta(days=1)))
+    return str(made + timedelta(days=RESULT_TTL_DAYS))
+
+
 def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: dict | None = None) -> dict:
     """The C26.A fields for one open row (module docstring), and the `executor` / `route` they imply. `sx`:
     priority.SiteData (domain, day). Reads data/execution only. Never changes the row's words."""
@@ -274,6 +289,8 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
             # the engine did its part: the decision is the owner's, with the findings (or the row closed on evidence)
             out.update(execution=HUMAN, state="proposed", prepared=str(rec.get("prepared") or ""),
                        why=f"engine {handler} {rec.get('day')}: {str(rec.get('summary') or '')[:300]}")
+            if st == "partial":       # v21 review: the engine still runs it again (the rest of the URLs, or at expiry)
+                out["next_attempt"] = next_attempt(rec, day)
         elif clock and clock < cut and st in ("", "skipped"):
             if st == "skipped":
                 # skipped (walled pages, C25.7; nothing listed; no status): the engine cannot finish it
@@ -284,20 +301,14 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
                        f"{clock}: the owner's again")
             else:
                 why = f"the engine's {handler} has produced no result since {since}: the owner's again"
-            out.update(execution=HUMAN, state="proposed", why=why)
+            out.update(execution=HUMAN, state="proposed", why=why, next_attempt=next_attempt(rec, day))
         elif st == "failed" and clock and clock < cut:
-            out.update(execution=HUMAN, state="failed",
+            out.update(execution=HUMAN, state="failed", next_attempt=next_attempt(rec, day),
                        why=f"the engine's {handler} failed ({str(rec.get('summary') or '')[:160]}): the owner's again")
         else:
             out.update(state="proposed", why=f"the engine runs {handler} ({MODES[cls]}, read-only) before anyone decides")
-            # v21 (C30.I): when the engine looks again: today's run without a current result, else the day it expires
-            nxt = str(day)
-            if rec and rec.get("day"):
-                try:
-                    nxt = str(date.fromisoformat(str(rec["day"])[:10]) + timedelta(days=RESULT_TTL_DAYS))
-                except ValueError:
-                    pass
-            out["next_attempt"] = nxt
+            # v21 (C30.I): when the engine looks again (next_attempt)
+            out["next_attempt"] = next_attempt(rec, day)
     elif cls == AUTO_EXECUTE:
         from .routing import kind_of
         urls, _ = row_urls(r, sx.site)

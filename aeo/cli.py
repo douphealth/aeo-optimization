@@ -536,7 +536,7 @@ def main(argv: list[str] | None = None) -> int:
         notify.disable()
     ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
     cmd = args.command
-    if cmd in WRITES or cmd in ("coord", "pull"):
+    if cmd in WRITES or cmd in ("coord", "pull", "impact"):   # impact: what-works judges only with the siblings read
         # one Coord per run: submits, inspections and edits check the sibling engines' claims and record their own
         coord.current(today=day, log=ctx.log, repo=getattr(cfg, "repository", "") or coord.THIS_REPO)
 
@@ -776,6 +776,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
     if resume is not None:
         summary["resumed_from"] = resume.get("resumed_from", "record")
         summary["step_seconds"] = dict(resume.get("step_seconds") or {})   # the earlier attempt's wall times stay
+        summary["step_requests"] = dict(resume.get("step_requests") or {})  # and its request counts (v21 review)
         summary["retried"] = []
     if attempt:
         summary["attempt"] = attempt
