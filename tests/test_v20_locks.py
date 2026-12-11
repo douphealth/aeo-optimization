@@ -277,3 +277,24 @@ def test_ace_and_this_engine_see_each_other(tmp_path):
     assert b.ok and b.token == 3
     assert "locked by aeo" in theirs.acquire(URL, ["content"]).detail
     assert theirs.check(a) is False and ours.check(b) is True
+
+
+def test_an_approved_refresh_waits_when_the_save_meets_a_conflict(tmp_path, monkeypatch):
+    """v20 (C29.A): a refresh whose save is refused (post changed since the read, or another engine's lock) stays
+    approved and waits for the next run; the rest of the site's refreshes still run."""
+    from aeo import store as st
+    from aeo.modules import refresh as R
+    from aeo.wp import LockRefused
+    from tests.test_content_2026 import GUTENBERG, SITE, URL, WP, _approved, _publishing, ctx
+    monkeypatch.setattr(st, "ROOT", tmp_path)
+
+    class Held(WP):
+        def save(self, kind, pid, content, keep_modified=False):
+            raise LockRefused(f"{URL} is held by index-engine (content): nothing saved")
+    wp = Held({3426: (URL, GUTENBERG)})
+    _publishing(monkeypatch, wp)
+    _approved(URL, 3426)
+    out = R.run(ctx(), SITE, apply=True)
+    r = R.load("plantastichaven.com")[0]
+    assert out["published"] == 0 and out["paced"] == 1
+    assert r["status"] == "approved" and "held by index-engine" in r["paced"]["reason"]

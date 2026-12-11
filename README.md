@@ -8,6 +8,25 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v20: 2026-12-11
+
+- **One write lock across engines:** every WordPress mutation (post saves, SEO fields, robots, redirects, status
+  changes) takes the page's lock in amazon-optimization's `ace/locks.py` protocol, as index-engine does, checks the
+  fencing token right before the request and refuses a save when the post changed since the copy being edited.
+  Inert until the owner adds the `AEO_LOCKS_URL` and `AEO_LOCKS_TOKEN` secrets; mode `observe` until the repository
+  variable `AEO_SHARED_LOCKS` says `enforce` (C29.A).
+- **Ownership:** `contracts/ownership.yaml` names who does what. Routine URL Inspection, Bing and IndexNow submissions
+  go to the Index Engine while its public claims are fresh; an engine whose quota spend is unknown is held back as 100
+  calls; calls are reserved before they are made, failures included (C29.B). Prune and consolidate never take a page the
+  Index Engine is recovering or one with affiliate value (C29.C).
+- **Write journal:** `data/journal/` records each write before and after the request; a failed push keeps it in the
+  Actions cache for the next run, and each write kind checks the live post so a lost record never writes twice (C29.D).
+- **Honest autonomy figures:** the conditional rate is labelled and shown with its attribution coverage and the whole
+  funnel; every close now records the module and evidence that closed it (C29.E).
+- **Optional own-key AI endpoint** (off; the repository stays `ai: {provider: none}`), with an SSRF guard, a monthly
+  budget and `python -m aeo ai-test` (C29.F). AI figures are kept in separate categories; llms.txt, AI markup and
+  chunking are never shown as Google levers (C29.G).
+
 ## Engine v19: 2026-12-11
 
 - **Verification:** a re-check that lands on another page (a redirect) is never judged live and names the redirect; older
@@ -607,6 +626,7 @@ python -m aeo panel --approve 1,3         # or all | skip
 python -m aeo fix [--apply]               # dry run without --apply
 python -m aeo prune [--apply]             # pages with no traffic on sites under 50% indexed (auto_fix prune_noindex)
 python -m aeo unprune <url> --site gearuptogrow.com  # put a pruned page's robots field back
+python -m aeo ai-test                                # what the AI setting allows; with ai.provider custom, one tiny call
 python -m aeo consolidate [--apply]       # merge thin, overlapping posts into the strongest one (auto_fix consolidate)
 python -m aeo unmerge <old url> --site gearuptogrow.com  # undo one merge
 python -m aeo refresh [--apply] [--draft]  # check open refreshes; publish approved ones; draft new ones

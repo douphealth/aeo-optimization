@@ -70,7 +70,7 @@ from .. import coord, evidence, store
 from ..config import Site, norm_url
 from ..http import BROWSER, fetch, fetch_as, is_challenge
 from ..page import AFFILIATE_HOST, AFFILIATE_PATH, parse
-from ..wp import NoAccess, WordPress, auth_for
+from ..wp import NoAccess, WordPress, WriteConflict, auth_for
 from . import Ctx
 from .fixer import BLOCK, OPAQUE, SHORTCODE, busted, mask
 
@@ -1973,6 +1973,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                     res = publish(ctx, site, rec, wp, allowed)
                 except NoAccess as exc:
                     res = {"status": "failed", "detail": f"WordPress refused: {exc}"}
+                except WriteConflict as exc:
+                    # v20 (C29.A): the post changed between the read and the save, or another engine holds the page's
+                    # shared lock: nothing was saved; the approved refresh waits for the next run (re-read then)
+                    rec["paced"] = {"date": str(ctx.day), "reason": f"not saved: {str(exc)[:160]}"}
+                    _bump(out, "paced")
+                    save(site.domain, items)
+                    ctx.log(f"[{site.domain}] refresh {rec['id']} waits: {str(exc)[:160]}")
+                    continue
                 rec["result"] = {"date": str(ctx.day), **res}
                 rec["status"] = {"live": "published", "saved": "published", "unverified": "published"}.get(res["status"], res["status"])
                 rec.pop("paced", None)
