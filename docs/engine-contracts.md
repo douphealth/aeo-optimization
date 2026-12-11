@@ -1913,6 +1913,9 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   ahead of the runner-up), else `none` with the reason. A 200 page held out by the site itself (noindex, robots,
   outside the sitemap) gets `owner_check`. Every proposal is `applied: false`, one owner decision per URL; the engine
   has no write path for it and adds no owner row.
+- Only a status the engine fetched itself (`status_source` live or crawl) is current (review 2026-12-12). A Bing
+  last-crawl code (or an inspection's) never skips a URL as a redirect, never counts in `http_404` and never earns a
+  301: the row gets `proposal: recheck` (triage's live check decides first); `counts.rechecks` counts them.
 - Measured 2026-12-12 on the 12-11 data: gearuptofit.com 668 URLs (top: /fitness/10-health-benefits-of-wearing-a-
   fitness-tracker/, 1,728 Bing clicks, Google "Crawled - currently not indexed"), affiliatemarketingforsuccess.com 134.
   None of the 100 / 82 URLs answering 404 has any recorded value, so no 301 is proposed today.
@@ -1921,11 +1924,20 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
 - The "sent" line is written with `required=True`: when it cannot be stored (disk or IO error) `journal.JournalError`
   is raised and the request is never sent. Outcome lines still never raise (a missing outcome reads as unfinished).
 - Every line carries `op_id`: sha1 of op, domain, kind, post id and what the write sets (the new content's hash, the
-  status, the fields), the same in every run and retry; `req` stays the per-attempt id.
-- A read timeout or dropped connection after the request (`wp.ambiguous`; a connect timeout or an HTTP error status is
-  not ambiguous) is never retried blind: a body save re-reads the post (`reconcile`) and journals `done` with
-  `reconciled: true` when it holds the new content (the save returns it), `failed` when it still holds the copy
-  before, else `unknown`. Other writes journal `unknown`, which `journal.unfinished` keeps (may have landed).
+  status, the fields, and `what`: the values a meta write sets, hashed only, so noindex and its unprune, or two
+  descriptions, differ), the same in every run and retry; `req` stays the per-attempt id.
+- `demand.create_draft` writes its "sent" line with `required=True` and an op id (brief key + title hash); a lost or
+  ambiguous answer is `unanswered` and holds the week (`draft_one`); only a non-ambiguous HTTP error answer is `failed`.
+- Ambiguous (`wp.ambiguous`, review 2026-12-12): a read timeout, a dropped connection, a body cut off
+  (ChunkedEncodingError), a proxy or CDN status 502/504/520/524, or an answer that could not be read (ValueError,
+  KeyError, TypeError raised while reading a response: a body that is not JSON, content.raw missing). A connect
+  timeout or any other HTTP error status is WordPress's own answer (`failed`). An ambiguous write is never retried
+  blind: a body save re-reads the post (`reconcile`) and journals `done` with `reconciled: true` when it holds the new
+  content (the save returns it), else `unknown` (a copy still without the change is no proof the save will not land a
+  moment later). Other writes journal `unknown`. `journal.unfinished` keeps `unknown` lines (may have landed).
+- A restore (a later write to a post the engine wrote in this run, an owner undo, or the engine undoing its own merge:
+  `consolidate._undo` runs under `sharedlocks.restoring()`) whose "sent" line cannot be stored goes ahead with a printed
+  warning; any other write stops (JournalError).
 - Before/after content hashes were already on the save's lines (`rev_before`, `rev_after`, C29.D).
 
 ### C30.C Shared-lock enforce readiness (`sharedlocks.readiness`, `doctor`)
@@ -1934,14 +1946,16 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   configured (`AEO_LOCKS_URL`, and `AEO_LOCKS_TOKEN` for `github://`), at least 20 writes that took a lock token, and no
   observe note that enforce would have refused for a reason other than another engine's lock ("locked by ..." is a
   conflict enforce is for; unreachable, unknown address, lost token or compare-and-swap would block the engine's own
-  writes). A report only: nothing in code sets `AEO_SHARED_LOCKS`.
+  writes). A lock this engine itself left behind ("locked by aeo ...": a release that failed) counts as blocking, and
+  under enforce each "refused" / "deferred" journal line counts (review 2026-12-12). A report only: nothing in code
+  sets `AEO_SHARED_LOCKS`.
 - URL identity: `sharedlocks.norm_url` equals `config.norm_url` (ACE's join key) and `ownership` uses `config.norm_url`;
   `exact_key` stays the key where http/www variants must stay apart. No URL in data/ differs only in percent-escape
   case (checked 2026-12-12), so the key is not changed (a change would break the interlock with ACE's Locker).
 
 ### C30.D Revenue (`searchdata.pull_ga4_revenue`, `revenue.split`)
-- The channel report also asks for GA4 `keyEvents` (optional: a 400 drops it with the ad-impressions metric); each
-  channel carries `key_events`, null when not pulled.
+- The channel report also asks for GA4 `keyEvents` (optional: a 400 drops one optional metric at a time, ad
+  impressions first, then key events, then both); each channel carries `key_events`, null when not pulled.
 - Each revenue record has `split`: `actual` (GA4 organic revenue, sessions, key events; null unless measured),
   `estimate` (only the owner's `value_per_visit`), `attribution_confidence` (medium when measured with nothing
   excluded, low when a lower bound, null when not measured; GA4 credits the session's default channel group) and
@@ -1954,12 +1968,19 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
 - `python -m aeo secret-scan [--range A..B]` (also `python -m aeo.privacy`, standard library only): credential
   shapes (private keys, service-account keys, Google/GitHub/AWS/Slack/Stripe/Anthropic/OpenAI keys, bearer headers,
   logins in URLs, WordPress application passwords, long assigned secret values) in tracked files or the lines a range
-  added. A secret's NAME is never a finding; documented placeholders and one-line stub keys are not; a line may carry
+  added. Review 2026-12-12: a name is matched after any non-alphanumeric (BING_API_KEY=, AEO_LOCKS_TOKEN:,
+  "client_secret":); an unquoted value counts from 24 characters with letters, digits and 10+ distinct characters;
+  a WordPress application password after a password or WP_AUTH name counts with or without its spaces; a line over
+  20,000 characters is judged in a 400-character window around each match, never skipped. 0 findings over the
+  tracked tree (measured 2026-12-12). The range scan reads "+++ " as a file header only before a file's first hunk,
+  and a start commit the clone lacks (a force-push) scans nothing there: the tree scan covers it. A secret's NAME is never a finding; documented placeholders and one-line stub keys are not; a line may carry
   `secret-scan: allow`, and a known fake already in history is listed by fingerprint in `.secret-scan-allow` (a real
   credential is revoked and rotated, never listed). Printed masked with its fingerprint; exit 1 on a finding. Runs in the tests (every tracked file) and on every push
   (`secret-scan.yml`: the pushed range and the tree; no install).
 - `python -m aeo retention [--days 90]`: dry run of a backups/ policy (keep young, newest per post and fix, and any
-  file a data/ record names). 2026-12-12: 539 files, 15.1 MB, 0 would go (the oldest is 2026-11-30).
+  file a data/ record names; a record may name the .html or .html.gz form). Names with .html.gz and fix names holding
+  "-" or "+" are read (review 2026-12-12: before, 180 .html.gz files went unparsed). 2026-12-12: 539 files, 15.1 MB,
+  0 unparsed; 0 would go at 30 or 90 days, 4 (264,165 bytes) at 7 days.
 - `python -m aeo privacy-plan`: tracked data/backups/control/reports/master bytes by class and the steps to move the
   private classes to a private store through `AEO_HOME`. A plan; nothing is moved.
 - `/api/detail` and `functions/private/` under hostile requests (`tests/functions_detail.test.mjs`): signed out, wrong
@@ -1983,21 +2004,29 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   line (never part of a row); outside a render after boot it stops with "Still loading the rest of the data" instead
   of acting on part of a row; menu counts computed from part of the data are not shown. A stale spec is never wrong,
   only slower. Regenerate the spec after changing what the today view or the menu reads.
-- Measured on the 2026-12-11 data: data.json 1,543,167 -> 296,935 bytes (-80.8%; gzip 194,821 -> 46,148, -76.3%);
-  more.json 1,459,799. All 25 views (24 menu views and a site view) draw the same text as the 9b3e581 build once
+- Measured on the 2026-12-11 data: data.json 1,543,167 -> 307,720 bytes (-80.1%; gzip -9 192,260 -> 45,892, -76.1%);
+  more.json 1,459,579. All 25 views (24 menu views and a site view) draw the same text as the 9b3e581 build once
   more.json is in; the today view and the menu counts draw the same from data.json alone. A direct link to a site
-  view shows the loading line until more.json arrives.
+  view shows the loading line until more.json arrives. A lazy file (more.json, pages.json, index.json) whose
+  `generated` differs from data.json's (a deploy between the downloads) is never mixed in: the view shows "from
+  another build ... reload the page" with "Try again".
 
 ### C30.G Request counts (`http.count_requests`, run records `step_requests`)
 - Every request sent through `requests` is counted per host; each step records `{"total", "by_host"}` beside its
-  seconds (`step_requests`, `retry_step_requests`). urllib calls are not counted. No run with counts exists yet, so
+  seconds (`step_requests`, `retry_step_requests`; a resumed run keeps the first attempt's `step_requests` like its
+  `step_seconds`). urllib calls are not counted. No run with counts exists yet, so
   conditional GETs and corpus-fetch dedupe are not built (no measurement shows the need).
 
 ### C30.H Learning (`impact.kind_units`)
 - A sibling engine's save (`impact.sibling_edits`) is a change in "what works": a unit on that page within the span is
   mixed and the page is never a control. Windows stay 14 days (early, index) and 28 days; no 56-day window is built.
+- `impact.sibling_edits` is `"unknown"` when coordination is not running or cannot be read (never `{}`): what-works
+  then judges no kind ("not judged"); per-change confounders use what is known. `python -m aeo impact` starts
+  coordination like the autopilot.
 
 ### C30.I Action lifecycle (`execution.classify`)
-- An engine-run research/prepare/validate row carries `next_attempt`: today when it has no current result, else the day
-  its result expires (RESULT_TTL_DAYS). Owner rows carry none. Stalled handlers already go back to the owner
+- An engine-run research/prepare/validate row carries `next_attempt` (`execution.next_attempt`, as
+  `execute.plan_rows` decides): today when it has no current result; the day after a prepare that covered fewer URLs
+  than the row has; else the day its result expires (RESULT_TTL_DAYS). A partial result, and a failed or skipped one
+  that sent the row back to the owner, keep it (the engine still runs them); a done row and other owner rows carry none. Stalled handlers already go back to the owner
   (STALL_DAYS, C26) and fix rows whose gates pass nothing become watch rows (`routing.gate_watch`).

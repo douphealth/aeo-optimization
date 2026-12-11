@@ -235,9 +235,12 @@ line), `revenue.split`, `site.DEFER` with `more.json` and `aeo/firstpaint.py` (f
   the endpoint checked by `llm.validate_endpoint` before every request (C29.F). The repository stays `none`.
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
-- The journal's "sent" line is required (C30.B): a write whose record cannot be stored is not sent; a lost answer is
-  settled by re-reading the post, never by sending again. Enforce readiness is a report: never set `AEO_SHARED_LOCKS`
-  from code. Recovery proposals (C30.A) are never applied by the engine. A credential value never goes into a tracked
+- The journal's "sent" line is required (C30.B), the demand draft's too: a write whose record cannot be stored is not
+  sent (only a restore of the engine's own change or an owner undo goes ahead, with a warning); a lost or ambiguous
+  answer (`wp.ambiguous`: timeouts, dropped or cut-off bodies, 502/504/520/524, an unreadable 2xx) is settled by
+  re-reading the post, never by sending again, and is "unknown" unless the re-read shows the change. Enforce readiness
+  is a report: never set `AEO_SHARED_LOCKS` from code. Recovery proposals (C30.A) are never applied by the engine and
+  never come from a Bing last-crawl status (a re-check first). A credential value never goes into a tracked
   file (`aeo secret-scan` runs in the tests and on every push); a secret's name is fine.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
