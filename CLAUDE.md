@@ -67,6 +67,9 @@ Engine v20 (C29): `aeo/sharedlocks.py` (the portfolio's shared write lock, ACE's
 mutation in `aeo/wp.py` goes through `WordPress._write`), `aeo/journal.py` (write journal, kept on a failed push),
 `aeo/ownership.py` with `contracts/ownership.yaml` (who owns which work; URLs the Index Engine claimed are skipped one
 by one, never a site-wide hand-off; prune/consolidate protections), `llm.validate_endpoint` and `aeo ai-test` (optional own-key endpoint, off).
+Engine v21 (C30): `aeo/recovery.py` (per-URL indexation recovery cohort, report and proposals only), `aeo/privacy.py`
+(`aeo secret-scan`, `retention`, `privacy-plan`; read-only), `sharedlocks.readiness` (doctor's enforce-readiness
+line), `revenue.split`, `site.DEFER` with `more.json`, `http.count_requests` (`step_requests` in run records).
 
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
@@ -230,6 +233,10 @@ by one, never a site-wide hand-off; prune/consolidate protections), `llm.validat
   the endpoint checked by `llm.validate_endpoint` before every request (C29.F). The repository stays `none`.
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
+- The journal's "sent" line is required (C30.B): a write whose record cannot be stored is not sent; a lost answer is
+  settled by re-reading the post, never by sending again. Enforce readiness is a report: never set `AEO_SHARED_LOCKS`
+  from code. Recovery proposals (C30.A) are never applied by the engine. A credential value never goes into a tracked
+  file (`aeo secret-scan` runs in the tests and on every push); a secret's name is fine.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 
