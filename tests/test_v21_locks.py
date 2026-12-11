@@ -53,6 +53,7 @@ def test_doctor_reports_readiness_and_never_turns_enforce_on(monkeypatch, tmp_pa
     monkeypatch.setenv("AEO_LOCKS_URL", (tmp_path / "locks").as_uri())
     lines = []
     cfg = config.load(store.path("sites.yaml"))
+    monkeypatch.setattr(store, "ROOT", tmp_path)                  # doctor writes connections.json: never the repo's
     doctor.run(cfg, cfg.select(["gearuptofit.com"]), date(2026, 12, 12), log=lines.append)
     assert any(l.startswith("doctor: Shared write lock: observe; enforce ready (report only)") for l in lines), lines
     assert os.environ["AEO_SHARED_LOCKS"] == "observe" and sl.mode() == "observe"

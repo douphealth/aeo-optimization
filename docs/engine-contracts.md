@@ -1894,3 +1894,99 @@ The newest morning record (2026-12-11, a v18 run; no v19 or v20 run exists yet) 
 Tier A on affiliatemarketingforsuccess.com read 51 posts in 277 s with no write. That run wrote the C25.4 no-claims
 memory for 41 of them (first entries for the site), so unchanged posts are not read again. No defect is measured
 beyond that; nothing was changed.
+
+## C30 Engine v21: recovery cohort, fail-closed journal, lock readiness, revenue split, privacy tools (2026-12-12)
+
+Built against the owner's "final production completion" list; each item was checked against v20 first and only real
+gaps were built. No AI call, no new dependency, no write to a live site or third party.
+
+### C30.A Indexation recovery cohort (`aeo/recovery.py`, called by `indexation.run` under 50% indexed)
+- `data/recovery/<domain>.json`: every unindexed, non-redirect URL with any recorded value, ranked by a stated
+  heuristic (`rank_basis`: 10 x Google 16-month and Bing clicks + GA4 90-day sessions + 0.1 x impressions + 25 x
+  inbound links from `bing_links.csv` + 5 x GA4 affiliate clicks + 50 when ACE's evidence marks it commercial). A
+  missing source is listed in `missing` and its field is null, never 0. Up to 300 rows; `counts` covers all.
+- Per URL `diagnosis`: HTTP status and its source, noindex, robots, canonical, sitemap membership (indexation pages),
+  URL Inspection verdict, coverage, Google canonical, inspected and last crawl. `observed` holds facts only;
+  `hypotheses` each end "(not proven)". Nothing calls a page or site penalized.
+- A 404/410 with value gets `proposal`: `redirect_301` to the live indexable page whose title, headings (corpus cache
+  when present) and address share the most terms with the old address and its queries (Jaccard >= 0.25 and 0.05
+  ahead of the runner-up), else `none` with the reason. A 200 page held out by the site itself (noindex, robots,
+  outside the sitemap) gets `owner_check`. Every proposal is `applied: false`, one owner decision per URL; the engine
+  has no write path for it and adds no owner row.
+- Measured 2026-12-12 on the 12-11 data: gearuptofit.com 668 URLs (top: /fitness/10-health-benefits-of-wearing-a-
+  fitness-tracker/, 1,728 Bing clicks, Google "Crawled - currently not indexed"), affiliatemarketingforsuccess.com 134.
+  None of the 100 / 82 URLs answering 404 has any recorded value, so no 301 is proposed today.
+
+### C30.B Write journal: fail closed, op ids, lost answers (`aeo/journal.py`, `WordPress._write`)
+- The "sent" line is written with `required=True`: when it cannot be stored (disk or IO error) `journal.JournalError`
+  is raised and the request is never sent. Outcome lines still never raise (a missing outcome reads as unfinished).
+- Every line carries `op_id`: sha1 of op, domain, kind, post id and what the write sets (the new content's hash, the
+  status, the fields), the same in every run and retry; `req` stays the per-attempt id.
+- A read timeout or dropped connection after the request (`wp.ambiguous`; a connect timeout or an HTTP error status is
+  not ambiguous) is never retried blind: a body save re-reads the post (`reconcile`) and journals `done` with
+  `reconciled: true` when it holds the new content (the save returns it), `failed` when it still holds the copy
+  before, else `unknown`. Other writes journal `unknown`, which `journal.unfinished` keeps (may have landed).
+- Before/after content hashes were already on the save's lines (`rev_before`, `rev_after`, C29.D).
+
+### C30.C Shared-lock enforce readiness (`sharedlocks.readiness`, `doctor`)
+- Each guard keeps what it logged (`notes`); the journal's "sent" line carries them as `lock_notes`.
+- `doctor` writes `connections.json` `shared_locks` and logs one line from the last 14 days of the journal: the store
+  configured (`AEO_LOCKS_URL`, and `AEO_LOCKS_TOKEN` for `github://`), at least 20 writes that took a lock token, and no
+  observe note that enforce would have refused for a reason other than another engine's lock ("locked by ..." is a
+  conflict enforce is for; unreachable, unknown address, lost token or compare-and-swap would block the engine's own
+  writes). A report only: nothing in code sets `AEO_SHARED_LOCKS`.
+- URL identity: `sharedlocks.norm_url` equals `config.norm_url` (ACE's join key) and `ownership` uses `config.norm_url`;
+  `exact_key` stays the key where http/www variants must stay apart. No URL in data/ differs only in percent-escape
+  case (checked 2026-12-12), so the key is not changed (a change would break the interlock with ACE's Locker).
+
+### C30.D Revenue (`searchdata.pull_ga4_revenue`, `revenue.split`)
+- The channel report also asks for GA4 `keyEvents` (optional: a 400 drops it with the ad-impressions metric); each
+  channel carries `key_events`, null when not pulled.
+- Each revenue record has `split`: `actual` (GA4 organic revenue, sessions, key events; null unless measured),
+  `estimate` (only the owner's `value_per_visit`), `attribution_confidence` (medium when measured with nothing
+  excluded, low when a lower bound, null when not measured; GA4 credits the session's default channel group) and
+  `missing` (each source the figure cannot see). Blocked: direct sales (no Stripe secret, e.g. a restricted
+  `STRIPE_API_KEY`), affiliate commissions (no network reporting secret or earnings export).
+- Ranking: `plan.py` already ranks gaps by value x confidence / effort (C9); the owner queue ranks by P-tier, then
+  value x confidence (`priority.sort_key`). Unchanged.
+
+### C30.E Privacy tools (`aeo/privacy.py`, `.github/workflows/secret-scan.yml`)
+- `python -m aeo secret-scan [--range A..B]` (also `python -m aeo.privacy`, standard library only): credential
+  shapes (private keys, service-account keys, Google/GitHub/AWS/Slack/Stripe/Anthropic/OpenAI keys, bearer headers,
+  logins in URLs, WordPress application passwords, long assigned secret values) in tracked files or the lines a range
+  added. A secret's NAME is never a finding; documented placeholders and one-line stub keys are not; a line may carry
+  `secret-scan: allow`. Printed masked; exit 1 on a finding. Runs in the tests (every tracked file) and on every push
+  (`secret-scan.yml`: the pushed range and the tree; no install).
+- `python -m aeo retention [--days 90]`: dry run of a backups/ policy (keep young, newest per post and fix, and any
+  file a data/ record names). 2026-12-12: 539 files, 15.1 MB, 0 would go (the oldest is 2026-11-30).
+- `python -m aeo privacy-plan`: tracked data/backups/control/reports/master bytes by class and the steps to move the
+  private classes to a private store through `AEO_HOME`. A plan; nothing is moved.
+- `/api/detail` and `functions/private/` under hostile requests (`tests/functions_detail.test.mjs`): signed out, wrong
+  audience, expired, no expiry, wrong issuer, foreign signature, unconfigured Access (a preview deployment without the
+  variables), traversal and percent-encoded names, other methods and sub-paths, another host when `DASHBOARD_HOST` is
+  set: all refused and no asset read. Pages runs the same Functions on preview deployments (Cloudflare's documented
+  behavior, not checked live), so `/private/*` answers 404 there too and `/api/detail` needs the same Access token.
+
+### C30.F Dashboard payload (`site.DEFER`, `more.json`, `app.js` `deferKeys`)
+- Keys that neither the first view (today) nor the menu counts read (measured with the dashboard harness) are written
+  to `more.json` (private build: `private/more.json`, served by `/api/detail`); `data.json` `lazy.more.keys` names them.
+  Until it arrives each reads as empty and starts its download; a view that read one shows "Loading more.json" instead
+  of its empty stand-in and is drawn again when it is in. The app fetches it right after the first paint.
+- Measured on the 2026-12-11 data: data.json 1,543,167 -> 957,128 bytes (gzip 192,260 -> 135,389); more.json 586,314.
+  All 24 views draw the same text. The 80% target is not met: the today view itself reads 942 KB (actions 402 KB,
+  prepared_items 120 KB, outcomes 92 KB, intel 86 KB, refreshes 75 KB); a smaller first file needs a today-only slice
+  of those keys.
+
+### C30.G Request counts (`http.count_requests`, run records `step_requests`)
+- Every request sent through `requests` is counted per host; each step records `{"total", "by_host"}` beside its
+  seconds (`step_requests`, `retry_step_requests`). urllib calls are not counted. No run with counts exists yet, so
+  conditional GETs and corpus-fetch dedupe are not built (no measurement shows the need).
+
+### C30.H Learning (`impact.kind_units`)
+- A sibling engine's save (`impact.sibling_edits`) is a change in "what works": a unit on that page within the span is
+  mixed and the page is never a control. Windows stay 14 days (early, index) and 28 days; no 56-day window is built.
+
+### C30.I Action lifecycle (`execution.classify`)
+- An engine-run research/prepare/validate row carries `next_attempt`: today when it has no current result, else the day
+  its result expires (RESULT_TTL_DAYS). Owner rows carry none. Stalled handlers already go back to the owner
+  (STALL_DAYS, C26) and fix rows whose gates pass nothing become watch rows (`routing.gate_watch`).
