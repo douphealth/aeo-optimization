@@ -115,6 +115,8 @@ jobs:
     permissions:
       contents: write
       issues: write
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -145,8 +147,8 @@ jobs:
       REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
       REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
       # v20 (C29.A): the portfolio's shared write lock (amazon-optimization ace/locks.py protocol). Nothing is locked
-      # until the owner adds both secrets: AEO_LOCKS_URL (github://douphealth/amazon-optimization@locks, the store ACE
-      # uses) and AEO_LOCKS_TOKEN (a fine-grained token that may write that branch's contents). Mode stays "observe"
+      # until the owner adds both secrets: AEO_LOCKS_URL (github://douphealth/amazon-optimization@ace-locks, the store
+      # ACE's workflows use) and AEO_LOCKS_TOKEN (a fine-grained token that may write that branch's contents). Mode stays "observe"
       # (lock, log, never block) until the owner sets the repository variable AEO_SHARED_LOCKS to "enforce".
       AEO_LOCKS_URL: ${{ secrets.AEO_LOCKS_URL }}
       AEO_LOCKS_TOKEN: ${{ secrets.AEO_LOCKS_TOKEN }}
@@ -188,6 +190,7 @@ jobs:
           key: aeo-journal-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: aeo-journal-
       - name: Put the restored journal back
+        id: journal
         run: |
           [ -d .aeo-journal/journal ] || exit 0
           mkdir -p data/journal
@@ -198,8 +201,9 @@ jobs:
             b=$(basename "$f")
             if [ "${b:0:10}" \> "$since" ] && [ ! -e "data/journal/$b" ]; then cp "$f" "data/journal/$b"; n=$((n+1)); fi
           done
+          echo "restored=$n" >> "$GITHUB_OUTPUT"
           echo "write journal: $n file(s) of an earlier run whose push failed put back"
-          if [ -f .aeo-journal/unpushed.bundle ]; then echo "::warning::an earlier run's results were not pushed; its commit is in the Actions cache (.aeo-journal/unpushed.bundle) and its write journal is back in data/journal"; fi
+          if [ "$n" -gt 0 ]; then echo "::warning::an earlier run's results were not pushed; its write journal ($n file(s)) is back in data/journal and its commit is in .aeo-journal/unpushed.bundle"; fi
 
       # the step's own timeout, under the job's 120 minutes: a run that hits it fails this step only, so the always()
       # steps below still save the corpus cache and commit the run's checkpoint (data/runs/checkpoints/) and the
@@ -270,12 +274,40 @@ jobs:
             exit 1
           fi
 
+      # v20 review: once this run's push (which carries any journal put back above) succeeded, the kept journal has
+      # done its job: the unpushed commit, if one was kept, goes to a 30-day artifact, and the journal-cleanup job
+      # deletes the caches, so a later run never restores them again
+      - name: Keep the unpushed commit of an earlier run as an artifact
+        if: ${{ always() && steps.commit.outputs.pushed == 'yes' && hashFiles('.aeo-journal/unpushed.bundle') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: aeo-unpushed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .aeo-journal/unpushed.bundle
+          retention-days: 30
       - name: Keep the write journal when the push failed
         if: ${{ always() && steps.commit.outputs.pushed == 'no' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: .aeo-journal
           key: aeo-journal-${{ github.run_id }}-${{ github.run_attempt }}
+
+  # v20 review (C29.D): after a successful push the kept write journal (Actions cache aeo-journal-*) is deleted, in a
+  # job of its own so the run job's token never gets actions: write
+  journal-cleanup:
+    needs: [run]
+    if: ${{ always() && needs.run.outputs.pushed == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Delete the kept write journal
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh cache list --key aeo-journal- --limit 100 --json key -q '.[].key' |
+            while read -r k; do [ -n "$k" ] && gh cache delete "$k" || true; done
 
   # Keeps the engine's own clock (aeo-tick.yml) alive: every run, a yielded wake-up included, re-arms the next tick.
   # A tick already waiting is replaced (the tick's concurrency group), so this never creates a second chain.

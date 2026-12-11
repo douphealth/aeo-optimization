@@ -88,6 +88,7 @@ from urllib.parse import urljoin, urlsplit
 from .. import control, store
 from ..config import Site, exact_key, norm_url
 from ..sharedlocks import REDIRECT
+from ..sharedlocks import undo as _lock_undo
 from ..wp import mutate
 from . import Ctx, publish
 from . import prune
@@ -1455,7 +1456,7 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
         if not fail:
             rec["steps"].append("weak_status_sent")
             try:
-                got = wp.set_status("posts", wpost["id"], "draft")
+                got = wp.set_status("posts", wpost["id"], "draft", url=m["weak"])
             except Exception as exc:     # a save can commit and still fail: look before calling it an error
                 try:
                     got = (wp.post_state("posts", wpost["id"]) or {}).get("status") or type(exc).__name__
@@ -1591,7 +1592,8 @@ def _undo(wp, red: Redirects, rec: dict, day: date | None = None) -> dict:
         elif not keeper_ok:
             out["weak"] = "kept as a draft: the keeper still holds its words"
         else:
-            got = wp.set_status("posts", w["post_id"], before.get("status") or "publish", slug=before.get("slug"))
+            got = wp.set_status("posts", w["post_id"], before.get("status") or "publish", slug=before.get("slug"),
+                                url=before.get("link") or w.get("url"))     # the post's own address, never home/?p=
             back = wp.post_state("posts", w["post_id"]) or {}
             off = [x for x in ("status", "slug", "link") if before.get(x) and back.get(x) != before.get(x)]
             out["weak"] = "restored" if got == before.get("status") and not off else \
@@ -1853,6 +1855,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     return out
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def unmerge(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     """Undo one merge (owner-dispatched: `aeo unmerge <old url> --site D`): the weak post published again with its
     slug, the redirect removed, the moved sections taken out of the keeper."""

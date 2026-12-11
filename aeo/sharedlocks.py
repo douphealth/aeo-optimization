@@ -28,10 +28,24 @@ Configuration (nothing is locked until the owner sets a store; tests never set o
         observe: take and release the lock, log what enforce would have refused, never block a save.
         enforce: no lock, no save (another engine holds the page, or the store cannot be reached: fail closed).
 Read-only work never takes a lock and never stops for one.
+
+Restores (v20 review): the engine's rollback of its own write of this run (wp.WordPress tracks the posts it sent a
+write for) and every owner undo command (cli.UNDO_COMMANDS, `undo` below) are never stopped by a store that cannot be
+reached or is not configured: they go ahead with observe semantics (logged, journaled), because refusing them would
+leave the engine's own failed change on the live site. A page another engine holds is still refused, recorded
+("restore_blocked") and reported by the caller: a restore never overwrites another engine's work silently.
+
+Cost: against a github:// store one locked write is 5 API calls (read + write to acquire, read to check, read + write
+to release) and 2 commits on the lock branch. GitHub's secondary limits on content-creating requests (about 80 a
+minute, 500 an hour) could be hit by a large fixer run, so a run takes at most AEO_LOCKS_MAX_WRITES locked writes
+(default 120 against a github:// store, unlimited for file://): past it, enforce defers the write to the next run
+(sharedlocks.Deferred, never a refusal) and observe saves without taking the lock (logged). Restores are never capped.
 """
 from __future__ import annotations
 
 import base64
+import contextvars
+import functools
 import hashlib
 import json
 import os
@@ -51,6 +65,7 @@ STATUS = ("content", "links", "status")
 TTL_MINUTES = 30
 CAS_TRIES = 5
 MODES = ("off", "observe", "enforce")
+GITHUB_MAX_WRITES = 120        # locked writes per run against a github:// store (5 API calls, 2 commits each)
 EVENTS: list[dict] = []          # this process's lock events (observe refusals, enforce refusals), newest last
 _events_lock = threading.Lock()
 
@@ -165,12 +180,32 @@ class GitHubCAS:
         body = r.json()
         return json.loads(base64.b64decode(body["content"])), body["sha"]
 
+    def _missing_branch(self, r) -> bool:
+        try:
+            msg = str(r.json().get("message", ""))
+        except ValueError:
+            return False
+        return "branch" in msg.lower() and ("not found" in msg.lower() or "does not exist" in msg.lower())
+
+    def _create_branch(self) -> bool:
+        """Create the lock branch from the default branch's head (the first lock in a new store), as ACE does."""
+        repo = self.session.get(f"{self.API}/repos/{self.repo}", timeout=20)
+        repo.raise_for_status()
+        default = repo.json()["default_branch"]
+        head = self.session.get(f"{self.API}/repos/{self.repo}/git/ref/heads/{default}", timeout=20)
+        head.raise_for_status()
+        r = self.session.post(f"{self.API}/repos/{self.repo}/git/refs", timeout=20,
+                              json={"ref": f"refs/heads/{self.branch}", "sha": head.json()["object"]["sha"]})
+        return r.status_code in (201, 422)  # 422: another run created it meanwhile
+
     def write(self, key, record, version):
         payload = {"message": f"lock {record.get('url', key)} fence {record.get('fence')}", "branch": self.branch,
                    "content": base64.b64encode(json.dumps(record, sort_keys=True).encode()).decode()}
         if version:
             payload["sha"] = version
         r = self.session.put(self._url(key), json=payload, timeout=20)
+        if r.status_code in (404, 422) and not version and self._missing_branch(r) and self._create_branch():
+            r = self.session.put(self._url(key), json=payload, timeout=20)  # first lock ever: the branch now exists
         if r.status_code in (409, 422):
             return False
         r.raise_for_status()
@@ -316,22 +351,74 @@ class Refused(Exception):
     """enforce mode: no lock, so no save."""
 
 
+class Deferred(Refused):
+    """enforce mode past the run's locked-write cap: not saved now, tried again on the next run (not a refusal)."""
+
+
+_restore = contextvars.ContextVar("aeo_lock_restore", default=False)
+_count = {"writes": 0}
+_count_lock = threading.Lock()
+
+
+class restoring:
+    """with restoring(): ... the writes inside restore the engine's own change or carry out an owner undo command."""
+
+    def __enter__(self):
+        self._tok = _restore.set(True)
+        return self
+
+    def __exit__(self, *exc):
+        _restore.reset(self._tok)
+        return False
+
+
+def undo(fn):
+    """Decorator for the owner undo commands (cli.UNDO_COMMANDS): every write they make is a restore."""
+    @functools.wraps(fn)
+    def run(*a, **k):
+        with restoring():
+            return fn(*a, **k)
+    return run
+
+
+def max_writes() -> int:
+    """Locked writes a run may take (0: no cap). AEO_LOCKS_MAX_WRITES, else GITHUB_MAX_WRITES on a github:// store."""
+    raw = (os.environ.get("AEO_LOCKS_MAX_WRITES") or "").strip()
+    if raw.isdigit():
+        return int(raw)
+    return GITHUB_MAX_WRITES if settings()[0].startswith("github://") else 0
+
+
+def _unreachable(detail: str) -> bool:
+    return str(detail or "").startswith("lock store unreachable")
+
+
 class guard:
     """with guard(url, scopes, expect) as g: ...; g.check() right before the request. Raises Refused (enforce) on
     entry or check when the page is locked by another engine, the token is gone or the store cannot be reached; in
     observe mode only logs. Releases the lock on exit. Off, or no store and not enforce: does nothing."""
 
-    def __init__(self, url, scopes=CONTENT, expect=None, key=""):
+    def __init__(self, url, scopes=CONTENT, expect=None, key="", restore=False):
         self.url, self.scopes, self.expect, self.key = url or "", tuple(scopes), expect, key
         self.m = mode()
         self.lk = locker() if self.m != "off" else None
         self.lock = None
+        self.restore = bool(restore or _restore.get())
 
     @property
     def token(self) -> int:
         return self.lock.token if self.lock is not None and self.lock.ok else 0
 
+    def _proceed(self, why):
+        """A restore with no usable store: observe semantics (logged, never refused)."""
+        _note("restore", self.url, why)
+        log(f"[locks] restore of the engine's own write (or an owner undo) goes ahead without the lock: {self.url}: {why}")
+
     def _refuse(self, why):
+        if self.restore and self.m == "enforce":
+            _note("restore_blocked", self.url, why)
+            raise Refused(f"shared write lock: restore not made, {why}; nothing was saved (report it: the engine's "
+                          "own change may still be live)")
         if self.m == "enforce":
             _note("refused", self.url, why)
             raise Refused(f"shared write lock: {why}; nothing was saved")
@@ -344,21 +431,54 @@ class guard:
         if self.lk is None:
             if self.m == "enforce":
                 why = "enforce is on but no lock store is configured" if not settings()[0] else "the lock store is not usable"
-                self._refuse(why)
+                if self.restore:
+                    self._proceed(why)
+                else:
+                    self._refuse(why)
             return self
         if not self.url:
-            self._refuse("the page's address is not known, so its lock cannot be taken")
+            if self.restore:
+                self._proceed("the page's address is not known, so its lock cannot be taken")
+            else:
+                self._refuse("the page's address is not known, so its lock cannot be taken")
             return self
+        if not self.restore:
+            cap = max_writes()
+            with _count_lock:
+                over = bool(cap) and _count["writes"] >= cap
+                if not over:
+                    _count["writes"] += 1
+            if over:
+                why = f"this run already took {cap} locked writes (AEO_LOCKS_MAX_WRITES; GitHub's secondary write limits)"
+                _note("capped", self.url, why)
+                if self.m == "enforce":
+                    raise Deferred(f"shared write lock: {why}; deferred to the next run, nothing was saved")
+                log(f"[locks] observe: {self.url} saved without the lock: {why}")
+                self.lk = None
+                return self
         rev = revision(self.expect) if self.expect is not None else ""
         self.lock = self.lk.acquire(self.url, list(self.scopes), revision=rev,
                                     key=self.key or f"{ENGINE}:{key_for(self.url)}:{'+'.join(self.scopes)}:{rev[:12]}")
         if not self.lock.ok:
-            self._refuse(self.lock.detail)
+            if self.restore and _unreachable(self.lock.detail):
+                self._proceed(self.lock.detail)
+            else:
+                self._refuse(self.lock.detail)
         return self
+
+    def _reachable(self) -> bool:
+        try:
+            self.lk.store.read(key_for(self.url))
+            return True
+        except Exception:
+            return False
 
     def check(self):
         if self.lk is not None and self.lock is not None and self.lock.ok and not self.lk.check(self.lock):
-            self._refuse(f"token {self.lock.token} is no longer held")
+            if self.restore and not self._reachable():
+                self._proceed(f"lock store unreachable at the token check (token {self.lock.token})")
+            else:
+                self._refuse(f"token {self.lock.token} is no longer held")
 
     def __exit__(self, *exc):
         if self.lk is not None and self.lock is not None and self.lock.ok:

@@ -91,10 +91,12 @@ def _no_shared_lock_store(monkeypatch, tmp_path_factory):
     """v20 (C29.A/D): no test takes part in the real shared write lock (a lock store in the developer's environment
     is ignored), and the write journal goes to a temporary folder, never the repository's data/journal."""
     from aeo import journal, sharedlocks
-    for k in ("AEO_LOCKS_URL", "AEO_LOCKS_TOKEN", "ACE_LOCKS_URL", "ACE_LOCKS_TOKEN", "AEO_SHARED_LOCKS"):
+    for k in ("AEO_LOCKS_URL", "AEO_LOCKS_TOKEN", "ACE_LOCKS_URL", "ACE_LOCKS_TOKEN", "AEO_SHARED_LOCKS",
+              "AEO_LOCKS_MAX_WRITES"):
         monkeypatch.delenv(k, raising=False)
     sharedlocks._locker[:] = [None, None]
     sharedlocks.EVENTS.clear()
+    sharedlocks._count["writes"] = 0
     jdir = tmp_path_factory.mktemp("journal")
     monkeypatch.setattr(journal, "_dir", lambda: jdir)
     yield

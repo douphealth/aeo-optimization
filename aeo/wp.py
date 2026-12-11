@@ -38,6 +38,20 @@ class LockRefused(WriteConflict):
     cannot be reached (fail closed). Nothing was saved."""
 
 
+class LockDeferred(LockRefused):
+    """enforce mode past the run's locked-write cap (sharedlocks.max_writes): not saved, tried again next run."""
+
+
+def usable_link(link: str) -> bool:
+    """A post link that names the page itself: not a draft's home/?p=ID (norm_url drops the query, which would lock
+    the home page) and not the bare home address."""
+    try:
+        parts = urlsplit(str(link or ""))
+    except ValueError:
+        return False
+    return bool(parts.netloc) and not parts.query and bool(parts.path.strip("/"))
+
+
 def mutate(wp, op: str, kind: str, post_id, scopes, send, url: str | None = None, **extra):
     """Run `send` (one WordPress or helper request that changes something) under the page's shared write lock and the
     write journal (WordPress._write). Every mutation outside this class (prune's robots field, consolidate's redirect
@@ -141,23 +155,53 @@ class WordPress:
             return d
         return (urlsplit(getattr(self, "root", "") or "").hostname or "")
 
-    def _url_for(self, kind: str, post_id, url: str | None = None) -> str:
-        """The page address a mutation locks: given, else the one read for this post, else (only when the lock takes
-        part) WordPress's own link for the post id."""
-        if url:
+    def _url_for(self, kind: str, post_id, url: str | None = None, slug: str | None = None) -> str:
+        """The page address a mutation locks: given, else the one this client locked for the post earlier in the run,
+        else the one read for this post, else (only when the lock takes part) WordPress's own link for the post id.
+        A link with a query or no path (a draft's home/?p=ID) never names the page: then the post's permalink
+        template with its slug (WordPress's own), else the slug under the site's home."""
+        if url and usable_link(url):
             return url
         try:
-            seen = self._seen_map().get((kind, int(post_id)))
+            pid = int(post_id)
         except (TypeError, ValueError):
-            seen = None
-        if seen and seen[1]:
+            pid = None
+        own = self._wrote_map().get((kind, pid)) if pid is not None else None
+        if own:
+            return own
+        seen = self._seen_map().get((kind, pid)) if pid is not None else None
+        if seen and usable_link(seen[1]):
             return seen[1]
-        if not sharedlocks.active() or not post_id:
-            return ""
+        if not sharedlocks.active() or not pid:
+            return url or ""
         try:
-            return str((self.post_state(kind, int(post_id)) or {}).get("link") or "")
+            resp = self.session.get(f"{self.base}/{kind}/{pid}", timeout=40, params={
+                "context": "edit", "_fields": "id,status,slug,link,permalink_template,generated_slug"})
+            item = resp.json() if resp.status_code == 200 else {}
         except Exception:
-            return ""
+            item = {}
+        item = item if isinstance(item, dict) else {}
+        link = str(item.get("link") or "")
+        if usable_link(link) and not slug:
+            return link
+        name = str(slug or item.get("slug") or item.get("generated_slug") or "").strip("/")
+        tmpl = str(item.get("permalink_template") or "")
+        if name and ("%postname%" in tmpl or "%pagename%" in tmpl):
+            got = tmpl.replace("%postname%", name).replace("%pagename%", name)
+            if usable_link(got):
+                return got
+        if usable_link(link):
+            return link
+        if name:
+            return f"https://{self._domain()}/{name}/"
+        return url or ""
+
+    def _wrote_map(self) -> dict:
+        """(kind, id) -> page address of every post this client sent a write for in this run: a later write to the
+        same post restores the engine's own change (sharedlocks restore semantics, v20 review)."""
+        if not isinstance(getattr(self, "_wrote", None), dict):
+            self._wrote = {}
+        return self._wrote
 
     def _write(self, op: str, kind: str, post_id, scopes, send, url: str | None = None, expect=None, pre=None,
                **extra):
@@ -167,9 +211,14 @@ class WordPress:
         "failed", release the lock."""
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
-        base = {"req": req, "kind": kind, "post_id": post_id, "url": url}
         try:
-            with sharedlocks.guard(url, scopes, expect) as g:
+            own = (kind, int(post_id)) if post_id else None
+        except (TypeError, ValueError):
+            own = None
+        restore = own is not None and own in self._wrote_map()
+        base = {"req": req, "kind": kind, "post_id": post_id, "url": url, **({"restore": True} if restore else {})}
+        try:
+            with sharedlocks.guard(url, scopes, expect, restore=restore) as g:
                 if pre is not None:
                     try:
                         skip = pre()
@@ -181,6 +230,8 @@ class WordPress:
                         return skip
                 g.check()
                 journal.record(op, dom, "sent", **base, token=g.token or None, lock_mode=sharedlocks.mode(), **extra)
+                if own is not None and url:
+                    self._wrote_map().setdefault(own, url)
                 try:
                     out = send()
                 except Exception as exc:
@@ -188,6 +239,9 @@ class WordPress:
                     raise
                 journal.record(op, dom, "done", **base)
                 return out
+        except sharedlocks.Deferred as exc:
+            journal.record(op, dom, "deferred", **base, why=str(exc)[:200])
+            raise LockDeferred(str(exc)) from None
         except sharedlocks.Refused as exc:
             journal.record(op, dom, "refused", **base, why=str(exc)[:200])
             raise LockRefused(str(exc)) from None
@@ -443,6 +497,7 @@ class WordPress:
         def send():
             return self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status"},
                                                  json=body, timeout=60))
+        url = self._url_for(kind, post_id, url, slug=slug)
         resp = self._write("status", kind, post_id, sharedlocks.STATUS, send, url=url, status=status)
         return str(resp.json().get("status") or "")
 

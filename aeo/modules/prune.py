@@ -70,6 +70,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .. import control, store
+from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..revisions import PROSE_MIN_WORDS   # changed prose words that make unexplained revisions an owner edit
 from ..wp import WriteConflict
@@ -1337,6 +1338,7 @@ def _resolve_utility(site: Site, day: date, urls: list[str]) -> None:
             store.update_action(a["id"], evidence=text)
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def revert_page(ctx: Ctx, site: Site, url: str, apply: bool = True) -> dict:
     """Put the robots field of a pruned page back to the value its record holds (owner-dispatched: `aeo unprune`)."""
     from ..wp import WordPress

@@ -64,6 +64,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from .. import coord, store
+from ..sharedlocks import undo as _lock_undo
 from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap, retry_budget
@@ -1076,7 +1077,7 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
                backup=_backup_json(site, {"id": pid, "kind": state["kind"]}, ctx.day, "duplicate_draft", before))
     unsure = ""
     try:
-        got = wp.set_status(state["kind"], pid, "draft")
+        got = wp.set_status(state["kind"], pid, "draft", url=before["link"] or url)
     except NoAccess:
         raise
     except WriteConflict as exc:   # v20 (C29.A): the shared lock refused it: nothing changed
@@ -1115,7 +1116,7 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
         return rec
     seen = (_live_ok(after) or f"the live page answered HTTP 200 naming post(s) {', '.join(map(str, sorted(now))) or 'none'}")
     try:
-        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"])
+        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"], url=before["link"] or url)
     except NoAccess:
         back = "no access"
     except Exception as exc:
@@ -3455,6 +3456,7 @@ def remove_engine_link(raw: str, target: str, base: str) -> tuple[str, int]:
     return ENGINE_A.sub(unwrap, raw), n
 
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) -> dict:
     """Owner-dispatched (python -m aeo unlink <source> <target> --site D): remove the engine's link to `target`
     from the post at `source`. A backup is written first, the fresh copy is edited, the live page is checked after,
@@ -3481,7 +3483,12 @@ def unlink(ctx: Ctx, site: Site, source: str, target: str, apply: bool = False) 
     else:
         backup = write_backup(site, post["id"], ctx.day, ["unlink"], post["raw"])
         keep = "keep_modified" in (wp.helper_features() if hasattr(wp, "helper_features") else frozenset())
-        kept = _save(wp, post, new, keep)
+        try:
+            kept = _save(wp, post, new, keep)
+        except Exception as exc:      # v20 review: a refused lock, a changed post or a failed save is recorded, never lost
+            kept = None
+            rec.update(result="failed", backup=backup, detail=f"not saved: {type(exc).__name__}: {str(exc)[:200]}")
+    if apply and n and kept is not None:
         rec.update(result="saved", kept_modified=kept, backup=backup,
                    detail=f"removed {n} engine link(s), text kept" + _date_note(keep, kept))
         time.sleep(2)

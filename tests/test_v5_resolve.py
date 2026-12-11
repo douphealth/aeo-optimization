@@ -299,7 +299,7 @@ class DraftWP(fx.FakeWP):
         return None if p is None else {"kind": kind, "id": post_id, "status": self.status[post_id], "slug": self.slug[post_id],
                                        "link": p["link"], "modified": p["modified"]}
 
-    def set_status(self, kind, post_id, status, slug=None):
+    def set_status(self, kind, post_id, status, slug=None, url=None):
         assert status in ("draft", "publish")                     # never trash, never delete
         self.calls.append((post_id, status, slug))
         self.status[post_id] = status
@@ -386,7 +386,7 @@ def test_a_draft_never_stands_unconfirmed_and_a_failed_restore_goes_to_the_owner
     assert wp.calls == [(5, "draft", None), (5, "publish", "same")]
 
     class Stuck(DraftWP):
-        def set_status(self, kind, post_id, status, slug=None):
+        def set_status(self, kind, post_id, status, slug=None, url=None):
             if status == "publish":
                 raise RuntimeError("500")
             return super().set_status(kind, post_id, status, slug)
@@ -468,7 +468,7 @@ def test_an_unreadable_status_change_is_live_checked_and_asked_again(tmp_path, m
             super().__init__(*a, **k)
             self.reads = 0
 
-        def set_status(self, kind, pid, status, slug=None):
+        def set_status(self, kind, pid, status, slug=None, url=None):
             super().set_status(kind, pid, status, slug)
             if status == "draft":
                 raise ConnectionError("reset after commit")
@@ -578,7 +578,7 @@ def test_unlock_bypass_needs_every_crawled_site_live_or_covered(tmp_path, monkey
 
 def test_a_restore_that_reads_back_another_slug_goes_to_the_owner(tmp_path, monkeypatch):
     class Renamed(DraftWP):
-        def set_status(self, kind, post_id, status, slug=None):
+        def set_status(self, kind, post_id, status, slug=None, url=None):
             got = super().set_status(kind, post_id, status, slug)
             if status == "publish":
                 self.slug[post_id] = "same-2"          # WordPress gave the restored copy another slug

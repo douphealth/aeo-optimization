@@ -211,7 +211,7 @@ class FakeWP:
         st = self.status
         return type("R", (), {"json": lambda s: {"id": 501, "status": st, "link": "x"}})()
 
-    def set_status(self, kind, pid, status, slug=None):
+    def set_status(self, kind, pid, status, slug=None, url=None):
         self.set.append((kind, pid, status))
         self.status = status
         return status
@@ -546,7 +546,7 @@ def test_a_new_page_ask_keeps_its_key_when_the_head_query_shifts(tmp_path, monke
 
 def test_a_failed_revert_records_the_post_counts_the_week_and_tells_the_owner(tmp_path, monkeypatch):
     class Stuck(FakeWP):
-        def set_status(self, kind, pid, status, slug=None):
+        def set_status(self, kind, pid, status, slug=None, url=None):
             raise RuntimeError("500 from set_status")
 
     ctx, d, _ = _draft_ctx(tmp_path, monkeypatch, GOOD, status="publish")

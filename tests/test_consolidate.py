@@ -326,7 +326,7 @@ class FakeSite:
         return {"kind": kind, "id": pid, "status": p["status"], "slug": p["slug"],
                 "link": p["link"] if p["status"] == "publish" else f"https://{DOM}/?p={pid}", "modified": p["modified_gmt"]} if p else None
 
-    def set_status(self, kind, pid, status, slug=None):
+    def set_status(self, kind, pid, status, slug=None, url=None):
         self.calls.append(("status", pid, status))
         if "status" in self.broken or (status == "publish" and "restore" in self.broken):
             raise RuntimeError("HTTP 500")

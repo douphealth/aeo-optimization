@@ -68,6 +68,7 @@ import time
 from datetime import date, timedelta
 
 from .. import store
+from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..http import fetch, fetch_as, is_challenge
 from . import Ctx
@@ -2174,6 +2175,7 @@ def _bump(out: dict, k: str) -> None:
 
 # ---------------- undo ----------------
 
+@_lock_undo   # v20 review: an owner undo goes ahead without a reachable lock store (never over another engine's lock)
 def revert(ctx: Ctx, site: Site, record_id: str, apply: bool = True) -> dict:
     """`aeo revert-content <id> --site D`: put back the content a Tier A edit replaced, from its backup, while the post
     is still exactly what the engine saved (after_sha). Anything else is refused, nothing written: the post changed

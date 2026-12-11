@@ -828,26 +828,36 @@ def create_draft(wp, title: str, content: str, key: str = "") -> dict:
     checked: anything but a draft is set back to draft at once, and the status is read again. Once WordPress has
     returned a post id, nothing raises: the id is always recorded (it counts toward the week), and "status" is what
     WordPress last said ("unknown" when it could not be read)."""
+    import secrets
     from .. import journal
     domain = getattr(wp, "domain", "") or (urlsplit(str(getattr(wp, "base", "") or "")).hostname or "")
-    journal.record("create_draft", domain, "sent", brief=key, title=title[:120])   # v20 (C29.D): before the request
+    req = secrets.token_hex(6)
+    journal.record("create_draft", domain, "sent", req=req, brief=key, title=title[:120])   # v20 (C29.D): before the request
+    resp = None
     try:
-        resp = wp._check(wp.session.post(f"{wp.base}/posts", params={"context": "edit", "_fields": "id,status,link"},
-                                          json={"title": title, "content": content, "status": "draft",
-                                                "comment_status": "closed", "ping_status": "closed"}, timeout=60))
-        item = resp.json()
+        resp = wp.session.post(f"{wp.base}/posts", params={"context": "edit", "_fields": "id,status,link"},
+                               json={"title": title, "content": content, "status": "draft",
+                                     "comment_status": "closed", "ping_status": "closed"}, timeout=60)
+        item = wp._check(resp).json()
     except Exception as exc:
-        journal.record("create_draft", domain, "failed", brief=key, why=type(exc).__name__)
+        # v20 review: an error answer from WordPress (4xx/5xx) made no post; only a request with no answer (a timeout,
+        # a lost connection) may have, and stays "sent" (ambiguous: the 7-day hold of draft_one applies)
+        code = getattr(resp, "status_code", None)
+        if isinstance(code, int) and code >= 400:
+            journal.record("create_draft", domain, "failed", req=req, brief=key, http=code, why=type(exc).__name__)
+        else:
+            journal.record("create_draft", domain, "unanswered", req=req, brief=key, why=type(exc).__name__)
         raise
     pid, status = item.get("id"), str(item.get("status") or "")
     if not isinstance(pid, int):
         raise RuntimeError("WordPress returned no post id")
-    journal.record("create_draft", domain, "done", brief=key, post_id=pid, status=status)
+    journal.record("create_draft", domain, "done", req=req, brief=key, post_id=pid, status=status)
     if status == "draft":
         return {"post_id": pid, "status": status}
     out = {"post_id": pid, "saved_as": status}
     try:
-        wp.set_status("posts", pid, "draft")
+        link = str(item.get("link") or "")
+        wp.set_status("posts", pid, "draft", url=link or None)
     except Exception as exc:
         out["revert_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
     try:
@@ -887,9 +897,12 @@ def draft_one(ctx: Ctx, site: Site, briefs: list[dict], state: dict, wp_factory=
     drafts = [d for d in state.get("drafts") or [] if isinstance(d, dict)]
     if any(str(d.get("date") or "") > str(ctx.day - timedelta(days=DRAFT_EVERY_DAYS)) for d in drafts if d.get("post_id")):
         return {"skipped": f"one draft per {DRAFT_EVERY_DAYS} days"}
-    # v20 (C29.D): a draft the write journal holds (sent, maybe answered) counts even when this file lost it with a
-    # failed push: WordPress may hold it, so no second draft is made
-    sent = [r for r in journal.entries(site.domain) if r.get("op") == "create_draft" and r.get("phase") in ("sent", "done")]
+    # v20 (C29.D): a draft the write journal holds counts even when this file lost it with a failed push: WordPress
+    # holds it ("done") or may hold it (a "sent" with no answer), so no second draft is made. A request WordPress
+    # answered with an error made nothing (v20 review) and does not hold the week.
+    rows = [r for r in journal.entries(site.domain) if r.get("op") == "create_draft"]
+    answered = {r.get("req") for r in rows if r.get("phase") == "failed" and r.get("http") and r.get("req")}
+    sent = [r for r in rows if r.get("phase") in ("sent", "done") and not (r.get("req") and r.get("req") in answered)]
     if any(str(r.get("at", ""))[:10] > str(ctx.day - timedelta(days=DRAFT_EVERY_DAYS)) for r in sent):
         return {"skipped": f"one draft per {DRAFT_EVERY_DAYS} days (write journal)"}
     if not (site.wordpress and auth_for(site.domain)):

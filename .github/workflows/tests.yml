@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: douphealth/amazon-optimization
+          ref: 3ec75f54aabe794ae1455f253be7c176ebb3170f   # pinned: ace/locks.py as of 2026-12-11 (v20 review)
           path: amazon-optimization
           persist-credentials: false
       - name: Shared write lock against ACE's own Locker
