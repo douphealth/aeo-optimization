@@ -151,6 +151,9 @@ def propose_redirect(url: str, queries: list[str], live: dict[str, dict]) -> dic
             "decision": "owner, one per URL", "applied": False}
 
 
+CURRENT_SOURCES = ("live", "crawl")   # a status the engine fetched itself; Bing's last crawl or an inspection is not now
+
+
 def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[str] | None = None,
           commercial_why: str = "") -> dict | None:
     """The cohort for one site, or None when the triage inventory is missing (nothing to diagnose)."""
@@ -179,15 +182,20 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
         i = insp.get(exact_key(url)) or {}
         indexed = i.get("verdict") == "PASS" or r.get("indexed") == "yes"
         status = r.get("http_status") or ""
-        if indexed or rank <= 0 or status in ("301", "302", "308"):
+        # v21 review: a Bing last-crawl code (or an inspection's) is not the current state (CLAUDE.md): it never
+        # skips a URL as a redirect, never counts as a 404 and never earns a 301 proposal, only a re-check
+        current = (r.get("status_source") or "") in CURRENT_SOURCES
+        if indexed or rank <= 0 or (current and status in ("301", "302", "308")):
             continue
         diag = {"http_status": int(status) if status.isdigit() else None, "status_source": r.get("status_source") or None,
+                "status_current": current,
                 "noindex": r.get("noindex") == "yes", "robots_blocked": r.get("robots_blocked") == "yes",
                 "canonical": r.get("canonical") or None, "in_sitemap": None if sitemap is None else k in sitemap,
                 "verdict": i.get("verdict") or None, "coverage": i.get("coverage") or None,
                 "google_canonical": i.get("google_canonical") or None, "inspected": i.get("inspected") or None,
                 "last_crawl": i.get("last_crawl") or r.get("google_crawl") or None}
-        observed = [f"HTTP {status} ({diag['status_source']})" if status else "HTTP status not recorded"]
+        observed = [(f"HTTP {status} ({diag['status_source']})" + ("" if current else ": not the current state"))
+                    if status else "HTTP status not recorded"]
         if diag["noindex"]:
             observed.append("noindex on the page")
         if diag["robots_blocked"]:
@@ -206,14 +214,20 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
         if diag["coverage"] and "not indexed" in diag["coverage"].lower() and "crawled" in diag["coverage"].lower():
             hyp.append("Google crawled it and chose not to index it: a quality or duplication judgment (not proven)")
         row = {"url": url, "rank": round(rank, 1), "value": value, "diagnosis": diag, "observed": observed, "hypotheses": hyp}
-        if status in ("404", "410"):
+        if status and not current:
+            row["proposal"] = {"kind": "recheck", "why": f"HTTP {status} is from {diag['status_source'] or 'an unknown source'}, "
+                                                         "not a fetch of the page now: triage's live check decides first",
+                               "applied": False}
+        elif status in ("404", "410"):
             row["proposal"] = propose_redirect(url, queries.get(k, []), live)
         elif status == "200" and (diag["noindex"] or diag["robots_blocked"] or diag["in_sitemap"] is False):
             row["proposal"] = {"kind": "owner_check", "why": "a page with recorded value is held out of the index by the "
                                                              "site itself (see observed)", "applied": False}
         rows.append(row)
     rows.sort(key=lambda x: (-x["rank"], x["url"]))
-    counts = {"cohort": len(rows), "http_404": sum(r["diagnosis"]["http_status"] in (404, 410) for r in rows),
+    counts = {"cohort": len(rows),
+              "http_404": sum(r["diagnosis"]["http_status"] in (404, 410) and r["diagnosis"]["status_current"] for r in rows),
+              "rechecks": sum((r.get("proposal") or {}).get("kind") == "recheck" for r in rows),
               "redirect_proposals": sum((r.get("proposal") or {}).get("kind") == "redirect_301" for r in rows),
               "owner_checks": sum((r.get("proposal") or {}).get("kind") == "owner_check" for r in rows),
               "commercial": sum(bool(r["value"]["commercial"]) for r in rows)}
@@ -232,5 +246,6 @@ def summary_line(doc: dict) -> str:
     c = doc["counts"]
     top = ", ".join(urlsplit(r["url"]).path for r in doc["rows"][:3])
     return (f"recovery cohort: {c['cohort']} unindexed URLs with recorded value ({c['http_404']} answer 404, "
-            f"{c['redirect_proposals']} with a 301 proposal for the owner, {c['owner_checks']} held out by the site)"
+            f"{c['redirect_proposals']} with a 301 proposal for the owner, {c['owner_checks']} held out by the site, "
+            f"{c.get('rechecks', 0)} to re-check: status from Bing's last crawl)"
             + (f"; top: {top}" if top else "") + (f"; missing: {', '.join(doc['missing'])}" if doc["missing"] else ""))
