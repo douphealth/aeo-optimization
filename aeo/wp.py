@@ -52,6 +52,12 @@ def usable_link(link: str) -> bool:
     return bool(parts.netloc) and not parts.query and bool(parts.path.strip("/"))
 
 
+def ambiguous(exc: BaseException) -> bool:
+    """A request error after which the change may have been made: the answer was lost (read timeout, dropped
+    connection). A connect timeout never reached the server; an HTTP error status is WordPress's own answer."""
+    return isinstance(exc, (requests.Timeout, requests.ConnectionError)) and not isinstance(exc, requests.ConnectTimeout)
+
+
 def mutate(wp, op: str, kind: str, post_id, scopes, send, url: str | None = None, **extra):
     """Run `send` (one WordPress or helper request that changes something) under the page's shared write lock and the
     write journal (WordPress._write). Every mutation outside this class (prune's robots field, consolidate's redirect
@@ -204,11 +210,17 @@ class WordPress:
         return self._wrote
 
     def _write(self, op: str, kind: str, post_id, scopes, send, url: str | None = None, expect=None, pre=None,
-               **extra):
+               reconcile=None, **extra):
         """One mutation: take the page's shared lock (sharedlocks.guard; observe logs, enforce refuses with
         LockRefused), run `pre` (the copy check: may raise WriteConflict, or return a value that makes the request
         unnecessary), check the fencing token right before the request, journal "sent", send, journal "done" or
-        "failed", release the lock."""
+        "failed", release the lock.
+
+        v21 (C30.B): the "sent" line must be stored or nothing is sent (journal.JournalError); every line carries `op_id`,
+        stable across runs and retries for the same change. A request whose answer was lost after it may have reached
+        WordPress (a read timeout, a dropped connection) is never retried blind: `reconcile()` re-reads the post and
+        returns ("done", value) when it holds the change, ("failed", None) when it holds the copy before it, else
+        ("unknown", None); without `reconcile` the line is "unknown", which stays unfinished (may have landed)."""
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
@@ -216,7 +228,9 @@ class WordPress:
         except (TypeError, ValueError):
             own = None
         restore = own is not None and own in self._wrote_map()
-        base = {"req": req, "kind": kind, "post_id": post_id, "url": url, **({"restore": True} if restore else {})}
+        oid = journal.op_id(op, dom, kind, post_id, extra.get("rev_after") or sorted((k, str(v)) for k, v in extra.items()))
+        base = {"req": req, "op_id": oid, "kind": kind, "post_id": post_id, "url": url,
+                **({"restore": True} if restore else {})}
         try:
             with sharedlocks.guard(url, scopes, expect, restore=restore) as g:
                 if pre is not None:
@@ -229,13 +243,26 @@ class WordPress:
                         journal.record(op, dom, "skipped", **base, why="the live post already holds this change")
                         return skip
                 g.check()
-                journal.record(op, dom, "sent", **base, token=g.token or None, lock_mode=sharedlocks.mode(), **extra)
+                journal.record(op, dom, "sent", required=True, **base, token=g.token or None,
+                               lock_mode=sharedlocks.mode(), **extra)
                 if own is not None and url:
                     self._wrote_map().setdefault(own, url)
                 try:
                     out = send()
                 except Exception as exc:
-                    journal.record(op, dom, "failed", **base, why=f"{type(exc).__name__}: {str(exc)[:160]}")
+                    why = f"{type(exc).__name__}: {str(exc)[:160]}"
+                    if not ambiguous(exc):
+                        journal.record(op, dom, "failed", **base, why=why)
+                        raise
+                    state, value = "unknown", None
+                    if reconcile is not None:
+                        try:
+                            state, value = reconcile()
+                        except Exception as rexc:
+                            why += f"; re-read failed: {type(rexc).__name__}"
+                    journal.record(op, dom, state, **base, why=why, reconciled=reconcile is not None or None)
+                    if state == "done":
+                        return value
                     raise
                 journal.record(op, dom, "done", **base)
                 return out
@@ -572,8 +599,19 @@ class WordPress:
             item = resp.json()
             self.last_modified = item.get("modified")
             return item["content"]["raw"]
-        saved = self._write("save", kind, post_id, sharedlocks.CONTENT, send, url=url,
-                            expect=expect, pre=pre, rev_before=known, rev_after=sharedlocks.revision(content))
+        def reconcile():
+            now = self._raw_now(kind, post_id)
+            if now is None:
+                return "unknown", None
+            raw, modified = now
+            if raw == content:
+                self.last_modified = modified or None
+                return "done", raw
+            if known is not None and sharedlocks.revision(raw) == known:
+                return "failed", None
+            return "unknown", None
+        saved = self._write("save", kind, post_id, sharedlocks.CONTENT, send, url=url, expect=expect, pre=pre,
+                            reconcile=reconcile, rev_before=known, rev_after=sharedlocks.revision(content))
         try:
             seen = self._seen_map().get((kind, int(post_id)))
             self._seen_map()[(kind, int(post_id))] = (sharedlocks.revision(saved), seen[1] if seen else (url or ""))
