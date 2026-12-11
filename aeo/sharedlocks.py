@@ -393,6 +393,55 @@ def _unreachable(detail: str) -> bool:
     return str(detail or "").startswith("lock store unreachable")
 
 
+# ---------------------------------------------------------------- enforce readiness (v21, C30.C: a report, never a switch)
+
+READY_MIN_WRITES = 20      # locked writes observe must have seen take a token from the store
+READY_DAYS = 14
+
+
+def would_block(why: str) -> bool:
+    """An observe note enforce would have refused for a reason that is not another engine's work: the store
+    unreachable or not configured, the address unknown, a lost token or compare-and-swap. A page "locked by" another
+    engine is what enforce is for, not a defect."""
+    return not str(why or "").startswith("locked by ")
+
+
+def readiness(rows: list[dict], url: str = "", token: str = "", current: str = "") -> dict:
+    """Whether observe mode has shown that enforce would only refuse what it should, from the write journal's "sent"
+    lines (`rows`, the last READY_DAYS days). Never changes the mode: turning enforce on is the owner's repository
+    variable AEO_SHARED_LOCKS."""
+    sent = [r for r in rows if r.get("phase") == "sent"]
+    locked = [r for r in sent if r.get("token")]
+    notes = [n for r in sent for n in (r.get("lock_notes") or []) if isinstance(n, dict)]
+    observed = [n for n in notes if n.get("kind") == "observe"]
+    blocking = [n for n in observed if would_block(n.get("why"))]
+    conflicts = [n for n in observed if not would_block(n.get("why"))]
+    configured = bool(url) and (bool(token) or not url.startswith("github://"))
+    gaps = []
+    if not url:
+        gaps.append("AEO_LOCKS_URL is not set")
+    elif not configured:
+        gaps.append("AEO_LOCKS_TOKEN is not set (a github:// store needs it)")
+    if len(locked) < READY_MIN_WRITES:
+        gaps.append(f"{len(locked)} of {READY_MIN_WRITES} writes took a lock token from the store in {READY_DAYS} days")
+    if blocking:
+        gaps.append(f"{len(blocking)} write(s) enforce would have refused for no other engine's work "
+                    f"(e.g. {blocking[-1].get('why', '')[:80]})")
+    return {"mode": current or mode(), "configured": configured, "writes": len(sent), "locked_writes": len(locked),
+            "would_block": len(blocking), "conflicts": len(conflicts), "capped": sum(n.get("kind") == "capped" for n in notes),
+            "ready": not gaps, "gaps": gaps, "days": READY_DAYS}
+
+
+def readiness_line(r: dict) -> str:
+    head = f"Shared write lock: {r['mode']}"
+    if r["mode"] == "enforce":
+        return f"{head}; {r['locked_writes']} locked writes, {r['would_block'] + r['conflicts']} refusals in {r['days']} days"
+    if r["ready"]:
+        return (f"{head}; enforce ready (report only): {r['locked_writes']} locked writes, 0 refusals that would block "
+                f"the engine's own writes, {r['conflicts']} other-engine conflicts in {r['days']} days")
+    return f"{head}; enforce not ready (report only): " + "; ".join(r["gaps"])
+
+
 class guard:
     """with guard(url, scopes, expect) as g: ...; g.check() right before the request. Raises Refused (enforce) on
     entry or check when the page is locked by another engine, the token is gone or the store cannot be reached; in
@@ -404,6 +453,11 @@ class guard:
         self.lk = locker() if self.m != "off" else None
         self.lock = None
         self.restore = bool(restore or _restore.get())
+        self.notes: list[dict] = []       # what this guard logged (v21, C30.C: journaled on the "sent" line)
+
+    def _n(self, kind, why):
+        _note(kind, self.url, why)
+        self.notes.append({"kind": kind, "why": str(why)[:200]})
 
     @property
     def token(self) -> int:
@@ -411,18 +465,18 @@ class guard:
 
     def _proceed(self, why):
         """A restore with no usable store: observe semantics (logged, never refused)."""
-        _note("restore", self.url, why)
+        self._n("restore", why)
         log(f"[locks] restore of the engine's own write (or an owner undo) goes ahead without the lock: {self.url}: {why}")
 
     def _refuse(self, why):
         if self.restore and self.m == "enforce":
-            _note("restore_blocked", self.url, why)
+            self._n("restore_blocked", why)
             raise Refused(f"shared write lock: restore not made, {why}; nothing was saved (report it: the engine's "
                           "own change may still be live)")
         if self.m == "enforce":
-            _note("refused", self.url, why)
+            self._n("refused", why)
             raise Refused(f"shared write lock: {why}; nothing was saved")
-        _note("observe", self.url, why)
+        self._n("observe", why)
         log(f"[locks] observe: enforce would not save {self.url}: {why}")
 
     def __enter__(self):
@@ -450,7 +504,7 @@ class guard:
                     _count["writes"] += 1
             if over:
                 why = f"this run already took {cap} locked writes (AEO_LOCKS_MAX_WRITES; GitHub's secondary write limits)"
-                _note("capped", self.url, why)
+                self._n("capped", why)
                 if self.m == "enforce":
                     raise Deferred(f"shared write lock: {why}; deferred to the next run, nothing was saved")
                 log(f"[locks] observe: {self.url} saved without the lock: {why}")

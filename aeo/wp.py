@@ -244,7 +244,8 @@ class WordPress:
                         return skip
                 g.check()
                 journal.record(op, dom, "sent", required=True, **base, token=g.token or None,
-                               lock_mode=sharedlocks.mode(), **extra)
+                               lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
+                               **extra)
                 if own is not None and url:
                     self._wrote_map().setdefault(own, url)
                 try:
