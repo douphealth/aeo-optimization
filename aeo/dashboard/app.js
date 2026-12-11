@@ -453,7 +453,31 @@
   let TYPES = {};   // issue_types from data.json: {code: {category, points, message, fix, owner, auto}}
   // v18 (C27.D): set when data.json is the public summary and the private detail came through /api/detail
   let DETAIL = false;
-  const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null } };
+  const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null },
+    more: { file: "more.json", state: "idle", err: "", then: null } };
+  // the keys every build normalizes (arrays, objects); v21 (C30.F): those in more.json are normalized when it arrives
+  const ARRAY_KEYS = ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"];
+  const OBJECT_KEYS = ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"];
+  let MORE_TOUCHED = false;   // a key from more.json was read before the file arrived (render shows its loading note)
+  function normalize(k) {
+    if (ARRAY_KEYS.includes(k)) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
+    else if (OBJECT_KEYS.includes(k)) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    if (k === "queue") DATA.queue = DATA.queue.map((q) => expandIssue(q));
+  }
+  // until more.json is in, each of its keys reads as empty and starts the download
+  function deferKeys(keys) {
+    for (const k of keys) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
+        get: () => { MORE_TOUCHED = true; need("more"); return ARRAY_KEYS.includes(k) ? [] : {}; },
+        set: (v) => { Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: v }); } });
+    }
+  }
+  function applyMore(doc) {
+    for (const k of ((DATA.lazy || {}).more || {}).keys || []) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: doc[k] });
+      normalize(k);
+    }
+  }
   // an issue is its code (all fields from the table) or {code, the fields that differ}
   const expandIssue = (i, types) => (typeof i === "string" ? Object.assign({ code: i }, (types || TYPES)[i]) : Object.assign({}, (types || TYPES)[i && i.code], i));
   // rows grouped by site, without the fields equal to the file's defaults (aeo/site.py pack_rows)
@@ -478,6 +502,7 @@
     if (L.state === "idle") {
       L.state = "loading";
       fetch(L.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((doc) => {
+        if (name === "more") { applyMore(doc); L.state = "ready"; return; }
         const types = Object.assign({}, TYPES, doc.issue_types || {});
         const rows = unpack(doc);
         if (name === "pages") { rows.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i, types)); }); DATA.pages = rows; }
@@ -3823,7 +3848,9 @@
     document.title = `${title} · AEO Command Center`;
     paintNav();
     let content;
+    MORE_TOUCHED = false;
     try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
+    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the empty stand-ins
     fill(main, content);
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);
@@ -3965,10 +3992,11 @@
       return;
     }
     DATA = d;
-    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
-    TYPES = DATA.issue_types;
-    DATA.queue = DATA.queue.map((q) => expandIssue(q));
+    DATA.lazy = DATA.lazy && typeof DATA.lazy === "object" ? DATA.lazy : {};
+    const later = DATA.lazy.more && Array.isArray(DATA.lazy.more.keys) ? DATA.lazy.more.keys : [];
+    TYPES = DATA.issue_types && typeof DATA.issue_types === "object" ? DATA.issue_types : {};
+    for (const k of [...ARRAY_KEYS, ...OBJECT_KEYS]) if (!later.includes(k)) normalize(k);
+    if (later.length) deferKeys(later); else LAZY.more.state = "ready";
     // an older build put the page audit and index verdicts in data.json itself
     if (DATA.pages.length || !DATA.lazy.pages) { LAZY.pages.state = "ready"; DATA.pages.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i)); }); }
     if (DATA.index_pages.length || !DATA.lazy.index) LAZY.index.state = "ready";
@@ -3988,6 +4016,7 @@
     fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`),
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     route();
+    if (later.length) need("more");   // fetched right after the first paint, so other views open without a wait
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

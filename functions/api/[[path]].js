@@ -16,7 +16,7 @@
 // are refused. The committed decision says "owner", never the login email: the repository is public.
 
 const WORKFLOW = "aeo-autopilot.yml";
-const DETAIL_FILES = ["data.json", "pages.json", "index.json"];   // dist/private/ (aeo/site.py DATA_FILES)
+const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   // dist/private/ (aeo/site.py DATA_FILES)
 const KINDS = {
   refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],

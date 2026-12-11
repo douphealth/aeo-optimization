@@ -51,7 +51,7 @@ test("signed out, wrong audience, expired, wrong issuer, foreign signature or a 
   assert.deepEqual(asked, []);
 });
 
-test("only the three named files are read, whatever the encoding of the name", async () => {
+test("only the named files are read, whatever the encoding of the name", async () => {
   const t = await jwt({});
   for (const q of ["?file=../sites.yaml", "?file=%2e%2e%2fsites.yaml", "?file=..%2F..%2Fsites.yaml", "?file=private/data.json",
     "?file=%2Fprivate%2Fdata.json", "?file=data.json%00", "?file=DATA.JSON", "?file=data.json/", "?file=./data.json",

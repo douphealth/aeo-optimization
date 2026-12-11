@@ -62,6 +62,9 @@ Object.assign(globalThis, {
   setInterval: () => 0,
   fetch: async (url) => {
     if (url === "data.json") { const j = JSON.parse(fs.readFileSync(dataPath, "utf8")); return { ok: true, json: async () => j }; }
+    // pages.json, index.json and more.json beside data.json (a build's lazy files), when the build wrote them
+    const side = require("path").join(require("path").dirname(dataPath), String(url));
+    if (/^[a-z]+\.json$/.test(String(url)) && fs.existsSync(side)) { const j = JSON.parse(fs.readFileSync(side, "utf8")); return { ok: true, json: async () => j }; }
     if (String(url).startsWith("/api/")) {
       apiCalls.push(String(url));
       if (url === "/api/session" && SESSION === "write") return jsonResp({ write: true, user: "owner", reason: "" });

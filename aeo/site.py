@@ -43,7 +43,12 @@ from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source
 
 ASSETS = Path(__file__).parent / "dashboard"
 ASSET_FILES = ("index.html", "app.css", "app.js")
-DATA_FILES = ("data.json", "pages.json", "index.json")
+DATA_FILES = ("data.json", "pages.json", "index.json", "more.json")
+# v21 (C30.F): keys no first view reads (today, the menu counts; measured with the dashboard harness) go to more.json,
+# which the app fetches right after the first paint; a view that reads one before it arrives shows "Loading more.json"
+# and is drawn again when it is in. Every view keeps every key.
+DEFER = ("queue", "impact_rows", "plans", "plan_top", "monetize_items", "monetize", "opportunities", "gsc_items", "gsc",
+         "reports", "runlog", "content_edits", "indexation", "bing", "impact", "triage")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
 ISSUE_FIELDS = ("category", "points", "message", "fix", "owner", "auto")
 ALERT_TYPES = ("LOST NAME", "LOST CITE", "TAKEOVER", "WIN", "NEW SOURCE")
@@ -2158,16 +2163,18 @@ def _queue_row(q: dict, types: dict[str, dict]) -> dict:
     return {"site": q["site"], "url": q["url"], "code": q["code"], "impact": q["impact"], **extra}
 
 
-def split(payload: dict) -> tuple[dict, dict, dict]:
-    """(data.json, pages.json, index.json) from collect()'s payload. data.json says how many rows each lazy
-    file holds, so a view can tell "nothing audited" from "not loaded yet"."""
+def split(payload: dict) -> tuple[dict, dict, dict, dict]:
+    """(data.json, pages.json, index.json, more.json) from collect()'s payload. data.json says how many rows each lazy
+    file holds, so a view can tell "nothing audited" from "not loaded yet", and which keys more.json holds."""
     data = dict(payload)
     pages, index_pages = data.pop("pages", []) or [], data.pop("index_pages", []) or []
-    data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)}}
     head = {"generated": payload.get("generated"), "today": payload.get("today")}
+    more = {k: data.pop(k) for k in DEFER if k in data}
+    data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)},
+                    "more": {"file": "more.json", "keys": sorted(more)}}
     pages_doc = {**head, "issue_types": payload.get("issue_types", {}), **pack_rows(pages, same_as_url=("final_url", "canonical"))}
     index_doc = {**head, **pack_rows(index_pages)}
-    return data, pages_doc, index_doc
+    return data, pages_doc, index_doc, {**head, **more}
 
 
 def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict | None:
