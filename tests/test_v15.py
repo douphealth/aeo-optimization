@@ -608,9 +608,14 @@ WALL = Fetched(url="https://example.com/snake/", status=403, final_url="https://
                text="<html><head><title>Just a moment...</title></head></html>", headers={"server": "cloudflare"})
 
 
+def wall_at(url, *a, **k):
+    """The wall as a real fetch reports it: served at the address asked for (v19: a redirect elsewhere is another page)."""
+    return Fetched(url=url, status=403, final_url=url, text=WALL.text, headers=WALL.headers)
+
+
 def test_meta_trim_on_a_walled_page_compares_with_a_recent_crawl_and_waits_for_a_crawl_after_the_save(tmp_path, monkeypatch):
     wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
-    V4._setup(tmp_path, monkeypatch, wp, lambda u: WALL)
+    V4._setup(tmp_path, monkeypatch, wp, wall_at)
     row = {"url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": V4.LONG, "status": 200,
            "checked": str(V4.DAY - timedelta(days=5))}
     store.write_json(store.data("audit", "example.com.json"), {"example.com/snake": row})
@@ -624,7 +629,7 @@ def test_meta_trim_on_a_walled_page_compares_with_a_recent_crawl_and_waits_for_a
 @pytest.mark.parametrize("checked,status,served", [(20, 200, None), (5, 403, None), (5, 200, "Another text from a template.")])
 def test_meta_trim_on_a_walled_page_without_a_matching_recent_crawl_is_skipped_not_deferred(tmp_path, monkeypatch, checked, status, served):
     wp = V4.FakeWP([V4._post(4, "snake", "<p>x</p>")], meta={4: {"title": "", "description": V4.LONG}})
-    V4._setup(tmp_path, monkeypatch, wp, lambda u: WALL)
+    V4._setup(tmp_path, monkeypatch, wp, wall_at)
     row = {"url": "https://example.com/snake/", "demand": 3, "issues": [], "meta_description": served or V4.LONG,
            "status": status, "checked": str(V4.DAY - timedelta(days=checked))}
     if served:       # the audit still lists it as long: the field is long too, the page serves another text
@@ -666,7 +671,7 @@ def test_a_walled_seo_field_save_needs_a_crawl_after_the_save_to_go_live(home, m
          "after": after, "detail": "written"}])
     if crawl:
         store.write_json(store.data("audit", f"{D}.json"), {"example.com/a": {"url": "https://example.com/a/", **crawl}})
-    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: WALL)
+    monkeypatch.setattr(fixer, "fetch_as", wall_at)
     wp = SimpleNamespace(get_seo_meta=lambda kind, pid: stored)
     out = fixer.recheck_stored(Site(domain=D, name="E", wordpress=True), DAY, wp=wp)
     rec = store.read_json(store.data("fixes", f"{D}.json"))[0]
@@ -700,7 +705,7 @@ def test_seo_auto_does_not_write_a_field_the_page_does_not_serve(seo_home):
 
 
 def test_the_same_runs_recheck_uses_wordpress_when_the_page_is_walled(monkeypatch):
-    monkeypatch.setattr(fixer, "fetch_as", lambda *a, **k: WALL)
+    monkeypatch.setattr(fixer, "fetch_as", wall_at)
     monkeypatch.setattr(fixer, "RECHECK_AFTER", 0)
     rec = {"url": "https://example.com/a/", "fix": "internal_links", "target": "https://example.com/t/", "post_id": 5,
            "kind": "posts", "result": "saved", "detail": "saved"}

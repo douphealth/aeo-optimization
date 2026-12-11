@@ -2589,6 +2589,16 @@ def served_elsewhere(rec: dict, live) -> str:
     return final if final and _page_key(final) != _page_key(str(rec.get("url") or "")) else ""
 
 
+def redirected_page(rec: dict, live) -> str:
+    """v19 review: the other page a walled fetch was redirected to ("" when none). A wall's own detour (a challenge
+    path such as /cdn-cgi/ or a __cf_chl query, or no real address) says nothing of the page and still lets
+    WordPress's copy decide (C25.7); a redirect to another page of the site never does, walled or not (C28.A)."""
+    final = served_elsewhere(rec, live)
+    if not final.startswith(("http://", "https://")) or "/cdn-cgi/" in final or "__cf_chl" in final:
+        return ""
+    return final
+
+
 def _page_key(url: str) -> str:
     """One page's address for served_elsewhere (v19 review): host without www, path without its trailing slash, the
     query kept (a ?lang= copy is another page) but for the cache parameter; the scheme is ignored (http -> https)."""
@@ -2662,7 +2672,10 @@ def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS,
         judge(rec, pages[rec["url"]])
         # v15 (C25.7): a page walled for this runner is judged on WordPress's own copy in the same run, not a day later
         if rec["result"] == "unverified" and walled(pages[rec["url"]]):
-            if how := confirm_walled(rec, wp):
+            if final := redirected_page(rec, pages[rec["url"]]):
+                rec.update(result="saved", served_elsewhere=final,
+                           detail=f"{rec['detail']}; the address redirects to {final}: the saved post is not the page served there")
+            elif how := confirm_walled(rec, wp):
                 rec.update(result="live", verified_by=how, detail=f"{rec['detail']}; confirmed in {WALLED_HOW[how]}")
             elif rec.get("stored_confirmed"):
                 rec["detail"] += "; the SEO field holds the new text, the served page waits for a crawl after the save"
@@ -2761,7 +2774,7 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     for rec, live in done:
         rec["rechecked"], rec["rechecks"] = str(day), int(rec.get("rechecks") or 0) + 1
         why = _live_ok(live)
-        final = "" if why else served_elsewhere(rec, live)
+        final = redirected_page(rec, live) if why and walled(live) else ("" if why else served_elsewhere(rec, live))
         if final:                   # v19 (C28.A): another page answers at this address: never judged live
             rec["served_elsewhere"] = final
             why = f"the address redirects to {final}: the saved post is not the page served there"

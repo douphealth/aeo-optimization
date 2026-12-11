@@ -1690,9 +1690,11 @@ host without `www.` and path without its trailing slash, the query kept but for 
 post is not what visitors see: the record stays `saved` (never `live`), carries `served_elsewhere: <final address>` and
 its detail names the redirect instead of "change not on the page". An unwrap (`internal_404` with only `left` counts)
 can no longer read live on another page. Trailing-slash and scheme/www variants are the same page; a `?lang=` copy is
-another page. A later fetch served at the record's own address drops the note. A walled answer is judged as a wall first
-(its redirect may be the challenge's own): WordPress's copy decides (C25.7), and `WordPress.rendered` reads only a
-published post, so a post merged away is never confirmed from it.
+another page. A later fetch served at the record's own address drops the note. A walled answer whose redirect is only the
+wall's own detour (a `/cdn-cgi/` challenge path, a `__cf_chl` query, no real address) is judged as a wall: WordPress's
+copy decides (C25.7). A walled answer that was redirected to another page of the site (`fixer.redirected_page`) is
+`served_elsewhere` and never confirmed from WordPress's copy, in the same run's re-check and in `recheck_stored` alike
+(v19 review; `tests/test_v19_review.py`).
 
 ### C28.B Re-check slots for older saves (`fixer.recheck_stored`)
 The `RECHECK_STORED` (30) GETs a run go, in order, to: saves re-checked before whose window closes within
