@@ -494,6 +494,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["pitch"]:
         return pitch.main(argv[1:])
+    if argv[:1] in (["secret-scan"], ["retention"], ["privacy-plan"]):   # v21 (C30.E): read-only, no config needed
+        from . import privacy
+        return privacy.main(argv)
     ap = argparse.ArgumentParser(prog="aeo", description="Answer Engine Optimization engine for a portfolio of websites")
     ap.add_argument("command")
     ap.add_argument("rest", nargs="*")
