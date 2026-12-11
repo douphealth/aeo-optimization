@@ -70,7 +70,7 @@ from ..http import fetch_as, is_challenge, pmap, retry_budget
 from ..page import is_affiliate, parse
 from ..score import key_terms
 from .links import WORD, TfIdf, bigrams, content_stems, stem, stems
-from ..wp import NoAccess, WordPress, auth_for, nocache
+from ..wp import NoAccess, WordPress, WriteConflict, auth_for, nocache
 from . import Ctx
 from .answerability import draft_for, numbers_grounded
 from .generate import faq_jsonld
@@ -1079,6 +1079,9 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
         got = wp.set_status(state["kind"], pid, "draft")
     except NoAccess:
         raise
+    except WriteConflict as exc:   # v20 (C29.A): the shared lock refused it: nothing changed
+        rec.update(result="deferred", detail=f"not saved: {str(exc)[:200]}")
+        return rec
     except Exception as exc:
         # a save can commit and still fail: look before calling it an error
         try:
@@ -1469,6 +1472,10 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
         kept = _save(wp, post, raw, keep)
     except NoAccess:
         raise
+    except WriteConflict as exc:   # v20 (C29.A): the post changed since this copy, or the shared lock refused: nothing saved
+        for c in applied:
+            c["rec"].update(result="deferred", detail=f"not saved: {str(exc)[:200]}")
+        return recs
     except Exception as exc:
         try:
             after = wp.get(post["kind"], post["id"])

@@ -86,6 +86,8 @@ from urllib.parse import urljoin, urlsplit
 
 from .. import control, store
 from ..config import Site, exact_key, norm_url
+from ..sharedlocks import REDIRECT
+from ..wp import mutate
 from . import Ctx, publish
 from . import prune
 
@@ -1122,6 +1124,11 @@ class Redirects:
         self.wp = wp
         self.url = f"{wp.root}/aeo/v1/redirects"
 
+    def _page(self, path: str) -> str:
+        """The address a redirect entry serves (the lock's page, C29.A)."""
+        host = urlsplit(self.wp.root).netloc if getattr(self.wp, "root", "") else ""
+        return f"https://{host}{path if str(path).startswith('/') else '/' + str(path)}" if host else ""
+
     def listing(self) -> dict[str, int] | None:
         from ..wp import nocache
         try:
@@ -1136,7 +1143,9 @@ class Redirects:
     def add(self, path: str, post_id: int) -> str:
         """"" when the map now holds path -> post_id, else why not."""
         try:
-            r = self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)}, timeout=60)
+            r = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
+                       lambda: self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)}, timeout=60),
+                       url=self._page(path), path=path)
         except Exception as exc:
             return f"{type(exc).__name__}"
         try:
@@ -1152,7 +1161,9 @@ class Redirects:
     def remove(self, path: str) -> str:
         """"" when the map no longer holds the path (removed, or not there), else why not."""
         try:
-            r = self.wp.session.delete(self.url, params={"path": path}, timeout=60)
+            r = mutate(self.wp, "redirect_remove", "posts", 0, REDIRECT,
+                       lambda: self.wp.session.delete(self.url, params={"path": path}, timeout=60),
+                       url=self._page(path), path=path)
         except Exception as exc:
             return f"{type(exc).__name__}"
         if r.status_code != 200:

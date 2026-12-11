@@ -13,17 +13,39 @@ from __future__ import annotations
 
 import os
 import re
+import secrets
 import threading
 from urllib.parse import urlsplit
 
 import requests
 
+from . import journal, sharedlocks
 from .config import norm_url
 from .http import BROWSER
 
 
 class NoAccess(Exception):
     """The site refused to show or save raw post content."""
+
+
+class WriteConflict(Exception):
+    """v20 (C29.A): nothing was saved: the post changed since the copy being edited (someone else saved it), or the
+    shared write lock was refused (LockRefused). The caller skips the write and tries again on a later run."""
+
+
+class LockRefused(WriteConflict):
+    """enforce mode of the shared write lock: another engine holds the page, the token was lost, or the lock store
+    cannot be reached (fail closed). Nothing was saved."""
+
+
+def mutate(wp, op: str, kind: str, post_id, scopes, send, url: str | None = None, **extra):
+    """Run `send` (one WordPress or helper request that changes something) under the page's shared write lock and the
+    write journal (WordPress._write). Every mutation outside this class (prune's robots field, consolidate's redirect
+    map) goes through here; an object that is not a WordPress client (a test's stand-in) just sends."""
+    write = getattr(wp, "_write", None)
+    if write is None:
+        return send()
+    return write(op, kind, post_id, scopes, send, url=url, **extra)
 
 
 def auth_for(domain: str) -> tuple[str, str] | None:
@@ -94,6 +116,93 @@ class WordPress:
         self._local = threading.local()
         self._helper: dict | None = None
         self.last_modified: str | None = None    # the modified time WordPress reported for the last save
+        self.domain = domain
+        self._seen: dict = {}      # (kind, id) -> (sha1 of the raw content last read or saved, link): C29.A
+
+    # ---- v20 (C29.A): the copy being edited, the shared write lock and the write journal at the write boundary ----
+
+    def _seen_map(self) -> dict:
+        if not isinstance(getattr(self, "_seen", None), dict):
+            self._seen = {}
+        return self._seen
+
+    def _post(self, kind: str, item: dict) -> dict:
+        """_as_post, remembering the copy read: a save of this post later checks that the post still holds it."""
+        post = self._as_post(kind, item)
+        try:
+            self._seen_map()[(kind, int(post["id"]))] = (sharedlocks.revision(post["raw"]), post["link"])
+        except (TypeError, ValueError, KeyError):
+            pass
+        return post
+
+    def _domain(self) -> str:
+        d = getattr(self, "domain", None)
+        if d:
+            return d
+        return (urlsplit(getattr(self, "root", "") or "").hostname or "")
+
+    def _url_for(self, kind: str, post_id, url: str | None = None) -> str:
+        """The page address a mutation locks: given, else the one read for this post, else (only when the lock takes
+        part) WordPress's own link for the post id."""
+        if url:
+            return url
+        try:
+            seen = self._seen_map().get((kind, int(post_id)))
+        except (TypeError, ValueError):
+            seen = None
+        if seen and seen[1]:
+            return seen[1]
+        if not sharedlocks.active() or not post_id:
+            return ""
+        try:
+            return str((self.post_state(kind, int(post_id)) or {}).get("link") or "")
+        except Exception:
+            return ""
+
+    def _write(self, op: str, kind: str, post_id, scopes, send, url: str | None = None, expect=None, pre=None,
+               **extra):
+        """One mutation: take the page's shared lock (sharedlocks.guard; observe logs, enforce refuses with
+        LockRefused), run `pre` (the copy check: may raise WriteConflict, or return a value that makes the request
+        unnecessary), check the fencing token right before the request, journal "sent", send, journal "done" or
+        "failed", release the lock."""
+        url = self._url_for(kind, post_id, url)
+        req, dom = secrets.token_hex(6), self._domain()
+        base = {"req": req, "kind": kind, "post_id": post_id, "url": url}
+        try:
+            with sharedlocks.guard(url, scopes, expect) as g:
+                if pre is not None:
+                    try:
+                        skip = pre()
+                    except WriteConflict as exc:
+                        journal.record(op, dom, "conflict", **base, why=str(exc)[:200])
+                        raise
+                    if skip is not None:
+                        journal.record(op, dom, "skipped", **base, why="the live post already holds this change")
+                        return skip
+                g.check()
+                journal.record(op, dom, "sent", **base, token=g.token or None, lock_mode=sharedlocks.mode(), **extra)
+                try:
+                    out = send()
+                except Exception as exc:
+                    journal.record(op, dom, "failed", **base, why=f"{type(exc).__name__}: {str(exc)[:160]}")
+                    raise
+                journal.record(op, dom, "done", **base)
+                return out
+        except sharedlocks.Refused as exc:
+            journal.record(op, dom, "refused", **base, why=str(exc)[:200])
+            raise LockRefused(str(exc)) from None
+
+    def _raw_now(self, kind: str, post_id: int) -> tuple[str, str] | None:
+        """(raw content, modified) of the post as WordPress holds it now, in any status; None when it is gone."""
+        resp = self._http().get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content.raw,modified"},
+                                timeout=40)
+        if resp.status_code == 404:
+            return None
+        item = self._check(resp).json()
+        content = item.get("content") if isinstance(item, dict) else None
+        if not isinstance(content, dict) or not isinstance(content.get("raw"), str):
+            return None
+        return content["raw"], str(item.get("modified") or "")
 
     def _http(self):
         """The session for this thread: `session` in the thread that made the client, a session of its own (same
@@ -157,7 +266,7 @@ class WordPress:
                     raise
                 for item in resp.json():
                     if norm_url(item["link"]) == norm_url(url) and item.get("status") == "publish":
-                        matches.append(self._as_post(kind, item))
+                        matches.append(self._post(kind, item))
         if len(matches) == 1:
             return matches[0]
         if html is None:
@@ -209,7 +318,7 @@ class WordPress:
         if workers <= 2:
             for kind in ("posts", "pages"):
                 for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
-                    yield self._as_post(kind, item)
+                    yield self._post(kind, item)
             return
         from .http import pmap
         params = {"_fields": self.FIELDS}
@@ -222,10 +331,10 @@ class WordPress:
             items, total = firsts[kind]
             chunks = [items] + [pages[(kind, p)] for p in range(2, min(total or 1, max_pages) + 1) if (kind, p) in pages]
             for chunk in chunks:
-                yield from (self._as_post(kind, i) for i in chunk if i.get("status") == "publish")
+                yield from (self._post(kind, i) for i in chunk if i.get("status") == "publish")
             if total is None and len(items) >= per_page:     # no page count: the rest one page after another
                 for item in self._pages_from(kind, params, per_page, max_pages, 2):
-                    yield self._as_post(kind, item)
+                    yield self._post(kind, item)
 
     def _pages_from(self, kind: str, params: dict, per_page: int, max_pages: int, start: int):
         for page in range(start, max_pages + 1):
@@ -249,7 +358,7 @@ class WordPress:
         for kind in ("posts", "pages"):
             for item in self._pages(kind, {"_fields": self.FIELDS, "modified_after": after, "orderby": "modified"},
                                     per_page, max_pages):
-                yield self._as_post(kind, item)
+                yield self._post(kind, item)
 
     def posts_by_ids(self, kind: str, ids, per_page: int = 100):
         """Published items of `kind` with these ids, with raw content, `per_page` ids per request."""
@@ -257,14 +366,14 @@ class WordPress:
         for at in range(0, len(ids), per_page):
             chunk = ids[at:at + per_page]
             for item in self._pages(kind, {"_fields": self.FIELDS, "include": ",".join(map(str, chunk))}, per_page, 1):
-                yield self._as_post(kind, item)
+                yield self._post(kind, item)
 
     def get(self, kind: str, post_id: int) -> dict | None:
         resp = self._http().get(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": self.FIELDS}, timeout=40)
         if resp.status_code == 404:
             return None
         item = self._check(resp).json()
-        return self._as_post(kind, item) if item.get("status") == "publish" else None
+        return self._post(kind, item) if item.get("status") == "publish" else None
 
     def rendered(self, kind: str, post_id: int) -> str:
         """The post's rendered content (the_content with every block, shortcode and filter), read logged in: what the
@@ -323,14 +432,18 @@ class WordPress:
                         return {"kind": kind, **{k: it.get(k) for k in ("id", "status", "slug", "link", "modified")}}
         return None
 
-    def set_status(self, kind: str, post_id: int, status: str, slug: str | None = None) -> str:
+    def set_status(self, kind: str, post_id: int, status: str, slug: str | None = None, url: str | None = None) -> str:
         """Set a post's status ("draft" to take an unserved duplicate off the site, or the backed-up status and slug to
-        restore it); never "trash" and never a delete. Returns the status WordPress reports after the save."""
+        restore it); never "trash" and never a delete. Returns the status WordPress reports after the save. Under the
+        page's shared write lock (scopes content, links, status) and the write journal (C29.A)."""
         if status not in ("draft", "publish"):
             raise ValueError(f"status {status!r} is not one the engine sets")
         body = {"status": status, **({"slug": slug} if slug else {})}
-        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status"},
-                                             json=body, timeout=60))
+
+        def send():
+            return self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status"},
+                                                 json=body, timeout=60))
+        resp = self._write("status", kind, post_id, sharedlocks.STATUS, send, url=url, status=status)
         return str(resp.json().get("status") or "")
 
     def helper(self) -> dict:
@@ -364,19 +477,54 @@ class WordPress:
         """"yoast", "rankmath" or "none", as the helper reports it ("none" without the helper)."""
         return self.helper().get("seo_plugin", "none")
 
-    def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False) -> str:
+    def save(self, kind: str, post_id: int, content: str, keep_modified: bool = False, expect: str | None = None,
+             url: str | None = None) -> str:
         """Save the post's content. keep_modified asks the helper to leave the modified date as it was (a markup or
         link fix is not a content change, and Google asks for dates to move only with one); it is sent only when the
         helper offers it, so without the helper the date moves as usual. `last_modified` then holds the date
-        WordPress reports, which lets the caller check that the date really stayed."""
+        WordPress reports, which lets the caller check that the date really stayed.
+
+        v20 (C29.A), at the write boundary, under the page's shared write lock: the post is read again right before
+        the save. When it already holds `content` nothing is sent (a re-run after a lost record never writes twice);
+        when it no longer holds the copy being edited (`expect`, else the copy this client last read or saved of the
+        post) WriteConflict is raised and nothing is saved: someone else changed the post since."""
         body: dict = {"content": content}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
-        resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content.raw,modified"},
-                                             json=body, timeout=60))
-        item = resp.json()
-        self.last_modified = item.get("modified")
-        return item["content"]["raw"]
+        try:
+            known = sharedlocks.revision(expect) if expect is not None else (self._seen_map().get((kind, int(post_id))) or (None,))[0]
+        except (TypeError, ValueError):
+            known = None
+
+        def pre():
+            if known is None:
+                return None
+            now = self._raw_now(kind, post_id)
+            if now is None:
+                return None
+            raw, modified = now
+            if raw == content:
+                self.last_modified = modified or None
+                return raw
+            if sharedlocks.revision(raw) != known:
+                raise WriteConflict(f"{kind}/{post_id} changed since the copy being edited (modified {modified or '?'}): "
+                                    "nothing saved")
+            return None
+
+        def send():
+            resp = self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,content.raw,modified"},
+                                                 json=body, timeout=60))
+            item = resp.json()
+            self.last_modified = item.get("modified")
+            return item["content"]["raw"]
+        saved = self._write("save", kind, post_id, sharedlocks.CONTENT, send, url=url,
+                            expect=expect, pre=pre, rev_before=known, rev_after=sharedlocks.revision(content))
+        try:
+            seen = self._seen_map().get((kind, int(post_id)))
+            self._seen_map()[(kind, int(post_id))] = (sharedlocks.revision(saved), seen[1] if seen else (url or ""))
+        except (TypeError, ValueError):
+            pass
+        return saved
 
     def get_seo_meta(self, kind: str, post_id: int) -> dict | None:
         """The SEO plugin's title and description as they are now ({"title", "description"}, "" when unset), read
@@ -393,7 +541,7 @@ class WordPress:
         return {"title": str(meta.get(keys[0]) or ""), "description": str(meta.get(keys[1]) or "")}
 
     def set_seo_meta(self, kind: str, post_id: int, title: str | None = None, description: str | None = None,
-                     keep_modified: bool = True) -> bool:
+                     keep_modified: bool = True, url: str | None = None) -> bool:
         """Write the SEO title and/or meta description into the fields of the site's SEO plugin (Yoast or Rank Math)
         through the helper. True only when WordPress answers with the values written (after its own whitespace
         clean-up). False when it is not possible here (no helper, no supported SEO plugin, nothing to write, or the
@@ -411,8 +559,9 @@ class WordPress:
         body: dict = {"meta": meta}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
-        resp = self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta,modified"},
-                                 json=body, timeout=60)
+        resp = self._write("seo_meta", kind, post_id, sharedlocks.META,
+                           lambda: self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta,modified"},
+                                                     json=body, timeout=60), url=url, fields=",".join(sorted(meta)))
         if resp.status_code in (400, 401, 403, 404):
             return False
         resp.raise_for_status()

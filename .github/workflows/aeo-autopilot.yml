@@ -143,6 +143,13 @@ jobs:
       REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
       REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
       REDDIT_USER_AGENT: ${{ secrets.REDDIT_USER_AGENT }}
+      # v20 (C29.A): the portfolio's shared write lock (amazon-optimization ace/locks.py protocol). Nothing is locked
+      # until the owner adds both secrets: AEO_LOCKS_URL (github://douphealth/amazon-optimization@locks, the store ACE
+      # uses) and AEO_LOCKS_TOKEN (a fine-grained token that may write that branch's contents). Mode stays "observe"
+      # (lock, log, never block) until the owner sets the repository variable AEO_SHARED_LOCKS to "enforce".
+      AEO_LOCKS_URL: ${{ secrets.AEO_LOCKS_URL }}
+      AEO_LOCKS_TOKEN: ${{ secrets.AEO_LOCKS_TOKEN }}
+      AEO_SHARED_LOCKS: ${{ vars.AEO_SHARED_LOCKS || 'observe' }}
       # WordPress Application Passwords: the fixer only touches sites whose secret is set
       WP_AUTH_GEARUPTOFIT_COM: ${{ secrets.WP_AUTH_GEARUPTOFIT_COM }}
       WP_AUTH_PLANTASTICHAVEN_COM: ${{ secrets.WP_AUTH_PLANTASTICHAVEN_COM }}

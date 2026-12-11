@@ -72,6 +72,7 @@ from urllib.parse import urlsplit
 from .. import control, store
 from ..config import Site, norm_url
 from ..revisions import PROSE_MIN_WORDS   # changed prose words that make unexplained revisions an owner edit
+from ..wp import WriteConflict
 from . import Ctx, publish
 
 KIND = "prune_noindex"
@@ -964,9 +965,14 @@ def _read_state(wp, kind: str, pid: int) -> dict | None:
     return resp.json() or None
 
 
-def _write_meta(wp, kind: str, pid: int, key: str, value) -> dict:
-    resp = wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
-                           json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60)
+def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None) -> dict:
+    """The robots field through the helper, under the page's shared write lock (scope indexing) and the write journal
+    (aeo/wp.py mutate, C29.A); enforce mode refuses with wp.LockRefused and nothing is written."""
+    from ..wp import mutate
+    from ..sharedlocks import ROBOTS
+    resp = mutate(wp, "robots", kind, pid, ROBOTS,
+                  lambda: wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
+                                          json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60), url=url)
     if resp.status_code in (400, 401, 403, 404):
         return {"error": f"HTTP {resp.status_code}"}
     resp.raise_for_status()
@@ -1055,7 +1061,10 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     _save_record(site.domain, rec)          # on file before the write: a crash still counts against the cap
     try:
         try:
-            got = _write_meta(wp, kind, pid, key, new)
+            got = _write_meta(wp, kind, pid, key, new, url=url)
+        except WriteConflict as exc:     # v20 (C29.A): the shared lock refused it: nothing was written, nothing to undo
+            rec.update(result="skipped", detail=f"not written: {str(exc)[:200]}")
+            return rec
         except Exception as exc:
             got = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
         ok_write = not got.get("error") and _same(plugin, (got.get("meta") or {}).get(key), new)
