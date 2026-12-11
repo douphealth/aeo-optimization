@@ -103,7 +103,9 @@ def sort_key(r: dict) -> tuple:
     p = str(r.get("priority") or "")
     if not re.fullmatch(r"P[1-4]", p):
         return (9, 9, -float(r.get("impact") or 0), str(r.get("added", "")), r.get("id", 0))
-    return (int(p[1]), UNIT_RANK.get(r.get("unit"), 3), -weight(r), str(r.get("added", "")), r.get("id", 0))
+    # v18 (C27.G): on an indexation-first site, rows on pages with search history or inlinks lead their priority
+    return (int(p[1]), 0 if r.get("index_evidence") else 1, UNIT_RANK.get(r.get("unit"), 3), -weight(r),
+            str(r.get("added", "")), r.get("id", 0))
 
 
 def doable(r: dict) -> bool:
@@ -176,6 +178,45 @@ class SiteData:
         self.auto = set(cfg.fixes_for(site))
         self.fixer_ready = fixer_ready(site.domain, day)
         self.runs = runs if runs is not None else {}      # (step, site) -> [(day, result)]: routing reads the gates
+        from .routing import index_first
+        self.index_first = index_first(site.domain)
+        self._evidence: dict[str, dict] | None = None
+
+    def page_evidence(self) -> dict[str, dict]:
+        """norm_url -> {"clicks", "impressions", "inlinks"}: Google clicks and impressions over the whole 16-month
+        history (gsc_page_weekly_16m.csv) and inlinks from the page audit. Read once, only on an indexation-first site."""
+        if self._evidence is None:
+            import csv
+            from .searchdata import folder
+            out: dict[str, dict] = {}
+            p = folder(self.site.domain) / "gsc_page_weekly_16m.csv"
+            if p.exists():
+                with p.open(newline="", encoding="utf-8") as f:
+                    for row in csv.DictReader(f):
+                        e = out.setdefault(norm_url(row.get("page") or ""), {"clicks": 0.0, "impressions": 0.0, "inlinks": 0})
+                        for k in ("clicks", "impressions"):
+                            try:
+                                e[k] += float(row.get(k) or 0)
+                            except ValueError:
+                                pass
+            audit = store.read_json(store.data("audit", f"{self.site.domain}.json"), {}) or {}
+            for row in audit.values() if isinstance(audit, dict) else []:
+                if isinstance(row, dict) and row.get("url"):
+                    e = out.setdefault(norm_url(row["url"]), {"clicks": 0.0, "impressions": 0.0, "inlinks": 0})
+                    try:
+                        e["inlinks"] = int(row.get("inlinks") or 0)
+                    except (TypeError, ValueError):
+                        pass
+            self._evidence = out
+        return self._evidence
+
+
+def index_evidence(r: dict, sx: "SiteData") -> int:
+    """On an indexation-first site (routing.index_first): how many of the row's pages have Google impressions or
+    clicks in the 16-month history or at least one inlink (real source evidence only; 0 when none or no URL)."""
+    urls, _ = row_urls(r, sx.site)
+    ev = sx.page_evidence()
+    return sum(1 for u in urls if (e := ev.get(norm_url(u))) and (e["impressions"] > 0 or e["clicks"] > 0 or e["inlinks"] > 0))
 
 
 def fixer_ready(domain: str, day: date) -> bool:
@@ -535,6 +576,10 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        if sx.index_first and (n := index_evidence(r, sx)):
+            r["index_evidence"] = n
+        else:
+            r.pop("index_evidence", None)
         if why:
             r["route"] = why
         else:

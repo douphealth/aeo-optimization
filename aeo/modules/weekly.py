@@ -109,7 +109,7 @@ def ai_visibility_lines(domain: str) -> tuple[list[str], dict | None]:
     if not ai or ai.get("status") == "missing" or ai.get("sessions") is None:
         return ["AI visibility: not measured"], None
     per = ai.get("period") or {}
-    head = f"AI visibility (GA4 AI-assistant sessions, 28 days to {per.get('end', '?')} vs the 28 before)"
+    head = f"AI visibility (referral: GA4 AI-assistant sessions, 28 days to {per.get('end', '?')} vs the 28 before)"
     n, p = ai.get("sessions"), ai.get("prior_sessions")
     if ai.get("status") == "too_few" or n < MIN_AI_SESSIONS:
         out = [head, f"{n} sessions (prior {'n/a' if p is None else p}): too few sessions to judge"]
@@ -123,10 +123,13 @@ def ai_visibility_lines(domain: str) -> tuple[list[str], dict | None]:
             out.append("Top pages: " + ", ".join(pages))
     bing = ai.get("bing_ai") or {}
     if bing.get("status") == "measured" and bing.get("citations") is not None:
-        out.append(f"Bing AI citations: {bing['citations']}")
+        out.append(f"Bing AI citations: {bing['citations']} (proxy: Bing's AI Performance export)")
     el = ai.get("eligible") or {}
     if el.get("checked"):
-        out.append(f"Eligible for AI answers: {el.get('eligible', 0)} of {el['checked']} important pages")
+        out.append(f"Eligible for AI answers: {el.get('eligible', 0)} of {el['checked']} important pages (proxy)")
+    direct = (geo.get("measurement") or {}).get("direct_citations")
+    if direct:
+        out.append(direct[:1].upper() + direct[1:])     # v18 (C27.H): never a proxy presented as citations
     return out, ai
 
 

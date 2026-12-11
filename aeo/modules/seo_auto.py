@@ -974,6 +974,24 @@ def _live(url: str):
     return fetch_as(busted(url), "Googlebot")
 
 
+def _browser(url: str):
+    from .fixer import busted
+    return fetch(busted(url))
+
+
+def _look(url: str):
+    """The live page for a decision (v18, C27.F): Googlebot's user agent first; when that answers a wall for this
+    runner (fixer.walled: a challenge or a plain 401/403/429, plantastichaven's Cloudflare 403 to a Googlebot user
+    agent from a non-Google address), a browser's user agent (read-only GET, the same fallback as tier_a._look).
+    A wall on both stays a wall: the page is never judged from it."""
+    from .fixer import walled
+    live = _live(url)
+    if _ok(live) or not walled(live):
+        return live
+    alt = _browser(url)
+    return alt if _ok(alt) else live
+
+
 def _ok(live) -> bool:
     return live.status == 200 and not is_challenge(live.status, live.headers, live.text)
 
@@ -1231,11 +1249,11 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
     after = getattr(wp, "last_modified", None)
     kept = not (after and post.get("modified") and after != post["modified"])
     time.sleep(RECHECK_WAIT)
-    live = _live(post["link"] if post.get("link") else recs[0]["url"])
+    live = _look(post["link"] if post.get("link") else recs[0]["url"])
     # review R3: a wall for this runner (a challenge, or a plain 401/403/429: fixer.walled) is not the page failing
     if not _ok(live) and not walled(live):
         time.sleep(RECHECK_WAIT)
-        live = _live(recs[0]["url"])
+        live = _look(recs[0]["url"])
     if not _ok(live) and not walled(live):
         restore = {f: fields_before.get(f, "") for f in values}
         try:
@@ -1292,8 +1310,10 @@ def waiting_reason(wp) -> str:
     return "missing " + " and ".join(lacks) + " (never a date move for a title)"
 
 
-def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
-    """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`."""
+def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
+    """seo_title / seo_description for one site (module docstring). Dry run (planned, nothing written) unless `apply`.
+    `stale` (v18, C27.E: the doctor finds the Search Console data stale): like a Google update hold, only the reasons
+    that judge no traffic (HOLD_SAFE: a missing or cut-off field) run."""
     from .. import control
     from . import refresh as R
     from .fixer import APPLIED, _own_hold, _sibling_hold, own_edits
@@ -1303,6 +1323,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         return {"planned": 0, "reason": "seo_title / seo_description not switched on" if site.wordpress else "not WordPress"}
     plan: dict = {"day": str(ctx.day), "kinds": kinds, "picked": [], "skipped": []}
     held, why = R.hold(ctx.day, site.domain)
+    if stale and not held:
+        held, why = True, stale
     reasons = {k: kind_reasons(ctx.cfg, k) for k in kinds}
     if held and site.domain not in control.settings()["paused"]:
         # a Google update hold stops what judges clicks (no_query, ctr); a field that is missing or cut off judges no
@@ -1358,7 +1380,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         if reason:
             plan["skipped"].append({"url": cand["url"], "reason": reason})
             continue
-        live = _live(cand["url"])
+        live = _look(cand["url"])
         if not _ok(live):
             plan["skipped"].append({"url": cand["url"], "reason": f"the live page did not answer 200 (HTTP {live.status}): not touched"})
             continue

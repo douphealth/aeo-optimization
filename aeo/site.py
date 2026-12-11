@@ -57,6 +57,30 @@ HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referre
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
            # always revalidated (never stale), but an unchanged file costs a 304, not a download
            + "".join(f"/{name}\n  Cache-Control: no-cache\n" for name in DATA_FILES))
+# v18 (C27.D): with sites.yaml `dashboard: {public: summary}` the full data files go to dist/private/ (served only through
+# /api/detail behind the Cloudflare Access check; functions/private/ answers 404 to direct requests) and data.json is a
+# public summary with no operational detail
+PRIVATE_DIR = "private"
+OPEN_NOTE = ("Private view needs Cloudflare Access (infra/setup_remote.py); until then the full data is public, here and "
+             "in the public GitHub repository.")
+PUBLIC_NOTE = ("Public summary only. The detail (queue, URLs, write records, backups, decisions, prepared patches) "
+               "loads after a Cloudflare Access login, through /api/detail. The GitHub repository itself is public: its "
+               "data/ folder holds the same records for anyone reading it; making it private is the owner's decision.")
+
+
+def public_summary(payload: dict) -> dict:
+    """data.json when the detail is private: counts only, no URL, no write record, backup, decision, credential flag or
+    prepared patch. An allowlist: a new payload key is private until it is added here."""
+    acts = payload.get("actions") or []
+    return {"public_summary": True, "generated": payload.get("generated"), "today": payload.get("today"),
+            "sites": len(payload.get("sites") or []), "open_actions": sum(1 for a in acts if isinstance(a, dict) and a.get("status") != "done"),
+            "detail": "api/detail?file=data.json", "note": PUBLIC_NOTE}
+
+
+def split_public(cfg) -> bool:
+    """sites.yaml `dashboard: {public: summary}` (v18): the public data.json is a summary, the rest is private."""
+    d = ((getattr(cfg, "raw", None) or {}).get("dashboard") or {}) if cfg is not None else {}
+    return isinstance(d, dict) and str(d.get("public") or "").strip().lower() == "summary"
 ROBOTS = "User-agent: *\nDisallow: /\n"
 WORKFLOW = ".github/workflows/aeo-autopilot.yml"
 SETUP_CMD = r".venv\Scripts\python.exe infra\setup_secrets.py"
@@ -2179,18 +2203,40 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")
+    private = split_public(_config()[5])
+    if not private:
+        payload["privacy"] = {"split": False, "note": OPEN_NOTE}
+    dump = lambda doc: json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str)   # noqa: E731
+    shutil.rmtree(out / PRIVATE_DIR, ignore_errors=True)
     for name, doc in zip(DATA_FILES, split(payload)):
-        (out / name).write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")
+        if private:
+            (out / PRIVATE_DIR).mkdir(exist_ok=True)
+            (out / PRIVATE_DIR / name).write_text(dump(doc), encoding="utf-8")
+            if name != "data.json":
+                (out / name).unlink(missing_ok=True)      # never left public from an earlier build
+        else:
+            (out / name).write_text(dump(doc), encoding="utf-8")
+    if private:
+        (out / "data.json").write_text(dump(public_summary(payload)), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
     (out / "robots.txt").write_text(ROBOTS, encoding="utf-8")
-    copied = _copy_previews(out, payload.get("today"))
+    # previews hold page text and URLs: never in a public build whose detail is private (v18 review)
+    copied = [] if private else _copy_previews(out, payload.get("today"))
+    if private:
+        shutil.rmtree(out / "previews", ignore_errors=True)
     for m in mirror:
         target = Path(m)
         if target.resolve() == out.resolve():
             continue
         target.mkdir(parents=True, exist_ok=True)
         for name in (*ASSET_FILES, *DATA_FILES, "_headers", "robots.txt"):
-            shutil.copyfile(out / name, target / name)
+            if (out / name).exists():
+                shutil.copyfile(out / name, target / name)
+        shutil.rmtree(target / PRIVATE_DIR, ignore_errors=True)
+        if private:
+            shutil.rmtree(target / "previews", ignore_errors=True)
+        if (out / PRIVATE_DIR).is_dir():
+            shutil.copytree(out / PRIVATE_DIR, target / PRIVATE_DIR)
         for rel in copied:
             (target / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(out / rel, target / rel)

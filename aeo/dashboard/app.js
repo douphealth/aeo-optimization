@@ -451,6 +451,8 @@
 
   /* ---------------- lazy files: pages.json and index.json load when their view opens ---------------- */
   let TYPES = {};   // issue_types from data.json: {code: {category, points, message, fix, owner, auto}}
+  // v18 (C27.D): set when data.json is the public summary and the private detail came through /api/detail
+  let DETAIL = false;
   const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null } };
   // an issue is its code (all fields from the table) or {code, the fields that differ}
   const expandIssue = (i, types) => (typeof i === "string" ? Object.assign({ code: i }, (types || TYPES)[i]) : Object.assign({}, (types || TYPES)[i && i.code], i));
@@ -3623,12 +3625,37 @@
             h("div", { class: "t-label" }, badge(label, tone)),
             h("div", { class: "t-val" }, num(byEx[k] || 0))))))),
       helperDiagnosticsBlock(state.site || ""),
+      undoBlock(domains),
       block({ title: "Per-site outcomes & 28-day comparisons", sub: "Each metric stands in its own unit (never added). Windows overlapping a Google core or spam update say not judged; uncovered windows say missing." },
         table(siteCols, siteRows, state.outcomes, ["sort", "dir", "page"], null, { pageSize: 20, stack: true })),
       block({ title: `Prepared patches & research reports (${num(prepRows.length)})`, sub: "Read-only research and prepared proposals written by `python -m aeo execute`. Grounded SEO title proposals include one-click approval; nothing writes live without your decision." },
         prepRows.length ? table(prepCols, prepRows, state.outcomes, ["psort", "pdir", "ppage"], null, { pageSize: 20, stack: true })
           : empty("No prepared patches or research reports written yet. The next morning run (or `python -m aeo execute`) writes them here.")),
     ];
+  }
+
+  // v18 (C27.C): measured vs measuring changes, and how each recent write is undone (text nodes only)
+  function undoBlock(domains) {
+    const sites = ((DATA.outcomes || {}).sites) || {};
+    const m = { measured: 0, measuring: 0, not_judged: 0 };
+    const rows = [];
+    for (const d of domains) {
+      const S = sites[d] || {};
+      for (const k of Object.keys(m)) m[k] += ((S.measured || {})[k]) || 0;
+      for (const r of S.rollbacks || []) rows.push(Object.assign({ site: d }, r));
+    }
+    const cols = [
+      { key: "date", label: "Date" },
+      { key: "site", label: "Site", render: (r) => siteName(r.site) },
+      { key: "fix", label: "Kind" },
+      { key: "url", label: "Page", cls: "title-cell", render: (r) => pagePath(r.url || "") },
+      { key: "result", label: "State", render: (r) => badge(r.result === "live" ? "live (verified)" : r.result, r.result === "live" ? "good" : "warn") },
+      { key: "command", label: "Undo", nosort: true, render: (r) => r.command ? h("code", null, String(r.command)) : h("span", { class: "muted-text" }, "no backup recorded") },
+    ];
+    return block({ title: `Writes and how to undo them (${num(rows.length)})`,
+      sub: `Saved, live (seen on a cache-bypassing fetch) and unverified writes of the last 28 days. Impact: ${num(m.measured)} changes measured, ${num(m.measuring)} still measuring, ${num(m.not_judged)} not judged.` },
+      rows.length ? table(cols, rows, state.outcomes, ["usort", "udir", "upage"], null, { pageSize: 20, stack: true })
+        : empty("No engine write in the last 28 days."));
   }
 
   function bloatView() {
@@ -3914,7 +3941,23 @@
   paintRemote();
 
   // revalidated on every open (a 304 when unchanged), never served stale
-  fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
+  const getJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  // v18 (C27.D): a public summary means the detail is private: it loads through /api/detail after an Access login
+  fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => !(d && d.public_summary) ? d
+    : getJson("api/detail?file=data.json").then((full) => {
+      DETAIL = true;
+      for (const L of Object.values(LAZY)) L.file = "api/detail?file=" + L.file;   // the lazy files are private too
+      return full;
+    }, () => ({ __summary: d }))).then((d) => {
+    if (d && d.__summary) {
+      const s = d.__summary;
+      main.replaceChildren(h("section", { class: "card" }, h("h2", null, "AEO engine"),
+        h("p", null, `${s.sites} sites · ${s.open_actions} open actions · built ${fmtWhen(s.generated)}`),
+        h("p", { class: "note" }, s.note || ""),
+        h("p", { class: "note" }, "To see everything, sign in: open this dashboard at its Cloudflare Access address and log in with the owner account (set up by infra/setup_remote.py).")));
+      document.getElementById("updated").textContent = "Summary";
+      return;
+    }
     DATA = d;
     for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
     for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
@@ -3936,7 +3979,8 @@
     setInterval(paintUpdated, 5 * 60e3);   // the run's age keeps growing while the page stays open
     document.getElementById("brand-sub").textContent = `${DATA.sites.length} sites · ${repo() || "local build"}`;
     paintRemote();   // the header label depends on the repository too, and the session check may have answered first
-    fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`), repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
+    fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`),
+      DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     route();
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));

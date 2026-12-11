@@ -1178,6 +1178,8 @@ def _sibling_hold(site: Site, url: str, day, post_id=None) -> str:
         d = co.post_recently_edited(site.domain, ref, days=EDIT_HOLD_DAYS, today=day)
         if not d.go:
             return f"held for sibling: {d.reason}; tried again on a later run"
+    if post_id:      # v18 (C27.A): the post is claimed for this run's save; record() drops the lease, else it expires
+        co.lease(site.domain, "edit", [{"url": url, "post_id": str(post_id)}])
     return ""
 
 

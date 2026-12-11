@@ -8,6 +8,21 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v18: 2026-12-11
+
+- **Coordination:** leases in `data/coord/<domain>.json` before every save, inspection and submission; sibling leases
+  honoured; a save waits when a sibling's save record cannot be read (fail closed); overlaps after v17's gates counted
+  apart (contract C27.A).
+- **Dashboard:** with `dashboard: {public: summary}` the public `data.json` is a summary; the detail loads only after a
+  Cloudflare Access login through `/api/detail`. Off in sites.yaml until Cloudflare Access is set up
+  (`infra/setup_remote.py`). The repository and its `data/` stay public (C27.D).
+- **Holds and routing:** seo-auto, refresh and demand make no traffic-judged write from stale Search Console data (C27.E); content asks
+  wait on sites Google barely indexes, and rows on pages with search history lead (C27.G); unvalued P3/P4 rows group.
+- **Fixes:** seo_auto reads a page walled for Googlebot as a browser (plantastichaven: 9 candidates, 0 written on
+  12-11); SEO fields listed on gearuptofit.com and efficientgptprompts.com (C27.F).
+- **Labels:** AI figures are sampled citation, referral or proxy, and direct citation measurement says it is unavailable
+  (C27.H); affiliate clicks are a proxy, never revenue, and GA4 revenue setup is one grouped owner row (C27.I).
+
 ## Engine v17: 2026-12-10
 
 docs/engine-contracts.md C26.
@@ -624,7 +639,7 @@ Add `--no-post` to write reports without delivering them.
 - **Views:** Today, Decisions (inbox and content refreshes), Growth plan (90-day plan, actions), Search & indexation, AI answers (answers, citation targets, brand and competitors, crawlers), Pages, Monetization, Autopilot (runs and schedule, reports) and Settings, plus one page per site. Deep links (`#/refresh/<id>`, `#/site/<domain>`) work.
 - **Technical:** plain HTML, CSS and JS with a strict Content-Security-Policy and no outside requests; light and dark, phone width, keyboard accessible.
 - **Buttons:** without a control API session (the default) they act through GitHub: a decision opens a prefilled issue that the owner submits, Run now opens the autopilot workflow (see `docs/control-and-refresh.md`). With the optional control API behind Cloudflare Access (`infra/setup_remote.py`) they act directly.
-- **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. The data in this repository is public while the repository is public.
+- **Privacy:** `infra/setup_remote.py` also puts the dashboard behind a Cloudflare Access login. With `dashboard: {public: summary}` (v18) the public `data.json` holds counts only and the detail is served by `/api/detail` after the Access check. The data in this repository is public while the repository is public.
 
 ## Repository size
 

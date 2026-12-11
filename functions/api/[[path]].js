@@ -7,6 +7,7 @@
 //                     with the owner's own text, at most 60 and 155 characters, or decision "revert" with no note)
 // POST /api/run       {command, site}                  -> starts a workflow run (allow-listed commands)
 // GET  /api/runs      the last 10 runs of the autopilot workflow (signed-in users only)
+// GET  /api/detail?file=data.json|pages.json|index.json  the private dashboard detail (signed-in users only, v18)
 //
 // Writes need ALL of: a Cloudflare Access login (the JWT is verified here, not just trusted), the Pages
 // secrets GITHUB_TOKEN, GITHUB_REPO, CF_ACCESS_TEAM_DOMAIN and CF_ACCESS_AUD, and (if set) an email in
@@ -15,6 +16,7 @@
 // are refused. The committed decision says "owner", never the login email: the repository is public.
 
 const WORKFLOW = "aeo-autopilot.yml";
+const DETAIL_FILES = ["data.json", "pages.json", "index.json"];   // dist/private/ (aeo/site.py DATA_FILES)
 const KINDS = {
   refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
@@ -161,6 +163,19 @@ export async function onRequest({ request, env, params }) {
       const j = await r.json();
       return json({ runs: (j.workflow_runs || []).map((x) => ({ id: x.id, status: x.status, conclusion: x.conclusion, event: x.event,
         started: x.run_started_at || x.created_at, updated: x.updated_at, url: x.html_url, title: x.display_title })) });
+    }
+    // v18 (C27.D): the dashboard's private detail (dist/private/*.json) for a verified Access login only; the static
+    // copy is not served directly (functions/private/[[path]].js answers 404)
+    if (route === "detail" && request.method === "GET") {
+      const user = await accessUser(request, env);
+      if (user.error) return json({ error: user.error }, 403);
+      const file = new URL(request.url).searchParams.get("file") || "data.json";
+      if (!DETAIL_FILES.includes(file)) return json({ error: "not found" }, 404);
+      if (!env.ASSETS) return json({ error: "no static assets binding" }, 500);
+      const r = await env.ASSETS.fetch(new Request(new URL(`/private/${file}`, request.url)));
+      if (!r.ok) return json({ error: `detail not built (${r.status})` }, 404);
+      return new Response(r.body, { status: 200, headers: { "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store", "x-robots-tag": "noindex" } });
     }
     if (request.method !== "POST" || !["decide", "run"].includes(route)) return json({ error: "not found" }, 404);
     if (!sameOrigin(request) || !(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad request" }, 400);

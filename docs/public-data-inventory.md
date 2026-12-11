@@ -91,6 +91,15 @@ No folder is class *personal* or *credential*.
 `opportunities`, `monetize`) answered 200 without a login; `/api/runs` answered 403. The repository issues are public
 too (1 `aeo-inbox`, 1 unlabelled).
 
+**v18 (2026-12-11, docs/engine-contracts.md C27.D):** with `sites.yaml dashboard: {public: summary}` the public
+`/data.json` holds counts only (sites, open actions, build time); the full files are in `dist/private/`, answer 404 to
+direct requests and are served by `GET /api/detail` only after the Cloudflare Access JWT check. This hides nothing from
+anyone reading the GitHub repository: `data/` is committed and public while the repository is. **The portfolio's
+sites.yaml leaves the split off for now:** nothing here records Cloudflare Access as set up on the Pages project
+(not re-checked on 2026-12-11), and without it the detail could not be served to anyone; the dashboard says so in its sidebar. After `infra/setup_remote.py`, add
+`dashboard: {public: summary}`. Making the repository
+private stays the owner's decision (Actions minutes: section 4).
+
 ## 3. Who reads these paths
 
 | Path | Reader | How |

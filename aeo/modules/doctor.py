@@ -105,6 +105,34 @@ def freshness(domain: str, entries: dict, today: date) -> dict:
     return out
 
 
+# what each step judges traffic from (v18, C27.E): on a site where one of these sources is older than its cadence
+# (CADENCE_DAYS) or missing, its traffic-judging writes stop: seo-auto keeps only the reasons an update hold keeps
+# (a missing or cut-off field), refresh drafts nothing new (Tier A and approved refreshes judge no traffic and run),
+# demand writes no WordPress draft
+WRITE_SOURCES = {"seo-auto": ("gsc",), "refresh": ("gsc",), "demand": ("gsc",)}
+
+
+def stale_for(domain: str, sources, today: date) -> str:
+    """Why a step must not write on this site from `sources`, or "": a source the doctor's freshness record
+    (data/connections.json `freshness`) lists as missing, or whose last day is older than its cadence today (the age is
+    judged again from the record's end day, so an older record still counts). A site with no freshness record at all
+    has not been checked by the doctor yet: not judged here (the morning chain runs doctor before every write)."""
+    rec = ((store.read_json(store.data("connections.json"), {}) or {}).get("freshness") or {}).get(domain)
+    if not isinstance(rec, dict):
+        return ""
+    out = []
+    for src in sources:
+        e = rec.get(src)
+        if not isinstance(e, dict):
+            continue
+        end, max_age = _d(e.get("end")), int(e.get("max_age_days") or CADENCE_DAYS.get(src, 0))
+        if end is None:
+            out.append(f"{CADENCE_LABEL.get(src, src)} data missing")
+        elif (today - end).days > max_age:
+            out.append(f"{CADENCE_LABEL.get(src, src)} data ends {end} ({(today - end).days} days, limit {max_age})")
+    return ("stale source, no live write (fail closed): " + "; ".join(out)) if out else ""
+
+
 RUN_SLOT = re.compile(r"(\d{4}-\d{2}-\d{2})-(morning|afternoon)")
 
 

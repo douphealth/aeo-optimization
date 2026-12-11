@@ -53,12 +53,44 @@ GROUP_TEXT = {
                "video, own evidence); the engine cannot write experience",
     "helper": "Install the AEO helper on {site} (dispatch `aeo helper`): {n} engine fixes wait for it",
     "bulk-dates": "Watch: bulk sitemap-date changes without an engine save on {n} sites; no date is moved to look fresh",
+    "revenue-tracking": "Revenue tracking in GA4 on {n} sites: GA4 records no revenue (no AdSense / Ad Manager link, "
+                        "no purchase or ad_impression events with value); only you can set this up in GA4 Admin",
+    "low-value": "Low-value asks on {site}: {n} rows at P3/P4 with no value the data supports; kept together for "
+                 "reference, the engine decides none of them",
     "entity-facts": "Canonical brand facts for {n} sites (an entity block in sites.yaml: description, founder, "
                     "founding_year, sameAs): only you know them; the entity audit compares nothing until they are set",
 }
 WATCH_GROUPS = ("bulk-dates",)
+# open members a group needs (2 by default): low-value rows are grouped only when there are enough to clutter the queue
+GROUP_MIN = {"low-value": 3}
 # one row for the whole portfolio (v15, C25.6): watch groups, and the owner's canonical-facts ask on every site
-CROSS_SITE = WATCH_GROUPS + ("entity-facts",)
+CROSS_SITE = WATCH_GROUPS + ("entity-facts", "revenue-tracking")
+
+
+# indexation first (v18, C27.G): a site whose inspected sitemap URLs Google almost all leaves out of the index gets no
+# new content ask until indexation work is done (gearuptofit.com 1 of 530, affiliatemarketingforsuccess.com 1 of 120
+# in data/indexation of 2026-12-07)
+INDEX_FIRST_RATE = 0.05
+INDEX_FIRST_MIN_PAGES = 20
+
+
+def index_first(domain: str) -> str:
+    """Why content asks on this site wait for indexation work, or "" (data/indexation/<domain>.json: indexed/total)."""
+    doc = store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}
+    try:
+        total, indexed = int(doc.get("total") or 0), int(doc.get("indexed") or 0)
+    except (TypeError, ValueError):
+        return ""
+    if total < INDEX_FIRST_MIN_PAGES or indexed / total >= INDEX_FIRST_RATE:
+        return ""
+    return (f"indexation first: Google indexes {indexed} of {total} sitemap URLs ({indexed / total:.1%}, data/indexation "
+            f"of {doc.get('updated') or '?'}); no new content ask until indexation work is done: watched")
+
+
+def content_ask(r: dict) -> bool:
+    """A row that asks for new or rewritten content (first-hand work, demand pages)."""
+    src, text = str(r.get("source", "")), str(r.get("action", ""))
+    return src.startswith(CONTENT_SOURCES) or src == "demand" or (src in ("refresh", "updates") and bool(FIRST_HAND.search(text)))
 
 
 # ---------------- kinds ----------------
@@ -212,6 +244,8 @@ def route(r: dict, sx) -> tuple[str, str]:
     domain = sx.site.domain
     if src in INFO_SOURCES:
         return "info", INFO_SOURCES[src]
+    if content_ask(r) and (why := index_first(domain)):
+        return "info", why
     if src == "quality" and text.lower().startswith("stop bulk date changes"):
         return "info", "the engine never moves dates; it records each bulk change and the clicks on those posts: watched"
     if src == "index:noindex_live" and noindex_handled(domain):
@@ -309,6 +343,8 @@ def group_of(r: dict) -> str | None:
         return None
     if src == "entity audit" and text.startswith("canonical facts missing"):
         return "entity-facts"       # facts only the owner has: one ask for every site (v15)
+    if src == "revenue" and text.startswith("GA4 records no revenue"):
+        return "revenue-tracking"   # GA4 settings only the owner can change: one ask for every site (v18)
     content = src.startswith(CONTENT_SOURCES) or (src in ("refresh", "updates") and bool(FIRST_HAND.search(text)))
     if r.get("held") and not content:     # a held content row still belongs to the site's backlog (it stays held)
         return None
@@ -320,7 +356,16 @@ def group_of(r: dict) -> str | None:
         return "content"
     if src in NOINDEX_SOURCES or (src == "triage:noindex" and text.startswith("lift noindex")):
         return "noindex"
+    if low_value(r):
+        return "low-value"
     return None
+
+
+def low_value(r: dict) -> bool:
+    """An owner row with nothing to rank it by (v18, C27.J): P3 or P4, no value (no estimate the data supports) and no
+    blocker. One per-site group row holds them; members stay open and are never decided by the engine."""
+    return (str(r.get("priority") or "") in ("P3", "P4") and r.get("value") is None and not r.get("blocker")
+            and r.get("executor") == "owner")
 
 
 def _lead_text(name: str, site: str, members: list[dict]) -> str:
@@ -374,7 +419,7 @@ def regroup(rows: list[dict], owner: str, day: date, scope: set[str] | None = No
     out = {"groups": 0, "grouped": 0, "dissolved": 0}
     grouped_ids: set[int] = set()
     for (name, site), members in sorted(want.items()):
-        if len(members) < 2:
+        if len(members) < GROUP_MIN.get(name, 2):
             continue
         members.sort(key=lambda m: (sort_key(m), m.get("id", 0)))
         best = members[0]

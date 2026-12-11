@@ -377,6 +377,10 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             return {"error": f"{type(exc).__name__}: {exc}", "failed": True}
     def one(site) -> tuple[dict, dict | None]:
         started = time.monotonic()
+        # v18 (C27.E): a step that picks its pages from a source the doctor finds stale or missing writes nothing there
+        stale = doctor.stale_for(site.domain, doctor.WRITE_SOURCES[step], ctx.day) if step in doctor.WRITE_SOURCES else ""
+        if stale:
+            ctx.log(f"[{site.domain}] {step}: {stale}")
         try:
             if step == "weekly":
                 res = weekly.run(ctx, site, publish_now=getattr(args, "publish", False))
@@ -386,7 +390,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "demand":    # briefs always; WordPress drafts only from the autopilot or --apply, never with --no-fix
                 res = demand.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
-                                 and not getattr(args, "no_fix", False) and not getattr(args, "control_failed", ""))
+                                 and not getattr(args, "no_fix", False) and not getattr(args, "control_failed", "")
+                                 and not stale)
             elif step == "publish-index" and getattr(args, "control_failed", ""):   # checks and report; no IndexNow
                 res = publish_index.run(ctx, site, submit=False)
             elif step == "impact":    # measured always; an automatic switch-off is a write: never with --no-fix
@@ -395,7 +400,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                                  why_not=control_note(failed_control) if failed_control else "--no-fix")
             elif step == "seo-auto":   # titles / descriptions written from the autopilot or --apply, never with --no-fix
                 res = seo_auto.run(ctx, site, apply=(getattr(args, "apply", False) or getattr(args, "autopilot", False))
-                                   and not getattr(args, "no_fix", False))
+                                   and not getattr(args, "no_fix", False), **({"stale": stale} if stale else {}))
             elif step == "consolidate":
                 res = consolidate.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "refresh":
@@ -405,13 +410,15 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                 tier = morning or getattr(args, "command", "") == "refresh"
                 res = refresh.run(ctx, site, apply=(getattr(args, "apply", False) or auto) and not getattr(args, "no_fix", False)
                                   and not getattr(args, "control_failed", ""),
-                                  draft_new=getattr(args, "draft", False) or morning, **({"tier_a": True} if tier else {}))
+                                  draft_new=(getattr(args, "draft", False) or morning) and not stale, **({"tier_a": True} if tier else {}))
             else:
                 res = PER_SITE[step](ctx, site)
         except Exception as exc:  # one site failing must never stop the portfolio
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
+        if stale and isinstance(res, dict):
+            res["stale_hold"] = stale
         keys = (res or {}).get("current_keys") if isinstance(res, dict) else None
         keys = keys if isinstance(keys, dict) and not res.get("failed") else None
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
@@ -439,6 +446,17 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
     if step == "revenue":
         out["portfolio"] = revenue.portfolio(ctx.cfg, ctx.day)
     return out
+
+
+def entry(argv: list[str] | None = None) -> int:
+    """`python -m aeo`: main(), then, success or not, this run's coord leases are dropped (v18 review, C27.A)."""
+    try:
+        return main(argv)
+    finally:
+        try:
+            coord.end_run()
+        except Exception as exc:     # never turns a finished run into a failure
+            print(f"coord: leases not released ({type(exc).__name__}: {exc})", file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:

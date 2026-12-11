@@ -162,3 +162,22 @@ test("an SEO meta decision carries the owner's text within the limits, and a lon
   assert.match(await refuse({ target: url + "x".repeat(300) }), /full URL/);
   assert.equal(Object.keys(stored).length, before + 2);                            // the refused ones wrote nothing
 });
+
+test("v18: the private detail needs a verified Access login and is read from dist/private only", async () => {
+  const asked = [];
+  const ASSETS = { fetch: async (r) => { asked.push(new URL(r.url).pathname); return Response.json({ full: true }); } };
+  const detail = async (file, token, env = { ...ENV, ASSETS }) => onRequest({
+    request: new Request(`https://aeo.pages.dev/api/detail?file=${file}`, { headers: token ? { "cf-access-jwt-assertion": token } : {} }),
+    env, params: { path: ["detail"] } });
+  const anon = await detail("data.json");
+  assert.equal(anon.status, 403);
+  assert.equal(asked.length, 0);
+  const ok = await detail("pages.json", await good());
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { full: true });
+  assert.match(ok.headers.get("cache-control"), /no-store/);
+  assert.deepEqual(asked, ["/private/pages.json"]);
+  assert.equal((await detail("../sites.yaml", await good())).status, 404);
+  const blocked = await import(pathToFileURL(resolve("functions/private/[[path]].js")).href);
+  assert.equal((await blocked.onRequest()).status, 404);
+});
