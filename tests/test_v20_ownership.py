@@ -1,5 +1,6 @@
-"""v20 (C29.B, C29.C): the ownership matrix with the Index Engine and ACE, deferral of routine index work while the
-Index Engine's public claims are fresh, unknown sibling spend held back, quota counted before every attempt, and the
+"""v20 (C29.B, C29.C): the ownership matrix with the Index Engine and ACE, whether the Index Engine is doing routine
+index work on a site (its own recent claims, never its constant `covers` list; reported, URLs skipped one by one),
+unknown sibling spend held back, quota counted before every attempt, and the
 pages prune and consolidate never pick (the Index Engine's recovery work, affiliate value)."""
 import json
 from datetime import date, timedelta
@@ -39,7 +40,7 @@ def home(tmp_path, monkeypatch):
 
 def test_the_matrix_is_versioned_and_names_each_engines_work():
     m = ownership.matrix()
-    assert m["version"] == 1
+    assert m["version"] == 2
     assert {"url_inspection", "bing_url_submission", "indexnow_submission", "canonical_redirect_index_recovery"} <= set(m["engines"]["index-engine"]["owns"])
     assert {"content", "answerability", "entity", "drafts", "internal_links"} <= set(m["engines"]["aeo"]["owns"])
     assert "affiliate_links" in m["engines"]["ace"]["owns"]
@@ -49,11 +50,15 @@ def test_the_matrix_is_versioned_and_names_each_engines_work():
 
 # ---------------- deferral ----------------
 
-def test_fresh_index_engine_claims_take_the_routine_work(home):
-    co = make({IE_URL: ie_doc()})
+def test_index_engine_is_active_only_with_its_own_recent_work_on_the_site(home):
+    recent = [{"kind": k, "url": f"https://{D}/a/", "day": str(TODAY - timedelta(days=2))} for k in ("inspect", "bing", "indexnow")]
+    co = make({IE_URL: ie_doc(claims=recent)})
     for kind in ("inspect", "bing", "indexnow"):
         off, why = ownership.defer(D, kind, co, TODAY)
-        assert off and "deferred to index-engine" in why and "fresh (updated 2026-12-08)" in why
+        assert off and "index-engine active" in why and f"did {kind} work on {D}" in why
+    old = [{"kind": "bing", "url": f"https://{D}/a/", "day": str(TODAY - timedelta(days=12))}]
+    off, why = ownership.defer(D, "bing", make({IE_URL: ie_doc(claims=old)}), TODAY)
+    assert not off and "no bing work" in why, "a fresh file with only old claims is not work being done"
 
 
 @pytest.mark.parametrize("files,fail,word", [
@@ -64,7 +69,7 @@ def test_fresh_index_engine_claims_take_the_routine_work(home):
 ])
 def test_stale_or_unreadable_claims_leave_the_work_with_aeo(home, files, fail, word):
     off, why = ownership.defer(D, "inspect", make(files, fail), TODAY)
-    assert not off and "AEO keeps inspect (conservative)" in why and word in why
+    assert not off and "AEO keeps inspect" in why and word in why
 
 
 def test_without_run_coordination_nothing_is_deferred(monkeypatch):
@@ -116,9 +121,10 @@ def _index_home(tmp_path):
 
 
 @pytest.mark.parametrize("fresh", [True, False])
-def test_routine_url_inspection_is_deferred_only_while_the_claims_are_fresh(home, monkeypatch, fresh):
+def test_url_inspection_skips_only_the_urls_the_index_engine_inspected(home, monkeypatch, fresh):
     urls = _index_home(home)
-    co = make({IE_URL: ie_doc(updated=TODAY if fresh else TODAY - timedelta(days=9))})
+    claims = [{"kind": "inspect", "url": urls[0], "day": str(TODAY - timedelta(days=1)), "detail": "Submitted and indexed"}]
+    co = make({IE_URL: ie_doc(updated=TODAY if fresh else TODAY - timedelta(days=9), claims=claims)})
     monkeypatch.setattr(coord, "_RUN", co)
     monkeypatch.setattr(searchdata, "gsc_property", lambda sess, site: "sc-domain:x.com")
     asked = []
@@ -126,10 +132,9 @@ def test_routine_url_inspection_is_deferred_only_while_the_claims_are_fresh(home
     import aeo.modules.indexation as ix
     monkeypatch.setattr(ix, "canary_urls", lambda domain, today: [])
     searchdata.refresh_index(Site(domain=D), object(), TODAY, log=lambda *a: None)
-    assert (asked == []) is fresh
-    if not fresh:
-        assert sorted(asked) == sorted(urls)
-        assert store.read_json(coord.own_path(D))["usage"]["inspect"][str(TODAY)] == 3, "reserved before the calls"
+    # no site-wide hand-off: whatever the file's age, only the URL the Index Engine inspected is left to it
+    assert sorted(asked) == sorted(urls[1:])
+    assert store.read_json(coord.own_path(D))["usage"]["inspect"][str(TODAY)] == 2, "reserved before the calls"
 
 
 # ---------------- prune and consolidate never pick protected pages ----------------

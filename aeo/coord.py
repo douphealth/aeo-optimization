@@ -49,6 +49,7 @@ SAVE_TRIES = 2                 # reads of one save-record file per run before it
 MAX_BYTES = 8_000_000          # a sibling file larger than this is not parsed (unknown)
 INSPECT_QUOTA = 2000           # URL Inspection calls per property per day, shared by every engine on the property
 INSPECT_MARGIN = 50            # (https://developers.google.com/webmaster-tools/limits)
+ACTIVE_DAYS = 7                # v20 review: a sibling does a kind on a site only with its own claims or usage of 7 days
 # v20 (C29.B): an engine that inspects on the property but whose spend cannot be read is held back as having spent this
 # many calls today (index-engine's portfolio_coord.UNKNOWN_HOLDBACK), never as zero
 UNKNOWN_HOLDBACK = 100
@@ -503,9 +504,12 @@ class Coord:
         self.siblings(domain)
         return self._status[_dom(domain)]
 
-    def fresh(self, domain: str, repo: str, kind: str, days: int, today: date | None = None) -> tuple[bool, str]:
-        """v20 (C29.B): (True, why) when `repo`'s own coord file for the site was read this run, covers `kind` and is
-        at most `days` old; else (False, why). A sibling's freshness is only what its file says (`updated`)."""
+    def fresh(self, domain: str, repo: str, kind: str, days: int, today: date | None = None,
+              active_days: int = ACTIVE_DAYS) -> tuple[bool, str]:
+        """v20 (C29.B): (True, why) when `repo`'s own coord file for the site was read this run, covers `kind`, is at
+        most `days` old AND holds that kind's own work on this site (a claim or usage) within `active_days`; else
+        (False, why). `covers` and `updated` alone are no evidence: index-engine's exporter writes `covers` as one
+        constant list for every site and `updated` as the day it built the file (engine/portfolio_coord.py @ 15c6b85)."""
         st = self.status(domain).get(repo)
         short = _short(repo)
         if st is None:
@@ -520,7 +524,17 @@ class Coord:
         age = ((today or self.today) - date.fromisoformat(upd)).days
         if age > days:
             return False, f"{short}'s claims are stale (updated {upd}, {age} days ago; fresh means {days} or fewer)"
-        return True, f"{short}'s claims for {_dom(domain)} are fresh (updated {upd}) and cover {kind}"
+        t = today or self.today
+        since = str(t - timedelta(days=active_days))
+        did = [c for c in self.siblings(domain) if c.repo == repo and c.kind == kind and c.day >= since]
+        used = ((self._usage.get(_dom(domain)) or {}).get(repo) or {}).get(kind)
+        spent = sum(int(n) for d, n in (used.items() if isinstance(used, dict) else ())
+                    if isinstance(n, int) and n > 0 and _day(d) and str(d) >= since)
+        if not did and not spent:
+            return False, (f"{short}'s claims (updated {upd}) hold no {kind} work on {_dom(domain)} in the last "
+                           f"{active_days} days")
+        return True, (f"{short} did {kind} work on {_dom(domain)} in the last {active_days} days "
+                      f"({len(did)} claim(s), {spent} call(s); file updated {upd})")
 
     def touched_by(self, domain: str, repo: str, kinds, days: int, today: date | None = None) -> set[str]:
         """v20 (C29.C): norm_url of every address `repo` claimed one of `kinds` on within `days` days, or holds an

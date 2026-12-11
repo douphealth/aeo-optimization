@@ -301,9 +301,13 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         f = v.get("freshness") if isinstance(v.get("freshness"), dict) else old_fresh.get(d)
         if isinstance(f, dict):
             fresh[d] = f
+    from .. import ownership
     for s in sites:
         try:
             report["sites"][s.domain] = site_status(s.domain, today, s.wordpress)
+            line = ownership.claims_line(s.domain, today=today)      # v20 review (C29.B); not a source row
+            report.setdefault("index_engine", {})[s.domain] = line
+            log(f"doctor: [{s.domain}] {line}")
             fresh[s.domain] = freshness(s.domain, report["sites"][s.domain], today)
         except Exception as exc:   # one site's unreadable file must not hide the others
             report["sites"][s.domain] = {"error": f"{type(exc).__name__}: {exc}"}

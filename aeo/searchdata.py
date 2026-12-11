@@ -502,29 +502,24 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     def due(u: str) -> bool:
         return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=inspect_due_days(u)))
     co = coord.active()
-    deferred = ""
     if co is not None:
         room = co.inspect_room(site.domain, today)
         if room.left < limit:
             log(f"[{site.domain}] URL Inspection: {room.left} calls left today after the sibling engines' {sum(room.used.values())}"
                 + (f" and {room.held} held back for {len(room.unknown)} engine(s) whose spend is unknown" if room.held else ""))
         limit = min(limit, room.left)
-        from . import ownership
-        off, deferred = ownership.defer(site.domain, "inspect", co, today)
-        if not off:
-            deferred = ""
-        else:      # v20 (C29.B): routine inspection is the Index Engine's while its claims are fresh; canaries stay
-            log(f"[{site.domain}] URL Inspection: routine checks {deferred}")
+        # v20 review (C29.B): no site-wide hand-off; a URL a sibling (the Index Engine) inspected within its window is
+        # skipped here one by one, every other URL stays this engine's
         due_own = due
         due = lambda u: due_own(u) and co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go  # noqa: E731
     # canaries: every run, unless this engine asked about them today or a sibling within CANARY_SIBLING_DAYS (v17)
     first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
              and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
     taken = {norm_url(u) for u in first}
-    todo = first + ([] if deferred else [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken])
+    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
-    todo = (todo + [u for u in ([] if deferred else leavers) if norm_url(u) not in taken
+    todo = (todo + [u for u in leavers if norm_url(u) not in taken
                     and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])[:limit]
     res = None
     if co is not None and todo:
