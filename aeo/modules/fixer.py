@@ -2993,6 +2993,14 @@ def _recent_saves(site: Site, history: list[dict]):
         for r in history:
             if isinstance(r, dict) and str(r.get("date") or "") >= since and r.get("result") in COUNTED:
                 out.update(x for x in (str(r.get("post_id") or ""), r.get("url") or "") if x)
+        # consolidate's keeper saves (a merge, an `aeo unmerge` restore) are recorded only in data/consolidate and may
+        # keep the modified date: both posts of such a record are read again (v19 review)
+        for r in store.read_json(store.data("consolidate", f"{site.domain}.json"), []) or []:
+            if isinstance(r, dict) and any(isinstance(e, dict) and str(e.get("day") or "") >= since
+                                           for e in r.get("keeper_saves") or []):
+                for side in ("keeper", "weak"):
+                    s = r.get(side) if isinstance(r.get(side), dict) else {}
+                    out.update(x for x in (str(s.get("post_id") or ""), str(s.get("url") or "")) if x)
         co = coord.active()
         if co is not None:
             try:

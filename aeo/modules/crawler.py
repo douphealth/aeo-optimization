@@ -650,9 +650,10 @@ def close_desired_drops(site: Site, day) -> int:
     crawl_day = str(state.get("updated") or "")[:10]
     res = store.read_json(store.data("research", site.domain, "sitemap-drops.json"), {}) or {}
     fresh_since = str((day if hasattr(day, "isoformat") else date.fromisoformat(str(day))) - timedelta(days=RESULT_TTL_DAYS))
-    found = [x for x in res.get("urls") or [] if isinstance(x, dict) and x.get("url")
-             and str(x.get("day") or res.get("updated") or "") >= fresh_since]
-    researched = {norm_url(x["url"]): (str(x.get("cause") or ""), str(x.get("day") or res.get("updated") or ""))
+    # a URL past the run's fetch cap ("not checked yet", no day) is no finding (v19 review)
+    found = [x for x in res.get("urls") or [] if isinstance(x, dict) and x.get("url") and x.get("day")
+             and not str(x.get("cause") or "").startswith("not checked yet") and str(x["day"]) >= fresh_since]
+    researched = {norm_url(x["url"]): (str(x.get("cause") or ""), str(x["day"]))
                   for x in found if x.get("http") is not None and not str(x.get("cause", "")).startswith("200 and")}
     n = 0
     for r in store.open_actions(site.domain):
@@ -687,9 +688,9 @@ def close_desired_drops(site: Site, day) -> int:
         # v19 (C28.K): every fresh research finding goes on the row it explains, one cause per URL (the row's own
         # examples are 2-3 of the site's drops; gearuptofit's research covered 63), never a page back in the sitemap
         # or out of it on purpose
-        causes = [{"url": str(x["url"]), "cause": str(x.get("cause") or ""), "day": str(x.get("day") or res.get("updated") or "")}
+        causes = [{"url": str(x["url"]), "cause": str(x.get("cause") or ""), "day": str(x["day"])}
                   for x in found if norm_url(str(x["url"])) not in in_map and not drop_desired(str(x["url"]), done)][:DROP_CAUSES_MAX]
-        if gone or causes:
+        if gone or causes or r.get("drop_causes"):
             with store.LOCK:
                 allr = store.actions()
                 row_ = next((x for x in allr if x.get("id") == r["id"]), None)
@@ -704,6 +705,13 @@ def close_desired_drops(site: Site, day) -> int:
                                                 evidence=(f"{day}: " + "; ".join(gone))[:500] + seen[:300])
                 if row_ is not None and causes and row_.get("drop_causes") != causes:
                     row_["drop_causes"] = causes
+                    changed = True
+                elif row_ is not None and not causes and row_.get("drop_causes"):
+                    # the research went stale (C28.K: used only while fresh): its causes and words leave the row
+                    row_.pop("drop_causes", None)
+                    if ", researched " in str(row_.get("action") or ""):
+                        store.refresh_row(row_, str(day), action=re.sub(r" \([^()]*, researched \d{4}-\d{2}-\d{2}\)", "",
+                                                                         str(row_["action"])))
                     changed = True
                 if changed:
                     store.save_actions(allr)

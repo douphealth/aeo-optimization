@@ -1761,11 +1761,15 @@ get `final` on the refresh record and its `data/fixes` row instead of waiting fo
 The incremental sync reads, by id, 100 a request, only the posts whose modified date changed and those this engine or a
 sibling saved with the date kept; a post with no known date on either side or no cached hash is read again (fail
 closed). gearuptofit read 274 posts for 6 changed on 12-10 and 293 for 26 on 12-11.
+Kept-date saves recorded outside `data/fixes` count too: both posts of a consolidate record with a `keeper_saves`
+entry since the last sync (a merge, an `aeo unmerge` restore) are read again (`fixer._recent_saves`, v19 review 2).
 
 ### C28.K Sitemap-drop research is dated and goes on its row (`crawler`)
 `research.sitemap_drops` findings are used only while fresh (7 days), labelled with their day, and lose to a newer stored
 crawl; every finding goes on the site's `sitemap_drop` row as `drop_causes`, one cause per URL (#291: 63 URLs). A cause,
 never proof of intent.
+A URL past the run's fetch cap ("not checked yet", no day) is no finding. When no fresh finding is left, `drop_causes`
+and the "researched <day>" words leave the row (v19 review 2; `tests/test_v19_review2.py`).
 
 ### C28.L Reports of closed rows are deleted (`housekeeping`)
 A `data/prepared/` or `data/research/` report every row of which (the execution record's row and the report's `row`)
