@@ -246,6 +246,7 @@ def test_data_json_carries_intel(home, tmp_path):
     _fixtures(home)
     out = site.build(tmp_path / "dist", today=TODAY)
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    data["intel"] = json.loads((out / "more.json").read_text(encoding="utf-8"))["intel"]   # v21 (C30.F): data.json has its slice
     assert set(data["intel"]) == {"priorities", "revenue", "channels", "freshness", "tracking_gaps", "geo", "coord", "cadence_days"}
     assert len(json.dumps(data["intel"])) < 60_000
 

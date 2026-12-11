@@ -38,7 +38,8 @@ def _load(out: Path):
     """data.json, plus the lazy files unpacked the way the app does."""
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
     more = json.loads((out / "more.json").read_text(encoding="utf-8"))     # v21 (C30.F): the keys loaded after the first paint
-    data.update({k: more[k] for k in data["lazy"]["more"]["keys"]})
+    m = data["lazy"]["more"]                                                # and the first-paint slices' whole keys
+    data.update({k: more[k] for k in [*m["keys"], *m.get("slices", {})]})
     pages = site.unpack_rows(json.loads((out / "pages.json").read_text(encoding="utf-8")))
     index = site.unpack_rows(json.loads((out / "index.json").read_text(encoding="utf-8")))
     return data, pages, index
