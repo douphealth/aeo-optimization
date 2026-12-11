@@ -839,6 +839,13 @@ def kind_units(measured: list[dict], site: Site) -> tuple[list[dict], dict[str, 
             d = _day(f.get("date"))
             if d:
                 touched.setdefault(norm_url(str(f["url"])), []).append((d, str(f.get("fix") or "")))
+    # v21 (C30.H): a sibling engine's save on a page is a change too: a unit of any kind on it is mixed for the span,
+    # and the page is never a control (the per-change measure already marks it confounded)
+    for k, saves in sibling_edits(site.domain).items():
+        for day_, repo in saves or ():
+            d = _day(day_)
+            if d:
+                touched.setdefault(k, []).append((d, f"sibling:{repo}"))
     for c in rows:
         d = _day(c.get("date"))
         url = str(c.get("url") or "")
