@@ -59,7 +59,8 @@ re-fetch validation), `aeo/outcomes.py` (verification, failures, autonomous and 
 `aeo/aimeasure.py` (sampled citation / referral / proxy), the private dashboard detail (`/api/detail`), stale-source
 write holds (`doctor.stale_for`), indexation-first routing, the low-value and revenue-tracking groups. Engine v19 (C28):
 redirect-aware re-checks, re-check slots for older saves, unlink as an undo, prepared reports that continue across runs,
-group rows with every member's report, slowest-site-first scheduling, publish-index in the quota ledger. Data shapes between modules and the
+group rows with every member's report, slowest-site-first scheduling, publish-index in the quota ledger, final states
+for saves past their re-check window, a corpus sync that reads only changed posts. Data shapes between modules and the
 dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows them: `docs/google-2026.md`.
 
 ## The owner queue (engine v14, C24)
@@ -205,8 +206,9 @@ dashboard: `docs/engine-contracts.md`. Google's rules and how the engine follows
   from Search Console data the doctor finds stale (C27.E). An AI figure is labelled sampled citation, referral or
   proxy; a proxy is never presented as a citation (C27.H). Affiliate clicks are never revenue (C27.I).
 - A re-check that followed a redirect to another page judges nothing (`served_elsewhere`, C28.A); an owner's unlink is an
-  undo, never a write, and the link it removed is rolled back (C28.C). A prepare handler covers its row over runs,
-  never stopping at its first 20 URLs (C28.D).
+  undo, never a write, and the link it removed is rolled back (C28.C; so are `content_revert` and `seo_meta_revert`).
+  No save starves of re-check slots (C28.B). A prepare handler covers its row over runs, never stopping at its first
+  20 URLs (C28.D). A save past its re-check window gets `final` and still counts as not live, never as live (C28.I).
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`

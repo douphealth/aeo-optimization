@@ -1686,16 +1686,21 @@ Evidence: the committed run records of 2026-12-10/11, `data/fixes/*.json`, `data
 
 ### C28.A A fetch that ends on another page judges nothing (`fixer.served_elsewhere`, `judge`, `recheck_stored`)
 When the cache-bypassing fetch of a record's address follows a redirect to a different page (`final_url`, compared with
-`norm_url` after the `aeo_nc` cache parameter is removed), the saved post is not what visitors see: the record stays
-`saved` (never `live`), carries `served_elsewhere: <final address>` and its detail names the redirect instead of
-"change not on the page". An unwrap (`internal_404` with only `left` counts) can no longer read live on another page.
-Trailing-slash and scheme/www variants are the same page.
+host without `www.` and path without its trailing slash, the query kept but for the `aeo_nc` cache parameter), the saved
+post is not what visitors see: the record stays `saved` (never `live`), carries `served_elsewhere: <final address>` and
+its detail names the redirect instead of "change not on the page". An unwrap (`internal_404` with only `left` counts)
+can no longer read live on another page. Trailing-slash and scheme/www variants are the same page; a `?lang=` copy is
+another page. A later fetch served at the record's own address drops the note. A walled answer is judged as a wall first
+(its redirect may be the challenge's own): WordPress's copy decides (C25.7), and `WordPress.rendered` reads only a
+published post, so a post merged away is never confirmed from it.
 
 ### C28.B Re-check slots for older saves (`fixer.recheck_stored`)
-Of `RECHECK_STORED` (30) GETs a run, at most two thirds go to saves never re-checked; the rest go to saves re-checked
-before, least recently first, so a day of new saves cannot starve older ones until their `RECHECK_SAVED_DAYS` window
-closes (plantastichaven 2026-12-10 and 12-11: 30 new records took all 30 slots; three faq_schema saves were last
-looked at on 12-06). With fewer of either kind, the other takes the free slots.
+The `RECHECK_STORED` (30) GETs a run go, in order, to: saves re-checked before whose window closes within
+`LAST_CALL_DAYS` (3), least recently first; saves never re-checked, oldest day first (within a day the last written
+first); then the other saves re-checked before, least recently first. No save starves: a day of new saves cannot take
+every slot while older ones age out of their `RECHECK_SAVED_DAYS` window (plantastichaven 2026-12-10 and 12-11: 30 new
+records took all 30 slots; three faq_schema saves were last looked at on 12-06), and a backlog of first looks is served
+oldest first, however many saves come after it.
 
 ### C28.C The owner's unlink is an undo (`fixer.unlink`, `undone_links`, `is_undone`, `outcomes`)
 - `unlink` records `live` when the cache-bypassing fetch shows no engine link to the target, else `saved`; `unlink` is in
@@ -1703,7 +1708,9 @@ looked at on 12-06). With fewer of either kind, the other takes the free slots.
 - An `internal_links` record whose (source, target) an unlink at or after its date removed is undone: never re-checked,
   never counted in `outcomes.verification`, counted as `rolled_back` in `outcomes.failures` (derived from the fixes log
   at read time; no record is rewritten). A link added again after the unlink counts as a write.
-- `outcomes.verification` leaves `UNDO_FIXES` (`unlink`) out: an undo is not a write.
+- `UNDO_FIXES` (`unlink`, `content_revert`, `seo_meta_revert`) are undos, never writes: `outcomes.verification` and
+  `outcomes.rollbacks` leave them out, and the standup's "AEO fixes live" line does not count them. A write an undo took
+  back (`undone`, `reverted`, or an unlinked link) is `rolled_back` and offers no rollback of its own.
 
 ### C28.D Prepared reports cover the whole row (`execute._batch`, `_merged`, `_uncovered`)
 `prepare.og_image`, `prepare.one_h1`, `prepare.article_schema` and `prepare.seo_title` prepare at most
@@ -1711,8 +1718,9 @@ looked at on 12-06). With fewer of either kind, the other takes the free slots.
 report keeps the items already made (each with `checked`, the day) and drops URLs the row no longer lists; once every URL
 is covered the oldest-checked are refreshed. The execution record carries `covered` and `of` (the row's URL count). A
 result younger than `RESULT_TTL_DAYS` runs again the next day when `covered < of` or the row now lists another number of
-URLs (gearuptofit #27: 20 of 367 titles prepared and nothing more for 7 days). The summary says "N of M page(s) covered
-so far, K next run". Still read-only; every title stays one owner decision per URL.
+URLs (gearuptofit #27: 20 of 367 titles prepared and nothing more for 7 days). A row's URLs are counted once per page
+(`norm_url`: `/p0/` and `/p0` are one), so a row with two spellings of a page reaches `covered == of`. The summary says
+"N of M page(s) covered so far, K next run". Still read-only; every title stays one owner decision per URL.
 
 ### C28.E A group row carries every member's findings (`routing.regroup`, `member_view`, dashboard `preparedButton`)
 `member_rows[*].prepared` is each member's report; a group whose members have more than one report carries
@@ -1728,12 +1736,35 @@ switched on by the engine there: the owner adds them (both sites are under 50% i
 noindex on efficientgptprompts.com).
 
 ### C28.G Slowest site first (`cli.slowest_first`)
-A parallel step (`PARALLEL_STEPS`, 4 sites at once) starts its sites in descending order of their seconds in the newest
-run record (of the last `LAST_RUNS_READ`) that ran the step, then config order; results stay in config order. The 12-11
+A parallel step (`PARALLEL_STEPS`, 4 sites at once) starts its sites in descending order of their seconds in the run
+record that ran the step with others and `finished` last (of the `LAST_RUNS_READ` newest-named), then config order; a
+record of one step alone (a manual `aeo fix`) is left out; results stay in config order. The 12-11
 records show the slowest site starting last decided the wall time (publish-index: mysticaldigits began 39 s in and ran
 153 s of the step's 193 s).
 
 ### C28.H publish-index inside the shared URL Inspection quota (`publish_index.run` `inspect_due`)
 Inside a run with a coordinator, publish-index asks only for `coord.inspect_room(domain).left` URLs, leases them before
-the calls and records the answered ones (kind `inspect`), as the pull does; the rest stay queued. Before, its up to 50
-calls a site were missing from the ledger the pull and the sibling engines read.
+the calls (only when Google credentials are set: a lease without them is a claim on nothing) and records only Google's
+answers (`publish_index.is_verdict`: never an HTTP error, an exception name or the quota) as kind `inspect`, as the pull
+does; the rest stay queued and their leases end with the run (`coord.end_run`). Before, its up to 50 calls a site were
+missing from the ledger the pull and the sibling engines read.
+
+### C28.I A save nothing will look at again gets its last word (`fixer.window_ended`, `refresh`)
+A save past its `RECHECK_SAVED_DAYS` window gets `final` (the last look's day and reason) and `final_on`; its result stays
+what the last look saw (saved or unverified), so it still counts as a write never confirmed live, and it is not fetched
+again. `outcomes` reports how many are final. Published refreshes saved before `expect` existed, or past their window,
+get `final` on the refresh record and its `data/fixes` row instead of waiting forever (plantastichaven r-3426, r-3442).
+
+### C28.J The corpus reads only what changed (`corpus` incremental sync)
+The incremental sync reads, by id, 100 a request, only the posts whose modified date changed and those this engine or a
+sibling saved with the date kept; a post with no known date on either side or no cached hash is read again (fail
+closed). gearuptofit read 274 posts for 6 changed on 12-10 and 293 for 26 on 12-11.
+
+### C28.K Sitemap-drop research is dated and goes on its row (`crawler`)
+`research.sitemap_drops` findings are used only while fresh (7 days), labelled with their day, and lose to a newer stored
+crawl; every finding goes on the site's `sitemap_drop` row as `drop_causes`, one cause per URL (#291: 63 URLs). A cause,
+never proof of intent.
+
+### C28.L Reports of closed rows are deleted (`housekeeping`)
+A `data/prepared/` or `data/research/` report every row of which (the execution record's row and the report's `row`)
+closed over 30 days ago is deleted; reports of open rows are kept.

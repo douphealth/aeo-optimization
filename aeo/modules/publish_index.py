@@ -244,6 +244,16 @@ def indexnow_submit(site: Site, urls: list[str], log=print) -> str:
     return ",".join(codes) or "nothing to submit"
 
 
+# inspect(): an HTTP error, or the name of the exception a call raised (one word: ReadTimeout, JSONDecodeError)
+ERROR_ANSWER = re.compile(r"HTTP \d+|\w*(?:Error|Exception|Timeout)\w*|[A-Z][a-z]+(?:[A-Z][a-z0-9]*)+")
+
+
+def is_verdict(answer: str) -> bool:
+    """An answer of inspect() that is Google's word on the URL (indexed, a coverage state, a verdict), not an error or
+    the quota: only these are recorded as the engine's inspections in the coordination ledger (v19 review)."""
+    return bool(answer) and answer != "quota" and not ERROR_ANSWER.fullmatch(answer)
+
+
 def inspect(site: Site, urls: list[str], log=print) -> dict[str, str]:
     if not google_info() or not urls:
         return {}
@@ -529,12 +539,15 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
             # v19 (C28.H): the property's 2,000 calls a day are shared with the morning pull and the sibling engines:
             # this step asks only for what is left and records what it spent, as searchdata.inspect_site does
             due = due[:max(0, co.inspect_room(site.domain, day).left)]
-            if due:
-                co.lease(site.domain, "inspect", due)
+            # leased only when the calls can be made (credentials set): a lease without them is a claim on nothing
+            if due and google_info():
+                co.lease(site.domain, "inspect", due[:INSPECT_PER_RUN])
         started = time.monotonic()
         answers = inspect(site, due, ctx.log) if due else {}
         if co is not None and answers:
-            co.record(site.domain, "inspect", [{"url": u, "detail": v} for u, v in answers.items() if v != "quota"], day)
+            told = [{"url": u, "detail": v} for u, v in answers.items() if is_verdict(v)]
+            if told:
+                co.record(site.domain, "inspect", told, day)
         if due:
             ctx.log(f"[{site.domain}] publish-index: URL Inspection of {len(due)} due URL(s): {len(answers)} answered "
                     f"in {time.monotonic() - started:.1f} s" + (" (quota reached)" if "quota" in answers.values() else ""))

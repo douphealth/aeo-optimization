@@ -35,7 +35,7 @@ WINDOWS = (7, 28, 90)
 WRITES = ("live", "saved", "unverified")
 FIX_FAILED = {"failed", "error", "unconfirmed"}
 FIX_ROLLED_BACK = {"reverted"}
-UNDO_FIXES = ("unlink",)          # v19 (C28.C): owner-dispatched undos in the fixes log, never counted as writes
+UNDO_FIXES = ("unlink", "content_revert", "seo_meta_revert")   # v19 (C28.C): undos in the fixes log, never writes
 PRUNE_FAILED, PRUNE_ROLLED_BACK = {"failed", "interrupted"}, {"unpruned"}
 MERGE_FAILED, MERGE_ROLLED_BACK = {"failed"}, {"unmerged", "owner_restored"}
 OWNER_CLOSE = re.compile(r"via dashboard|closed by hand|owner set the seo|by owner\b|dismissed by|via issue comment|"
@@ -123,8 +123,12 @@ def rollback(rec: dict, domain: str) -> dict:
 
 def rollbacks(domain: str, since: date | None = None) -> list[dict]:
     """The newest writes (saved, live, unverified) with how each is undone, newest first, at most ROLLBACK_SHOWN."""
-    rows = [r for r in _list(store.data("fixes", f"{domain}.json")) if str(r.get("result") or "") in WRITES
-            and not (since and (_d(r.get("date")) or date.min) < since)]
+    from .modules.fixer import is_undone, undone_links
+    every = _list(store.data("fixes", f"{domain}.json"))
+    undone = undone_links(every)
+    # v19 (C28.C): an undo is not a write to undo, and a write already taken back offers no rollback
+    rows = [r for r in every if str(r.get("result") or "") in WRITES and r.get("fix") not in UNDO_FIXES
+            and not is_undone(r, undone) and not (since and (_d(r.get("date")) or date.min) < since)]
     rows.sort(key=lambda r: str(r.get("at") or r.get("date") or ""), reverse=True)
     return [{"date": str(r.get("date") or ""), "fix": str(r.get("fix") or ""), "url": str(r.get("url") or ""),
              "result": str(r.get("result")), **rollback(r, domain)} for r in rows[:ROLLBACK_SHOWN]]

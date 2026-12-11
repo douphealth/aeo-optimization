@@ -11,13 +11,15 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 ## Engine v19: 2026-12-11
 
 - **Verification:** a re-check that lands on another page (a redirect) is never judged live and names the redirect; older
-  saves keep a third of the 30 daily re-check slots; an owner's `unlink` is confirmed live and the link it removed stops
-  counting as a write that waits (contract C28.A-C).
+  saves are never starved of the 30 daily re-check slots (last call first, then first looks oldest first); undos
+  (`unlink`, content and SEO reverts) are never counted as writes and the writes they took back are rolled back
+  (contract C28.A-C). A save past its re-check window gets its last word (`final`) and stays counted as not live (C28.I).
 - **Prepared work:** prepare handlers cover a long row over several runs (20 URLs a run) and run again when the row's
   URLs change; a group row shows every member's report (C28.D-E).
 - **Config and speed:** meta_trim, internal_redirect and internal_404 on gearuptofit.com and efficientgptprompts.com
   (helper live since 2026-12-10); parallel steps start the slowest site first; publish-index's URL Inspection calls
-  are leased and recorded in the shared quota ledger (C28.F-H).
+  are leased and recorded in the shared quota ledger (C28.F-H); the corpus reads only changed posts (C28.J);
+  sitemap-drop research is dated and goes on its row (C28.K); reports of rows closed 30+ days ago are deleted (C28.L).
 
 ## Engine v18: 2026-12-11
 

@@ -111,7 +111,11 @@ def _yesterday_lines(site: Site, start: date, end: date, closed: list[dict], own
     c = Counter(a["type"] for a in alerts)
     comps = Counter(a.get("competitor") for a in alerts if a.get("competitor"))
     fixlog = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
-    applied = [f for f in fixlog if in_window(f.get("date", "")) and f.get("result") == "live"]
+    from .fixer import UNDO_FIXES, is_undone, undone_links
+    undone = undone_links(fixlog)
+    # v19 (C28.C): an owner's undo is no AEO fix, and a fix already undone no longer counts as live
+    applied = [f for f in fixlog if isinstance(f, dict) and in_window(f.get("date", "")) and f.get("result") == "live"
+               and f.get("fix") not in UNDO_FIXES and not is_undone(f, undone)]
     out = []
     # Changelog also contains URL Inspection, refresh and other events. Only count
     # distinct URLs in the publish-to-index records, not arbitrary changelog lines.

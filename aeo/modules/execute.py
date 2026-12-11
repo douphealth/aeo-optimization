@@ -347,8 +347,12 @@ def _row_urls(site: Site, r: dict) -> list[str]:
 
 
 def _all_row_urls(site: Site, r: dict) -> list[str]:
+    """The row's pages, one spelling each (norm_url, the first kept): coverage is counted per page (v19 review)."""
     from ..priority import row_urls
-    return list(dict.fromkeys(row_urls(r, site)[0]))
+    seen: dict[str, str] = {}
+    for u in row_urls(r, site)[0]:
+        seen.setdefault(norm_url(u), u)
+    return list(seen.values())
 
 
 def _batch(ctx, site: Site, r: dict, name: str, key: str) -> tuple[list[str], list[dict], int]:

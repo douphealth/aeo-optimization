@@ -101,6 +101,7 @@ RECHECK_AFTER = 5
 RECHECK_WORKERS = 2       # recheck/recheck_stored on their own; run() uses the site's link_workers
 RECHECK_STORED = 30       # earlier saves left saved/unverified, checked again per site per run (GETs)
 RECHECK_SAVED_DAYS = 14   # ...once a day, for this many days after the save (v14: not once and never again)
+LAST_CALL_DAYS = 3        # v19: records whose window closes within this many days are looked at first
 # fixes whose change is in the post body: when the public page is walled for this runner, WordPress's own rendered
 # content (authenticated REST, never a cached copy) shows whether the change is there (C24.K)
 SERVED_FRESH_DAYS = 14          # meta_trim on a walled page: the crawl that read the served description is this recent
@@ -2585,7 +2586,15 @@ def served_elsewhere(rec: dict, live) -> str:
     stayed). The page served there is another page: the saved post is not what visitors see, so nothing on it can be
     judged live (an unwrapped link is absent from any other page too)."""
     final = unbusted(str(getattr(live, "final_url", "") or "").split("#")[0])
-    return final if final and norm_url(final) != norm_url(str(rec.get("url") or "")) else ""
+    return final if final and _page_key(final) != _page_key(str(rec.get("url") or "")) else ""
+
+
+def _page_key(url: str) -> str:
+    """One page's address for served_elsewhere (v19 review): host without www, path without its trailing slash, the
+    query kept (a ?lang= copy is another page) but for the cache parameter; the scheme is ignored (http -> https)."""
+    p = urlsplit(unbusted(url).strip())
+    q = "&".join(x for x in p.query.split("&") if x and not x.startswith("aeo_nc="))
+    return f"{(p.hostname or '').lower().removeprefix('www.')}{p.path.rstrip('/')}" + (f"?{q}" if q else "")
 
 
 def undone_links(history: list) -> dict[tuple[str, str], str]:
@@ -2600,8 +2609,13 @@ def undone_links(history: list) -> dict[tuple[str, str], str]:
     return out
 
 
+from ..outcomes import UNDO_FIXES   # noqa: E402  undos in the fixes log (unlink, content_revert, seo_meta_revert): never writes
+
+
 def is_undone(rec: dict, undone: dict[tuple[str, str], str]) -> bool:
-    if rec.get("undone"):
+    """An engine write that an undo took back: Tier A's `undone`, seo_meta's `reverted` (a day), or an internal link
+    an owner's unlink removed (undone_links)."""
+    if rec.get("undone") or rec.get("reverted"):
         return True
     if rec.get("fix") != "internal_links" or not rec.get("url") or not rec.get("target"):
         return False
@@ -2614,14 +2628,18 @@ def judge(rec: dict, live) -> None:
     answers 200 without it) or unverified (a bot challenge, another status, no answer), keeping the status."""
     rec["live_status"] = live.status
     if why := _live_ok(live):
+        # a wall's own redirect (a challenge path) says nothing of the page: WordPress's copy decides (C25.7), and
+        # WordPress.rendered reads only a published post, so a post merged away is never confirmed from it
         rec.update(result="unverified", detail=f"{rec['detail']}; {why}")
     elif final := served_elsewhere(rec, live):
         rec.update(result="saved", served_elsewhere=final,
                    detail=f"{rec['detail']}; the address redirects to {final}: the saved post is not the page served there")
-    elif visible(rec, live.text):
-        rec.update(result="live", detail=f"{rec['detail']}; confirmed on a cache-bypassing fetch")
     else:
-        rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
+        rec.pop("served_elsewhere", None)          # served at its own address (again): an older redirect note goes
+        if visible(rec, live.text):
+            rec.update(result="live", detail=f"{rec['detail']}; confirmed on a cache-bypassing fetch")
+        else:
+            rec.update(result="saved", detail=f"{rec['detail']}; not visible on the live page yet, on a cache-bypassing fetch")
 
 
 def recheck(recs: list[dict], first_save: float, workers: int = RECHECK_WORKERS, until: float | None = None,
@@ -2716,13 +2734,16 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
             and r.get("result") in ("saved", "unverified") and not r.get("final") and str(r.get("rechecked") or "") != str(day)
             and (str(r.get("date", "")) >= since or not r.get("rechecked"))     # an older save never looked at: once
             and (str(r.get("date", "")) < str(day) or r.get("result") == "unverified" and _old_enough(r, now))]
-    # never re-checked first (newest save first), then the least recently re-checked
-    fresh = sorted([r for r in todo if not r.get("rechecked")][::-1], key=lambda r: str(r.get("date") or ""), reverse=True)
-    again = sorted([r for r in todo if r.get("rechecked")], key=lambda r: str(r.get("rechecked")))
-    # v19 (C28.B): a third of the slots stay for records looked at before, so a day of new saves never starves the
-    # older ones until their RECHECK_SAVED_DAYS window closes (plantastichaven 12-10/12-11: 30 new took all 30)
-    keep = min(len(again), limit // 3)
-    todo = (fresh[:limit - keep] + again)[:limit]
+    # v19 (C28.B, review): no record starves. First the last call: records looked at before whose window closes
+    # within LAST_CALL_DAYS (plantastichaven 12-10/12-11: 30 new saves took all 30 slots while three faq_schema saves
+    # aged toward the window's end); then the saves never re-checked, oldest first (each waits its turn, however many
+    # come after it; within a day the last written first, as before); then the least recently re-checked.
+    last = str(day - timedelta(days=RECHECK_SAVED_DAYS - LAST_CALL_DAYS)) if hasattr(day, "isoformat") else ""
+    again = sorted([r for r in todo if r.get("rechecked")], key=lambda r: (str(r.get("rechecked")), str(r.get("date") or "")))
+    urgent = [r for r in again if str(r.get("date") or "") < last]
+    fresh = sorted([r for r in todo if not r.get("rechecked")][::-1], key=lambda r: str(r.get("date") or ""))
+    rest = [r for r in again if str(r.get("date") or "") >= last]
+    todo = (urgent + fresh + rest)[:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
     if until is None:
@@ -2744,13 +2765,14 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
         if final:                   # v19 (C28.A): another page answers at this address: never judged live
             rec["served_elsewhere"] = final
             why = f"the address redirects to {final}: the saved post is not the page served there"
-        elif not why and visible(rec, live.text):
-            rec.pop("served_elsewhere", None)
+        elif not why:
+            rec.pop("served_elsewhere", None)      # served at its own address again (v19 review)
+        if not why and visible(rec, live.text):
             rec.update(result="live", live_status=live.status, detail=f"{rec.get('detail', '')}; confirmed on a cache-bypassing fetch on {day}")
             up += 1
             continue
         # only a bot wall sends the check to WordPress's own copy: a real error (500, 404, no answer) is the page's state
-        if why and walled(live) and (how := confirm_walled(rec, wp)):
+        if why and not final and walled(live) and (how := confirm_walled(rec, wp)):
             rec.update(result="live", verified_by=how,
                        detail=f"{rec.get('detail', '')}; the public page is walled for this runner ({why}); confirmed in "
                               f"{WALLED_HOW[how]} on {day}")

@@ -324,23 +324,28 @@ LAST_RUNS_READ = 8        # newest run records looked at for a step's per-site s
 
 def slowest_first(step: str, sites) -> list:
     """v19 (C28.G): the sites in the order a parallel step should start them: the slowest in the newest run record
-    that ran this step first (a slow site started last decides the step's wall time: mysticaldigits began publish-index
-    39 s in on 2026-12-11 afternoon, 39 + 153 of its 193 s), then the rest in config order. No record: config order."""
+    (by its `finished` time, among the LAST_RUNS_READ newest-named files) that ran this step among others first (a slow site
+    started last decides the step's wall time: mysticaldigits began publish-index 39 s in on 2026-12-11 afternoon,
+    39 + 153 of its 193 s), then the rest in config order. A record of one step alone (`aeo fix`) is a manual run, not
+    a slot's: left out. No record: config order."""
     sites = list(sites)
     folder = store.data("runs")
     try:
+        # the file names start with the run's day: the newest days' records, then the newest `finished` among them
         files = sorted((p for p in folder.glob("*.json") if p.is_file()), key=lambda p: p.name, reverse=True)[:LAST_RUNS_READ]
     except OSError:
         return sites
-    seconds: dict[str, float] = {}
+    best, seconds = "", {}
     for p in files:
         doc = store.read_json(p, None)
-        per = ((doc or {}).get("steps") or {}).get(step) if isinstance(doc, dict) else None
-        if isinstance(per, dict) and per:
-            for d, v in per.items():
-                if isinstance(v, dict) and isinstance(v.get("seconds"), (int, float)):
-                    seconds[d] = float(v["seconds"])
-            break
+        steps = doc.get("steps") if isinstance(doc, dict) else None
+        per = steps.get(step) if isinstance(steps, dict) and len(steps) > 1 else None
+        when = str(doc.get("finished") or "") if isinstance(doc, dict) else ""
+        if isinstance(per, dict) and per and when > best:
+            got = {d: float(v["seconds"]) for d, v in per.items()
+                   if isinstance(v, dict) and isinstance(v.get("seconds"), (int, float))}
+            if got:
+                best, seconds = when, got
     order = {s.domain: i for i, s in enumerate(sites)}
     return sorted(sites, key=lambda s: (-seconds.get(s.domain, 0.0), order[s.domain]))
 
