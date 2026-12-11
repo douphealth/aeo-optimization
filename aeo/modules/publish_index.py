@@ -575,6 +575,8 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
                                                                today=day, include_self=False).go]
             if len(to_send) < len(passing):
                 ctx.log(f"[{site.domain}] IndexNow: {len(passing) - len(to_send)} URL(s) already sent by a sibling engine since they changed")
+        if co is not None and to_send:
+            co.lease(site.domain, "indexnow", to_send)      # v18 (C27.A): claimed before the send
         submit = (indexnow_submit(site, to_send, ctx.log) if to_send
                   else "sent by a sibling engine" if passing else "nothing to submit")
         if co is not None and to_send and all(c in ("200", "202") for c in str(submit).split(",")):

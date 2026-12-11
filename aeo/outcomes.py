@@ -67,18 +67,53 @@ def verification(domain: str, since: date | None = None) -> dict:
     """{"by_kind": {kind: {live, saved, unverified, writes, rate}}, "total": {...}} from data/fixes/<domain>.json.
     rate None when there was no write."""
     by: dict[str, Counter] = {}
+    backed: Counter = Counter()
     for r in _list(store.data("fixes", f"{domain}.json")):
         res = str(r.get("result") or "")
         if res not in WRITES or (since and (_d(r.get("date")) or date.min) < since):
             continue
         by.setdefault(str(r.get("fix") or "?"), Counter())[res] += 1
+        backed[str(r.get("fix") or "?")] += bool(r.get("backup"))
 
     def row(c: Counter) -> dict:
         w = sum(c[k] for k in WRITES)
         return {**{k: c[k] for k in WRITES}, "writes": w, "rate": round(c["live"] / w, 3) if w else None}
 
     total = sum(by.values(), Counter())
-    return {"by_kind": {k: row(c) for k, c in sorted(by.items())}, "total": row(total)}
+    # v18 (C27.C): how many writes of each kind carry the backup their rollback needs (outcomes.rollback)
+    return {"by_kind": {k: row(c) for k, c in sorted(by.items())}, "total": row(total),
+            "with_backup": {k: backed[k] for k in sorted(by)}}
+
+
+# how each write kind is undone (v18, C27.C): the backup file is on the record, the command reverts it from that backup
+ROLLBACK = {
+    "content_tier_a": "python -m aeo revert-content {id} --site {site}",
+    "seo_title": "python -m aeo decide seo_meta_revert {url}", "seo_description": "python -m aeo decide seo_meta_revert {url}",
+    "internal_links": "python -m aeo unlink {url} <target> --site {site}",
+    "prune_noindex": "python -m aeo unprune {url} --site {site}", "consolidate": "python -m aeo unmerge {url} --site {site}",
+}
+
+
+def rollback(rec: dict, domain: str) -> dict:
+    """{"backup": the record's backup file or None, "command": how to undo it (from the backup, by hand when no
+    command is named)} for one write record."""
+    cmd = ROLLBACK.get(str(rec.get("fix") or ""))
+    return {"backup": rec.get("backup") or None,
+            "command": cmd.format(id=rec.get("id", "<id>"), site=domain, url=rec.get("url", "<url>")) if cmd
+            else ("restore the post from the backup file" if rec.get("backup") else None)}
+
+
+def measured(domain: str) -> dict:
+    """Changes impact has judged ("measured") vs still in their measuring window, from data/impact/<domain>.json:
+    a write is measured only once a full window after it has passed (and outside update holds)."""
+    doc = store.read_json(store.data("impact", f"{domain}.json"), {}) or {}
+    c = Counter()
+    for ch in doc.get("changes") or [] if isinstance(doc, dict) else []:
+        if isinstance(ch, dict):
+            st = str(ch.get("status") or "")
+            c["measuring" if st.startswith("measuring") else "not_judged" if "not judged" in st or "held" in st
+              else "measured"] += 1
+    return {"measured": c["measured"], "measuring": c["measuring"], "not_judged": c["not_judged"]}
 
 
 def failures(domain: str, since: date | None = None) -> dict:
@@ -288,7 +323,8 @@ def site(domain: str, rows: list[dict], day: date) -> dict:
     mine = [r for r in rows if r.get("site") == domain]
     return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
             "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
-            "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day)}
+            "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day),
+            "measured": measured(domain)}
 
 
 def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:

@@ -309,7 +309,7 @@ def test_weekly_ai_visibility_summary(home):
         "bing_ai": {"status": "measured", "citations": 7}, "eligible": {"checked": 10, "eligible": 6}}})
     lines, ai = weekly.ai_visibility_lines(D)
     assert lines[1].split() == ["Sessions", "30", "20", "+50%"] and "chatgpt.com 25" in lines[2] and "/a/ 12" in lines[3]
-    assert "Bing AI citations: 7" in lines and not any("key" in l.lower() for l in lines)
+    assert "Bing AI citations: 7 (proxy: Bing's AI Performance export)" in lines and not any("key" in l.lower() for l in lines)
 
 
 # ---------------- archive ----------------

@@ -29,7 +29,7 @@ import threading
 import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 import requests
@@ -53,6 +53,13 @@ OWN_EDIT_RESULTS = ("saved", "live", "unverified", "unconfirmed")   # fixer resu
 CONSOLIDATE_EDITS = ("merged", "reverted", "restore_failed", "saving", "unmerged", "unmerge_partial", "owner_restored")   # aeo/modules/consolidate.py
 DIRECTIONS = ("we_duplicated_them", "they_duplicated_us", "same_day")   # report(): who acted first on a shared address
 DERIVED_COVERS = {"bing", "edit"}    # kinds this engine's own records always hold (see _derived)
+# v18 (C27.A): a lease is this engine's claim on an address it is about to act on (kind, url or post id, expires),
+# written to data/coord/<domain>.json before the save, inspection or submission and dropped once the action is
+# recorded. Siblings that publish leases in this schema are honoured until their lease expires.
+LEASE_HOURS = 6
+# the first run with v17's 7-day sibling checks and modified-date deferral (merged 2026-12-10 15:43 +02:00, after
+# that day's morning run): overlaps whose action of this engine is on or after it are counted apart in the report
+GATES_SINCE = "2026-12-11"
 
 AMAZON = "douphealth/amazon-optimization"
 INDEX_ENGINE = "douphealth/index-engine"
@@ -207,6 +214,28 @@ def parse_edits(text: str, repo: str, domain: str) -> list[Claim]:
     return out
 
 
+def _ts(value) -> datetime | None:
+    try:
+        t = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def parse_leases(doc: dict, repo: str, domain: str, now: datetime) -> list[dict]:
+    """The unexpired leases of a coord file in this schema: [{repo, kind, url, post_id, expires}]. A lease without a
+    readable expiry is ignored (it cannot be told from a stale one)."""
+    out = []
+    for l in doc.get("leases") or [] if isinstance(doc, dict) else []:
+        if not isinstance(l, dict) or l.get("kind") not in KINDS:
+            continue
+        url, pid, exp = str(l.get("url") or ""), str(l.get("post_id") or ""), _ts(l.get("expires"))
+        if exp is None or exp <= now or not (url or pid) or (url and not _owns(domain, url)):
+            continue
+        out.append({"repo": repo, "kind": l["kind"], "url": url, "post_id": pid, "expires": exp.isoformat(timespec="seconds")})
+    return out
+
+
 def parse_coord(text: str, repo: str, domain: str) -> tuple[list[Claim], set[str], dict]:
     """A data/coord/<domain>.json in this module's schema: (claims, kinds it covers, usage {kind: {day: n}})."""
     doc = json.loads(text)
@@ -329,6 +358,8 @@ class Coord:
         self._lock = threading.RLock()
         self._started = time.monotonic()
         self._refreshed: dict[str, float] = {}    # domain -> when refresh() last re-read its sibling files
+        self._leases: dict[str, list[dict]] = {}  # domain -> the siblings' unexpired leases (v18)
+        self.clock = lambda: datetime.now(timezone.utc)
 
     # ---- reading the siblings ----
 
@@ -368,7 +399,7 @@ class Coord:
     def _read(self, domain: str) -> list[Claim]:
         seen_old = _read_seen(domain)
         claims, status = [], {}
-        self._seen[domain], self._usage[domain] = {}, {}
+        self._seen[domain], self._usage[domain], self._leases[domain] = {}, {}, []
         for repo, sources in self.sources.items():
             covers, acts, got, failed = set(), set(ACTS.get(repo, ())), [], ""
             note = NOTES.get(repo, "")
@@ -393,6 +424,7 @@ class Coord:
                         cl, cov, usage = parse_coord(text, repo, domain)
                         covers |= cov
                         self._usage[domain][repo] = usage
+                        self._leases[domain] += parse_leases(json.loads(text), repo, domain, self.clock())
                     else:
                         acts, note = parse_autopilot(text, domain)
                         cl = []
@@ -432,6 +464,7 @@ class Coord:
                     "keep_days": KEEP_DAYS, "acts": list(KINDS),
                     "covers": sorted((set(old.get("covers") or []) & set(KINDS)) | DERIVED_COVERS),
                     "usage": old.get("usage") if isinstance(old.get("usage"), dict) else {},
+                    "leases": [l for l in old.get("leases") or [] if isinstance(l, dict)],
                     "claims": _merge(rows, self.today)}
             return self._own[domain]
 
@@ -460,7 +493,52 @@ class Coord:
             if days:
                 usage[kind] = dict(sorted(days.items()))
         doc["usage"], doc["updated"] = usage, str(today)
-        store.write_text(own_path(domain), _dump(doc))
+        now = self.clock()
+        doc["leases"] = sorted((l for l in doc.get("leases") or [] if (t := _ts(l.get("expires"))) and t > now),
+                               key=lambda l: (l.get("kind", ""), l.get("url", ""), l.get("post_id", "")))
+        with store.LOCK:       # atomic: a sibling (or a reader of this run) never sees half a file
+            p = own_path(domain)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            tmp = p.with_name(p.name + ".tmp")
+            tmp.write_text(_dump(doc), encoding="utf-8")
+            tmp.replace(p)
+
+    # ---- leases (v18, C27.A) ----
+
+    def lease(self, domain: str, kind: str, items, hours: float = LEASE_HOURS) -> int:
+        """Claim addresses this engine is about to act on (`items`: URLs or {url, post_id}), written to the published
+        coord file before the action; record() drops them once the action is done, and they expire on their own."""
+        if kind not in KINDS:
+            raise ValueError(f"kind must be one of {KINDS}")
+        exp = (self.clock() + timedelta(hours=hours)).isoformat(timespec="seconds")
+        rows = []
+        for it in items:
+            it = {"url": it} if isinstance(it, str) else dict(it)
+            url, pid = str(it.get("url") or "").strip(), str(it.get("post_id") or "").strip()
+            if url or pid:
+                rows.append({k: v for k, v in (("kind", kind), ("url", url), ("post_id", pid), ("engine", self.repo),
+                                                ("expires", exp)) if v})
+        if not rows:
+            return 0
+        with self._lock:
+            doc = self._own_doc(domain)
+            keys = {(r["kind"], r.get("url", ""), r.get("post_id", "")) for r in rows}
+            doc["leases"] = [l for l in doc.get("leases") or [] if (l.get("kind"), l.get("url", ""), l.get("post_id", "")) not in keys] + rows
+            self._write_own(_dom(domain), doc, self.today)
+        return len(rows)
+
+    def _release(self, doc: dict, kind: str, rows: list[dict]) -> None:
+        done = {(kind, r.get("url", "")) for r in rows} | {(kind, "post:" + r["post_id"]) for r in rows if r.get("post_id")}
+        doc["leases"] = [l for l in doc.get("leases") or [] if (l.get("kind"), l.get("url", "")) not in done
+                         and not (l.get("post_id") and (l.get("kind"), "post:" + str(l["post_id"])) in done)]
+
+    def sibling_lease(self, domain: str, kinds, match) -> dict | None:
+        """A sibling's unexpired lease on an address `match` accepts, for one of `kinds` (the latest to expire)."""
+        self.siblings(domain)
+        now = self.clock()
+        live = [l for l in self._leases.get(_dom(domain)) or [] if l["kind"] in kinds and (t := _ts(l["expires"])) and t > now
+                and match(Claim(l["repo"], l["kind"], l["url"], str(self.today), True, l["post_id"]))]
+        return max(live, key=lambda l: l["expires"]) if live else None
 
     def record(self, domain: str, kind: str, items, day: date | str | None = None) -> int:
         """Add actions this engine just took to data/coord/<domain>.json (no network). `items`: URLs, or dicts with
@@ -483,6 +561,7 @@ class Coord:
             doc = self._own_doc(domain)
             self._keep_dated(_dom(domain), rows)
             doc["claims"] += rows
+            self._release(doc, kind, rows)
             used = doc["usage"].setdefault(kind, {})
             used[day] = int(used.get(day, 0)) + len(rows)
             doc["covers"] = sorted(set(doc["covers"]) | {kind})
@@ -510,6 +589,10 @@ class Coord:
         today = today or self.today
         since, changed = str(today - timedelta(days=days)), _day(changed)
         pool = self.siblings(domain) + (self.own(domain) if include_self else [])
+        lease = self.sibling_lease(domain, kinds, match)
+        if lease:
+            return Decision(False, f"{_short(lease['repo'])} holds a lease on it until {lease['expires']} ({lease['kind']}): "
+                                   "it is acting on it now", lease["repo"], str(today), tuple(self.unknown(domain, kinds)))
         hold = None
         for c in pool:
             if c.kind not in kinds or not match(c):
@@ -565,7 +648,17 @@ class Coord:
         else:
             k = norm_url(ref)
             match = lambda c: bool(c.url) and norm_url(c.url) == k   # noqa: E731
-        return self._decide(_dom(domain), ("edit",), match, days, today, None, include_self)
+        d = self._decide(_dom(domain), ("edit",), match, days, today, None, include_self)
+        if d.go:
+            # v18 (C27.A), fail closed: a sibling that publishes a record of its saves, but whose record could not be
+            # read this run, may have saved the post: the save waits for a run that can read it
+            down = [r for r, st in self.status(domain).items() if st["state"] == "unknown" and "edit" in st["acts"]
+                    and any(how in ("edits", "coord") for _, how in self.sources.get(r, ()))]
+            if down:
+                why = "; ".join(f"{_short(r)}: {self.status(domain)[r]['note']}" for r in down)
+                return Decision(False, f"a sibling's save record could not be read this run ({why}): the save waits (fail closed)",
+                                down[0], "", d.unknown)
+        return d
 
     def refresh(self, domain: str) -> bool:
         """Read the siblings' files for this site again (v17, C26.G: the feed a save checks must be newer than the
@@ -658,6 +751,12 @@ class Coord:
         def near(a: dict, b: dict, k: str, within: int) -> bool:
             return any(abs((date.fromisoformat(x) - date.fromisoformat(y)).days) <= within for x in a[k] for y in b[k])
 
+        def ours_after(a: dict, b: dict, k: str, within: int) -> bool:
+            """The closest pair's action of this engine is on or after GATES_SINCE (v18: after v17's gates)."""
+            pairs = sorted((abs((date.fromisoformat(x) - date.fromisoformat(y)).days), x) for x in a[k] for y in b[k])
+            pairs = [p for p in pairs if p[0] <= within]
+            return bool(pairs) and pairs[0][1] >= GATES_SINCE
+
         def first(a: dict, b: dict, k: str, within: int) -> str:
             """Who acted first on `k` in its closest pair of days within `within` (ours in `a`, the sibling's in
             `b`): "they_duplicated_us" (ours first), "we_duplicated_them", or "same_day"."""
@@ -674,6 +773,7 @@ class Coord:
         union = {k: set() for k in names}
         out = {"window_days": days, **{k: 0 for k in names}, "by_repo": {}}
         direction = {k: {d: 0 for d in DIRECTIONS} for k in ("submitted_by_both", "inspected_by_both_7d", "posts_edited_by_both_3d")}
+        after = {k: {d: 0 for d in DIRECTIONS} for k in direction}
         for repo, cs in by_repo.items():
             t_sub, t_ins, t_edit = days_by(cs, BING_FAMILY, url_key), days_by(cs, ("inspect",), url_key), days_by(cs, ("edit",), post_key)
             both = set(t_edit) & set(edits)
@@ -690,6 +790,9 @@ class Coord:
                 cnt = Counter(first(a_, b_, x, w) for x in found[k])
                 cnt.pop("", None)
                 dirs[k] = {d: cnt.get(d, 0) for d in DIRECTIONS}
+                late = Counter(first(a_, b_, x, w) for x in found[k] if ours_after(a_, b_, x, w))
+                for d in DIRECTIONS:
+                    after[k][d] += late.get(d, 0)
                 for d in DIRECTIONS:
                     direction[k][d] += cnt.get(d, 0)
             out["by_repo"][repo]["direction"] = dirs
@@ -697,6 +800,7 @@ class Coord:
                 union[k] |= v
         out.update({k: len(v) for k, v in union.items()})
         out["direction"] = direction
+        out["after_gates"] = {"since": GATES_SINCE, **after}   # v18: overlaps where this engine acted after v17's gates
         return {"domain": domain, "day": str(today), "siblings": self.status(domain), "overlaps": out,
                 "inspect_today": asdict(self.inspect_room(domain, today)),
                 "unknown": {k: self.unknown(domain, {k}) for k in KINDS}}
@@ -778,5 +882,10 @@ def run(ctx, site) -> dict:
                   f"{o['posts_edited_by_both_3d']} posts saved within 3 days of each other "
                   f"({o['direction']['posts_edited_by_both_3d']['we_duplicated_them']} after a sibling)"
                   + (f"; unknown: {', '.join(unknown)}" if unknown else ""), ctx.day)
+    # an engine that does what this one does but publishes nothing readable: what would be read if it published (v18)
+    would = {r: f"{r} {SOURCES.get(r, ((('data/coord/{d}.json', 'coord'),)))[-1][0].format(d=site.domain)} (schema {SCHEMA})"
+             for rs in rep["unknown"].values() for r in rs}
     return {"claims": len(doc["claims"]), "overlaps": {k: v for k, v in o.items() if k != "by_repo"},
-            "inspect_left_today": rep["inspect_today"]["left"], "unknown": unknown}
+            "inspect_left_today": rep["inspect_today"]["left"], "unknown": unknown,
+            **({"would_read": dict(sorted(would.items()))} if would else {}),
+            "leases": len(doc.get("leases") or [])}

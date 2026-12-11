@@ -305,7 +305,9 @@ def test_impact_marks_measurements_spanning_an_update_as_confounded(home, monkey
 # ---------------- standup ----------------
 
 def test_standup_google_lines_fit_the_cap(home, monkeypatch):
+    from aeo import routing
     from aeo.modules import standup
+    monkeypatch.setitem(routing.GROUP_MIN, "low-value", 99)    # four unvalued asks stay four rows here (v18 groups them)
     _run(monkeypatch, date(2026, 11, 30), _feeds(), sites=())
     state = store.read_json(store.data("google", "updates.json"))
     for d in state["docs"][:3]:

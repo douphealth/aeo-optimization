@@ -21,6 +21,12 @@ ai:
   provider: none
   decision: "owner, 2026-12-09"
 
+# The dashboard (aeo/site.py, v18 C27.D): the public data.json is a summary with no operational detail; the full data
+# loads only after a Cloudflare Access login, through /api/detail (functions/api). Remove this to publish everything
+# again. The repository's data/ folder stays public while the repository is (docs/public-data-inventory.md).
+dashboard:
+  public: summary
+
 # AI answer engines the tracker asks the panel questions. Each runs only while its API key secret is
 # set (and ai.provider is not none). Model ids verified against the providers' docs on 2026-11-28.
 engines:
@@ -122,6 +128,11 @@ sites:
     gsc_property: "https://gearuptofit.com/"
     # 375653719 removed 2026-12-08: the service account gets HTTP 403 on it; 250003756 is the readable stream property
     ga4_properties: [250003756]
+    # v18: the AEO helper v4 answers here since 2026-12-10 (mu-plugin, data/helper/gearuptofit.com-status.json); the
+    # SEO fields switch on under the owner's 2026-12-08 decision (missing or cut-off fields only). Nothing is written
+    # until the run's own check (seo_auto.waiting_reason) sees the helper's seo_meta and keep_modified and Yoast or Rank Math
+    # (an own auto_fix list carries duplicate_draft, as on every site with one: tests/test_v5_resolve.py)
+    auto_fix: [internal_links, affiliate_rel, duplicate_draft, content_tier_a, demand_draft, seo_description, seo_title]
 
   - domain: plantastichaven.com
     name: PlantasticHaven
@@ -206,3 +217,6 @@ sites:
     subreddits: [ChatGPT, ChatGPTPromptGenius, PromptEngineering]
     gsc_property: "sc-domain:efficientgptprompts.com"
     ga4_properties: [546666742]
+    # v18: helper v4 answers since 2026-12-10 (mu-plugin); SEO fields as on gearuptofit.com above (same run-time check)
+    # (an own auto_fix list carries duplicate_draft, as on every site with one: tests/test_v5_resolve.py)
+    auto_fix: [internal_links, affiliate_rel, duplicate_draft, content_tier_a, demand_draft, seo_description, seo_title]

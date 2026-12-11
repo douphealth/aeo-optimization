@@ -510,6 +510,8 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
     todo = (todo + [u for u in leavers if norm_url(u) not in taken
                     and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])[:limit]
+    if co is not None and todo:
+        co.lease(site.domain, "inspect", todo)              # v18 (C27.A): claimed before the calls
     # the budget is passed only when there is one, so simple stand-ins for inspect_urls keep working
     rows = inspect_urls(sess, prop, todo, today, log=log, **({"deadline": deadline} if deadline is not None else {}))
     for r in rows:

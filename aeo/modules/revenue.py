@@ -180,6 +180,7 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                          "until then revenue per visit excludes commissions", owner))
     out["ga4_status"], out["reason"] = ga4, why
     out["lower_bound"] = bool(out["excludes"]) if monetize is not None else None
+    out["affiliate_clicks"] = affiliate_clicks(affiliate_meta)
 
     # 2. the value the plan may use: the owner's input wins and is labelled as such
     if site.value_per_visit is not None:
@@ -194,6 +195,44 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                                                + (f"; excludes {', '.join(out['excludes'])} (lower bound)" if out["excludes"] else ""),
                                       "currency": out["currency"], "period": out["period"], "lower_bound": out["lower_bound"]}
     return out
+
+
+AFFILIATE_LABEL = "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+
+
+def affiliate_clicks(meta: dict | None) -> dict | None:
+    """The affiliate-click proxy (v18, C27.I) from meta.json's ga4_affiliate entry: GA4 outbound clicks to affiliate
+    hosts in its window. A count of clicks, labelled as such: never revenue, never a value per visit, never added to
+    revenue. None when GA4 has no such report."""
+    m = meta or {}
+    n = m.get("affiliate_clicks")
+    if not isinstance(n, (int, float)) or isinstance(n, bool) or not m.get("start") or not m.get("end"):
+        return None
+    return {"clicks": int(n), "outbound_clicks": m.get("outbound_clicks"), "period": f"{m['start']}..{m['end']}",
+            "property": m.get("property"), "kind": "proxy", "label": AFFILIATE_LABEL}
+
+
+# what only the owner can set up in GA4 (v18, C27.I): one row per site with the same words, grouped by routing into
+# one portfolio row ("revenue-tracking"); closed on a site once GA4 records revenue there
+GA4_SETUP_KEY = "revenue ga4 no revenue tracking"
+GA4_SETUP_TEXT = ("GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / "
+                  "ad_impression events with value and currency; affiliate commissions need a network earnings export")
+
+
+def raise_setup_row(site: Site, res: dict, owner: str, day) -> str:
+    """Open (or keep) the site's GA4 setup row while GA4 records no revenue; close it once it does. Returns
+    "open", "closed" or ""."""
+    if res.get("ga4_status") == "not_tracked":
+        gap = next((g for g in res.get("tracking_gaps") or [] if g.get("key") == "no_revenue_tracking"), {})
+        store.add_action(site.domain, GA4_SETUP_TEXT, "revenue", owner, evidence=str(gap.get("evidence") or "")[:300],
+                         when=day, key=GA4_SETUP_KEY)
+        return "open"
+    closed = ""
+    for r in store.open_actions(site.domain):
+        if r.get("source") == "revenue" and r.get("key") == GA4_SETUP_KEY:
+            store.close_action(r["id"], day, f"GA4 status {res.get('ga4_status')}: {res.get('reason', '')[:160]}")
+            closed = "closed"
+    return closed
 
 
 def value_per_visit(site: Site) -> dict | None:
@@ -237,6 +276,9 @@ def markdown(res: dict) -> str:
                    + (f"{rev['total']:.2f} {res['currency'] or ''} (purchase {rev['purchase']:.2f}, ad {rev['ad']:.2f})" if rev else "missing (not tracked)"))
         out.append(f"- Revenue per organic visit: {_fmt(res['revenue_per_organic_visit'], res['currency'])}"
                    + (f" · excludes {', '.join(res['excludes'])}" if res["excludes"] else ""))
+    if res.get("affiliate_clicks"):
+        a = res["affiliate_clicks"]
+        out.append(f"- {a['clicks']} {a['label']}, {a['period']}")
     if res.get("value_per_visit"):
         if not res.get("organic"):
             out.append("")
@@ -256,6 +298,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     res = {"updated": str(ctx.day), **assess(site, rec, _gsc_window(d), _monetize(d), _currencies(ctx.cfg), ctx.owner, aff)}
     store.write_json(store.data("revenue", f"{d}.json"), res)
     store.set_section(d, "Revenue per organic visit", markdown(res))
+    row = raise_setup_row(site, res, ctx.owner, ctx.day)
     fixes = [g for g in res["tracking_gaps"] if g["key"] not in ("affiliate_commissions_not_measured",)] or res["tracking_gaps"]
     lines = ["*Do next*"] + [f"{n}. {g['owner']}: {g['fix'][:150]}" for n, g in enumerate(fixes[:3], 1)]
     if len(lines) == 1:
@@ -267,7 +310,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         lines.append(f"{res['organic']['sessions']} organic sessions, {(res.get('period') or {}).get('start')}..{(res.get('period') or {}).get('end')}")
     lines.append(f"Revenue → {ctx.link(f'data/revenue/{d}.json')}")
     return {"status": res["status"], "ga4_status": res["ga4_status"], "revenue_per_organic_visit": res["revenue_per_organic_visit"],
-            "currency": res["currency"], "gaps": len(res["tracking_gaps"]), "post": publish(ctx, "revenue", site, lines)}
+            "currency": res["currency"], "gaps": len(res["tracking_gaps"]),
+            **({"affiliate_clicks": res["affiliate_clicks"]["clicks"]} if res.get("affiliate_clicks") else {}),
+            **({"setup_row": row} if row else {}), "post": publish(ctx, "revenue", site, lines)}
 
 
 def portfolio(cfg, day) -> dict:
@@ -309,7 +354,10 @@ def portfolio(cfg, day) -> dict:
         g["revenue_per_organic_visit"] = round(g["organic_revenue"]["total"] / g["organic_sessions"], 6) if g["organic_sessions"] else None
         out_groups.append(g)
     currencies = sorted({g["currency"] for g in out_groups})
-    out = {"updated": str(day), "attribution": ATTRIBUTION, "groups": out_groups, "currencies": currencies,
+    proxies = [{"site": s.domain, **a} for s in cfg.sites
+               if (a := (store.read_json(store.data("revenue", f"{s.domain}.json"), {}) or {}).get("affiliate_clicks"))]
+    out = {"updated": str(day), "attribution": ATTRIBUTION, "groups": out_groups,
+           "affiliate_clicks": {"label": AFFILIATE_LABEL, "sites": proxies}, "currencies": currencies,
            "currency_mismatch": len(currencies) > 1, "currency_unknown": currency_unknown, "status": status, "owner_set": owner_set,
            "note": "Measured GA4 revenue only, grouped by currency and period; different currencies or periods are never added together. "
                    "Sites whose GA4 property reports no currency are listed one by one in currency_unknown, never summed."}

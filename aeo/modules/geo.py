@@ -986,7 +986,9 @@ def run(ctx: Ctx, site: Site) -> dict:
         lim = STALE_DAYS.get(name)
         if lim and s.get("age_days") is not None:
             s["stale"] = s["age_days"] > lim
+    from .. import aimeasure
     doc = {"updated": str(day), "version": VERSION, "site": site.domain, "label": LABEL, "sources": sources, **sections,
+           "measurement": aimeasure.section(ctx.cfg),       # v18 (C27.H): sampled citation / referral / proxy
            "actions": actions[:ACTIONS_CAP], "actions_total": len(actions), "actions_new": sum(1 for a in actions if a["status"] == "new")}
     store.write_json(store.data("geo", f"{site.domain}.json"), doc)
 

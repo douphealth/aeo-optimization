@@ -451,6 +451,8 @@
 
   /* ---------------- lazy files: pages.json and index.json load when their view opens ---------------- */
   let TYPES = {};   // issue_types from data.json: {code: {category, points, message, fix, owner, auto}}
+  // v18 (C27.D): set when data.json is the public summary and the private detail came through /api/detail
+  let DETAIL = false;
   const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null } };
   // an issue is its code (all fields from the table) or {code, the fields that differ}
   const expandIssue = (i, types) => (typeof i === "string" ? Object.assign({ code: i }, (types || TYPES)[i]) : Object.assign({}, (types || TYPES)[i && i.code], i));
@@ -3914,7 +3916,22 @@
   paintRemote();
 
   // revalidated on every open (a 304 when unchanged), never served stale
-  fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => {
+  const getJson = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  // v18 (C27.D): a public summary means the detail is private: it loads through /api/detail after an Access login
+  fetch("data.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => !(d && d.public_summary) ? d
+    : getJson("api/detail?file=data.json").then((full) => {
+      DETAIL = true;
+      for (const L of Object.values(LAZY)) L.file = "api/detail?file=" + L.file;   // the lazy files are private too
+      return full;
+    }, () => ({ __summary: d }))).then((d) => {
+    if (d && d.__summary) {
+      const s = d.__summary;
+      main.replaceChildren(h("section", { class: "card" }, h("h2", null, "AEO engine"),
+        h("p", null, `${s.sites} sites · ${s.open_actions} open actions · built ${fmtWhen(s.generated)}`),
+        h("p", { class: "note" }, s.note || "Sign in with Cloudflare Access to see the detail.")));
+      document.getElementById("updated").textContent = "Summary";
+      return;
+    }
     DATA = d;
     for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
     for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};

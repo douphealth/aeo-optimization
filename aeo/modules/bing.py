@@ -339,6 +339,8 @@ def submit_run(ctx: Ctx, site: Site, client=None) -> dict:
     batch = todo[:max(room, 0)]
     if not batch:
         return {"submitted": 0, "reason": "today's quota is used up", "waiting": len(todo)}
+    if co is not None:
+        co.lease(site.domain, "bing", batch)                # v18 (C27.A): claimed before the submission
     sent = bingapi.submit(client, site_url, batch)
     if co is not None and sent:
         co.record(site.domain, "bing", batch[:sent], ctx.day)
