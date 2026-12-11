@@ -708,13 +708,16 @@ def ai_visibility(site: Site, day: date, important: list[tuple[str, dict]], quer
     end = aivis._d(cov.get("end"))
     start = aivis._d(cov.get("start"))
     bing_cites = bing_ai.page_citations(bing) if bing.get("status") == "measured" and bing.get("pages") else None
-    elig = 0
+    elig = idx_crawl = lead_first = 0
     for k, row in important:
-        if (facts.google(k)[0] == "indexed" and facts.crawlers(k, str(row.get("url") or f"https://{k}/"))[0] is True
-                and lead_answers_first(k, row, queries) is True):
-            elig += 1
+        open_ = facts.google(k)[0] == "indexed" and facts.crawlers(k, str(row.get("url") or f"https://{k}/"))[0] is True
+        first = lead_answers_first(k, row, queries) is True
+        idx_crawl += open_          # v20 (C29.G): index eligibility + crawl access, the facts Google and crawlers decide
+        lead_first += first         # the engine's on-page heuristic, reported apart: not a Google requirement
+        elig += open_ and first
     vis = {"status": "missing", "period": None, "prior": None, "sessions": None, "prior_sessions": None, "by_source": [],
-           "pages": [], "eligible": {"checked": len(important), "eligible": elig},
+           "pages": [], "eligible": {"checked": len(important), "eligible": elig, "index_and_crawl": idx_crawl,
+                                     "answer_first": lead_first},
            "bing_ai": {"status": bing.get("status", "missing"), "period": bing.get("period"), "citations": bing.get("citations"),
                        "pages": [{"url": p["url"], "citations": p["citations"]} for p in (bing.get("pages") or [])[:VIS_SOURCES]],
                        "queries": [{"query": q["query"], "citations": q["citations"]} for q in (bing.get("queries") or [])[:VIS_SOURCES]]},
