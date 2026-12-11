@@ -1010,7 +1010,8 @@ def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None
     from ..sharedlocks import ROBOTS
     resp = mutate(wp, "robots", kind, pid, ROBOTS,
                   lambda: wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
-                                          json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60), url=url)
+                                          json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60), url=url,
+                  what={key: str(value)})          # noindex and its undo are two changes: two op ids (v21 review)
     if resp.status_code in (400, 401, 403, 404):
         return {"error": f"HTTP {resp.status_code}"}
     resp.raise_for_status()

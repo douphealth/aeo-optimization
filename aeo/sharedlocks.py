@@ -372,6 +372,11 @@ class restoring:
         return False
 
 
+def restoring_now() -> bool:
+    """True inside `with restoring()` (an owner undo command, or the engine undoing its own change)."""
+    return bool(_restore.get())
+
+
 def undo(fn):
     """Decorator for the owner undo commands (cli.UNDO_COMMANDS): every write they make is a restore."""
     @functools.wraps(fn)
@@ -400,10 +405,16 @@ READY_DAYS = 14
 
 
 def would_block(why: str) -> bool:
-    """An observe note enforce would have refused for a reason that is not another engine's work: the store
-    unreachable or not configured, the address unknown, a lost token or compare-and-swap. A page "locked by" another
-    engine is what enforce is for, not a defect."""
-    return not str(why or "").startswith("locked by ")
+    """An observe note (or a refused/deferred line's reason) enforce would have refused for a reason that is not
+    another engine's work: the store unreachable or not configured, the address unknown, a lost token or
+    compare-and-swap, or a lock this engine itself left behind (a release that failed: enforce refuses the engine's own
+    next write to the page until it expires; v21 review). A page "locked by" another engine is what enforce is for."""
+    why = str(why or "")
+    for head in ("shared write lock: restore not made, ", "shared write lock: "):   # a refused/deferred line's reason
+        if why.startswith(head):
+            why = why[len(head):]
+            break
+    return not why.startswith("locked by ") or why.startswith(f"locked by {ENGINE} ")
 
 
 def readiness(rows: list[dict], url: str = "", token: str = "", current: str = "") -> dict:
@@ -414,8 +425,10 @@ def readiness(rows: list[dict], url: str = "", token: str = "", current: str = "
     locked = [r for r in sent if r.get("token")]
     notes = [n for r in sent for n in (r.get("lock_notes") or []) if isinstance(n, dict)]
     observed = [n for n in notes if n.get("kind") == "observe"]
-    blocking = [n for n in observed if would_block(n.get("why"))]
-    conflicts = [n for n in observed if not would_block(n.get("why"))]
+    # v21 review: under enforce a refusal raises before any "sent" line; its "refused" / "deferred" line counts too
+    stopped = [{"kind": r.get("phase"), "why": r.get("why")} for r in rows if r.get("phase") in ("refused", "deferred")]
+    blocking = [n for n in observed + stopped if would_block(n.get("why"))]
+    conflicts = [n for n in observed + stopped if not would_block(n.get("why"))]
     configured = bool(url) and (bool(token) or not url.startswith("github://"))
     gaps = []
     if not url:

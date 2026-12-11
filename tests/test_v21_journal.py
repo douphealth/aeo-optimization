@@ -43,7 +43,8 @@ def test_a_timeout_after_wordpress_saved_is_settled_by_the_live_copy(monkeypatch
     assert journal.unfinished("gearuptofit.com") == []
 
 
-def test_a_timeout_before_wordpress_saved_reads_as_failed_not_retried(monkeypatch):
+def test_a_timeout_with_the_old_copy_still_live_stays_unknown_not_retried(monkeypatch):
+    """v21 review: a re-read that still shows the copy before the save is no proof it will not land: "unknown"."""
     fake = FakeWP(None)
     c = _client(fake)
 
@@ -53,8 +54,8 @@ def test_a_timeout_before_wordpress_saved_reads_as_failed_not_retried(monkeypatc
     with pytest.raises(requests.ReadTimeout):
         c.save("posts", 5, "new body")
     rows = journal.recent("gearuptofit.com", 5)
-    assert [r["phase"] for r in rows] == ["sent", "failed"] and rows[1]["reconciled"] is True
-    assert fake.raw == "old"
+    assert [r["phase"] for r in rows] == ["sent", "unknown"] and rows[1]["reconciled"] is True
+    assert fake.raw == "old" and len(journal.unfinished("gearuptofit.com")) == 1, "never retried, stays open"
 
 
 def test_a_lost_answer_with_no_reread_stays_unknown_and_unfinished(monkeypatch):
@@ -74,6 +75,9 @@ def test_an_http_error_answer_is_failed_not_unknown(monkeypatch):
     assert not wpmod.ambiguous(requests.ConnectTimeout("never connected"))
     assert not wpmod.ambiguous(requests.HTTPError("500"))
     assert wpmod.ambiguous(requests.ReadTimeout("lost"))
+    assert wpmod.ambiguous(requests.exceptions.ChunkedEncodingError("cut off"))
+    assert wpmod.ambiguous(ValueError("not JSON")) and wpmod.ambiguous(KeyError("content"))
+    assert not wpmod.ambiguous(RuntimeError(500)) and not wpmod.ambiguous(wpmod.NoAccess("403"))
 
 
 def test_the_same_change_has_the_same_op_id_in_every_run(monkeypatch):

@@ -1531,6 +1531,7 @@ def clean_keeper(raw: str, rec: dict) -> tuple[str | None, str]:
     return new, (f"{missed} link(s) to the weak post not put back (their text changed)" if missed else "")
 
 
+@_lock_undo   # v21 review: undoing the engine's own merge restores its own change (journal and lock restore rules)
 def _undo(wp, red: Redirects, rec: dict, day: date | None = None) -> dict:
     """Take this merge out of the keeper first (only what carries its merge id), then publish the weak post again with
     its slug, then take the redirect out. The keeper goes first so the moved words are never on two live pages; when

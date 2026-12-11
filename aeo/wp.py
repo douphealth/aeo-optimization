@@ -52,10 +52,23 @@ def usable_link(link: str) -> bool:
     return bool(parts.netloc) and not parts.query and bool(parts.path.strip("/"))
 
 
+GATEWAY_STATUS = {502, 504, 520, 524}
+
+
 def ambiguous(exc: BaseException) -> bool:
     """A request error after which the change may have been made: the answer was lost (read timeout, dropped
-    connection). A connect timeout never reached the server; an HTTP error status is WordPress's own answer."""
-    return isinstance(exc, (requests.Timeout, requests.ConnectionError)) and not isinstance(exc, requests.ConnectTimeout)
+    connection, a body cut off mid-transfer), a proxy or CDN in front answered while PHP may still be saving (502,
+    504, Cloudflare 520/524), or the answer came back but could not be read (a body that is not JSON, a field missing:
+    ValueError, KeyError, TypeError raised while reading it). A connect timeout never reached the server; any other
+    HTTP error status is WordPress's own answer (v21 review, C30.B)."""
+    if isinstance(exc, requests.ConnectTimeout):
+        return False
+    if isinstance(exc, requests.HTTPError):
+        return getattr(getattr(exc, "response", None), "status_code", None) in GATEWAY_STATUS
+    if isinstance(exc, (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError,
+                        requests.exceptions.ContentDecodingError)):
+        return True
+    return isinstance(exc, (ValueError, KeyError, TypeError))
 
 
 def mutate(wp, op: str, kind: str, post_id, scopes, send, url: str | None = None, **extra):
@@ -210,17 +223,19 @@ class WordPress:
         return self._wrote
 
     def _write(self, op: str, kind: str, post_id, scopes, send, url: str | None = None, expect=None, pre=None,
-               reconcile=None, **extra):
+               reconcile=None, what=None, **extra):
         """One mutation: take the page's shared lock (sharedlocks.guard; observe logs, enforce refuses with
         LockRefused), run `pre` (the copy check: may raise WriteConflict, or return a value that makes the request
         unnecessary), check the fencing token right before the request, journal "sent", send, journal "done" or
         "failed", release the lock.
 
         v21 (C30.B): the "sent" line must be stored or nothing is sent (journal.JournalError); every line carries `op_id`,
-        stable across runs and retries for the same change. A request whose answer was lost after it may have reached
+        stable across runs and retries for the same change and different for a different one (`what`: the values the
+        request sets, hashed into the id only, never stored on the line). A request whose answer was lost after it may have reached
         WordPress (a read timeout, a dropped connection) is never retried blind: `reconcile()` re-reads the post and
-        returns ("done", value) when it holds the change, ("failed", None) when it holds the copy before it, else
-        ("unknown", None); without `reconcile` the line is "unknown", which stays unfinished (may have landed)."""
+        returns ("done", value) when it holds the change, else ("unknown", None): a copy still without the change is no
+        proof the save will not land a moment later (v21 review), so the line stays unfinished (may have landed);
+        without `reconcile` the line is "unknown" too."""
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
@@ -228,7 +243,8 @@ class WordPress:
         except (TypeError, ValueError):
             own = None
         restore = own is not None and own in self._wrote_map()
-        oid = journal.op_id(op, dom, kind, post_id, extra.get("rev_after") or sorted((k, str(v)) for k, v in extra.items()))
+        sets = extra.get("rev_after") or sorted((k, str(v)) for k, v in extra.items())
+        oid = journal.op_id(op, dom, kind, post_id, sets if what is None else [sets, what])
         base = {"req": req, "op_id": oid, "kind": kind, "post_id": post_id, "url": url,
                 **({"restore": True} if restore else {})}
         try:
@@ -243,9 +259,17 @@ class WordPress:
                         journal.record(op, dom, "skipped", **base, why="the live post already holds this change")
                         return skip
                 g.check()
-                journal.record(op, dom, "sent", required=True, **base, token=g.token or None,
-                               lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
-                               **extra)
+                try:
+                    journal.record(op, dom, "sent", required=True, **base, token=g.token or None,
+                                   lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
+                                   **extra)
+                except journal.JournalError as exc:
+                    # v21 review: a restore of the engine's own change (or an owner undo) goes ahead without its line:
+                    # leaving the engine's change live is worse than an unjournaled undo. Never a new write.
+                    if not (restore or sharedlocks.restoring_now()):
+                        raise
+                    print(f"[journal] WARNING {exc}: the restore of {kind}/{post_id} goes ahead without its journal line",
+                          flush=True)
                 if own is not None and url:
                     self._wrote_map().setdefault(own, url)
                 try:
@@ -608,9 +632,7 @@ class WordPress:
             if raw == content:
                 self.last_modified = modified or None
                 return "done", raw
-            if known is not None and sharedlocks.revision(raw) == known:
-                return "failed", None
-            return "unknown", None
+            return "unknown", None        # the copy before it may still turn into the change: never "failed" here
         saved = self._write("save", kind, post_id, sharedlocks.CONTENT, send, url=url, expect=expect, pre=pre,
                             reconcile=reconcile, rev_before=known, rev_after=sharedlocks.revision(content))
         try:
@@ -655,7 +677,7 @@ class WordPress:
             body["aeo_keep_modified"] = True
         resp = self._write("seo_meta", kind, post_id, sharedlocks.META,
                            lambda: self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta,modified"},
-                                                     json=body, timeout=60), url=url, fields=",".join(sorted(meta)))
+                                                     json=body, timeout=60), url=url, fields=",".join(sorted(meta)), what=meta)
         if resp.status_code in (400, 401, 403, 404):
             return False
         resp.raise_for_status()

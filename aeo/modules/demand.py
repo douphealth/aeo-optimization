@@ -828,11 +828,16 @@ def create_draft(wp, title: str, content: str, key: str = "") -> dict:
     checked: anything but a draft is set back to draft at once, and the status is read again. Once WordPress has
     returned a post id, nothing raises: the id is always recorded (it counts toward the week), and "status" is what
     WordPress last said ("unknown" when it could not be read)."""
+    import hashlib
     import secrets
     from .. import journal
+    from ..wp import ambiguous
     domain = getattr(wp, "domain", "") or (urlsplit(str(getattr(wp, "base", "") or "")).hostname or "")
     req = secrets.token_hex(6)
-    journal.record("create_draft", domain, "sent", req=req, brief=key, title=title[:120])   # v20 (C29.D): before the request
+    # v20 (C29.D): before the request; v21 review (C30.B): a "sent" line that cannot be stored stops the request
+    # (journal.JournalError), and the line carries the op id of this brief and title
+    oid = journal.op_id("create_draft", domain, "posts", 0, [key, hashlib.sha1(title.encode("utf-8")).hexdigest()[:16]])
+    journal.record("create_draft", domain, "sent", required=True, req=req, op_id=oid, brief=key, title=title[:120])
     resp = None
     try:
         resp = wp.session.post(f"{wp.base}/posts", params={"context": "edit", "_fields": "id,status,link"},
@@ -840,18 +845,20 @@ def create_draft(wp, title: str, content: str, key: str = "") -> dict:
                                      "comment_status": "closed", "ping_status": "closed"}, timeout=60)
         item = wp._check(resp).json()
     except Exception as exc:
-        # v20 review: an error answer from WordPress (4xx/5xx) made no post; only a request with no answer (a timeout,
-        # a lost connection) may have, and stays "sent" (ambiguous: the 7-day hold of draft_one applies)
+        # v20 review: an error answer from WordPress (4xx/5xx) made no post; a request with no answer (a timeout, a lost
+        # connection), a proxy's 502/504/524 or a 2xx whose body could not be read may have, and stays "sent"
+        # (wp.ambiguous, v21 review: the 7-day hold of draft_one applies)
         code = getattr(resp, "status_code", None)
-        if isinstance(code, int) and code >= 400:
-            journal.record("create_draft", domain, "failed", req=req, brief=key, http=code, why=type(exc).__name__)
+        if isinstance(code, int) and code >= 400 and not ambiguous(exc):
+            journal.record("create_draft", domain, "failed", req=req, op_id=oid, brief=key, http=code, why=type(exc).__name__)
         else:
-            journal.record("create_draft", domain, "unanswered", req=req, brief=key, why=type(exc).__name__)
+            journal.record("create_draft", domain, "unanswered", req=req, op_id=oid, brief=key, http=code,
+                           why=type(exc).__name__)
         raise
     pid, status = item.get("id"), str(item.get("status") or "")
     if not isinstance(pid, int):
         raise RuntimeError("WordPress returned no post id")
-    journal.record("create_draft", domain, "done", req=req, brief=key, post_id=pid, status=status)
+    journal.record("create_draft", domain, "done", req=req, op_id=oid, brief=key, post_id=pid, status=status)
     if status == "draft":
         return {"post_id": pid, "status": status}
     out = {"post_id": pid, "saved_as": status}
