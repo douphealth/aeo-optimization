@@ -1,3 +1,10 @@
+- 2026-12-11 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/: URL is unknown to Google
 - 2026-12-10 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)

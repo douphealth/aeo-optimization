@@ -113,6 +113,23 @@ Non-overlapping estimate: **+133 organic clicks a month** across 23 pages after 
 
 ## Changelog
 
+- 2026-12-11 published https://plantastichaven.com/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-11 GSC inspection of https://plantastichaven.com/can-spider-plants-live-outside/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/fuzzy-petiole-philodendron-care/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/heart-shaped-leaves/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/houseplant-styling-tips/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/houseplant-subscription-boxes/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/how-to-propagate-philodendron-selloum/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/lemon-lime-philodendron-care/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/monstera-not-splitting/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/monstera-watering-guide/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/monstera-yellow-leaves/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/philodendron-cordatum-care/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/philodendron-red-emerald-care/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/snake-plant-light-requirements/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/snake-plant-watering-guide/: indexed
+- 2026-12-11 GSC inspection of https://plantastichaven.com/snake-plant-yellow-leaves/: indexed
 - 2026-12-10 published https://plantastichaven.com/snake-plant-light-requirements/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-10 published https://plantastichaven.com/monstera-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-10 published https://plantastichaven.com/monstera-yellow-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -176,24 +193,7 @@ Non-overlapping estimate: **+133 organic clicks a month** across 23 pages after 
 - 2026-12-03 recovered https://plantastichaven.com/pet-friendly-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-03 recovered https://plantastichaven.com/watering-needs-of-philodendrons/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/how-to-start-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/pothos-and-philodendron-differences/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/snake-plant-watering-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/house-plant-appreciation-day/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/houseplant-subscription-boxes/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/spider-plant-leaves-curling/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/houseplants-for-low-light/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/plant-care-checklist/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/diagnose/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/shop/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/best-indoor-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/house-plants-with-orange-flowers/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/how-to-repot-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/plant-propagation-guide/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/yellow-leaves-on-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/houseplant-pest-control/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 124 older lines in data/sections/plantastichaven.com/_
+_… 141 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

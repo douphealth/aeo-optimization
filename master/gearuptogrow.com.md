@@ -145,6 +145,14 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Changelog
 
+- 2026-12-11 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://gearuptogrow.com/health/focus-supplements/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 GSC inspection of https://gearuptogrow.com/productivity/ai-cognitive-offloading/: indexed
+- 2026-12-11 GSC inspection of https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/: indexed
+- 2026-12-11 GSC inspection of https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/: indexed
+- 2026-12-11 GSC inspection of https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/: indexed
 - 2026-12-10 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://gearuptogrow.com/productivity/mental-clarity-guide/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://gearuptogrow.com/productivity/stop-multitasking/; indexing: GSC inspection queued for 2026-12-12
@@ -217,15 +225,7 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 - 2026-11-28 published https://gearuptogrow.com/health/cognitive-function/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/personal-development/life-management/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/personal-development/goal-achievement/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/comfort-zone/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/deep-work-schedule-examples/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/context-switching/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/habit-stacking/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/development-plan/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: IndexNow report-only, GSC not inspected
-_… 2 older lines in data/sections/gearuptogrow.com/_
+_… 10 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

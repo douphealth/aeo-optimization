@@ -1,3 +1,105 @@
+- 2026-12-11 published https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/; indexing: GSC Crawled - currently not indexed
+- 2026-12-11 published https://mysticaldigits.com/in-numerology-what-does-11-mean/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/numerology-shadow-work/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/what-are-my-astrology-houses/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/numerology-dream-interpretation/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22/; indexing: GSC Crawled - currently not indexed
+- 2026-12-11 published https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-connect-us-with-our-higher-self/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/numerology-in-art-and-creative-expressions/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/numerology-name-correction-for-success/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/how-is-number-8-in-numerology/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/the-wisdom-of-chinese-numerology/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://mysticaldigits.com/free-numerology-blueprint/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/angel-number-1111-meaning/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/angel-number-1212-meaning/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/life-path-number-calculator/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/best-numerology-calculator/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/revealing-insights-into-16-numerology/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/calculate-destiny-number-by-name/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/number-synchronicities-significance-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/career-best-suited-for-life-path-5/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/numerology-career-guidance/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/star-signs-impact-numerology-true-impact/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/house-numerology-calculator-guide/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/angel-number-919-meaning/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/angel-number-808-meaning/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/angel-number-707-meaning/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/life-path-number-7/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/how-to-read-numerology-chart/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 published https://mysticaldigits.com/numerology-symbols-refresh/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/2-22-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/advanced-name-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/aquarius-december-2023-horoscope/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/aries-horoscope-tomorrow-love/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astro-seeks-insights-on-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrological-number-a-guide-to-understanding-its-significance/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrology-and-life-path-numbers/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrology-and-master-numbers-meaning/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrology-and-spiritual-growth/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrology-numerology-and-life-path-numbers/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/astrology-what-are-my-houses/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/compatibility-revealed-life-path-number-10/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/decode-the-magic-of-numerology-with-27-date-of-birth/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/decoding-the-hidden-meanings-of-number-fourteen/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/dive-into-the-enigmatic-life-pattern-number/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/dive-into-vibrant-energies-exploring-numerology-5/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/embrace-your-life-number-exploring-number-nine/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/essence-of-number-five-exploration/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/explore-harmony-and-balance-with-the-power-of-five/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/explore-the-characteristics-of-birth-number-8-personality/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/finding-harmony-compatibility-life-path-3-and-8/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-calculate-numerology-for-name/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-is-number-3-in-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-learn-numerology-at-home/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-read-astrology-houses/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-use-astrology-dice/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-use-numerology-to-choose-the-perfect-career/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/karmic-debt-number-13-in-past-lives/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/karmic-lessons-profiles/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/life-transition-numbers/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/moon-phases-and-numerology/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/natal-astrology-unlocking-your-inner-potential-and-purpose/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/numerological-analysis-of-historical-events/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/numerology-and-gemstones/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/numerology-and-the-fibonacci-sequence/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://mysticaldigits.com/numerology-boundary-setting/: Crawled - currently not indexed
+- 2026-12-11 rechecked https://mysticaldigits.com/numerology-love-meter-calculator/; re-check of an open row; fixes: add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/numerology-number-meanings-1-9/; re-check of an open row
+- 2026-12-11 rechecked https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/; re-check of an open row; fixes: add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (69 chars); serve GPTBot the full page (8537 chars); add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (95 chars); serve GPTBot the full page (13314 chars); add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/angel-number-555-meaning-love-career-money/; re-check of an open row
+- 2026-12-11 rechecked https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (78 chars); serve GPTBot the full page (24425 chars); add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/astrological-birth-chart/; re-check of an open row
+- 2026-12-11 rechecked https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/; re-check of an open row; fixes: add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/; re-check of an open row
+- 2026-12-11 rechecked https://mysticaldigits.com/dive-into-enigmatic-world-number-2-numerology/; re-check of an open row; fixes: add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/essence-of-number-five-guide/; re-check of an open row; fixes: add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (89 chars); serve GPTBot the full page (7695 chars); add to the sitemap
+- 2026-12-11 rechecked https://mysticaldigits.com/how-effective-is-numerology-2025/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (10910 chars); add to the sitemap
 - 2026-12-10 published https://mysticaldigits.com/the-truth-about-zodiac-signs/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-10 published https://mysticaldigits.com/the-zodiac-signs-and-their-spiritual-journey/; indexing: GSC inspection queued for 2026-12-11
 - 2026-12-10 published https://mysticaldigits.com/numerology-in-business-choosing-successful-names/; indexing: GSC inspection queued for 2026-12-11; fixes: shorten the title (73 chars)

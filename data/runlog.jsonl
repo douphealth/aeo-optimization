@@ -705,3 +705,4 @@
 {"date": "2026-12-11", "module": "generate", "site": "mysticaldigits.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 133 pages (122 missing from the live file)"}
 {"date": "2026-12-11", "module": "generate", "site": "outdoormisting.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 20 pages (20 missing from the live file)"}
 {"date": "2026-12-11", "module": "generate", "site": "efficientgptprompts.com", "summary": "llms.txt (for answer engines other than Google; Google Search ignores it) with 491 pages (466 missing from the live file)"}
+{"date": "2026-12-11", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}

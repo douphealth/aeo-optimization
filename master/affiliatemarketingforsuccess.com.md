@@ -28,7 +28,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | grouped | open | 2026-11-28 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | grouped | open | 2026-12-07 |  |
 | 238 | check /affiliate-marketing/the-ultimate-guide-to-affiliate-marketing still answers the question AI assistants sent readers for (indexed, readable, last edit unk | lost-citation alert | agent | open | 2026-12-06 |  |
-| 251 | add a specific answer for these 12 questions to /affiliate-marketing/affiliate-marketing-on-pinterest/, inside the sections that cover them: "how to earn money  | seo:questions | owner | open | 2026-12-07 |  |
+| 251 | add a specific answer for these 12 questions to /affiliate-marketing/affiliate-marketing-on-pinterest/, inside the sections that cover them: "how to earn money  | seo:questions | watch | open | 2026-12-07 |  |
 | 107 | add internal links to 3 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 82 | drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
 | 276 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
@@ -150,6 +150,13 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 
 ## Changelog
 
+- 2026-12-11 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/: URL is unknown to Google
 - 2026-12-10 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
@@ -223,14 +230,7 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/commission-calculator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/script-timer-tool/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (77 chars)
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/pictory-ai-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/review/clickfunnels/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (100 chars); shorten the meta description (209 chars)
-_… 51 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 58 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

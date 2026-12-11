@@ -24,7 +24,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "route": "seo_title takes 0 of 0 page(s)"
  },
  {
   "id": 2,
@@ -200,7 +201,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "route": "seo_title takes 0 of 0 page(s)"
  },
  {
   "id": 11,
@@ -228,7 +230,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 12,
@@ -255,7 +258,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 13,
@@ -395,7 +399,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 18,
@@ -422,7 +427,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 19,
@@ -635,20 +641,20 @@
  {
   "id": 27,
   "site": "gearuptofit.com",
-  "action": "shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
+  "action": "shorten the title on 367 new/updated page(s), e.g. /weight-loss/the-best-meal-plan-for-losing-belly-fat/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
-  "evidence": "2026-12-10: 33 pages",
+  "link": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+  "evidence": "2026-12-11: 32 pages",
   "impact": 74.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-10",
-  "value": 360.0,
+  "last_seen": "2026-12-11",
+  "value": 367.0,
   "unit": "pages",
-  "basis": "360 page(s) fail a publish check; not valued in clicks",
+  "basis": "367 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -668,9 +674,71 @@
     "day": "2026-12-10",
     "action": "shorten the title on 33 new/updated page(s), e.g. /fitness/breathwork-athletic-performance/",
     "link": "https://gearuptofit.com/fitness/breathwork-athletic-performance/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "shorten the title on 360 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
+    "evidence": "2026-12-10: 33 pages",
+    "link": "https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "shorten the title on 32 new/updated page(s), e.g. /review/asics-superblast-3/",
+    "link": "https://gearuptofit.com/review/asics-superblast-3/"
    }
   ],
   "urls": [
+   "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+   "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+   "https://gearuptofit.com/running/why-are-you-running/",
+   "https://gearuptofit.com/running/tapering-strategies/",
+   "https://gearuptofit.com/running/running-stress-management/",
+   "https://gearuptofit.com/running/running-outside-for-beginners/",
+   "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention/",
+   "https://gearuptofit.com/running/running-before-or-after-a-workout/",
+   "https://gearuptofit.com/running/running-2-miles-a-day/",
+   "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+   "https://gearuptofit.com/running/heart-rate-training-for-runners/",
+   "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "https://gearuptofit.com/review/pixel-watch-5/",
+   "https://gearuptofit.com/review/nike-pegasus-42/",
+   "https://gearuptofit.com/review/most-comfortable-shoes/",
+   "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+   "https://gearuptofit.com/review/garmin-forerunner-70/",
+   "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+   "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "https://gearuptofit.com/review/asics-superblast-3/",
+   "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
+   "https://gearuptofit.com/review/adidas-takumi-sen-11/",
+   "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+   "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+   "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
+   "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
+   "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
+   "https://gearuptofit.com/fitness/what-time-does-planet-fitness-close/",
+   "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/",
+   "https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/",
+   "https://gearuptofit.com/fitness/personalized-workout-plan/",
+   "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
+   "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
+   "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
+   "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
+   "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/",
+   "https://gearuptofit.com/fitness/high-intensity-interval-training-hiit-for-beginners-over-50/",
+   "https://gearuptofit.com/fitness/body-weight-amrap-workouts/",
+   "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/",
+   "https://gearuptofit.com/fitness-and-health-calculators/the-best-tdee-calculator/",
+   "https://gearuptofit.com/fitness-and-health-calculators/how-body-fat-is-calculated/",
+   "https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight/",
+   "https://gearuptofit.com/fitness-and-health-calculators/daily-calories-burned-calculation-tool/",
+   "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/",
+   "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
+   "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
+   "https://gearuptofit.com/fitness-and-health-calculators/bmi-for-active-lifestyles/",
+   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/",
    "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
@@ -691,7 +759,6 @@
    "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
    "https://gearuptofit.com/review/best-manuka-honey/",
    "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
-   "https://gearuptofit.com/review/asics-superblast-3/",
    "https://gearuptofit.com/review/asics-gel-nimbus-28/",
    "https://gearuptofit.com/review/asics-gel-nimbus-27/",
    "https://gearuptofit.com/review/apple-watch-series-12/",
@@ -708,7 +775,6 @@
    "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
    "https://gearuptofit.com/fitness/sample-weekly-meal-plan-for-vegetarian-athletes/",
    "https://gearuptofit.com/fitness/plyometric-training-guide/",
-   "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
    "https://gearuptofit.com/fitness/low-impact-workout/",
    "https://gearuptofit.com/fitness/breathwork-athletic-performance/",
    "https://gearuptofit.com/fitness/best-clothing-for-staying-active-in-hot-weather/",
@@ -719,7 +785,6 @@
    "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
    "https://gearuptofit.com/fitness-and-health-calculators/calculate-macronutrients-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
    "https://gearuptofit.com/running/when-was-running-invented/",
@@ -758,8 +823,6 @@
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-reduction-tips/",
    "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
    "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
-   "https://gearuptofit.com/running/tapering-strategies/",
-   "https://gearuptofit.com/running/running-outside-for-beginners/",
    "https://gearuptofit.com/running/garmin-enduro-3/",
    "https://gearuptofit.com/running/best-running-sunglasses/",
    "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
@@ -795,9 +858,7 @@
    "https://gearuptofit.com/running/running-gut-health/",
    "https://gearuptofit.com/running/running-economy/",
    "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
-   "https://gearuptofit.com/running/running-2-miles-a-day/",
    "https://gearuptofit.com/running/interval-training-for-runners/",
-   "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
    "https://gearuptofit.com/running/half-marathon-training-guide/",
    "https://gearuptofit.com/running/core-exercises-for-runners/",
    "https://gearuptofit.com/review/calisthenics-bars/",
@@ -818,7 +879,6 @@
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
    "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
    "https://gearuptofit.com/running/running-uphill/",
-   "https://gearuptofit.com/running/running-before-or-after-a-workout/",
    "https://gearuptofit.com/running/morning-jogging/",
    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
    "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
@@ -833,12 +893,9 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
    "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
    "https://gearuptofit.com/fitness/why-is-it-important-to-assess-flexibility/",
-   "https://gearuptofit.com/fitness/what-time-does-planet-fitness-close/",
-   "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
    "https://gearuptofit.com/fitness/low-intensity-interval-training/",
    "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
    "https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine/",
-   "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/",
    "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
    "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
    "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
@@ -871,7 +928,6 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
    "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
-   "https://gearuptofit.com/fitness/personalized-workout-plan/",
    "https://gearuptofit.com/fitness/mobility-training/",
    "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
    "https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/",
@@ -880,13 +936,11 @@
    "https://gearuptofit.com/",
    "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
    "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
-   "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
    "https://gearuptofit.com/weight-loss/24-hour-fast/",
    "https://gearuptofit.com/running/zone-2-running-calculator/",
    "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
    "https://gearuptofit.com/running/running-pace-calculator/",
    "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "https://gearuptofit.com/running/heart-rate-training-for-runners/",
    "https://gearuptofit.com/running/creatine-for-runners/",
    "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
    "https://gearuptofit.com/review/suunto-run/",
@@ -897,12 +951,10 @@
    "https://gearuptofit.com/review/oura-ring-5/",
    "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
    "https://gearuptofit.com/review/nike-vomero-plus/",
-   "https://gearuptofit.com/review/nike-pegasus-42/",
    "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
    "https://gearuptofit.com/review/hoka-clifton-10/",
    "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
    "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
-   "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
    "https://gearuptofit.com/review/garmin-hrm-600/",
    "https://gearuptofit.com/review/garmin-forerunner-265/",
    "https://gearuptofit.com/review/garmin-forerunner-170-music/",
@@ -915,7 +967,6 @@
    "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
    "https://gearuptofit.com/review/best-running-shoes-for-women/",
    "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
-   "https://gearuptofit.com/review/best-daily-running-shoes/",
    "https://gearuptofit.com/review/asics-sonicblast/",
    "https://gearuptofit.com/review/asics-novablast-6/",
    "https://gearuptofit.com/review/asics-novablast-5/",
@@ -925,7 +976,6 @@
    "https://gearuptofit.com/review/amazfit-stratos-3/",
    "https://gearuptofit.com/review/amazfit-balance-2/",
    "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
-   "https://gearuptofit.com/review/adidas-hyperboost-edge/",
    "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
    "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
    "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
@@ -947,19 +997,16 @@
    "https://gearuptofit.com/fitness/maximizing-small-space-workouts/",
    "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
    "https://gearuptofit.com/fitness/crossfit-vs-orangetheory/",
-   "https://gearuptofit.com/fitness/body-weight-amrap-workouts/",
    "https://gearuptofit.com/fitness/benefits-of-squats-for-men/",
    "https://gearuptofit.com/fitness/beginners-guide-to-pilates/",
    "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
    "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-   "https://gearuptofit.com/fitness-and-health-calculators/how-body-fat-is-calculated/",
    "https://gearuptofit.com/fitness-and-health-calculators/daily-calorie-intake-calculation-tool/",
    "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
    "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
    "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
-   "https://gearuptofit.com/running/why-are-you-running/",
    "https://gearuptofit.com/running/running-for-seniors/",
    "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
    "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
@@ -990,13 +1037,11 @@
    "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
    "https://gearuptofit.com/review/best-compression-boots/",
    "https://gearuptofit.com/review/amazfit-active-max/",
-   "https://gearuptofit.com/review/adidas-takumi-sen-11/",
    "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
    "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
    "https://gearuptofit.com/nutrition/low-carb-diet/",
    "https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/",
    "https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/",
-   "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
    "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
    "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
    "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
@@ -1005,32 +1050,11 @@
    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
    "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
    "https://gearuptofit.com/fitness/video-workout/the-best-abs-workout/",
-   "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
    "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery/",
    "https://gearuptofit.com/fitness/does-skating-help-you-lose-weight/",
    "https://gearuptofit.com/fitness/does-planet-fitness-have-showers/",
    "https://gearuptofit.com/fitness/crossfit-vs-pilates/",
-   "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
-   "https://gearuptofit.com/fitness-and-health-calculators/the-best-tdee-calculator/",
-   "https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight/",
-   "https://gearuptofit.com/fitness-and-health-calculators/daily-calories-burned-calculation-tool/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/",
-   "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
-   "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
-   "https://gearuptofit.com/fitness-and-health-calculators/bmi-for-active-lifestyles/",
-   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
-   "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
-   "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
-   "https://gearuptofit.com/review/pixel-watch-5/",
-   "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "https://gearuptofit.com/review/hoka-clifton-pro/",
-   "https://gearuptofit.com/review/garmin-forerunner-70/",
-   "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-   "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
-   "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
-   "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
-   "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
-   "https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts/"
+   "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 19 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1040,7 +1064,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/gearuptofit.com/seo-title-27.json"
+  "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
+  "index_evidence": 330
  },
  {
   "id": 28,
@@ -1123,7 +1148,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 9
  },
  {
   "id": 31,
@@ -1236,17 +1262,17 @@
  {
   "id": 37,
   "site": "micegoneguide.com",
-  "action": "shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/",
+  "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
-  "evidence": "2026-11-28: 2 pages",
+  "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+  "evidence": "2026-12-11: 1 pages",
   "impact": 14.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-03",
+  "last_seen": "2026-12-11",
   "value": 2.0,
   "unit": "pages",
   "basis": "2 page(s) fail a publish check; not valued in clicks",
@@ -1254,8 +1280,8 @@
   "executor": "owner",
   "priority": "P4",
   "urls": [
-   "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
-   "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
+   "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+   "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 1 of 2 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "history": [
@@ -1263,6 +1289,16 @@
     "day": "2026-12-03",
     "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
     "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
+   },
+   {
+    "day": "2026-12-03",
+    "action": "shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/",
+    "evidence": "2026-11-28: 2 pages",
+    "link": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "shorten the title on 1 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1489,20 +1525,20 @@
  {
   "id": 49,
   "site": "mysticaldigits.com",
-  "action": "shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
+  "action": "shorten the title on 89 new/updated page(s), e.g. /how-effective-is-numerology-2025/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
+  "link": "https://mysticaldigits.com/how-effective-is-numerology-2025/",
   "evidence": "2026-12-10: 8 pages",
   "impact": 44.0,
   "key": "publish shorten the title",
   "last_seen": "2026-12-10",
-  "value": 116.0,
+  "value": 89.0,
   "unit": "pages",
-  "basis": "116 page(s) fail a publish check; not valued in clicks",
+  "basis": "89 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -1522,9 +1558,19 @@
     "day": "2026-12-10",
     "action": "shorten the title on 8 new/updated page(s), e.g. /numerology-in-business-choosing-successful-names/",
     "link": "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
+    "link": "https://mysticaldigits.com/why-do-i-keep-seeing-1111/"
    }
   ],
   "urls": [
+   "https://mysticaldigits.com/how-effective-is-numerology-2025/",
+   "https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
+   "https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/",
+   "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
+   "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
    "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
    "https://mysticaldigits.com/understanding-the-influence-of-number-4-in-numerology/",
    "https://mysticaldigits.com/twosday-meaning-numerology/",
@@ -1532,25 +1578,19 @@
    "https://mysticaldigits.com/the-numerology-of-your-name-what-does-it-say-about-your-personality/",
    "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
    "https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/",
-   "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
    "https://mysticaldigits.com/numerology-spiritual-practices/",
    "https://mysticaldigits.com/numerology-spiritual-guidance/",
-   "https://mysticaldigits.com/numerology-shadow-work/",
    "https://mysticaldigits.com/numerology-self-expression/",
    "https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/",
-   "https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/",
    "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/",
    "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-   "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
    "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
    "https://mysticaldigits.com/how-is-number-3-in-numerology/",
    "https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/",
    "https://mysticaldigits.com/free-numerology-love-compatibility-score/",
-   "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
    "https://mysticaldigits.com/discover-your-spiritual-number/",
    "https://mysticaldigits.com/discover-the-meaning-of-your-birth-number/",
    "https://mysticaldigits.com/demystifying-numerology-3-secrets-revealed/",
-   "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
    "https://mysticaldigits.com/astrology-and-spiritual-growth/",
    "https://mysticaldigits.com/astrology-and-life-purpose/",
    "https://mysticaldigits.com/unlocking-hidden-meanings-the-power-of-numerology-2/",
@@ -1561,16 +1601,12 @@
    "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
    "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
    "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
-   "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
    "https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/",
-   "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
    "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
    "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
    "https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/",
-   "https://mysticaldigits.com/house-numerology-calculator-guide/",
    "https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/",
    "https://mysticaldigits.com/angel-numbers/",
-   "https://mysticaldigits.com/angel-number-919-meaning/",
    "https://mysticaldigits.com/angel-number-666-meaning/",
    "https://mysticaldigits.com/angel-number-1221-meaning/",
    "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
@@ -1597,7 +1633,6 @@
    "https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/",
    "https://mysticaldigits.com/numerology-name-numbers-reading-calculator/",
    "https://mysticaldigits.com/numerology-marriage-compatibility/",
-   "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
    "https://mysticaldigits.com/numerology-in-architecture-and-design/",
    "https://mysticaldigits.com/numerology-and-mindfulness/",
    "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/",
@@ -1614,33 +1649,12 @@
    "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
    "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
    "https://mysticaldigits.com/numerology-year-2025/",
-   "https://mysticaldigits.com/numerology-symbols-refresh/",
    "https://mysticaldigits.com/numerology-house-number-51-meaning/",
    "https://mysticaldigits.com/numerology-for-personal-transformation/",
    "https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/",
-   "https://mysticaldigits.com/numerology-career-guidance/",
    "https://mysticaldigits.com/navigating-lifes-journey-with-number-6/",
    "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
-   "https://mysticaldigits.com/life-path-number-compatibility/",
-   "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-   "https://mysticaldigits.com/how-to-read-numerology-chart/",
-   "https://mysticaldigits.com/how-is-number-8-in-numerology/",
-   "https://mysticaldigits.com/how-effective-is-numerology-2025/",
-   "https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
-   "https://mysticaldigits.com/essence-of-number-five-guide/",
-   "https://mysticaldigits.com/dive-into-enigmatic-world-number-2-numerology/",
-   "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
-   "https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/",
-   "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
-   "https://mysticaldigits.com/astrological-birth-chart/",
-   "https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/",
-   "https://mysticaldigits.com/angel-number-808-meaning/",
-   "https://mysticaldigits.com/angel-number-707-meaning/",
-   "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
-   "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-   "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
-   "https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/",
-   "https://mysticaldigits.com/numerology-number-meanings-1-9/"
+   "https://mysticaldigits.com/life-path-number-compatibility/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 16 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1655,7 +1669,7 @@
  {
   "id": 50,
   "site": "mysticaldigits.com",
-  "action": "use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
+  "action": "use exactly one H1 on 2 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
@@ -1666,9 +1680,9 @@
   "impact": 12.0,
   "key": "publish use exactly one H1",
   "last_seen": "2026-12-09",
-  "value": 3.0,
+  "value": 2.0,
   "unit": "pages",
-  "basis": "3 page(s) fail a publish check; not valued in clicks",
+  "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P4",
@@ -1677,12 +1691,15 @@
     "day": "2026-12-09",
     "action": "use exactly one H1 on 1 new/updated page(s), e.g. /blog-articles/",
     "link": "https://mysticaldigits.com/blog-articles/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "use exactly one H1 on 3 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/"
    }
   ],
   "urls": [
    "https://mysticaldigits.com/the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/",
-   "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
-   "https://mysticaldigits.com/numerology-love-meter-calculator/"
+   "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.one_h1",
@@ -1697,20 +1714,20 @@
  {
   "id": 51,
   "site": "efficientgptprompts.com",
-  "action": "fix og:image on 38 new/updated page(s), e.g. /ya-horror-story-ideas/",
+  "action": "fix og:image on 41 new/updated page(s), e.g. /whispers-of-the-past/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://efficientgptprompts.com/ya-horror-story-ideas/",
-  "evidence": "2026-12-10: 6 pages",
+  "link": "https://efficientgptprompts.com/whispers-of-the-past/",
+  "evidence": "2026-12-11: 9 pages",
   "impact": 20.0,
   "key": "publish fix og:image",
-  "last_seen": "2026-12-10",
-  "value": 38.0,
+  "last_seen": "2026-12-11",
+  "value": 41.0,
   "unit": "pages",
-  "basis": "38 page(s) fail a publish check; not valued in clicks",
+  "basis": "41 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -1730,22 +1747,49 @@
     "day": "2026-12-10",
     "action": "fix og:image on 6 new/updated page(s), e.g. /the-psychology-behind-consumer-behavior/",
     "link": "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "fix og:image on 38 new/updated page(s), e.g. /ya-horror-story-ideas/",
+    "evidence": "2026-12-10: 6 pages",
+    "link": "https://efficientgptprompts.com/ya-horror-story-ideas/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "fix og:image on 9 new/updated page(s), e.g. /comedic-situations-and-setups/",
+    "link": "https://efficientgptprompts.com/comedic-situations-and-setups/"
    }
   ],
   "urls": [
+   "https://efficientgptprompts.com/whispers-of-the-past/",
+   "https://efficientgptprompts.com/unconventional-love-stories/",
+   "https://efficientgptprompts.com/the-secret-society-conspiracy/",
+   "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/",
+   "https://efficientgptprompts.com/the-human-impact-on-oceans/",
+   "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
+   "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
+   "https://efficientgptprompts.com/the-corporate-espionage-game/",
+   "https://efficientgptprompts.com/the-art-of-letting-go/",
+   "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
+   "https://efficientgptprompts.com/supernatural-horror-writing-prompts/",
+   "https://efficientgptprompts.com/sci-fi-universe-concepts/",
+   "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+   "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
+   "https://efficientgptprompts.com/love-in-the-time-of-war/",
+   "https://efficientgptprompts.com/long-distance-relationship-challenges/",
+   "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
+   "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
+   "https://efficientgptprompts.com/comedic-situations-and-setups/",
    "https://efficientgptprompts.com/ya-horror-story-ideas/",
    "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
    "https://efficientgptprompts.com/the-tangle-of-technology/",
    "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
-   "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/",
    "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
    "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-   "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
    "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
    "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
    "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
    "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
-   "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
    "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",
    "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
    "https://efficientgptprompts.com/environmental-ya-story-themes/",
@@ -1757,20 +1801,7 @@
    "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
    "https://efficientgptprompts.com/everyday-heroes-childrens-stories/",
    "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
-   "https://efficientgptprompts.com/alien-encounter-horror-prompts/",
-   "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
-   "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
-   "https://efficientgptprompts.com/unconventional-love-stories/",
-   "https://efficientgptprompts.com/the-secret-society-conspiracy/",
-   "https://efficientgptprompts.com/the-human-impact-on-oceans/",
-   "https://efficientgptprompts.com/the-corporate-espionage-game/",
-   "https://efficientgptprompts.com/the-art-of-letting-go/",
-   "https://efficientgptprompts.com/sci-fi-universe-concepts/",
-   "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
-   "https://efficientgptprompts.com/love-triangle-tensions/",
-   "https://efficientgptprompts.com/love-in-the-time-of-war/",
-   "https://efficientgptprompts.com/long-distance-relationship-challenges/",
-   "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/"
+   "https://efficientgptprompts.com/alien-encounter-horror-prompts/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
@@ -1785,13 +1816,13 @@
  {
   "id": 52,
   "site": "efficientgptprompts.com",
-  "action": "shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/",
+  "action": "shorten the title on 11 new/updated page(s), e.g. /love-and-sacrifice-heart-wrenching-decisions/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
+  "link": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
   "evidence": "2026-12-10: 2 pages",
   "impact": 12.0,
   "key": "publish shorten the title",
@@ -1818,9 +1849,15 @@
     "day": "2026-12-10",
     "action": "shorten the title on 2 new/updated page(s), e.g. /epic-fantasy-quests-magic-and-ancient-prophecies/",
     "link": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/",
+    "link": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/"
    }
   ],
   "urls": [
+   "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
    "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
    "https://efficientgptprompts.com/outreach-email-prompt/",
    "https://efficientgptprompts.com/offer-positioning-prompt/",
@@ -1830,8 +1867,7 @@
    "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
    "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
    "https://efficientgptprompts.com/",
-   "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
-   "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/"
+   "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/"
   ],
   "route": "engine prepare.seo_title 2026-12-11: 10 of 11 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -2022,7 +2058,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json"
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json",
+  "index_evidence": 14
  },
  {
   "id": 60,
@@ -2355,7 +2392,7 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 28, GA4 visits in 90 days 17, published within 180 days 14, 20+ Google impressions 10); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "route": "prune ran 2026-12-11: 0 pages passed its gates (skipped: edited within 90 days 30, GA4 visits in 90 days 16, published within 180 days 14, 20+ Google impressions 9); consolidate ran 2026-12-11: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -2469,7 +2506,7 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 37, GA4 visits in 90 days 25, Bing clicks 12, published within 180 days 11); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "route": "prune ran 2026-12-11: 0 pages passed its gates (skipped: edited within 90 days 37, GA4 visits in 90 days 25, Bing clicks 12, published within 180 days 11); consolidate ran 2026-12-11: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -2553,7 +2590,7 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: Bing clicks 97, edited within 90 days 31, published within 180 days 9, 20+ Google impressions 6); consolidate ran 2026-12-10: 0 pages passed its gates",
+  "route": "prune ran 2026-12-11: 0 pages passed its gates (skipped: Bing clicks 97, edited within 90 days 31, published within 180 days 9, 20+ Google impressions 6); consolidate ran 2026-12-11: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -2652,7 +2689,7 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-10: 0 pages passed its gates (skipped: edited within 90 days 130, Bing clicks 120, GA4 visits in 90 days 103, published within 180 days 23); consolidate ran 2026-12-10: 0 pages passed its gates (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)",
+  "route": "prune ran 2026-12-11: 0 pages passed its gates (skipped: edited within 90 days 78, Bing clicks 22, published within 180 days 19, GA4 visits in 90 days 10); consolidate ran 2026-12-11: 0 pages passed its gates (skipped: not thin (4305 words): at most 600 words move, under 70% of it 1)",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -3835,7 +3872,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 138,
@@ -4138,7 +4176,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "index_evidence": 1
  },
  {
   "id": 152,
@@ -4259,7 +4298,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "index_evidence": 1
  },
  {
   "id": 156,
@@ -4393,7 +4433,7 @@
   "executor": "auto",
   "priority": "P3",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
-  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-10) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
+  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-11) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
@@ -4433,7 +4473,7 @@
   "executor": "auto",
   "priority": "P3",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
-  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-10) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
+  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-11) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
@@ -5421,13 +5461,13 @@
  {
   "id": 220,
   "site": "gearuptofit.com",
-  "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
+  "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
-  "link": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+  "link": "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish use exactly one H1",
@@ -5448,12 +5488,17 @@
     "day": "2026-12-09",
     "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
     "link": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
+    "link": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/"
    }
   ],
   "urls": [
+   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
-   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/"
+   "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.one_h1",
@@ -5463,7 +5508,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.one_h1 2026-12-10: H1->H2 diff for 3 of 3 page(s)",
-  "prepared": "data/prepared/gearuptofit.com/one-h1-220.json"
+  "prepared": "data/prepared/gearuptofit.com/one-h1-220.json",
+  "index_evidence": 2
  },
  {
   "id": 221,
@@ -5543,7 +5589,7 @@
  {
   "id": 224,
   "site": "mysticaldigits.com",
-  "action": "shorten the meta description on 7 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
+  "action": "shorten the meta description on 6 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
@@ -5554,9 +5600,9 @@
   "impact": 16.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-06",
-  "value": 7.0,
+  "value": 6.0,
   "unit": "pages",
-  "basis": "7 page(s) fail a publish check; not valued in clicks",
+  "basis": "6 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "auto",
   "priority": "P4",
@@ -5570,18 +5616,21 @@
     "day": "2026-12-06",
     "action": "shorten the meta description on 7 new/updated page(s), e.g. /the-numerology-of-your-money-how-to-attract-abundance/",
     "link": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/"
+   },
+   {
+    "day": "2026-12-06",
+    "action": "shorten the meta description on 7 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/"
    }
   ],
   "urls": [
    "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
-   "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
    "https://mysticaldigits.com/angel-number-666-meaning/",
    "https://mysticaldigits.com/numerology-compatibility-for-marriage-by-date-of-birth/",
    "https://mysticaldigits.com/where-does-numerology-come-from/",
    "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
    "https://mysticaldigits.com/numerology-house-number-1-meaning/"
   ],
-  "route": "the fixer's meta_trim judged its 7 page(s) (2026-12-05); seo_description writes the ones it could not cut from the page's own words: no hand-set description: the page shows the SEO plugin's template or the excerpt; no sentence or clause end between 70 and 155 characters; left to the owner; the description is already 154 characters; the description is already 153 characters; the description is already 157 characters",
+  "route": "the fixer's meta_trim judged its 6 page(s) (2026-12-05); seo_description writes the ones it could not cut from the page's own words: no hand-set description: the page shows the SEO plugin's template or the excerpt; the description is already 154 characters; the description is already 153 characters; the description is already 157 characters",
   "execution": "AUTO_EXECUTE",
   "handler": "fix:seo_description",
   "risk": "low",
@@ -5691,13 +5740,13 @@
  {
   "id": 228,
   "site": "efficientgptprompts.com",
-  "action": "add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
+  "action": "add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
-  "link": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+  "link": "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish add Article/BlogPosting schema",
@@ -5713,16 +5762,21 @@
     "day": "2026-12-05",
     "action": "add Article/BlogPosting schema on 1 new/updated page(s), e.g. /promptgrade/",
     "link": "https://efficientgptprompts.com/promptgrade/"
+   },
+   {
+    "day": "2026-12-05",
+    "action": "add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
+    "link": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/"
    }
   ],
   "urls": [
-   "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
-   "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/",
-   "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
-   "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
-   "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
+   "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
+   "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/",
+   "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
+   "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+   "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.article_schema",
@@ -5737,13 +5791,13 @@
  {
   "id": 229,
   "site": "efficientgptprompts.com",
-  "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
+  "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
-  "link": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+  "link": "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
   "evidence": "2026-12-03: 1 pages",
   "impact": 12.0,
   "key": "publish set an og:image",
@@ -5759,16 +5813,21 @@
     "day": "2026-12-05",
     "action": "set an og:image on 1 new/updated page(s), e.g. /promptgrade/",
     "link": "https://efficientgptprompts.com/promptgrade/"
+   },
+   {
+    "day": "2026-12-05",
+    "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
+    "link": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/"
    }
   ],
   "urls": [
-   "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
-   "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/",
-   "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
-   "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
-   "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/"
+   "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
+   "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/",
+   "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
+   "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
+   "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
@@ -5856,17 +5915,17 @@
  {
   "id": 232,
   "site": "gearuptofit.com",
-  "action": "shorten the meta description on 21 new/updated page(s), e.g. /review/asics-gel-nimbus-28/",
+  "action": "shorten the meta description on 21 new/updated page(s), e.g. /review/adidas-hyperboost-edge/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
-  "link": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
-  "evidence": "2026-12-10: 4 pages",
+  "link": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+  "evidence": "2026-12-11: 1 pages",
   "impact": 28.0,
   "key": "publish shorten the meta description",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": 21.0,
   "unit": "pages",
   "basis": "21 page(s) fail a publish check; not valued in clicks",
@@ -5889,9 +5948,20 @@
     "day": "2026-12-10",
     "action": "shorten the meta description on 4 new/updated page(s), e.g. /nutrition/nutrition-plan-for-an-athlete/",
     "link": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "shorten the meta description on 21 new/updated page(s), e.g. /review/asics-gel-nimbus-28/",
+    "evidence": "2026-12-10: 4 pages",
+    "link": "https://gearuptofit.com/review/asics-gel-nimbus-28/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "shorten the meta description on 1 new/updated page(s), e.g. /review/adidas-hyperboost-edge/"
    }
   ],
   "urls": [
+   "https://gearuptofit.com/review/adidas-hyperboost-edge/",
    "https://gearuptofit.com/review/asics-gel-nimbus-28/",
    "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
    "https://gearuptofit.com/fitness/low-impact-workout/",
@@ -5905,7 +5975,6 @@
    "https://gearuptofit.com/review/garmin-hrm-600/",
    "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
    "https://gearuptofit.com/review/amazfit-balance-2/",
-   "https://gearuptofit.com/review/adidas-hyperboost-edge/",
    "https://gearuptofit.com/nutrition/36-hour-fasting/",
    "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
    "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
@@ -5919,7 +5988,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 21
  },
  {
   "id": 233,
@@ -5949,18 +6019,20 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1,
+  "route": "seo_description takes 0 of 1 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 1 no Search Console impression in 28 days and no indexed URL Inspection verdict"
  },
  {
   "id": 234,
   "site": "efficientgptprompts.com",
-  "action": "shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/",
+  "action": "shorten the meta description on 5 new/updated page(s), e.g. /promptgrade/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
-  "link": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
+  "link": "https://efficientgptprompts.com/promptgrade/",
   "evidence": "2026-12-04: 2 pages",
   "impact": 14.0,
   "key": "publish shorten the meta description",
@@ -5981,14 +6053,19 @@
     "day": "2026-12-07",
     "action": "shorten the meta description on 5 new/updated page(s), e.g. /the-impact-of-globalization-on-cultures/",
     "link": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/"
+   },
+   {
+    "day": "2026-12-07",
+    "action": "shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/",
+    "link": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/"
    }
   ],
   "urls": [
-   "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
-   "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
+   "https://efficientgptprompts.com/promptgrade/",
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
    "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
-   "https://efficientgptprompts.com/promptgrade/"
+   "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
+   "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -6099,7 +6176,8 @@
   "state": "approved",
   "validation": "the page answers 200, is indexable and open to AI crawlers",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "index_evidence": 1
  },
  {
   "id": 239,
@@ -6163,7 +6241,7 @@
   "site": "gearuptofit.com",
   "action": "add a specific answer for these 9 questions to /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/, inside the sections that cover them: \"best weight loss pills that actually work over the counter\"; \"over the counter weight loss pills\"; \"what good diet pill is good over the counter for\" and 6 more",
   "source": "seo:questions",
-  "owner": "owner",
+  "owner": "watch",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6176,14 +6254,16 @@
   "unit": "clicks/28d",
   "basis": "finding est. 3 clicks/28d (no plan gap)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3",
-  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "executor": "info",
+  "priority": "P4",
+  "execution": "MONITOR",
   "handler": "",
-  "risk": "medium",
-  "state": "proposed",
-  "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "index_evidence": 1,
+  "route": "indexation first: Google indexes 1 of 530 sitemap URLs (0.2%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched"
  },
  {
   "id": 242,
@@ -6442,7 +6522,7 @@
   "site": "affiliatemarketingforsuccess.com",
   "action": "add a specific answer for these 12 questions to /affiliate-marketing/affiliate-marketing-on-pinterest/, inside the sections that cover them: \"how to earn money on pinterest affiliate links\"; \"top pinterest affiliate marketing tips\"; \"best ways to add affiliate links on pinterest\" and 9 more",
   "source": "seo:questions",
-  "owner": "owner",
+  "owner": "watch",
   "status": "open",
   "added": "2026-12-07",
   "done": "",
@@ -6455,14 +6535,16 @@
   "unit": "clicks/28d",
   "basis": "finding est. 5 clicks/28d (no plan gap)",
   "confidence": "low",
-  "executor": "owner",
-  "priority": "P3",
-  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "executor": "info",
+  "priority": "P4",
+  "execution": "MONITOR",
   "handler": "",
-  "risk": "medium",
-  "state": "proposed",
-  "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "risk": "low",
+  "state": "measuring",
+  "validation": "the watched number changes or the row's module stops raising it",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "index_evidence": 1,
+  "route": "indexation first: Google indexes 1 of 120 sitemap URLs (0.8%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched"
  },
  {
   "id": 252,
@@ -6890,7 +6972,7 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-10 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned",
+  "route": "consolidate ran 2026-12-11 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -6946,7 +7028,7 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-10 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: not thin (4510 words): at most 600 words move, under 70% of it 1)",
+  "route": "consolidate ran 2026-12-11 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: not thin (4305 words): at most 600 words move, under 70% of it 1)",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
@@ -7009,7 +7091,8 @@
   "state": "approved",
   "validation": "each affiliate link answers (read-only check)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "index_evidence": 1
  },
  {
   "id": 271,
@@ -7170,7 +7253,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "index_evidence": 1
  },
  {
   "id": 276,
@@ -7584,7 +7668,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine research.sitemap_drops 2026-12-10: 2 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex. Most demand: /review/kinsta-wordpress-hosting-review (Google 0 clicks/22 impr. (16 mo), Bing 0 clicks, GA4 20 sessions (90 d)); /review/writesonic-vs-seowriting-ai (Google 0 clicks/15 impr. (16 mo), Bing 0 clicks, GA4 17 sessions (9",
-  "prepared": "data/research/affiliatemarketingforsuccess.com/sitemap-drops.json"
+  "prepared": "data/research/affiliatemarketingforsuccess.com/sitemap-drops.json",
+  "index_evidence": 1
  },
  {
   "id": 286,
@@ -7752,7 +7837,8 @@
   "state": "verified",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "index_evidence": 3
  },
  {
   "id": 290,
@@ -7865,7 +7951,7 @@
   "added": "2026-12-10",
   "done": "",
   "link": "",
-  "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by]",
+  "evidence": "#151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by]",
   "impact": 0.0,
   "key": "group bulk-dates",
   "last_seen": "2026-12-11",
@@ -7905,27 +7991,57 @@
    {
     "day": "2026-12-11",
     "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by]"
+   },
+   {
+    "day": "2026-12-11",
+    "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by]"
    }
   ],
   "members": [
+   151,
+   155,
    152,
    158,
    209,
-   151,
    154,
-   155,
    157
   ],
   "member_since": {
+   "151": "2026-12-10",
+   "155": "2026-12-10",
    "152": "2026-12-10",
    "158": "2026-12-10",
    "209": "2026-12-10",
-   "151": "2026-12-10",
    "154": "2026-12-10",
-   "155": "2026-12-10",
    "157": "2026-12-10"
   },
   "member_rows": [
+   {
+    "id": 151,
+    "site": "gearuptofit.com",
+    "action": "Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 without an engine save (1 engine saves that day are not counted). Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "source": "quality",
+    "link": "https://gearuptofit.com/",
+    "priority": "P4",
+    "value": 0.0,
+    "unit": "clicks/28d",
+    "confidence": "low",
+    "executor": "info",
+    "evidence": "2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves; 2026-12-10: 17 posts by hand + 1 engine saves"
+   },
+   {
+    "id": 155,
+    "site": "affiliatemarketingforsuccess.com",
+    "action": "Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "source": "quality",
+    "link": "https://affiliatemarketingforsuccess.com/",
+    "priority": "P4",
+    "value": 0.0,
+    "unit": "clicks/28d",
+    "confidence": "low",
+    "executor": "info",
+    "evidence": "2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 2026-11-30: 48 posts (47%); 2026-12-01: 2 posts (2%)"
+   },
    {
     "id": 152,
     "site": "plantastichaven.com",
@@ -7966,19 +8082,6 @@
     "evidence": "2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts by hand + 8 engine saves; 2026-12-03: 4 posts by hand"
    },
    {
-    "id": 151,
-    "site": "gearuptofit.com",
-    "action": "Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 without an engine save (1 engine saves that day are not counted). Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
-    "source": "quality",
-    "link": "https://gearuptofit.com/",
-    "priority": "P4",
-    "value": 0.0,
-    "unit": "clicks/28d",
-    "confidence": "low",
-    "executor": "info",
-    "evidence": "2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves; 2026-12-10: 17 posts by hand + 1 engine saves"
-   },
-   {
     "id": 154,
     "site": "gearuptogrow.com",
     "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
@@ -7990,19 +8093,6 @@
     "confidence": "low",
     "executor": "info",
     "evidence": "2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand; 2026-12-10: 7 posts by hand"
-   },
-   {
-    "id": 155,
-    "site": "affiliatemarketingforsuccess.com",
-    "action": "Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
-    "source": "quality",
-    "link": "https://affiliatemarketingforsuccess.com/",
-    "priority": "P4",
-    "value": 0.0,
-    "unit": "clicks/28d",
-    "confidence": "low",
-    "executor": "info",
-    "evidence": "2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 2026-11-30: 48 posts (47%); 2026-12-01: 2 posts (2%)"
    },
    {
     "id": 157,
@@ -8019,10 +8109,10 @@
    }
   ],
   "priority": "P4",
-  "value": 2.0,
+  "value": 0.0,
   "unit": "clicks/28d",
   "confidence": "low",
-  "basis": "best of 7 members: #152 GSC 28d clicks on 16 of the 16 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
+  "basis": "best of 7 members: #151 GSC 28d clicks on 193 of the 197 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
   "executor": "info",
   "execution": "MONITOR",
   "handler": "",
@@ -8030,7 +8120,7 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "route": "group of 7 rows: #152, #158, #209, #151, #154, #155, #157"
+  "route": "group of 7 rows: #151, #155, #152, #158, #209, #154, #157"
  },
  {
   "id": 293,
@@ -9666,7 +9756,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://gearuptofit.com/about/; still missing: description, founder, foundingDate, sameAs",
   "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "index_evidence": 1
  },
  {
   "id": 310,
@@ -9790,7 +9881,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, foundingDate, sameAs; About page https://affiliatemarketingforsuccess.com/about-us/; still missing: founder",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "index_evidence": 1
  },
  {
   "id": 314,

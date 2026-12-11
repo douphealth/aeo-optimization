@@ -1,0 +1,214 @@
+{
+ "day": "2026-12-11",
+ "slot": "afternoon",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "publish-index": {
+   "gearuptofit.com": {
+    "urls": 40,
+    "need_fix": 32,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 50,
+    "pending_checks": 129,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 19,
+    "kinds": 2,
+    "rows_closed": 0,
+    "rows_updated": 3,
+    "seconds": 144.1
+   },
+   "plantastichaven.com": {
+    "urls": 1,
+    "need_fix": 0,
+    "indexed": 16,
+    "submit": "not used",
+    "unverifiable": 1,
+    "engine_saves_skipped": 0,
+    "inspected": 16,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 0,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 0,
+    "seconds": 40.1
+   },
+   "micegoneguide.com": {
+    "urls": 5,
+    "need_fix": 1,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 0,
+    "kinds": 1,
+    "rows_closed": 0,
+    "rows_updated": 1,
+    "seconds": 9.4
+   },
+   "gearuptogrow.com": {
+    "urls": 3,
+    "need_fix": 0,
+    "indexed": 4,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 5,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 0,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 0,
+    "seconds": 20.6
+   },
+   "affiliatemarketingforsuccess.com": {
+    "urls": 2,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 5,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 0,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 0,
+    "seconds": 30.7
+   },
+   "frenchyfab.com": {
+    "urls": 12,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 15,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 0,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 0,
+    "seconds": 46.7
+   },
+   "mysticaldigits.com": {
+    "urls": 40,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 50,
+    "pending_checks": 66,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 14,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 3,
+    "seconds": 152.8
+   },
+   "outdoormisting.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 3.2
+   },
+   "efficientgptprompts.com": {
+    "urls": 40,
+    "need_fix": 9,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 2,
+    "pending_checks": 346,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 18,
+    "kinds": 1,
+    "rows_closed": 0,
+    "rows_updated": 5,
+    "seconds": 35.4
+   }
+  }
+ },
+ "attempt": 1,
+ "step_seconds": {
+  "control": 0.0,
+  "publish-index": 193.0
+ },
+ "errors": [],
+ "seconds": 193,
+ "finished": "2026-12-11T13:52:04+00:00",
+ "routed": {
+  "priority": {
+   "P3": 110,
+   "P4": 62,
+   "P1": 2,
+   "P2": 3
+  },
+  "executor": {
+   "owner": 116,
+   "info": 36,
+   "auto": 25
+  },
+  "held": 5,
+  "closed": 0,
+  "expired": 0,
+  "grouped": {
+   "groups": 16,
+   "grouped": 69,
+   "dissolved": 0
+  },
+  "execution": {
+   "by_execution": {
+    "HUMAN_APPROVAL_REQUIRED": 116,
+    "MONITOR": 36,
+    "AUTO_EXECUTE": 25
+   },
+   "owner_visible": 54,
+   "auto_rows": 25,
+   "auto_with_handler": 25
+  },
+  "groups": 0,
+  "seconds": 0.8
+ },
+ "outcomes": {
+  "day": "2026-12-11",
+  "open": 177,
+  "owner": 54,
+  "unrouted": 0,
+  "rate": 0.305,
+  "by_execution": {
+   "HUMAN_APPROVAL_REQUIRED": 116,
+   "MONITOR": 36,
+   "AUTO_EXECUTE": 25
+  },
+  "closed_7d": {
+   "engine": 5,
+   "owner": 0,
+   "unknown": 60,
+   "housekeeping": 14,
+   "autonomous_rate": 1.0
+  }
+ }
+}

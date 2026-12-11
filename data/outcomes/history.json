@@ -22,12 +22,12 @@
  {
   "day": "2026-12-11",
   "open": 177,
-  "owner": 56,
+  "owner": 54,
   "unrouted": 0,
-  "rate": 0.316,
+  "rate": 0.305,
   "by_execution": {
-   "HUMAN_APPROVAL_REQUIRED": 118,
-   "MONITOR": 34,
+   "HUMAN_APPROVAL_REQUIRED": 116,
+   "MONITOR": 36,
    "AUTO_EXECUTE": 25
   },
   "closed_7d": {

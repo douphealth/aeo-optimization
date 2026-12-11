@@ -1,3 +1,30 @@
+- 2026-12-11 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/territorial-french-bulldog-fix/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/french-bulldog-vaccination-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/french-bulldog-socialization-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/french-bulldog-behavior-issues-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/food-aggression-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-11 published https://frenchyfab.com/; indexing: GSC inspection queued for 2026-12-12
+- 2026-12-11 GSC inspection of https://frenchyfab.com/addressing-french-bulldog-stubbornness/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/agility-training-for-active-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-diet-for-seniors/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-healthy-treats-guide/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-instagram-stars/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-off-leash-training/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-training-essentials/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-training-tips/: Crawled - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-weight-guide/: Discovered - currently not indexed
+- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-weight-management-framework/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/: URL is unknown to Google
+- 2026-12-11 GSC inspection of https://frenchyfab.com/senior-french-bulldog-care-guide/: Crawled - currently not indexed
 - 2026-12-10 published https://frenchyfab.com/crate-training-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://frenchyfab.com/french-bulldog-puppy-care/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-10 published https://frenchyfab.com/owning-a-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-12
