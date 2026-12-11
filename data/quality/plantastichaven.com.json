@@ -1,5 +1,5 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-27",
-    "modified": 2,
-    "share": 0.015,
-    "engine": 0
-   },
    {
     "date": "2026-11-28",
     "modified": 78,
@@ -101,16 +95,71 @@
  },
  "exposed": [],
  "content": {
-  "day": "2026-12-10",
+  "day": "2026-12-11",
   "year": 2026,
   "audited": 161,
-  "wordpress_day": null,
-  "wordpress_posts": null,
-  "wordpress_complete": null,
-  "stale_year_pages": 0,
+  "wordpress_day": "2026-12-11",
+  "wordpress_posts": 136,
+  "wordpress_complete": true,
+  "stale_year_pages": 2,
   "claim_pages": 0,
-  "refreshable_pages": 0,
+  "refreshable_pages": 2,
   "info_only_pages": 0,
-  "pages": []
+  "pages": [
+   {
+    "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+    "title": "How to Build a Terrarium in 5 Easy Steps: The Complete Expert Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Why Terrariums Are Booming in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Step 1: Gather the Right Materials in 2025",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2024,
+      "text": "Bonus Section 1: Terrarium Troubleshooting Matrix (2024 Edition, Expanded)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Leveling Up: Advanced 2025 Enhancements",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Frequently Asked Questions (2025 Edition—Supercharged)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://plantastichaven.com/heart-shaped-leaves/",
+    "title": "41 Heart-Shaped Leaves Plants: Complete Care & ID Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "13 Rare & Wild Heart-Shaped Leaves You Can Buy on Etsy in 2025",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   }
+  ]
  }
 }

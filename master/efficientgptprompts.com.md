@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -21,7 +21,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 | 51 | fix og:image on 38 new/updated page(s), e.g. /ya-horror-story-ideas/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 234 | shorten the meta description on 5 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 52 | shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/ | publish-to-index | agent | open | 2026-11-28 |  |
+| 52 | shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 228 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 229 | set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | grouped | open | 2026-11-28 |  |
@@ -210,6 +210,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -227,7 +228,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-10_
+_Week to 2026-12-11_
 
 ## Docs answerability
 

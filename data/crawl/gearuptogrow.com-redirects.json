@@ -1,49 +1,9 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "links": [
   {
    "source": "https://gearuptogrow.com/focus/",
    "href": "https://gearuptogrow.com/productivity/improve-focus/#focus-os",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/learning-development/chunking-method/",
-   "href": "https://gearuptogrow.com/productivity/improve-focus/",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/productivity/context-switching/",
-   "href": "https://gearuptogrow.com/productivity/improve-focus/#focus-os",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
-   "href": "https://gearuptogrow.com/productivity/improve-focus/",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/productivity/productivity-mindset/",
-   "href": "https://gearuptogrow.com/productivity/improve-focus/",
-   "status": 301,
-   "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptogrow.com/productivity/stop-multitasking/",
-   "href": "/productivity/improve-focus/",
    "status": 301,
    "location": "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
    "final_status": 200,

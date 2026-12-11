@@ -924,8 +924,8 @@
   "url": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
   "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Growth Mindset: Practical Guide\" → https://gearuptogrow.com/mental-wellness/growth-mindset/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Growth Mindset: Practical Guide\" → https://gearuptogrow.com/mental-wellness/growth-mindset/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "7b6a3d4066",
   "anchor": "Growth Mindset: Practical Guide",
   "how": "related",
@@ -934,8 +934,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:14:12Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -1055,8 +1055,8 @@
   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
   "target": "https://gearuptogrow.com/health/mental-health-sleep/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Sleep and Mental Health: How Rest Affects Mood, Stress, and Clarity\" → https://gearuptogrow.com/health/mental-health-sleep/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: Sleep and Mental Health: How Rest Affects Mood, Stress, and Clarity\" → https://gearuptogrow.com/health/mental-health-sleep/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "62e7c168b3",
   "anchor": "Sleep and Mental Health: How Rest Affects Mood, Stress, and Clarity",
   "how": "related",
@@ -1064,7 +1064,9 @@
   "backup": "backups/gearuptogrow.com/1152-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:44:12Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -1124,5 +1126,275 @@
   "kept_modified": true,
   "at": "2026-12-10T03:44:23Z",
   "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/goal-setting/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.26",
+  "anchors_sig": "6f4f4c2566",
+  "related_verdict": {
+   "best": 0.26,
+   "near": {
+    "gearuptogrow.com/personal-development/self-improvement-steps": "e8449ada34",
+    "gearuptogrow.com/personal-development/self-improvement": "d98917ad05",
+    "gearuptogrow.com/personal-development/self-discipline": "9eb031ef3e",
+    "gearuptogrow.com/personal-development/boost-motivation": "4bd0429cde",
+    "gearuptogrow.com/productivity/time-management": "77b64dafe5",
+    "gearuptogrow.com/personal-development/goal-achievement": "b7cc562b1e",
+    "gearuptogrow.com/productivity/productivity-secrets": "f982c5f62b",
+    "gearuptogrow.com/productivity/productivity-and-success": "d7335b9802",
+    "gearuptogrow.com/personal-development/break-habits": "83f237d362",
+    "gearuptogrow.com/personal-development/development-plan": "245f087efe"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+  "target": "https://gearuptogrow.com/productivity/time-management/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"practical weekly\" → https://gearuptogrow.com/productivity/time-management/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "2e15251a62",
+  "anchor": "practical weekly",
+  "how": "pair",
+  "post_id": 6256,
+  "backup": "backups/gearuptogrow.com/6256-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:31:58Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/learning-development/chunking-method/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 2 post(s) at relevance 0.30+ (no top-level paragraph to follow 1, links it already or is full 1); best relevance 0.36",
+  "anchors_sig": "ca9db418d9"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "347a33a00e",
+  "related_verdict": {
+   "best": 0.28,
+   "near": {
+    "gearuptogrow.com/mental-wellness/burnout-vs-stress": "0f2c17ca47",
+    "gearuptogrow.com/mental-wellness": "5c02bae512",
+    "gearuptogrow.com/mental-wellness/mental-wellness-guide": "0fe33d7b16",
+    "gearuptogrow.com/mental-wellness/stress-response": "f5e3bec580",
+    "gearuptogrow.com/health/mental-health-sleep": "e5ac2d1ad1",
+    "gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working": "19005a289b",
+    "gearuptogrow.com/mental-wellness/journaling-benefits": "8abc50a58c",
+    "gearuptogrow.com/productivity/mental-clarity-guide": "a80e1e1a1b",
+    "gearuptogrow.com/mental-wellness/chronic-stress": "2ddb26c84c",
+    "gearuptogrow.com/productivity/80-20-rule": "557f195f27"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.26",
+  "anchors_sig": "e4de30a6e7",
+  "related_verdict": {
+   "best": 0.26,
+   "near": {
+    "gearuptogrow.com/mental-wellness/positive-affirmations": "33d1eef7e1",
+    "gearuptogrow.com/personal-development/self-improvement-steps": "e8449ada34",
+    "gearuptogrow.com/personal-development/development-plan": "245f087efe",
+    "gearuptogrow.com/personal-development/habit-stacking": "4b13ce51be",
+    "gearuptogrow.com/personal-development/journaling-self-improvement": "d15623fadf",
+    "gearuptogrow.com/mental-wellness/mental-evolution": "a7d47397c9",
+    "gearuptogrow.com/growth-plan": "6ff2c48624",
+    "gearuptogrow.com/personal-development": "8b4a3f154d",
+    "gearuptogrow.com/productivity/deep-work-schedule-examples": "24b8a2e1d6",
+    "gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus": "00a91e0f2b"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/task-priority/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 5 post(s) at relevance 0.30+ (no top-level paragraph to follow 3, links it already or is full 1, taken this run 1); best relevance 0.70",
+  "anchors_sig": "f8addfea09"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 11 post(s) at relevance 0.30+ (no top-level paragraph to follow 7, links it already or is full 4); best relevance 0.57",
+  "anchors_sig": "933393c9a2"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 4 post(s) at relevance 0.30+ (links it already or is full 3, taken this run 1); best relevance 0.41",
+  "anchors_sig": "6541e2bfb5"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/life-management/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 3 read again); Related line: 2 post(s) at relevance 0.30+ (no top-level paragraph to follow 1, taken this run 1); best relevance 0.35",
+  "anchors_sig": "b5bf6cbd10"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
+  "target": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"feel urgent\" → https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "7ef378758f",
+  "anchor": "feel urgent",
+  "how": "pair",
+  "post_id": 6257,
+  "backup": "backups/gearuptogrow.com/6257-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:32:03Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 4 post(s) at relevance 0.30+ (no top-level paragraph to follow 4); best relevance 0.48",
+  "anchors_sig": "11115981a4"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/self-esteem/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.22",
+  "anchors_sig": "cf81e210d2",
+  "related_verdict": {
+   "best": 0.22,
+   "near": {
+    "gearuptogrow.com/personal-development/stop-comparing-yourself": "b4fe47308c",
+    "gearuptogrow.com/mental-wellness/mental-evolution": "a7d47397c9",
+    "gearuptogrow.com/personal-development": "8b4a3f154d",
+    "gearuptogrow.com/personal-development/development-plan": "245f087efe",
+    "gearuptogrow.com/mental-wellness/burnout-vs-stress": "0f2c17ca47",
+    "gearuptogrow.com/productivity/productivity-mindset": "0e14f1589a",
+    "gearuptogrow.com/learning-development/self-expression": "e173cf2d8d",
+    "gearuptogrow.com/mental-wellness/mental-wellness-guide": "0fe33d7b16",
+    "gearuptogrow.com/mental-wellness/journaling-benefits": "8abc50a58c",
+    "gearuptogrow.com/personal-development/self-improvement-steps": "e8449ada34"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/productivity/productivity-mindset/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.22",
+  "anchors_sig": "6bef1de8fe",
+  "related_verdict": {
+   "best": 0.22,
+   "near": {
+    "gearuptogrow.com/productivity/productivity-and-success": "d7335b9802",
+    "gearuptogrow.com/mental-wellness/growth-mindset": "dd1e388221",
+    "gearuptogrow.com/personal-development/development-plan": "245f087efe",
+    "gearuptogrow.com/productivity/weekly-review-checklist": "7ef9f88fa5",
+    "gearuptogrow.com/productivity/end-procrastination": "76c2700380",
+    "gearuptogrow.com/productivity/free-time-blocking-template": "b7c3f6734d",
+    "gearuptogrow.com/personal-development/self-esteem": "468293aa5d",
+    "gearuptogrow.com/productivity/task-priority": "05b123213a",
+    "gearuptogrow.com/productivity/80-20-rule": "557f195f27",
+    "gearuptogrow.com/personal-development/life-management": "1da172cb55"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/success-habits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.29",
+  "anchors_sig": "0674a8fb74",
+  "related_verdict": {
+   "best": 0.29,
+   "near": {
+    "gearuptogrow.com/personal-development/self-improvement-steps": "e8449ada34",
+    "gearuptogrow.com/productivity/habit-stacking-executive-dysfunction": "f1b807afb1",
+    "gearuptogrow.com/productivity/free-time-blocking-template": "b7c3f6734d",
+    "gearuptogrow.com/productivity/end-procrastination": "76c2700380",
+    "gearuptogrow.com/productivity/weekly-review-checklist": "7ef9f88fa5",
+    "gearuptogrow.com/productivity/productivity-and-success": "d7335b9802",
+    "gearuptogrow.com/productivity/task-priority": "05b123213a",
+    "gearuptogrow.com/productivity/80-20-rule": "557f195f27",
+    "gearuptogrow.com/focus-habit-reset": "72a4d97fb2",
+    "gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus": "00a91e0f2b"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/build-confidence/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.06",
+  "anchors_sig": "0b02d7c66c",
+  "related_verdict": {
+   "best": 0.06,
+   "near": {
+    "gearuptogrow.com/focus-habit-reset": "72a4d97fb2",
+    "gearuptogrow.com/learning/spaced-repetition": "09a958a656",
+    "gearuptogrow.com/personal-development/mini-habits": "8210a0831c",
+    "gearuptogrow.com/personal-development/success-habits": "fd104340be",
+    "gearuptogrow.com/personal-development/reward-yourself": "d506e50822",
+    "gearuptogrow.com/personal-development/journaling-self-improvement": "d15623fadf",
+    "gearuptogrow.com/guides": "ad7b8de667",
+    "gearuptogrow.com/mental-wellness/positive-affirmations": "33d1eef7e1",
+    "gearuptogrow.com/habits": "74eb575fc0",
+    "gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus": "00a91e0f2b"
+   },
+   "posts": "2ba87941d8"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://gearuptogrow.com/health/focus-supplements/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (links it already or is full 1); best relevance 0.32",
+  "anchors_sig": "737fe5af64"
  }
 ]

@@ -1,9 +1,9 @@
 {
  "property": "250003756",
- "start": "2026-11-10",
- "end": "2026-12-07",
+ "start": "2026-11-11",
+ "end": "2026-12-08",
  "aligned_with": "gsc",
- "pulled": "2026-12-10",
+ "pulled": "2026-12-11",
  "currency": "USD",
  "time_zone": "America/Los_Angeles",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -18,7 +18,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 12081,
+   "sessions": 12113,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -26,7 +26,7 @@
   },
   {
    "channel": "Organic Search",
-   "sessions": 1228,
+   "sessions": 1210,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -34,7 +34,7 @@
   },
   {
    "channel": "Organic Social",
-   "sessions": 499,
+   "sessions": 502,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -42,7 +42,7 @@
   },
   {
    "channel": "Unassigned",
-   "sessions": 357,
+   "sessions": 332,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -50,7 +50,7 @@
   },
   {
    "channel": "AI Assistant",
-   "sessions": 55,
+   "sessions": 56,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -58,7 +58,7 @@
   },
   {
    "channel": "Referral",
-   "sessions": 10,
+   "sessions": 9,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -82,7 +82,7 @@
    "kind": "affiliate_event",
    "event": "affiliate_click",
    "channel": "Organic Search",
-   "count": 2
+   "count": 3
   },
   {
    "kind": "outbound_click",
@@ -94,13 +94,13 @@
    "kind": "outbound_click",
    "event": "click",
    "channel": "Direct",
-   "count": 53
+   "count": 51
   },
   {
    "kind": "outbound_click",
    "event": "click",
    "channel": "Organic Search",
-   "count": 30
+   "count": 32
   },
   {
    "kind": "outbound_click",

@@ -1787,7 +1787,7 @@
   "site": "efficientgptprompts.com",
   "action": "shorten the title on 11 new/updated page(s), e.g. /the-future-of-work-in-the-digital-age/",
   "source": "publish-to-index",
-  "owner": "agent",
+  "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
@@ -1800,7 +1800,7 @@
   "unit": "pages",
   "basis": "11 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "auto",
+  "executor": "owner",
   "priority": "P3",
   "history": [
    {
@@ -1833,14 +1833,15 @@
    "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
    "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/"
   ],
-  "route": "the engine runs prepare.seo_title (prepare, read-only) before anyone decides",
-  "execution": "AUTO_PREPARE",
+  "route": "engine prepare.seo_title 2026-12-11: 10 of 11 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
   "state": "proposed",
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json"
  },
  {
   "id": 53,
@@ -3548,7 +3549,7 @@
   "executor": "owner",
   "priority": "P1",
   "last_seen": "2026-12-07",
-  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
   "grouped_into": 296,
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -4109,13 +4110,13 @@
   "added": "2026-12-01",
   "done": "",
   "link": "https://gearuptofit.com/",
-  "evidence": "2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves",
+  "evidence": "2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves; 2026-12-10: 17 posts by hand + 1 engine saves",
   "impact": 100.0,
   "key": "edit velocity gearuptofit.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 197 of the 197 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 193 of the 197 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
@@ -4124,6 +4125,10 @@
     "day": "2026-12-09",
     "action": "Stop bulk date changes: 72 of 501 posts (14%) on gearuptofit.com changed their sitemap date on 2026-12-07 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
     "evidence": "2026-12-04: 175 posts by hand; 2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves"
    }
   ],
   "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
@@ -4148,7 +4153,7 @@
   "evidence": "2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by hand; 2026-12-08: 4 posts by hand; 2026-12-09: 16 posts by hand",
   "impact": 100.0,
   "key": "edit velocity plantastichaven.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": 2.0,
   "unit": "clicks/28d",
   "basis": "GSC 28d clicks on 16 of the 16 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
@@ -4189,20 +4194,20 @@
  {
   "id": 154,
   "site": "gearuptogrow.com",
-  "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+  "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
   "source": "quality",
   "owner": "grouped",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
   "link": "https://gearuptogrow.com/",
-  "evidence": "2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand",
+  "evidence": "2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand; 2026-12-10: 7 posts by hand",
   "impact": 100.0,
   "key": "edit velocity gearuptogrow.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 7 of the 7 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 7 of the 7 posts redated by hand on 2026-12-10 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
@@ -4211,6 +4216,11 @@
     "day": "2026-12-02",
     "action": "Stop bulk date changes: 9 of 85 posts (11%) on gearuptogrow.com changed their sitemap date on 2026-11-30, 5 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
     "evidence": "2026-11-25: 9 posts (11%); 2026-11-27: 3 posts (4%); 2026-11-28: 35 posts (41%); 2026-11-30: 9 posts (11%)"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "evidence": "2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand"
    }
   ],
   "grouped_into": 292,
@@ -4276,10 +4286,10 @@
   "added": "2026-12-01",
   "done": "",
   "link": "https://frenchyfab.com/",
-  "evidence": "2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by hand; 2026-12-09: 17 posts by hand",
+  "evidence": "2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by hand; 2026-12-09: 17 posts by hand; 2026-12-10: 3 posts by hand",
   "impact": 100.0,
   "key": "edit velocity frenchyfab.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": 0.0,
   "unit": "clicks/28d",
   "basis": "GSC 28d clicks on 17 of the 17 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
@@ -4291,6 +4301,10 @@
     "day": "2026-12-02",
     "action": "Stop bulk date changes: 58 of 146 posts (40%) on frenchyfab.com changed their sitemap date on 2026-11-30, 24 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
     "evidence": "2026-11-25: 9 posts (6%); 2026-11-27: 2 posts (1%); 2026-11-28: 52 posts (36%); 2026-11-29: 2 posts (1%); 2026-11-30: 58 posts (40%)"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by hand; 2026-12-09: 17 posts by hand"
    }
   ],
   "grouped_into": 292,
@@ -4305,20 +4319,20 @@
  {
   "id": 158,
   "site": "mysticaldigits.com",
-  "action": "Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+  "action": "Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
   "source": "quality",
   "owner": "grouped",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
   "link": "https://mysticaldigits.com/",
-  "evidence": "2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by hand; 2026-12-09: 133 posts by hand",
+  "evidence": "2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by hand; 2026-12-09: 133 posts by hand; 2026-12-10: 54 posts by hand",
   "impact": 100.0,
   "key": "edit velocity mysticaldigits.com",
-  "last_seen": "2026-12-10",
-  "value": 0.0,
+  "last_seen": "2026-12-11",
+  "value": 1.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 133 of the 133 posts redated by hand on 2026-12-09 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 54 of the 54 posts redated by hand on 2026-12-10 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
@@ -4327,6 +4341,11 @@
     "day": "2026-12-02",
     "action": "Stop bulk date changes: 255 of 450 posts (57%) on mysticaldigits.com changed their sitemap date on 2026-11-30, 10 of them engine saves. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
     "evidence": "2026-11-26: 1 posts (0%); 2026-11-27: 9 posts (2%); 2026-11-28: 138 posts (31%); 2026-11-30: 255 posts (57%); 2026-12-01: 3 posts (1%)"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "evidence": "2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by hand; 2026-12-09: 133 posts by hand"
    }
   ],
   "grouped_into": 292,
@@ -4363,22 +4382,26 @@
   "added": "2026-12-01",
   "done": "",
   "link": "https://plantastichaven.com/philodendron-light-requirements/",
-  "evidence": "refresh r-3426-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one",
+  "evidence": "refresh r-3426-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)); only a missing or cut-off field is written during one",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "auto",
   "priority": "P3",
-  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
   "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-10) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
     "evidence": "refresh r-3426-20261130 published without them"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "refresh r-3426-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one"
    }
   ],
   "execution": "AUTO_EXECUTE",
@@ -4399,22 +4422,26 @@
   "added": "2026-12-01",
   "done": "",
   "link": "https://plantastichaven.com/houseplants-for-air-conditioning/",
-  "evidence": "refresh r-3442-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one",
+  "evidence": "refresh r-3442-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)); only a missing or cut-off field is written during one",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "auto",
   "priority": "P3",
-  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
   "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-10) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
     "evidence": "refresh r-3442-20261130 published without them"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "refresh r-3442-20261130 published without them · waits: the title waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one; the description waits for the Google update hold (December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)); only a missing or cut-off field is written during one"
    }
   ],
   "execution": "AUTO_EXECUTE",
@@ -4438,14 +4465,14 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
   "grouped_into": 296,
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -5798,10 +5825,10 @@
   "added": "2026-12-04",
   "done": "",
   "link": "https://frenchyfab.com/robots.txt",
-  "evidence": "2026-12-10: e.g. /",
+  "evidence": "2026-12-11: e.g. /",
   "impact": 20.0,
   "key": "robots policy frenchyfab.com",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "value": null,
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
@@ -5813,6 +5840,10 @@
     "day": "2026-12-09",
     "action": "robots.txt on frenchyfab.com opts Google-Extended (161 of 161 sitemap paths), Applebot-Extended (161 of 161 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, else remove the Disallow (the engine never edits robots.txt)",
     "evidence": "2026-12-04: e.g. /"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-10: e.g. /"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -6090,7 +6121,7 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P2",
-  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+  "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
   "grouped_into": 296,
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -7398,7 +7429,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://gearuptogrow.com/mental-wellness/chronic-stress",
-  "evidence": "2026-12-10: a stored crawl saw https://gearuptogrow.com/mental-wellness/chronic-stress (noindex); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex); https://gearuptogrow.com/personal-development/self-improvement (noindex)",
+  "evidence": "2026-12-11: a stored crawl saw https://gearuptogrow.com/mental-wellness/chronic-stress (noindex); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex); https://gearuptogrow.com/personal-development/self-improvement (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptogrow.com",
   "last_seen": "2026-12-09",
@@ -7435,6 +7466,10 @@
     "day": "2026-12-09",
     "action": "put the URLs back in the sitemap on 5 page(s), e.g. https://gearuptogrow.com/mental-wellness/chronic-stress",
     "evidence": "2026-12-09: dropped from the sitemap"
+   },
+   {
+    "day": "2026-12-09",
+    "evidence": "2026-12-10: a stored crawl saw https://gearuptogrow.com/mental-wellness/chronic-stress (noindex); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex); https://gearuptogrow.com/personal-development/self-improvement (noindex)"
    }
   ],
   "prepared": "data/research/gearuptogrow.com/sitemap-drops.json"
@@ -7449,7 +7484,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://frenchyfab.com/cookie-policy",
-  "evidence": "2026-12-10: a stored crawl saw https://frenchyfab.com/french-bulldog-names-2025-guide (noindex); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex)",
+  "evidence": "2026-12-11: a stored crawl saw https://frenchyfab.com/french-bulldog-names-2025-guide (noindex); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop frenchyfab.com",
   "last_seen": "2026-12-08",
@@ -7486,6 +7521,10 @@
     "day": "2026-12-08",
     "action": "put the URLs back in the sitemap on 11 page(s), e.g. https://frenchyfab.com/cookie-policy",
     "evidence": "2026-12-08: dropped from the sitemap"
+   },
+   {
+    "day": "2026-12-08",
+    "evidence": "2026-12-10: a stored crawl saw https://frenchyfab.com/french-bulldog-names-2025-guide (noindex); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex)"
    }
   ],
   "prepared": "data/research/frenchyfab.com/sitemap-drops.json"
@@ -7500,7 +7539,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
-  "evidence": "2026-12-10: a stored crawl saw https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex)",
+  "evidence": "2026-12-11: a stored crawl saw https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop affiliatemarketingforsuccess.com",
   "last_seen": "2026-12-10",
@@ -7531,6 +7570,10 @@
     "day": "2026-12-10",
     "action": "put the URLs back in the sitemap on 2 page(s), e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
     "evidence": "2026-12-10: dropped from the sitemap"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-10: a stored crawl saw https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex)"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -7553,7 +7596,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://mysticaldigits.com/astrology-and-life-purpose",
-  "evidence": "2026-12-10: a stored crawl saw https://mysticaldigits.com/astrology-and-life-purpose (noindex); https://mysticaldigits.com/astrology-and-numerology-compatibility (noindex); https://mysticaldigits.com/attitude-number-insights (noindex)",
+  "evidence": "2026-12-11: a stored crawl saw https://mysticaldigits.com/astrology-and-life-purpose (noindex); https://mysticaldigits.com/astrology-and-numerology-compatibility (noindex); https://mysticaldigits.com/attitude-number-insights (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop mysticaldigits.com",
   "last_seen": "2026-12-10",
@@ -7588,6 +7631,10 @@
     "day": "2026-12-10",
     "action": "put the URLs back in the sitemap on 40 page(s), e.g. https://mysticaldigits.com/astrology-and-life-purpose",
     "evidence": "2026-12-10: dropped from the sitemap"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-10: a stored crawl saw https://mysticaldigits.com/astrology-and-life-purpose (noindex); https://mysticaldigits.com/astrology-and-numerology-compatibility (noindex); https://mysticaldigits.com/attitude-number-insights (noindex)"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -7763,7 +7810,7 @@
   "added": "2026-12-10",
   "done": "",
   "link": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
-  "evidence": "2026-12-10: a stored crawl saw https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts (noindex); https://gearuptofit.com/fitness/advanced-fitness-techniques (noindex)",
+  "evidence": "2026-12-11: a stored crawl saw https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts (noindex); https://gearuptofit.com/fitness/advanced-fitness-techniques (noindex)",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptofit.com",
   "last_seen": "2026-12-10",
@@ -7800,6 +7847,10 @@
     "day": "2026-12-10",
     "action": "put the URLs back in the sitemap on 63 page(s), e.g. https://gearuptofit.com/fitness/10-ways-to-charge-your-body",
     "evidence": "2026-12-10: dropped from the sitemap"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "2026-12-10: a stored crawl saw https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts (noindex); https://gearuptofit.com/fitness/advanced-fitness-techniques (noindex)"
    }
   ],
   "prepared": "data/research/gearuptofit.com/sitemap-drops.json"
@@ -7814,10 +7865,10 @@
   "added": "2026-12-10",
   "done": "",
   "link": "",
-  "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 witho [2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-] | #158 Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09  [2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by]",
+  "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by]",
   "impact": 0.0,
   "key": "group bulk-dates",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -7846,25 +7897,33 @@
    {
     "day": "2026-12-10",
     "evidence": "#158 Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09  [2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by] | #152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 witho [2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-]"
+   },
+   {
+    "day": "2026-12-10",
+    "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 witho [2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-] | #158 Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09  [2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by]"
+   },
+   {
+    "day": "2026-12-11",
+    "evidence": "#152 Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09  [2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by] | #209 Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 with [2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts b] | #151 Stop bulk date changes: 197 of 439 posts (45%) on gearuptofit.com changed their sitemap date on 2026-12-09 wit [2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts ] | #154 Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 witho [2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 en] | #155 Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date o [2026-11-22: 1 posts (1%); 2026-11-25: 4 posts (4%); 2026-11-28: 8 posts (8%); 20] | #157 Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 witho [2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by] | #158 Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 w [2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by]"
    }
   ],
   "members": [
    152,
+   158,
    209,
    151,
    154,
    155,
-   157,
-   158
+   157
   ],
   "member_since": {
    "152": "2026-12-10",
+   "158": "2026-12-10",
    "209": "2026-12-10",
    "151": "2026-12-10",
    "154": "2026-12-10",
    "155": "2026-12-10",
-   "157": "2026-12-10",
-   "158": "2026-12-10"
+   "157": "2026-12-10"
   },
   "member_rows": [
    {
@@ -7879,6 +7938,19 @@
     "confidence": "low",
     "executor": "info",
     "evidence": "2026-12-05: 1 posts by hand; 2026-12-06: 1 posts by hand; 2026-12-07: 7 posts by hand; 2026-12-08: 4 posts by hand; 2026-12-09: 16 posts by hand"
+   },
+   {
+    "id": 158,
+    "site": "mysticaldigits.com",
+    "action": "Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "source": "quality",
+    "link": "https://mysticaldigits.com/",
+    "priority": "P4",
+    "value": 1.0,
+    "unit": "clicks/28d",
+    "confidence": "low",
+    "executor": "info",
+    "evidence": "2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by hand; 2026-12-09: 133 posts by hand; 2026-12-10: 54 posts by hand"
    },
    {
     "id": 209,
@@ -7904,12 +7976,12 @@
     "unit": "clicks/28d",
     "confidence": "low",
     "executor": "info",
-    "evidence": "2026-12-05: 10 posts by hand; 2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves"
+    "evidence": "2026-12-06: 9 posts by hand; 2026-12-07: 72 posts by hand; 2026-12-08: 18 posts by hand; 2026-12-09: 197 posts by hand + 1 engine saves; 2026-12-10: 17 posts by hand + 1 engine saves"
    },
    {
     "id": 154,
     "site": "gearuptogrow.com",
-    "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
+    "action": "Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
     "source": "quality",
     "link": "https://gearuptogrow.com/",
     "priority": "P4",
@@ -7917,7 +7989,7 @@
     "unit": "clicks/28d",
     "confidence": "low",
     "executor": "info",
-    "evidence": "2026-11-28: 35 posts by hand; 2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand"
+    "evidence": "2026-11-30: 4 posts by hand + 5 engine saves; 2026-12-01: 1 posts by hand + 1 engine saves; 2026-12-08: 3 posts by hand; 2026-12-09: 7 posts by hand; 2026-12-10: 7 posts by hand"
    },
    {
     "id": 155,
@@ -7943,20 +8015,7 @@
     "unit": "clicks/28d",
     "confidence": "low",
     "executor": "info",
-    "evidence": "2026-12-01: 6 posts by hand + 2 engine saves; 2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by hand; 2026-12-09: 17 posts by hand"
-   },
-   {
-    "id": 158,
-    "site": "mysticaldigits.com",
-    "action": "Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with a substantial update (Google: https://developers.google.com/search/docs/fundamentals/creating-helpful-content)",
-    "source": "quality",
-    "link": "https://mysticaldigits.com/",
-    "priority": "P4",
-    "value": 0.0,
-    "unit": "clicks/28d",
-    "confidence": "low",
-    "executor": "info",
-    "evidence": "2026-12-03: 1 posts by hand; 2026-12-04: 2 posts by hand; 2026-12-05: 1 posts by hand; 2026-12-08: 2 posts by hand; 2026-12-09: 133 posts by hand"
+    "evidence": "2026-12-02: 3 posts by hand; 2026-12-07: 1 posts by hand; 2026-12-08: 1 posts by hand; 2026-12-09: 17 posts by hand; 2026-12-10: 3 posts by hand"
    }
   ],
   "priority": "P4",
@@ -7971,7 +8030,7 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "route": "group of 7 rows: #152, #209, #151, #154, #155, #157, #158"
+  "route": "group of 7 rows: #152, #158, #209, #151, #154, #155, #157"
  },
  {
   "id": 293,
@@ -8127,7 +8186,7 @@
   "evidence": "#11 add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ [demand 13, earns nothing] | #12 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /running/cool-down-stretches-outd [commercial intent, no affiliate links] | #137 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /fitness/the-best-sports-to-play- [commercial intent, no affiliate links] | #271 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [88 clicks on Amazon links in GA4 (2026-11-09 to 2026-12-06); robots.txt: Amazonb]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8311,7 +8370,7 @@
   "evidence": "#125 Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content f [clicks 37→13 · Avg position 4.8→6.2; impressions −26% · observed loss 24 clicks/] | #239 Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content [clicks 60→12 · Avg position 4.0→5.2; impressions −58% · observed loss 48 clicks/] | #124 Push \"string of pearls indoor care\" from position 8.83 onto page 1: expand /string-of-pearls-plant-care/ and a [position 8.83 · 476 impr. · 0 clicks · est. 29 clicks/28d] | #111 Push \"when to plant philodendron\" from position 8.15 onto page 1: expand /how-to-start-a-philodendron/ and add [position 8.15 · 323 impr. · 0 clicks · est. 19 clicks/28d] | #242 answer \"how to care for string of pearls\" directly in the section that covers it (its first one or two sentenc [127 impressions, position 7.4] | #112 answer \"quiet houseplant ideas\" in its own H2 with a 40-60 word direct answer, and use the query in the title  [199 impressions, position 6.8] | #243 answer \"blue house plants\" directly in the section that covers it (its first one or two sentences) on /blue-ho [83 impressions, position 7.8] | #162 Add your own first-hand evidence to the 2 Claude-written refreshes published without any (no revert needed). / [2 published refreshes with no first-hand material] | #230 November 2026 core update: clicks per day fell 87% (11.7→1.6). Self-assess the pages that dropped with Google' [Search Console 2026-10-13..2026-11-09 328 clicks vs 2026-11-25..2026-12-01 11 cl] | #244 record a short video answering \"plants that look like spider plants\" and embed it on /plants-that-look-like-sp [65 impressions; unvalued; https://developers.google.com/search/docs/ranking/prin]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8501,7 +8560,7 @@
   "evidence": "#13 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /blue-house-plants/ [commercial intent, no affiliate links] | #14 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /california-house-plants/ [commercial intent, no affiliate links]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8571,7 +8630,7 @@
   "evidence": "#245 add a specific answer for these 9 questions to /can-mice-climb-walls/, inside the sections that cover them: \"c [126 impressions, position 5.5] | #246 add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them [127 impressions, position 19.9] | #247 add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover the [61 impressions, position 6.0]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8656,7 +8715,7 @@
   "evidence": "#126 Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page. [Impr +5800%, pos ↑78.0 · est. 18 clicks/28d] | #248 add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections th [111 impressions, position 18.0] | #249 add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections th [127 impressions, position 56.1] | #250 add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that c [75 impressions, position 23.3] | #127 Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page. [Impr +862%, pos ↑18.7 · est. 0 clicks/28d] | #128 Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page. [Impr +191%, pos ↑35.4 · est. 0 clicks/28d] | #240 Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedi [Impr +256%, pos ↑5.4 · est. 0 clicks/28d]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8801,7 +8860,7 @@
   "evidence": "#15 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-todo-list-apps [commercial intent, no affiliate links] | #16 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-habit-tracker- [commercial intent, no affiliate links] | #274 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [48 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -8886,7 +8945,7 @@
   "evidence": "#17 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /affiliate-marketing/best-email-m [commercial intent, no affiliate links] | #18 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /tools/commission-calculator/ [commercial intent, no affiliate links] | #275 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /affiliate-marketing/best-affilia [commercial intent, no affiliate links] | #276 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [5 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9055,7 +9114,7 @@
   "evidence": "#19 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /review-methodology/ [commercial intent, no affiliate links] | #20 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /cost-of-owning-a-french-bulldog/ [commercial intent, no affiliate links] | #277 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [92 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9140,7 +9199,7 @@
   "evidence": "#22 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /best-numerology-calculator/ [commercial intent, no affiliate links] | #134 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /life-path-numbers/ [commercial intent, no affiliate links] | #278 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [402 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9225,7 +9284,7 @@
   "evidence": "#252 add a specific answer for these 10 questions to /popular-outdoor-cooling-brands/, inside the sections that cov [67 impressions, position 10.9] | #253 add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover [43 impressions, position 65.7] | #129 Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page. [Impr +30%, pos ↓4.5 · est. 0 clicks/28d]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9310,7 +9369,7 @@
   "evidence": "#23 add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ [demand 26, earns nothing] | #24 add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-cl [demand 18, earns nothing] | #279 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [1 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9506,7 +9565,7 @@
   "evidence": "#26 add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-w [demand 6, earns nothing] | #280 add a relevant affiliate recommendation, display ads or an email opt-in on /horror-writing-prompts-for-teens/ [demand 6, earns nothing] | #281 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [45 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -9592,12 +9651,12 @@
   "impact": 15.0,
   "key": "entity canonical missing gearuptofit.com",
   "last_seen": "2026-12-10",
-  "value": 59.0,
+  "value": 56.0,
   "unit": "ai_sessions/28d",
-  "basis": "GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "GA4 28d: 56 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
   "executor": "owner",
-  "priority": "P1",
+  "priority": "P2",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.entity_facts",
   "risk": "low",
@@ -10044,7 +10103,7 @@
   "evidence": "#309 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #313 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 0 link back to the site] | #310 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 1 profile(s); 0 link back to the site] | #311 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #312 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 2 profile(s); 0 link back to the site] | #314 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #315 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #316 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #317 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)]",
   "impact": 0.0,
   "key": "group entity-facts",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -10080,8 +10139,8 @@
     "action": "canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml)",
     "source": "entity audit",
     "link": "https://gearuptofit.com/",
-    "priority": "P1",
-    "value": 59.0,
+    "priority": "P2",
+    "value": 56.0,
     "unit": "ai_sessions/28d",
     "confidence": "low",
     "executor": "owner",
@@ -10193,11 +10252,11 @@
    }
   ],
   "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
-  "priority": "P1",
-  "value": 59.0,
+  "priority": "P2",
+  "value": 56.0,
   "unit": "ai_sessions/28d",
   "confidence": "low",
-  "basis": "best of 9 members: #309 GA4 28d: 59 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "best of 9 members: #309 GA4 28d: 56 AI-assistant sessions on the whole site (site-wide fix)",
   "executor": "owner",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -10220,7 +10279,7 @@
   "evidence": "#258 213 of 314 published posts (68%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 213 noind [1/120 indexed] | #265 lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-07: 213 of 314 posts outside the sitemap · e.g.]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -10291,7 +10350,7 @@
   "evidence": "#255 849 of 1350 published posts (63%) are live outside the sitemap; 19 of 20 sampled answer noindex (est. 807 noin [1/530 indexed] | #260 7 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers  [20 Bing clicks; e.g. /watch-match/compare/garmin-forerunner-165-vs-garmin-foreru] | #261 lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-07: 849 of 1350 posts outside the sitemap · e.g]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-10",
+  "last_seen": "2026-12-11",
   "history": [
    {
     "day": "2026-12-10",
@@ -10363,5 +10422,39 @@
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
   "route": "group of 3 rows: #255, #260, #261"
+ },
+ {
+  "id": 322,
+  "site": "mysticaldigits.com",
+  "action": "restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/",
+  "source": "crawler monitor",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-11",
+  "done": "",
+  "link": "https://mysticaldigits.com/astrological-birth-chart/",
+  "evidence": "2026-12-11: 710,000 → 190,000 bytes",
+  "impact": 50.0,
+  "key": "crawler bytes_drop mysticaldigits.com",
+  "last_seen": "2026-12-11",
+  "examples": [
+   {
+    "url": "https://mysticaldigits.com/astrological-birth-chart/",
+    "ua": "Googlebot",
+    "ref": 710000
+   }
+  ],
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
+  "value": 0.0,
+  "unit": "clicks/28d",
+  "basis": "crawler bytes_drop: GSC 28d clicks at risk on 1 URL(s)",
+  "confidence": "medium",
+  "executor": "owner",
+  "priority": "P3"
  }
 ]

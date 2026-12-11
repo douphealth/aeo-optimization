@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "domain": "micegoneguide.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-10..2026-12-07",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-11..2026-12-08",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-10",
-  "end": "2026-12-07",
+  "start": "2026-11-11",
+  "end": "2026-12-08",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 435,
+  "sessions": 405,
   "revenue": null,
   "ad_impressions": 0
  },
  "all_channels": {
-  "sessions": 1185,
+  "sessions": 1159,
   "revenue": null,
   "ad_impressions": 0
  },
@@ -56,7 +56,7 @@
  "source": {
   "kind": "ga4",
   "property": "546636374",
-  "pulled": "2026-12-10",
+  "pulled": "2026-12-11",
   "time_zone": "Europe/Athens"
  }
 }

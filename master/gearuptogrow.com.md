@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 154 | Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
+| 154 | Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
 | 283 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/mental-wellness/chronic-stress (noinde | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
@@ -247,6 +247,7 @@ Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/Ge
 
 ## Reddit log
 
+- 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -264,7 +265,7 @@ Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/Ge
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-10_
+_Week to 2026-12-11_
 
 ## Docs answerability
 

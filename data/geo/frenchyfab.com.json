@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-10",
-   "end": "2026-12-07",
+   "start": "2026-11-11",
+   "end": "2026-12-08",
    "age_days": 3,
-   "queries": 28,
-   "pages": 35,
+   "queries": 27,
+   "pages": 31,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 282,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-05",
-   "end": "2026-12-09",
+   "start": "2026-11-06",
+   "end": "2026-12-10",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 150,
    "important": 25,
-   "checked_oldest": "2026-12-10",
-   "checked_newest": "2026-12-10",
+   "checked_oldest": "2026-12-11",
+   "checked_newest": "2026-12-11",
    "age_days": 0,
    "v2_rows": 150,
    "full_text": false,
@@ -42,14 +42,14 @@
   },
   "entity": {
    "status": "ok",
-   "updated": "2026-12-03",
-   "age_days": 7,
+   "updated": "2026-12-10",
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 9,
+   "age_days": 10,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-10"
+   "updated": "2026-12-11"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-05",
-   "end": "2026-12-09"
+   "start": "2026-11-06",
+   "end": "2026-12-10"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -107,7 +107,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 117,
+   "count": 113,
    "pages": [
     {
      "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
@@ -137,7 +137,7 @@
     {
      "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
      "clicks": 2,
-     "impressions": 166
+     "impressions": 164
     },
     {
      "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
@@ -341,7 +341,7 @@
    },
    {
     "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
-    "impressions": 166,
+    "impressions": 164,
     "clicks": 2,
     "queries": 9,
     "intents": {
@@ -676,9 +676,9 @@
  },
  "entity_consistency": {
   "status": "measured",
-  "updated": "2026-12-03",
-  "age_days": 7,
-  "surfaces": 3,
+  "updated": "2026-12-10",
+  "age_days": 1,
+  "surfaces": 2,
   "conflicts": 0,
   "by_owner": {},
   "items": [],
@@ -687,7 +687,7 @@
   "variant_uses": 0,
   "canonical_description": false,
   "unchecked": 0,
-  "note": "no canonical description in sites.yaml; homepage says \"Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary"
+  "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
@@ -718,7 +718,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 166,
+    "impressions": 164,
     "missing": [
      "first_hand",
      "own_images"
@@ -979,18 +979,18 @@
    "Google-Extended",
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-10",
+  "crawled": "2026-12-11",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-12",
-   "end": "2026-12-09"
+   "start": "2026-11-13",
+   "end": "2026-12-10"
   },
   "prior": {
-   "start": "2026-10-15",
-   "end": "2026-11-11"
+   "start": "2026-10-16",
+   "end": "2026-11-12"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -1028,8 +1028,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
-  "updated": "2026-12-10"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
+  "updated": "2026-12-11"
  },
  "actions": [
   {
@@ -1055,10 +1055,10 @@
    "page": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 166 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 164 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 166,
-   "est": "est. 166 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 164,
+   "est": "est. 164 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

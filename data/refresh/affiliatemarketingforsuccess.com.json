@@ -75,9 +75,9 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 3,
     "skipped": [],
     "words_before": 4637,
@@ -132,9 +132,9 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 1,
     "skipped": [],
     "words_before": 1837,

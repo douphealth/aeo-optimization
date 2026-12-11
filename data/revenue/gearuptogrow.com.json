@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "domain": "gearuptogrow.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-10..2026-12-07",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-11..2026-12-08",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-10",
-  "end": "2026-12-07",
+  "start": "2026-11-11",
+  "end": "2026-12-08",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 17,
+  "sessions": 18,
   "revenue": null,
   "ad_impressions": 0
  },
  "all_channels": {
-  "sessions": 431,
+  "sessions": 441,
   "revenue": null,
   "ad_impressions": 0
  },
@@ -42,14 +42,14 @@
   {
    "key": "no_ad_revenue_link",
    "gap": "Ads are on the site but no ad revenue reaches GA4",
-   "evidence": "1 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-10..2026-12-07",
+   "evidence": "1 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-11..2026-12-08",
    "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
    "owner": "owner"
   },
   {
    "key": "no_affiliate_click_events",
    "gap": "Affiliate clicks are not measured",
-   "evidence": "48 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-10..2026-12-07",
+   "evidence": "48 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-11..2026-12-08",
    "fix": "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links",
    "owner": "owner"
   },
@@ -71,7 +71,7 @@
  "source": {
   "kind": "ga4",
   "property": "300847192",
-  "pulled": "2026-12-10",
+  "pulled": "2026-12-11",
   "time_zone": "Europe/Athens"
  }
 }

@@ -602,15 +602,15 @@
   "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "anchors_sig": "8118599b70",
   "anchor": "Half Marathon Training",
   "post_id": 87992,
   "kept_modified": false,
   "at": "2026-12-03T15:20:24Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-03",
@@ -736,8 +736,8 @@
   "url": "https://gearuptofit.com/fitness/hiit-training-great-results-in-a-short-time/",
   "target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "b2e0659970",
   "anchor": "Does Calisthenics Burn Fat? 2026 Science-Backed Guide",
   "how": "related",
@@ -746,16 +746,16 @@
   "kept_modified": false,
   "at": "2026-12-09T03:12:47Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
   "url": "https://gearuptofit.com/weight-loss/walking-exercise-for-weight-loss/",
   "target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Treadmill Workout for Weight Loss: 2026 Fat Burn Guide\" → https://gearuptofit.com/running/treadmill-weight-loss-workout/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Treadmill Workout for Weight Loss: 2026 Fat Burn Guide\" → https://gearuptofit.com/running/treadmill-weight-loss-workout/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "9509482503",
   "anchor": "Treadmill Workout for Weight Loss: 2026 Fat Burn Guide",
   "how": "related",
@@ -764,8 +764,8 @@
   "kept_modified": false,
   "at": "2026-12-09T03:12:51Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -781,8 +781,8 @@
   "url": "https://gearuptofit.com/running/exploring-cross-training-how-running-and-cycling-complement-each-other/",
   "target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "81f9aa0b78",
   "anchor": "Cross-Training & Strength Training for Runners: 2026 Guide",
   "how": "related",
@@ -791,16 +791,16 @@
   "kept_modified": false,
   "at": "2026-12-09T03:12:54Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
   "url": "https://gearuptofit.com/fitness/why-you-should-try-interval-training/",
   "target": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Heart Rate Training for Runners: 2026 Guide to Zones\" → https://gearuptofit.com/running/heart-rate-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Heart Rate Training for Runners: 2026 Guide to Zones\" → https://gearuptofit.com/running/heart-rate-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "7edec4581f",
   "anchor": "Heart Rate Training for Runners: 2026 Guide to Zones",
   "how": "related",
@@ -809,16 +809,16 @@
   "kept_modified": false,
   "at": "2026-12-09T03:12:57Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-10",
   "url": "https://gearuptofit.com/fitness/hiit-workout-for-maximum-results/",
   "target": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "b2e0659970",
   "anchor": "Does Calisthenics Burn Fat? 2026 Science-Backed Guide",
   "how": "related",
@@ -826,7 +826,9 @@
   "backup": "backups/gearuptofit.com/51881-2026-12-10-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-10T03:44:27Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -842,8 +844,8 @@
   "url": "https://gearuptofit.com/fitness/how-often-should-i-do-hiit/",
   "target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/ (no anchor phrase in any post); modified date moved (AEO helper not installed); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "81f9aa0b78",
   "anchor": "Cross-Training & Strength Training for Runners: 2026 Guide",
   "how": "related",
@@ -851,7 +853,9 @@
   "backup": "backups/gearuptofit.com/66954-2026-12-10-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-10T03:44:30Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -867,6 +871,22 @@
   "backup": "backups/gearuptofit.com/40721-2026-12-10-internal_links.html.gz",
   "kept_modified": false,
   "at": "2026-12-10T03:44:34Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
+  "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: How to Gain Weight With a Fast Metabolism (2026 Guide)\" → https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "7143a7c9b8",
+  "anchor": "How to Gain Weight With a Fast Metabolism (2026 Guide)",
+  "how": "related",
+  "post_id": 32260,
+  "backup": "backups/gearuptofit.com/32260-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:32:25Z",
   "live_status": 200
  }
 ]

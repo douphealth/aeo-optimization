@@ -703,6 +703,112 @@
     ]
    },
    "manual": []
+  },
+  {
+   "id": "r-plantastichaven-8390-20261211",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/blue-house-plants/",
+   "post_id": 8390,
+   "status": "drafted",
+   "created": "2026-12-11",
+   "source": "tier a summary",
+   "based_on_modified": "2026-11-30T20:09:49",
+   "why": "Quick answer: 2 sentence(s) copied word for word from the page's own text, placed at the top. It waits for your fact check because it is a product page ('best') (Tier A publishes summaries on its own only on other pages).",
+   "target_queries": [
+    "blue house plants"
+   ],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "insert_at_start",
+     "match": "",
+     "html": "<p>Most indoor plants described as blue have blue-green, grey-green or silvery foliage rather than a pure blue leaf. Start with Cebu Blue pothos for trailing foliage, blue star fern for softer texture, or a blue-toned succulent if you have a sufficiently bright window.</p>",
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "event": "drafted",
+     "detail": "tier a summary"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-11",
+    "ok": true,
+    "against": "raw post",
+    "applied": 1,
+    "skipped": [],
+    "words_before": 551,
+    "words_after": 594,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-11/previews/r-plantastichaven-8390-20261211.html"
+  },
+  {
+   "id": "r-plantastichaven-3335-20261211",
+   "site": "plantastichaven.com",
+   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
+   "post_id": 3335,
+   "status": "drafted",
+   "created": "2026-12-11",
+   "source": "tier a summary",
+   "based_on_modified": "2026-12-09T08:34:27",
+   "why": "Quick answer: 1 sentence(s) copied word for word from the page's own text, placed at the top. It waits for your fact check because its topic is YMYL (\"toxic (heading)\") (Tier A publishes summaries on its own only on other pages).",
+   "target_queries": [
+    "philodendron lemon lime"
+   ],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "insert_at_start",
+     "match": "",
+     "html": "<p>Unlike its cousin the neon pothos, the lemon lime philodendron (Philodendron hederaceum ‘Lemon Lime’) keeps its color in lower light and produces smaller, heart-shaped leaves along a vining stem.</p>",
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "event": "drafted",
+     "detail": "tier a summary"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-11",
+    "ok": true,
+    "against": "raw post",
+    "applied": 1,
+    "skipped": [],
+    "words_before": 2175,
+    "words_after": 2204,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-11/previews/r-plantastichaven-3335-20261211.html"
   }
  ]
 }

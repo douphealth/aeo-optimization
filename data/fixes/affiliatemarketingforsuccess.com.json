@@ -538,15 +538,15 @@
   "target": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "anchors_sig": "cca80e57d5",
   "anchor": "Build an email list",
   "post_id": 207940015,
   "kept_modified": true,
   "at": "2026-12-02T11:58:36Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-02",
@@ -1263,7 +1263,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "links": 1,
   "hrefs": {
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/": 1
@@ -1276,8 +1276,8 @@
   "kept_modified": true,
   "at": "2026-12-05T03:50:25Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-05",
@@ -1706,7 +1706,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "redirects": {
    "https://affiliatemarketingforsuccess.com/ai/how-to-write-with-perplexity-ai/": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/"
   },
@@ -1727,8 +1727,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2357,8 +2357,8 @@
   "url": "https://affiliatemarketingforsuccess.com/blogging/content-marketing-must-educate-and-convert-the-customer/",
   "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "348a21e612",
   "anchor": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
   "how": "related",
@@ -2367,8 +2367,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:24:32Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2400,8 +2400,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
   "target": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost\" → https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost\" → https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "489517ca26",
   "anchor": "GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost",
   "how": "related",
@@ -2410,8 +2410,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:24:55Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2419,7 +2419,7 @@
   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "anchors_sig": "096ca33722",
   "anchor": "track affiliate",
   "how": "pair",
@@ -2428,8 +2428,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:25:06Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2482,7 +2482,7 @@
   "target": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "anchors_sig": "371f5a74dc",
   "anchor": "Claude AI",
   "how": "exact",
@@ -2491,8 +2491,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:25:26Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2508,8 +2508,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
   "target": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "8e1f4c95d5",
   "anchor": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
   "how": "related",
@@ -2522,8 +2522,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:22:00Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2539,8 +2539,8 @@
   "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-clickfunnels/",
   "target": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Sales Funnel Optimization: 2026 Conversion Guide\" → https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: Sales Funnel Optimization: 2026 Conversion Guide\" → https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "d11794620d",
   "anchor": "Sales Funnel Optimization: 2026 Conversion Guide",
   "how": "related",
@@ -2553,8 +2553,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:24:17Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2571,7 +2571,7 @@
   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
   "anchors_sig": "911f58d533",
   "anchor": "How to Choose a Profitable Affiliate Niche: 2026 Strategy",
   "how": "related",
@@ -2585,8 +2585,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-09",
@@ -2611,8 +2611,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/digital-marketing-defined/",
   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Do Affiliate Marketing on Shopify (2026 Strategy)\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page)",
+  "result": "live",
+  "detail": "\"Related: How to Do Affiliate Marketing on Shopify (2026 Strategy)\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-10 (change not on the page); confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "739b97daf5",
   "anchor": "How to Do Affiliate Marketing on Shopify (2026 Strategy)",
   "how": "related",
@@ -2621,16 +2621,16 @@
   "kept_modified": true,
   "at": "2026-12-09T03:25:47Z",
   "live_status": 200,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-11",
+  "rechecks": 2
  },
  {
   "date": "2026-12-10",
   "url": "https://affiliatemarketingforsuccess.com/seo/keywords-research/",
   "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: How to Write High-Ranking Blog Posts (2025 SEO Guide)\" → https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "348a21e612",
   "anchor": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
   "how": "related",
@@ -2638,7 +2638,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/602-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:45:49Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -2663,8 +2665,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
   "target": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: How to Monetize Your Blog in 2026: 7 Proven Strategies\" → https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "8e1f4c95d5",
   "anchor": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
   "how": "related",
@@ -2672,7 +2674,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/26027-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:45:57Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -2695,8 +2699,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "911f58d533",
   "anchor": "How to Choose a Profitable Affiliate Niche: 2026 Strategy",
   "how": "related",
@@ -2704,7 +2708,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/207950449-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:46:14Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -2720,8 +2726,8 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
   "target": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?\" → https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?\" → https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "ee70ad7f05",
   "anchor": "Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?",
   "how": "related",
@@ -2729,7 +2735,9 @@
   "backup": "backups/affiliatemarketingforsuccess.com/207953651-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:46:22Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -2893,5 +2901,180 @@
   "http_status": 200,
   "verified": true,
   "detail": "every change confirmed on the live page"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"tool selection\" → https://affiliatemarketingforsuccess.com/affiliate-tools/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "04f4c79279",
+  "anchor": "tool selection",
+  "how": "exact",
+  "post_id": 207945436,
+  "backup": "backups/affiliatemarketingforsuccess.com/207945436-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:34:04Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.35",
+  "anchors_sig": "ee70ad7f05"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"email sequences\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "dc5c6bda9f",
+  "anchor": "email sequences",
+  "how": "stem",
+  "post_id": 207939772,
+  "backup": "backups/affiliatemarketingforsuccess.com/207939772-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:34:13Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); /review/quillbot-review/: no anchor phrase in its text; /review/blogify-ai-review/: no anchor phrase in its text; /review/pictory-ai-review/: no anchor phrase in its text; Related line: 0 post(s) at relevance 0.30+; best relevance 0.12; the target has no title",
+  "anchors_sig": "998f139b37",
+  "related_verdict": {
+   "best": 0.12,
+   "near": {
+    "affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist": "251ce55c7b",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-program-application-template": "44b08a26f1",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-with-no-audience": "0c27529c43",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-approval-checklist": "cddc758aed",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026": "d8f44c1343",
+    "affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai": "b59843e5e8",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples": "02e01dbdfc",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2025": "e19f599ad6",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing": "39f49f7475",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies": "2f65a24c54"
+   },
+   "posts": "c2b6fec568"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (links it already or is full 1); best relevance 0.34",
+  "anchors_sig": "52ce58edfe"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "https://affiliatemarketingforsuccess.com/ai/chat-gpt-vs-gemini/",
+  "target": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"cost savings\" → https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "36e506d0f2",
+  "anchor": "cost savings",
+  "how": "pair",
+  "post_id": 207939227,
+  "backup": "backups/affiliatemarketingforsuccess.com/207939227-2026-12-11-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-11T03:34:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.17",
+  "anchors_sig": "bf652efa4b",
+  "related_verdict": {
+   "best": 0.17,
+   "near": {
+    "affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog": "f463a85085",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools": "9b298d1bab",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide": "38347aba06",
+    "affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing": "8a4fd3de09",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program": "889b224b96",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing": "852f9228ae",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer": "785dea4b03",
+    "affiliatemarketingforsuccess.com/how-to-start/10-simple-steps-to-build-your-website-a-beginners-guide": "97089adcd6",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing": "81c074bfa9",
+    "affiliatemarketingforsuccess.com/tools/affiliate-link-generator": "40bd3a120e"
+   },
+   "posts": "c2b6fec568"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/editorial-policy/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.20; the target has no title",
+  "anchors_sig": "58b0c0ad7b",
+  "related_verdict": {
+   "best": 0.2,
+   "near": {
+    "affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-approval-checklist": "cddc758aed",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025": "89bf380c81",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing": "39f49f7475",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples": "02e01dbdfc",
+    "affiliatemarketingforsuccess.com/ai/originality-ai-review": "0c7d9df292",
+    "affiliatemarketingforsuccess.com/ai/write-with-perplexity": "bb5d7c7ef9",
+    "affiliatemarketingforsuccess.com/review/blogify-ai-review": "c6f49aca53",
+    "affiliatemarketingforsuccess.com/review/frase": "8b46e59d2f",
+    "affiliatemarketingforsuccess.com/ai/content-strategy": "a92c74ce11",
+    "affiliatemarketingforsuccess.com/ai/claude-2-alternatives": "deec9babc6"
+   },
+   "posts": "c2b6fec568"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 25 post(s) at relevance 0.30+ (no top-level paragraph to follow 21, links it already or is full 3, held 1); best relevance 0.74",
+  "anchors_sig": "e855728365"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "7dcec30dae",
+  "related_verdict": {
+   "best": 0.28,
+   "near": {
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide": "38347aba06",
+    "affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies": "41d13a41f9",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-networks": "2182cda6e9",
+    "affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog": "f463a85085",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing": "81c074bfa9",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/common-affiliate-program-gaps": "ccce38874a",
+    "affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact": "38fe436aca",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program": "889b224b96",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai": "9bb56faad6",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches": "fb90bf50dd"
+   },
+   "posts": "c2b6fec568"
+  }
  }
 ]

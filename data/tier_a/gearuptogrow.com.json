@@ -1,60 +1,46 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "picked": [],
  "skipped": [
   {
-   "url": "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
-   "reason": "summary: the page already opens with an answer"
+   "url": "https://gearuptogrow.com/personal-development/energy-boost/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
-   "reason": "summary: the page already opens with an answer"
+   "url": "https://gearuptogrow.com/personal-development/goal-setting/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptogrow.com/habits/",
-   "reason": "summary: the page already opens with an answer"
+   "url": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptogrow.com/tools/",
-   "reason": "summary: the title asks no question"
+   "url": "https://gearuptogrow.com/personal-development/self-discipline/",
+   "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptogrow.com/focus-habit-reset/",
-   "reason": "summary: no sentence of the page's own prose answers the title"
+   "url": "https://gearuptogrow.com/personal-development/success-habits/",
+   "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
-   "reason": "summary: the page already opens with an answer"
+   "url": "https://gearuptogrow.com/productivity/stop-multitasking/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptogrow.com/productivity/ai-cognitive-offloading/",
-   "reason": "summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/health/focus-supplements/",
-   "reason": "summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/learning-development/chunking-method/",
-   "reason": "summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
-   "reason": "summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
-   "reason": "summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/stress-relief/",
-   "reason": "summary: the page already opens with an answer"
+   "url": "https://gearuptogrow.com/productivity/time-management/",
+   "reason": "summary: the title asks no question (not read)"
   }
  ],
  "owner": [],
- "candidates": 19,
- "ymyl_pages": 2,
- "counts": {
-  "tier_a_quick_answer_tried": 2
+ "candidates": 7,
+ "ymyl_pages": 0,
+ "counts": {},
+ "timing": {
+  "select": 0.0,
+  "reads": 5.6,
+  "plan": 0.1,
+  "writes": 0.0,
+  "posts_read": 4,
+  "seconds": 11.9
  }
 }

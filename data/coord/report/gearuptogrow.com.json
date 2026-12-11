@@ -1,6 +1,6 @@
 {
  "domain": "gearuptogrow.com",
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -34,27 +34,63 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-10)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-11)"
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 109,
   "inspected_by_both_7d": 30,
-  "posts_edited_by_both": 8,
+  "posts_edited_by_both": 9,
   "posts_edited_by_both_3d": 3,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 109,
     "inspected_by_both_7d": 30,
-    "posts_edited_by_both": 8,
-    "posts_edited_by_both_3d": 3
+    "posts_edited_by_both": 9,
+    "posts_edited_by_both_3d": 3,
+    "direction": {
+     "submitted_by_both": {
+      "we_duplicated_them": 13,
+      "they_duplicated_us": 87,
+      "same_day": 9
+     },
+     "inspected_by_both_7d": {
+      "we_duplicated_them": 0,
+      "they_duplicated_us": 0,
+      "same_day": 30
+     },
+     "posts_edited_by_both_3d": {
+      "we_duplicated_them": 2,
+      "they_duplicated_us": 1,
+      "same_day": 0
+     }
+    }
+   }
+  },
+  "direction": {
+   "submitted_by_both": {
+    "we_duplicated_them": 13,
+    "they_duplicated_us": 87,
+    "same_day": 9
+   },
+   "inspected_by_both_7d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 30
+   },
+   "posts_edited_by_both_3d": {
+    "we_duplicated_them": 2,
+    "they_duplicated_us": 1,
+    "same_day": 0
    }
   }
  },
  "inspect_today": {
-  "left": 1950,
-  "used": {},
+  "left": 1937,
+  "used": {
+   "douphealth/aeo-optimization": 13
+  },
   "unknown": [
    "douphealth/index-engine"
   ]

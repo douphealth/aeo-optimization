@@ -1,14 +1,14 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 377 articles
+- AEO page score: 87/100 over 130 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 384 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 15
+- Crawlers: 134 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 16
 - Google index: 48/474 sitemap URLs indexed (10%) · 261 crawled-not-indexed · 118 discovered · 45 unknown (inspected 2026-12-04)
 - Search Console 2026-11-07..2026-12-04: 1 clicks · 501 impressions · position 54.0 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,8 +17,9 @@ _Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 158 | Stop bulk date changes: 133 of 364 posts (37%) on mysticaldigits.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
+| 158 | Stop bulk date changes: 54 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
 | 286 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/astrology-and-life-purpose (noindex) | crawler monitor | owner | open | 2026-12-08 |  |
+| 322 | restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/ | crawler monitor | owner | open | 2026-12-11 |  |
 | 49 | shorten the title on 116 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 224 | shorten the meta description on 7 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/ | publish-to-index | agent | open | 2026-12-03 |  |
 | 315 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
@@ -97,6 +98,8 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
 
 ## Crawler change history
 
+- 2026-12-11 · 1 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · Googlebot · 710,000 → 190,000 bytes
 - 2026-12-10 · 40 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/astrology-and-life-purpose ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/astrology-and-numerology-compatibility ·  · dropped from the sitemap
@@ -155,9 +158,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 20 pages after co
   - REGRESSION https://mysticaldigits.com/numerology-and-personal-empowerment ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/numerology-artificial-creativity ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/numerology-life-balance ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/numerology-name-numbers-reading-calculator ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/personal-year-numbers-and-relationship-planning ·  · dropped from the sitemap
-_… 33 older lines in data/sections/mysticaldigits.com/_
+_… 35 older lines in data/sections/mysticaldigits.com/_
 
 ## Changelog
 
@@ -263,6 +264,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -280,7 +282,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-10_
+_Week to 2026-12-11_
 
 ## Docs answerability
 

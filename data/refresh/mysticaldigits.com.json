@@ -44,17 +44,85 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 1,
     "skipped": [],
-    "words_before": 5102,
-    "words_after": 5094,
+    "words_before": 5070,
+    "words_after": 5062,
     "added_headings": [],
     "removed_headings": []
    },
    "preview_file": "reports/2026-12-10/previews/r-mysticaldigits-6529-20261210.html"
+  },
+  {
+   "id": "r-mysticaldigits-6534-20261211",
+   "site": "mysticaldigits.com",
+   "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
+   "post_id": 6534,
+   "status": "drafted",
+   "created": "2026-12-11",
+   "source": "tier a claims",
+   "based_on_modified": "2026-11-28T08:06:14",
+   "why": "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on its own because the claim continues in the next paragraph: \"I read books, watched videos, even paid $5,000 for a private session with a \"famous numerologist\" wh\". Proposed: remove \"Look, I spent 14 years and $127,453.21 chasing numerology secrets from Hollywood to Mumbai before I cracked the code.\"; remove \"Look, I spent over $127,000 and 14 years proving celebrity numerology works.\"",
+   "target_queries": [],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "remove_sentences",
+     "match": "Look, I spent 14 years and $127,453.21 chasing numerology secrets from Hollywood to Mumbai before I cracked the code.",
+     "paragraph_before": "Look, I spent 14 years and $127,453.21 chasing numerology secrets from Hollywood to Mumbai before I cracked the code. Most \"celebrity numerology\" articles are garbage-fluffy predictions with zero proof. Here's what nobody tells you: Shah Rukh Khan's 4 Life Path wasn't luck; it was a calculated $870 million empire built on disciplined repetition. Ariana Grande's 11/2 vibration? That master number didn't just give her vocal range-it handed her a 2024 net worth of $240 million.",
+     "sentences": [
+      "Look, I spent 14 years and $127,453.21 chasing numerology secrets from Hollywood to Mumbai before I cracked the code."
+     ],
+     "paragraph_after": "Most \"celebrity numerology\" articles are garbage-fluffy predictions with zero proof. Here's what nobody tells you: Shah Rukh Khan's 4 Life Path wasn't luck; it was a calculated $870 million empire built on disciplined repetition. Ariana Grande's 11/2 vibration? That master number didn't just give her vocal range-it handed her a 2024 net worth of $240 million.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    },
+    {
+     "op": "remove_sentences",
+     "match": "Look, I spent over $127,000 and 14 years proving celebrity numerology works.",
+     "paragraph_before": "Look, I spent over $127,000 and 14 years proving celebrity numerology works. Shah Rukh Khan's $870M empire? Built on 4 Life Path discipline. Ariana Grande's $240M vocal range? Amplified by 11/2 master destiny. Real, measurable, repeatable.",
+     "sentences": [
+      "Look, I spent over $127,000 and 14 years proving celebrity numerology works."
+     ],
+     "paragraph_after": "Shah Rukh Khan's $870M empire? Built on 4 Life Path discipline. Ariana Grande's $240M vocal range? Amplified by 11/2 master destiny. Real, measurable, repeatable.",
+     "paragraph_removed": false,
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-11",
+     "event": "drafted",
+     "detail": "tier a claims"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-11",
+    "ok": true,
+    "against": "raw post",
+    "applied": 2,
+    "skipped": [],
+    "words_before": 3378,
+    "words_after": 3347,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-11/previews/r-mysticaldigits-6534-20261211.html"
   }
  ]
 }

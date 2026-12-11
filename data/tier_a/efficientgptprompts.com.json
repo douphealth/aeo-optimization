@@ -1,14 +1,92 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "picked": [],
  "skipped": [
   {
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
-   "reason": "no AEO helper and today's date-moving saves are used up (non_substantive_daily_cap)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-prompt-templates-for-consultants-2026-guide/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/war-and-conflict-storylines/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/jungle-adventure-writing-ideas/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-workflow-prompts-for-marketers-2026-guide/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/utopian-worlds-and-ideal-societies/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/cozy-mystery-story-prompts/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://efficientgptprompts.com/about/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/monster-and-creature-horror-prompts/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/mythology-and-legends/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/animal-adventure-story-prompts/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/heros-journey-story-prompts-for-kids/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
  "candidates": 80,
  "ymyl_pages": 6,
- "counts": {}
+ "counts": {
+  "tier_a_quick_answer_tried": 1
+ },
+ "timing": {
+  "select": 0.0,
+  "reads": 21.8,
+  "plan": 0.2,
+  "writes": 0.0,
+  "posts_read": 15,
+  "seconds": 42.0
+ }
 }

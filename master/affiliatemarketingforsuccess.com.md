@@ -1,10 +1,10 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-10 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 92 articles
+- AEO page score: 87/100 over 92 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 93 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -252,6 +252,7 @@ Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, http
 
 ## Reddit log
 
+- 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
 - 2026-12-08 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -269,7 +270,7 @@ Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, http
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-10_
+_Week to 2026-12-11_
 
 ## Docs answerability
 

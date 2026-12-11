@@ -1,3 +1,5 @@
+- 2026-12-11 · 1 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · Googlebot · 710,000 → 190,000 bytes
 - 2026-12-10 · 40 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/astrology-and-life-purpose ·  · dropped from the sitemap
   - REGRESSION https://mysticaldigits.com/astrology-and-numerology-compatibility ·  · dropped from the sitemap

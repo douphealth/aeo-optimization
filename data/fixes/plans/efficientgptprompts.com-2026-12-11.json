@@ -1,0 +1,80 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://efficientgptprompts.com/teen-detective-story-ideas/",
+   "target": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/ | https://efficientgptprompts.com/film-noir-style-stories/ | any published post on efficientgptprompts.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://efficientgptprompts.com/teen-detective-story-ideas/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/efficientgptprompts.com/<post id>-2026-12-11-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
+   "target": "any published post on efficientgptprompts.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/efficientgptprompts.com/<post id>-2026-12-11-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://efficientgptprompts.com/underwater-horror-story-ideas/",
+   "target": "any published post on efficientgptprompts.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/efficientgptprompts.com/<post id>-2026-12-11-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://efficientgptprompts.com/space-opera-drama-prompts/",
+   "target": "any published post on efficientgptprompts.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/efficientgptprompts.com/<post id>-2026-12-11-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://efficientgptprompts.com/the-significance-of-historical-events/",
+   "target": "https://efficientgptprompts.com/historical-events-report-prompts/ | https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/ | any published post on efficientgptprompts.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://efficientgptprompts.com/the-significance-of-historical-events/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/efficientgptprompts.com/<post id>-2026-12-11-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 5,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

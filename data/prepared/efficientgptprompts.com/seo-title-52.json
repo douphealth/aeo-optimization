@@ -1,0 +1,153 @@
+{
+ "updated": "2026-12-11",
+ "row": 52,
+ "proposals": [
+  {
+   "url": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
+   "current": "AI Workflow Prompts for Teams: 40 Automation and Remote Work Prompts",
+   "title": "AI Workflow Prompts for Teams",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
+    "decision": "set",
+    "note": "{\"title\": \"AI Workflow Prompts for Teams\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/ \"title=AI Workflow Prompts for Teams\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/outreach-email-prompt/",
+   "current": "Outreach Email Prompt Template for Specific, Useful Cold Emails | EfficientGPTPrompts",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false
+  },
+  {
+   "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
+   "current": "Offer Positioning Prompt: B2B Messaging Workflow | EfficientGPTPrompts",
+   "title": "Offer Positioning Prompt: B2B Messaging Workflow",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/offer-positioning-prompt/",
+    "decision": "set",
+    "note": "{\"title\": \"Offer Positioning Prompt: B2B Messaging Workflow\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/offer-positioning-prompt/ \"title=Offer Positioning Prompt: B2B Messaging Workflow\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
+   "current": "Lead Magnet Prompt: Useful Business Asset Workflow | EfficientGPTPrompts",
+   "title": "Lead Magnet Prompt: Useful Business Asset Workflow",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/lead-magnet-prompt/",
+    "decision": "set",
+    "note": "{\"title\": \"Lead Magnet Prompt: Useful Business Asset Workflow\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lead-magnet-prompt/ \"title=Lead Magnet Prompt: Useful Business Asset Workflow\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
+   "current": "Landing Page Copy Prompt: Offer-to-Conversion Workflow | EfficientGPTPrompts",
+   "title": "Landing Page Copy Prompt: Offer-to-Conversion Workflow",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/landing-page-copy-prompt/",
+    "decision": "set",
+    "note": "{\"title\": \"Landing Page Copy Prompt: Offer-to-Conversion Workflow\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/landing-page-copy-prompt/ \"title=Landing Page Copy Prompt: Offer-to-Conversion Workflow\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+   "current": "Healing and Love: Overcoming Personal Traumas | EfficientGPTPrompts",
+   "title": "Healing and Love: Overcoming Personal Traumas",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+    "decision": "set",
+    "note": "{\"title\": \"Healing and Love: Overcoming Personal Traumas\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/ \"title=Healing and Love: Overcoming Personal Traumas\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
+   "current": "Epic Fantasy: Quests, Magic, and Ancient Prophecies | EfficientGPTPrompts",
+   "title": "Epic Fantasy: Quests, Magic, and Ancient Prophecies",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
+    "decision": "set",
+    "note": "{\"title\": \"Epic Fantasy: Quests, Magic, and Ancient Prophecies\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/ \"title=Epic Fantasy: Quests, Magic, and Ancient Prophecies\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
+   "current": "Claude Contract Review Prompt: Internal Issue-Spotting Workflow | EfficientGPTPrompts",
+   "title": "Claude Contract Review Prompt",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
+    "decision": "set",
+    "note": "{\"title\": \"Claude Contract Review Prompt\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/ \"title=Claude Contract Review Prompt\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/",
+   "current": "Creative Writing Prompts & AI Prompt Library | EfficientGPTPrompts",
+   "title": "Creative Writing Prompts & AI Prompt Library",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/",
+    "decision": "set",
+    "note": "{\"title\": \"Creative Writing Prompts & AI Prompt Library\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/ \"title=Creative Writing Prompts & AI Prompt Library\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+   "current": "Twist of Fate: Unexpected Plot Twist Prompts | EfficientGPTPrompts",
+   "title": "Twist of Fate: Unexpected Plot Twist Prompts",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+    "decision": "set",
+    "note": "{\"title\": \"Twist of Fate: Unexpected Plot Twist Prompts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/ \"title=Twist of Fate: Unexpected Plot Twist Prompts\""
+  },
+  {
+   "url": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
+   "current": "Love and Sacrifice: Heart-Wrenching Decisions | EfficientGPTPrompts",
+   "title": "Love and Sacrifice: Heart-Wrenching Decisions",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
+    "decision": "set",
+    "note": "{\"title\": \"Love and Sacrifice: Heart-Wrenching Decisions\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/ \"title=Love and Sacrifice: Heart-Wrenching Decisions\""
+  }
+ ]
+}

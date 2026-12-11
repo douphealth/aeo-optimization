@@ -1,22 +1,22 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
- "candidates": 0,
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
+ "candidates": 1,
  "stats": {
-  "seo_title_too_few_impressions": 1,
-  "about_site_or_utility": 3,
-  "pages": 0,
+  "seo_title_candidates": 1,
+  "about_site_or_utility": 2,
+  "pages": 1,
   "suffix": "",
   "site_clicks": 0,
-  "site_expected": 13.9,
-  "ratio": 0.59,
+  "site_expected": 14.1,
+  "ratio": 0.586,
   "ctr_suppressed": true
  },
- "waiting": "the AEO helper with seo_meta and keep_modified and Yoast or Rank Math are needed (never a date move for a title)"
+ "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none) (never a date move for a title)"
 }

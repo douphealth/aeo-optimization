@@ -46,5 +46,13 @@
   "summary": "og:image proposed for 0 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-229.json",
   "closed": false
+ },
+ "52": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-11",
+  "status": "done",
+  "summary": "10 of 11 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json",
+  "closed": false
  }
 }

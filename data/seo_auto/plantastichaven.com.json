@@ -1,0 +1,65 @@
+{
+ "day": "2026-12-11",
+ "kinds": [
+  "seo_title",
+  "seo_description"
+ ],
+ "picked": [],
+ "skipped": [
+  {
+   "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/spider-cactus-plant/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/maranta-vs-calathea/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/crochet-house-plants-patterns/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-propagation-guide/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/shop/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/transplanting-spider-plants/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  },
+  {
+   "url": "https://plantastichaven.com/orange-spider-plant/",
+   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+  }
+ ],
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
+ "candidates": 9,
+ "stats": {
+  "seo_title_candidates": 6,
+  "seo_description_candidates": 3,
+  "seo_description_not_seen_by_google": 1,
+  "about_site_or_utility": 6,
+  "pages": 9,
+  "suffix": "",
+  "site_clicks": 8,
+  "site_expected": 193.9,
+  "ratio": 0.131,
+  "ctr_suppressed": false
+ },
+ "counts": {
+  "candidates": 9,
+  "written": 0,
+  "live": 0
+ }
+}

@@ -37,6 +37,74 @@
     }
    ],
    "updated": "2026-12-10"
+  },
+  {
+   "issue": 24,
+   "date": "2026-12-11",
+   "title": "AEO drafts 2026-12-11",
+   "items": [
+    {
+     "n": 1,
+     "id": "r-affiliatemarketingforsuc-33404-20261210",
+     "site": "affiliatemarketingforsuccess.com",
+     "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
+     "hash": "0a6ead0c0d62",
+     "source": "tier a claims",
+     "listed": "2026-12-11",
+     "state": "open"
+    },
+    {
+     "n": 2,
+     "id": "r-affiliatemarketingforsuc-853-20261210",
+     "site": "affiliatemarketingforsuccess.com",
+     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
+     "hash": "64d7bf7503ac",
+     "source": "tier a claims",
+     "listed": "2026-12-11",
+     "state": "open"
+    },
+    {
+     "n": 3,
+     "id": "r-mysticaldigits-6529-20261210",
+     "site": "mysticaldigits.com",
+     "url": "https://mysticaldigits.com/the-numerology-of-nature-how-can-we-connect-with-the-energy-of-numbers/",
+     "hash": "71048373d38b",
+     "source": "tier a claims",
+     "listed": "2026-12-11",
+     "state": "open"
+    },
+    {
+     "n": 4,
+     "id": "r-mysticaldigits-6534-20261211",
+     "site": "mysticaldigits.com",
+     "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
+     "hash": "1dd01f5ba1ce",
+     "source": "tier a claims",
+     "listed": "2026-12-11",
+     "state": "open"
+    },
+    {
+     "n": 5,
+     "id": "r-plantastichaven-3335-20261211",
+     "site": "plantastichaven.com",
+     "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
+     "hash": "09e3ab8c8a95",
+     "source": "tier a summary",
+     "listed": "2026-12-11",
+     "state": "open"
+    },
+    {
+     "n": 6,
+     "id": "r-plantastichaven-8390-20261211",
+     "site": "plantastichaven.com",
+     "url": "https://plantastichaven.com/blue-house-plants/",
+     "hash": "640eb9aa4e53",
+     "source": "tier a summary",
+     "listed": "2026-12-11",
+     "state": "open"
+    }
+   ],
+   "updated": "2026-12-11"
   }
  ]
 }

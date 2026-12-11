@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10",
+ "date": "2026-12-11",
  "share": 0.101,
  "blockers": [],
  "clusters": [
@@ -13,12 +13,12 @@
     "ai_referrals": 0,
     "indexed": false,
     "internal_inlinks": 4,
-    "words": 4155,
-    "published": "2024-03-31",
+    "words": 3909,
+    "published": "",
     "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
     "windows": {
-     "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-11..2026-12-07",
+     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-12..2026-12-08",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (387055444)",
@@ -40,13 +40,13 @@
       "ga4_visits_90d": 12,
       "ai_referrals": 0,
       "indexed": false,
-      "internal_inlinks": 2,
-      "words": 4510,
-      "published": "2024-04-18",
+      "internal_inlinks": 1,
+      "words": 4305,
+      "published": "",
       "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
       "windows": {
-       "google": "2025-08-04..2026-12-07 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-11..2026-12-07",
+       "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-12..2026-12-08",
        "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
        "ga4": "2026-09-09..2026-12-07 (387055444)",
@@ -56,20 +56,20 @@
       "backlinks": "0 (Bing inbound links, 2026-12-09)"
      },
      "similarity": {
-      "cosine": 0.627,
-      "prose": 0.638,
+      "cosine": 0.628,
+      "prose": 0.639,
       "title": 0.57,
       "queries": null
      },
      "query_share": null,
-     "why": "not thin (4510 words): at most 600 words move, under 70% of it"
+     "why": "not thin (4305 words): at most 600 words move, under 70% of it"
     }
    ]
   }
  ],
  "merges": [],
  "skipped": {
-  "not thin (4510 words): at most 600 words move, under 70% of it": 1
+  "not thin (4305 words): at most 600 words move, under 70% of it": 1
  },
  "engine_edits": {
   "not_read": [

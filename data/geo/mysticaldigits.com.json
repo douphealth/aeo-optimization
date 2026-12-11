@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-10",
-   "end": "2026-12-07",
+   "start": "2026-11-11",
+   "end": "2026-12-08",
    "age_days": 3,
    "queries": 233,
    "pages": 53,
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-06",
    "end": "2026-12-03",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 68,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-05",
-   "end": "2026-12-09",
+   "start": "2026-11-06",
+   "end": "2026-12-10",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 384,
-   "important": 27,
-   "checked_oldest": "2026-12-09",
-   "checked_newest": "2026-12-10",
-   "age_days": 1,
-   "v2_rows": 384,
+   "pages": 134,
+   "important": 25,
+   "checked_oldest": "2026-12-11",
+   "checked_newest": "2026-12-11",
+   "age_days": 0,
+   "v2_rows": 134,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
-   "updated": "2026-12-03",
-   "age_days": 7,
+   "updated": "2026-12-10",
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 9,
+   "age_days": 10,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-10"
+   "updated": "2026-12-11"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-05",
-   "end": "2026-12-09"
+   "start": "2026-11-06",
+   "end": "2026-12-10"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 4,
@@ -293,7 +293,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 1,
+    "seen": 0,
     "not_seen": [
      {
       "q": "what cultures have a zodiac",
@@ -317,15 +317,15 @@
       "seen": false
      },
      {
-      "q": "which zodiac signs determined based of different cultures are more close to science",
-      "intent": "what",
+      "q": "how to understand zodiac signs",
+      "intent": "how",
       "impressions": 2,
-      "position": 2.0,
+      "position": 15.0,
       "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 14,
+    "not_seen_total": 6,
+    "not_seen_impressions": 16,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -354,22 +354,8 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 22,
+    "seen": 24,
     "not_seen": [
-     {
-      "q": "how to find destiny number",
-      "intent": "how",
-      "impressions": 4,
-      "position": 82.2,
-      "seen": false
-     },
-     {
-      "q": "how to find your destiny number",
-      "intent": "how",
-      "impressions": 4,
-      "position": 81.2,
-      "seen": false
-     },
      {
       "q": "fate number calculator",
       "intent": "tool",
@@ -385,8 +371,8 @@
       "seen": false
      }
     ],
-    "not_seen_total": 4,
-    "not_seen_impressions": 11,
+    "not_seen_total": 2,
+    "not_seen_impressions": 3,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -581,8 +567,8 @@
     "id": "q5",
     "q": "What number is many",
     "monitor": "buyer",
-    "page": "https://mysticaldigits.com/blog-articles/",
-    "lead": "no"
+    "page": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+    "lead": "yes"
    },
    {
     "id": "q6",
@@ -595,7 +581,7 @@
     "id": "q7",
     "q": "What's my destiny number",
     "monitor": "buyer",
-    "page": "https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/",
+    "page": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
     "lead": "yes"
    },
    {
@@ -610,21 +596,21 @@
     "q": "How have people used zodiac signs in different cultures",
     "monitor": "buyer",
     "page": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "lead": "yes"
+    "lead": "partly"
    },
    {
     "id": "q10",
     "q": "What does it mean if 7 is your number",
     "monitor": "buyer",
-    "page": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+    "page": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
     "lead": "yes"
    },
    {
     "id": "q11",
     "q": "How to understand zodiac signs",
     "monitor": "buyer",
-    "page": "https://mysticaldigits.com/what-zodiac-sign-has-the-best-attitude/",
-    "lead": "partly"
+    "page": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+    "lead": "yes"
    },
    {
     "id": "q12",
@@ -638,14 +624,14 @@
     "q": "What do 911 mean",
     "monitor": "buyer",
     "page": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "lead": "partly"
+    "lead": "yes"
    },
    {
     "id": "q14",
     "q": "What does it mean if i keep seeing 911",
     "monitor": "buyer",
     "page": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "lead": "partly"
+    "lead": "no"
    },
    {
     "id": "q15",
@@ -679,38 +665,25 @@
  },
  "entity_consistency": {
   "status": "measured",
-  "updated": "2026-12-03",
-  "age_days": 7,
-  "surfaces": 2,
-  "conflicts": 1,
-  "by_owner": {
-   "Eng": 1
-  },
-  "items": [
-   {
-    "surface": "homepage schema",
-    "field": "name",
-    "theirs": "MysticalDigits.com",
-    "canonical": "Mystical Digits",
-    "owner": "Eng",
-    "url": "https://mysticaldigits.com/"
-   }
-  ],
+  "updated": "2026-12-10",
+  "age_days": 1,
+  "surfaces": 1,
+  "conflicts": 0,
+  "by_owner": {},
+  "items": [],
   "items_more": 0,
-  "variants": {
-   "MysticalDigits": 1
-  },
-  "variant_uses": 1,
+  "variants": {},
+  "variant_uses": 0,
   "canonical_description": false,
   "unchecked": 0,
-  "note": "no canonical description in sites.yaml; homepage says \"Free numerology calculators, Life Path and angel number guides, and compatibility readings. Transparent methods, private in-browser tools, honest"
+  "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 26,
+  "checked": 24,
   "listed": 4,
   "unknown_rows": 0,
-  "known": 26,
+  "known": 24,
   "listed_known": 4,
   "first_hand_unknown": 0,
   "no_byline": 0,
@@ -776,11 +749,11 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 26,
+  "checked": 24,
   "lead": {
-   "yes": 20,
-   "partly": 6,
-   "no": 0,
+   "yes": 21,
+   "partly": 2,
+   "no": 1,
    "unknown": 0
   },
   "lead_measured": {
@@ -788,53 +761,12 @@
    "partly": 0,
    "no": 0
   },
-  "faq_weak_pages": 1,
+  "faq_weak_pages": 0,
   "lead_issues": {
    "internal_note": 0,
-   "box_first": 2
+   "box_first": 0
   },
   "pages": [
-   {
-    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "question": "Astrology Across Cultures: The 2026 Guide to Zodiac Signs | Mystical Digits",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 2/7 terms of \"Astrology Across Cultures: The 2026 Guide to Zodiac Signs | Mystical Digits\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 8,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-    "question": "apartment number numerology",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 5,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
-    "question": "Lottery Numbers Numerology: 2026 Guide to Winning Digits",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "opens with filler (\"Are you tired of relying solely…\")",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 5,
-    "faq_weak": [
-     "Is Numerology the Only Method for Choosing Lottery Numbers?"
-    ],
-    "faq_weak_total": 1,
-    "draft": false
-   },
    {
     "url": "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
     "question": "Personality Number 33/6 Numerology: Master Healer Traits | Mystical Digits",
@@ -849,27 +781,14 @@
     "draft": false
    },
    {
-    "url": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
-    "question": "111 angel number meaning love",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 4,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
     "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
     "question": "what does 9 and 11 mean",
     "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
+    "lead": "no",
+    "why": "first 70 words cover 0/1 terms of \"what does 9 and 11 mean\"",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 0,
+    "faq_pairs": 4,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -892,24 +811,24 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 27,
-  "ok": 27,
+  "checked": 25,
+  "ok": 25,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-10",
+  "crawled": "2026-12-11",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-12",
-   "end": "2026-12-09"
+   "start": "2026-11-13",
+   "end": "2026-12-10"
   },
   "prior": {
-   "start": "2026-10-15",
-   "end": "2026-11-11"
+   "start": "2026-10-16",
+   "end": "2026-11-12"
   },
   "sessions": 2,
   "prior_sessions": 9,
@@ -947,8 +866,8 @@
    }
   ],
   "eligible": {
-   "checked": 27,
-   "eligible": 14
+   "checked": 25,
+   "eligible": 17
   },
   "bing_ai": {
    "status": "missing",
@@ -959,8 +878,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
-  "updated": "2026-12-10"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
+  "updated": "2026-12-11"
  },
  "actions": [
   {
@@ -1012,22 +931,6 @@
    "rank": 3
   },
   {
-   "key": "geo:answer_extraction:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
-   "kind": "answer_extraction",
-   "action": "start /angel-number-111-meaning-in-love-twin-flames-career/ with its answer; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 19 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 19,
-   "est": "est. 19 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 4
-  },
-  {
    "key": "geo:original_evidence:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
    "kind": "original_evidence",
    "action": "on /angel-number-111-meaning-in-love-twin-flames-career/, add what you tested, measured or photographed yourself",
@@ -1041,23 +944,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
-  },
-  {
-   "key": "geo:answer_extraction:mysticaldigits.com/house-numerology-calculator-guide",
-   "kind": "answer_extraction",
-   "action": "start /house-numerology-calculator-guide/ with its answer; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 13 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 13,
-   "est": "est. 13 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
+   "rank": 4
   },
   {
    "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
@@ -1073,23 +960,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:answer_extraction:mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology",
-   "kind": "answer_extraction",
-   "action": "make 1 visible FAQ answer start with the answer on /how-to-pick-lottery-numbers-using-numerology/",
-   "page": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
-   "owner": "agent",
-   "effort": "S",
-   "evidence": "lead: partly (opens with filler (\"Are you tired of relying solely…\")); 1 of 5 FAQ answers do not answer first; 5 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 5,
-   "est": "est. 5 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
+   "rank": 5
   },
   {
    "key": "geo:ai_index:mysticaldigits.com/the-role-of-birthdays-in-relationships",
@@ -1098,32 +969,16 @@
    "page": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-12..2026-12-09: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "evidence": "GA4 2026-11-13..2026-12-10: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
    "confidence": "medium",
    "status": "new",
    "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:entity:set name on homepage schema to \"mystical digits\" (now \"mysti",
-   "kind": "entity",
-   "action": "set name on homepage schema to \"Mystical Digits\" (now \"MysticalDigits.com\")",
-   "page": null,
-   "owner": "Eng",
-   "effort": "S",
-   "evidence": "entity audit 2026-12-03: homepage schema · name",
-   "metric": null,
-   "value": null,
-   "est": "unvalued: the data cannot tie this fix to clicks or citations",
-   "confidence": null,
-   "status": "tracked",
-   "existing_action": 55,
-   "rank": 10
+   "rank": 6
   }
  ],
- "actions_total": 10,
- "actions_new": 9
+ "actions_total": 6,
+ "actions_new": 6
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "urls": {
   "affiliatemarketingforsuccess.com/affiliate-growth-checklist": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
@@ -125,6 +125,16 @@
    "url": "https://affiliatemarketingforsuccess.com/tools/script-timer-tool/",
    "left": "2026-12-08",
    "stale_since": "2026-12-08"
+  },
+  "affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review": {
+   "url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
+   "left": "2026-12-11",
+   "stale_since": ""
+  },
+  "affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai": {
+   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
+   "left": "2026-12-11",
+   "stale_since": ""
   }
  }
 }

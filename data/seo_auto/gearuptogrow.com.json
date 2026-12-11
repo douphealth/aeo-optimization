@@ -1,20 +1,20 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
  "candidates": 0,
  "stats": {
   "about_site_or_utility": 4,
   "pages": 0,
   "suffix": "",
   "site_clicks": 0,
-  "site_expected": 24.1,
-  "ratio": 0.454,
+  "site_expected": 23.9,
+  "ratio": 0.455,
   "ctr_suppressed": true
  },
  "counts": {

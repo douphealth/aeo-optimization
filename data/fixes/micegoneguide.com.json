@@ -471,8 +471,8 @@
   "url": "https://micegoneguide.com/mouse-traps-baits/",
   "target": "https://micegoneguide.com/natural-mouse-repellents/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps\" → https://micegoneguide.com/natural-mouse-repellents/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps\" → https://micegoneguide.com/natural-mouse-repellents/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "6a09d94a81",
   "anchor": "Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps",
   "how": "related",
@@ -480,15 +480,17 @@
   "backup": "backups/micegoneguide.com/3159-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:43:45Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
   "url": "https://micegoneguide.com/mouse-cleanup-safety/",
   "target": "https://micegoneguide.com/safely-remove-mice/",
   "fix": "internal_links",
-  "result": "saved",
-  "detail": "\"Related: How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse\" → https://micegoneguide.com/safely-remove-mice/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch",
+  "result": "live",
+  "detail": "\"Related: How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse\" → https://micegoneguide.com/safely-remove-mice/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; confirmed on a cache-bypassing fetch on 2026-12-11",
   "anchors_sig": "b08a87b14b",
   "anchor": "How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse",
   "how": "related",
@@ -496,7 +498,9 @@
   "backup": "backups/micegoneguide.com/3157-2026-12-10-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-10T03:43:48Z",
-  "live_status": 200
+  "live_status": 200,
+  "rechecked": "2026-12-11",
+  "rechecks": 1
  },
  {
   "date": "2026-12-10",
@@ -524,5 +528,39 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.12",
   "anchors_sig": "de16062f13"
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://micegoneguide.com/diseases-from-mice/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.16",
+  "anchors_sig": "09cf6f3a19",
+  "related_verdict": {
+   "best": 0.16,
+   "near": {
+    "micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation": "2fc94788d1",
+    "micegoneguide.com/mice-allergy-risks": "d91083ec83",
+    "micegoneguide.com/snap-traps-for-mice": "14ff166012",
+    "micegoneguide.com/how-to-get-rid-of-mice-in-garage": "b4673c39ad",
+    "micegoneguide.com/mouse-traps-baits": "bec06ff1fc",
+    "micegoneguide.com/best-bait-for-mouse-traps": "70a8ab5702",
+    "micegoneguide.com/mouse-removal": "7bb4381ecf",
+    "micegoneguide.com/how-to-get-rid-of-mice-in-car": "92fe47466e",
+    "micegoneguide.com/mouse-cleanup-safety": "48c8249e07",
+    "micegoneguide.com/rats-vs-mice-whats-the-difference": "934cab6bf3"
+   },
+   "posts": "40563f137d"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "url": "",
+  "target": "https://micegoneguide.com/mice-allergy-risks/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); /the-hidden-health-risks-of-a-mouse-infestation/: already links to it or has 3 engine links; Related line: 1 post(s) at relevance 0.30+ (links it already or is full 1); best relevance 0.40",
+  "anchors_sig": "f628250fad"
  }
 ]

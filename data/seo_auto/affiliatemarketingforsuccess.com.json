@@ -1,17 +1,17 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
  "candidates": 0,
  "stats": {
   "about_site_or_utility": 10,
-  "seo_description_too_few_impressions": 6,
-  "seo_title_too_few_impressions": 1,
+  "seo_description_not_seen_by_google": 6,
+  "seo_title_not_seen_by_google": 1,
   "pages": 0,
   "suffix": "",
   "site_clicks": 0,

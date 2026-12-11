@@ -1,14 +1,6 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "links": [
-  {
-   "source": "https://efficientgptprompts.com/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
   {
    "source": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
    "href": "/checkout/",

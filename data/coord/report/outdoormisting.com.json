@@ -1,6 +1,6 @@
 {
  "domain": "outdoormisting.com",
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -34,7 +34,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)) (autopilot.json of 2026-12-10)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)) (autopilot.json of 2026-12-11)"
   }
  },
  "overlaps": {
@@ -48,13 +48,49 @@
     "submitted_by_both": 21,
     "inspected_by_both_7d": 0,
     "posts_edited_by_both": 0,
-    "posts_edited_by_both_3d": 0
+    "posts_edited_by_both_3d": 0,
+    "direction": {
+     "submitted_by_both": {
+      "we_duplicated_them": 21,
+      "they_duplicated_us": 0,
+      "same_day": 0
+     },
+     "inspected_by_both_7d": {
+      "we_duplicated_them": 0,
+      "they_duplicated_us": 0,
+      "same_day": 0
+     },
+     "posts_edited_by_both_3d": {
+      "we_duplicated_them": 0,
+      "they_duplicated_us": 0,
+      "same_day": 0
+     }
+    }
+   }
+  },
+  "direction": {
+   "submitted_by_both": {
+    "we_duplicated_them": 21,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "inspected_by_both_7d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "posts_edited_by_both_3d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
    }
   }
  },
  "inspect_today": {
-  "left": 1950,
-  "used": {},
+  "left": 1948,
+  "used": {
+   "douphealth/aeo-optimization": 2
+  },
   "unknown": [
    "douphealth/index-engine"
   ]

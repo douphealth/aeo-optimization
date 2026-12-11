@@ -1,5 +1,5 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -73,6 +73,12 @@
     "modified": 198,
     "share": 0.451,
     "engine": 1
+   },
+   {
+    "date": "2026-12-10",
+    "modified": 18,
+    "share": 0.041,
+    "engine": 1
    }
   ],
   "max_share": 0.613,
@@ -83,7 +89,7 @@
    "owner_modified": 197,
    "engine": 1,
    "posts": 439,
-   "visible": 197,
+   "visible": 193,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
@@ -111,8 +117,6 @@
     "https://gearuptofit.com/review/adidas-evo-sl/",
     "https://gearuptofit.com/review/adidas-adios-9/",
     "https://gearuptofit.com/review/asics-superblast-3/",
-    "https://gearuptofit.com/review/best-daily-running-shoes/",
-    "https://gearuptofit.com/review/most-comfortable-shoes/",
     "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
     "https://gearuptofit.com/running/return-to-running-after-injury/",
     "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
@@ -135,7 +139,9 @@
     "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/",
     "https://gearuptofit.com/fitness/body-weight-amrap-workouts/",
     "https://gearuptofit.com/running/running-outside-for-beginners/",
-    "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/"
+    "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
+    "https://gearuptofit.com/fitness/high-intensity-interval-training-hiit-for-beginners-over-50/",
+    "https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/"
    ]
   }
  },
@@ -750,6 +756,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/asics-gel-nimbus-27/",
+   "title": "ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "citations"
+   ],
+   "affiliate_links": 12,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
    "title": "Asics Gel Nimbus 28 Review — Lighter, Comfort-First Trainer | GearUpToFit",
    "intent": "review",
@@ -930,19 +947,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
-   "title": "Garmin Fenix 8 Pro Review 2026: LTE, Satellite, MicroLED and Value | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos",
-    "citations"
-   ],
-   "affiliate_links": 10,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
    "title": "Garmin Instinct 3 vs Fenix 8: Best Outdoor GPS Smartwatch Comparison | GearUpToFit",
    "intent": "vs",
@@ -1101,6 +1105,19 @@
    "missing": [
     "first_hand",
     "methodology"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+   "title": "Garmin Fenix 8 Pro Review 2026: LTE, Satellite, MicroLED and Value | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 8,
    "clicks_28d": 0
@@ -2298,19 +2315,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-   "title": "5 Proven Walking Tips to Lose Belly Fat Fast | GearUpToFit",
-   "intent": "list",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos",
-    "citations"
-   ],
-   "affiliate_links": 2,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/nutrition/36-hour-fasting/",
    "title": "36-Hour Fasting: Benefits, Risks & Safety Guide | GearUpToFit",
    "intent": "list",
@@ -2468,7 +2472,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-10",
+  "day": "2026-12-11",
   "year": 2026,
   "audited": 468,
   "wordpress_day": "2026-12-09",
@@ -2537,7 +2541,7 @@
    {
     "url": "https://gearuptofit.com/fitness/different-types-of-fitness/",
     "title": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "title",
@@ -2562,12 +2566,6 @@
       "year": 2025,
       "text": "2025 Technology: The Game Changer",
       "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
-      "source": "audit"
      }
     ],
     "claims": [
