@@ -13,6 +13,7 @@ for moving operational data to private storage. All three only read; none delete
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -23,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOW = "secret-scan: allow"
+ALLOW_FILE = ".secret-scan-allow"      # fingerprints of known fakes already in history (a test's stub), one per line
 MAX_BYTES = 5_000_000
 
 # (name, pattern): shapes of real credentials, never of their names
@@ -71,8 +73,21 @@ def _placeholder(name: str, line: str, m: re.Match) -> bool:
     return bool(PLACEHOLDER.search(m.group(0)))
 
 
-def scan_text(text: str, where: str = "") -> list[dict]:
-    """Each pattern runs over the whole text (fast); a hit is judged on its own line."""
+def fingerprint(match: str) -> str:
+    return hashlib.sha1(match.encode("utf-8")).hexdigest()[:16]
+
+
+def allowed(root: Path = ROOT) -> frozenset:
+    try:
+        lines = (root / ALLOW_FILE).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return frozenset()
+    return frozenset(l.split("#", 1)[0].strip() for l in lines if l.split("#", 1)[0].strip())
+
+
+def scan_text(text: str, where: str = "", allow: frozenset = frozenset()) -> list[dict]:
+    """Each pattern runs over the whole text (fast); a hit is judged on its own line. `allow`: fingerprints of known
+    fakes (ALLOW_FILE), never findings."""
     out, seen, low = [], set(), text.lower()
     for name, pat in PATTERNS:
         if name in NEEDLES and not any(n in low for n in NEEDLES[name]):
@@ -85,10 +100,10 @@ def scan_text(text: str, where: str = "") -> list[dict]:
             if n in seen or ALLOW in line or len(line) > 20000:
                 continue
             lm = pat.search(line)
-            if lm is None or _placeholder(name, line, lm):
+            if lm is None or _placeholder(name, line, lm) or fingerprint(lm.group(0)) in allow:
                 continue
             seen.add(n)
-            out.append({"file": where, "line": n, "kind": name, "text": _mask(line, lm)})
+            out.append({"file": where, "line": n, "kind": name, "text": _mask(line, lm), "fingerprint": fingerprint(lm.group(0))})
     return sorted(out, key=lambda f: f["line"])
 
 
@@ -102,7 +117,7 @@ def tracked(root: Path = ROOT) -> list[str]:
 
 
 def scan_files(paths: list[str], root: Path = ROOT) -> list[dict]:
-    out = []
+    out, allow = [], allowed(root)
     for rel in paths:
         p = root / rel
         if p.suffix.lower() in SKIP_SUFFIX or not p.is_file() or p.stat().st_size > MAX_BYTES:
@@ -111,18 +126,18 @@ def scan_files(paths: list[str], root: Path = ROOT) -> list[dict]:
             text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        out += scan_text(text, rel)
+        out += scan_text(text, rel, allow)
     return out
 
 
 def scan_range(rng: str, root: Path = ROOT) -> list[dict]:
     """The lines added in the commits of `rng` (A..B), file by file."""
-    out, cur = [], ""
+    out, cur, allow = [], "", allowed(root)
     for line in _git("log", "-p", "--no-color", "--unified=0", "--format=", rng, root=root).splitlines():
         if line.startswith("+++ "):
             cur = line[6:] if line.startswith("+++ b/") else ""
         elif line.startswith("+") and cur and Path(cur).suffix.lower() not in SKIP_SUFFIX:
-            out += [dict(f, file=cur, line=0) for f in scan_text(line[1:], cur)]
+            out += [dict(f, file=cur, line=0) for f in scan_text(line[1:], cur, allow)]
     return out
 
 
@@ -227,7 +242,7 @@ def main(argv: list[str]) -> int:
         rng = rest[rest.index("--range") + 1] if "--range" in rest else ""
         found = scan_range(rng) if rng else scan_files(tracked())
         for f in found:
-            print(f"{f['file']}:{f['line']}: {f['kind']}: {f['text']}")
+            print(f"{f['file']}:{f['line']}: {f['kind']}: {f['text']} (fingerprint {f['fingerprint']})")
         print(f"secret-scan: {len(found)} finding(s) in {'range ' + rng if rng else 'tracked files'}")
         return 1 if found else 0
     if cmd == "retention":

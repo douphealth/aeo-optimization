@@ -16,7 +16,7 @@ def test_real_credential_shapes_are_found_and_masked():
         f'WP_AUTH_GEARUPTOFIT_COM="{FAKE_PW}"',
         '{"private_key": "-----BEGIN PRIVATE KEY-----\\n' + "M" * 400 + '\\n-----END PRIVATE KEY-----\\n"}',
         "key: AIza" + ("x1Y2z3" * 6)[:35],
-        "https://user:hunter22secret@db.internal.net/x",
+        "https://user:" + "hunter22" + "secret@db.internal.net/x",
     ])
     found = privacy.scan_text(text, "f")
     assert [f["line"] for f in found] == [1, 2, 3, 4, 5]
@@ -32,6 +32,15 @@ def test_secret_names_and_documented_placeholders_are_not_findings():
         f'token = "{FAKE_GH}"  # secret-scan: allow',
     ])
     assert privacy.scan_text(text, "f") == []
+
+
+def test_a_listed_fingerprint_of_a_known_fake_is_not_a_finding(tmp_path):
+    fake = "https://user:" + "hunter22" + "secret@db.internal.net"
+    fp = privacy.fingerprint(fake)
+    (tmp_path / privacy.ALLOW_FILE).write_text(f"# known fakes\n{fp}  # a test\n")
+    assert privacy.allowed(tmp_path) == {fp}
+    assert privacy.scan_text(fake + "/x", "f", privacy.allowed(tmp_path)) == []
+    assert privacy.scan_text(fake + "/x", "f")[0]["fingerprint"] == fp
 
 
 def test_no_tracked_file_holds_a_credential():
