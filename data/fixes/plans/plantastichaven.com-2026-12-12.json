@@ -1,0 +1,24 @@
+{
+ "actions": [
+  {
+   "title": "meta_trim on https://plantastichaven.com/houseplants-for-mental-health/",
+   "target": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "link_target": "",
+   "action_type": "metadata-change",
+   "evidence": "the page serves a hand-set meta description over 160 characters (engine audit; the SEO plugin's field holds exactly that text); it is cut at a sentence or clause end, no word added",
+   "validation": "re-fetch the live page as Googlebot, past page caches, and find the shortened meta description",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/plantastichaven.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 1,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

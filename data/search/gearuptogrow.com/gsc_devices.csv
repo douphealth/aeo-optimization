@@ -1,11 +1,11 @@
 query,device,clicks,impressions,position
-productivity hub,DESKTOP,1,23,26.74
-active recall,DESKTOP,0,58,45.33
+productivity hub,DESKTOP,1,24,26.38
+active recall,DESKTOP,0,58,44.48
 active recall,MOBILE,0,3,26.33
 active recall and spaced repetition,DESKTOP,0,1,52
 active recall definition,DESKTOP,0,1,7
-active recall explained,DESKTOP,0,4,12.5
-active recall method,DESKTOP,0,9,15.11
+active recall explained,DESKTOP,0,6,11
+active recall method,DESKTOP,0,10,14.4
 active recall methods,DESKTOP,0,3,16.33
 active recall methods,MOBILE,0,1,8
 active recall study,DESKTOP,0,2,87.5
@@ -32,12 +32,14 @@ asana time blocking,DESKTOP,0,1,55
 attention hub,DESKTOP,0,1,79
 best app for checklist,DESKTOP,0,1,25
 best app for lists,DESKTOP,0,1,11
-best app for to do list,DESKTOP,0,2,16.5
+best app for to do list,DESKTOP,0,4,15
+best app for to do list,MOBILE,0,1,13
 best app to build habits,DESKTOP,0,1,15
 best apps for checklists,MOBILE,0,1,22
 best apps for habit tracking?,DESKTOP,0,1,11
 best checklist apps,DESKTOP,0,1,18
 best cloud to do list,DESKTOP,0,1,28
+best daily task app,DESKTOP,0,1,11
 best digital to-do list apps 2026,DESKTOP,0,1,61
 best do list app,DESKTOP,0,3,13.33
 best habit app,DESKTOP,0,4,7.25
@@ -45,7 +47,7 @@ best habit app,MOBILE,0,1,7
 best habit builder app,DESKTOP,0,2,62.5
 best habit building app,DESKTOP,0,2,32.5
 best habit tracker,DESKTOP,0,1,15
-best habit tracker app,DESKTOP,0,22,40.73
+best habit tracker app,DESKTOP,0,23,39.04
 best habit tracker app,MOBILE,0,11,58.45
 best habit tracker app 2025,DESKTOP,0,4,35.5
 best habit tracker apps,DESKTOP,0,4,25.5
@@ -57,11 +59,13 @@ best habit tracking apps 2025,DESKTOP,0,2,50
 best habit tracking apps 2025 reviews,DESKTOP,0,2,70
 best habit tracking apps 2026,DESKTOP,0,1,46
 "best habit-tracking services that offer personalized voice interaction for quick, actionable check-ins.",DESKTOP,0,2,7
-best iphone todo list app,DESKTOP,0,2,33
+best healthy habit tracking apps for adults,MOBILE,0,1,30
+best iphone todo list app,DESKTOP,0,4,22
 best list app,DESKTOP,0,1,15
 best list app,MOBILE,0,1,15
+best list apps,DESKTOP,0,1,12
 best online to,DESKTOP,0,1,59
-best online to do list,DESKTOP,0,8,21.88
+best online to do list,DESKTOP,0,9,20.89
 best online to do list,MOBILE,0,1,15
 best spaced repetition schedule,DESKTOP,0,1,44
 best subscription-free habit tracker,DESKTOP,0,1,11
@@ -75,11 +79,11 @@ best to do app,MOBILE,0,4,44.5
 best to do app 2025,DESKTOP,0,1,55
 best to do apps,DESKTOP,0,1,50
 best to do apps 2025,DESKTOP,0,1,54
-best to do list,DESKTOP,0,2,38
-best to do list app,DESKTOP,0,22,15.5
+best to do list,DESKTOP,0,5,24.8
+best to do list app,DESKTOP,0,23,15.35
 best to do list app,MOBILE,0,8,26.38
 best to do list app 2018,DESKTOP,0,2,25
-best to do list apps,DESKTOP,0,12,15.58
+best to do list apps,DESKTOP,0,13,19.23
 best to do list apps,MOBILE,0,1,12
 best to do list apps 2025,DESKTOP,0,2,30
 best to do list software,DESKTOP,0,2,12.5
@@ -88,24 +92,27 @@ best to-do apps,DESKTOP,0,1,49
 best to-do list app 2025,DESKTOP,0,1,11
 best to-do list apps 2025,DESKTOP,0,1,55
 best to-do lists apps,DESKTOP,0,5,11
-best todo app,DESKTOP,0,4,33.75
-best todo app,MOBILE,0,1,16
+best todo app,DESKTOP,0,5,38.4
+best todo app,MOBILE,0,3,25.67
 best todo app 2025,DESKTOP,0,1,45
 best todo app iphone,DESKTOP,0,3,13
 best todo apps,DESKTOP,0,3,12.33
+best todo apps,MOBILE,0,1,53
 best todo apps 2025,DESKTOP,0,1,55
-best todo list app,DESKTOP,0,10,26.6
+best todo list app,DESKTOP,0,11,30.73
 best todo list app,MOBILE,0,2,36
 best todo list app for iphone,DESKTOP,0,1,14
+best todo list apps,DESKTOP,0,1,57
+best todo software,DESKTOP,0,1,40
 beste to do app,DESKTOP,0,1,21
 block of time it support plan,DESKTOP,0,3,71.33
 block time schedule,DESKTOP,0,1,66
 block time scheduling,DESKTOP,0,4,77.75
-block work schedule,DESKTOP,0,5,67.8
+block work schedule,DESKTOP,0,6,71
 blocking chart,DESKTOP,0,3,67.67
 blocking plan,DESKTOP,0,1,44
 blocking schedule,DESKTOP,0,7,65.29
-blocking template,DESKTOP,0,3,62.67
+blocking template,DESKTOP,0,4,60
 break habit,DESKTOP,0,1,49
 break habit,MOBILE,0,2,56.5
 browser productivity tool,MOBILE,0,1,16
@@ -114,37 +121,38 @@ burnout versus stress,DESKTOP,0,3,67.67
 burnout vs stress,DESKTOP,0,3,62
 calendar blocking,DESKTOP,0,1,12
 calendar blocking template,DESKTOP,0,3,57
-cheapest task app goal habit tracking,DESKTOP,0,1,11
+cheapest task app goal habit tracking,DESKTOP,0,2,9.5
 constant context switching,DESKTOP,0,3,70.33
 constant context switching at work,DESKTOP,0,1,63
 contact switching,DESKTOP,0,1,49
 content switching,DESKTOP,0,1,49
-content switching productivity solutions,DESKTOP,0,65,62.85
+content switching productivity solutions,DESKTOP,0,69,62.94
 context shifting,DESKTOP,0,4,64.75
 context switcher,DESKTOP,0,2,65
-context switching,DESKTOP,0,85,74.18
+context switching,DESKTOP,0,86,73.98
 context switching,MOBILE,0,30,81.3
 context switching at work,DESKTOP,0,1,67
 context switching explained,DESKTOP,0,1,35
-context switching in communication,DESKTOP,0,46,69.04
+context switching in communication,DESKTOP,0,46,67.89
 context switching productivity,DESKTOP,0,3,78.33
 context switching que es,DESKTOP,0,1,60
-context-switching,DESKTOP,0,25,78.64
+context-switching,DESKTOP,0,25,77.56
 deeply focused,DESKTOP,0,1,38
 difference between burnout and stress,DESKTOP,0,1,65
 difference between stress and burnout,DESKTOP,0,1,86
 end of week review,DESKTOP,0,1,74
 focus hub,DESKTOP,0,1,30
 getting things done weekly review checklist,DESKTOP,0,1,70
+gradually build up,DESKTOP,0,1,1
 grow up,MOBILE,0,1,10
-growos,MOBILE,0,2,24
+growos,MOBILE,0,1,20
 growth plan,DESKTOP,0,2,51
 gtd weekly review checklist,DESKTOP,0,2,56.5
 habit breaking,DESKTOP,0,1,25
 habit building app,DESKTOP,0,3,60.33
 habit building apps,DESKTOP,0,2,59.5
 habit driven,DESKTOP,0,1,78
-habit hub booster,MOBILE,0,9,27.67
+habit hub booster,MOBILE,0,6,24.83
 habit tracker app market,DESKTOP,0,12,66.67
 habit tracker app reviews,DESKTOP,0,1,11
 habit tracker apps,DESKTOP,0,1,17
@@ -159,8 +167,8 @@ how to active recall,MOBILE,0,1,8
 how to do active recall,DESKTOP,0,1,9
 how to do active recalling,DESKTOP,0,1,14
 how to do spaced repetition,DESKTOP,0,1,46
-how to do weekly review,DESKTOP,0,11,61.36
-how to reduce context switching,DESKTOP,0,9,59.44
+how to do weekly review,DESKTOP,0,12,62.33
+how to reduce context switching,DESKTOP,0,12,61.67
 how to reduce context switching,MOBILE,0,2,77
 i want to start a subscription for a guided reflection and habit tracking service today.,DESKTOP,0,6,6.5
 is time blocking good for adhd?,DESKTOP,0,1,7
@@ -168,11 +176,11 @@ mini habits,DESKTOP,0,1,26
 multiple bad habit tracker,MOBILE,0,1,27
 optional - week two review,DESKTOP,0,1,12
 our weekly brief review meeting takes about ten hours. any template that checks whether a brief is actually ready for production before it gets assigned,DESKTOP,0,1,8
-personal weekly review,DESKTOP,0,5,64.2
+personal weekly review,DESKTOP,0,6,61.17
 pillars of productivity,DESKTOP,0,5,76
 pomodoro vs deep work,DESKTOP,0,9,9.56
 productivity frameworks,DESKTOP,0,1,36
-productivity hub,MOBILE,0,24,26.38
+productivity hub,MOBILE,0,25,25.6
 productivity management framework,DESKTOP,0,3,56.33
 productivity management framework,MOBILE,0,1,60
 productivity tab,DESKTOP,0,1,35
@@ -180,7 +188,7 @@ productivityboss,DESKTOP,0,1,58
 reduce context switching,DESKTOP,0,1,65
 reduce context switching sales,DESKTOP,0,11,57
 reduce context switching slack,DESKTOP,0,2,54
-reduce context switching slack teams,DESKTOP,0,42,47.55
+reduce context switching slack teams,DESKTOP,0,47,47.4
 schedule blocking,DESKTOP,0,2,61.5
 schedule review,DESKTOP,0,1,35
 shift context,DESKTOP,0,2,43.5
@@ -202,14 +210,14 @@ system habits,MOBILE,0,1,70
 time block adhd,DESKTOP,0,6,59.17
 time block examples,DESKTOP,0,1,60
 time block schedule,DESKTOP,0,6,70
-time block schedule,MOBILE,0,3,70.33
+time block schedule,MOBILE,0,4,72.5
 time block scheduling,DESKTOP,0,1,72
 time blocking,DESKTOP,0,455,6.29
 time blocking adhd,DESKTOP,0,7,39
 time blocking adhd,MOBILE,0,1,27
 time blocking app for adhd,DESKTOP,0,1,21
 time blocking example,DESKTOP,0,11,73
-time blocking examples,DESKTOP,0,2,70.5
+time blocking examples,DESKTOP,0,3,69.33
 time blocking for adhd,DESKTOP,0,13,55.62
 time blocking for adhd,MOBILE,0,2,20
 time blocking schedule,DESKTOP,0,1,73
@@ -219,24 +227,24 @@ to-do list apps,DESKTOP,0,1,71
 todo apps,DESKTOP,0,3,19
 todoist extension,DESKTOP,0,4,29.25
 top rated to do list app,DESKTOP,0,1,20
-us habit tracker app market,DESKTOP,0,15,66.67
+us habit tracker app market,DESKTOP,0,14,64.5
 week in review meaning,DESKTOP,0,1,60
 week review,MOBILE,0,6,75.33
 week review template,DESKTOP,0,1,69
 weekly mission review framework,DESKTOP,0,6,14.67
 weekly recommendation,MOBILE,0,2,82.5
-weekly review,DESKTOP,0,59,75.81
+weekly review,DESKTOP,0,62,75.24
 weekly review,MOBILE,0,2,75
-weekly review checklist,DESKTOP,0,12,48.17
+weekly review checklist,DESKTOP,0,13,47.77
 weekly review checklist gtd,DESKTOP,0,1,54
-weekly review checklist template,DESKTOP,0,7,38.14
+weekly review checklist template,DESKTOP,0,8,37
 weekly review commitments,DESKTOP,0,3,43
-weekly review document,DESKTOP,0,9,58.78
+weekly review document,DESKTOP,0,10,58.1
 weekly review form,DESKTOP,0,1,57
-weekly review guide,DESKTOP,0,8,57.5
-weekly review list,DESKTOP,0,8,53.5
-weekly review process,DESKTOP,0,7,59
-weekly review productivity,DESKTOP,0,14,64.57
+weekly review guide,DESKTOP,0,9,57.11
+weekly review list,DESKTOP,0,9,56.22
+weekly review process,DESKTOP,0,8,58.12
+weekly review productivity,DESKTOP,0,15,63.4
 weekly review routine,DESKTOP,0,1,53
 weekly review routine for men,DESKTOP,0,1,6
 weekly review schedule,DESKTOP,0,1,48
@@ -244,10 +252,10 @@ weekly review template,DESKTOP,0,21,61.81
 weekly review worksheet,DESKTOP,0,1,91
 weekly schedule review routine,DESKTOP,0,2,47.5
 weekly task review routine,DESKTOP,0,1,40
-weekly time blocking,DESKTOP,0,3,50
+weekly time blocking,DESKTOP,0,4,51.25
 what adhd telehealth option fits my busy work schedule?,DESKTOP,0,6,6.83
-what is a weekly review,DESKTOP,0,5,63
-what is active recall,DESKTOP,0,12,16.67
+what is a weekly review,DESKTOP,0,7,57.29
+what is active recall,DESKTOP,0,13,16.08
 what is active recall,MOBILE,0,3,16
 what is active recall study method,DESKTOP,0,1,1
 what is active recall?,DESKTOP,0,1,13

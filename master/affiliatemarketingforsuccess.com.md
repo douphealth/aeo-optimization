@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -39,6 +39,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 267 | decide on 188 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
 | 301 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on affiliatemarketingforsuccess.com | group:monetization | owner | open | 2026-12-10 |  |
 | 320 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-10 |  |
+| 329 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 42 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /blog/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-10 |
 | 216 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 302 | lift noindex (and list in the sitemap) on the 24 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | done | 2026-12-10 | 2026-12-10 |

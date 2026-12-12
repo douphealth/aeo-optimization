@@ -1,46 +1,17 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "picked": [],
- "skipped": [
-  {
-   "url": "https://gearuptogrow.com/personal-development/energy-boost/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/goal-setting/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/morning-routine/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/self-discipline/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/success-habits/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/stop-multitasking/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/time-management/",
-   "reason": "summary: the title asks no question (not read)"
-  }
- ],
+ "skipped": [],
  "owner": [],
- "candidates": 7,
+ "candidates": 0,
  "ymyl_pages": 0,
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 5.6,
-  "plan": 0.1,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 4,
-  "seconds": 11.9
+  "posts_read": 0,
+  "seconds": 1.0
  }
 }

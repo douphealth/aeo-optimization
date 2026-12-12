@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-28",
-    "modified": 269,
-    "share": 0.613,
-    "engine": 0
-   },
    {
     "date": "2026-11-30",
     "modified": 64,
@@ -79,9 +73,15 @@
     "modified": 18,
     "share": 0.041,
     "engine": 1
+   },
+   {
+    "date": "2026-12-11",
+    "modified": 4,
+    "share": 0.009,
+    "engine": 0
    }
   ],
-  "max_share": 0.613,
+  "max_share": 0.451,
   "alert": true,
   "posts": 439,
   "bulk": {
@@ -993,17 +993,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "title": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "methodology",
-    "citations"
-   ],
-   "affiliate_links": 10,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
    "title": "Adidas Ultra Boost Uncaged Review: Hidden Features You Need to Know | GearUpToFit",
    "intent": "review",
@@ -1117,6 +1106,17 @@
     "first_hand",
     "methodology",
     "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-vomero-plus/",
+   "title": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "methodology",
     "citations"
    ],
    "affiliate_links": 8,
@@ -1946,16 +1946,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/hoka-speedgoat-7/",
-   "title": "HOKA Speedgoat 7 Review 2026: Trail Protection and Grip | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/new-balance-1080v15/",
    "title": "New Balance 1080v15 Review: Plush Daily Trainer | GearUpToFit",
    "intent": "review",
@@ -2371,6 +2361,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/hoka-speedgoat-7/",
+   "title": "HOKA Speedgoat 7 Review 2026: Trail Protection and Grip | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/nike-vomero-18/",
    "title": "Nike Vomero 18 Review 2026: The Most Cushioned Daily Trainer | GearUpToFit",
    "intent": "review",
@@ -2472,16 +2472,16 @@
   }
  ],
  "content": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "year": 2026,
   "audited": 468,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 1350,
   "wordpress_complete": true,
-  "stale_year_pages": 193,
+  "stale_year_pages": 192,
   "claim_pages": 66,
   "refreshable_pages": 168,
-  "info_only_pages": 75,
+  "info_only_pages": 74,
   "pages": [
    {
     "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
@@ -6906,22 +6906,6 @@
       "where": "title",
       "year": 2025,
       "text": "Walking vs HIIT: Which Boosts Fat Loss Faster in 2025? | GearUpToFit",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
-    "title": "Billie Eilish Self-Acceptance Tips 2025: Body Positivity & Mental Health | GearUpToFit",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Billie Eilish Self-Acceptance Tips 2025: Body Positivity & Mental Health | GearUpToFit",
       "source": "audit"
      }
     ],

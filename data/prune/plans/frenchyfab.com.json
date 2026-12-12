@@ -1,24 +1,24 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "share": 0.186,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "Bing clicks": 97,
-  "GA4 visits in 90 days": 2,
-  "published within 180 days": 9,
-  "edited within 90 days": 31,
-  "20+ Google impressions": 6,
+  "affiliate value (ACE evidence)": 107,
+  "GA4 visits in 90 days": 1,
+  "Bing clicks": 6,
+  "published within 180 days": 4,
+  "edited within 90 days": 25,
+  "20+ Google impressions": 2,
   "trust or utility page": 4
  },
  "utility": [],
  "engine_edits": {
   "explained": {
-   "this engine": 31,
-   "amazon-optimization": 71
+   "this engine": 6
   },
   "not_read": [
-   "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
+   "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]
  },
  "edit_review": [],

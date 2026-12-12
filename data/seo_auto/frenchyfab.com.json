@@ -1,42 +1,22 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
- "picked": [
-  {
-   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-   "query": "",
-   "gap": 0.0,
-   "changes": [
-    {
-     "kind": "seo_description",
-     "before": "No - French Bulldogs are not hypoallergenic. Learn why Frenchies trigger allergies, how they compare to low-shedding breeds, and the 7-step routine that helps mild sufferers live happily with one.",
-     "after": "The American Kennel Club states that no dog breed is 100% hypoallergenic.",
-     "reasons": [
-      "truncated"
-     ],
-     "how": "the page's own first answer sentence"
-    }
-   ],
-   "result": "live"
-  }
- ],
+ "picked": [],
  "skipped": [
   {
    "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-   "kind": "seo_title",
-   "reason": "the composed title fails the no-new-facts check: the question 'Are French Bulldogs Hypoallergenic?' is not asked on the page"
+   "reason": "held: this engine saved this post on 2026-12-11 (seo_description); one edit per post in 3 days unless the last one failed its live check"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
  "candidates": 1,
  "stats": {
   "seo_description_not_seen_by_google": 2,
   "seo_title_not_seen_by_google": 1,
   "seo_title_candidates": 1,
-  "seo_description_candidates": 1,
   "about_site_or_utility": 4,
   "pages": 1,
   "suffix": "",
@@ -47,8 +27,7 @@
  },
  "counts": {
   "candidates": 1,
-  "seo_description_live": 1,
-  "written": 1,
-  "live": 1
+  "written": 0,
+  "live": 0
  }
 }

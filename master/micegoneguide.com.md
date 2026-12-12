@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 209 | Stop bulk date changes: 4 of 29 posts (14%) on micegoneguide.com changed their sitemap date on 2026-12-03 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-03 |  |
+| 209 | Stop bulk date changes: 3 of 29 posts (10%) on micegoneguide.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-03 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 38 | add Article/BlogPosting schema on 3 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
@@ -31,6 +31,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 119 | Bing indexes 1,024 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 282 | remove the robots noindex/nofollow/noarchive on 3 page(s), e.g. https://micegoneguide.com/review-methodology/ | crawler monitor | owner | open | 2026-12-08 |  |
 | 298 | Content that needs first-hand facts: 3 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
+| 327 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 211 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g.  | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 35 | add to llms.txt on 11 new/updated page(s), e.g. /snap-traps-for-mice/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 5 | publish an answer page for "how many babies do mice have" (answer-first intro, table, FAQ) on a new page | seo:gap | owner | done | 2026-11-28 | 2026-12-07 |

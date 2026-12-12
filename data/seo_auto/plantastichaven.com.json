@@ -1,65 +1,194 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
- "picked": [],
- "skipped": [
+ "picked": [
   {
    "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "string of pearls indoor care",
+   "gap": 3.3,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes - PlantasticHaven",
+     "after": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
   },
   {
    "url": "https://plantastichaven.com/spider-cactus-plant/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "spider cactus",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "Learn what people usually mean by spider cactus plant, how to identify this cactus more accurately, and what light, watering, and soil conditions help it grow well.",
+     "after": "Unlike a standard botanical name, \"spider cactus plant\" can refer to several different plants with narrow or trailing growth.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
   },
   {
    "url": "https://plantastichaven.com/maranta-vs-calathea/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
-  },
-  {
-   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "Maranta vs Calathea: Differences, Care & Which Is Easier - PlantasticHaven",
+     "after": "Maranta vs Calathea: Differences, Care & Which Is Easier",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
   },
   {
    "url": "https://plantastichaven.com/crochet-house-plants-patterns/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
-  },
-  {
-   "url": "https://plantastichaven.com/plant-propagation-guide/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
-  },
-  {
-   "url": "https://plantastichaven.com/shop/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "Crochet House Plants: 5 Easy DIY Patterns for Beginners - PlantasticHaven",
+     "after": "Crochet House Plants: 5 Easy DIY Patterns for Beginners",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
   },
   {
    "url": "https://plantastichaven.com/transplanting-spider-plants/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "Use this practical guide to transplant a spider plant safely, reduce root stress, choose the right potting mix, and handle aftercare so the plant settles in faster.",
+     "after": "If the plant is healthy and the pot still drains well, you do not need to transplant on a rigid schedule.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-propagation-guide/",
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "Plant Propagation Guide - Free Plants from Cuttings - PlantasticHaven",
+     "after": "Plant Propagation Guide — Free Plants from Cuttings",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "Learn whether snake plant is toxic to cats and dogs, what to do after chewing, how to place it safely, and which upright pet-safer alternatives may fit your home.",
+     "after": "Keep it out of reach, especially because the stiff upright leaves can be easy for curious pets to bite.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
+  },
+  {
+   "url": "https://plantastichaven.com/shop/",
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "Houseplant Tools & Supplies: What to Buy & Skip | PlantasticHaven",
+     "after": "Houseplant Tools & Supplies: What to Buy & Skip",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
   },
   {
    "url": "https://plantastichaven.com/orange-spider-plant/",
-   "reason": "the live page did not answer 200 (HTTP 403): not touched"
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "Learn what people usually mean by orange spider plant, how to identify this plant correctly, and what light, watering, and care conditions keep it healthy indoors.",
+     "after": "The \"orange\" is usually in the stems or petioles rather than the leaf blade.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
- "candidates": 9,
+ "skipped": [
+  {
+   "url": "https://plantastichaven.com/houseplants-for-mental-health/",
+   "kind": "seo_description",
+   "reason": "no answer-like sentence about the page's topic in its first paragraphs"
+  },
+  {
+   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
+   "kind": "seo_title",
+   "reason": "the composed title fails the no-new-facts check: the question 'Are Terracotta Pots Good for Indoor Plants?' is not asked on the page"
+  }
+ ],
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+ "candidates": 11,
  "stats": {
   "seo_title_candidates": 6,
-  "seo_description_candidates": 3,
-  "seo_description_not_seen_by_google": 1,
+  "seo_description_candidates": 5,
   "about_site_or_utility": 6,
-  "pages": 9,
+  "pages": 11,
   "suffix": "",
-  "site_clicks": 8,
-  "site_expected": 193.9,
-  "ratio": 0.131,
+  "site_clicks": 5,
+  "site_expected": 181.3,
+  "ratio": 0.124,
   "ctr_suppressed": false
  },
  "counts": {
-  "candidates": 9,
-  "written": 0,
-  "live": 0
+  "candidates": 11,
+  "seo_title_live": 5,
+  "seo_description_live": 4,
+  "written": 9,
+  "live": 9
  }
 }

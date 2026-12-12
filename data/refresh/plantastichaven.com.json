@@ -233,7 +233,9 @@
     "status": "saved",
     "post_id": 3426,
     "backup": "backups/plantastichaven.com/3426-2026-11-30-refresh.html",
-    "detail": "saved; live page 403, 12 of 12 edits not visible yet (cache?)"
+    "detail": "saved; live page 403, 12 of 12 edits not visible yet (cache?); no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+    "final": "no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+    "final_on": "2026-12-12"
    },
    "evidence_followup": "r-plantastichaven-3426-20261201"
   },
@@ -569,7 +571,9 @@
     "status": "saved",
     "post_id": 3442,
     "backup": "backups/plantastichaven.com/3442-2026-11-30-refresh.html",
-    "detail": "saved; live page 403, 13 of 13 edits not visible yet (cache?)"
+    "detail": "saved; live page 403, 13 of 13 edits not visible yet (cache?); no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+    "final": "no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+    "final_on": "2026-12-12"
    },
    "evidence_followup": "r-plantastichaven-3442-20261201"
   },
@@ -745,13 +749,13 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 1,
     "skipped": [],
-    "words_before": 551,
-    "words_after": 594,
+    "words_before": 623,
+    "words_after": 666,
     "added_headings": [],
     "removed_headings": []
    },
@@ -798,13 +802,13 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 1,
     "skipped": [],
-    "words_before": 2175,
-    "words_after": 2204,
+    "words_before": 2222,
+    "words_after": 2251,
     "added_headings": [],
     "removed_headings": []
    },

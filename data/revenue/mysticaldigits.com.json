@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "domain": "mysticaldigits.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-11..2026-12-08",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-12..2026-12-09",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-11",
-  "end": "2026-12-08",
+  "start": "2026-11-12",
+  "end": "2026-12-09",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 26,
+  "sessions": 29,
   "revenue": null,
   "ad_impressions": 0
  },
  "all_channels": {
-  "sessions": 2332,
+  "sessions": 2308,
   "revenue": null,
   "ad_impressions": 0
  },
@@ -41,7 +41,7 @@
   {
    "key": "no_affiliate_click_events",
    "gap": "Affiliate clicks are not measured",
-   "evidence": "402 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-11..2026-12-08",
+   "evidence": "402 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-12..2026-12-09",
    "fix": "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links",
    "owner": "owner"
   },
@@ -63,7 +63,15 @@
  "source": {
   "kind": "ga4",
   "property": "387055444",
-  "pulled": "2026-12-11",
+  "pulled": "2026-12-12",
   "time_zone": "America/Los_Angeles"
+ },
+ "affiliate_clicks": {
+  "clicks": 0,
+  "outbound_clicks": 0,
+  "period": "2026-11-14..2026-12-11",
+  "property": "387055444",
+  "kind": "proxy",
+  "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
  }
 }

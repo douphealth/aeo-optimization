@@ -1,356 +1,146 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "picked": [],
  "skipped": [
   {
-   "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
-   "reason": "no removable claim: 1 claim sentence(s) sit where Tier A never cuts (a callout, box, quote, list, table, image, affiliate link, shortcode or results section)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/advanced-fitness-techniques/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-long-does-it-take-for-hiit-results/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/different-types-of-fitness/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/what-are-the-fat-pumping-food-to-avoid/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/10-ways-to-charge-your-body/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/healthy-vs-fit-body/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/upper-body-hiit-workout/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/zone-2-training-benefits-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/how-to-eat-a-balanced-and-healthy-diet-with-whole-foods/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/how-to-gain-muscle-mass-fast/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/easy-diet-plan-for-successful-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/top-trending-diets/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/low-fat-diet-foods/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/health/biohack-your-way-to-longevity/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/garmin-enduro-3/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/nutritional-benefits-of-cooking-with-coconut-oil/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-to-achieve-your-fitness-goals-after-40s/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/all-about-crossfit-exercises/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/essential-gym-equipment-for-an-at-hom-workout-space/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/hiit-for-flexibility/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-to-get-fit-with-water-sports/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-to-stay-on-track-with-your-fitness-routine/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/hydration-strategies-for-distance-runners/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/mindful-eating-for-athletes/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/staying-active-4-health-tips-for-cycling-enthusiasts/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/stop-sweating-it-why-you-should-try-losing-weight-without-cardio/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/strength-training-for-weight-loss-for-beginners/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/the-benefits-of-using-resistance-bands/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/track-fitness-and-nutrition-journal/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/health/building-a-strong-immune-system/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://gearuptofit.com/health/cardio-health/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/health/glycemic-index-when-trying-to-lose-weight/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/balanced-plate-diet-for-healthy-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/best-saffron-supplements/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/healthy-eating-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/high-protein-meal-prep-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/paleo-diet-for-athletes/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/the-best-piperine-supplements/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/understanding-how-nutrition-affects-your-health/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/what-is-aerobic-metabolism-and-how-can-it-burn-fat/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
    "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
   },
   {
-   "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/9-easy-diets-to-follow/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/foods-to-avoid-on-the-ketogenic-diet/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/how-effective-is-running-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-after-a-tummy-tuck/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/how-to-maximize-workout-benefits-for-weight-loss/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/the-mediterranean-diet-is-your-healthy-weight-loss-companion/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (seo_copy); tried again on a later run"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (box_updated); tried again on a later run"
-  },
-  {
-   "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/running/how-to-breathe-while-running/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
-   "reason": "summary: the title asks no question (not read)"
   },
   {
    "url": "https://gearuptofit.com/review/nike-vomero-plus/",
    "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
   },
   {
-   "url": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
+   "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/running/running-shoe-trends/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/running/tapering-strategies/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/",
+   "url": "https://gearuptofit.com/fitness/exercising-with-kids/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+   "url": "https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/running/why-are-you-running/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://gearuptofit.com/about-us/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
+   "url": "https://gearuptofit.com/ai-recipe-generator/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/calculators/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/editorial-policy/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/health-and-fitness-calculators/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/how-body-fat-is-calculated/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/the-best-tdee-calculator/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 180,
- "ymyl_pages": 99,
+ "candidates": 103,
+ "claims_remembered": 62,
+ "ymyl_pages": 48,
  "counts": {
+  "tier_a_claims_remembered": 62,
   "tier_a_quick_answer_tried": 1
  },
  "timing": {
-  "select": 0.0,
-  "reads": 59.1,
-  "plan": 4.8,
+  "select": 0.3,
+  "reads": 8.7,
+  "plan": 0.5,
   "writes": 0.0,
-  "posts_read": 76,
-  "seconds": 70.3
+  "posts_read": 12,
+  "seconds": 11.7
  }
 }

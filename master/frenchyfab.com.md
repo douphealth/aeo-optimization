@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -33,6 +33,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 85 | 95 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 108 | add internal links to 4 pages that need them (plan: data/links/frenchyfab.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 303 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com | group:monetization | owner | open | 2026-12-10 |  |
+| 330 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 223 | add a meta description on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 46 | add to llms.txt on 1 new/updated page(s), e.g. /french-bulldog-heat-cycle-guide/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-09 |
 | 188 | replace the intro on https://frenchyfab.com/french-bulldog-care-guide/ with the drafted answer to "French Bulldog Care Guide: Daily Health, Feeding, Grooming, T | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |

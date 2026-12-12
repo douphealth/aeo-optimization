@@ -1,20 +1,22 @@
 query,country,clicks,impressions,position
 productivity hub,usa,1,2,23
 active recall,aus,0,1,95
-active recall,gbr,0,7,64.71
+active recall,gbr,0,8,62
 active recall,ind,0,1,9
 active recall,irl,0,1,25
 active recall,mys,0,2,23
 active recall,phl,0,2,59.5
-active recall,sgp,0,17,48.12
+active recall,sgp,0,16,45.38
 active recall,swe,0,2,19
 active recall,usa,0,27,38.44
 active recall,zaf,0,1,67
 active recall and spaced repetition,col,0,1,52
 active recall definition,usa,0,1,7
-active recall explained,usa,0,4,12.5
+active recall explained,can,0,1,5
+active recall explained,usa,0,5,12.2
 active recall method,aus,0,3,17.33
 active recall method,can,0,1,15
+active recall method,chl,0,1,8
 active recall method,deu,0,1,23
 active recall method,usa,0,4,11.5
 active recall methods,aus,0,2,19
@@ -48,12 +50,13 @@ asana time blocking,usa,0,1,55
 attention hub,rus,0,1,79
 best app for checklist,usa,0,1,25
 best app for lists,usa,0,1,11
-best app for to do list,usa,0,2,16.5
+best app for to do list,usa,0,5,14.6
 best app to build habits,usa,0,1,15
 best apps for checklists,usa,0,1,22
 best apps for habit tracking?,usa,0,1,11
 best checklist apps,usa,0,1,18
 best cloud to do list,usa,0,1,28
+best daily task app,usa,0,1,11
 best digital to-do list apps 2026,usa,0,1,61
 best do list app,usa,0,3,13.33
 best habit app,bra,0,1,7
@@ -62,6 +65,7 @@ best habit app,usa,0,3,8.33
 best habit builder app,usa,0,2,62.5
 best habit building app,usa,0,2,32.5
 best habit tracker,usa,0,1,15
+best habit tracker app,brn,0,1,2
 best habit tracker app,per,0,1,8
 best habit tracker app,usa,0,32,47.84
 best habit tracker app 2025,usa,0,4,35.5
@@ -73,12 +77,14 @@ best habit tracking apps 2025,usa,0,2,50
 best habit tracking apps 2025 reviews,usa,0,2,70
 best habit tracking apps 2026,usa,0,1,46
 "best habit-tracking services that offer personalized voice interaction for quick, actionable check-ins.",deu,0,2,7
-best iphone todo list app,usa,0,2,33
+best healthy habit tracking apps for adults,usa,0,1,30
+best iphone todo list app,usa,0,4,22
 best list app,usa,0,2,15
+best list apps,usa,0,1,12
 best online to,usa,0,1,59
 best online to do list,bra,0,2,28.5
 best online to do list,jpn,0,2,28
-best online to do list,usa,0,5,15.4
+best online to do list,usa,0,6,15
 best spaced repetition schedule,usa,0,1,44
 best subscription-free habit tracker,che,0,1,11
 best task app,usa,0,5,20.6
@@ -91,10 +97,12 @@ best to do app 2025,usa,0,1,55
 best to do apps,usa,0,1,50
 best to do apps 2025,usa,0,1,54
 best to do list,gbr,0,2,38
+best to do list,usa,0,3,16
 best to do list app,gbr,0,2,17
 best to do list app,idn,0,1,24
-best to do list app,usa,0,27,18.3
+best to do list app,usa,0,28,18.07
 best to do list app 2018,usa,0,2,25
+best to do list apps,gbr,0,1,63
 best to do list apps,usa,0,13,15.31
 best to do list apps 2025,usa,0,2,30
 best to do list software,usa,0,2,12.5
@@ -103,26 +111,31 @@ best to-do apps,usa,0,1,49
 best to-do list app 2025,usa,0,1,11
 best to-do list apps 2025,usa,0,1,55
 best to-do lists apps,usa,0,5,11
+best todo app,che,0,1,57
+best todo app,chn,0,1,49
 best todo app,idn,0,2,16
 best todo app,sgp,0,1,56
-best todo app,usa,0,2,31.5
+best todo app,usa,0,3,25
 best todo app 2025,usa,0,1,45
 best todo app iphone,can,0,1,11
 best todo app iphone,usa,0,2,14
-best todo apps,usa,0,3,12.33
+best todo apps,usa,0,4,22.5
 best todo apps 2025,usa,0,1,55
 best todo list app,che,0,1,22
+best todo list app,deu,0,1,72
 best todo list app,usa,0,11,28.73
 best todo list app for iphone,usa,0,1,14
+best todo list apps,deu,0,1,57
+best todo software,deu,0,1,40
 beste to do app,tha,0,1,21
 block of time it support plan,usa,0,3,71.33
 block time schedule,usa,0,1,66
 block time scheduling,usa,0,4,77.75
-block work schedule,usa,0,5,67.8
+block work schedule,usa,0,6,71
 blocking chart,usa,0,3,67.67
 blocking plan,usa,0,1,44
 blocking schedule,usa,0,7,65.29
-blocking template,usa,0,3,62.67
+blocking template,usa,0,4,60
 break habit,usa,0,3,54
 browser productivity tool,usa,0,1,16
 burnout how difference find relief,usa,0,3,89.67
@@ -130,14 +143,14 @@ burnout versus stress,usa,0,3,67.67
 burnout vs stress,usa,0,3,62
 calendar blocking,usa,0,1,12
 calendar blocking template,usa,0,3,57
-cheapest task app goal habit tracking,usa,0,1,11
+cheapest task app goal habit tracking,usa,0,2,9.5
 constant context switching,usa,0,3,70.33
 constant context switching at work,can,0,1,63
 contact switching,usa,0,1,49
 content switching,ita,0,1,49
-content switching productivity solutions,deu,0,18,54.72
-content switching productivity solutions,gbr,0,20,66.05
-content switching productivity solutions,usa,0,27,65.89
+content switching productivity solutions,deu,0,19,55.47
+content switching productivity solutions,gbr,0,22,65.41
+content switching productivity solutions,usa,0,28,66.07
 context shifting,gbr,0,1,69
 context shifting,usa,0,3,63.33
 context switcher,can,0,2,65
@@ -148,23 +161,24 @@ context switching,gbr,0,15,78.8
 context switching,isr,0,1,79
 context switching,ita,0,1,37
 context switching,nor,0,1,70
-context switching,usa,0,92,76.17
+context switching,usa,0,93,75.97
 context switching at work,usa,0,1,67
 context switching explained,usa,0,1,35
-context switching in communication,deu,0,7,59.71
-context switching in communication,gbr,0,22,71.59
-context switching in communication,usa,0,17,69.59
+context switching in communication,deu,0,6,57.67
+context switching in communication,gbr,0,23,70.65
+context switching in communication,usa,0,17,67.76
 context switching productivity,usa,0,3,78.33
 context switching que es,bgd,0,1,60
-context-switching,usa,0,25,78.64
+context-switching,usa,0,25,77.56
 deeply focused,usa,0,1,38
 difference between burnout and stress,usa,0,1,65
 difference between stress and burnout,usa,0,1,86
 end of week review,usa,0,1,74
 focus hub,phl,0,1,30
 getting things done weekly review checklist,usa,0,1,70
+gradually build up,usa,0,1,1
 grow up,grc,0,1,10
-growos,ind,0,2,24
+growos,ind,0,1,20
 growth plan,sgp,0,1,56
 growth plan,usa,0,1,46
 gtd weekly review checklist,usa,0,2,56.5
@@ -174,9 +188,9 @@ habit building app,usa,0,2,67.5
 habit building apps,usa,0,2,59.5
 habit driven,usa,0,1,78
 habit hub booster,deu,0,2,27.5
-habit hub booster,fra,0,2,33
-habit hub booster,ita,0,3,27.67
-habit hub booster,swe,0,2,22.5
+habit hub booster,fra,0,1,32
+habit hub booster,ita,0,2,25.5
+habit hub booster,swe,0,1,11
 habit tracker app market,deu,0,4,66.75
 habit tracker app market,usa,0,8,66.62
 habit tracker app reviews,usa,0,1,11
@@ -192,8 +206,8 @@ how to active recall,usa,0,1,8
 how to do active recall,gbr,0,1,9
 how to do active recalling,aus,0,1,14
 how to do spaced repetition,usa,0,1,46
-how to do weekly review,usa,0,11,61.36
-how to reduce context switching,gbr,0,10,64
+how to do weekly review,usa,0,12,62.33
+how to reduce context switching,gbr,0,13,65
 how to reduce context switching,usa,0,1,49
 i want to start a subscription for a guided reflection and habit tracking service today.,deu,0,6,6.5
 is time blocking good for adhd?,fin,0,1,7
@@ -201,7 +215,7 @@ mini habits,usa,0,1,26
 multiple bad habit tracker,usa,0,1,27
 optional - week two review,usa,0,1,12
 our weekly brief review meeting takes about ten hours. any template that checks whether a brief is actually ready for production before it gets assigned,usa,0,1,8
-personal weekly review,usa,0,5,64.2
+personal weekly review,usa,0,6,61.17
 pillars of productivity,usa,0,5,76
 pomodoro vs deep work,aus,0,1,10
 pomodoro vs deep work,can,0,1,9
@@ -210,11 +224,11 @@ pomodoro vs deep work,usa,0,6,9.5
 productivity frameworks,usa,0,1,36
 productivity hub,aut,0,5,25.4
 productivity hub,bel,0,1,30
-productivity hub,can,0,3,28.33
+productivity hub,can,0,2,28
 productivity hub,che,0,1,28
 productivity hub,cze,0,5,26.4
 productivity hub,deu,0,2,26.5
-productivity hub,est,0,6,26
+productivity hub,est,0,9,23.33
 productivity hub,hun,0,4,26.75
 productivity hub,jpn,0,1,30
 productivity hub,ltu,0,1,31
@@ -229,9 +243,9 @@ productivityboss,fra,0,1,58
 reduce context switching,usa,0,1,65
 reduce context switching sales,usa,0,11,57
 reduce context switching slack,usa,0,2,54
-reduce context switching slack teams,deu,0,12,42.33
-reduce context switching slack teams,gbr,0,11,50.18
-reduce context switching slack teams,usa,0,19,49.32
+reduce context switching slack teams,deu,0,14,42.79
+reduce context switching slack teams,gbr,0,13,49.85
+reduce context switching slack teams,usa,0,20,49.05
 schedule blocking,usa,0,2,61.5
 schedule review,can,0,1,35
 shift context,bgd,0,1,40
@@ -257,7 +271,7 @@ switching focus,usa,0,2,24
 system habits,mar,0,1,70
 time block adhd,usa,0,6,59.17
 time block examples,usa,0,1,60
-time block schedule,usa,0,9,70.11
+time block schedule,usa,0,10,71
 time block scheduling,usa,0,1,72
 time blocking,can,0,2,11
 time blocking,cze,0,409,5.99
@@ -267,7 +281,7 @@ time blocking,usa,0,30,10.17
 time blocking adhd,usa,0,8,37.5
 time blocking app for adhd,usa,0,1,21
 time blocking example,usa,0,11,73
-time blocking examples,usa,0,2,70.5
+time blocking examples,usa,0,3,69.33
 time blocking for adhd,deu,0,1,10
 time blocking for adhd,usa,0,14,53.79
 time blocking schedule,usa,0,1,73
@@ -278,7 +292,7 @@ todo apps,can,0,1,17
 todo apps,usa,0,2,20
 todoist extension,usa,0,4,29.25
 top rated to do list app,gbr,0,1,20
-us habit tracker app market,deu,0,9,65.11
+us habit tracker app market,deu,0,8,61.12
 us habit tracker app market,usa,0,6,69
 week in review meaning,usa,0,1,60
 week review,usa,0,6,75.33
@@ -287,18 +301,18 @@ weekly mission review framework,can,0,6,14.67
 weekly recommendation,dza,0,1,72
 weekly recommendation,tun,0,1,93
 weekly review,gbr,0,1,69
-weekly review,usa,0,60,75.9
+weekly review,usa,0,63,75.33
 weekly review checklist,ind,0,2,55
-weekly review checklist,usa,0,10,46.8
+weekly review checklist,usa,0,11,46.45
 weekly review checklist gtd,usa,0,1,54
-weekly review checklist template,usa,0,7,38.14
+weekly review checklist template,usa,0,8,37
 weekly review commitments,can,0,3,43
-weekly review document,usa,0,9,58.78
+weekly review document,usa,0,10,58.1
 weekly review form,usa,0,1,57
-weekly review guide,usa,0,8,57.5
-weekly review list,usa,0,8,53.5
-weekly review process,usa,0,7,59
-weekly review productivity,usa,0,14,64.57
+weekly review guide,usa,0,9,57.11
+weekly review list,usa,0,9,56.22
+weekly review process,usa,0,8,58.12
+weekly review productivity,usa,0,15,63.4
 weekly review routine,usa,0,1,53
 weekly review routine for men,can,0,1,6
 weekly review schedule,can,0,1,48
@@ -307,17 +321,17 @@ weekly review worksheet,usa,0,1,91
 weekly schedule review routine,usa,0,2,47.5
 weekly task review routine,usa,0,1,40
 weekly time blocking,aut,0,1,44
-weekly time blocking,usa,0,2,53
+weekly time blocking,usa,0,3,53.67
 what adhd telehealth option fits my busy work schedule?,aut,0,1,1
 what adhd telehealth option fits my busy work schedule?,che,0,1,6
 what adhd telehealth option fits my busy work schedule?,gbr,0,1,11
 what adhd telehealth option fits my busy work schedule?,grc,0,2,8.5
 what adhd telehealth option fits my busy work schedule?,ita,0,1,6
-what is a weekly review,usa,0,5,63
+what is a weekly review,usa,0,7,57.29
 what is active recall,can,0,1,56
 what is active recall,gbr,0,1,21
 what is active recall,hkg,0,1,3
-what is active recall,usa,0,12,14
+what is active recall,usa,0,13,13.62
 what is active recall study method,mlt,0,1,1
 what is active recall?,ind,0,1,13
 what is active recalling,aus,0,1,71

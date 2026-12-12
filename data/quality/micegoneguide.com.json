@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-28",
-    "modified": 17,
-    "share": 0.586,
-    "engine": 0
-   },
    {
     "date": "2026-11-30",
     "modified": 11,
@@ -25,22 +19,27 @@
     "modified": 4,
     "share": 0.138,
     "engine": 0
+   },
+   {
+    "date": "2026-12-11",
+    "modified": 3,
+    "share": 0.103,
+    "engine": 0
    }
   ],
-  "max_share": 0.586,
+  "max_share": 0.379,
   "alert": true,
   "posts": 29,
   "bulk": {
-   "date": "2026-12-03",
-   "owner_modified": 4,
+   "date": "2026-12-11",
+   "owner_modified": 3,
    "engine": 0,
    "posts": 29,
-   "visible": 4,
+   "visible": 3,
    "clicks_28d": 1,
    "urls": [
     "https://micegoneguide.com/best-bait-for-mouse-traps/",
     "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/"
    ]
   }
@@ -112,7 +111,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "year": 2026,
   "audited": 46,
   "wordpress_day": "2026-12-09",

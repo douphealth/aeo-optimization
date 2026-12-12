@@ -1,55 +1,16 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
- "picked": [
-  {
-   "url": "https://mysticaldigits.com/life-path-number-calculator/",
-   "query": "",
-   "gap": 0.0,
-   "changes": [
-    {
-     "kind": "seo_description",
-     "before": "Use the standard Life Path number calculator method, learn the exact formula, protect Master Numbers, and read practical meanings for Life Path 1-9, 11, 22, and 33.",
-     "after": "Remember: each number describes recurring themes and tendencies — not a predetermined fate.",
-     "reasons": [
-      "truncated"
-     ],
-     "how": "the page's own first answer sentence"
-    }
-   ],
-   "result": "live"
-  },
-  {
-   "url": "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
-   "query": "",
-   "gap": 0.0,
-   "changes": [
-    {
-     "kind": "seo_title",
-     "before": "Angel Number 555 Meaning in Love, Career and Money | Mystical Digits",
-     "after": "Angel Number 555 Meaning in Love, Career and Money",
-     "reasons": [
-      "truncated"
-     ],
-     "how": "brand suffix dropped: the title fits 60 characters without it"
-    }
-   ],
-   "result": "live"
-  }
- ],
+ "picked": [],
  "skipped": [],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
- "candidates": 2,
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+ "candidates": 0,
  "stats": {
-  "seo_title_not_seen_by_google": 5,
-  "seo_description_not_seen_by_google": 1,
-  "seo_title_candidates": 1,
-  "seo_description_candidates": 1,
   "about_site_or_utility": 3,
-  "pages": 2,
+  "pages": 0,
   "suffix": "",
   "site_clicks": 0,
   "site_expected": 0.9,
@@ -57,10 +18,8 @@
   "ctr_suppressed": true
  },
  "counts": {
-  "candidates": 2,
-  "seo_description_live": 1,
-  "seo_title_live": 1,
-  "written": 2,
-  "live": 2
+  "candidates": 0,
+  "written": 0,
+  "live": 0
  }
 }

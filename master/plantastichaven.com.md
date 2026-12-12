@@ -1,6 +1,6 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -36,9 +36,10 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 161 | Paste the approved SEO fields for https://plantastichaven.com/houseplants-for-air-conditioning/ in the SEO plugin: Yoast SEO title → Best Indoor Plants for Airc | refresh | agent | open | 2026-12-01 |  |
 | 162 | Add your own first-hand evidence to the 2 Claude-written refreshes published without any (no revert needed). /philodendron-light-requirements/ (r-plantastichave | refresh | grouped | open | 2026-12-01 |  |
 | 244 | record a short video answering "plants that look like spider plants" and embed it on /plants-that-look-like-spider-plants/ | seo:video | grouped | open | 2026-12-07 |  |
-| 292 | Watch: bulk sitemap-date changes without an engine save on 7 sites; no date is moved to look fresh | group:bulk-dates | watch | open | 2026-12-10 |  |
+| 292 | Watch: bulk sitemap-date changes without an engine save on 8 sites; no date is moved to look fresh | group:bulk-dates | watch | open | 2026-12-10 |  |
 | 296 | Content that needs first-hand facts: 10 pages on plantastichaven.com (questions, rising queries, striking distance, video, own evidence); the engine cannot writ | group:content | owner | open | 2026-12-10 |  |
 | 297 | Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on plantastichaven.com | group:monetization | owner | open | 2026-12-10 |  |
+| 326 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 54 | set name on homepage schema to "PlantasticHaven" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 135 | Add the WP_AUTH_PLANTASTICHAVEN_COM secret so approved content refreshes can publish (.venv\Scripts\python.exe infra\setup_secrets.py --wordpress) | refresh | owner | done | 2026-11-30 | 2026-12-10 |
 | 144 | restore HTTP 200 on 40 new/updated page(s), e.g. /philodendron-propagation-methods-guide/ | publish-to-index | owner | done | 2026-12-01 | 2026-12-10 |

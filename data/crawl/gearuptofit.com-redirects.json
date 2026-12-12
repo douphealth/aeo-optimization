@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -1179,6 +1179,14 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+   "href": "/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue",
+   "status": 301,
+   "location": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2211,14 +2219,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/top-10-strength-training-exercises/",
-   "href": "https://gearuptofit.com/author/fitness-team/",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/top-10-strength-training-exercises/",
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
@@ -2323,25 +2323,9 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
    "href": "https://gearuptofit.com/fitness/video-workout/",
    "status": 301,
    "location": "https://gearuptofit.com/video-workout/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -9186,6 +9170,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/supplement-match/",
+   "href": "https://gearuptofit.com/health/best-supplements-2025/",
+   "status": 301,
+   "location": "https://gearuptofit.com/health/best-supplements/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/terms-of-service/",
    "href": "/contact-us/",
    "status": 301,
@@ -9566,6 +9558,14 @@
    "href": "https://gearuptofit.com/fitness/walking-vs-running-easy-to-fit-into-your-busy-schedule",
    "status": 301,
    "location": "https://gearuptofit.com/fitness/walking-vs-running-easy-to-fit-into-your-busy-schedule/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+   "href": "https://gearuptofit.com/health/sleep-and-weight-loss-surprising-link-you-need-to-know",
+   "status": 301,
+   "location": "https://gearuptofit.com/health/sleep-and-weight-loss-surprising-link-you-need-to-know/",
    "final_status": 200,
    "final_canonical_self": null
   },

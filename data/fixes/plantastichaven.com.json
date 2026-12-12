@@ -245,28 +245,34 @@
   "date": "2026-11-30",
   "url": "https://plantastichaven.com/snake-plant-light-requirements/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-12",
   "post_id": 8472,
-  "rechecked": "2026-12-06"
+  "rechecked": "2026-12-12",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-11-30",
   "url": "https://plantastichaven.com/succulent-soil-mix/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-12",
   "post_id": 10720,
-  "rechecked": "2026-12-06"
+  "rechecked": "2026-12-12",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-11-30",
   "url": "https://plantastichaven.com/house-plants-with-variegated-leaves/",
   "fix": "faq_schema",
-  "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-06 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-12",
   "post_id": 3314,
-  "rechecked": "2026-12-06"
+  "rechecked": "2026-12-12",
+  "rechecks": 1,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-11-30",
@@ -314,7 +320,9 @@
   "fix": "refresh",
   "result": "saved",
   "detail": "r-3426-20261130: 15 edits",
-  "post_id": 3426
+  "post_id": 3426,
+  "final": "no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+  "final_on": "2026-12-12"
  },
  {
   "date": "2026-11-30",
@@ -322,7 +330,9 @@
   "fix": "refresh",
   "result": "saved",
   "detail": "r-3442-20261130: 15 edits",
-  "post_id": 3442
+  "post_id": 3442,
+  "final": "no re-check possible: saved before the refresh kept what to look for (expect); never confirmed live",
+  "final_on": "2026-12-12"
  },
  {
   "date": "2026-12-01",
@@ -984,8 +994,8 @@
   "url": "https://plantastichaven.com/philodendron-imperial-red-care/",
   "target": "https://plantastichaven.com/how-to-start-a-philodendron/",
   "fix": "internal_links",
-  "result": "unverified",
-  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-12",
   "anchors_sig": "6435d6dddb",
   "anchor": "How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering",
   "how": "related",
@@ -994,8 +1004,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:13:16Z",
   "live_status": 403,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-12",
+  "rechecks": 2,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-09",
@@ -1056,8 +1067,8 @@
   "url": "https://plantastichaven.com/philodendron-billietiae-care/",
   "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
   "fix": "internal_links",
-  "result": "unverified",
-  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked)",
+  "result": "live",
+  "detail": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any post); live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-bypassing fetch on 2026-12-10 (live page answered a bot challenge (HTTP 403), not checked); the public page is walled for this runner (live page answered a bot challenge (HTTP 403), not checked); confirmed in WordPress's rendered content of the post (authenticated REST) on 2026-12-12",
   "anchors_sig": "29a7497677",
   "anchor": "Prince of Orange Philodendron Care: Expert Tips for Success",
   "how": "related",
@@ -1066,8 +1077,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:13:20Z",
   "live_status": 403,
-  "rechecked": "2026-12-10",
-  "rechecks": 1
+  "rechecked": "2026-12-12",
+  "rechecks": 2,
+  "verified_by": "rest_rendered"
  },
  {
   "date": "2026-12-10",
@@ -1390,5 +1402,312 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/houseplants-for-mental-health/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "id": "sa-plantastichaven-11914-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+  "fix": "seo_title",
+  "post_id": 11914,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": ""
+  },
+  "served_before": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes - PlantasticHaven",
+  "after": {
+   "title": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "string of pearls indoor care",
+  "impressions": 815,
+  "clicks": 0,
+  "expected_clicks": 3.3,
+  "backup": "backups/plantastichaven.com/11914-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:47:54+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-3317-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/spider-cactus-plant/",
+  "fix": "seo_description",
+  "post_id": 3317,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Learn what people usually mean by spider cactus plant, how to identify this cactus more accurately, and what light, watering, and soil conditions help it grow well."
+  },
+  "served_before": "Learn what people usually mean by spider cactus plant, how to identify this cactus more accurately, and what light, watering, and soil conditions help it grow well.",
+  "after": {
+   "description": "Unlike a standard botanical name, \"spider cactus plant\" can refer to several different plants with narrow or trailing growth."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "spider cactus",
+  "impressions": 36,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/3317-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:00+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-10717-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/maranta-vs-calathea/",
+  "fix": "seo_title",
+  "post_id": 10717,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": ""
+  },
+  "served_before": "Maranta vs Calathea: Differences, Care & Which Is Easier - PlantasticHaven",
+  "after": {
+   "title": "Maranta vs Calathea: Differences, Care & Which Is Easier"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "",
+  "impressions": 7,
+  "clicks": 0,
+  "expected_clicks": 0.1,
+  "backup": "backups/plantastichaven.com/10717-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:08+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-11136-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/crochet-house-plants-patterns/",
+  "fix": "seo_title",
+  "post_id": 11136,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": ""
+  },
+  "served_before": "Crochet House Plants: 5 Easy DIY Patterns for Beginners - PlantasticHaven",
+  "after": {
+   "title": "Crochet House Plants: 5 Easy DIY Patterns for Beginners"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "",
+  "impressions": 1,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/11136-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:16+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-3367-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/transplanting-spider-plants/",
+  "fix": "seo_description",
+  "post_id": 3367,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Use this practical guide to transplant a spider plant safely, reduce root stress, choose the right potting mix, and handle aftercare so the plant settles in faster."
+  },
+  "served_before": "Use this practical guide to transplant a spider plant safely, reduce root stress, choose the right potting mix, and handle aftercare so the plant settles in faster.",
+  "after": {
+   "description": "If the plant is healthy and the pot still drains well, you do not need to transplant on a rigid schedule."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/3367-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:22+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-7047-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/plant-propagation-guide/",
+  "fix": "seo_title",
+  "post_id": 7047,
+  "kind": "pages",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": ""
+  },
+  "served_before": "Plant Propagation Guide - Free Plants from Cuttings - PlantasticHaven",
+  "after": {
+   "title": "Plant Propagation Guide — Free Plants from Cuttings"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/7047-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:29+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-9896-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+  "fix": "seo_description",
+  "post_id": 9896,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Learn whether snake plant is toxic to cats and dogs, what to do after chewing, how to place it safely, and which upright pet-safer alternatives may fit your home."
+  },
+  "served_before": "Learn whether snake plant is toxic to cats and dogs, what to do after chewing, how to place it safely, and which upright pet-safer alternatives may fit your home.",
+  "after": {
+   "description": "Keep it out of reach, especially because the stiff upright leaves can be easy for curious pets to bite."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/9896-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:35+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-8949-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/shop/",
+  "fix": "seo_title",
+  "post_id": 8949,
+  "kind": "pages",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": "Houseplant Tools & Supplies: What to Buy & Skip | PlantasticHaven"
+  },
+  "served_before": "Houseplant Tools & Supplies: What to Buy & Skip | PlantasticHaven",
+  "after": {
+   "title": "Houseplant Tools & Supplies: What to Buy & Skip"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/8949-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:41+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-plantastichaven-3329-20261212",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/orange-spider-plant/",
+  "fix": "seo_description",
+  "post_id": 3329,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Learn what people usually mean by orange spider plant, how to identify this plant correctly, and what light, watering, and care conditions keep it healthy indoors."
+  },
+  "served_before": "Learn what people usually mean by orange spider plant, how to identify this plant correctly, and what light, watering, and care conditions keep it healthy indoors.",
+  "after": {
+   "description": "The \"orange\" is usually in the stems or petioles rather than the leaf blade."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/plantastichaven.com/3329-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:47+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "ta-plantastichaven-3394-20261212",
+  "fix": "content_tier_a",
+  "date": "2026-12-12",
+  "url": "https://plantastichaven.com/how-to-stake-philodendron/",
+  "post_id": 3394,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "summary_added",
+    "after": "To stake a philodendron, install a moss pole, coir pole, or sturdy plant support close to the main stem, tie the vine loosely with soft ties, and guide each active node toward the support. For climbing philodendrons, proper support can improve stability, leaf size, and overall shape.",
+    "method": "extractive",
+    "copied_from": {
+     "tested": 53,
+     "paragraph": 2,
+     "section": "Quick Answer",
+     "score": 4.93,
+     "overlap": "2/2",
+     "sentences": 2
+    }
+   }
+  ],
+  "ymyl": false,
+  "words_before": 1761,
+  "words_after": 1808,
+  "modified_before": "2026-11-28T07:44:21",
+  "note": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "backup": "backups/plantastichaven.com/3394-2026-12-12-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "c21077c5110485c663037c833054acb0afb460b8",
+  "new_sha": "83295ef76121104f2b88bbc260e8634fdbd38e68",
+  "at": "2026-12-12T03:49:25+00:00",
+  "kept_modified": true,
+  "after_sha": "83295ef76121104f2b88bbc260e8634fdbd38e68",
+  "modified_after": "2026-11-28T07:44:21",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page (read as a browser)"
  }
 ]

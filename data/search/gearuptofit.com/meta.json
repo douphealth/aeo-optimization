@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "https://gearuptofit.com/",
-  "start": "2026-11-11",
-  "end": "2026-12-08",
-  "prior_start": "2026-10-14",
-  "prior_end": "2026-11-10",
+  "start": "2026-11-12",
+  "end": "2026-12-09",
+  "prior_start": "2026-10-15",
+  "prior_end": "2026-11-11",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "250003756"
   ],
   "streams": "primary",
-  "start": "2026-11-06",
-  "end": "2026-12-10",
+  "start": "2026-11-07",
+  "end": "2026-12-11",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,19 +26,19 @@
  "bing": {
   "source": "api",
   "site_url": "https://gearuptofit.com/",
-  "pulled": "2026-12-11",
+  "pulled": "2026-12-12",
   "weeks": 4,
-  "start": "2026-11-06",
-  "end": "2026-12-03",
+  "start": "2026-11-13",
+  "end": "2026-12-10",
   "pages_all_start": "2025-08-22",
   "pages_all_end": "2026-12-03",
   "pages_all_weeks": 67,
-  "daily_end": "2026-12-09",
-  "crawl_end": "2026-12-10",
+  "daily_end": "2026-12-10",
+  "crawl_end": "2026-12-11",
   "crawl_ok": true,
-  "site_clicks_in_window": 557,
-  "page_clicks_in_window": 388,
-  "page_queries_pulled": "2026-12-07",
+  "site_clicks_in_window": 516,
+  "page_clicks_in_window": 275,
+  "page_queries_pulled": "2026-12-12",
   "page_queries_complete": true,
   "links_day": "2026-12-09",
   "links_complete": true,
@@ -47,22 +47,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-11"
+  "pulled": "2026-12-12"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-11",
-  "crawl_end": "2026-12-10"
+  "pulled": "2026-12-12",
+  "crawl_end": "2026-12-11"
  },
  "page_daily": {
   "source": "api",
   "property": "https://gearuptofit.com/",
-  "start": "2026-08-11",
-  "end": "2026-12-08",
-  "pulled": "2026-12-11",
-  "settled_through": "2026-12-06",
+  "start": "2026-08-12",
+  "end": "2026-12-09",
+  "pulled": "2026-12-12",
+  "settled_through": "2026-12-07",
   "days_fetched": 3,
-  "rows": 124
+  "rows": 120
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "250003756",
-  "start": "2026-11-13",
-  "end": "2026-12-10",
-  "pulled": "2026-12-11",
-  "outbound_clicks": 79,
-  "affiliate_clicks": 77
+  "start": "2026-11-14",
+  "end": "2026-12-11",
+  "pulled": "2026-12-12",
+  "outbound_clicks": 77,
+  "affiliate_clicks": 75
  },
  "ga4_revenue": {
   "source": "api",
   "property": "250003756",
-  "start": "2026-11-11",
-  "end": "2026-12-08",
-  "pulled": "2026-12-11",
+  "start": "2026-11-12",
+  "end": "2026-12-09",
+  "pulled": "2026-12-12",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,16 +92,16 @@
   "250003756": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-11",
+   "checked": "2026-12-12",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-10"
+    "end": "2026-12-11"
    },
    "fetched": {
-    "start": "2026-12-07",
-    "end": "2026-12-10"
+    "start": "2026-12-08",
+    "end": "2026-12-11"
    },
-   "sessions_fetched": 8,
+   "sessions_fetched": 5,
    "role": "stream"
   }
  },
@@ -110,12 +110,12 @@
   "properties": [
    "250003756"
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
  },
  "index": {
   "source": "api",
   "property": "https://gearuptofit.com/",
-  "inspected": "2026-12-11",
+  "inspected": "2026-12-12",
   "count": 1195
  },
  "history_16m": {

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-28",
-    "modified": 52,
-    "share": 0.377,
-    "engine": 0
-   },
    {
     "date": "2026-11-29",
     "modified": 2,
@@ -61,6 +55,12 @@
     "modified": 3,
     "share": 0.022,
     "engine": 0
+   },
+   {
+    "date": "2026-12-11",
+    "modified": 11,
+    "share": 0.08,
+    "engine": 0
    }
   ],
   "max_share": 0.42,
@@ -71,7 +71,7 @@
    "owner_modified": 17,
    "engine": 0,
    "posts": 138,
-   "visible": 17,
+   "visible": 15,
    "clicks_28d": 0,
    "urls": [
     "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
@@ -79,12 +79,10 @@
     "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
     "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
     "https://frenchyfab.com/french-bulldog-off-leash-training/",
-    "https://frenchyfab.com/french-bulldog-socialization-guide/",
     "https://frenchyfab.com/french-bulldog-training-essentials/",
     "https://frenchyfab.com/french-bulldog-training-tips/",
     "https://frenchyfab.com/french-bulldog-weight-guide/",
     "https://frenchyfab.com/french-bulldog-weight-management-framework/",
-    "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
     "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
     "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
     "https://frenchyfab.com/senior-french-bulldog-care-guide/",
@@ -217,7 +215,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "year": 2026,
   "audited": 150,
   "wordpress_day": "2026-12-09",
