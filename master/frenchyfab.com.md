@@ -23,8 +23,8 @@ _Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change 
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 217 | set an og:image from the page, not the site logo on 2 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 149 | shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 290 | shorten the meta description on 4 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/ | publish-to-index | agent | open | 2026-12-09 |  |
+| 149 | shorten the title on 5 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ | publish-to-index | owner | open | 2026-12-01 |  |
+| 290 | shorten the meta description on 4 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | agent | open | 2026-12-09 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | grouped | open | 2026-11-28 |  |
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | grouped | open | 2026-11-28 |  |
 | 277 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
@@ -101,6 +101,15 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 
 ## Changelog
 
+- 2026-12-12 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/french-bulldog-vaccination-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/food-aggression-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 GSC inspection of https://frenchyfab.com/: indexed
+- 2026-12-12 GSC inspection of https://frenchyfab.com/crate-training-french-bulldog-guide/: indexed
+- 2026-12-12 GSC inspection of https://frenchyfab.com/french-bulldog-puppy-care/: indexed
+- 2026-12-12 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars)
+- 2026-12-12 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars)
 - 2026-12-11 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-13
@@ -172,16 +181,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 32 pages after co
 - 2026-12-03 recovered https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; indexing: IndexNow sent by a sibling engine, GSC not inspected; fixes: shorten the title (79 chars)
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-health-101-guide/; indexing: IndexNow sent by a sibling engine, GSC not inspected
 - 2026-12-03 recovered https://frenchyfab.com/french-bulldog-eye-care-protocol/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/are-french-bulldogs-good-with-kids/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/what-can-french-bulldogs-not-eat/; indexing: IndexNow sent by a sibling engine, GSC not inspected; fixes: shorten the title (75 chars)
-- 2026-12-03 recovered https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-celebrities/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/; indexing: IndexNow sent by a sibling engine, GSC not inspected
-- 2026-12-03 recovered https://frenchyfab.com/french-bulldog-product-hub/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
-_… 124 older lines in data/sections/frenchyfab.com/_
+_… 133 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 

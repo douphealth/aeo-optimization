@@ -1,3 +1,12 @@
+- 2026-12-12 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/french-bulldog-vaccination-guide/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 published https://frenchyfab.com/food-aggression-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-12 GSC inspection of https://frenchyfab.com/: indexed
+- 2026-12-12 GSC inspection of https://frenchyfab.com/crate-training-french-bulldog-guide/: indexed
+- 2026-12-12 GSC inspection of https://frenchyfab.com/french-bulldog-puppy-care/: indexed
+- 2026-12-12 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars)
+- 2026-12-12 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars)
 - 2026-12-11 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-13

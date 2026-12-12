@@ -146,6 +146,15 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Changelog
 
+- 2026-12-12 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-14
+- 2026-12-12 published https://gearuptogrow.com/personal-development/build-confidence/; indexing: GSC inspection queued for 2026-12-14
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/: indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/learning-development/chunking-method/: URL is unknown to Google
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/personal-development/morning-routine/: URL is unknown to Google
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/context-switching/: indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/mental-clarity-guide/: Discovered - currently not indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/productivity-mindset/: Crawled - currently not indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/stop-multitasking/: Discovered - currently not indexed
 - 2026-12-11 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://gearuptogrow.com/health/focus-supplements/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-12
@@ -217,16 +226,7 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 - 2026-11-28 published https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/learning-development/assertiveness-training/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/time-blocking-guide/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/daily-affirmations/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/sleep-better/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/brain-foods/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/focus-supplements/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/cognitive-function/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/life-management/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/goal-achievement/; indexing: IndexNow report-only, GSC not inspected
-_… 10 older lines in data/sections/gearuptogrow.com/_
+_… 19 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

@@ -1,3 +1,14 @@
+- 2026-12-12 published https://plantastichaven.com/are-spider-plants-toxic-to-cats/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/houseplants-for-bathrooms/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/pet-friendly-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/philodendron-micans-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/pink-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/purple-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 published https://plantastichaven.com/solid-green-spider-plants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-12 GSC inspection of https://plantastichaven.com/: indexed
+- 2026-12-12 GSC inspection of https://plantastichaven.com/plant-light-requirements/: indexed
 - 2026-12-11 published https://plantastichaven.com/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-11 GSC inspection of https://plantastichaven.com/can-spider-plants-live-outside/: indexed
 - 2026-12-11 GSC inspection of https://plantastichaven.com/fuzzy-petiole-philodendron-care/: indexed

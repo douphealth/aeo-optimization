@@ -19,11 +19,11 @@ _Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a pa | quality | grouped | open | 2026-12-01 |  |
 | 285 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpres | crawler monitor | owner | open | 2026-12-08 |  |
-| 59 | shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
+| 59 | shorten the title on 17 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-affiliate-marketing/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 102 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 120 URLs (1%). Merge or noindex the weakest 4 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 289 | fix broken internal link on 3 new/updated page(s), e.g. /ai/agility-writer-review/ | publish-to-index | agent | open | 2026-12-09 |  |
+| 289 | fix broken internal link on 2 new/updated page(s), e.g. /ai/agility-writer-review/ | publish-to-index | agent | open | 2026-12-09 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | grouped | open | 2026-11-28 |  |
 | 18 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /tools/commission-calculator/ | monetization | grouped | open | 2026-11-28 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | grouped | open | 2026-12-07 |  |
@@ -151,6 +151,10 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 
 ## Changelog
 
+- 2026-12-12 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-14
+- 2026-12-12 GSC inspection of https://affiliatemarketingforsuccess.com/: indexed
+- 2026-12-12 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; re-check of an open row; fixes: shorten the title (68 chars)
+- 2026-12-12 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; re-check of an open row; fixes: shorten the title (78 chars)
 - 2026-12-11 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-12
 - 2026-12-11 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/: URL is unknown to Google
@@ -227,11 +231,7 @@ Non-overlapping estimate: **+5 organic clicks a month** across 50 pages after co
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (92 chars)
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (67 chars)
 - 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google; fixes: shorten the title (78 chars)
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/commission-calculator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC URL is unknown to Google
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-_… 58 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 62 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

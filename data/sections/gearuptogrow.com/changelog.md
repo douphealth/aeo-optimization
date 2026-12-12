@@ -1,3 +1,12 @@
+- 2026-12-12 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-14
+- 2026-12-12 published https://gearuptogrow.com/personal-development/build-confidence/; indexing: GSC inspection queued for 2026-12-14
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/: indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/learning-development/chunking-method/: URL is unknown to Google
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/personal-development/morning-routine/: URL is unknown to Google
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/context-switching/: indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/mental-clarity-guide/: Discovered - currently not indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/productivity-mindset/: Crawled - currently not indexed
+- 2026-12-12 GSC inspection of https://gearuptogrow.com/productivity/stop-multitasking/: Discovered - currently not indexed
 - 2026-12-11 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://gearuptogrow.com/health/focus-supplements/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-12
