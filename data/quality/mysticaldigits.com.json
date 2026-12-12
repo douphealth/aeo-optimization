@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-28",
-    "modified": 138,
-    "share": 1.19,
-    "engine": 0
-   },
    {
     "date": "2026-11-30",
     "modified": 255,
@@ -67,78 +61,85 @@
     "modified": 54,
     "share": 0.466,
     "engine": 0
+   },
+   {
+    "date": "2026-12-11",
+    "modified": 55,
+    "share": 0.474,
+    "engine": 0
    }
   ],
   "max_share": 2.198,
   "alert": true,
   "posts": 116,
   "bulk": {
-   "date": "2026-12-10",
-   "owner_modified": 54,
+   "date": "2026-12-11",
+   "owner_modified": 55,
    "engine": 0,
    "posts": 116,
-   "visible": 54,
-   "clicks_28d": 1,
+   "visible": 55,
+   "clicks_28d": 0,
    "urls": [
+    "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
+    "https://mysticaldigits.com/numerology-and-sexual-compatibility/",
+    "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
+    "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
+    "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+    "https://mysticaldigits.com/how-to-check-numerology-for-baby-names/",
+    "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
+    "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
+    "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+    "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
+    "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
+    "https://mysticaldigits.com/unlocking-compatibility-between-life-paths-1-and-11/",
+    "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
+    "https://mysticaldigits.com/angel-number-666-meaning/",
+    "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
+    "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+    "https://mysticaldigits.com/angel-number-1221-meaning/",
+    "https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/",
+    "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
+    "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
+    "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+    "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
+    "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
+    "https://mysticaldigits.com/life-path-number-7/",
+    "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
+    "https://mysticaldigits.com/decoding-the-power-of-life-path-number-30/",
+    "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
+    "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
+    "https://mysticaldigits.com/numerology-name-change-after-divorce/",
+    "https://mysticaldigits.com/numerology-dream-interpretation/",
+    "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
+    "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+    "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
+    "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
+    "https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/",
+    "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+    "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
+    "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+    "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+    "https://mysticaldigits.com/numerology-shadow-work/",
+    "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
+    "https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/",
+    "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
+    "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+    "https://mysticaldigits.com/numerology-stress-management/",
+    "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+    "https://mysticaldigits.com/soul-urge-personal-profiles/",
     "https://mysticaldigits.com/angel-number-1111-meaning/",
     "https://mysticaldigits.com/angel-number-1212-meaning/",
-    "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-    "https://mysticaldigits.com/life-path-number-calculator/",
-    "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "https://mysticaldigits.com/best-numerology-calculator/",
-    "https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/",
-    "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
-    "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "https://mysticaldigits.com/number-synchronicities-significance-guide/",
-    "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
-    "https://mysticaldigits.com/numerology-career-guidance/",
-    "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
-    "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
-    "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "https://mysticaldigits.com/house-numerology-calculator-guide/",
-    "https://mysticaldigits.com/angel-number-919-meaning/",
-    "https://mysticaldigits.com/angel-number-808-meaning/",
-    "https://mysticaldigits.com/angel-number-707-meaning/",
-    "https://mysticaldigits.com/life-path-number-7/",
-    "https://mysticaldigits.com/how-to-read-numerology-chart/",
-    "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
-    "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
-    "https://mysticaldigits.com/numerology-symbols-refresh/",
-    "https://mysticaldigits.com/chaldean-numerology-calculator/",
-    "https://mysticaldigits.com/life-path-number-compatibility/",
-    "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
-    "https://mysticaldigits.com/life-path-number-4-compatibility/",
-    "https://mysticaldigits.com/how-is-number-13-in-numerology/",
-    "https://mysticaldigits.com/how-is-14-in-numerology/",
-    "https://mysticaldigits.com/delve-into-the-meaning-of-26-through-number-numerology/",
-    "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/",
-    "https://mysticaldigits.com/numerology-number-meanings-1-9/",
-    "https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start/",
-    "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
-    "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
-    "https://mysticaldigits.com/understanding-the-influence-of-number-4-in-numerology/",
-    "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
-    "https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/",
-    "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/",
-    "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
-    "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "https://mysticaldigits.com/how-is-number-8-in-numerology/",
-    "https://mysticaldigits.com/life-path-3-8-compatibility-guide/",
-    "https://mysticaldigits.com/love-and-harmony-numerology-number-9-marriage/",
-    "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
-    "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
-    "https://mysticaldigits.com/numerology-name-correction-for-success/",
-    "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
-    "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-connect-us-with-our-higher-self/"
+    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/"
    ]
   }
  },
  "exposed": [
   {
    "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
-   "title": "Best Books to Learn Chaldean Numerology in 2026",
+   "title": "Best Books to Learn Chaldean Numerology",
    "intent": "best",
    "missing": [
+    "first_hand",
     "methodology",
     "citations"
    ],
@@ -147,7 +148,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "year": 2026,
   "audited": 134,
   "wordpress_day": "2026-12-09",
@@ -1051,7 +1052,7 @@
    {
     "url": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
     "title": "Personal Year 7 Numerology Guide [2026] | Mystical Digits",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -1339,7 +1340,7 @@
    {
     "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
     "title": "Gift Number Calculator: Discover Your 2026 Numerology Talents",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -1633,7 +1634,7 @@
    {
     "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
     "title": "Master Numbers in Love: How 11,22,33 Shape Bonds",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",

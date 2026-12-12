@@ -1,3 +1,6 @@
+- 2026-12-12 · 2 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/ai-revenue-operator-pack ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/product/ai-revenue-operator-pack-product ·  · dropped from the sitemap
 - 2026-11-30 · 1 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/\nSitemap: ·  · llms.txt link returns 404
 - 2026-11-29 · 1 regressions · 0 fixes

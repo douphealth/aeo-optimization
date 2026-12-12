@@ -1,0 +1,94 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://mysticaldigits.com/how-to-check-numerology-for-baby-names/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/how-to-check-numerology-for-baby-names/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
+   "target": "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/ | https://mysticaldigits.com/personality-number-33-6-in-numerology/ | https://mysticaldigits.com/what-are-master-numbers-exploring-numerological-mastery/ | https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/ | https://mysticaldigits.com/in-numerology-what-does-11-mean/ | https://mysticaldigits.com/the-influence-of-master-numbers-in-love/ | https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/ | https://mysticaldigits.com/unveiling-the-secrets-of-master-numbers-11-22-and-33/ | any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://mysticaldigits.com/numerology-stress-management/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/numerology-stress-management/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://mysticaldigits.com/dive-into-your-inner-dream-number/",
+   "target": "any published post on mysticaldigits.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://mysticaldigits.com/dive-into-your-inner-dream-number/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/mysticaldigits.com/<post id>-2026-12-12-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 6,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

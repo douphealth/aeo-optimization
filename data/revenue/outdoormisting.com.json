@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "domain": "outdoormisting.com",
  "status": "no_ga4",
  "reason": "no GA4 property in sites.yaml",
@@ -31,5 +31,6 @@
    "fix": "Export network earnings (e.g. Associates reports) for the same period; until then revenue per visit excludes commissions",
    "owner": "owner"
   }
- ]
+ ],
+ "affiliate_clicks": null
 }

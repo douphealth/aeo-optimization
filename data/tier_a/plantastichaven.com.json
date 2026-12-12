@@ -1,37 +1,19 @@
 {
- "day": "2026-12-11",
- "picked": [],
+ "day": "2026-12-12",
+ "picked": [
+  {
+   "url": "https://plantastichaven.com/how-to-stake-philodendron/",
+   "id": "ta-plantastichaven-3394-20261212",
+   "result": "live"
+  }
+ ],
  "skipped": [
   {
    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (seo_copy); tried again on a later run"
-  },
-  {
-   "url": "https://plantastichaven.com/blue-house-plants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://plantastichaven.com/houseplants-for-mental-health/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-08 (seo_copy); tried again on a later run"
-  },
-  {
-   "url": "https://plantastichaven.com/troubleshooting-philodendron-plants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-red-emerald-care/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/diy-macrame-plant-hangers/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
@@ -39,394 +21,59 @@
    "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/spider-plant-vs-dracaena/",
+   "url": "https://plantastichaven.com/monstera-care-guide/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/how-often-to-water-indoor-plants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/succulent-soil-mix/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-micans-care/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  }
- ],
- "owner": [
-  {
-   "url": "https://plantastichaven.com/blue-house-plants/",
-   "refresh": "r-plantastichaven-8390-20261211",
-   "why": "summary needs the owner"
-  },
-  {
-   "url": "https://plantastichaven.com/lemon-lime-philodendron-care/",
-   "refresh": "r-plantastichaven-3335-20261211",
-   "why": "summary needs the owner"
-  }
- ],
- "sections": [
-  {
-   "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "spider plant non-toxic ✓",
-     "count": 4
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/crochet-house-plants-patterns/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "Hook Recs (Amazon Associates Hidden Gem)"
-    },
-    {
-     "type": "empty_section",
-     "heading": "Chapter 12 - Packaging & Shipping: Turn Every Package into Perpetual Marketing"
-    },
-    {
-     "type": "empty_section",
-     "heading": "Chapter 13 - Scale to Wholesale: One Facebook Live = 200 Units"
-    },
-    {
-     "type": "duplicate_heading",
-     "heading": "materials",
-     "count": 4
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/brown-spots-on-houseplant-leaves/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "quick comparison",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-propagation/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "The fastest, safest way to propagate snake plant"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "Real-life scenarios"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-care-guide/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "quick comparison",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/pothos-yellow-leaves/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "quick comparison",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/houseplant-propagation-station/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "More real-world examples"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "pro tip",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/diy-macrame-plant-hangers/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "frequently asked questions",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/pet-friendly-houseplants/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "More real-world examples"
-    },
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-verrucosum/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "Light: The Key to a Happy Verrucosum"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "frequently asked questions",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "frequently asked questions",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "frequently asked questions",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-splendid/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/where-to-buy-a-philodendron/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 3
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "starter faq",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/humidity-and-spider-plants/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "tips to increase humidity for spider plants",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-undulata-cinderella/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "FAQs"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-melanochrysum/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "FAQs"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/prince-of-orange-philodendron/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "FAQs"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "FAQs"
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/split-leaf-philodendron-care/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-leaves-curling-and-yellow/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 2
-    }
-   ]
-  },
-  {
-   "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 4
-    }
-   ]
   },
   {
    "url": "https://plantastichaven.com/brick-planter-in-front-of-house/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 4
-    }
-   ]
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/philodendron-billietiae-care/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 5
-    }
-   ]
+   "url": "https://plantastichaven.com/bonnie-spider-plant/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/philodendron-cordatum-care/",
-   "findings": [
-    {
-     "type": "duplicate_heading",
-     "heading": "related posts",
-     "count": 5
-    }
-   ]
+   "url": "https://plantastichaven.com/pruning-and-shaping-philodendron-plants/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-   "findings": [
-    {
-     "type": "empty_section",
-     "heading": "More real-world examples"
-    }
-   ]
+   "url": "https://plantastichaven.com/houseplants-for-bathrooms/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/spider-plant-repotting/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/monstera-not-splitting/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
- "candidates": 52,
- "ymyl_pages": 10,
+ "owner": [],
+ "candidates": 40,
+ "ymyl_pages": 7,
  "counts": {
-  "sections_flagged": 33,
-  "tier_a_quick_answer_tried": 4,
-  "tier_a_owner_drafts": 2
+  "tier_a_quick_answer_tried": 1,
+  "tier_a_live": 1
  },
  "timing": {
-  "select": 0.8,
-  "reads": 10.1,
-  "plan": 0.6,
-  "writes": 0.0,
+  "select": 0.0,
+  "reads": 9.5,
+  "plan": 0.3,
+  "writes": 5.7,
   "posts_read": 12,
-  "seconds": 18.4
+  "seconds": 22.3
  }
 }

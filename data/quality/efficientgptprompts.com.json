@@ -1,5 +1,5 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-11-28",
-    "modified": 42,
-    "share": 0.09,
-    "engine": 0
-   },
    {
     "date": "2026-11-29",
     "modified": 10,
@@ -85,17 +79,83 @@
     "modified": 14,
     "share": 0.03,
     "engine": 5
+   },
+   {
+    "date": "2026-12-11",
+    "modified": 375,
+    "share": 0.806,
+    "engine": 0
    }
   ],
-  "max_share": 0.129,
-  "alert": false,
-  "posts": 465
+  "max_share": 0.806,
+  "alert": true,
+  "posts": 465,
+  "bulk": {
+   "date": "2026-12-11",
+   "owner_modified": 375,
+   "engine": 0,
+   "posts": 465,
+   "visible": 375,
+   "clicks_28d": 3,
+   "urls": [
+    "https://efficientgptprompts.com/life-lessons-journal-prompts/",
+    "https://efficientgptprompts.com/comedic-situations-and-setups/",
+    "https://efficientgptprompts.com/magical-kingdoms-and-enchanted-realms/",
+    "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
+    "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
+    "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+    "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
+    "https://efficientgptprompts.com/space-opera-drama-prompts/",
+    "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
+    "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
+    "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
+    "https://efficientgptprompts.com/the-importance-of-sustainable-living/",
+    "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/",
+    "https://efficientgptprompts.com/the-history-and-impact-of-feminism/",
+    "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
+    "https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/",
+    "https://efficientgptprompts.com/the-fabric-of-friendship/",
+    "https://efficientgptprompts.com/the-symphony-of-the-streets/",
+    "https://efficientgptprompts.com/celebrating-everyday-moments/",
+    "https://efficientgptprompts.com/the-art-of-letting-go/",
+    "https://efficientgptprompts.com/second-chance-at-romance/",
+    "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+    "https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/",
+    "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
+    "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
+    "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
+    "https://efficientgptprompts.com/college-application-personal-statement-ideas/",
+    "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
+    "https://efficientgptprompts.com/the-power-of-love-romance-prompts/",
+    "https://efficientgptprompts.com/supernatural-horror-writing-prompts/",
+    "https://efficientgptprompts.com/the-unsolved-case-of-a-vanishing-town/",
+    "https://efficientgptprompts.com/heartstrings-emotional-drama-prompts/",
+    "https://efficientgptprompts.com/the-wild-west-lawmen-and-outlaws/",
+    "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
+    "https://efficientgptprompts.com/navigating-love-and-career-ambitions/",
+    "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
+    "https://efficientgptprompts.com/dystopian-society-scenarios/",
+    "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
+    "https://efficientgptprompts.com/whispers-of-the-past/",
+    "https://efficientgptprompts.com/the-politicians-deadly-secret/",
+    "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
+    "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
+    "https://efficientgptprompts.com/the-elizabethan-era-intrigue-and-conquest/",
+    "https://efficientgptprompts.com/the-human-condition/",
+    "https://efficientgptprompts.com/journey-through-time-prompts/",
+    "https://efficientgptprompts.com/supernatural-abilities-and-powers/",
+    "https://efficientgptprompts.com/historical-romance-in-different-eras/",
+    "https://efficientgptprompts.com/the-future-of-democracy/",
+    "https://efficientgptprompts.com/time-travel-ya-writing-ideas/",
+    "https://efficientgptprompts.com/the-power-of-writing-groups-connecting-with-other-writers-for-support-and-growth/"
+   ]
+  }
  },
  "exposed": [],
  "content": {
-  "day": "2026-12-11",
+  "day": "2026-12-12",
   "year": 2026,
-  "audited": 492,
+  "audited": 490,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 465,
   "wordpress_complete": true,

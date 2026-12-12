@@ -1,14 +1,14 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-12 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 85/100 over 483 articles
+- AEO page score: 85/100 over 481 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 492 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
+- Crawlers: 490 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 13
 - Google index: 128/492 sitemap URLs indexed (26%) · 145 crawled-not-indexed · 68 discovered · 22 unknown (inspected 2026-12-07)
 - Search Console 2026-11-07..2026-12-04: 8 clicks · 1833 impressions · position 29.4 · 1 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,10 +17,12 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
+| 323 | Stop bulk date changes: 375 of 465 posts (81%) on efficientgptprompts.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
+| 324 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://efficientgptprompts.com/ai-revenue-operator-pack (unpub | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 41 new/updated page(s), e.g. /whispers-of-the-past/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 234 | shorten the meta description on 5 new/updated page(s), e.g. /promptgrade/ | publish-to-index | owner | open | 2026-12-04 |  |
+| 234 | shorten the meta description on 5 new/updated page(s), e.g. /promptgrade/ | publish-to-index | agent | open | 2026-12-04 |  |
 | 52 | shorten the title on 11 new/updated page(s), e.g. /love-and-sacrifice-heart-wrenching-decisions/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 228 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 229 | set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/ | publish-to-index | owner | open | 2026-12-03 |  |
@@ -33,6 +35,7 @@ _Generated 2026-12-11 from data/ by the AEO engine. Do not edit by hand: change 
 | 281 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 130 | Consolidate "prompt score" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
+| 332 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 56 | set name on homepage schema to "EfficientGPTPrompts" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 57 | set publisher on homepage schema to "Organization "EfficientGPTPrompts" (decide which entity publishes the site)" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 307 | Blocked on efficientgptprompts.com: Code Snippets executes no snippets on efficientgptprompts.com (CODE_SNIPPETS_SAFE_MODE in wp-config.php or a code_snippets/e | group:helper | owner | done | 2026-12-10 | 2026-12-10 |
@@ -101,6 +104,9 @@ Non-overlapping estimate: **+0 organic clicks a month** across 36 pages after co
 
 ## Crawler change history
 
+- 2026-12-12 · 2 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/ai-revenue-operator-pack ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/product/ai-revenue-operator-pack-product ·  · dropped from the sitemap
 - 2026-11-30 · 1 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/\nSitemap: ·  · llms.txt link returns 404
 - 2026-11-29 · 1 regressions · 0 fixes

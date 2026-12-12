@@ -1,0 +1,11 @@
+{
+ "post_id": 6783,
+ "kind": "pages",
+ "before": {
+  "title": "How PromptGrade Scores AI Prompts | Free Analyzer Guide",
+  "description": "Learn how PromptGrade scores AI prompts, what each quality dimension measures, and how to use the free analyzer to improve clarity, context, constraints, examples, format, role, and safety."
+ },
+ "after": {
+  "description": "PromptGrade is a free AI prompt analyzer and optimizer utility created by EfficientGPTPrompts."
+ }
+}

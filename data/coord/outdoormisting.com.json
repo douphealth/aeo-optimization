@@ -2,11 +2,12 @@
  "schema": "portfolio-coord/1",
  "repo": "douphealth/aeo-optimization",
  "domain": "outdoormisting.com",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "keep_days": 30,
  "acts": ["bing","indexnow","inspect","edit"],
  "covers": ["bing","edit","inspect"],
- "usage": {"bing":{"2026-11-30":21},"inspect":{"2026-12-11":2}},
+ "usage": {"bing":{"2026-11-30":21},"inspect":{"2026-12-11":2,"2026-12-12":4}},
+ "leases": [],
  "claims": [
   {"kind":"bing","url":"https://www.outdoormisting.com/","day":"2026-11-30","detail":"Bing URL Submission API"},
   {"kind":"bing","url":"https://www.outdoormisting.com/archive/","day":"2026-11-30","detail":"Bing URL Submission API"},
@@ -29,7 +30,11 @@
   {"kind":"bing","url":"https://www.outdoormisting.com/types-outdoor-cooling-solutions/","day":"2026-11-30","detail":"Bing URL Submission API"},
   {"kind":"bing","url":"https://www.outdoormisting.com/upgrading-outdoor-cooling-system/","day":"2026-11-30","detail":"Bing URL Submission API"},
   {"kind":"bing","url":"https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/","day":"2026-11-30","detail":"Bing URL Submission API"},
+  {"kind":"inspect","url":"https://www.outdoormisting.com/archive/","day":"2026-12-12","detail":"NEUTRAL"},
   {"kind":"inspect","url":"https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/","day":"2026-12-11","detail":"NEUTRAL"},
-  {"kind":"inspect","url":"https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/","day":"2026-12-11","detail":"PASS"}
+  {"kind":"inspect","url":"https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/","day":"2026-12-12","detail":"NEUTRAL"},
+  {"kind":"inspect","url":"https://www.outdoormisting.com/environmental-impact-outdoor-cooling/","day":"2026-12-12","detail":"PASS"},
+  {"kind":"inspect","url":"https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/","day":"2026-12-11","detail":"PASS"},
+  {"kind":"inspect","url":"https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/","day":"2026-12-12","detail":"NEUTRAL"}
  ]
 }

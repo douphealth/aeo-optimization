@@ -1,5 +1,5 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "share": 0.186,
  "blockers": [],
  "clusters": [],
@@ -7,7 +7,7 @@
  "skipped": {},
  "engine_edits": {
   "not_read": [
-   "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
+   "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]
  },
  "triage_twins": {

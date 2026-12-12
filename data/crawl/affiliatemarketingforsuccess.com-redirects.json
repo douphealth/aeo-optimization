@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -146,6 +146,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-seo/",
    "status": 404,
@@ -211,9 +219,25 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
    "href": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2026/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
    "final_status": 200,
    "final_canonical_self": null
   },

@@ -1,45 +1,54 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "share": 0.26,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "edited within 90 days": 219,
-  "GA4 visits in 90 days": 23,
-  "not thin": 137,
-  "Bing clicks": 32,
-  "Google clicks in the stored history": 28,
-  "linked from 5+ internal pages": 2,
-  "20+ Google impressions": 8,
-  "published within 180 days": 14,
+  "edited within 90 days": 283,
+  "GA4 visits in 90 days": 10,
+  "Bing clicks": 11,
+  "not thin": 65,
+  "affiliate value (ACE evidence)": 73,
+  "Google clicks in the stored history": 11,
+  "affiliate links (commercial value)": 5,
+  "published within 180 days": 13,
+  "20+ Google impressions": 1,
+  "linked from 5+ internal pages": 1,
   "trust or utility page": 5,
   "already noindex": 1
  },
  "utility": [],
  "engine_edits": {
   "explained": {
-   "this engine": 44,
-   "amazon-optimization": 33,
+   "this engine": 21,
    "revision check": 1
   },
   "not_read": [
-   "index-engine saves posts but publishes no per-post record this run (state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read): its edits count as the owner's"
+   "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]
  },
  "edit_review": [
-  "https://efficientgptprompts.com/the-importance-of-sustainable-living/",
+  "https://efficientgptprompts.com/the-power-of-silence/",
   "https://efficientgptprompts.com/medieval-times-life-in-castles/",
+  "https://efficientgptprompts.com/the-viking-age-raids-and-settlements/",
   "https://efficientgptprompts.com/sci-fi-universe-concepts/",
   "https://efficientgptprompts.com/the-corporate-espionage-game/",
-  "https://efficientgptprompts.com/the-viking-age-raids-and-settlements/",
   "https://efficientgptprompts.com/the-assassins-last-target/",
+  "https://efficientgptprompts.com/galactic-empires-and-political-intrigue/",
   "https://efficientgptprompts.com/love-in-the-digital-age/",
   "https://efficientgptprompts.com/environmental-conservation-efforts/",
+  "https://efficientgptprompts.com/satirical-comedy-concepts/",
+  "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+  "https://efficientgptprompts.com/seasons-of-life/",
   "https://efficientgptprompts.com/poetry-exploring-emotions-ideas-and-the-beauty-of-language/",
   "https://efficientgptprompts.com/high-school-drama-ya-prompts/",
-  "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+  "https://efficientgptprompts.com/laugh-out-loud-humor-writing-prompts/",
+  "https://efficientgptprompts.com/horror-writing-prompts-for-beginners/",
   "https://efficientgptprompts.com/life-lessons-journal-prompts/",
+  "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
   "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
+  "https://efficientgptprompts.com/art-history-analysis-essay-prompts/",
+  "https://efficientgptprompts.com/cultural-exploration-writing-prompts/",
   "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/"
  ],
  "picks": [
@@ -58,8 +67,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -68,66 +77,6 @@
     "words": 483,
     "triage_class": "healthy-indexed",
     "published": "2024-08-30",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 2
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-power-of-silence/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 494,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-03-17",
-    "modified": "2026-04-03",
-    "modified_by": "",
-    "internal_inlinks": 2
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/seasons-of-life/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 528,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-07-28",
     "modified": "2026-07-15",
     "modified_by": "",
     "internal_inlinks": 2
@@ -148,8 +97,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -160,36 +109,6 @@
     "published": "2024-07-10",
     "modified": "2026-12-09",
     "modified_by": "this engine internal_links 2026-12-09T03:41Z",
-    "internal_inlinks": 2
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/screenwriting-writing-for-film-and-television/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 565,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-08-22",
-    "modified": "2026-11-28",
-    "modified_by": "amazon-optimization box_added 2026-11-28",
     "internal_inlinks": 2
    }
   },
@@ -208,8 +127,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -219,36 +138,6 @@
     "triage_class": "indexable-not-indexed",
     "published": "2024-04-03",
     "modified": "2026-04-03",
-    "modified_by": "",
-    "internal_inlinks": 2
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/galactic-empires-and-political-intrigue/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 598,
-    "triage_class": "healthy-indexed",
-    "published": "2024-07-14",
-    "modified": "2026-07-15",
     "modified_by": "",
     "internal_inlinks": 2
    }
@@ -268,8 +157,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -278,96 +167,6 @@
     "words": 396,
     "triage_class": "healthy-indexed",
     "published": "2024-08-06",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/romance-love-heartbreak-and-the-pursuit-of-happiness/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 446,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-08-25",
-    "modified": "2026-11-02",
-    "modified_by": "revision check no owner edit 2026-12-09 2026-11-02T12:41Z",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 513,
-    "triage_class": "healthy-indexed",
-    "published": "2024-09-09",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/satirical-comedy-concepts/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 0,
-    "google_impressions_16m": 0,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 514,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-06-21",
     "modified": "2026-07-15",
     "modified_by": "",
     "internal_inlinks": 3
@@ -388,8 +187,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -418,8 +217,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -434,7 +233,7 @@
    }
   },
   {
-   "url": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+   "url": "https://efficientgptprompts.com/alien-and-space-creature-stories/",
    "evidence": {
     "google_clicks": 0,
     "google_clicks_16m": 0,
@@ -448,18 +247,18 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
      "ai": "since 2026-10-03"
     },
-    "words": 573,
+    "words": 591,
     "triage_class": "indexable-not-indexed",
-    "published": "2024-06-19",
-    "modified": "2026-11-28",
-    "modified_by": "amazon-optimization box_added 2026-11-28",
+    "published": "2024-07-09",
+    "modified": "2026-12-11",
+    "modified_by": "this engine internal_links 2026-12-10T03:45Z",
     "internal_inlinks": 3
    }
   },
@@ -478,8 +277,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -491,126 +290,6 @@
     "modified": "2025-12-01",
     "modified_by": "",
     "internal_inlinks": 5
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/laugh-out-loud-humor-writing-prompts/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 1,
-    "google_impressions_16m": 1,
-    "google_impressions_window": 1,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 511,
-    "triage_class": "healthy-indexed",
-    "published": "2024-07-13",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/horror-writing-prompts-for-beginners/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 2,
-    "google_impressions_16m": 2,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 538,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-03-29",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 4,
-    "google_impressions_16m": 4,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 464,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-07-31",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 3
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/art-history-analysis-essay-prompts/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 10,
-    "google_impressions_16m": 10,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 491,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-07-23",
-    "modified": "2026-07-15",
-    "modified_by": "",
-    "internal_inlinks": 2
    }
   },
   {
@@ -628,8 +307,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -640,7 +319,7 @@
     "published": "2024-03-21",
     "modified": "2026-07-31",
     "modified_by": "",
-    "internal_inlinks": 3
+    "internal_inlinks": 5
    }
   },
   {
@@ -658,8 +337,8 @@
     "inbound_links": 0,
     "backlinks": "0 (Bing inbound links, 2026-12-09)",
     "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
+     "google": "2025-08-04..2026-12-09 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-13..2026-12-09",
      "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (546666742)",
@@ -671,36 +350,6 @@
     "modified": "2026-03-14",
     "modified_by": "",
     "internal_inlinks": 4
-   }
-  },
-  {
-   "url": "https://efficientgptprompts.com/cultural-exploration-writing-prompts/",
-   "evidence": {
-    "google_clicks": 0,
-    "google_clicks_16m": 0,
-    "google_impressions": 99,
-    "google_impressions_16m": 99,
-    "google_impressions_window": 0,
-    "bing_clicks": 0,
-    "ga4_visits_90d": 0,
-    "ai_referrals": 0,
-    "google_search_types": "web only",
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)",
-    "windows": {
-     "google": "2025-08-04..2026-12-08 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-12..2026-12-08",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
-     "ai": "since 2026-10-03"
-    },
-    "words": 480,
-    "triage_class": "indexable-not-indexed",
-    "published": "2024-07-01",
-    "modified": "2026-12-09",
-    "modified_by": "this engine internal_links 2026-12-09T03:41Z",
-    "internal_inlinks": 2
    }
   }
  ]

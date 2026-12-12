@@ -1,6 +1,6 @@
 {
  "domain": "affiliatemarketingforsuccess.com",
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -15,7 +15,8 @@
     "indexnow",
     "inspect"
    ],
-   "note": ""
+   "note": "",
+   "updated": ""
   },
   "douphealth/index-engine": {
    "state": "none",
@@ -27,14 +28,16 @@
     "indexnow",
     "inspect"
    ],
-   "note": "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read"
+   "note": "publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read",
+   "updated": ""
   },
   "douphealth/backlink-command-center": {
    "state": "none",
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-11)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-12)",
+   "updated": ""
   }
  },
  "overlaps": {
@@ -51,8 +54,8 @@
     "posts_edited_by_both_3d": 11,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 5,
-      "they_duplicated_us": 115,
+      "we_duplicated_them": 6,
+      "they_duplicated_us": 114,
       "same_day": 0
      },
      "inspected_by_both_7d": {
@@ -70,8 +73,8 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 5,
-    "they_duplicated_us": 115,
+    "we_duplicated_them": 6,
+    "they_duplicated_us": 114,
     "same_day": 0
    },
    "inspected_by_both_7d": {
@@ -84,16 +87,35 @@
     "they_duplicated_us": 2,
     "same_day": 4
    }
+  },
+  "after_gates": {
+   "since": "2026-12-11",
+   "submitted_by_both": {
+    "we_duplicated_them": 1,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "inspected_by_both_7d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "posts_edited_by_both_3d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   }
   }
  },
  "inspect_today": {
-  "left": 1935,
+  "left": 1838,
   "used": {
-   "douphealth/aeo-optimization": 15
+   "douphealth/aeo-optimization": 12
   },
   "unknown": [
    "douphealth/index-engine"
-  ]
+  ],
+  "held": 100
  },
  "unknown": {
   "bing": [

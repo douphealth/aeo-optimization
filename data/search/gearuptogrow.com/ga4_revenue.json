@@ -1,9 +1,9 @@
 {
  "property": "300847192",
- "start": "2026-11-11",
- "end": "2026-12-08",
+ "start": "2026-11-12",
+ "end": "2026-12-09",
  "aligned_with": "gsc",
- "pulled": "2026-12-11",
+ "pulled": "2026-12-12",
  "currency": "USD",
  "time_zone": "Europe/Athens",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -18,7 +18,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 382,
+   "sessions": 386,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -42,7 +42,7 @@
   },
   {
    "channel": "Referral",
-   "sessions": 6,
+   "sessions": 7,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,

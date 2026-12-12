@@ -680,11 +680,14 @@
   "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
   "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
   "fix": "unlink",
-  "result": "saved",
-  "detail": "removed 1 engine link(s), text kept; modified date moved (AEO helper not installed); the live page still shows a link to the target (cache?)",
+  "result": "live",
+  "detail": "removed 1 engine link(s), text kept; modified date moved (AEO helper not installed); the live page still shows a link to the target (cache?); confirmed on a cache-bypassing fetch on 2026-12-12",
   "post_id": 87992,
   "kept_modified": false,
-  "backup": "backups/gearuptofit.com/87992-2026-12-03-unlink.html"
+  "backup": "backups/gearuptofit.com/87992-2026-12-03-unlink.html",
+  "rechecked": "2026-12-12",
+  "rechecks": 1,
+  "live_status": 200
  },
  {
   "date": "2026-12-04",
@@ -887,6 +890,880 @@
   "backup": "backups/gearuptofit.com/32260-2026-12-11-internal_links.html.gz",
   "kept_modified": true,
   "at": "2026-12-11T03:32:25Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue"
+  ],
+  "post_id": 45805,
+  "backup": "backups/gearuptofit.com/45805-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:44Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/holistic-wellness-optimization/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/breathwork-athletic-performance": "https://gearuptofit.com/fitness/breathwork-athletic-performance/",
+   "https://gearuptofit.com/fitness/fascia-release-methods": "https://gearuptofit.com/fitness/fascia-release-methods/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/breathwork-athletic-performance/": 1,
+   "https://gearuptofit.com/fitness/fascia-release-methods/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/breathwork-athletic-performance",
+   "https://gearuptofit.com/fitness/fascia-release-methods"
+  ],
+  "post_id": 77303,
+  "backup": "backups/gearuptofit.com/77303-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:47Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/how-can-exercise-and-diet-prevent-a-heart-attack/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/nutrition/fueling-tips-for-every-runner/": "https://gearuptofit.com/running/fueling-tips-for-every-runner/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/running/fueling-tips-for-every-runner/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/nutrition/fueling-tips-for-every-runner/"
+  ],
+  "post_id": 41132,
+  "backup": "backups/gearuptofit.com/41132-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/injury-prevention-tips-for-weightlifting/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/nutrition/best-protein-powders-for-muscle-gain/": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/nutrition/best-protein-powders-for-muscle-gain/"
+  ],
+  "post_id": 73010,
+  "backup": "backups/gearuptofit.com/73010-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:55Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/key-differences-between-indoor-and-outdoor-cycling/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success": "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success"
+  ],
+  "post_id": 48310,
+  "backup": "backups/gearuptofit.com/48310-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:58Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/health/what-is-your-metabolic-age": "https://gearuptofit.com/health/what-is-your-metabolic-age/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/health/what-is-your-metabolic-age/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/health/what-is-your-metabolic-age"
+  ],
+  "post_id": 38601,
+  "backup": "backups/gearuptofit.com/38601-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:02Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/vo2-max-testing-predicts-mortality/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40": "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/sample-weekly-gym-workout-routines-for-men-over-40"
+  ],
+  "post_id": 73984,
+  "backup": "backups/gearuptofit.com/73984-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:05Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/which-of-the-following-statements-about-physical-fitness-is/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss": "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss"
+  ],
+  "post_id": 48929,
+  "backup": "backups/gearuptofit.com/48929-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:09Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/health/boost-your-immune-system/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/best-fitness-trackers/": "https://gearuptofit.com/review/best-fitness-trackers/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-fitness-trackers/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/best-fitness-trackers/"
+  ],
+  "post_id": 23428,
+  "backup": "backups/gearuptofit.com/23428-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:12Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/health/cardio-health/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners"
+  ],
+  "post_id": 71010,
+  "backup": "backups/gearuptofit.com/71010-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:15Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/health/lifestyle-tips-for-reducing-cancer-risk/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/interval-training-for-runners/": "https://gearuptofit.com/running/interval-training-for-runners/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/running/interval-training-for-runners/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/interval-training-for-runners/"
+  ],
+  "post_id": 5990,
+  "backup": "backups/gearuptofit.com/5990-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:18Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/health/what-is-your-metabolic-age": "https://gearuptofit.com/health/what-is-your-metabolic-age/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/health/what-is-your-metabolic-age/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/health/what-is-your-metabolic-age"
+  ],
+  "post_id": 14316,
+  "backup": "backups/gearuptofit.com/14316-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:22Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/17-superfoods-to-supercharge-your-health/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/calculate-bmi-bmr-and-whr-now/": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/calculate-bmi-bmr-and-whr-now/"
+  ],
+  "post_id": 45600,
+  "backup": "backups/gearuptofit.com/45600-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:25Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/high-calorie-healthy-foods/",
+  "fix": "internal_redirect",
+  "result": "saved",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
+   "https://gearuptofit.com/nutrition/gearuptofit": "https://gearuptofit.com/about-us/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/": 1,
+   "https://gearuptofit.com/about-us/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now",
+   "https://gearuptofit.com/nutrition/gearuptofit"
+  ],
+  "post_id": 45919,
+  "backup": "backups/gearuptofit.com/45919-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:28Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/",
+  "fix": "internal_redirect",
+  "result": "saved",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/gearuptofit": "https://gearuptofit.com/about-us/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/about-us/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/gearuptofit"
+  ],
+  "post_id": 37976,
+  "backup": "backups/gearuptofit.com/37976-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:32Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/the-healthiest-cooking-methods-for-best-nutrition/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/health/nutrition": "https://gearuptofit.com/nutrition/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/nutrition/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/health/nutrition"
+  ],
+  "post_id": 63578,
+  "backup": "backups/gearuptofit.com/63578-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:35Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible": "https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible/",
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss": "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible/": 1,
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible",
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss"
+  ],
+  "post_id": 71934,
+  "backup": "backups/gearuptofit.com/71934-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:39Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/coros-pace-4/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/swimming-workouts-for-runners": "https://gearuptofit.com/fitness/swimming-workouts-for-runners/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/swimming-workouts-for-runners/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/swimming-workouts-for-runners"
+  ],
+  "post_id": 86757,
+  "backup": "backups/gearuptofit.com/86757-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:42Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/puma-deviate-elite-4/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon"
+  ],
+  "post_id": 87065,
+  "backup": "backups/gearuptofit.com/87065-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:46Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/top-10-best-crossfit-shoes-for-flat-feet/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/crossfit-vs-bootcamp": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/crossfit-vs-bootcamp"
+  ],
+  "post_id": 61824,
+  "backup": "backups/gearuptofit.com/61824-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:49Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50": "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50"
+  ],
+  "post_id": 51478,
+  "backup": "backups/gearuptofit.com/51478-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:52Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/weight-loss/10-major-causes-of-obesity-and-weight-gain/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+   "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/"
+  },
+  "links": 3,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/": 1,
+   "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator",
+   "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat"
+  ],
+  "post_id": 7338,
+  "backup": "backups/gearuptofit.com/7338-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:56Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now"
+  ],
+  "post_id": 54377,
+  "backup": "backups/gearuptofit.com/54377-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:45:59Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/weight-loss/how-to-keep-your-weight-loss-motivation-high/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/health/ranking-the-best-supplements-to-reduce-cortisol/": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/health/ranking-the-best-supplements-to-reduce-cortisol/"
+  ],
+  "post_id": 41041,
+  "backup": "backups/gearuptofit.com/41041-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:02Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/weight-loss/meal-plan-for-weight-loss-and-muscle-gain-for-males/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss": "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/": 1,
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning",
+   "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss"
+  ],
+  "post_id": 46167,
+  "backup": "backups/gearuptofit.com/46167-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:06Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/weight-loss/protein-rich-diet-plan/",
+  "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: How to Gain Weight With a Fast Metabolism (2026 Guide)\" → https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "7143a7c9b8",
+  "anchor": "How to Gain Weight With a Fast Metabolism (2026 Guide)",
+  "how": "related",
+  "post_id": 73752,
+  "backup": "backups/gearuptofit.com/73752-2026-12-12-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:09Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/low-impact-workout/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/36-hour-fasting/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 158 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/garmin-hrm-600/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 169 to 152 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Apple Watch Ultra 4 review: real 50-hour battery tests, best-ever heart-rate sensor, dual-frequency GPS, Readiness score. Ultra 3 vs Ultra 4, vs Garmin — who should buy?"
+  },
+  "after": {
+   "description": "Apple Watch Ultra 4 review: real 50-hour battery tests, best-ever heart-rate sensor, dual-frequency GPS, Readiness score. Ultra 3 vs Ultra 4, vs Garmin."
+  },
+  "backup": "backups/gearuptofit.com/103394-2026-12-12-meta_trim.json",
+  "post_id": 103394,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:23Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/smartwatch-awards/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 167 to 93 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Fasted training burns more fat during exercise, but studies show no extra fat loss over time. What the research says about muscle, performance and how to do it safely."
+  },
+  "after": {
+   "description": "Fasted training burns more fat during exercise, but studies show no extra fat loss over time."
+  },
+  "backup": "backups/gearuptofit.com/38910-2026-12-12-meta_trim.json",
+  "post_id": 38910,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:29Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/garmin-forerunner-970/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/running/mistakes-to-avoid-as-a-beginner-runner/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 162 to 100 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "The 10 mistakes that stall new runners, from doing too much too soon to choosing shoes by foot type, with simple fixes, an 8-week walk-run plan and cited studies."
+  },
+  "after": {
+   "description": "The 10 mistakes that stall new runners, from doing too much too soon to choosing shoes by foot type."
+  },
+  "backup": "backups/gearuptofit.com/44205-2026-12-12-meta_trim.json",
+  "post_id": 44205,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:35Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/protein-intake-for-muscle-growth-2026-science-backed-guide/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 167 to 144 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Aim for about 1.6 g of protein per kg a day to build muscle. Daily targets by body weight, meal timing, plant vs whey protein and kidney safety, with 13 cited studies."
+  },
+  "after": {
+   "description": "Aim for about 1.6 g of protein per kg a day to build muscle. Daily targets by body weight, meal timing, plant vs whey protein and kidney safety."
+  },
+  "backup": "backups/gearuptofit.com/40884-2026-12-12-meta_trim.json",
+  "post_id": 40884,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:39Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/crossfit-weight-loss/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/best-compression-boots/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 201 to 94 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Compare the best compression boots for recovery, circulation, runners, athletes and sore legs. See top Normatec, Therabody, QUINEAR, FIT KING, Compex and ALLJOY picks with pros, cons and buying advice."
+  },
+  "after": {
+   "description": "Compare the best compression boots for recovery, circulation, runners, athletes and sore legs."
+  },
+  "backup": "backups/gearuptofit.com/90633-2026-12-12-meta_trim.json",
+  "post_id": 90633,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:46Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/best-treadmills-for-home/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/polar-pacer-pro-gps-watch/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 161 to 142 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "In-depth review of the Suunto Vertical 2 — AMOLED display, multi-day battery, dual-frequency GNSS, offline maps and advanced training metrics. Who should buy it?"
+  },
+  "after": {
+   "description": "In-depth review of the Suunto Vertical 2 — AMOLED display, multi-day battery, dual-frequency GNSS, offline maps and advanced training metrics."
+  },
+  "backup": "backups/gearuptofit.com/87080-2026-12-12-meta_trim.json",
+  "post_id": 87080,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:55Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness-and-health-calculators/calculate-macronutrients-for-weight-loss/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 168 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Calculate your daily weight loss macros with our interactive tool using the Mifflin-St Jeor equation. Get precise protein, carb, and fat grams for sustainable fat loss."
+  },
+  "after": {
+   "description": "Calculate your daily weight loss macros with our interactive tool using the Mifflin-St Jeor equation."
+  },
+  "backup": "backups/gearuptofit.com/39534-2026-12-12-meta_trim.json",
+  "post_id": 39534,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:46:59Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+  "fix": "meta_trim",
+  "result": "saved",
+  "detail": "meta description cut from 172 to 72 characters at a sentence or clause end; not visible on the live page yet, on a cache-bypassing fetch",
+  "before": {
+   "description": "Discover the best pills to reduce belly fat with our top picks for 2024. Uncover effective solutions and find the right products to help you achieve your weight loss goals."
+  },
+  "after": {
+   "description": "Discover the best pills to reduce belly fat with our top picks for 2024."
+  },
+  "backup": "backups/gearuptofit.com/47868-2026-12-12-meta_trim.json",
+  "post_id": 47868,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:47:03Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 218 to 155 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Find the best electrolyte powders for runners, including Skratch, LMNT, Tailwind, Precision Hydration, Liquid I.V., Ultima, DripDrop, Maurten, GU and Nuun. Compare sodium, carbs, sugar, best use cases and Amazon picks."
+  },
+  "after": {
+   "description": "Find the best electrolyte powders for runners, including Skratch, LMNT, Tailwind, Precision Hydration, Liquid I.V., Ultima, DripDrop, Maurten, GU and Nuun."
+  },
+  "backup": "backups/gearuptofit.com/90639-2026-12-12-meta_trim.json",
+  "post_id": 90639,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:47:08Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 162 to 94 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "How much and how fast to walk to reduce belly fat, based on meta-analyses and U.S. guidelines: weekly minutes, walking cadence, a 12-week plan and waist tracking."
+  },
+  "after": {
+   "description": "How much and how fast to walk to reduce belly fat, based on meta-analyses and U.S. guidelines."
+  },
+  "backup": "backups/gearuptofit.com/53249-2026-12-12-meta_trim.json",
+  "post_id": 53249,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:47:12Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 208 to 94 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "The 5 best triathlon watches for 2026, compared with verified specs and independent test data. Garmin Forerunner 570 for most athletes, Apple Watch Ultra 4 for iPhone users, Enduro 4 for Ironman battery life."
+  },
+  "after": {
+   "description": "The 5 best triathlon watches for 2026, compared with verified specs and independent test data."
+  },
+  "backup": "backups/gearuptofit.com/104543-2026-12-12-meta_trim.json",
+  "post_id": 104543,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:47:16Z",
   "live_status": 200
  }
 ]

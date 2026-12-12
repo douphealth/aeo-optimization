@@ -1,6 +1,6 @@
 {
  "domain": "mysticaldigits.com",
- "day": "2026-12-11",
+ "day": "2026-12-12",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -15,7 +15,8 @@
     "indexnow",
     "inspect"
    ],
-   "note": ""
+   "note": "",
+   "updated": ""
   },
   "douphealth/index-engine": {
    "state": "none",
@@ -27,32 +28,34 @@
     "indexnow",
     "inspect"
    ],
-   "note": "state in a SQLite file on the owner's PC and a login-protected dashboard: nothing public to read"
+   "note": "publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read",
+   "updated": ""
   },
   "douphealth/backlink-command-center": {
    "state": "none",
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-11)"
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 22 internal-link suggestions for the owner (autopilot.json of 2026-12-12)",
+   "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
-  "submitted_by_both": 410,
+  "submitted_by_both": 420,
   "inspected_by_both_7d": 50,
-  "posts_edited_by_both": 82,
+  "posts_edited_by_both": 100,
   "posts_edited_by_both_3d": 18,
   "by_repo": {
    "douphealth/amazon-optimization": {
-    "submitted_by_both": 410,
+    "submitted_by_both": 420,
     "inspected_by_both_7d": 50,
-    "posts_edited_by_both": 82,
+    "posts_edited_by_both": 100,
     "posts_edited_by_both_3d": 18,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 88,
-      "they_duplicated_us": 307,
+      "we_duplicated_them": 139,
+      "they_duplicated_us": 266,
       "same_day": 15
      },
      "inspected_by_both_7d": {
@@ -70,8 +73,8 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 88,
-    "they_duplicated_us": 307,
+    "we_duplicated_them": 139,
+    "they_duplicated_us": 266,
     "same_day": 15
    },
    "inspected_by_both_7d": {
@@ -84,16 +87,35 @@
     "they_duplicated_us": 0,
     "same_day": 4
    }
+  },
+  "after_gates": {
+   "since": "2026-12-11",
+   "submitted_by_both": {
+    "we_duplicated_them": 53,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "inspected_by_both_7d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   },
+   "posts_edited_by_both_3d": {
+    "we_duplicated_them": 0,
+    "they_duplicated_us": 0,
+    "same_day": 0
+   }
   }
  },
  "inspect_today": {
-  "left": 1898,
+  "left": 1694,
   "used": {
-   "douphealth/aeo-optimization": 52
+   "douphealth/aeo-optimization": 156
   },
   "unknown": [
    "douphealth/index-engine"
-  ]
+  ],
+  "held": 100
  },
  "unknown": {
   "bing": [

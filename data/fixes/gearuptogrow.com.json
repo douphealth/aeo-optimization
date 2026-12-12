@@ -410,11 +410,14 @@
   "url": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
   "target": "https://gearuptogrow.com/personal-development/morning-routine/",
   "fix": "unlink",
-  "result": "saved",
-  "detail": "removed 1 engine link(s), text kept; the live page still shows a link to the target (cache?)",
+  "result": "live",
+  "detail": "removed 1 engine link(s), text kept; the live page still shows a link to the target (cache?); confirmed on a cache-bypassing fetch on 2026-12-12",
   "post_id": 6281,
   "kept_modified": true,
-  "backup": "backups/gearuptogrow.com/6281-2026-12-03-unlink.html"
+  "backup": "backups/gearuptogrow.com/6281-2026-12-03-unlink.html",
+  "rechecked": "2026-12-12",
+  "rechecks": 1,
+  "live_status": 200
  },
  {
   "date": "2026-12-05",

@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "version": 1,
  "site": "plantastichaven.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-11",
-   "end": "2026-12-08",
+   "start": "2026-11-12",
+   "end": "2026-12-09",
    "age_days": 3,
-   "queries": 2324,
-   "pages": 155,
+   "queries": 2424,
+   "pages": 158,
    "stale": false
   },
   "bing": {
    "status": "ok",
-   "start": "2026-11-06",
-   "end": "2026-12-03",
-   "age_days": 8,
+   "start": "2026-11-13",
+   "end": "2026-12-10",
+   "age_days": 2,
    "page_queries": 78,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-06",
-   "end": "2026-12-10",
+   "start": "2026-11-07",
+   "end": "2026-12-11",
    "age_days": 1,
    "stale": false
   },
@@ -35,7 +35,7 @@
    "important": 26,
    "checked_oldest": "2026-11-28",
    "checked_newest": "2026-11-28",
-   "age_days": 13,
+   "age_days": 14,
    "v2_rows": 0,
    "full_text": false,
    "stale": false
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 10,
+   "age_days": 11,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-11"
+   "updated": "2026-12-12"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-06",
-   "end": "2026-12-10"
+   "start": "2026-11-07",
+   "end": "2026-12-11"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 4,
@@ -119,47 +119,47 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 160,
+   "count": 162,
    "pages": [
     {
      "url": "https://plantastichaven.com/houseplants-for-low-light/",
      "clicks": 0,
-     "impressions": 1373
-    },
-    {
-     "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
-     "clicks": 12,
-     "impressions": 683
+     "impressions": 1521
     },
     {
      "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
      "clicks": 0,
-     "impressions": 1130
+     "impressions": 1129
     },
     {
      "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
      "clicks": 11,
-     "impressions": 632
+     "impressions": 584
+    },
+    {
+     "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+     "clicks": 10,
+     "impressions": 609
     },
     {
      "url": "https://plantastichaven.com/yellow-house-plants/",
-     "clicks": 4,
-     "impressions": 430
-    },
-    {
-     "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/#the-five-clue-identification-framework",
-     "clicks": 4,
-     "impressions": 426
+     "clicks": 3,
+     "impressions": 411
     },
     {
      "url": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "clicks": 1,
-     "impressions": 465
+     "clicks": 0,
+     "impressions": 479
+    },
+    {
+     "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/#the-five-clue-identification-framework",
+     "clicks": 3,
+     "impressions": 350
     },
     {
      "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
      "clicks": 0,
-     "impressions": 398
+     "impressions": 416
     }
    ]
   },
@@ -183,21 +183,21 @@
   "pages": [
    {
     "url": "https://plantastichaven.com/houseplants-for-low-light/",
-    "impressions": 1373,
+    "impressions": 1521,
     "clicks": 0,
-    "queries": 137,
+    "queries": 150,
     "intents": {
      "core": {
-      "queries": 96,
-      "impressions": 1116
+      "queries": 107,
+      "impressions": 1218
      },
      "best": {
-      "queries": 26,
-      "impressions": 141
+      "queries": 27,
+      "impressions": 162
      },
      "for_audience": {
-      "queries": 13,
-      "impressions": 88
+      "queries": 14,
+      "impressions": 110
      },
      "what": {
       "queries": 2,
@@ -206,59 +206,59 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 27,
+    "seen": 28,
     "not_seen": [
      {
       "q": "plants for bedrooms with low light",
       "intent": "for_audience",
-      "impressions": 18,
-      "position": 69.8,
+      "impressions": 22,
+      "position": 69.3,
       "seen": false
      },
      {
       "q": "houseplants for darker rooms",
       "intent": "for_audience",
-      "impressions": 11,
-      "position": 58.1,
+      "impressions": 12,
+      "position": 58.3,
       "seen": false
      },
      {
       "q": "best plants for darker rooms",
       "intent": "best",
-      "impressions": 9,
-      "position": 55.8,
+      "impressions": 11,
+      "position": 57.7,
       "seen": false
      },
      {
       "q": "indoor plants for darker rooms",
       "intent": "for_audience",
-      "impressions": 9,
-      "position": 53.3,
+      "impressions": 11,
+      "position": 53.2,
       "seen": false
      }
     ],
-    "not_seen_total": 14,
-    "not_seen_impressions": 88,
+    "not_seen_total": 15,
+    "not_seen_impressions": 107,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-    "impressions": 1130,
+    "impressions": 1129,
     "clicks": 0,
-    "queries": 8,
+    "queries": 9,
     "intents": {
      "how": {
       "queries": 5,
-      "impressions": 566
+      "impressions": 569
      },
      "when": {
       "queries": 1,
       "impressions": 340
      },
      "core": {
-      "queries": 2,
-      "impressions": 6
+      "queries": 3,
+      "impressions": 9
      }
     },
     "coverage": "lead+faq",
@@ -280,21 +280,17 @@
    },
    {
     "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
-    "impressions": 683,
-    "clicks": 12,
-    "queries": 21,
+    "impressions": 609,
+    "clicks": 10,
+    "queries": 18,
     "intents": {
      "core": {
-      "queries": 17,
-      "impressions": 61
+      "queries": 15,
+      "impressions": 52
      },
      "how": {
       "queries": 1,
-      "impressions": 9
-     },
-     "yes_no": {
-      "queries": 1,
-      "impressions": 1
+      "impressions": 8
      },
      "what": {
       "queries": 1,
@@ -308,33 +304,25 @@
     "coverage": "lead+faq",
     "coverage_confidence": "low",
     "seen": 3,
-    "not_seen": [
-     {
-      "q": "can philodendron grow outside",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 3.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 1,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-    "impressions": 632,
+    "impressions": 584,
     "clicks": 11,
     "queries": 17,
     "intents": {
      "core": {
       "queries": 12,
-      "impressions": 42
+      "impressions": 39
      },
      "why": {
       "queries": 4,
-      "impressions": 23
+      "impressions": 22
      },
      "troubleshoot": {
       "queries": 1,
@@ -367,13 +355,13 @@
    },
    {
     "url": "https://plantastichaven.com/house-plants-in-fish-tank/",
-    "impressions": 465,
-    "clicks": 1,
+    "impressions": 479,
+    "clicks": 0,
     "queries": 22,
     "intents": {
      "vs": {
       "queries": 4,
-      "impressions": 394
+      "impressions": 409
      },
      "core": {
       "queries": 13,
@@ -395,32 +383,89 @@
      {
       "q": "difference between fish tank and houseplant",
       "intent": "vs",
-      "impressions": 150,
-      "position": 8.0,
+      "impressions": 158,
+      "position": 7.9,
       "seen": false
      },
      {
       "q": "difference between houseplant and fish tank",
       "intent": "vs",
-      "impressions": 68,
-      "position": 9.2,
+      "impressions": 72,
+      "position": 9.0,
       "seen": false
      }
     ],
     "not_seen_total": 2,
-    "not_seen_impressions": 218,
+    "not_seen_impressions": 230,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
+    "impressions": 416,
+    "clicks": 0,
+    "queries": 115,
+    "intents": {
+     "core": {
+      "queries": 65,
+      "impressions": 164
+     },
+     "yes_no": {
+      "queries": 49,
+      "impressions": 161
+     },
+     "how": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 22,
+    "not_seen": [
+     {
+      "q": "is pothos poisonous to dogs",
+      "intent": "yes_no",
+      "impressions": 6,
+      "position": 36.8,
+      "seen": false
+     },
+     {
+      "q": "are golden pothos plants poisonous to cats",
+      "intent": "yes_no",
+      "impressions": 5,
+      "position": 61.0,
+      "seen": false
+     },
+     {
+      "q": "are pothos pet friendly",
+      "intent": "yes_no",
+      "impressions": 5,
+      "position": 56.8,
+      "seen": false
+     },
+     {
+      "q": "are pothos plants poisonous to cats",
+      "intent": "yes_no",
+      "impressions": 4,
+      "position": 66.8,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 28,
+    "not_seen_impressions": 60,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://plantastichaven.com/yellow-house-plants/",
-    "impressions": 430,
-    "clicks": 4,
+    "impressions": 411,
+    "clicks": 3,
     "queries": 30,
     "intents": {
      "troubleshoot": {
       "queries": 29,
-      "impressions": 172
+      "impressions": 164
      },
      "core": {
       "queries": 1,
@@ -466,110 +511,34 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-    "impressions": 426,
-    "clicks": 4,
-    "queries": 54,
+    "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
+    "impressions": 405,
+    "clicks": 0,
+    "queries": 85,
     "intents": {
      "core": {
-      "queries": 45,
-      "impressions": 723
-     },
-     "vs": {
-      "queries": 3,
-      "impressions": 21
+      "queries": 83,
+      "impressions": 297
      },
      "examples": {
-      "queries": 3,
-      "impressions": 5
-     },
-     "what": {
       "queries": 2,
       "impressions": 4
-     },
-     "yes_no": {
-      "queries": 1,
-      "impressions": 1
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 7,
+    "seen": 1,
     "not_seen": [
      {
-      "q": "comosum alternatives",
-      "intent": "vs",
-      "impressions": 18,
-      "position": 1.2,
-      "seen": false
-     },
-     {
-      "q": "what is the plant that looks like a spider plant but has a pink tint",
-      "intent": "what",
-      "impressions": 2,
-      "position": 8.0,
+      "q": "purple leaf plant names and pictures",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 54.0,
       "seen": false
      }
     ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 20,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
-    "impressions": 398,
-    "clicks": 0,
-    "queries": 107,
-    "intents": {
-     "core": {
-      "queries": 62,
-      "impressions": 161
-     },
-     "yes_no": {
-      "queries": 44,
-      "impressions": 149
-     },
-     "how": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 20,
-    "not_seen": [
-     {
-      "q": "are golden pothos plants poisonous to cats",
-      "intent": "yes_no",
-      "impressions": 5,
-      "position": 61.0,
-      "seen": false
-     },
-     {
-      "q": "are pothos pet friendly",
-      "intent": "yes_no",
-      "impressions": 5,
-      "position": 56.8,
-      "seen": false
-     },
-     {
-      "q": "are pothos plants poisonous to cats",
-      "intent": "yes_no",
-      "impressions": 4,
-      "position": 66.8,
-      "seen": false
-     },
-     {
-      "q": "is epipremnum aureum toxic to cats",
-      "intent": "yes_no",
-      "impressions": 4,
-      "position": 72.2,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 25,
-    "not_seen_impressions": 52,
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -671,37 +640,37 @@
   "reason": "no comparison-monitor or citation-hunt output for this site; both are built from tracked AI answers and none were collected in 30 days",
   "comparison_queries": {
    "source": "Search Console + Bing queries with a vs/alternatives modifier: demand, not AI evidence",
-   "count": 39,
+   "count": 47,
    "top": [
     {
      "q": "difference between fish tank and houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 150,
-     "position": 8.0
+     "impressions": 158,
+     "position": 7.9
     },
     {
      "q": "houseplant vs fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 90,
+     "impressions": 91,
      "position": 8.9
     },
     {
      "q": "fish tank vs houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 86,
+     "impressions": 88,
      "position": 7.7
     },
     {
      "q": "difference between houseplant and fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 68,
-     "position": 9.2
+     "impressions": 72,
+     "position": 9.0
     },
     {
-     "q": "airplane plant vs spider plant",
-     "page": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
-     "impressions": 41,
-     "position": 9.6
+     "q": "spider plant vs dracaena",
+     "page": "https://plantastichaven.com/spider-plant-vs-dracaena/#spider-plant-vs-dracaena-at-a-glance",
+     "impressions": 38,
+     "position": 4.2
     }
    ]
   }
@@ -709,7 +678,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -736,7 +705,7 @@
     "intent": null,
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 263,
+    "impressions": 264,
     "missing": [
      "author"
     ],
@@ -810,24 +779,24 @@
     "draft": false
    },
    {
-    "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
-    "question": "making diy terrariums",
-    "question_source": "query",
+    "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
+    "question": "Mold on Houseplant Soil: Is It Dangerous and How Do You Fix It?",
+    "question_source": "h1",
     "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"making diy terrariums\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
+    "why": "first 70 words cover 2/5 terms of \"Mold on Houseplant Soil: Is It Dangerous and How Do You Fix It?\"",
+    "lead_issue": "box_first",
+    "lead_issue_detail": "Transparency: Some product links on this",
     "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
    },
    {
-    "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
-    "question": "Mold on Houseplant Soil: Is It Dangerous and How Do You Fix It?",
-    "question_source": "h1",
-    "lead": "partly",
-    "why": "first 70 words cover 2/5 terms of \"Mold on Houseplant Soil: Is It Dangerous and How Do You Fix It?\"",
+    "url": "https://plantastichaven.com/heart-shaped-leaves/",
+    "question": "41 Heart-Shaped Leaves Plants: Complete Care & ID Guide",
+    "question_source": "title",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
     "lead_issue": "box_first",
     "lead_issue_detail": "Transparency: Some product links on this",
     "faq_pairs": 5,
@@ -849,13 +818,13 @@
     "draft": false
    },
    {
-    "url": "https://plantastichaven.com/heart-shaped-leaves/",
-    "question": "41 Heart-Shaped Leaves Plants: Complete Care & ID Guide",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "Transparency: Some product links on this",
+    "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+    "question": "making diy terrariums",
+    "question_source": "query",
+    "lead": "partly",
+    "why": "first 70 words cover 1/3 terms of \"making diy terrariums\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
@@ -885,18 +854,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-11",
+  "crawled": "2026-12-12",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-13",
-   "end": "2026-12-10"
+   "start": "2026-11-14",
+   "end": "2026-12-11"
   },
   "prior": {
-   "start": "2026-10-16",
-   "end": "2026-11-12"
+   "start": "2026-10-17",
+   "end": "2026-11-13"
   },
   "sessions": 4,
   "prior_sessions": 0,
@@ -935,7 +904,9 @@
   ],
   "eligible": {
    "checked": 26,
-   "eligible": 17
+   "eligible": 17,
+   "index_and_crawl": 26,
+   "answer_first": 17
   },
   "bing_ai": {
    "status": "missing",
@@ -946,8 +917,47 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
-  "updated": "2026-12-11"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+  "updated": "2026-12-12"
+ },
+ "measurement": {
+  "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
+  "kinds": {
+   "aivis.citation_evidence": "referral",
+   "aivis.eligibility": "proxy",
+   "answer_intel.accuracy": "sampled citation",
+   "answer_intel.share_of_voice": "sampled citation",
+   "answers.cited": "sampled citation",
+   "bing_ai.citations": "proxy",
+   "crawler.ai_bots": "proxy",
+   "ga4.ai_sessions": "referral",
+   "geo.ai_visibility.sessions": "referral",
+   "geo.answer_extraction": "proxy",
+   "impact.ai_citations": "sampled citation",
+   "impact.ai_referrals": "referral",
+   "outcomes.ai_referrals": "referral"
+  },
+  "categories": {
+   "aivis.citation_evidence": "referrals",
+   "aivis.eligibility": "index eligibility",
+   "answer_intel.accuracy": "sampled answers",
+   "answer_intel.share_of_voice": "sampled answers",
+   "answers.cited": "sampled answers",
+   "bing_ai.citations": "third-party report",
+   "crawler.ai_bots": "crawl access",
+   "ga4.ai_sessions": "referrals",
+   "geo.ai_visibility.answer_first": "on-page heuristic",
+   "geo.ai_visibility.index_and_crawl": "index eligibility",
+   "geo.ai_visibility.sessions": "referrals",
+   "geo.answer_extraction": "on-page heuristic",
+   "impact.ai_citations": "sampled answers",
+   "impact.ai_referrals": "referrals",
+   "outcomes.ai_referrals": "referrals",
+   "revenue.affiliate_clicks": "revenue",
+   "revenue.per_visit": "revenue"
+  },
+  "google": "not Google ranking levers (Google: AI features need none of them): llms.txt, special AI markup or schema, chunking or rewriting content for AI; llms.txt is still written for other answer engines",
+  "rule": "a referral or a proxy is never a citation; sampled citations carry provider, model, prompt, locale and time"
  },
  "actions": [
   {
@@ -957,10 +967,10 @@
    "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Quick picks Helpful picks for Starting\"); 1,130 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Quick picks Helpful picks for Starting\"); 1,129 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 1130,
-   "est": "est. 1,130 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 1129,
+   "est": "est. 1,129 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -973,10 +983,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Quick answer Quick picks Helpful picks\"); 465 impressions, 1 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Quick answer Quick picks Helpful picks\"); 479 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 465,
-   "est": "est. 465 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 479,
+   "est": "est. 479 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -989,10 +999,10 @@
    "page": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"are pothos toxic to dogs\"); 0 of 5 FAQ answers do not answer first; 398 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"are pothos toxic to dogs\"); 0 of 5 FAQ answers do not answer first; 416 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 398,
-   "est": "est. 398 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 416,
+   "est": "est. 416 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1005,46 +1015,14 @@
    "page": "https://plantastichaven.com/mold-on-houseplant-soil/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Transparency: Some product links on this\"); 267 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Transparency: Some product links on this\"); 266 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 267,
-   "est": "est. 267 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 266,
+   "est": "est. 266 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:plantastichaven.com/plant-light-requirements",
-   "kind": "original_evidence",
-   "action": "on /plant-light-requirements/, show who wrote it (a byline linked to an author page)",
-   "page": "https://plantastichaven.com/plant-light-requirements/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: author; 263 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 263,
-   "est": "est. 263 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
-  },
-  {
-   "key": "geo:answer_extraction:plantastichaven.com/blue-house-plants",
-   "kind": "answer_extraction",
-   "action": "answer \"blue house plants\" in the opening sentences of /blue-house-plants/",
-   "page": "https://plantastichaven.com/blue-house-plants/",
-   "owner": "agent",
-   "effort": "S",
-   "evidence": "lead: partly (opens with filler (\"Looking for blue houseplants? Most indoor…\")); 0 of 2 FAQ answers do not answer first; 261 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 261,
-   "est": "est. 261 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
   },
   {
    "key": "geo:answer_extraction:plantastichaven.com/heart-shaped-leaves",
@@ -1053,10 +1031,42 @@
    "page": "https://plantastichaven.com/heart-shaped-leaves/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Transparency: Some product links on this\"); 245 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"Transparency: Some product links on this\"); 265 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 245,
-   "est": "est. 245 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 265,
+   "est": "est. 265 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:plantastichaven.com/plant-light-requirements",
+   "kind": "original_evidence",
+   "action": "on /plant-light-requirements/, show who wrote it (a byline linked to an author page)",
+   "page": "https://plantastichaven.com/plant-light-requirements/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: author; 264 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 264,
+   "est": "est. 264 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
+  },
+  {
+   "key": "geo:answer_extraction:plantastichaven.com/blue-house-plants",
+   "kind": "answer_extraction",
+   "action": "answer \"blue house plants\" in the opening sentences of /blue-house-plants/",
+   "page": "https://plantastichaven.com/blue-house-plants/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (opens with filler (\"Looking for blue houseplants? Most indoor…\")); 0 of 2 FAQ answers do not answer first; 237 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 237,
+   "est": "est. 237 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1069,10 +1079,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "agent",
    "effort": "M",
-   "evidence": "difference between fish tank and houseplant (150), difference between houseplant and fish tank (68): impressions, not seen in the stored text",
+   "evidence": "difference between fish tank and houseplant (158), difference between houseplant and fish tank (72): impressions, not seen in the stored text",
    "metric": "impressions",
-   "value": 218,
-   "est": "est. 218 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 230,
+   "est": "est. 230 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1085,10 +1095,10 @@
    "page": "https://plantastichaven.com/philodendron-red-emerald-care/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 196 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 194 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 196,
-   "est": "est. 196 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 194,
+   "est": "est. 194 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1101,10 +1111,10 @@
    "page": "https://plantastichaven.com/terrarium-building-for-beginners/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"making diy terrariums\"); 0 of 5 FAQ answers do not answer first; 179 impressions, 3 clicks",
+   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"making diy terrariums\"); 0 of 5 FAQ answers do not answer first; 115 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 179,
-   "est": "est. 179 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 115,
+   "est": "est. 115 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

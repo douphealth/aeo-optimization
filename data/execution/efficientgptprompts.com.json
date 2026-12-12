@@ -54,5 +54,13 @@
   "summary": "10 of 11 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json",
   "closed": false
+ },
+ "324": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-12",
+  "status": "done",
+  "summary": "2 URL(s) out of the sitemap, 2 fetched this run; causes: 1 unpublished in WordPress (trash); 1 redirects. Most demand: /ai-revenue-operator-pack (Google 0 clicks/67 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d)); /product/ai-revenue-operator-pack-product (Google 0 clicks/31 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d))",
+  "prepared": "data/research/efficientgptprompts.com/sitemap-drops.json",
+  "closed": false
  }
 }

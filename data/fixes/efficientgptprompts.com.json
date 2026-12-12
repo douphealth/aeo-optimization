@@ -1448,5 +1448,325 @@
    },
    "posts": "23973b44fb"
   }
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/sales-email-prompt/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-landing-page-copy-2026-guide/": "https://efficientgptprompts.com/landing-page-copy-prompt/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-cta-copy-2026-guide/": "https://efficientgptprompts.com/cta-copy-prompt/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-outreach-emails-2026-guide/": "https://efficientgptprompts.com/outreach-email-prompt/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-offer-positioning-2026-guide/": "https://efficientgptprompts.com/offer-positioning-prompt/"
+  },
+  "links": 6,
+  "hrefs": {
+   "https://efficientgptprompts.com/landing-page-copy-prompt/": 2,
+   "https://efficientgptprompts.com/cta-copy-prompt/": 2,
+   "https://efficientgptprompts.com/outreach-email-prompt/": 1,
+   "https://efficientgptprompts.com/offer-positioning-prompt/": 1
+  },
+  "changed": [
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-landing-page-copy-2026-guide/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-cta-copy-2026-guide/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-outreach-emails-2026-guide/",
+   "https://efficientgptprompts.com/chatgpt-prompt-template-for-offer-positioning-2026-guide/"
+  ],
+  "post_id": 6603,
+  "backup": "backups/efficientgptprompts.com/6603-2026-12-12-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:42:47Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
+  "fix": "internal_404",
+  "result": "live",
+  "detail": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
+  "dead": [
+   "https://efficientgptprompts.com/tpow-storepower"
+  ],
+  "links": 1,
+  "hrefs": {},
+  "changed": [
+   "https://efficientgptprompts.com/tpow-storepower"
+  ],
+  "unlinked": 1,
+  "left": {
+   "https://efficientgptprompts.com/tpow-storepower": 0
+  },
+  "post_id": 1563,
+  "backup": "backups/efficientgptprompts.com/1563-2026-12-12-internal_404.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:42:53Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/promptgrade/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/monster-and-creature-horror-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/teen-adventure-and-survival-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no published post/page with this URL"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/mystery-and-suspense-setups/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/historical-stories-for-young-readers/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/spiritual-reflection-journal-prompts/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/imagining-your-ideal-future-self/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 189 to 72 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Examine the multifaceted effects of globalization on cultures worldwide, including the spread of ideas, cultural exchange, and the challenges of preserving traditions in a globalized world."
+  },
+  "after": {
+   "description": "Examine the multifaceted effects of globalization on cultures worldwide."
+  },
+  "backup": "backups/efficientgptprompts.com/1710-2026-12-12-meta_trim.json",
+  "post_id": 1710,
+  "kind": "posts",
+  "kept_modified": true,
+  "at": "2026-12-12T03:43:41Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/travel-writing-capturing-the-essence-of-new-places-and-cultures/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 166 to 103 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Structured AI prompts for SaaS financial models, unit economics, cohort analysis, and metric reporting. Each workflow includes inputs, constraints, and a review step."
+  },
+  "after": {
+   "description": "Structured AI prompts for SaaS financial models, unit economics, cohort analysis, and metric reporting."
+  },
+  "backup": "backups/efficientgptprompts.com/8749-2026-12-12-meta_trim.json",
+  "post_id": 8749,
+  "kind": "pages",
+  "kept_modified": true,
+  "at": "2026-12-12T03:43:51Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 180 to 117 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Structured AI prompts for supply-chain sustainability reporting, supplier risk review, and CSRD-ready data gathering. Each workflow includes inputs, constraints, and a review step."
+  },
+  "after": {
+   "description": "Structured AI prompts for supply-chain sustainability reporting, supplier risk review, and CSRD-ready data gathering."
+  },
+  "backup": "backups/efficientgptprompts.com/8748-2026-12-12-meta_trim.json",
+  "post_id": 8748,
+  "kind": "pages",
+  "kept_modified": true,
+  "at": "2026-12-12T03:43:59Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 164 to 83 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Structured AI prompts for ESG reporting, CSR analysis, and stakeholder disclosures. Map frameworks to data sources with citations, constraints, and review built in."
+  },
+  "after": {
+   "description": "Structured AI prompts for ESG reporting, CSR analysis, and stakeholder disclosures."
+  },
+  "backup": "backups/efficientgptprompts.com/8745-2026-12-12-meta_trim.json",
+  "post_id": 8745,
+  "kind": "pages",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:07Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/",
+  "fix": "meta_trim",
+  "result": "live",
+  "detail": "meta description cut from 163 to 77 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "AI prompts for founder bios and agency case studies that stay evidence-based: interview inputs, structure, proof requirements, and a review pass before publishing."
+  },
+  "after": {
+   "description": "AI prompts for founder bios and agency case studies that stay evidence-based."
+  },
+  "backup": "backups/efficientgptprompts.com/8743-2026-12-12-meta_trim.json",
+  "post_id": 8743,
+  "kind": "pages",
+  "kept_modified": true,
+  "at": "2026-12-12T03:44:18Z",
+  "live_status": 200
+ },
+ {
+  "id": "sa-efficientgptprompts-1516-20261212",
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+  "fix": "seo_description",
+  "post_id": 1516,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": ""
+  },
+  "served_before": "30 fantasy adventure quest writing prompts with copy-ready examples, practical use cases, common mistakes, and a review note for count accuracy. Updated for 2026.",
+  "after": {
+   "description": "A fantasy quest is a journey with a purpose: find the object, reach the place, deliver the warning, end the curse."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "",
+  "impressions": 3,
+  "clicks": 0,
+  "expected_clicks": 0.1,
+  "backup": "backups/efficientgptprompts.com/1516-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:47:58+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "sa-efficientgptprompts-6783-20261212",
+  "date": "2026-12-12",
+  "url": "https://efficientgptprompts.com/promptgrade/",
+  "fix": "seo_description",
+  "post_id": 6783,
+  "kind": "pages",
+  "result": "live",
+  "detail": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+  "before": {
+   "description": "Learn how PromptGrade scores AI prompts, what each quality dimension measures, and how to use the free analyzer to improve clarity, context, constraints, examples, format, role, and safety."
+  },
+  "served_before": "Learn how PromptGrade scores AI prompts, what each quality dimension measures, and how to use the free analyzer to improve clarity, context, constraints, examples, format, role, and safety.",
+  "after": {
+   "description": "PromptGrade is a free AI prompt analyzer and optimizer utility created by EfficientGPTPrompts."
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "the page's own first answer sentence",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/efficientgptprompts.com/6783-2026-12-12-seo_auto.json",
+  "at": "2026-12-12T03:48:11+00:00",
+  "kept_modified": true,
+  "live_status": 200
  }
 ]

@@ -44,7 +44,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "ok": true,
     "against": "public rendered page",
     "applied": 1,
@@ -112,17 +112,101 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "ok": true,
-    "against": "raw post",
+    "against": "public rendered page",
     "applied": 2,
     "skipped": [],
-    "words_before": 3378,
-    "words_after": 3347,
+    "words_before": 3346,
+    "words_after": 3315,
     "added_headings": [],
     "removed_headings": []
    },
    "preview_file": "reports/2026-12-11/previews/r-mysticaldigits-6534-20261211.html"
+  },
+  {
+   "id": "r-mysticaldigits-305-20261212",
+   "site": "mysticaldigits.com",
+   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+   "post_id": 305,
+   "status": "drafted",
+   "created": "2026-12-12",
+   "source": "tier a claims",
+   "based_on_modified": "2026-12-09T08:41:21",
+   "why": "Unverifiable first-person money claims, proposed for removal (no new facts). Tier A did not publish them on its own because the paragraph left would be too short to keep but holds a link or other markup: \"Astro-Seek's numerology calculator? Free. Accurate.\". Proposed: remove \"I've personally spent $12,450 on numerology software across 23 different platforms. And it's the same system I used to time my last three product launches for a\" (and the rest of its paragraph); remove \"I invested $34,000 in courses during my 7 year. It felt reckless until I realized that knowledge is the only thing that survives a 9-year completion cycle.\" (and the rest of its paragraph); remove \"I've spent $12,450 testing these tools.\" (and the rest of its paragraph)",
+   "target_queries": [],
+   "seo_title": "",
+   "meta_description": "",
+   "seo_current": {},
+   "ops": [
+    {
+     "op": "remove_sentences",
+     "match": "I've personally spent $12,450 on numerology software across 23 different platforms. And it's the same system I used to time my last three product launches for a combined $847,000 in revenue.",
+     "paragraph_before": "I've personally spent $12,450 on numerology software across 23 different platforms. Astro-Seek's numerology calculator? Free. Accurate. And it's the same system I used to time my last three product launches for a combined $847,000 in revenue.",
+     "sentences": [
+      "I've personally spent $12,450 on numerology software across 23 different platforms.",
+      "And it's the same system I used to time my last three product launches for a combined $847,000 in revenue."
+     ],
+     "paragraph_after": "",
+     "paragraph_removed": true,
+     "required": true,
+     "allow_drop": [
+      "https://mysticaldigits.com/numerology-calculators/"
+     ]
+    },
+    {
+     "op": "remove_sentences",
+     "match": "I invested $34,000 in courses during my 7 year. It felt reckless until I realized that knowledge is the only thing that survives a 9-year completion cycle.",
+     "paragraph_before": "Learn everything. This is your sabbatical year. I invested $34,000 in courses during my 7 year. It felt reckless until I realized that knowledge is the only thing that survives a 9-year completion cycle.",
+     "sentences": [
+      "I invested $34,000 in courses during my 7 year.",
+      "It felt reckless until I realized that knowledge is the only thing that survives a 9-year completion cycle."
+     ],
+     "paragraph_after": "",
+     "paragraph_removed": true,
+     "required": true,
+     "allow_drop": []
+    },
+    {
+     "op": "remove_sentences",
+     "match": "I've spent $12,450 testing these tools.",
+     "paragraph_before": "Let's compare. I've spent $12,450 testing these tools. Here's the real breakdown.",
+     "sentences": [
+      "I've spent $12,450 testing these tools."
+     ],
+     "paragraph_after": "",
+     "paragraph_removed": true,
+     "required": true,
+     "allow_drop": []
+    }
+   ],
+   "sources": [],
+   "evidence_needed": [],
+   "approved": null,
+   "history": [
+    {
+     "date": "2026-12-12",
+     "event": "drafted",
+     "detail": "tier a claims"
+    }
+   ],
+   "requires": {
+    "fact_check": true,
+    "evidence": []
+   },
+   "manual": [],
+   "preview": {
+    "date": "2026-12-12",
+    "ok": true,
+    "against": "raw post",
+    "applied": 3,
+    "skipped": [],
+    "words_before": 4519,
+    "words_after": 4437,
+    "added_headings": [],
+    "removed_headings": []
+   },
+   "preview_file": "reports/2026-12-12/previews/r-mysticaldigits-305-20261212.html"
   }
  ]
 }

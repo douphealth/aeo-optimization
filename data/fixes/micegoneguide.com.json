@@ -562,5 +562,26 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (39 posts searched, 0 read again); /the-hidden-health-risks-of-a-mouse-infestation/: already links to it or has 3 engine links; Related line: 1 post(s) at relevance 0.30+ (links it already or is full 1); best relevance 0.40",
   "anchors_sig": "f628250fad"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://micegoneguide.com/mouse-removal/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://micegoneguide.com/about-us/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
  }
 ]

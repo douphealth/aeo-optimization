@@ -538,15 +538,16 @@
   "target": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/: the saved post is not the page served there)",
   "anchors_sig": "cca80e57d5",
   "anchor": "Build an email list",
   "post_id": 207940015,
   "kept_modified": true,
   "at": "2026-12-02T11:58:36Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/"
  },
  {
   "date": "2026-12-02",
@@ -1263,7 +1264,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/: the saved post is not the page served there)",
   "links": 1,
   "hrefs": {
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/": 1
@@ -1276,8 +1277,9 @@
   "kept_modified": true,
   "at": "2026-12-05T03:50:25Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/"
  },
  {
   "date": "2026-12-05",
@@ -1706,7 +1708,7 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/: the saved post is not the page served there)",
   "redirects": {
    "https://affiliatemarketingforsuccess.com/ai/how-to-write-with-perplexity-ai/": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/"
   },
@@ -1727,8 +1729,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/"
  },
  {
   "date": "2026-12-09",
@@ -2419,7 +2422,7 @@
   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "\"track affiliate\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/: the saved post is not the page served there)",
   "anchors_sig": "096ca33722",
   "anchor": "track affiliate",
   "how": "pair",
@@ -2428,8 +2431,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:25:06Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
  },
  {
   "date": "2026-12-09",
@@ -2482,7 +2486,7 @@
   "target": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "\"Claude AI\" → https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/: the saved post is not the page served there)",
   "anchors_sig": "371f5a74dc",
   "anchor": "Claude AI",
   "how": "exact",
@@ -2491,8 +2495,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:25:26Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/"
  },
  {
   "date": "2026-12-09",
@@ -2571,7 +2576,7 @@
   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "\"Related: How to Choose a Profitable Affiliate Niche: 2026 Strategy\" → https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-12 (the address redirects to https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/: the saved post is not the page served there)",
   "anchors_sig": "911f58d533",
   "anchor": "How to Choose a Profitable Affiliate Niche: 2026 Strategy",
   "how": "related",
@@ -2585,8 +2590,9 @@
   "kept_modified": true,
   "at": "2026-12-09T03:21:10Z",
   "live_status": 200,
-  "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecked": "2026-12-12",
+  "rechecks": 3,
+  "served_elsewhere": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/"
  },
  {
   "date": "2026-12-09",
@@ -3076,5 +3082,105 @@
    },
    "posts": "c2b6fec568"
   }
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+  "fix": "internal_404",
+  "result": "live",
+  "detail": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
+  "dead": [
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/"
+  ],
+  "links": 1,
+  "hrefs": {},
+  "changed": [
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/"
+  ],
+  "unlinked": 1,
+  "left": {
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-guide/": 0
+  },
+  "post_id": 207936001,
+  "backup": "backups/affiliatemarketingforsuccess.com/207936001-2026-12-12-internal_404.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:43:28Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "",
+  "target": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (323 posts searched, 0 read again); Related line: 0 post(s) at relevance 0.30+; best relevance 0.23",
+  "anchors_sig": "04f4c79279",
+  "related_verdict": {
+   "best": 0.23,
+   "near": {
+    "affiliatemarketingforsuccess.com/blogging/essential-tools-for-a-blogger": "e1c468367a",
+    "affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives": "0836708bde",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template": "50c4e8c619",
+    "affiliatemarketingforsuccess.com/review/clickfunnels": "9a568a8e82",
+    "affiliatemarketingforsuccess.com/review/spreadsimple-review": "ac6fbaad59",
+    "affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025": "0217f06b4f",
+    "affiliatemarketingforsuccess.com/review/seowriting-ai-review": "7645463c9e",
+    "affiliatemarketingforsuccess.com/seo/generative-engine-optimization": "d6e91a3424",
+    "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-niche-selection-mistakes": "6983f00a01",
+    "affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2025": "6619a5322f"
+   },
+   "posts": "c2b6fec568"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/blogging/11-things-to-outsource-as-a-blogger-for-more-time-and-efficiency/",
+  "target": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"cost savings\" → https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "36e506d0f2",
+  "anchor": "cost savings",
+  "how": "pair",
+  "post_id": 35223,
+  "backup": "backups/affiliatemarketingforsuccess.com/35223-2026-12-12-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-12T03:43:39Z",
+  "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/disclaimer/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://affiliatemarketingforsuccess.com/start-here/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
  }
 ]

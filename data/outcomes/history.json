@@ -37,5 +37,32 @@
    "housekeeping": 14,
    "autonomous_rate": 1.0
   }
+ },
+ {
+  "day": "2026-12-12",
+  "open": 188,
+  "owner": 53,
+  "unrouted": 0,
+  "rate": 0.282,
+  "by_execution": {
+   "HUMAN_APPROVAL_REQUIRED": 123,
+   "AUTO_EXECUTE": 28,
+   "MONITOR": 37
+  },
+  "closed_7d": {
+   "engine": 2,
+   "owner": 0,
+   "unknown": 34,
+   "housekeeping": 11,
+   "autonomous_rate": 1.0,
+   "autonomous_rate_label": "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it",
+   "attributed": 2,
+   "attribution_coverage": 0.056,
+   "attribution_label": "2 of 36 non-housekeeping closes say who did the work",
+   "recorded_closer": 0,
+   "unknown_by_module": {
+    "not recorded (before v20)": 34
+   }
+  }
  }
 ]

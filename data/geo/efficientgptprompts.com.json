@@ -1,55 +1,55 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "version": 1,
  "site": "efficientgptprompts.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-11",
-   "end": "2026-12-08",
+   "start": "2026-11-12",
+   "end": "2026-12-09",
    "age_days": 3,
-   "queries": 148,
-   "pages": 67,
+   "queries": 150,
+   "pages": 66,
    "stale": false
   },
   "bing": {
    "status": "ok",
-   "start": "2026-11-06",
-   "end": "2026-12-03",
-   "age_days": 8,
-   "page_queries": 232,
+   "start": "2026-11-13",
+   "end": "2026-12-10",
+   "age_days": 2,
+   "page_queries": 219,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-06",
-   "end": "2026-12-10",
+   "start": "2026-11-07",
+   "end": "2026-12-11",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 492,
+   "pages": 490,
    "important": 24,
    "checked_oldest": "2026-12-10",
-   "checked_newest": "2026-12-11",
-   "age_days": 1,
-   "v2_rows": 492,
+   "checked_newest": "2026-12-12",
+   "age_days": 2,
+   "v2_rows": 490,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 10,
+   "age_days": 11,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-11"
+   "updated": "2026-12-12"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-06",
-   "end": "2026-12-10"
+   "start": "2026-11-07",
+   "end": "2026-12-11"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -107,47 +107,47 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 140,
+   "count": 131,
    "pages": [
     {
      "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
      "clicks": 2,
-     "impressions": 232
-    },
-    {
-     "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-     "clicks": 2,
-     "impressions": 145
+     "impressions": 210
     },
     {
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
      "clicks": 2,
-     "impressions": 116
+     "impressions": 118
     },
     {
      "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
      "clicks": 0,
-     "impressions": 191
+     "impressions": 197
+    },
+    {
+     "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
+     "clicks": 1,
+     "impressions": 107
+    },
+    {
+     "url": "https://promptgrade.efficientgptprompts.com/",
+     "clicks": 0,
+     "impressions": 134
+    },
+    {
+     "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
+     "clicks": 2,
+     "impressions": 44
     },
     {
      "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
-     "clicks": 3,
-     "impressions": 54
-    },
-    {
-     "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
      "clicks": 2,
-     "impressions": 79
+     "impressions": 44
     },
     {
      "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
-     "clicks": 3,
-     "impressions": 35
-    },
-    {
-     "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
-     "clicks": 3,
-     "impressions": 25
+     "clicks": 2,
+     "impressions": 29
     }
    ]
   },
@@ -171,78 +171,72 @@
   "pages": [
    {
     "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-    "impressions": 232,
+    "impressions": 210,
     "clicks": 2,
     "queries": 14,
     "intents": {
      "core": {
-      "queries": 9,
-      "impressions": 10
-     },
-     "examples": {
-      "queries": 3,
-      "impressions": 5
+      "queries": 11,
+      "impressions": 12
      },
      "what": {
-      "queries": 2,
-      "impressions": 3
+      "queries": 1,
+      "impressions": 1
+     },
+     "how": {
+      "queries": 1,
+      "impressions": 1
+     },
+     "examples": {
+      "queries": 1,
+      "impressions": 1
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 0,
+    "seen": 1,
     "not_seen": [
-     {
-      "q": "minions surreal ideas",
-      "intent": "examples",
-      "impressions": 2,
-      "position": 10.0,
-      "seen": false
-     },
-     {
-      "q": "randomoc prompt ideas for absurd ridiculous interactions",
-      "intent": "examples",
-      "impressions": 2,
-      "position": 7.0,
-      "seen": false
-     },
-     {
-      "q": "what is a surreal skit topic",
-      "intent": "what",
-      "impressions": 2,
-      "position": 6.0,
-      "seen": false
-     },
      {
       "q": "absurdres prompt meaning",
       "intent": "what",
       "impressions": 1,
       "position": 7.0,
       "seen": false
+     },
+     {
+      "q": "surreal and obscure short story ideas",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 2.0,
+      "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 8,
+    "not_seen_total": 2,
+    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
-    "impressions": 191,
+    "impressions": 197,
     "clicks": 0,
-    "queries": 9,
+    "queries": 16,
     "intents": {
      "core": {
-      "queries": 4,
-      "impressions": 14
+      "queries": 8,
+      "impressions": 20
      },
      "examples": {
-      "queries": 3,
-      "impressions": 9
+      "queries": 4,
+      "impressions": 10
      },
      "what": {
       "queries": 2,
       "impressions": 8
+     },
+     "for_audience": {
+      "queries": 2,
+      "impressions": 2
      }
     },
     "coverage": "lead+faq",
@@ -257,77 +251,41 @@
       "seen": false
      },
      {
+      "q": "make a list of 15 story descriptions at least 50 words for year five with moral value at least 100 letters",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 2.0,
+      "seen": false
+     },
+     {
       "q": "moral stories part 3 and 4 ideas",
       "intent": "examples",
       "impressions": 1,
       "position": 11.0,
       "seen": false
-     }
-    ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 8,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-    "impressions": 145,
-    "clicks": 2,
-    "queries": 14,
-    "intents": {
-     "core": {
-      "queries": 11,
-      "impressions": 27
-     },
-     "examples": {
-      "queries": 2,
-      "impressions": 15
-     },
-     "what": {
-      "queries": 1,
-      "impressions": 2
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 0,
-    "not_seen": [
-     {
-      "q": "horror ideas for genre study age appropriate",
-      "intent": "examples",
-      "impressions": 9,
-      "position": 5.0,
-      "seen": false
      },
      {
-      "q": "heyy xx can u give me ideas for a serious horror story based on stanchester academy give the school a different name tho its mostly baased seriously and n goodnednig its so scaery its not fr anyone u dner 15 no swearing a relationship beween someeeee",
-      "intent": "examples",
-      "impressions": 6,
-      "position": 8.0,
-      "seen": false
-     },
-     {
-      "q": "what is some ideas for a horror short story for year 8 13-16+",
-      "intent": "what",
-      "impressions": 2,
-      "position": 8.0,
+      "q": "moral story prompts for students",
+      "intent": "for_audience",
+      "impressions": 1,
+      "position": 1.0,
       "seen": false
      }
     ],
-    "not_seen_total": 3,
-    "not_seen_impressions": 17,
+    "not_seen_total": 5,
+    "not_seen_impressions": 11,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://promptgrade.efficientgptprompts.com/",
-    "impressions": 137,
+    "impressions": 134,
     "clicks": 0,
     "queries": 5,
     "intents": {
      "core": {
       "queries": 5,
-      "impressions": 91
+      "impressions": 90
      }
     },
     "coverage": "unknown",
@@ -341,7 +299,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
-    "impressions": 116,
+    "impressions": 118,
     "clicks": 2,
     "queries": 4,
     "intents": {
@@ -360,22 +318,22 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
-    "impressions": 79,
-    "clicks": 2,
-    "queries": 9,
+    "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
+    "impressions": 107,
+    "clicks": 1,
+    "queries": 14,
     "intents": {
+     "examples": {
+      "queries": 4,
+      "impressions": 17
+     },
      "core": {
-      "queries": 6,
-      "impressions": 11
+      "queries": 8,
+      "impressions": 17
      },
      "how": {
       "queries": 1,
-      "impressions": 6
-     },
-     "what": {
-      "queries": 1,
-      "impressions": 1
+      "impressions": 2
      },
      "for_audience": {
       "queries": 1,
@@ -387,72 +345,72 @@
     "seen": 1,
     "not_seen": [
      {
-      "q": "how to write a paper on historical event",
-      "intent": "how",
-      "impressions": 6,
-      "position": 9.7,
+      "q": "horror ideas for genre study age appropriate",
+      "intent": "examples",
+      "impressions": 9,
+      "position": 5.0,
       "seen": false
      },
      {
-      "q": "what can i put in my historical sketch",
-      "intent": "what",
-      "impressions": 1,
+      "q": "heyy xx can u give me ideas for a serious horror story based on stanchester academy give the school a different name tho its mostly baased seriously and n goodnednig its so scaery its not fr anyone u dner 15 no swearing a relationship beween someeeee",
+      "intent": "examples",
+      "impressions": 6,
       "position": 8.0,
       "seen": false
-     }
-    ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 7,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
-    "impressions": 54,
-    "clicks": 3,
-    "queries": 9,
-    "intents": {
-     "core": {
-      "queries": 5,
-      "impressions": 7
      },
-     "for_audience": {
-      "queries": 3,
-      "impressions": 4
-     },
-     "examples": {
-      "queries": 1,
-      "impressions": 2
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 1,
-    "not_seen": [
      {
-      "q": "titles for stories about coming of age freestyle",
-      "intent": "for_audience",
+      "q": "how to write a horror story about a 15 year old girl",
+      "intent": "how",
       "impressions": 2,
       "position": 5.0,
       "seen": false
      },
      {
-      "q": "mississippi braces for flooding amid cresting river 2020",
-      "intent": "for_audience",
+      "q": "horror ideas for genre study age appropriate'",
+      "intent": "examples",
       "impressions": 1,
-      "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "story prompt for books coming of age",
-      "intent": "for_audience",
-      "impressions": 1,
-      "position": 2.0,
+      "position": 4.0,
       "seen": false
      }
     ],
-    "not_seen_total": 3,
-    "not_seen_impressions": 4,
+    "not_seen_total": 5,
+    "not_seen_impressions": 19,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://efficientgptprompts.com/a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/",
+    "impressions": 48,
+    "clicks": 0,
+    "queries": 6,
+    "intents": {
+     "core": {
+      "queries": 4,
+      "impressions": 8
+     },
+     "examples": {
+      "queries": 1,
+      "impressions": 2
+     },
+     "how": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [
+     {
+      "q": "how to write a 4th wall break",
+      "intent": "how",
+      "impressions": 1,
+      "position": 49.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -510,6 +468,42 @@
     ],
     "not_seen_total": 5,
     "not_seen_impressions": 8,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
+    "impressions": 44,
+    "clicks": 2,
+    "queries": 8,
+    "intents": {
+     "core": {
+      "queries": 6,
+      "impressions": 11
+     },
+     "best": {
+      "queries": 1,
+      "impressions": 3
+     },
+     "examples": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [
+     {
+      "q": "story ideas about an all girls boarding school where a group of students start an underground dance bracket",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 7.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -618,7 +612,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -656,25 +650,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 2,
-    "impressions": 145,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 116,
+    "impressions": 118,
     "missing": [
      "first_hand",
      "own_images",
@@ -689,7 +669,7 @@
     "intent": "list",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 191,
+    "impressions": 197,
     "missing": [
      "first_hand",
      "own_images",
@@ -701,11 +681,40 @@
     "in_quality_exposed": false
    },
    {
+    "url": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 1,
+    "impressions": 107,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 2,
+    "impressions": 44,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "numbers_or_tables"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
     "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 3,
-    "impressions": 54,
+    "clicks": 2,
+    "impressions": 44,
     "missing": [
      "first_hand",
      "own_images",
@@ -719,38 +728,8 @@
     "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 3,
-    "impressions": 35,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "numbers_or_tables"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 3,
-    "impressions": 25,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "numbers_or_tables"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
-    "intent": "",
-    "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 43,
+    "impressions": 29,
     "missing": [
      "first_hand",
      "own_images",
@@ -779,7 +758,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 11,
+    "impressions": 10,
     "missing": [
      "first_hand",
      "own_images",
@@ -805,11 +784,26 @@
     "in_quality_exposed": false
    },
    {
+    "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 1,
+    "impressions": 27,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "numbers_or_tables"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
     "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 1,
-    "impressions": 26,
+    "impressions": 20,
     "missing": [
      "first_hand",
      "own_images",
@@ -836,7 +830,7 @@
    "partly": 0,
    "no": 0
   },
-  "faq_weak_pages": 1,
+  "faq_weak_pages": 0,
   "lead_issues": {
    "internal_note": 0,
    "box_first": 1
@@ -869,19 +863,6 @@
     "draft": false
    },
    {
-    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
-    "question": "Pirate Adventure Writing Prompts: 25 High Seas Ideas (2026)",
-    "question_source": "title",
-    "lead": "no",
-    "why": "first 70 words cover 2/7 terms of \"Pirate Adventure Writing Prompts: 25 High Seas Ideas (2026)\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 4,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
     "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
     "question": "adventure story ideas",
     "question_source": "title",
@@ -890,6 +871,19 @@
     "lead_issue": null,
     "lead_issue_detail": null,
     "faq_pairs": 5,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
+    "question": "Pirate Adventure Writing Prompts: 25 High Seas Ideas (2026)",
+    "question_source": "title",
+    "lead": "no",
+    "why": "first 70 words cover 2/7 terms of \"Pirate Adventure Writing Prompts: 25 High Seas Ideas (2026)\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 4,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -906,21 +900,6 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
-   },
-   {
-    "url": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
-    "question": "World War II Writing Prompts: 25 Untold Stories (2026)",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 5,
-    "faq_weak": [
-     "What are some lesser-known World War II stories to write about?"
-    ],
-    "faq_weak_total": 1,
-    "draft": false
    }
   ],
   "pages_more": 0
@@ -933,18 +912,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-11",
+  "crawled": "2026-12-12",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-13",
-   "end": "2026-12-10"
+   "start": "2026-11-14",
+   "end": "2026-12-11"
   },
   "prior": {
-   "start": "2026-10-16",
-   "end": "2026-11-12"
+   "start": "2026-10-17",
+   "end": "2026-11-13"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -971,7 +950,9 @@
   ],
   "eligible": {
    "checked": 24,
-   "eligible": 10
+   "eligible": 11,
+   "index_and_crawl": 13,
+   "answer_first": 19
   },
   "bing_ai": {
    "status": "missing",
@@ -982,8 +963,47 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-08 now)",
-  "updated": "2026-12-11"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+  "updated": "2026-12-12"
+ },
+ "measurement": {
+  "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
+  "kinds": {
+   "aivis.citation_evidence": "referral",
+   "aivis.eligibility": "proxy",
+   "answer_intel.accuracy": "sampled citation",
+   "answer_intel.share_of_voice": "sampled citation",
+   "answers.cited": "sampled citation",
+   "bing_ai.citations": "proxy",
+   "crawler.ai_bots": "proxy",
+   "ga4.ai_sessions": "referral",
+   "geo.ai_visibility.sessions": "referral",
+   "geo.answer_extraction": "proxy",
+   "impact.ai_citations": "sampled citation",
+   "impact.ai_referrals": "referral",
+   "outcomes.ai_referrals": "referral"
+  },
+  "categories": {
+   "aivis.citation_evidence": "referrals",
+   "aivis.eligibility": "index eligibility",
+   "answer_intel.accuracy": "sampled answers",
+   "answer_intel.share_of_voice": "sampled answers",
+   "answers.cited": "sampled answers",
+   "bing_ai.citations": "third-party report",
+   "crawler.ai_bots": "crawl access",
+   "ga4.ai_sessions": "referrals",
+   "geo.ai_visibility.answer_first": "on-page heuristic",
+   "geo.ai_visibility.index_and_crawl": "index eligibility",
+   "geo.ai_visibility.sessions": "referrals",
+   "geo.answer_extraction": "on-page heuristic",
+   "impact.ai_citations": "sampled answers",
+   "impact.ai_referrals": "referrals",
+   "outcomes.ai_referrals": "referrals",
+   "revenue.affiliate_clicks": "revenue",
+   "revenue.per_visit": "revenue"
+  },
+  "google": "not Google ranking levers (Google: AI features need none of them): llms.txt, special AI markup or schema, chunking or rewriting content for AI; llms.txt is still written for other answer engines",
+  "rule": "a referral or a proxy is never a citation; sampled citations carry provider, model, prompt, locale and time"
  },
  "actions": [
   {
@@ -993,30 +1013,14 @@
    "page": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 191 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, methodology; 197 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 191,
-   "est": "est. 191 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 197,
+   "est": "est. 197 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 1
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/horror-writing-prompts-for-teens",
-   "kind": "original_evidence",
-   "action": "on /horror-writing-prompts-for-teens/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 145 impressions, 2 clicks",
-   "metric": "impressions",
-   "value": 145,
-   "est": "est. 145 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 2
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/nature-and-environment-journal-prompts",
@@ -1025,30 +1029,30 @@
    "page": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 116 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 118 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 116,
-   "est": "est. 116 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 118,
+   "est": "est. 118 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 2
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/horror-writing-prompts-for-teens",
+   "kind": "original_evidence",
+   "action": "on /horror-writing-prompts-for-teens/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/horror-writing-prompts-for-teens/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 107 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 107,
+   "est": "est. 107 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 3
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/coming-of-age-story-inspirations",
-   "kind": "original_evidence",
-   "action": "on /coming-of-age-story-inspirations/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 54 impressions, 3 clicks",
-   "metric": "impressions",
-   "value": 54,
-   "est": "est. 54 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 4
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/25-revenue-focused-ai-prompts",
@@ -1064,7 +1068,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 4
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/boarding-school-ya-story-prompts",
@@ -1073,10 +1077,26 @@
    "page": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 43 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 44 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 43,
-   "est": "est. 43 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 44,
+   "est": "est. 44 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/coming-of-age-story-inspirations",
+   "kind": "original_evidence",
+   "action": "on /coming-of-age-story-inspirations/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 44 impressions, 2 clicks",
+   "metric": "impressions",
+   "value": 44,
+   "est": "est. 44 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1089,10 +1109,10 @@
    "page": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 35 impressions, 3 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 29 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 35,
-   "est": "est. 35 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 29,
+   "est": "est. 29 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1105,14 +1125,30 @@
    "page": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 35 impressions, 3 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 29 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 35,
-   "est": "est. 35 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 29,
+   "est": "est. 29 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 8
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/fantasy-adventure-quests",
+   "kind": "original_evidence",
+   "action": "on /fantasy-adventure-quests/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 27 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 27,
+   "est": "est. 27 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 9
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/pirate-adventure-writing-prompts",
@@ -1121,32 +1157,16 @@
    "page": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 26 impressions, 1 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 20 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 26,
-   "est": "est. 26 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/magical-school-ya-story-prompts",
-   "kind": "original_evidence",
-   "action": "on /magical-school-ya-story-prompts/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 25 impressions, 3 clicks",
-   "metric": "impressions",
-   "value": 25,
-   "est": "est. 25 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 20,
+   "est": "est. 20 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 19,
- "actions_new": 19
+ "actions_total": 18,
+ "actions_new": 18
 }

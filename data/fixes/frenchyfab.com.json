@@ -1632,5 +1632,103 @@
   "at": "2026-12-11T03:36:59+00:00",
   "kept_modified": true,
   "live_status": 200
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-drooling-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 156 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 160 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 115 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 67 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the page serves another description than the SEO field holds (template output or another plugin); not changed"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-mixes-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 69 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 157 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-c-section-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 140 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/breeding-french-bulldogs-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 135 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 151 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-colors-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 117 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 53 characters"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "no sentence or clause end between 70 and 155 characters; left to the owner"
+ },
+ {
+  "date": "2026-12-12",
+  "url": "https://frenchyfab.com/frenchie-homemade-dog-food-recipes/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 145 characters"
  }
 ]

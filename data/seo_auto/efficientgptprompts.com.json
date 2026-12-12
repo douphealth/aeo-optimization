@@ -1,0 +1,155 @@
+{
+ "day": "2026-12-12",
+ "kinds": [
+  "seo_title",
+  "seo_description"
+ ],
+ "picked": [
+  {
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "30 fantasy adventure quest writing prompts with copy-ready examples, practical use cases, common mistakes, and a review note for count accuracy. Updated for 2026.",
+     "after": "A fantasy quest is a journey with a purpose: find the object, reach the place, deliver the warning, end the curse.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
+  },
+  {
+   "url": "https://efficientgptprompts.com/promptgrade/",
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_description",
+     "before": "Learn how PromptGrade scores AI prompts, what each quality dimension measures, and how to use the free analyzer to improve clarity, context, constraints, examples, format, role, and safety.",
+     "after": "PromptGrade is a free AI prompt analyzer and optimizer utility created by EfficientGPTPrompts.",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "the page's own first answer sentence"
+    }
+   ],
+   "result": "live"
+  }
+ ],
+ "skipped": [
+  {
+   "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/sales-email-prompt/",
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-prompt-framework-youtube-script-retention-hooks/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/chatgpt-system-prompt-ecommerce-product-description-bulk-generation/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-workflow-saas-churn-prediction-retention-emails/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/cta-copy-prompt/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
+   "kind": "seo_description",
+   "reason": "its first answer-like sentence is too long and has no clause end to cut at"
+  },
+  {
+   "url": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/galactic-empires-and-political-intrigue/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
+   "kind": "seo_title",
+   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
+   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  }
+ ],
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+ "candidates": 20,
+ "stats": {
+  "seo_description_not_seen_by_google": 13,
+  "prune_or_consolidate": 10,
+  "seo_title_not_seen_by_google": 25,
+  "seo_title_candidates": 17,
+  "seo_description_candidates": 3,
+  "about_site_or_utility": 2,
+  "pages": 20,
+  "suffix": " | EfficientGPTPrompts",
+  "site_clicks": 1,
+  "site_expected": 10.1,
+  "ratio": 0.697,
+  "ctr_suppressed": true
+ },
+ "counts": {
+  "candidates": 20,
+  "seo_description_live": 2,
+  "written": 2,
+  "live": 2
+ }
+}
