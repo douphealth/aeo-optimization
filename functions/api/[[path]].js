@@ -15,10 +15,12 @@
 // With DASHBOARD_HOST set, requests to any other host (e.g. a preview deployment's hash.<project>.pages.dev)
 // are refused. The committed decision says "owner", never the login email: the repository is public.
 
+import { listOperations, submit } from "../lib/operations.js";
+
 const WORKFLOW = "aeo-autopilot.yml";
 const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   // dist/private/ (aeo/site.py DATA_FILES)
 const KINDS = {
-  refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
+  policy: ["set"], portfolio: ["pause", "resume"], refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh", "prune_noindex",
@@ -33,7 +35,7 @@ const URL_MAX = 300;
 // a refresh approval carries the owner's evidence as JSON (docs/engine-contracts.md C3): refused, never cut,
 // above this length, since a truncated note would no longer parse
 const NOTE_MAX = 4000;
-const COMMANDS = ["autopilot", "daily", "control", "refresh", "crawl", "pull", "gsc", "indexation", "links", "plan",
+const COMMANDS = ["safe", "execute", "recovery", "revert-content", "autopilot", "daily", "control", "refresh", "crawl", "pull", "gsc", "indexation", "links", "plan",
   "standup", "weekly", "bing", "bing-submit", "triage", "fix", "publish-index", "generate"];
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
@@ -92,6 +94,7 @@ async function session(request, env) {
   const user = await accessUser(request, env);
   if (user.error) return { write: false, user: null, reason: user.error };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
+  if (!env.AEO_OPS || !env.ASSETS) return {write:false, user:user.email, reason:"Operation storage or assets are unavailable"};
   return { write: true, user: user.email, reason: "" };
 }
 
@@ -100,7 +103,7 @@ async function gh(env, path, init = {}) {
     ...init,
     headers: {
       authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json",
-      "x-github-api-version": "2022-11-28", "user-agent": "aeo-dashboard", ...(init.body ? { "content-type": "application/json" } : {}),
+      "x-github-api-version": "2022-11-28", ...init.headers, "user-agent": "aeo-dashboard", ...(init.body ? { "content-type": "application/json" } : {}),
     },
   });
 }
@@ -121,10 +124,6 @@ async function writeDecision(env, rec) {
   return r.ok ? "" : `GitHub write failed (${r.status})`;
 }
 
-async function dispatch(env, inputs) {
-  const r = await gh(env, `/actions/workflows/${WORKFLOW}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
-  return r.status === 204 ? "" : `could not start the run (${r.status})`;
-}
 
 // why an SEO meta note is refused, or "" ({"title"?, "description"?}: strings with text, within SEO_MAX, no "<")
 function seoNote(note) {
@@ -154,6 +153,11 @@ export async function onRequest({ request, env, params }) {
   if (env.DASHBOARD_HOST && host !== String(env.DASHBOARD_HOST).toLowerCase()) return json({ error: `use https://${env.DASHBOARD_HOST}` }, 403);
   try {
     if (route === "session" && request.method === "GET") return json(await session(request, env));
+    if (route === "operations" && request.method === "GET") {
+      const s = await session(request, env);
+      if (!s.write) return json({error:s.reason},403);
+      return json({operations:await listOperations(env, gh, new URL(request.url).searchParams.get("id"))});
+    }
     if (route === "runs" && request.method === "GET") {
       const user = await accessUser(request, env);
       if (user.error) return json({ runs: [], reason: user.error }, 403);
@@ -170,7 +174,7 @@ export async function onRequest({ request, env, params }) {
       const user = await accessUser(request, env);
       if (user.error) return json({ error: user.error }, 403);
       const file = new URL(request.url).searchParams.get("file") || "data.json";
-      if (!DETAIL_FILES.includes(file)) return json({ error: "not found" }, 404);
+      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file)) return json({ error: "not found" }, 404);
       if (!env.ASSETS) return json({ error: "no static assets binding" }, 500);
       const r = await env.ASSETS.fetch(new Request(new URL(`/private/${file}`, request.url)));
       if (!r.ok) return json({ error: `detail not built (${r.status})` }, 404);
@@ -186,7 +190,7 @@ export async function onRequest({ request, env, params }) {
       const kind = String(body.kind || ""), decision = String(body.decision || "");
       // a page URL is refused, never cut, when too long: a cut URL would name another page
       const target = kind === "seo_meta" ? String(body.target || "") : String(body.target || "").slice(0, 200);
-      if (!KINDS[kind] || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
+      if (!Object.hasOwn(KINDS, kind) || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
       if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
         return json({ error: "seo_meta target is the page's full URL" }, 400);
@@ -200,21 +204,24 @@ export async function onRequest({ request, env, params }) {
           if (err) return json({ error: err }, 400);
         }
       }
-      const at = new Date().toISOString();
-      const id = "d-" + [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(`${at}|${kind}|${target}|${decision}|${s.user}`)))]
-        .slice(0, 5).map((b) => b.toString(16).padStart(2, "0")).join("");
-      const rec = { id, at, by: "owner", kind, target, decision, note };
-      const err = await writeDecision(env, rec);
-      if (err) return json({ error: err }, 502);
-      const runErr = await dispatch(env, { command: "control" });
-      return json({ ok: true, decision: rec, run: runErr ? { error: runErr } : { started: true } });
+      if (kind === "policy") {
+        let v;
+        try { v = JSON.parse(note); } catch { return json({error:"Invalid limit"},400); }
+        if (!v || !(v.limit === null || (Number.isInteger(v.limit) && v.limit >= 0 && v.limit <= 1000))
+          || !Array.isArray(v.exclude) || v.exclude.length > 50 || v.exclude.some(p => typeof p !== "string" || !/^\/[^?#]{0,239}$/.test(p)))
+          return json({error:"Use a 0–1000 limit or null and up to 50 URL paths"},400);
+        note = JSON.stringify({limit:v.limit,exclude:v.exclude});
+      }
+      return await submit(env,request,gh,writeDecision,json,body.revision,{command:"control"},
+        {at:new Date().toISOString(),by:"owner",kind,target,decision,note});
     }
     const command = String(body.command || "");
     if (!COMMANDS.includes(command)) return json({ error: "command not allowed" }, 400);
     const site = String(body.site || "").trim();
     if (site && !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(site)) return json({ error: "bad site" }, 400);
-    const err = await dispatch(env, { command, ...(site ? { site } : {}) });
-    return err ? json({ error: err }, 502) : json({ ok: true, started: command });
+    const inputs = {command,...(site ? {site} : {}),...(command === "revert-content" ? {args:String(body.record || "")} : {}),
+      ...(command === "autopilot" ? {slot:"auto"} : {})};
+    return await submit(env,request,gh,writeDecision,json,body.revision,inputs);
   } catch (e) {
     return json({ error: "server error" }, 500);
   }
