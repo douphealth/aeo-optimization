@@ -198,6 +198,10 @@ test("v18: the private detail needs a verified Access login and is read from dis
   assert.deepEqual(await ok.json(), { full: true });
   assert.match(ok.headers.get("cache-control"), /no-store/);
   assert.deepEqual(asked, ["/private/pages.json"]);
+  assert.equal((await detail("growth-a.com.json")).status,403);
+  assert.equal((await detail("growth-a.com.json",await good())).status,200);
+  assert.equal((await detail("operations.json",await good())).status,404);
+  assert.deepEqual(asked, ["/private/pages.json","/private/growth-a.com.json"]);
   assert.equal((await detail("../sites.yaml", await good())).status, 404);
   const blocked = await import(pathToFileURL(resolve("functions/private/[[path]].js")).href);
   assert.equal((await blocked.onRequest()).status, 404);

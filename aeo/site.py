@@ -2211,7 +2211,13 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
     out.mkdir(parents=True, exist_ok=True)
     payload = collect(today)
     for name in ASSET_FILES:
-        shutil.copyfile(ASSETS / name, out / name)
+        if name == "app.js":
+            # Single-line literals only in the legacy bundle. Retain line numbers for diagnostics.
+            js = (ASSETS / name).read_text(encoding="utf-8")
+            js = re.sub(r"(?m)^[ \t]*//[^\n]*", "", js)
+            (out / name).write_bytes(js.encode("utf-8"))
+        else:
+            shutil.copyfile(ASSETS / name, out / name)
     # cache busting: index.html asks for app.css/app.js by content hash, so a new build is never served stale
     index = (out / "index.html").read_text(encoding="utf-8")
     for name in ("app.css", "app.js", "growth.js", "growth.css"):

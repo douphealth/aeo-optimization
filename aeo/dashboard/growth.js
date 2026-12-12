@@ -27,7 +27,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       previous=data().actions;
       ordered=previous.filter(r=>r.status!=="done" && !r.held && !r.grouped_into && r.executor!=="info" &&
         !["MONITOR","BLOCKED_DEPENDENCY"].includes(r.execution)).sort((x,y)=>(x.rank??Infinity)-(y.rank??Infinity));
-      byId=new Map(previous.map(r=>[r.id,r]));
+      byId=new Map(previous.filter(r=>r.status!=="done").map(r=>[r.id,r]));
       byDomain=new Map();
       for (const r of ordered) {
         if (!byDomain.has(r.site)) byDomain.set(r.site,[]);
@@ -55,7 +55,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       const x=(one?one.search?.[key]:p[key])||{}, v=aligned?sum(windows,w=>w[field]):null;
       if (!aligned && windows.length) return stat(label,"—","Different source dates");
       return stat(label,num(v),[v!=null && x.prior!=null ? deltaChip(v,x.prior):null,
-        x.end ? " to "+fmtDay(x.end)+(x.sites && x.sites<ss.length?" · "+x.sites+" sites":"") : "No window"]);
+        x.end ? " to "+fmtDay(x.end)+(!one && x.sites && x.sites<ss.length?" · "+x.sites+" sites":"") : "No window"]);
     };
     const ix=one?one.index:{indexed:p.indexed,total:p.index_total};
     const money=ss.filter(s=>s.metrics?.revenue!=null);
@@ -71,12 +71,12 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
     return detail([badge(r.priority || "Review",r.critical?"bad":"info")," ",siteName(r.site)," · ",r.action],
       note(r.evidence||r.basis||"No evidence recorded"),
       row(note(r.executor==="owner"?"Owner":r.execution==="AUTO_EXECUTE"?"Policy execution":"Research", " · ",r.risk||"unknown"," risk",
-        r.value!=null?" · "+(r.critical?"at risk ":"estimate ")+num(r.value)+" "+r.unit:""),a("growth?site="+encodeURIComponent(r.site),"Inspect mission")));
+        r.value!=null?" · "+(r.critical?"at risk ":"estimate ")+num(r.value)+" "+r.unit:""),a("growth/"+r.id+"?site="+encodeURIComponent(r.site),"Inspect mission")));
   }
   function command() {
     const ss=domains(), urgent=ss.filter(issue).sort((a,b)=>a.index.rate-b.index.rate);
     const todo=rows(state.site).slice(0,3), decisions=inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent);
-    return [failureBanner(),urgent.length?h("section",{class:"os-alert"},row(h("strong",null,urgent.length+" sites below 50% indexed"),a("websites","All websites →")),
+    return [failureBanner(),urgent.length?h("section",{class:"os-alert"},row(h("strong",null,urgent.length+" sites below 50% indexed"),a("websites?site=","All websites →")),
       h("div",{class:"os-links"},urgent.slice(0,3).map(s=>a(path(s.domain,"recovery"),s.name+" · "+s.index.indexed+"/"+s.index.total)))):null,
       metrics(ss),
       h("div",{class:"os-columns"},box("Next missions",a("growth","All missions →"),todo.length?todo.map(work):note("No eligible work in this snapshot.")),
@@ -87,9 +87,9 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
   function matrix() {
     const columns=[
       ["Website",s=>s.name,s=>a(path(s.domain),s.name)],["Google",s=>s.search.google?.clicks],["Bing",s=>s.search.bing?.clicks],
-      ["Index",s=>s.index?.rate,s=>rate(s.index)],["Trend",s=>s.index_history?.at(-1)?.[1],spark],
+      ["Index",s=>s.index?.rate,s=>rate(s.index)],["Trend",s=>{const p=s.index_history?.filter(r=>r[2] && r[1]!=null);return p?.length>1?p.at(-1)[1]/p.at(-1)[2]-p[0][1]/p[0][2]:null;},spark],
       ["AI sessions",s=>s.search.ai?.sessions],["Citations",s=>s.metrics?.citations,s=>s.metrics?.citations==null?"Unmeasured":num(s.metrics.citations)],
-      ["Revenue",s=>s.metrics?.currency+" "+num(s.metrics?.revenue),s=>s.metrics?.revenue==null?"—":num(s.metrics.revenue)+" "+s.metrics.currency],
+      ["Revenue",s=>s.metrics?.revenue==null?null:s.metrics.currency+" "+num(s.metrics.revenue),s=>s.metrics?.revenue==null?"—":num(s.metrics.revenue)+" "+s.metrics.currency],
       ["Blockers",s=>rows(s.domain).filter(r=>r.critical).length+(issue(s)?1:0)],
       ["Auto verified",s=>s.metrics?.autonomous],["Next action",s=>rows(s.domain)[0]?.rank,s=>a(path(s.domain,issue(s)?"recovery":"opportunities"),issue(s)?"Recovery":rows(s.domain)[0]?"Review":"Overview")]];
     const selected=columns[sort][1], ss=domains().sort((x,y)=>{
@@ -110,7 +110,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       api("/api/detail?file=growth-"+encodeURIComponent(key)+".json").then(doc=>{
         if (doc.generated!==data().generated) throw Error("Build changed. Reload the page.");
         cache.set(key,{doc});
-      }).catch(e=>cache.set(key,{error:e.message})).finally(()=>{if(state.site===key)render();});
+      }).catch(e=>cache.set(key,{error:e.message})).finally(()=>{if(state.site===key || (!state.site && state.view==="results"))render();});
     }
     if (!ref || ref.loading) return note("Loading protected evidence…");
     if (ref.error) return box("Protected evidence",btn("Retry",()=>{cache.delete(key);render();}),note(ref.error),a("settings/remote","Access settings"));
@@ -141,16 +141,18 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
   function missions() {
     if (!need("more")) return lazyNote("more");
     rows(state.site);
-    const items=(data().missions||[]).filter(m=>!state.site||m.site===state.site);
+    const direct=state.view==="growth" && state.param;
+    const items=(data().missions||[]).filter(m=>(!state.site||m.site===state.site) && (!direct || String(m.action_id)===direct));
 
     return box("Growth missions",run("execute","Prepare evidence","Run the registered research and validation handlers"),
       note("Blockers first, then backend priority and index evidence. Unknown costs and different units stay separate."),
-      items.length?paged("missions"+state.site,items,m=>detail([badge(m.priority||"Review","info")," ",siteName(m.site)," · ",m.change],
+      direct?a("growth","All missions →"):null,
+      items.length?paged("missions"+state.site+direct,items,m=>{const el=detail([badge(m.priority||"Review","info")," ",siteName(m.site)," · ",m.change],
         note(m.diagnosis," · ",m.evidence," · last seen ",m.freshness||"unknown"),note(m.execution," · ",m.state," · ",m.risk," risk · ",m.confidence," confidence"),
-        note(m.critical?"At risk ":"Expected ",num(m.critical?m.at_risk:m.expected_benefit)," ",m.unit||""," · cost (seconds) ",num(m.cost_seconds)),
+        note(m.critical?"At risk ":"Expected ",num(m.critical?m.at_risk:m.expected_benefit)," ",m.unit||""," · last handler cost (s/row) ",num(m.cost_seconds),m.cost_basis?" · "+m.cost_basis:""),
         note("Validation · ",m.validation," · measurement 28 days before and after"),note("Rollback · ",m.rollback),
         note("Dependencies · ",m.dependencies.join(", ")||"none",m.hold?" · "+m.hold:""),
-        m.urls.slice(0,10).map(u=>note(u)),note(m.operation_id),byId.has(m.action_id)&&m.executor==="owner"?actionButtons(byId.get(m.action_id)):null)):note("No open missions."));
+        m.urls.slice(0,10).map(u=>note(u)),note(m.operation_id),byId.has(m.action_id)&&m.executor==="owner"?actionButtons(byId.get(m.action_id)):null);el.open=!!direct;return el;}):note("No open missions."));
   }
   function changes(s) {
     if (!need("more")) return lazyNote("more");

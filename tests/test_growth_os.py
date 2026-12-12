@@ -7,6 +7,7 @@ import pytest
 from aeo import control, execution, growth, journal, limits, priority, store
 from aeo.modules import impact
 from aeo.wp import WriteConflict
+from test_dashboard_v4 import _build, _render, home  # noqa: F401
 from test_v21_recovery import D, S, site_files  # noqa: F401
 
 DAY = date(2026, 12, 12)
@@ -68,6 +69,7 @@ def test_recovery_movement_requires_aligned_observations(monkeypatch):
     assert growth.movement(D,DAY)["gains"] is None
     rows["u"]=[["2026-11-02","2026-11-06","crawled",""],["2026-12-01","2026-12-01","indexed",""]]
     rows["v"]=[["2026-12-02","2026-12-02","indexed",""]]
+    rows["w"]=[["2026-09-10","2026-12-01","indexed",""]]
     x=growth.movement(D,DAY)
     assert (x["compared"],x["gains"],x["losses"])==(1,1,0)
 
@@ -101,3 +103,38 @@ def test_portfolio_resume_preserves_owner_pauses(isolated):
         control.record("portfolio","*",decision,cfg=cfg)
         control.apply(SimpleNamespace(day=DAY),cfg)
         assert sorted(control.settings()["paused"])==sorted(expected)
+
+def test_workspaces_and_first_paint(home):
+    import json
+    from aeo import site
+    import re
+    # Keep stripping full-line comments safe. The legacy file uses a literal backtick in one regex.
+    source = (site.ASSETS / "app.js").read_text(encoding="utf-8")
+    for line in source.splitlines():
+        if not line.lstrip().startswith("//"):
+            assert re.sub(r"\\`", "", line.replace("[^\\w`]", "")).count("`") % 2 == 0
+            assert not line.endswith("\\")
+    data = _build(home)
+    now = "2026-12-04T08:00:00Z"
+    out = _render(data, now, "command","websites","growth","review","results","website/a.com","growth/2?site=a.com")
+    assert len(out["nav"]) == 5
+    assert "Next missions" in out["views"]["command"]["main"]
+    assert "OWNER-ROW-A" in out["views"]["growth/2?site=a.com"]["main"]
+    assert "OWNER-ROW-B" not in out["views"]["growth/2?site=a.com"]["main"]
+    d = json.loads(data.read_text(encoding="utf-8"))
+    d["actions"].append({"status":"done","site":"a.com"})
+    data.write_text(json.dumps(d),encoding="utf-8")
+    (data.parent / "more.json").unlink()
+    cold = _render(data, now, "command", "websites")
+    assert "Next missions" in cold["views"]["command"]["main"]
+    assert "Portfolio" in cold["views"]["websites"]["main"]
+
+
+def test_observed_handler_cost_only_for_matching_successful_work(monkeypatch, isolated):
+    from types import SimpleNamespace
+    monkeypatch.setattr(execution, "target", lambda *a: (execution.AUTO_RESEARCH, "validate.refetch"))
+    args = ({"id": 8}, SimpleNamespace(site=S, day=DAY), "auto", "")
+    rec = dict(day=str(DAY), status="done", handler="validate.refetch", batch_seconds=5, batch_rows=2)
+    assert execution.classify(*args, docs={"8": rec})["cost_seconds"] == 2.5
+    for changes in ({"handler":"other"}, {"status":"failed"}, {"batch_rows":0}):
+        assert "cost_seconds" not in execution.classify(*args, docs={"8": {**rec, **changes}})

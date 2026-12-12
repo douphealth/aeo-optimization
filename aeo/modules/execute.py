@@ -743,14 +743,18 @@ def run(ctx, site: Site) -> dict:
         if time.monotonic() - start > SITE_BUDGET_S:      # the rest waits for the next run (no result: retried)
             out.setdefault("deferred", []).append(name)
             continue
+        started = time.perf_counter()
         try:
             res = h.fn(ctx, site, rows)
         except Exception as exc:          # one handler failing never stops the others; recorded, retried next run
             ctx.log(f"[{site.domain}] execute {name}: {type(exc).__name__}: {exc}")
             res = [(r["id"], "failed", f"{type(exc).__name__}: {str(exc)[:200]}", "", False) for r in rows]
+        elapsed = round(time.perf_counter() - started, 6)
         for row_id, status, summary, prepared, closed, *more in res:
             # a prepare handler adds its coverage ({"covered", "of"}: v19, C28.D) as a sixth element
-            extra = more[0] if more and isinstance(more[0], dict) else None
+            extra = dict(more[0]) if more and isinstance(more[0], dict) else {}
+            if elapsed > 0 and len(res) == len(rows) and rows:
+                extra.update(batch_seconds=elapsed, batch_rows=len(rows))
             execution.record(site.domain, row_id, name, ctx.day, status, summary, prepared, closed, extra)
             out["closed"] += bool(closed)
             out["failed"] += status == "failed"

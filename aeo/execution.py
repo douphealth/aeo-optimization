@@ -279,6 +279,11 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
         raw = (docs if docs is not None else results(domain)).get(str(r.get("id")))
         expired = (str(raw.get("day") or "") if isinstance(raw, dict) and raw.get("handler") == handler and not rec
                    else "")
+        if isinstance(raw, dict) and raw.get("handler") == handler and raw.get("status") in ("done", "partial"):
+            seconds, size = raw.get("batch_seconds"), raw.get("batch_rows")
+            if isinstance(seconds, (int, float)) and seconds > 0 and isinstance(size, int) and size > 0:
+                out.update(cost_seconds=seconds / size,
+                           cost_basis=f"{handler} · {raw.get('day')} · mean of {size} rows")
         clock = since
         if expired and since:
             try:
@@ -356,7 +361,8 @@ def mission(r: dict, site=None) -> dict:
             "evidence": r.get("evidence") or r.get("basis"), "freshness": r.get("last_seen"),
             "expected_benefit": None if critical(r) else r.get("value"),
             "at_risk": r.get("value") if critical(r) else None, "unit": r.get("unit"),
-            "confidence": r.get("confidence"), "cost_seconds": r.get("cost_seconds"), "risk": r.get("risk"),
+            "confidence": r.get("confidence"), "cost_seconds": r.get("cost_seconds"), "cost_basis": r.get("cost_basis"),
+            "risk": r.get("risk"),
             "priority": r.get("priority"), "critical": critical(r), "index_evidence": r.get("index_evidence"),
             "executor": r.get("executor"), "handler": r.get("handler"), "execution": r.get("execution"),
             "dependencies": r.get("depends_on") or [], "hold": r.get("held"), "change": change,
@@ -370,7 +376,7 @@ def apply_row(r: dict, fields: dict) -> None:
     """Write classify's fields on the row; empty optional fields are dropped (old readers see no change)."""
     for k in ("execution", "handler", "risk", "state", "validation", "rollback"):
         r[k] = fields.get(k, "")
-    for k in ("depends_on", "prepared", "execution_since", "next_attempt"):
+    for k in ("depends_on", "prepared", "execution_since", "next_attempt", "cost_seconds", "cost_basis"):
         if fields.get(k):
             r[k] = fields[k]
         else:

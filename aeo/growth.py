@@ -133,7 +133,7 @@ def investigate(site, day, limit=6, checker=None):
                      "scope": "HTTP only", "failures": failures,
                      "next": str(day + timedelta(days=min(14, 2 ** min(failures, 4)) if failures else 7))}
     store.write_json(path, checks)
-    return {"checked": len(batch), "unknown": len(batch) - len(answers)}
+    return {"checked": len(batch), "unknown": sum(not answers.get(r["url"]) for r in batch)}
 
 def detail(site, day):
     domain = site.domain
@@ -151,7 +151,9 @@ def movement(domain, day):
     for url, history in inspection_log(domain, write=False).items():
         if not history or history[-1][1] < start or history[-1][1] > str(day):
             continue
-        previous = [r for r in history if r[0] < start and r[1] >= str(day - timedelta(days=55))]
+        prior_start = str(day - timedelta(days=55))
+        # History compresses identical verdicts. Require a recorded endpoint in the prior window.
+        previous = [r for r in history if any(prior_start <= t < start for t in r[:2])]
         if not previous:
             continue
         before, after = previous[-1][2], history[-1][2]
