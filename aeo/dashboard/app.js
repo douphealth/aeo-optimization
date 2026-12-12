@@ -75,7 +75,7 @@
         if (k === "class") el.className = v;
         else if (k === "text") el.textContent = v;
         else if (k === "css") Object.assign(el.style, v);   // CSSOM, allowed by the CSP (no style attributes)
-        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), (e) => whenLoaded(() => v(e)));
         else el.setAttribute(k, v === true ? "" : String(v));
       }
     }
@@ -461,42 +461,57 @@
   let MORE_TOUCHED = false;   // a key from more.json was read before the file arrived (render shows its loading note)
   let RENDERING = false, BOOTED = false;
   // a read of data only more.json holds: in a render the view shows its loading line instead (never drawn from the
-  // first-paint slice); after boot, outside a render (a button, a panel), it stops with a notice instead of acting on
-  // part of a row
+  // first-paint slice); after boot, outside a render (a button, a panel), it stops the handler instead of acting on
+  // part of a row: whenLoaded() runs it again when the file is in
+  const NOT_LOADED = new Error("more.json is not loaded yet");
   function miss() {
     MORE_TOUCHED = true;
-    need("more");
-    if (BOOTED && !RENDERING && LAZY.more.state !== "ready") {
-      announce("Still loading the rest of the data: try again in a moment");
-      throw new Error("more.json is not loaded yet");
+    if (!need("more") && BOOTED && !RENDERING) throw NOT_LOADED;
+  }
+  // C31.F: an event handler built by h(). One that needs more.json before it is in waits for it, then acts (the last one
+  // asked for; leaving the view drops it), or says why the file did not load.
+  const loadError = (L) => `Could not load the rest of the data (${L.err})` + (/reload the page/.test(L.err) ? "" : ": reload the page");
+  function whenLoaded(act) {
+    try { return act(); } catch (e) {
+      if (e !== NOT_LOADED) throw e;
+      const L = LAZY.more;
+      if (L.state === "error") { announce(loadError(L)); return undefined; }
+      announce("Loading the rest of the data. This opens as soon as it is in");
+      L.then = () => (L.state === "ready" ? act() : announce(loadError(L)));
+      return undefined;
     }
   }
   // v21 (C30.F): the first-paint slice of a key (aeo/site.py FIRST_PAINT): reads the spec lists pass through; any other
   // field, or listing the keys of an object whose keys were cut, is a miss(). "[]": each element; "*": every key kept.
   const PASS = new Set(["toJSON", "then", "constructor", "hasOwnProperty", "valueOf", "toString"]);
   const GUARDS = new WeakMap();   // one proxy per object, so a row read twice is the same row
-  function guard(value, spec) {
+  // `at`: the object's path in DATA. A button drawn from the slice keeps its row: once more.json is in, what the slice
+  // lacks is read from the whole row at the same path (the slice keeps every array's length and order)
+  function guard(value, spec, at) {
     if (spec === 1 || !value || typeof value !== "object") return value;
-    if (!GUARDS.has(value)) GUARDS.set(value, guardNew(value, spec));
+    if (!GUARDS.has(value)) GUARDS.set(value, guardNew(value, spec, at));
     return GUARDS.get(value);
   }
-  function guardNew(value, spec) {
+  function guardNew(value, spec, at) {
+    const loaded = (t) => (LAZY.more.state === "ready" && at.reduce((o, k) => (o ? o[k] : o), DATA)) || t;
+    const whole = (t) => { miss(); return loaded(t); };
     if (Array.isArray(value)) {
       const when = spec["[]when"] || {}, by = spec["[]by"];
       const el = (x) => (by && x && typeof x === "object" && Object.hasOwn(when, String(x[by])) ? when[String(x[by])]
         : spec["[]"] === undefined ? {} : spec["[]"]);
-      return new Proxy(value, { get: (t, k) => (typeof k === "string" && /^[0-9]+$/.test(k) ? guard(t[k], el(t[k])) : t[k]) });
+      return new Proxy(value, { get: (t, k) => (typeof k === "string" && /^[0-9]+$/.test(k) ? guard(t[k], el(t[k]), [...at, k]) : t[k]) });
     }
-    if (spec["*"] !== undefined) return new Proxy(value, { get: (t, k) => (typeof k === "string" ? guard(t[k], spec["*"]) : t[k]) });
+    if (spec["*"] !== undefined) return new Proxy(value, { get: (t, k) => (typeof k === "string" ? guard(t[k], spec["*"], [...at, k]) : t[k]) });
     return new Proxy(value, {
       get: (t, k) => {
         if (typeof k !== "string" || PASS.has(k)) return t[k];
-        if (Object.hasOwn(spec, k)) return guard(t[k], spec[k]);
-        miss();
-        return undefined;
+        if (Object.hasOwn(spec, k)) return guard(t[k], spec[k], [...at, k]);
+        const w = whole(t);
+        return w === t ? undefined : w[k];
       },
-      has: (t, k) => { if (typeof k === "string" && !Object.hasOwn(spec, k)) miss(); return k in t; },
-      ownKeys: (t) => { miss(); return Reflect.ownKeys(t); },
+      has: (t, k) => k in (typeof k === "string" && !Object.hasOwn(spec, k) ? whole(t) : t),
+      ownKeys: (t) => Reflect.ownKeys(whole(t)),
+      getOwnPropertyDescriptor: (t, k) => Object.getOwnPropertyDescriptor(t, k) || Object.getOwnPropertyDescriptor(loaded(t), k),
     });
   }
   function normalize(k) {
@@ -554,7 +569,8 @@
         else DATA.index_pages = rows;
         L.state = "ready";
       }).catch((e) => { L.state = "error"; L.err = e.message; }).then(() => {
-        render(true);
+        // a view drawn whole from the first-paint slice stays as it is (open rows, focus): only the menu counts change
+        if (name === "more" && !MORE_TOUCHED) paintNav(); else render(true);
         const fn = L.then;
         L.then = null;
         if (fn) fn();
@@ -765,7 +781,7 @@
     const url = actionsUrl();
     openPanel(o.title, h("div", { class: "panel-body" },
       o.what ? h("p", null, o.what) : null,
-      h("p", { class: "note" }, remoteLine()),
+      h("p", { class: "note" }, viaGitHub() ? "You start this one yourself as a workflow run on GitHub: nothing has been sent, and no issue is opened. The steps:" : remoteLine()),
       h("h3", null, "From GitHub (works in the GitHub mobile app)"),
       h("ol", { class: "plain-steps" },
         h("li", null, "Open ", url ? link(url, "Actions → AEO autopilot") : "Actions → AEO autopilot", " and choose ", h("strong", null, "Run workflow"), "."),
@@ -1910,10 +1926,12 @@
       d.url ? h("a", { href: d.url, target: "_blank", rel: "noopener" }, `issue #${d.issue}`) : `issue #${d.issue}`, ".");
   }
   // Tier A: content edits that add no new facts, published without the fact check (aeo/modules/tier_a.py)
+  // what one Tier A edit did, in words (Content refreshes, and Website → Changes in growth.js)
+  const editText = (x) => (x.type === "summary_added" ? `Summary added: “${x.after}”`
+    : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`);
   function tierAView() {
     const rows = DATA.content_edits || [];
-    const what = (e) => (e.edits || []).map((x) => x.type === "summary_added" ? `Summary added: “${x.after}”`
-      : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`).join(" · ");
+    const what = (e) => (e.edits || []).map(editText).join(" · ");
     return block({ title: "No-new-fact edits (Tier A)", sub: "Published without your fact check: unverifiable first-person money claims removed, answer-first summaries built only from the page's own text. Each has a backup; the undo command restores it while the post is unchanged since." },
       rows.length ? h("div", { class: "refresh-list" }, rows.map((e) => h("div", { class: "card refresh-item" },
         h("div", { class: "top" }, badge(e.fix === "content_revert" ? "undo" : (e.undone ? "undone" : e.result || "?"),
@@ -3851,7 +3869,7 @@
   /* ---------------- navigation and routing ---------------- */
   const os = window.growthOS({h,sv,state,data:()=>DATA,api,remote,render,runNow,decide,pauseButton,actionButtons,num,
     fmtDay,badge,siteName,siteRow,inbox,inboxList,failureBanner,pendingMap,link,available:v=>available(v),
-    operations,need,lazyNote,openPanel,closePanel,announce,deltaChip});
+    operations,need,lazyNote,openPanel,closePanel,announce,deltaChip,editText});
   const NAV = [{items:os.groups}];
   const TITLES = { today: "Today", outcomes: "Engine outcomes", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
@@ -3932,6 +3950,7 @@
     state.view = VIEWS[view] ? (available(view) ? view : "ai") : "today";
     state.param = view === "settings" ? "" : param;
     if (!panel.hidden) closePanel();
+    LAZY.more.then = null;      // a click still waiting for more.json belonged to the view being left
     render();
     if (section) { const el = document.getElementById(section); if (el) el.scrollIntoView(); }
     else if (!firstRoute) window.scrollTo(0, 0);
@@ -4060,7 +4079,7 @@
     TYPES = DATA.issue_types && typeof DATA.issue_types === "object" ? DATA.issue_types : {};
     for (const k of [...ARRAY_KEYS, ...OBJECT_KEYS]) if (!later.includes(k)) normalize(k);
     const slices = DATA.lazy.more && DATA.lazy.more.slices && typeof DATA.lazy.more.slices === "object" ? DATA.lazy.more.slices : {};
-    for (const [k, spec] of Object.entries(slices)) DATA[k] = guard(DATA[k], spec);
+    for (const [k, spec] of Object.entries(slices)) DATA[k] = guard(DATA[k], spec, [k]);
     if (later.length || Object.keys(slices).length) deferKeys(later); else LAZY.more.state = "ready";
     // an older build put the page audit and index verdicts in data.json itself
     if (DATA.pages.length || !DATA.lazy.pages) { LAZY.pages.state = "ready"; DATA.pages.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i)); }); }
@@ -4079,7 +4098,7 @@
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     BOOTED = true;
     route();
-    // Secondary data loads on first use through the guarded selectors.
+    need("more");   // right after the first paint, so no view or button waits for it later
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

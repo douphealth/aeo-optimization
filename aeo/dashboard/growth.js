@@ -1,7 +1,7 @@
 /* Growth OS views. Data is text, never markup. Backend order is authoritative. */
 window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, decide, pauseButton, actionButtons,
     num, fmtDay, badge, siteName, siteRow, inbox, inboxList, failureBanner, pendingMap, link, available,
-    operations, need, lazyNote, openPanel, closePanel, announce, deltaChip}) {
+    operations, need, lazyNote, openPanel, closePanel, announce, deltaChip, editText}) {
   const groups = [
     ["command","Command Center","home",["today","google"]],
     ["websites","Websites","globe",["website","site","pages","quality","indexation","crawlers"]],
@@ -37,12 +37,21 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
     const pm=pendingMap();
     return (d ? byDomain.get(d)||[] : ordered).filter(r=>!pm.has("action|"+r.id));
   }
+  // the newest snapshots whose URL inventory is within 5% of the last one: across a changed inventory neither the share
+  // nor the count says whether pages were gained or lost
+  function comparable(s) {
+    const points=(s.index_history||[]).filter(p=>Number.isFinite(p[1])&&p[2]>0), last=points.at(-1);
+    let from=points.length;
+    while (from && Math.abs(points[from-1][2]-last[2])<=last[2]*.05) from--;
+    return points.slice(from);
+  }
+  const indexChange = s => { const p=comparable(s); return p.length>1 ? p.at(-1)[1]-p[0][1] : null; };
   function spark(s) {
-    const points=(s.index_history||[]).filter(p=>Number.isFinite(p[1])&&p[2]>0);
-    if (points.length<2) return "—";
-    const ys=points.map(p=>p[1]/p[2]), min=Math.min(...ys), range=Math.max(...ys)-min;
-    const label=points[0][0]+" to "+points.at(-1)[0]+", "+num(100*(ys.at(-1)-ys[0]))+" pp";
-    return h("span",{title:label},sv("svg",{width:78,height:22,viewBox:"0 0 78 22",role:"img","aria-label":label},
+    const points=comparable(s), d=indexChange(s);
+    if (d==null) return h("span",{title:"No earlier snapshot with a similar URL inventory to compare with"},"—");
+    const ys=points.map(p=>p[1]), min=Math.min(...ys), range=Math.max(...ys)-min;
+    const label=points[0][1]+" → "+points.at(-1)[1]+" indexed URLs, "+points[0][0]+" to "+points.at(-1)[0]+", inventory "+points[0][2]+" → "+points.at(-1)[2];
+    return h("span",{title:label},(d>0?"+":"")+num(d)+" since "+fmtDay(points[0][0])+" ",sv("svg",{width:78,height:22,viewBox:"0 0 78 22",role:"img","aria-label":label},
       sv("polyline",{fill:"none",stroke:"currentColor","stroke-width":2,points:ys.map((y,i)=>[2+74*i/(ys.length-1),range?19-16*(y-min)/range:11].join(",")).join(" ")})));
   }
   function metrics(ss) {
@@ -87,7 +96,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
   function matrix() {
     const columns=[
       ["Website",s=>s.name,s=>a(path(s.domain),s.name)],["Google",s=>s.search.google?.clicks],["Bing",s=>s.search.bing?.clicks],
-      ["Index",s=>s.index?.rate,s=>rate(s.index)],["Trend",s=>{const p=s.index_history?.filter(r=>r[2] && r[1]!=null);return p?.length>1?p.at(-1)[1]/p.at(-1)[2]-p[0][1]/p[0][2]:null;},spark],
+      ["Index",s=>s.index?.rate,s=>rate(s.index)],["Indexed URLs, change",indexChange,spark],
       ["AI sessions",s=>s.search.ai?.sessions],["Citations",s=>s.metrics?.citations,s=>s.metrics?.citations==null?"Unmeasured":num(s.metrics.citations)],
       ["Revenue",s=>s.metrics?.revenue==null?null:s.metrics.currency+" "+num(s.metrics.revenue),s=>s.metrics?.revenue==null?"—":num(s.metrics.revenue)+" "+s.metrics.currency],
       ["Blockers",s=>rows(s.domain).filter(r=>r.critical).length+(issue(s)?1:0)],
@@ -96,7 +105,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       const u=selected(x),v=selected(y);
       return u==null||v==null?Number(u==null)-Number(v==null):dir*(typeof u==="string"?u.localeCompare(v,undefined,{numeric:true}):u-v);
     });
-    return box("Portfolio",a("results","Execution history →"),note("28-day clicks and verified autonomous closures. Index trends use recorded coverage snapshots."),
+    return box("Portfolio",a("results","Execution history →"),note("28-day clicks and verified autonomous closures. Index change: indexed URLs gained or lost since the oldest snapshot with a similar inventory (within 5%), — without one."),
       h("div",{class:"os-scroll",tabindex:0,role:"region","aria-label":"Portfolio metrics"},
         h("table",{class:"os-table"},h("thead",null,h("tr",null,columns.map(([label],i)=>h("th",{scope:"col","aria-sort":sort===i?(dir===1?"ascending":"descending"):null},
           btn(label+(sort===i?(dir===1?" ↑":" ↓"):""),()=>{dir=sort===i?-dir:1;sort=i;render();document.querySelector(".os-table th[aria-sort] button")?.focus();}))))),
@@ -159,7 +168,8 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
     const edits=data().content_edits.filter(e=>e.site===s.domain);
     const outcomes=data().impact_rows.filter(e=>e.site===s.domain);
     return [box("Reversible content edits",null,edits.length?paged("edits"+s.domain,edits,e=>detail(e.url+" · "+e.result,
-      note(e.date," · ",e.detail),e.edits?.map(x=>note(x.before||"—"," → ",x.after||"—")),
+      note(e.date," · ",e.detail),e.edits?.map(x=>[note(editText(x)),x.type==="claim_removed"?[note("Paragraph before · ",x.paragraph_before||"not recorded"),
+        note("Paragraph after · ",x.paragraph_removed?"removed":x.paragraph_after||"not recorded")]:null]),
       e.undo?run("revert-content","Restore backup","Restore "+e.id+" from "+e.backup+" for "+e.url+" after checking the live copy",e.id):note(e.undone?"Rolled back":"No eligible rollback"))):note("No recent Tier A edits.")),
       box("Interventions",a("outcomes","Verification →"),outcomes.length?paged("history"+s.domain,outcomes,r=>detail(r.type+" · "+r.url,note(r.date," · ",r.status),note(r.from||"—"," → ",r.to||"—"))):note("No intervention records."))];
   }

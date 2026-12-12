@@ -1,12 +1,12 @@
 // Renders aeo/dashboard/app.js against a data.json in Node with a minimal fake DOM, for tests/test_dashboard_v4.py.
 // usage: node dashboard_harness.cjs <app.js> <data.json> <now ISO> <step> [<step> ...]
 //   a step is a view (a hash without "#/"), or an action on what is on screen:
-//   click:<button text | #id>   check:<element id>   type:<element id>=<text>
+//   click:<button text | #id>   check:<element id>   type:<element id>=<text>   wait:<ms>
 // prints JSON: {"header": text, "nav": [visible menu items], "chip": remote chip text, "views": {view: {"title": text, "main": text}},
 //   "opened": [URLs given to window.open], "panel": the side panel's text, "toast": text, "api": [/api/* requests]}.
 // No network: /api/session answers as HARNESS_SESSION says ("write": signed in; "access-off": Cloudflare Access not
 // configured, as the live site answers today; "pending": the check never answers; unset: no control API), and every
-// other /api/* request is refused. The process exits once the JSON is written (a pending check or a toast timer never
+// other /api/* request is refused. HARNESS_MORE_MS: more.json arrives that many ms after it was asked for. The process exits once the JSON is written (a pending check or a toast timer never
 // holds it open).
 "use strict";
 const fs = require("fs");
@@ -52,7 +52,7 @@ const document = {
 const location = { hash: "#/" + (hashes[0] || "today"), protocol: "http:" };
 const store = {};
 const opened = [], apiCalls = [];
-const SESSION = process.env.HARNESS_SESSION || "";
+const SESSION = process.env.HARNESS_SESSION || "", MORE_MS = Number(process.env.HARNESS_MORE_MS || 0);
 const jsonResp = (obj, status) => ({ ok: (status || 200) < 400, status: status || 200, headers: { get: () => "application/json" }, json: async () => obj });
 Object.assign(globalThis, {
   document, location, Node: Node_,
@@ -64,7 +64,7 @@ Object.assign(globalThis, {
     if (url === "data.json") { const j = JSON.parse(fs.readFileSync(dataPath, "utf8")); return { ok: true, json: async () => j }; }
     // pages.json, index.json and more.json beside data.json (a build's lazy files), when the build wrote them
     const side = require("path").join(require("path").dirname(dataPath), String(url));
-    if (/^[a-z]+\.json$/.test(String(url)) && fs.existsSync(side)) { const j = JSON.parse(fs.readFileSync(side, "utf8")); return { ok: true, json: async () => j }; }
+    if (/^[a-z]+\.json$/.test(String(url)) && fs.existsSync(side)) { if (url === "more.json" && MORE_MS) await new Promise((r) => setTimeout(r, MORE_MS)); const j = JSON.parse(fs.readFileSync(side, "utf8")); return { ok: true, json: async () => j }; }
     if (String(url).startsWith("/api/")) {
       apiCalls.push(String(url));
       if (url === "/api/session" && SESSION === "write") return jsonResp({ write: true, user: "owner", reason: "" });
@@ -90,7 +90,7 @@ const fire = (el, type) => (el.listeners[type] || []).forEach((fn) => fn({ type,
   walk(ids.nav);
   const out = { header: ids.updated.textContent, nav: lis, chip: ids["remote-chip"] ? ids["remote-chip"].querySelector(".chip-text").textContent : "", views: {} };
   for (const step of hashes) {
-    const m = step.match(/^(click|check|type):(.*)$/s);
+    const m = step.match(/^(click|check|type|wait):(.*)$/s);
     if (!m) {
       location.hash = "#/" + step;
       globalThis.__route();   // app.js's hashchange handler, as the browser would call it
@@ -99,6 +99,7 @@ const fire = (el, type) => (el.listeners[type] || []).forEach((fn) => fn({ type,
       continue;
     }
     const [, act, arg] = m;
+    if (act === "wait") { await new Promise((r) => setTimeout(r, Number(arg))); continue; }
     if (act === "click") {
       const el = arg.startsWith("#") ? byId(arg.slice(1)) : find((e) => (e.listeners.click || []).length && e.textContent.trim() === arg);
       if (!el) throw new Error("nothing to click: " + arg);
