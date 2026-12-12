@@ -23,7 +23,7 @@ def test_api_cost_bands_and_index_precedence():
     items = [{**base, "id":1}, {**base, "id":2, "index_evidence":1},
              {**base, "id":3, "blocker":True, "value":None}, {**base, "id":4, "cost_seconds":2},
              {**base, "id":5, "cost_seconds":1}, {**base, "id":6, "cost_seconds":2, "risk":"high"}]
-    assert [r["id"] for r in sorted(items,key=priority.sort_key)] == [3,2,5,4,6,1]
+    assert [r["id"] for r in sorted(items,key=priority.sort_key)] == [3,2,5,4,1,6]     # cost breaks ties only; risk discounts the value
     m = execution.mission({**items[2], "site":D, "action":"check", "depends_on":[2]})
     assert m["state"]=="blocked" and m["expected_benefit"] is None
     assert m["operation_id"] != execution.mission({**items[2],"site":D,"action":"changed"})["operation_id"]

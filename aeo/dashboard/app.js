@@ -1028,18 +1028,22 @@
   const priorityRank = (a) => { const m = String(a.priority || "").match(/^p?(\d)/i); return m ? +m[1] : 9; };
   // priority fields (docs contract A, aeo/priority.py): priority P1-P4, value (est., in unit; null = unvalued),
   // basis, confidence and executor (auto = the engine does it, owner = you, info = watched only, never in Do next)
-  // priority.sort_key exactly: priority, then unit (clicks before AI sessions before page counts), then value x
-  // confidence weight (unvalued -1, after every valued row of its priority), then the date added, then the id. A row
+  // priority.sort_key exactly: critical rows, priority, then unit (clicks before AI sessions before page counts), then
+  // value x confidence x risk weight (unvalued -1, after every valued row of its priority), then the cheaper measured
+  // handler, the date added and the id; used only between rows without the backend's rank. A row
   // without a P1-P4 priority sorts after every prioritised one, by its legacy impact.
   const UNIT_RANK = { "clicks/28d": 0, "ai_sessions/28d": 1, pages: 2 };
   const CONF_WEIGHT = { high: 1, medium: 0.6, low: 0.35 };
+  const RISK_WEIGHT = { low: 1, medium: 0.7, high: 0.35 };
   function sortKey(a) {
     const p = String(a.priority || "");
     if (!/^P[1-4]$/.test(p)) return [9, 9, -(Number(a.impact) || 0), String(a.added || ""), Number(a.id) || 0];
     const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
-    const w = isNum(a.value) ? a.value * cw : -1;
+    const rw = Object.prototype.hasOwnProperty.call(RISK_WEIGHT, a.risk || "") ? RISK_WEIGHT[a.risk] : 0.7;
+    const w = isNum(a.value) ? a.value * cw * rw : -1;
     const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
-    return [+p[1], a.index_evidence ? 0 : 1, unit, -w, String(a.added || ""), Number(a.id) || 0];
+    return [a.critical ? 0 : 1, +p[1], a.index_evidence ? 0 : 1, unit, String(a.unit || ""), isNum(a.value) ? 0 : 1, -w,
+      isNum(a.cost_seconds) && a.cost_seconds > 0 ? a.cost_seconds : Infinity, String(a.added || ""), Number(a.id) || 0];
   }
   function actionOrder(a, b) {
     if (Number.isInteger(a.rank) && Number.isInteger(b.rank)) return a.rank - b.rank;

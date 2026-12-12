@@ -40,6 +40,7 @@ CLICKS, AI, PAGES = "clicks/28d", "ai_sessions/28d", "pages"
 UNIT_RANK = {CLICKS: 0, AI: 1, PAGES: 2, None: 3}
 CONF_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.35}
 # P1 from / P2 from, on value x confidence weight
+RISK_WEIGHT = {"low": 1, "medium": .7, "high": .35}
 THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
 PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
 OWNER_LABELS = {"eng", "agent", "unassigned", "owner", "watch", "grouped"}
@@ -98,23 +99,26 @@ def weight(r: dict) -> float:
 
 
 def critical(r: dict) -> bool:
+    """An open row that reports a problem there is now and somebody can act on (C31.E): never a closed row, nor one the
+    engine only watches ("No manual action or security issue (checked …)" is good news under a blocker's source)."""
+    if r.get("status") == "done" or r.get("executor") == "info" or r.get("execution") == "MONITOR":
+        return False
     return bool(r.get("blocker") or r.get("source") in {
         "index:site_suppression", "index:crawl_dropped", "triage:server_error",
         "regression:noindex", "regression:canonical", "regression:robots"})
 
 
 def rank_value(r: dict) -> float:
-    """Compare like units only. Cost is observed executor seconds. No imputed prices."""
+    """Value x confidence x risk discount, for rows of one unit; -1 unvalued. Never divided by the handler's cost: most
+    rows have no measured cost, and seconds say nothing about a row that has none (C31.E)."""
     v = weight(r)
-    if v < 0:
-        return v
-    cost = r.get("cost_seconds")
-    discount = {"low": 1, "medium": .7, "high": .35}.get(r.get("risk"), .7)
-    return v * discount / (cost if isinstance(cost, (int, float)) and cost > 0 else 1)
+    return v if v < 0 else v * RISK_WEIGHT.get(r.get("risk"), .7)
 
 
 def sort_key(r: dict) -> tuple:
-    """Priority, then unit (clicks before AI sessions before page counts), then weighted value, then the date added.
+    """Critical rows, then priority, then unit (clicks before AI sessions before page counts), then the risk-discounted
+    weighted value; between equal values the cheaper measured handler first and an unmeasured one last, then the date
+    added and the id. One tuple per row, so the order is total and transitive (aeo/dashboard/app.js sortKey mirrors it).
     A row apply() has not reached yet sorts after every prioritised one, by its legacy impact."""
     p = str(r.get("priority") or "")
     if not re.fullmatch(r"P[1-4]", p):
@@ -124,7 +128,7 @@ def sort_key(r: dict) -> tuple:
     known = isinstance(cost, (int, float)) and cost > 0
     return (0 if critical(r) else 1, int(p[1]), 0 if r.get("index_evidence") else 1,
             UNIT_RANK.get(r.get("unit"), 3), str(r.get("unit") or ""), r.get("value") is None,
-            0 if known else 1, -rank_value(r),
+            -rank_value(r), float(cost) if known else float("inf"),
             str(r.get("added", "")), r.get("id", 0))
 
 
