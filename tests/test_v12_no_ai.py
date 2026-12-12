@@ -444,5 +444,6 @@ def test_partly_ai_steps_say_once_what_is_not_used_and_run_the_rest(tmp_path, mo
 def test_dashboard_leads_the_ai_group_with_keyless_measures():
     js = (ROOT / "aeo" / "dashboard" / "app.js").read_text(encoding="utf-8")
     assert "const hasAnswers = () => !aiOff() &&" in js and "citations: () => !aiOff() &&" in js
-    assert '["ai", "AI visibility", "spark"], ["answers"' in js          # AI visibility (GA4, Bing AI, crawlers) first
+    workspaces = (ROOT / "aeo" / "dashboard" / "growth.js").read_text(encoding="utf-8")
+    assert '"ai","answers","citations"' in workspaces          # AI visibility (GA4, Bing AI, crawlers) first
     assert "!i.not_used && i.group !== \"AI answers\"" in js

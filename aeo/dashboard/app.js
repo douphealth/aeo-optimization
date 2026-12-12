@@ -654,12 +654,29 @@
 
   /* ---------------- remote control ---------------- */
   const remote = { checked: false, available: false, write: false, user: null, reason: "checking" };
-  const sent = new Map();   // decisions sent from this browser that data.json does not show yet
-  try {
-    const raw = JSON.parse(localStorage.getItem("aeo-sent") || "[]");
-    for (const d of raw) if (d && d.key && Date.now() - (d.ts || 0) < 3 * 864e5) sent.set(d.key, d);
-  } catch (e) { /* storage blocked */ }
-  function saveSent() { try { localStorage.setItem("aeo-sent", JSON.stringify([...sent.values()])); } catch (e) { /* ignore */ } }
+  const sent = new Map(); // rebuilt from the authenticated operation ledger, never from browser storage
+  let ledger = [], ledgerError = "";
+  async function refreshOperations() {
+    if (!remote.write) return;
+    try {
+      const result = await api("/api/operations");
+      ledger = result.operations || [];
+      ledgerError = "";
+      const applied = new Set((DATA?.decisions?.applied || []).map(x => x.id));
+      sent.clear();
+      for (const x of ledger.slice().reverse()) if (x.recorded && !applied.has("d-"+x.id.slice(0,32)))
+        sent.set(x.command+"|"+x.target,{kind:x.command,target:x.target,decision:x.decision,at:x.created});
+    } catch (e) { ledgerError = e.message; }
+  }
+  function operations() {
+    const rows = ledger.filter(o=>!state.site || !o.site || o.site===state.site);
+    return h("section",{class:"card os-box"},h("div",{class:"os-row"},h("h2",null,"Operation history"),
+      remote.write?h("button",{class:"btn small",onclick:async()=>{await refreshOperations();render();}},"Refresh"):null),
+      h("p",{class:"note"},!remote.write?remoteLine():ledgerError || "Workflow status only. Live verification is reported separately."),
+      rows.map(o=>h("div",{class:"os-row"},h("span",null,o.command," ",o.target||o.site||"portfolio"," · ",rel(o.created)),
+        badge(o.state,["failed","unknown"].includes(o.state)?"bad":"info"),
+        o.run_id?link("https://github.com/"+repo()+"/actions/runs/"+o.run_id,"Run "+o.run_id):null)));
+  }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function api(path, opts) {
     opts = opts || {};
@@ -669,7 +686,7 @@
       const r = await fetch(path, {
         method: opts.method || "GET", credentials: "same-origin", cache: "no-store", signal: ctrl.signal,
         headers: Object.assign({ accept: "application/json" }, opts.body ? { "content-type": "application/json" } : {}),
-        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        body: opts.body ? JSON.stringify({...opts.body,revision:DATA?.revision}) : undefined,
       });
       const ct = r.headers.get("content-type") || "";
       const j = ct.includes("application/json") ? await r.json().catch(() => null) : null;
@@ -692,6 +709,7 @@
       }
     }
     remote.checked = true;
+    if (DATA) await refreshOperations();
     paintRemote();
     if (DATA) render(true);
   }
@@ -770,16 +788,15 @@
     }
     if (!remote.write) return commandPanel({ title: d.title, what: d.what, command: "decide", args, local: `python -m aeo decide ${args}` });
     confirmPanel({
-      title: d.title, what: d.what, cta: d.cta || cap(d.decision), danger: d.danger,
+      title: d.title, what: d.what, note: d.fixed ? false : undefined, cta: d.cta || cap(d.decision), danger: d.danger,
       send: async (note, prog) => {
         const step = prog.add("Recording the decision in the repository…");
-        const j = await api("/api/decide", { method: "POST", body: { kind: d.kind, target: d.target, decision: d.decision, note } });
+        const j = await api("/api/decide", { method: "POST", body: { kind: d.kind, target: d.target, decision: d.decision, note: d.fixed || note } });
         step.ok("Decision recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
-        sent.set(d.kind + "|" + d.target, { key: d.kind + "|" + d.target, kind: d.kind, target: d.target, decision: d.decision, at: new Date().toISOString(), by: remote.user, ts: Date.now() });
-        saveSent();
+        await refreshOperations();
         render(true);
         if (j.run && j.run.error) { prog.add("").fail(`The control run did not start (${j.run.error}). The decision applies on the next scheduled run.`); return; }
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       },
     });
   }
@@ -789,37 +806,37 @@
   }
   function runNow(r) {
     const site = state.site;
-    if (viaGitHub()) return runOnGitHub();
+    if (viaGitHub() && !["safe","recovery","execute","revert-content"].includes(r.command)) return runOnGitHub();
     const what = `${r.desc}, for ${site ? siteName(site) : "every site"}. It runs as a GitHub Actions run of the autopilot workflow.`;
-    if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, local: `python -m aeo ${r.local || r.command}` + (site ? ` --site ${site}` : "") });
+    if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, args:r.record, local: `python -m aeo ${r.local || r.command}${r.record?" "+r.record:""}` + (site ? ` --site ${site}` : "") });
     confirmPanel({
       title: `Run: ${r.label}`, what, cta: "Start run", note: false,
       send: async (note, prog) => {
         const step = prog.add("Asking GitHub to start the run…");
-        await api("/api/run", { method: "POST", body: { command: r.command, site } });
+        const j = await api("/api/run", { method: "POST", body: { command: r.command, site, record:r.record } });
         step.ok("Run requested");
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       },
     });
   }
-  async function watchRuns(prog) {
-    const since = Date.now() - 2 * 60 * 1000;
-    const step = prog.add("Waiting for GitHub to pick up the run…");
-    for (let i = 0; i < 48; i++) {
-      await sleep(i === 0 ? 4000 : 8000);
-      let j;
-      try { j = await api("/api/runs", { timeout: 10000 }); } catch (e) { step.update("Could not read the run list: " + e.message); continue; }
-      const runs = (Array.isArray(j) ? j : j.runs || []).filter((r) => Date.parse(r.started) >= since).sort((a, b) => Date.parse(b.started) - Date.parse(a.started));
-      const run = runs[0];
-      if (!run) continue;
-      const lk = link(run.url, "open the run");
-      if (run.status !== "completed") { step.update([`Run ${String(run.status || "queued").replace(/_/g, " ")}, started ${rel(run.started)} · `, lk]); continue; }
-      runsCache = null;
-      if (run.conclusion === "success") { step.ok(["Run finished: success · ", lk, ". The dashboard shows the result after its next build."]); announce("Run finished: success"); }
-      else { step.fail([`Run finished: ${run.conclusion || "unknown"} · `, lk]); announce("Run finished: " + (run.conclusion || "unknown")); }
-      return;
+  async function watchRuns(prog, op) {
+    if (!op?.id) { prog.add("").update("No operation ID returned. Check operation history."); return; }
+    const step = prog.add("Request "+op.id.slice(0,10)+" · "+op.state);
+    for(let i=0;i<48;i++){
+      await sleep(i ? 8000 : 3000);
+      if (panel.hidden) return;
+      try {
+        const run=(await api("/api/operations?id="+op.id)).operations?.[0];
+        if (!run || run.id!==op.id) continue;
+        const message=[run.state+" · ",run.run_id?link("https://github.com/"+repo()+"/actions/runs/"+run.run_id,"Workflow "+run.run_id):"No run ID"];
+        if (run.state==="finished") {
+          step.ok([...message,". Check the next build for verified effects."]);runsCache=null;
+        } else if (["failed","unknown","blocked"].includes(run.state)) step.fail(message);
+        else {step.update(message);continue;}
+        await refreshOperations();render(true);return;
+      } catch (e) { step.update("Status unavailable · "+e.message); }
     }
-    step.update(["Still running after 6 minutes. ", link(actionsUrl(), "Follow it on GitHub"), "."]);
+    step.update("Still unresolved. Check operation history.");
   }
   function pendingMap() {
     const m = new Map();
@@ -961,11 +978,10 @@
         const step = prog.add("Recording the approval in the repository…");
         const j = await api("/api/decide", { method: "POST", body: { kind: "refresh", target: r.id, decision: "approve", note: text } });
         step.ok("Approval recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
-        sent.set("refresh|" + r.id, { key: "refresh|" + r.id, kind: "refresh", target: r.id, decision: "approve", at: new Date().toISOString(), by: remote.user, ts: Date.now() });
-        saveSent();
+        await refreshOperations();
         render(true);
         if (j.run && j.run.error) { prog.add("").fail(`The control run did not start (${j.run.error}). The approval applies on the next scheduled run.`); return; }
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       } catch (e) { prog.add("").fail("Failed: " + e.message); go.disabled = false; }
     });
     const gw = growthText(r.growth_warning);
@@ -1022,9 +1038,10 @@
     const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
     const w = isNum(a.value) ? a.value * cw : -1;
     const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
-    return [+p[1], unit, -w, String(a.added || ""), Number(a.id) || 0];
+    return [+p[1], a.index_evidence ? 0 : 1, unit, -w, String(a.added || ""), Number(a.id) || 0];
   }
   function actionOrder(a, b) {
+    if (Number.isInteger(a.rank) && Number.isInteger(b.rank)) return a.rank - b.rank;
     const x = sortKey(a), y = sortKey(b);
     for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
     return 0;
@@ -3445,14 +3462,14 @@
   }
   function labStrip(one) {
     const domains = labDomains(one);
-    const patterns = bloatRows(domains);
+    const patterns = domains.flatMap(d=>DATA.bloat?.[d]?.patterns||[]);
     const safeRules = patterns.filter((p) => p.candidate);
     const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
     const totalBloat = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
-    const hubs = hubRows(domains);
+    const hubs = domains.flatMap(d=>DATA.links_hubs?.[d]||[]);
     const topHub = hubs.slice().sort((a, b) => (b.pagerank || 0) - (a.pagerank || 0))[0];
     const proofs = vaultRows(domains);
-    const exposed = exposedRows(domains);
+    const exposed = {length:domains.reduce((n,d)=>n+(DATA.quality?.[d]?.exposed?.length||0),0)};
     const aut = autonomyFor(one);
     const autoPct = aut.total ? Math.round(((aut.engine + aut.watched + aut.grouped) / aut.total) * 100) : 0;
     return h("section", { class: "card section lab-card", "aria-labelledby": "lab-h" },
@@ -3827,23 +3844,16 @@
   }
 
   /* ---------------- navigation and routing ---------------- */
-  const NAV = [
-    { items: [["today", "Today", "home"]] },
-    { label: "Optimization Lab", items: [["outcomes", "Engine outcomes", "pulse"], ["bloat", "Bloat & PageRank Hubs", "merge"], ["vault", "Evidence Vault", "vault"]] },
-    { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
-    { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
-    { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
-    { label: "AI visibility", items: [["ai", "AI visibility", "spark"], ["answers", "AI answers", "doc"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
-    { label: "Pages", items: [["pages", "Pages", "file"], ["quality", "Quality signals", "shield"]] },
-    { label: "Monetization", items: [["monetization", "Monetization", "coin"]] },
-    { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
-    { label: "Settings", items: [["settings", "Settings & connections", "gear"]] },
-  ];
+  const os = window.growthOS({h,sv,state,data:()=>DATA,api,remote,render,runNow,decide,pauseButton,actionButtons,num,
+    fmtDay,badge,siteName,siteRow,inbox,inboxList,failureBanner,pendingMap,link,available:v=>available(v),
+    operations,need,lazyNote,openPanel,closePanel,announce,deltaChip});
+  const NAV = [{items:os.groups}];
   const TITLES = { today: "Today", outcomes: "Engine outcomes", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
-    google: "Google updates", quality: "Quality signals", intel: "Growth intelligence", ai: "AI visibility" };
-  const VIEWS = { today: todayView, outcomes: outcomesView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
+    google: "Google updates", quality: "Quality signals", ...Object.fromEntries([["intel", "Growth intelligence"], ["ai", "AI visibility"]]) };
+  Object.assign(TITLES,Object.fromEntries(os.groups.map(([k,t])=>[k,t])),{website:"Website"});
+  const VIEWS = { ...os.views, today: todayView, outcomes: outcomesView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
     autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
@@ -3866,16 +3876,12 @@
       })))));
   }
   function paintNav() {
-    const doms = labDomains(null);
-    const safe410 = bloatRows(doms).filter((p) => p.candidate).length;
-    const vaultN = vaultRows(doms).length;
-    const prepN = (DATA.prepared_items || []).filter((p) => doms.includes(p.site)).length;
-    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN, outcomes: prepN };
+    const counts = {review: inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent).length};
     const partial = MORE_TOUCHED && LAZY.more.state !== "ready";   // a count from part of the data is never shown
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
-      if ((view === state.view) || (state.view === "site" && view === "today")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      if (view === os.parent(state.view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
       const n = partial ? 0 : counts[view] || 0;
       count.hidden = !n;
       count.textContent = n ? String(n) : "";
@@ -3901,7 +3907,7 @@
       try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
     } finally { RENDERING = false; }
     if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the first-paint slice
-    fill(main, content);
+    fill(main, content, os.contextual(view,TITLES));
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);
       if (el) { el.focus(); try { el.setSelectionRange(restore.pos, restore.pos); } catch (e) { /* ignore */ } }
@@ -3910,11 +3916,12 @@
   let firstRoute = true;
   function route() {
     const m = location.hash.match(/^#\/([a-z-]+)(?:\/([^?]*))?(?:\?(.*))?$/);
-    let view = m ? m[1] : "today";
+    let view = m ? m[1] : "command";
     view = ALIAS[view] || view;
     const param = m && m[2] ? decodeURIComponent(m[2]) : "";
     const query = new URLSearchParams(m && m[3] ? m[3] : "");
-    if (view === "site" && param && siteRow(param)) setSite(param);
+    state.tab=query.get("tab")||"overview";
+    if ((view === "site" || view === "website") && param && siteRow(param)) setSite(param);
     else if (query.get("site") !== null) setSite(siteRow(query.get("site")) ? query.get("site") : "");
     const section = view === "settings" ? param : "";
     state.view = VIEWS[view] ? (available(view) ? view : "ai") : "today";
@@ -4015,6 +4022,7 @@
   const siteSel = document.getElementById("site-filter");
   siteSel.addEventListener("change", () => {
     setSite(siteSel.value);
+    if(state.view==="website"){location.hash=state.site?"#/website/"+encodeURIComponent(state.site):"#/websites";return;}
     if (state.view === "site") { location.hash = state.site ? "#/site/" + encodeURIComponent(state.site) : "#/today"; return; }
     for (const st of Object.values(state)) if (st && typeof st === "object") for (const k of Object.keys(st)) if (/page$/.test(k)) st[k] = 0;
     render();
@@ -4055,10 +4063,7 @@
     DATA.decisions = Object.assign({ pending: [], applied: [] }, DATA.decisions || {});
     DATA.control = Object.assign({ paused: [], fixes: {} }, DATA.control || {});
     DATA.setup = Object.assign({ items: [], wordpress: [], missing: [], problems: [] }, DATA.setup || {});
-    // a decision that data.json now shows (pending or applied) no longer needs the local "sent" marker
-    const seen = new Set([...(DATA.decisions.pending || []), ...(DATA.decisions.applied || [])].map((x) => x.kind + "|" + x.target));
-    for (const k of [...sent.keys()]) if (seen.has(k) && Date.parse((sent.get(k) || {}).at || 0) < Date.parse(DATA.generated || 0)) sent.delete(k);
-    saveSent();
+    if (remote.write && !ledger.length && !ledgerError) refreshOperations().then(()=>render(true));
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
     try { const saved = localStorage.getItem("aeo-site"); if (saved && siteRow(saved)) setSite(saved); } catch (e) { /* ignore */ }
     paintUpdated();
@@ -4069,7 +4074,7 @@
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     BOOTED = true;
     route();
-    if (later.length || Object.keys(slices).length) need("more");   // fetched right after the first paint, so other views open without a wait
+    // Secondary data loads on first use through the guarded selectors.
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

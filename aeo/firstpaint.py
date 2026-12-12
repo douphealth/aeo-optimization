@@ -142,7 +142,7 @@ def probe(full_data: dict, harness: Path, app: Path, node: str = "node") -> list
     if src.count(anchor) != 1 or src.count(on) != 1:
         raise RuntimeError("app.js changed: the probe's anchors (BOOTED, RENDERING) are not found once")
     src = src.replace(anchor, RECORDER.replace("KEYS", json.dumps(list(FIRST_PAINT_KEYS))) + anchor)
-    src = src.replace(on, on + "    globalThis.__ON = view === \"today\";\n")
+    src = src.replace(on, on + "    globalThis.__ON = [\"command\",\"today\",\"websites\",\"review\",\"results\"].includes(view);\n")
     src = src.replace("    } finally { RENDERING = false; }\n", "    } finally { RENDERING = false; globalThis.__ON = false; }\n")
     hsrc = harness.read_text(encoding="utf-8").replace(
         "process.stdout.write(JSON.stringify(out)", "out.paths = [...globalThis.__P]; process.stdout.write(JSON.stringify(out)")
@@ -152,9 +152,10 @@ def probe(full_data: dict, harness: Path, app: Path, node: str = "node") -> list
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         (t / "app.js").write_text(src, encoding="utf-8")
+        shutil.copyfile(app.with_name("growth.js"), t / "growth.js")
         (t / "h.cjs").write_text(hsrc, encoding="utf-8")
         (t / "data.json").write_text(json.dumps(data), encoding="utf-8")
-        steps = ["today"] + [f"today?site={d}" for d in sites] + ["today?site="]
+        steps = ["command", "websites", "review", "results", "today"] + [f"today?site={d}" for d in sites] + ["today?site="]
         r = subprocess.run([node, str(t / "h.cjs"), str(t / "app.js"), str(t / "data.json"), "2026-12-12T08:00:00Z", *steps],
                            capture_output=True, text=True, encoding="utf-8", timeout=120)
         if r.returncode:

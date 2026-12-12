@@ -74,6 +74,7 @@ Object.assign(globalThis, {
     throw new Error("no network in tests");
   },
 });
+new Function(fs.readFileSync(require("path").join(require("path").dirname(appPath),"growth.js"),"utf8"))();
 new Function(fs.readFileSync(appPath, "utf8"))();
 const tick = () => new Promise((r) => setTimeout(r, 10));
 // every element under the screen's roots, depth first
@@ -93,6 +94,7 @@ const fire = (el, type) => (el.listeners[type] || []).forEach((fn) => fn({ type,
     if (!m) {
       location.hash = "#/" + step;
       globalThis.__route();   // app.js's hashchange handler, as the browser would call it
+      await tick();   // the route may request its own lazy slice
       out.views[step] = { title: ids["view-title"].textContent, main: ids.main.textContent };
       continue;
     }

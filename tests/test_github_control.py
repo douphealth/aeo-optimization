@@ -414,7 +414,7 @@ def test_signed_in_session_keeps_the_control_api_path(dash, monkeypatch):
     assert out["chip"] == "Remote control on"
     assert out["opened"] == []                                                     # no GitHub tab: the API acts
     assert "Signed in as owner." in out["panel"]
-    assert out["api"] == ["/api/session"]                                          # the decision waits for Confirm
+    assert out["api"] == ["/api/session", "/api/operations"]                                          # the decision waits for Confirm
 
 
 def test_csp_stays_strict_and_the_app_has_no_inline_code():

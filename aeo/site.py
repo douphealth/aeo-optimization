@@ -42,7 +42,7 @@ from .modules.answers import is_reused
 from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
 
 ASSETS = Path(__file__).parent / "dashboard"
-ASSET_FILES = ("index.html", "app.css", "app.js")
+ASSET_FILES = ("index.html", "app.css", "app.js", "growth.js", "growth.css")
 DATA_FILES = ("data.json", "pages.json", "index.json", "more.json")
 # v21 (C30.F): keys no first view reads (today, the menu counts; measured with the dashboard harness) go to more.json,
 # which the app fetches right after the first paint; a view that reads one before it arrives shows "Loading more.json"
@@ -2214,7 +2214,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         shutil.copyfile(ASSETS / name, out / name)
     # cache busting: index.html asks for app.css/app.js by content hash, so a new build is never served stale
     index = (out / "index.html").read_text(encoding="utf-8")
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "app.js", "growth.js", "growth.css"):
         digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")

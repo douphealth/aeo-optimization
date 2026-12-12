@@ -1,0 +1,62 @@
+/* Compact operating views use the audited light/dark palette. */
+:root { --sidebar: 234px; }
+.brand-name { letter-spacing:-.03em; font-weight:750; font-size:17px }
+.brand-sub { overflow-wrap:anywhere; line-height:1.5 }
+#nav { margin-top:12px }
+#nav .nav-list { display:grid; gap:5px }
+#nav .nav-list a { padding-block:12px; font-size:14px; letter-spacing:-.01em }
+#main { display:grid; gap:16px; min-width:0; grid-template-columns:minmax(0,1fr) }
+#main > * { min-width:0 }
+.os-box, .os-alert, .os-more, .os-stats { font-size:14px; overflow-wrap:anywhere; line-height:1.5 }
+.os-box { padding:18px; align-self:start }
+.os-box h2, .os-row h2 { margin:0; font-size:17px; font-weight:680; letter-spacing:-.025em }
+.os-row, .os-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+.os-row { justify-content:space-between }
+.os-box > .os-row:first-child { margin-bottom:12px }
+.os-box .note { margin-block:7px; font-size:13px }
+.os-box a, .os-alert a, .os-links a { font-weight:600 }
+.os-links a { padding:7px 10px; text-decoration:none; border-radius:7px }
+.os-links a:hover,.os-links .active { background:var(--accent-soft); color:var(--accent-strong) }
+.os-alert { padding:14px 18px; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--warn); border-radius:12px }
+.os-alert strong { color:var(--warn); font-size:15px }
+.os-alert .os-links { gap:8px; margin-top:9px }
+.os-alert .os-links a { background:var(--warn-soft); color:var(--warn); font-size:13px }
+.os-alert .os-links a:hover { text-decoration:underline }
+.os-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--border) }
+.os-stats > div { background:var(--surface); padding:15px 16px; display:grid; align-content:start; gap:5px }
+.os-stats span,.os-stats .note { font-size:12px; font-weight:550; margin:0; color:var(--muted) }
+.os-stats strong { font-size:clamp(22px,2.1vw,30px); letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1.2 }
+.os-stats .down { color:var(--bad) }
+.os-stats .up { color:var(--good) }
+.os-columns { display:grid; gap:16px; grid-template-columns:minmax(0,1fr) }
+.os-entry { border-top:1px solid var(--border); padding-block:12px }
+.os-entry summary, .os-more summary { cursor:pointer; font-weight:570; line-height:1.55 }
+.os-entry summary::marker,.os-more summary::marker { color:var(--accent) }
+.os-entry[open] summary { margin-bottom:10px }
+.os-entry label { display:grid; gap:6px; margin:12px 0 }
+.os-entry label :is(input,textarea) { width:100%; max-width:32rem }
+.os-more { padding-block:10px; color:var(--muted); font-size:13px }
+.os-more .os-links { margin-top:10px }
+.os-scroll { overflow:auto; max-width:100% }
+.os-table { width:100%; font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.os-table td,.os-table th { padding:12px 9px; text-align:right }
+.os-table th:first-child { text-align:left; position:sticky; left:0; background:var(--surface); z-index:1 }
+.os-table th .btn { border:0; box-shadow:none; padding:4px; background:transparent; color:var(--text); white-space:nowrap }
+.os-table svg { color:var(--accent); vertical-align:middle }
+.os-table tr:hover td { background:var(--surface-2) }
+@media(min-width:740px) { .os-stats { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media(min-width:1140px) { .os-columns { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) } }
+@media(min-width:1280px) { .os-stats { grid-template-columns:repeat(6,minmax(0,1fr)) } }
+@media(max-width:700px) {
+  .os-box { padding:14px }
+  .os-box .btn,.os-links a,.os-entry summary { min-height:40px }
+  .os-table,.os-table tbody,.os-table tr { display:block }
+  .os-table thead,.os-table thead tr { display:flex; flex-wrap:wrap }
+  .os-table th,.os-table td { padding:5px 3px }
+  .os-table tbody tr { margin-top:16px; border-top:2px solid var(--border-strong) }
+  .os-table tbody th { display:block; font-size:15px; padding-block:12px }
+  .os-table tbody td { display:flex; justify-content:space-between; gap:12px; white-space:normal }
+  .os-table td::before { content:attr(data-label); color:var(--muted) }
+  .os-table thead th:first-child { position:static }
+  .os-links { gap:3px }
+}
