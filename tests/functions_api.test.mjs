@@ -23,7 +23,21 @@ async function jwt(payload, key = privateKey) {
   return `${h}.${p}.${b64u(new Uint8Array(sig))}`;
 }
 const good = () => jwt({ aud: [AUD], email: "Owner@Example.com", iss: `https://${TEAM}`, exp: Math.floor(Date.now() / 1000) + 600 });
-const ENV = { CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r" };
+import { DatabaseSync } from "node:sqlite";
+import { readFileSync } from "node:fs";
+const db = new DatabaseSync(":memory:");
+db.exec(readFileSync("infra/growth-operations.sql","utf8"));
+const AEO_OPS = { prepare(query) {
+  const st = db.prepare(query);
+  const bind = (...a) => ({first:()=>st.get(...a),run:()=>({meta:st.run(...a)}),all:()=>({results:st.all(...a)})});
+  return {bind, ...bind()};
+}};
+const revision = "1".repeat(40);
+let dispatches=0, interrupted=false;
+const ASSETS = {fetch:async()=>Response.json({revision,generated:new Date().toISOString(),
+  sites:["a.com","plantastichaven.com"],rollbacks:{"ta-abc-1":"a.com"},
+  drafts:{"r-3426-20261130":"abc","r-a-1-20261201":"def","r-a-2-20261201":"ghi"}})};
+const ENV = { AEO_OPS, ASSETS, CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r" };
 
 let calls = [];
 let stored = {};
@@ -36,7 +50,13 @@ globalThis.fetch = async (url, init = {}) => {
     stored[m[1]] = JSON.parse(init.body).content;
     return Response.json({ content: {} }, { status: 201 });
   }
-  if (String(url).includes("/dispatches")) return new Response(null, { status: 204 });
+  if (String(url).endsWith("/git/ref/heads/main")) return Response.json({object:{sha:revision}});
+  if (String(url).includes("/dispatches")) {
+    dispatches++;
+    if (interrupted) throw new Error("interrupted");
+    return Response.json({workflow_run_id:100+dispatches});
+  }
+  if (String(url).includes("/actions/runs/")) return Response.json({id:Number(String(url).split("/").pop()),status:"completed",conclusion:"success"});
   if (String(url).includes("/runs?")) return Response.json({ workflow_runs: [{ id: 9, status: "completed", conclusion: "success", event: "schedule", run_started_at: "t", updated_at: "u", html_url: "h", display_title: "AEO" }] });
   return new Response("", { status: 404 });
 };
@@ -46,7 +66,7 @@ function req(path, { method = "GET", token, body, origin } = {}) {
   if (token) headers.set("cf-access-jwt-assertion", token);
   if (body) headers.set("content-type", "application/json");
   if (origin) headers.set("origin", origin);
-  return new Request(`https://aeo.pages.dev/api/${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  return new Request(`https://aeo.pages.dev/api/${path}`, { method, headers, body: body ? JSON.stringify({revision,...body}) : undefined });
 }
 const call = async (path, opts = {}, env = ENV) =>
   (await onRequest({ request: req(path, opts), env, params: { path: path.split("/") } })).json();
@@ -122,7 +142,7 @@ test("bad requests are refused", async () => {
   assert.equal((await call("decide", { method: "POST", token: t, origin: "https://evil.example", body: { kind: "action", target: "1", decision: "done" } })).error, "bad request");
   assert.match((await call("decide", { method: "POST", body: { kind: "action", target: "1", decision: "done" } })).error, /no Cloudflare Access login/);
   assert.match((await call("run", { method: "POST", token: t, body: { command: "rm -rf" } })).error, /not allowed/);
-  assert.equal((await call("run", { method: "POST", token: t, body: { command: "crawl", site: "plantastichaven.com" } })).started, "crawl");
+  assert.equal((await call("run", { method: "POST", token: t, body: { command: "crawl", site: "plantastichaven.com" } })).operation.command, "crawl");
   assert.equal((await call("nope")).error, "not found");
 });
 
@@ -149,6 +169,7 @@ test("an SEO meta decision carries the owner's text within the limits, and a lon
   const saved = JSON.parse(Buffer.from(stored[out.decision.id], "base64").toString("utf8"));
   assert.equal(saved.target, url);
   assert.deepEqual(JSON.parse(saved.note), JSON.parse(note));
+  await call("operations", {token:t});
   const rev = await call("decide", { method: "POST", token: t, body: { kind: "seo_meta", target: url, decision: "revert", note: "ignored" } });
   assert.equal(JSON.parse(Buffer.from(stored[rev.decision.id], "base64").toString("utf8")).note, "");
   const refuse = async (body) => (await call("decide", { method: "POST", token: t, body: { kind: "seo_meta", target: url, decision: "set", ...body } })).error;
@@ -177,7 +198,35 @@ test("v18: the private detail needs a verified Access login and is read from dis
   assert.deepEqual(await ok.json(), { full: true });
   assert.match(ok.headers.get("cache-control"), /no-store/);
   assert.deepEqual(asked, ["/private/pages.json"]);
+  assert.equal((await detail("growth-a.com.json")).status,403);
+  assert.equal((await detail("growth-a.com.json",await good())).status,200);
+  assert.equal((await detail("operations.json",await good())).status,404);
+  assert.deepEqual(asked, ["/private/pages.json","/private/growth-a.com.json"]);
   assert.equal((await detail("../sites.yaml", await good())).status, 404);
   const blocked = await import(pathToFileURL(resolve("functions/private/[[path]].js")).href);
   assert.equal((await blocked.onRequest()).status, 404);
+});
+test("operation auth, competing submissions, revision, exact run and ambiguous dispatch",async()=>{
+  const token=await good();
+  assert.match((await call("operations")).error,/Access/);
+  const send = body=>call("run",{method:"POST",token,body});
+  const before=dispatches;
+  assert.match((await send({command:"safe",revision:"2".repeat(40)})).error,/Stale/);
+  assert.match((await send({command:"revert-content",record:"ta-abc-1",site:"plantastichaven.com"})).error,/rollback/);
+  const batch=await Promise.all(Array.from({length:20},()=>send({command:"safe",site:"a.com"})));
+  assert.equal(dispatches,before+1);
+  assert.equal(new Set(batch.map(b=>b.operation.id)).size,1);
+  const {operations}=await call("operations",{token});
+  const row=operations.find(r=>r.id===batch[0].operation.id);
+  assert.equal(row.state,"finished");
+  assert.equal(row.run_id,101+before);
+  assert.equal((await send({command:"safe",site:"a.com"})).replay,true);
+  assert.equal(dispatches,before+1);
+  interrupted=true;
+  const lost=await send({command:"recovery"});
+  interrupted=false;
+  assert.equal(lost.operation.state,"unknown");
+  assert.match((await send({command:"recovery"})).error,/unknown/);
+  assert.equal(dispatches,before+2);
+  assert.equal((await send({command:"revert-content",site:"a.com",record:"ta-abc-1"})).operation.state,"queued");
 });

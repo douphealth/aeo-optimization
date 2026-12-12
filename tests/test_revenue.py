@@ -106,12 +106,14 @@ def test_pull_covers_the_search_console_window_and_records_currency(tmp_path, mo
     rec = searchdata.pull_ga4_revenue(site, sess, "123", DAY, log=lambda *a: None)
     bodies = [b for _, b in sess.calls]
     assert all(b["dateRanges"] == [{"startDate": "2026-11-03", "endDate": "2026-11-30"}] for b in bodies)
-    assert _names(bodies[0], "metrics") == ["sessions", "totalRevenue", "purchaseRevenue", "totalAdRevenue", "publisherAdImpressions"]
+    assert _names(bodies[0], "metrics") == ["sessions", "totalRevenue", "purchaseRevenue", "totalAdRevenue", "publisherAdImpressions",
+                                             "keyEvents"]
     saved = store.read_json(searchdata.folder("example.com") / "ga4_revenue.json")
     assert saved == rec and saved["currency"] == "USD" and saved["aligned_with"] == "gsc"
     assert saved["attribution"] == "GA4 session default channel group, property reporting attribution model"
     assert saved["channels"][0] == {"channel": "Organic Search", "sessions": 1000, "total_revenue": 25.5,
-                                    "purchase_revenue": 5.5, "ad_revenue": 20.0, "ad_impressions": 4000}
+                                    "purchase_revenue": 5.5, "ad_revenue": 20.0, "ad_impressions": 4000,
+                                    "key_events": None}   # the fake answers no keyEvents column: not pulled, never 0
     kinds = {(e["kind"], e["event"], e["channel"]): e["count"] for e in saved["events"]}
     assert kinds == {("outbound_click", "click", "Organic Search"): 40, ("other_click", "click", "Organic Search"): 3,
                      ("affiliate_event", "affiliate_click", "Organic Search"): 7, ("purchase", "purchase", "Direct"): 1}

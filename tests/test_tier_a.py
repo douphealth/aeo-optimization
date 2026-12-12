@@ -711,6 +711,7 @@ def test_dashboard_shows_tier_a_edits_with_undo_and_drafts_with_previews(tmp_pat
                                                                         "items": [{"n": 1, "id": rec["id"], "state": "open"}]}]})
     out = dash.build(tmp_path / "dist", today=TODAY)
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    data.update(json.loads((out / "more.json").read_text(encoding="utf-8")))      # v21 (C30.F): deferred keys
     assert data["content_edits"][0]["undo"] == "python -m aeo revert-content ta-ex-11-20261203 --site ex.com"
     assert data["refreshes"][0]["preview_url"] == f"previews/{TODAY}/{rec['id']}.html"
     assert (out / data["refreshes"][0]["preview_url"]).is_file()

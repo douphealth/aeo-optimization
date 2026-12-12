@@ -258,3 +258,35 @@ def pmap(fn, items, workers: int = 6, until: float | None = None, clock=None, mi
         for f in [pool.submit(worker) for _ in range(n)]:
             f.result()
     return out
+
+
+# ---------------- request counts (v21, C30.G): every requests call, per host, for the run record ----------------
+
+_REQ_LOCK = threading.Lock()
+REQUESTS: dict[str, int] = {}
+_counting = [False]
+
+
+def count_requests() -> None:
+    """Count every request sent through `requests` (any session), per host. Installed once by the CLI; a measurement
+    only: the request itself is unchanged. urllib calls (the wake script, the lock store's file mode) are not counted."""
+    if _counting[0]:
+        return
+    _counting[0] = True
+    send = HTTPAdapter.send
+
+    def counted(self, request, *a, **k):
+        host = (urlsplit(getattr(request, "url", "") or "").hostname or "?").lower().removeprefix("www.")
+        with _REQ_LOCK:
+            REQUESTS[host] = REQUESTS.get(host, 0) + 1
+        return send(self, request, *a, **k)
+    HTTPAdapter.send = counted
+
+
+def requests_since(before: dict[str, int], top: int = 8) -> dict:
+    """{"total": n, "by_host": {host: n}} of the requests sent since the `before` snapshot (dict(REQUESTS))."""
+    with _REQ_LOCK:
+        now = dict(REQUESTS)
+    diff = {h: n - before.get(h, 0) for h, n in now.items() if n - before.get(h, 0) > 0}
+    hosts = dict(sorted(diff.items(), key=lambda kv: (-kv[1], kv[0]))[:top])
+    return {"total": sum(diff.values()), "by_host": hosts}

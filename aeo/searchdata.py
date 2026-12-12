@@ -516,7 +516,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
              and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
     taken = {norm_url(u) for u in first}
-    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    # Reserve a bounded slice after canaries for verified recovery pages. Never bypass
+    # ownership, due dates or quota. Keep uninspected URLs first within each slice.
+    checks = store.read_json(store.data("recovery", f"{site.domain}-checks.json"), {}) or {}
+    pending = [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    follow = [u for u in pending if (checks.get(u) or {}).get("http") == 200][:min(12, limit//4)]
+    taken.update(norm_url(u) for u in follow)
+    todo = first + follow + [u for u in pending if norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
     todo = (todo + [u for u in leavers if norm_url(u) not in taken
@@ -786,6 +792,7 @@ def ai_stream(domain: str) -> tuple[list[dict], dict]:
 GA4_REVENUE_ATTRIBUTION = "GA4 session default channel group, property reporting attribution model"
 REVENUE_METRICS = ["sessions", "totalRevenue", "purchaseRevenue", "totalAdRevenue"]
 AD_IMPRESSIONS = "publisherAdImpressions"     # asked for when the property allows it (a 400 drops it, nothing else)
+KEY_EVENTS = "keyEvents"                       # v21 (C30.D): the property's key events (conversions) per channel; optional too
 REVENUE_EVENTS = ["click", "purchase", "ad_impression"]
 AFFILIATE_EVENT = "affiliate|outbound"         # custom events some sites send for affiliate or outbound links
 WINDOW_MAX_DAYS = 93
@@ -826,22 +833,27 @@ def pull_ga4_revenue(site: Site, sess, prop: str, today: date, log=print) -> dic
         log(f"[{site.domain}] GA4 revenue: kept the newer file ({old.get('start')}..{old.get('end')}), not {start}..{end}")
         return None
     rng = [{"startDate": str(start), "endDate": str(end)}]
-    metrics = REVENUE_METRICS + [AD_IMPRESSIONS]
+    metrics = REVENUE_METRICS + [AD_IMPRESSIONS, KEY_EVENTS]
     body = lambda ms: {"dateRanges": rng, "dimensions": [{"name": "sessionDefaultChannelGroup"}], "metrics": [{"name": m} for m in ms]}
-    try:
-        got, md = _ga4_report_meta(sess, prop, body(metrics))
-    except requests.HTTPError as exc:
-        if getattr(exc.response, "status_code", None) != 400:
-            raise
-        metrics = list(REVENUE_METRICS)       # the ad-impressions metric is not available here: ask once without it
-        got, md = _ga4_report_meta(sess, prop, body(metrics))
+    # an optional metric this property does not offer answers 400: drop one optional metric at a time (v21 review: a
+    # property without ad impressions keeps its key events), then both
+    tries = [metrics, REVENUE_METRICS + [KEY_EVENTS], REVENUE_METRICS + [AD_IMPRESSIONS], list(REVENUE_METRICS)]
+    for i, ms in enumerate(tries):
+        try:
+            got, md = _ga4_report_meta(sess, prop, body(ms))
+            metrics = ms
+            break
+        except requests.HTTPError as exc:
+            if getattr(exc.response, "status_code", None) != 400 or i == len(tries) - 1:
+                raise
     channels = []
     for row in got:
         vals = dict(zip(metrics, (_num(v.get("value")) for v in row["metricValues"])))
         channels.append({"channel": row["dimensionValues"][0]["value"], "sessions": int(vals["sessions"]),
                          "total_revenue": round(vals["totalRevenue"], 2), "purchase_revenue": round(vals["purchaseRevenue"], 2),
                          "ad_revenue": round(vals["totalAdRevenue"], 2),
-                         "ad_impressions": int(vals[AD_IMPRESSIONS]) if AD_IMPRESSIONS in vals else None})
+                         "ad_impressions": int(vals[AD_IMPRESSIONS]) if AD_IMPRESSIONS in vals else None,
+                         "key_events": round(vals[KEY_EVENTS], 2) if KEY_EVENTS in vals else None})
     channels.sort(key=lambda c: (-c["sessions"], c["channel"]))
     events, events_error = None, ""
     try:

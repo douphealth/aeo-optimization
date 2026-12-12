@@ -187,7 +187,7 @@ def test_ai_kpi_shows_too_few_honestly_and_hides_answer_views(home):
     assert "too few (under 10)" in ai and "Drop the CSV in data/bing-ai/a.com.csv" in ai   # the GEO step's hint, when it gives one
     assert "12 → 2 sessions" in ai and "/p0/" in ai
     # no answer data: the answer views are not in the menu, a direct link lands on AI visibility, no competitor section
-    assert not any(x.startswith(("AI answers", "Citation targets")) for x in out["nav"]) and any(x.startswith("AI visibility") for x in out["nav"])
+    assert not any(x.startswith(("AI answers", "Citation targets")) for x in out["nav"]) and any(x.startswith("Growth Engine") for x in out["nav"])
     assert out["views"]["answers"]["title"] == "AI visibility" and out["views"]["citations"]["title"] == "AI visibility"
     assert out["views"]["brand"]["title"] == "Brand consistency" and "Competitors in AI answers" not in out["views"]["brand"]["main"]
     for view in out["views"].values():

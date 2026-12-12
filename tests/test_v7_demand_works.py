@@ -16,6 +16,13 @@ from aeo import cli, control, notify, priority, store
 from aeo.config import Config, Site, norm_url
 from aeo.modules import Ctx, demand, impact, updates
 
+
+@pytest.fixture(autouse=True)
+def _siblings_read(monkeypatch):
+    """v21 review: what-works judges only when the sibling engines' saves were read; here they were, and hold none."""
+    monkeypatch.setattr(impact, "sibling_edits", lambda domain: {})
+
+
 DAY = date(2026, 12, 10)          # a Thursday
 DOM = "plants.example"
 ROOT = Path(__file__).resolve().parents[1]

@@ -71,6 +71,7 @@ CAUSE_HYPOTHESIS = (f"cause: {CAUSE_SHORT} (Search Console rules out only a manu
 # before the owner's checks are on file: what is observed, and the hypothesis (a manual action is still possible)
 SITEWIDE_HYPOTHESIS = ("a site-level cause is likely (a manual action, which only the owner can see, or an algorithmic "
                        "quality assessment), not proven")
+RECOVERY_RATE = 0.5          # v21: under this share indexed, the per-URL recovery cohort is built (aeo/recovery.py)
 WATCH_KEYS = ("site_suppression", "crawl_dropped", "crawl_resumed")   # their open row takes today's text
 INVENTORY_DAYS = 7            # the WordPress post list is re-read weekly
 INVENTORY_MAX_PAGES = 60      # 6,000 posts
@@ -663,6 +664,15 @@ def run(ctx: Ctx, site: Site) -> dict:
                                signal_finding(sig, scchecks.manual_clear(site.domain, day)))
     res["crawl_signal"] = sig
     store.write_json(store.data("indexation", f"{site.domain}.json"), res)   # every page: counts and lists must agree
+    if (res.get("rate") or 0) < RECOVERY_RATE:   # v21 (C30.A): the per-URL recovery cohort, read-only
+        try:
+            from .. import ownership, recovery
+            comm, why = ownership.ace_commercial(site.domain)
+            doc = recovery.build(site, day, res, comm, why)
+            if doc:
+                getattr(ctx, "log", print)(f"[{site.domain}] indexation: {recovery.summary_line(doc)}")
+        except Exception as exc:   # a report: never stops the indexation check
+            getattr(ctx, "log", print)(f"[{site.domain}] indexation: recovery cohort failed: {type(exc).__name__}: {exc}")
     for f in res["findings"]:
         evidence = f.get("evidence") or f"{res['indexed']}/{res['total']} indexed"
         a, created = store.add_action(site.domain, f["action"], f"index:{f['key']}", f["owner"], evidence=evidence,

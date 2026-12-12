@@ -340,7 +340,10 @@ def test_without_the_setting_the_build_is_unchanged(rhome, tmp_path):
     (rhome / "sites.yaml").write_text("sites:\n  - domain: example.com\n    name: Example\n", encoding="utf-8")
     out = site.build(tmp_path / "dist", today=RDAY)
     assert "public_summary" not in json.loads((out / "data.json").read_text(encoding="utf-8"))
-    assert (out / "pages.json").exists() and not (out / "private").exists()
+    assert (out / "pages.json").exists() and not (out / "private/data.json").exists()
+    assert {p.name for p in (out / "private").iterdir()} == {"operations.json", "growth-example.com.json", "growth-batch.json"}
+    assert not (out / "growth-example.com.json").exists()
+    assert not (out / "growth-batch.json").exists()
 
 
 def test_the_portfolio_keeps_the_split_off_until_cloudflare_access_exists_and_says_so(rhome, tmp_path):

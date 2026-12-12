@@ -15,14 +15,16 @@ name: AEO autopilot
 # GitHub's own schedule fired about once a day (measured Nov 28-Dec 3 2026), so a Cloudflare Worker cron
 # (infra/wake-worker.js, set up by infra/setup_remote.py) also dispatches an hourly wake-up (`wake: true`), which the
 # gate treats exactly like a scheduled one.
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'AEO autopilot wake-up' || 'AEO autopilot' }}
+# A dispatched run carries its command (and site): the dashboard's control API finds by this title the run whose dispatch
+# answer it lost (functions/lib/operations.js findRun, C31.B).
+run-name: "${{ github.event_name == 'workflow_dispatch' && (inputs.wake && 'AEO autopilot wake-up' || format('AEO autopilot: {0}{1}{2}', inputs.command, inputs.site && ' ' || '', inputs.site)) || 'AEO autopilot' }}"
 on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       command:
-        description: "autopilot, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit, helper (installs the WordPress helper; apply_fixes off = look only), revert-content (args: the ta-… record id, with site)"
+        description: "autopilot, safe, recovery, execute, control, decide, refresh, daily, crawl, pull, gsc, standup, weekly, hunt, panel, compare, entity, answerability, opportunities, monetize, generate, fix, publish-index, reddit, helper (installs the WordPress helper; apply_fixes off = look only), revert-content (args: the ta-… record id, with site)"
         default: autopilot
       slot:
         description: "autopilot slot (auto = whatever today's run records say is due)"
@@ -212,6 +214,7 @@ jobs:
         id: run
         timeout-minutes: 110
         env:
+          AEO_GROWTHPILOT_COORD: ${{ vars.AEO_GROWTHPILOT_COORD }}
           CMD: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'autopilot' }}
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || 'auto' }}
           SITE: ${{ github.event_name == 'workflow_dispatch' && inputs.site || '' }}

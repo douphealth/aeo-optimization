@@ -67,6 +67,7 @@ LEASE_HOURS = 6
 # that day's morning run): overlaps whose action of this engine is on or after it are counted apart in the report
 GATES_SINCE = "2026-12-11"
 
+GROWTHPILOT = "douphealth/growthpilot-ai"
 AMAZON = "douphealth/amazon-optimization"
 INDEX_ENGINE = "douphealth/index-engine"
 BACKLINKS = "douphealth/backlink-command-center"
@@ -354,7 +355,11 @@ class Coord:
         self.log = log
         self.repo = repo
         self.budget_s = budget_s
+        import os
         self.sources = SOURCES if sources is None else sources
+        # Opt in only once GrowthPilot publishes portfolio-coord/1 records.
+        if sources is None and os.getenv("AEO_GROWTHPILOT_COORD") == "1":
+            self.sources = {**SOURCES, GROWTHPILOT: (("data/coord/{d}.json", "coord"),)}
         self._spent = 0.0
         self._files: dict[str, str] = {}
         self._down: dict[str, str] = {}          # repo -> why it is unknown for the rest of the run
@@ -459,6 +464,8 @@ class Coord:
         self._updated[domain] = {}
         for repo, sources in self.sources.items():
             covers, acts, got, failed = set(), set(ACTS.get(repo, ())), [], ""
+            if repo == GROWTHPILOT:
+                acts.add("edit")
             note = NOTES.get(repo, "")
             for tmpl, how in sources:
                 text = self._get(repo, tmpl.format(d=domain))
@@ -479,6 +486,8 @@ class Coord:
                         covers.add("edit")
                     elif how == "coord":
                         cl, cov, usage = parse_coord(text, repo, domain)
+                        if repo == GROWTHPILOT and "edit" not in cov:
+                            failed = "no edit coverage"
                         covers |= cov
                         self._usage[domain][repo] = usage
                         doc = json.loads(text)
@@ -493,6 +502,8 @@ class Coord:
                     self.log(f"coord: {repo} {failed}")
                     continue
                 got += cl
+            if repo == GROWTHPILOT and not covers:
+                failed = "GrowthPilot enabled but no claims file"
             claims += got
             status[repo] = {"state": "unknown" if failed else ("ok" if covers else "none"), "claims": len(got),
                             "covers": sorted(covers), "acts": sorted(acts), "note": failed or note,

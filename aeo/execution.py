@@ -239,11 +239,26 @@ def _fix_state(domain: str, kind: str, urls: list[str], cache: dict) -> str:
         return "rolled_back"
     if "failed" in res:
         return "failed"
-    if got and res <= {"live"}:
+    if got and len(got) == len(urls) and res <= {"live"}:
         return "verified"
     if res & {"saved", "unverified", "unconfirmed", "live"}:
         return "applied"
     return "approved"
+
+
+def next_attempt(rec: dict | None, day: date) -> str:
+    """When execute's plan_rows runs the row's handler again (v21, C30.I): today without a current result; the day
+    after the result for a prepare that covered fewer URLs than the row has (modules/execute._uncovered, v19 C28.D);
+    else the day the result expires (RESULT_TTL_DAYS). A failed or skipped result is current too: it waits for expiry."""
+    if not rec or not rec.get("day"):
+        return str(day)
+    try:
+        made = date.fromisoformat(str(rec["day"])[:10])
+    except ValueError:
+        return str(day)
+    if isinstance(rec.get("of"), int) and int(rec.get("covered") or 0) < rec["of"]:
+        return str(max(day, made + timedelta(days=1)))
+    return str(made + timedelta(days=RESULT_TTL_DAYS))
 
 
 def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: dict | None = None) -> dict:
@@ -264,6 +279,11 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
         raw = (docs if docs is not None else results(domain)).get(str(r.get("id")))
         expired = (str(raw.get("day") or "") if isinstance(raw, dict) and raw.get("handler") == handler and not rec
                    else "")
+        if isinstance(raw, dict) and raw.get("handler") == handler and raw.get("status") in ("done", "partial"):
+            seconds, size = raw.get("batch_seconds"), raw.get("batch_rows")
+            if isinstance(seconds, (int, float)) and seconds > 0 and isinstance(size, int) and size > 0:
+                out.update(cost_seconds=seconds / size,
+                           cost_basis=f"{handler} · {raw.get('day')} · mean of {size} rows")
         clock = since
         if expired and since:
             try:
@@ -274,6 +294,8 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
             # the engine did its part: the decision is the owner's, with the findings (or the row closed on evidence)
             out.update(execution=HUMAN, state="proposed", prepared=str(rec.get("prepared") or ""),
                        why=f"engine {handler} {rec.get('day')}: {str(rec.get('summary') or '')[:300]}")
+            if st == "partial":       # v21 review: the engine still runs it again (the rest of the URLs, or at expiry)
+                out["next_attempt"] = next_attempt(rec, day)
         elif clock and clock < cut and st in ("", "skipped"):
             if st == "skipped":
                 # skipped (walled pages, C25.7; nothing listed; no status): the engine cannot finish it
@@ -284,12 +306,14 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
                        f"{clock}: the owner's again")
             else:
                 why = f"the engine's {handler} has produced no result since {since}: the owner's again"
-            out.update(execution=HUMAN, state="proposed", why=why)
+            out.update(execution=HUMAN, state="proposed", why=why, next_attempt=next_attempt(rec, day))
         elif st == "failed" and clock and clock < cut:
-            out.update(execution=HUMAN, state="failed",
+            out.update(execution=HUMAN, state="failed", next_attempt=next_attempt(rec, day),
                        why=f"the engine's {handler} failed ({str(rec.get('summary') or '')[:160]}): the owner's again")
         else:
             out.update(state="proposed", why=f"the engine runs {handler} ({MODES[cls]}, read-only) before anyone decides")
+            # v21 (C30.I): when the engine looks again (next_attempt)
+            out["next_attempt"] = next_attempt(rec, day)
     elif cls == AUTO_EXECUTE:
         from .routing import kind_of
         urls, _ = row_urls(r, sx.site)
@@ -323,11 +347,36 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
     return out
 
 
+def mission(r: dict, site=None) -> dict:
+    """C31. A proposal/verification projection, never a capability to write."""
+    import hashlib
+    import json
+    from .priority import critical, row_urls
+    urls = row_urls(r, site)[0] if site else list(r.get("urls") or [])
+    change = r.get("action") or ""
+    key = [r.get("site"), r.get("id"), urls, change, r.get("handler"), r.get("evidence")]
+    op = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:32]
+    return {"version": 1, "operation_id": op, "action_id": r.get("id"), "site": r.get("site"),
+            "url": urls[0] if len(urls) == 1 else None, "urls": urls, "diagnosis": r.get("source"),
+            "evidence": r.get("evidence") or r.get("basis"), "freshness": r.get("last_seen"),
+            "expected_benefit": None if critical(r) else r.get("value"),
+            "at_risk": r.get("value") if critical(r) else None, "unit": r.get("unit"),
+            "confidence": r.get("confidence"), "cost_seconds": r.get("cost_seconds"), "cost_basis": r.get("cost_basis"),
+            "risk": r.get("risk"),
+            "priority": r.get("priority"), "critical": critical(r), "index_evidence": r.get("index_evidence"),
+            "executor": r.get("executor"), "handler": r.get("handler"), "execution": r.get("execution"),
+            "dependencies": r.get("depends_on") or [], "hold": r.get("held"), "change": change,
+            "state": "blocked" if r.get("held") or r.get("depends_on") else r.get("state", "unknown"),
+            "validation": r.get("validation"), "verification": r.get("verification"),
+            "window": {"before_days": 28, "after_days": 28}, "rollback": r.get("rollback"),
+            "next_attempt": r.get("next_attempt")}
+
+
 def apply_row(r: dict, fields: dict) -> None:
     """Write classify's fields on the row; empty optional fields are dropped (old readers see no change)."""
     for k in ("execution", "handler", "risk", "state", "validation", "rollback"):
         r[k] = fields.get(k, "")
-    for k in ("depends_on", "prepared", "execution_since"):
+    for k in ("depends_on", "prepared", "execution_since", "next_attempt", "cost_seconds", "cost_basis"):
         if fields.get(k):
             r[k] = fields[k]
         else:

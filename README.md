@@ -8,6 +8,25 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v21: 2026-12-12
+
+- **Recovery cohort:** on a site under 50% indexed, `data/recovery/<domain>.json` ranks every unindexed URL with
+  recorded value (16-month Google, Bing, GA4, inbound links, affiliate clicks, ACE's commercial mark), with its
+  diagnosis (observed apart from "not proven" hypotheses) and, for a valuable 404, a 301 proposal by content
+  similarity; never applied (C30.A).
+- **Journal:** a "sent" line that cannot be stored stops the write; every line has a stable `op_id`; a lost answer is
+  settled by re-reading the post, never retried blind (C30.B).
+- **Shared locks:** `doctor` reports whether enforce would be ready (store configured, 20+ locked writes, no refusal
+  that would block the engine's own writes). A report only (C30.C).
+- **Revenue:** GA4 key events per channel; each record splits actual, estimate, attribution confidence and missing.
+  Stripe and affiliate-network earnings stay blocked without their secrets (C30.D).
+- **Privacy:** `python -m aeo secret-scan` (tests and every push), `retention` and `privacy-plan` (dry runs) (C30.E).
+- **Dashboard:** data.json carries only what the today view and the menu read (measured first-paint slices,
+  `aeo/firstpaint.py`); the rest loads from `more.json` after the first paint: 1.54 MB -> 0.30 MB (-80.8%; gzip
+  -76.3%) on the 12-11 data, every view unchanged (C30.F).
+- **Run records:** `step_requests` per step and host (C30.G); "what works" counts sibling saves as changes (C30.H);
+  engine rows carry `next_attempt` (C30.I).
+
 ## Engine v20: 2026-12-11
 
 - **One write lock across engines:** every WordPress mutation (post saves, SEO fields, robots, redirects, status

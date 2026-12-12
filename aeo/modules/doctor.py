@@ -338,6 +338,11 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
                for d, v in sorted(fresh.items())
                for src, f in v.items() if isinstance(f, dict) and f.get("status") != "ok"]
     auto = autopilot(today)
+    from .. import journal, sharedlocks      # v21 (C30.C): enforce readiness, a report only (never flips the mode)
+    url, token = sharedlocks.settings()
+    ready = sharedlocks.readiness(journal.entries(days=sharedlocks.READY_DAYS), url, token)
+    report["shared_locks"] = ready
+    log("doctor: " + sharedlocks.readiness_line(ready))
     if auto["stale"]:
         problems.append({"kind": "autopilot", "sites": [], "text": (
             f"Autopilot: last morning run {auto['last_morning']} ({(today - _d(auto['last_morning'])).days} days ago)"

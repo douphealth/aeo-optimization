@@ -67,6 +67,11 @@ Engine v20 (C29): `aeo/sharedlocks.py` (the portfolio's shared write lock, ACE's
 mutation in `aeo/wp.py` goes through `WordPress._write`), `aeo/journal.py` (write journal, kept on a failed push),
 `aeo/ownership.py` with `contracts/ownership.yaml` (who owns which work; URLs the Index Engine claimed are skipped one
 by one, never a site-wide hand-off; prune/consolidate protections), `llm.validate_endpoint` and `aeo ai-test` (optional own-key endpoint, off).
+Engine v21 (C30): `aeo/recovery.py` (per-URL indexation recovery cohort, report and proposals only), `aeo/privacy.py`
+(`aeo secret-scan`, `retention`, `privacy-plan`; read-only), `sharedlocks.readiness` (doctor's enforce-readiness
+line), `revenue.split`, `site.DEFER` with `more.json` and `aeo/firstpaint.py` (first-paint slices; regenerate
+`aeo/dashboard/first-paint.json` with `python -m aeo.firstpaint <dist>` after changing what the today view reads),
+`http.count_requests` (`step_requests` in run records).
 
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
@@ -187,9 +192,15 @@ by one, never a site-wide hand-off; prune/consolidate protections), `llm.validat
   the newest, stay owner edits (fail closed); every write judges the post again; stored reviews only steer planning.
 - Only the GA4 properties sites.yaml configures now count: read GA4 fields of meta.json through
   `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
+- Growth OS (v22, C31): a pause is never refused (stale page, moved main, open operation, no manifest); other
+  decisions need a main build of the last 48 hours and are bound to what was shown when applied. Nothing in the
+  operations ledger is ever sent again by itself; a lost answer ends as found or "outcome unknown". Every rollback the
+  engine makes sits in `with sharedlocks.restoring()`: only that passes the owner's daily limit (`control/growth.json`)
+  and a missing journal line, and an edit of several requests asks `limits.refusal(need=n)` before its first one. Check
+  the HTTP status inside `send` (`wp.answered`): "done" means WordPress said so. Ranking: value before handler cost.
 - Parallel steps (`cli.PARALLEL_STEPS`: crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute; 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never
-  `refresh`, `prune`, `consolidate`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
+  `refresh` (except two lanes while AI is off, C13.A: keep its writes per site or behind a locked helper), `prune`, `consolidate`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
   answerability). `aeo/housekeeping.py` deletes only per-run artefacts no code reads; keep history files plain text
   (gzip defeats git's delta compression: measured 2x the packed growth).
 - Demand briefs cluster query variants into one topic: one page or one section per topic, never per variant; a new
@@ -230,6 +241,13 @@ by one, never a site-wide hand-off; prune/consolidate protections), `llm.validat
   the endpoint checked by `llm.validate_endpoint` before every request (C29.F). The repository stays `none`.
 - Saved is not published: count a write as live or published only when a cache-bypassing fetch showed it. State causes
   you cannot see (e.g. why Google crawls a site little) as hypotheses, apart from the observation.
+- The journal's "sent" line is required (C30.B), the demand draft's too: a write whose record cannot be stored is not
+  sent (only a restore of the engine's own change or an owner undo goes ahead, with a warning); a lost or ambiguous
+  answer (`wp.ambiguous`: timeouts, dropped or cut-off bodies, 502/504/520/524, an unreadable 2xx) is settled by
+  re-reading the post, never by sending again, and is "unknown" unless the re-read shows the change. Enforce readiness
+  is a report: never set `AEO_SHARED_LOCKS` from code. Recovery proposals (C30.A) are never applied by the engine and
+  never come from a Bing last-crawl status (a re-check first). A credential value never goes into a tracked
+  file (`aeo secret-scan` runs in the tests and on every push); a secret's name is fine.
 - `aeo/vendor/` holds byte-for-byte copies of the skill scripts. Never edit them; `tests/test_growth.py`
   checks their hashes against `aeo/vendor/MANIFEST.json`.
 

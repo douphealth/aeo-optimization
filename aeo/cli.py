@@ -414,6 +414,18 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             if step == "weekly":
                 res = weekly.run(ctx, site, publish_now=getattr(args, "publish", False))
             elif step == "fix":
+                if getattr(args, "command", "") == "safe":
+                    from .modules import updates
+                    hold, why = updates.evaluation_hold(ctx.day, site.domain)
+                    stale = doctor.stale_for(site.domain, ("gsc",), ctx.day)
+                    fresh = ((store.read_json(store.data("connections.json"), {}) or {}).get("freshness") or {}).get(site.domain) or {}
+                    if (fresh.get("gsc") or {}).get("status") != "ok":
+                        return {"skipped": "Fresh GSC evidence required"}, None
+                    if hold or stale:
+                        return {"skipped": stale or why}, None
+                    site.auto_fix = [k for k in ctx.cfg.fixes_for(site) if k in ("internal_links", "meta_trim")]
+                    if not site.auto_fix:
+                        return {"skipped": "No enabled low-risk handlers"}, None
                 res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "prune":
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
@@ -453,10 +465,14 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         return res, keys
 
-    if step in PARALLEL_STEPS and len(sites) > 1:
+    # C13.A exception: with AI off there is no draft budget to share, and refresh and Tier A then touch only their own
+    # site's files, or shared ones through locked helpers (store, journal, limits, coord, sharedlocks): two lanes.
+    concurrent_refresh = (step == "refresh" and getattr(ctx.cfg, "ai_off", False)
+                          and getattr(ctx.drafter, "available", True) is False)
+    if (step in PARALLEL_STEPS or concurrent_refresh) and len(sites) > 1:
         # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
         start = slowest_first(step, sites)
-        with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
+        with ThreadPoolExecutor(max_workers=2 if concurrent_refresh else SITE_WORKERS) as pool:
             by = {s.domain: r for s, r in zip(start, pool.map(one, start))}
         done = [by[s.domain] for s in sites]
     elif step == "refresh" and len(sites) > 1:
@@ -494,6 +510,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["pitch"]:
         return pitch.main(argv[1:])
+    if argv[:1] in (["secret-scan"], ["retention"], ["privacy-plan"]):   # v21 (C30.E): read-only, no config needed
+        from . import privacy
+        return privacy.main(argv)
     ap = argparse.ArgumentParser(prog="aeo", description="Answer Engine Optimization engine for a portfolio of websites")
     ap.add_argument("command")
     ap.add_argument("rest", nargs="*")
@@ -514,6 +533,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     cfg = load(store.path(args.config) if not Path(args.config).is_absolute() else args.config)
+    http.count_requests()
     http.OWNED_HOSTS.update(s.domain.lower().removeprefix("www.") for s in cfg.sites)
     day = store.today(cfg.timezone)
     try:
@@ -532,10 +552,24 @@ def main(argv: list[str] | None = None) -> int:
         notify.disable()
     ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
     cmd = args.command
-    if cmd in WRITES or cmd in ("coord", "pull"):
+    if cmd == "safe":
+        if args.control_failed or control.pending():
+            print("Apply pending decisions and verify settings before a safe batch.")
+            return 1
+        sites = [s for s in sites if s.domain not in paused]
+        cmd, args.apply = "fix", not args.no_fix
+    if cmd in WRITES or cmd in ("coord", "pull", "impact"):   # impact: what-works judges only with the siblings read
         # one Coord per run: submits, inspections and edits check the sibling engines' claims and record their own
         coord.current(today=day, log=ctx.log, repo=getattr(cfg, "repository", "") or coord.THIS_REPO)
 
+    if cmd == "recovery":
+        from . import growth
+        if args.control_failed:
+            return 1
+        for site in sites:
+            if site.domain not in paused:
+                print(site.domain, growth.investigate(site, day))
+        return 0
     if cmd == "pitch-seo":
         if args.site_out != "dist" and len(sites) != 1:
             ap.error("pitch-seo --site-out needs exactly one --site (without it, each site gets its own file)")
@@ -772,6 +806,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
     if resume is not None:
         summary["resumed_from"] = resume.get("resumed_from", "record")
         summary["step_seconds"] = dict(resume.get("step_seconds") or {})   # the earlier attempt's wall times stay
+        summary["step_requests"] = dict(resume.get("step_requests") or {})  # and its request counts (v21 review)
         summary["retried"] = []
     if attempt:
         summary["attempt"] = attempt
@@ -793,7 +828,7 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
             ctx.log(f"== {step}: {control_note(failed_control)} ==")
         else:
             ctx.log(f"== {step} ==" + (f" (again for {', '.join(only)})" if only else ""))
-            t = time.monotonic()
+            t, req0 = time.monotonic(), dict(http.REQUESTS)
             run_sites = [s for s in sites if s.domain in only] if only else sites
             res = run_step(step, ctx, run_sites, args, current)
             if only and isinstance(res, dict):
@@ -807,6 +842,8 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
             summary["steps"][step] = res
             key = "retry_step_seconds" if step in summary.get("step_seconds", {}) else "step_seconds"
             summary.setdefault(key, {})[step] = round(time.monotonic() - t, 1)   # wall time (parallel steps overlap sites)
+            # v21 (C30.G): requests this step sent through `requests`, per host (the efficiency profile's evidence)
+            summary.setdefault(key.replace("seconds", "requests"), {})[step] = http.requests_since(req0)
             ctx.log(f"== {step} done in {time.monotonic() - t:.0f}s")
         if slot_run:
             store.write_json(_checkpoint_path(day, summary["slot"]), summary)

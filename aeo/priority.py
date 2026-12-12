@@ -40,6 +40,7 @@ CLICKS, AI, PAGES = "clicks/28d", "ai_sessions/28d", "pages"
 UNIT_RANK = {CLICKS: 0, AI: 1, PAGES: 2, None: 3}
 CONF_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.35}
 # P1 from / P2 from, on value x confidence weight
+RISK_WEIGHT = {"low": 1, "medium": .7, "high": .35}
 THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
 PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
 OWNER_LABELS = {"eng", "agent", "unassigned", "owner", "watch", "grouped"}
@@ -97,14 +98,37 @@ def weight(r: dict) -> float:
     return -1.0 if v is None else float(v) * CONF_WEIGHT.get(r.get("confidence") or "low", 0.35)
 
 
+def critical(r: dict) -> bool:
+    """An open row that reports a problem there is now and somebody can act on (C31.E): never a closed row, nor one the
+    engine only watches ("No manual action or security issue (checked …)" is good news under a blocker's source)."""
+    if r.get("status") == "done" or r.get("executor") == "info" or r.get("execution") == "MONITOR":
+        return False
+    return bool(r.get("blocker") or r.get("source") in {
+        "index:site_suppression", "index:crawl_dropped", "triage:server_error",
+        "regression:noindex", "regression:canonical", "regression:robots"})
+
+
+def rank_value(r: dict) -> float:
+    """Value x confidence x risk discount, for rows of one unit; -1 unvalued. Never divided by the handler's cost: most
+    rows have no measured cost, and seconds say nothing about a row that has none (C31.E)."""
+    v = weight(r)
+    return v if v < 0 else v * RISK_WEIGHT.get(r.get("risk"), .7)
+
+
 def sort_key(r: dict) -> tuple:
-    """Priority, then unit (clicks before AI sessions before page counts), then weighted value, then the date added.
+    """Critical rows, then priority, then unit (clicks before AI sessions before page counts), then the risk-discounted
+    weighted value; between equal values the cheaper measured handler first and an unmeasured one last, then the date
+    added and the id. One tuple per row, so the order is total and transitive (aeo/dashboard/app.js sortKey mirrors it).
     A row apply() has not reached yet sorts after every prioritised one, by its legacy impact."""
     p = str(r.get("priority") or "")
     if not re.fullmatch(r"P[1-4]", p):
         return (9, 9, -float(r.get("impact") or 0), str(r.get("added", "")), r.get("id", 0))
     # v18 (C27.G): on an indexation-first site, rows on pages with search history or inlinks lead their priority
-    return (int(p[1]), 0 if r.get("index_evidence") else 1, UNIT_RANK.get(r.get("unit"), 3), -weight(r),
+    cost = r.get("cost_seconds")
+    known = isinstance(cost, (int, float)) and cost > 0
+    return (0 if critical(r) else 1, int(p[1]), 0 if r.get("index_evidence") else 1,
+            UNIT_RANK.get(r.get("unit"), 3), str(r.get("unit") or ""), r.get("value") is None,
+            -rank_value(r), float(cost) if known else float("inf"),
             str(r.get("added", "")), r.get("id", 0))
 
 
@@ -572,10 +596,16 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         ex, why = route_of(r, sx)
         # the execution model (v17, C26.A): what the engine does with the row first; `executor` derives from it
         d = sx.site.domain
-        fields = execution.classify(r, sx, ex, why, docs.setdefault(d, execution.results(d)), fixc.setdefault(d, {}))
+        if d not in docs:
+            docs[d] = execution.results(d)
+        fields = execution.classify(r, sx, ex, why, docs[d], fixc.setdefault(d, {}))
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        if blocker:
+            r["blocker"] = True
+        else:
+            r.pop("blocker", None)
         if sx.index_first and (n := index_evidence(r, sx)):
             r["index_evidence"] = n
         else:

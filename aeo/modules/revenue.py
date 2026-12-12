@@ -59,6 +59,42 @@ def _impressions(channels: list[dict]) -> int | None:
     return int(sum(vals)) if vals else None
 
 
+def _key_events(channels: list[dict]) -> float | None:
+    """GA4 key events (conversions) over these channels; None when the report did not ask for them (an older pull or a
+    property that refused the metric), never 0 for missing."""
+    vals = [c.get("key_events") for c in channels if c.get("key_events") is not None]
+    return round(sum(vals), 2) if vals else None
+
+
+def split(out: dict, site: Site) -> dict:
+    """v21 (C30.D): actual revenue, estimate, attribution confidence and what is missing, side by side. Actual is GA4's
+    own revenue for organic sessions (None unless measured); estimate is only the owner's sites.yaml value_per_visit;
+    attribution confidence says how far the actual figure may be credited to organic search (GA4 credits the session's
+    default channel group: medium when nothing is excluded, low when it is a lower bound, None when not measured).
+    Missing names each source the figure cannot see, with the secret or export that would add it."""
+    o = out.get("organic") or {}
+    measured = out.get("ga4_status") == "measured"
+    missing = []
+    if not measured:
+        missing.append(f"GA4 revenue ({out.get('ga4_status') or 'missing'}: {out.get('reason') or ''})".strip())
+    if "affiliate commissions" in (out.get("excludes") or []):
+        missing.append("affiliate commissions: no earnings source (blocked: needs a network API secret, e.g. an Amazon "
+                       "Associates or affiliate-network reporting key, or the owner's earnings export for the period)")
+    if "ad revenue" in (out.get("excludes") or []):
+        missing.append("ad revenue: the ad account is not linked to GA4")
+    missing.append("direct sales (blocked: no Stripe secret, e.g. a restricted STRIPE_API_KEY with read access)")
+    if o and o.get("key_events") is None:
+        missing.append("GA4 key events (not in this pull)")
+    return {"actual": {"organic_revenue": (o.get("revenue") or {}).get("total") if measured else None,
+                       "organic_sessions": o.get("sessions"), "organic_key_events": o.get("key_events"),
+                       "currency": out.get("currency"), "source": "GA4" if measured else None},
+            "estimate": ({"value_per_visit": float(site.value_per_visit), "source": "owner input, not measured"}
+                         if site.value_per_visit is not None else None),
+            "attribution_confidence": (None if not measured else "low" if out.get("lower_bound") else "medium"),
+            "attribution_basis": out.get("attribution_note"),
+            "missing": missing}
+
+
 def _event_counts(rec: dict, channel: str | None = None) -> dict | None:
     if rec.get("events") is None:
         return None
@@ -130,10 +166,12 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                              f"Check that the site's pages carry the GA4 tag of property {rec.get('property')} (GA4 Admin > Data streams) "
                              "and that ga4_properties in sites.yaml names that property, then run `python -m aeo pull`", owner))
         else:
-            out["all_channels"] = {"sessions": all_sessions, "revenue": _revenue(tot) if tracked else None, "ad_impressions": impressions}
+            out["all_channels"] = {"sessions": all_sessions, "revenue": _revenue(tot) if tracked else None, "ad_impressions": impressions,
+                                   "key_events": _key_events(channels)}
             out["organic"] = {"channel": ORGANIC, "sessions": org_sessions,
                               "revenue": _revenue(org or {}) if tracked else None,
-                              "ad_impressions": (org or {}).get("ad_impressions")}
+                              "ad_impressions": (org or {}).get("ad_impressions"),
+                              "key_events": _key_events([org]) if org else None}
             if not tracked:
                 ga4, why = "not_tracked", f"GA4 recorded no revenue of any kind in any channel, {period}"
                 evid = f"0 revenue, purchases and ad revenue in every channel; {impressions if impressions is not None else 'unknown'} ad impressions"
@@ -194,6 +232,7 @@ def assess(site: Site, rec: dict | None, gsc_window: tuple[str, str] | None, mon
                                       "label": f"measured: {why}, {out['currency'] or 'currency unknown'}"
                                                + (f"; excludes {', '.join(out['excludes'])} (lower bound)" if out["excludes"] else ""),
                                       "currency": out["currency"], "period": out["period"], "lower_bound": out["lower_bound"]}
+    out["split"] = split(out, site)
     return out
 
 

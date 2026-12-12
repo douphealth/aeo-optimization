@@ -35,15 +35,20 @@ from pathlib import Path
 
 import yaml
 
-from . import evidence, store
+from . import evidence, firstpaint, store
 from .config import host_of, norm_url
 from .engines import OBSERVATION
 from .modules.answers import is_reused
 from .searchdata import is_ai_row   # GA4's AI Assistant channel plus the source regex
 
 ASSETS = Path(__file__).parent / "dashboard"
-ASSET_FILES = ("index.html", "app.css", "app.js")
-DATA_FILES = ("data.json", "pages.json", "index.json")
+ASSET_FILES = ("index.html", "app.css", "app.js", "growth.js", "growth.css")
+DATA_FILES = ("data.json", "pages.json", "index.json", "more.json")
+# v21 (C30.F): keys no first view reads (today, the menu counts; measured with the dashboard harness) go to more.json,
+# which the app fetches right after the first paint; a view that reads one before it arrives shows "Loading more.json"
+# and is drawn again when it is in. Every view keeps every key.
+DEFER = ("missions", "queue", "impact_rows", "plans", "plan_top", "monetize_items", "monetize", "opportunities", "gsc_items", "gsc",
+         "reports", "runlog", "content_edits", "indexation", "bing", "impact", "triage")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
 ISSUE_FIELDS = ("category", "points", "message", "fix", "owner", "auto")
 ALERT_TYPES = ("LOST NAME", "LOST CITE", "TAKEOVER", "WIN", "NEW SOURCE")
@@ -2100,7 +2105,8 @@ def collect(today: date | None = None) -> dict:
     plan_pf = _json(store.data("plan", "portfolio.json"), None)    # read once: plan_top, plan_revenue_top and intel
     plan_pf = plan_pf if isinstance(plan_pf, dict) else None
     revenue_top = [r for r in (plan_pf or {}).get("revenue_top") or [] if isinstance(r, dict)][:30]
-    return {
+    from . import growth
+    return growth.project({
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "today": str(today), "repository": repo, "owner": owner, "timezone": tz,
         "engines": engines, "last_run": _json(store.data("last-run.json"), None),
@@ -2141,7 +2147,7 @@ def collect(today: date | None = None) -> dict:
         "outcomes": _outcomes(sites, actions, today),
         "helper_status": _helper_status(sites),
         "prepared_items": _prepared_items(sites),
-    }
+    }, cfg)
 
 
 def _action_row(a: dict) -> dict:
@@ -2158,16 +2164,25 @@ def _queue_row(q: dict, types: dict[str, dict]) -> dict:
     return {"site": q["site"], "url": q["url"], "code": q["code"], "impact": q["impact"], **extra}
 
 
-def split(payload: dict) -> tuple[dict, dict, dict]:
-    """(data.json, pages.json, index.json) from collect()'s payload. data.json says how many rows each lazy
-    file holds, so a view can tell "nothing audited" from "not loaded yet"."""
+def split(payload: dict) -> tuple[dict, dict, dict, dict]:
+    """(data.json, pages.json, index.json, more.json) from collect()'s payload. data.json says how many rows each lazy
+    file holds, so a view can tell "nothing audited" from "not loaded yet", and which keys more.json holds."""
     data = dict(payload)
     pages, index_pages = data.pop("pages", []) or [], data.pop("index_pages", []) or []
-    data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)}}
     head = {"generated": payload.get("generated"), "today": payload.get("today")}
+    more = {k: data.pop(k) for k in DEFER if k in data}
+    keys = sorted(more)
+    slices = {}
+    for k, sp in firstpaint.spec().items():          # v21 (C30.F): the today view's slice; the whole key in more.json
+        if k in data:
+            more[k] = data[k]
+            data[k] = firstpaint.prune(data[k], sp)
+            slices[k] = sp
+    data["lazy"] = {"pages": {"file": "pages.json", "rows": len(pages)}, "index": {"file": "index.json", "rows": len(index_pages)},
+                    "more": {"file": "more.json", "keys": keys, "slices": slices}}
     pages_doc = {**head, "issue_types": payload.get("issue_types", {}), **pack_rows(pages, same_as_url=("final_url", "canonical"))}
     index_doc = {**head, **pack_rows(index_pages)}
-    return data, pages_doc, index_doc
+    return data, pages_doc, index_doc, {**head, **more}
 
 
 def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict | None:
@@ -2196,10 +2211,16 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
     out.mkdir(parents=True, exist_ok=True)
     payload = collect(today)
     for name in ASSET_FILES:
-        shutil.copyfile(ASSETS / name, out / name)
+        if name in ("app.js", "growth.js"):
+            # Single-line literals only (a test checks it), so whole-line comments and indentation go. Line numbers stay.
+            js = (ASSETS / name).read_text(encoding="utf-8")
+            js = re.sub(r"(?m)^[ \t]+", "", re.sub(r"(?m)^[ \t]*//[^\n]*", "", js))
+            (out / name).write_bytes(js.encode("utf-8"))
+        else:
+            shutil.copyfile(ASSETS / name, out / name)
     # cache busting: index.html asks for app.css/app.js by content hash, so a new build is never served stale
     index = (out / "index.html").read_text(encoding="utf-8")
-    for name in ("app.css", "app.js"):
+    for name in ("app.css", "app.js", "growth.js", "growth.css"):
         digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")
@@ -2216,6 +2237,24 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                 (out / name).unlink(missing_ok=True)      # never left public from an earlier build
         else:
             (out / name).write_text(dump(doc), encoding="utf-8")
+    from . import growth
+    cfg = _config()[5]
+    if cfg:
+        folder = out / PRIVATE_DIR
+        folder.mkdir(exist_ok=True)
+        from .modules import refresh
+        manifest = {"revision": payload.get("revision"), "generated": payload["generated"],
+                    "sites": [s.domain for s in cfg.sites],
+                    "drafts": {r["id"]: growth.fingerprint(r) for s in cfg.sites for r in refresh.load(s.domain) if r.get("id")},
+                    "panels": {s.domain: fp for s in cfg.sites if (fp := growth.panel_fingerprint(s))},
+                    "rollbacks": {r["id"]: r["site"] for r in payload.get("content_edits", []) if r.get("undo")}}
+        manifest["receipts"] = growth.receipts(manifest["sites"])
+        batch = growth.batch_preview(cfg, date.fromisoformat(payload["today"]))
+        (folder / "growth-batch.json").write_text(dump({"generated": payload["generated"], **batch}), encoding="utf-8")
+        (folder / "operations.json").write_text(dump(manifest), encoding="utf-8")
+        for site in cfg.sites:
+            doc = growth.detail(site, date.fromisoformat(payload["today"]))
+            (folder / f"growth-{site.domain}.json").write_text(dump({"generated": payload["generated"], **doc}), encoding="utf-8")
     if private:
         (out / "data.json").write_text(dump(public_summary(payload)), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")

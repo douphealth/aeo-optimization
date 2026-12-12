@@ -75,7 +75,7 @@
         if (k === "class") el.className = v;
         else if (k === "text") el.textContent = v;
         else if (k === "css") Object.assign(el.style, v);   // CSSOM, allowed by the CSP (no style attributes)
-        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+        else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), (e) => whenLoaded(() => v(e)));
         else el.setAttribute(k, v === true ? "" : String(v));
       }
     }
@@ -453,7 +453,87 @@
   let TYPES = {};   // issue_types from data.json: {code: {category, points, message, fix, owner, auto}}
   // v18 (C27.D): set when data.json is the public summary and the private detail came through /api/detail
   let DETAIL = false;
-  const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null } };
+  const LAZY = { pages: { file: "pages.json", state: "idle", err: "", then: null }, index: { file: "index.json", state: "idle", err: "", then: null },
+    more: { file: "more.json", state: "idle", err: "", then: null } };
+  // the keys every build normalizes (arrays, objects); v21 (C30.F): those in more.json are normalized when it arrives
+  const ARRAY_KEYS = ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"];
+  const OBJECT_KEYS = ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"];
+  let MORE_TOUCHED = false;   // a key from more.json was read before the file arrived (render shows its loading note)
+  let RENDERING = false, BOOTED = false;
+  // a read of data only more.json holds: in a render the view shows its loading line instead (never drawn from the
+  // first-paint slice); after boot, outside a render (a button, a panel), it stops the handler instead of acting on
+  // part of a row: whenLoaded() runs it again when the file is in
+  const NOT_LOADED = new Error("more.json is not loaded yet");
+  function miss() {
+    MORE_TOUCHED = true;
+    if (!need("more") && BOOTED && !RENDERING) throw NOT_LOADED;
+  }
+  // C31.F: an event handler built by h(). One that needs more.json before it is in waits for it, then acts (the last one
+  // asked for; leaving the view drops it), or says why the file did not load.
+  const loadError = (L) => `Could not load the rest of the data (${L.err})` + (/reload the page/.test(L.err) ? "" : ": reload the page");
+  function whenLoaded(act) {
+    try { return act(); } catch (e) {
+      if (e !== NOT_LOADED) throw e;
+      const L = LAZY.more;
+      if (L.state === "error") { announce(loadError(L)); return undefined; }
+      announce("Loading the rest of the data. This opens as soon as it is in");
+      L.then = () => (L.state === "ready" ? act() : announce(loadError(L)));
+      return undefined;
+    }
+  }
+  // v21 (C30.F): the first-paint slice of a key (aeo/site.py FIRST_PAINT): reads the spec lists pass through; any other
+  // field, or listing the keys of an object whose keys were cut, is a miss(). "[]": each element; "*": every key kept.
+  const PASS = new Set(["toJSON", "then", "constructor", "hasOwnProperty", "valueOf", "toString"]);
+  const GUARDS = new WeakMap();   // one proxy per object, so a row read twice is the same row
+  // `at`: the object's path in DATA. A button drawn from the slice keeps its row: once more.json is in, what the slice
+  // lacks is read from the whole row at the same path (the slice keeps every array's length and order)
+  function guard(value, spec, at) {
+    if (spec === 1 || !value || typeof value !== "object") return value;
+    if (!GUARDS.has(value)) GUARDS.set(value, guardNew(value, spec, at));
+    return GUARDS.get(value);
+  }
+  function guardNew(value, spec, at) {
+    const loaded = (t) => (LAZY.more.state === "ready" && at.reduce((o, k) => (o ? o[k] : o), DATA)) || t;
+    const whole = (t) => { miss(); return loaded(t); };
+    if (Array.isArray(value)) {
+      const when = spec["[]when"] || {}, by = spec["[]by"];
+      const el = (x) => (by && x && typeof x === "object" && Object.hasOwn(when, String(x[by])) ? when[String(x[by])]
+        : spec["[]"] === undefined ? {} : spec["[]"]);
+      return new Proxy(value, { get: (t, k) => (typeof k === "string" && /^[0-9]+$/.test(k) ? guard(t[k], el(t[k]), [...at, k]) : t[k]) });
+    }
+    if (spec["*"] !== undefined) return new Proxy(value, { get: (t, k) => (typeof k === "string" ? guard(t[k], spec["*"], [...at, k]) : t[k]) });
+    return new Proxy(value, {
+      get: (t, k) => {
+        if (typeof k !== "string" || PASS.has(k)) return t[k];
+        if (Object.hasOwn(spec, k)) return guard(t[k], spec[k], [...at, k]);
+        const w = whole(t);
+        return w === t ? undefined : w[k];
+      },
+      has: (t, k) => k in (typeof k === "string" && !Object.hasOwn(spec, k) ? whole(t) : t),
+      ownKeys: (t) => Reflect.ownKeys(whole(t)),
+      getOwnPropertyDescriptor: (t, k) => Object.getOwnPropertyDescriptor(t, k) || Object.getOwnPropertyDescriptor(loaded(t), k),
+    });
+  }
+  function normalize(k) {
+    if (ARRAY_KEYS.includes(k)) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
+    else if (OBJECT_KEYS.includes(k)) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
+    if (k === "queue") DATA.queue = DATA.queue.map((q) => expandIssue(q));
+  }
+  // until more.json is in, each of its keys reads as empty and starts the download
+  function deferKeys(keys) {
+    for (const k of keys) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
+        get: () => { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; },
+        set: (v) => { Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: v }); } });
+    }
+  }
+  function applyMore(doc) {
+    const m = (DATA.lazy || {}).more || {};
+    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})]) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: doc[k] });
+      normalize(k);
+    }
+  }
   // an issue is its code (all fields from the table) or {code, the fields that differ}
   const expandIssue = (i, types) => (typeof i === "string" ? Object.assign({ code: i }, (types || TYPES)[i]) : Object.assign({}, (types || TYPES)[i && i.code], i));
   // rows grouped by site, without the fields equal to the file's defaults (aeo/site.py pack_rows)
@@ -478,13 +558,19 @@
     if (L.state === "idle") {
       L.state = "loading";
       fetch(L.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((doc) => {
+        // v21 review: a file of another build (a deploy between the two downloads) is never mixed in
+        if (doc && doc.generated && DATA.generated && doc.generated !== DATA.generated) {
+          throw new Error(`${L.file} is from another build (${doc.generated}, this page ${DATA.generated}): reload the page`);
+        }
+        if (name === "more") { applyMore(doc); L.state = "ready"; return; }
         const types = Object.assign({}, TYPES, doc.issue_types || {});
         const rows = unpack(doc);
         if (name === "pages") { rows.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i, types)); }); DATA.pages = rows; }
         else DATA.index_pages = rows;
         L.state = "ready";
       }).catch((e) => { L.state = "error"; L.err = e.message; }).then(() => {
-        render(true);
+        // a view drawn whole from the first-paint slice stays as it is (open rows, focus): only the menu counts change
+        if (name === "more" && !MORE_TOUCHED) paintNav(); else render(true);
         const fn = L.then;
         L.then = null;
         if (fn) fn();
@@ -584,12 +670,30 @@
 
   /* ---------------- remote control ---------------- */
   const remote = { checked: false, available: false, write: false, user: null, reason: "checking" };
-  const sent = new Map();   // decisions sent from this browser that data.json does not show yet
-  try {
-    const raw = JSON.parse(localStorage.getItem("aeo-sent") || "[]");
-    for (const d of raw) if (d && d.key && Date.now() - (d.ts || 0) < 3 * 864e5) sent.set(d.key, d);
-  } catch (e) { /* storage blocked */ }
-  function saveSent() { try { localStorage.setItem("aeo-sent", JSON.stringify([...sent.values()])); } catch (e) { /* ignore */ } }
+  const sent = new Map(); // rebuilt from the authenticated operation ledger, never from browser storage
+  let ledger = [], ledgerError = "";
+  async function refreshOperations() {
+    if (!remote.write) return;
+    try {
+      const result = await api("/api/operations");
+      ledger = result.operations || [];
+      ledgerError = "";
+      const applied = new Set((DATA?.decisions?.applied || []).map(x => x.id));
+      sent.clear();
+      for (const x of ledger.slice().reverse()) if (x.recorded && !applied.has("d-"+x.id.slice(0,32)))
+        sent.set(x.command+"|"+x.target,{kind:x.command,target:x.target,decision:x.decision,at:x.created});
+    } catch (e) { ledgerError = e.message; }
+  }
+  function operations() {
+    const rows = ledger.filter(o=>!state.site || !o.site || o.site===state.site);
+    return h("section",{class:"card os-box"},h("div",{class:"os-row"},h("h2",null,"Operation history"),
+      remote.write?h("button",{class:"btn small",onclick:async()=>{await refreshOperations();render();}},"Refresh"):null),
+      h("p",{class:"note"},!remote.write?remoteLine():ledgerError || "Workflow status only. Live verification is reported separately."),
+      rows.map(o=>h("div",{class:"os-row"},h("span",null,o.command," ",o.target||o.site||"portfolio"," · ",rel(o.created)),
+        badge(o.state==="expired"?"outcome unknown":o.state,["failed","unknown","expired"].includes(o.state)?"bad":"info"),
+        o.receipts?h("span",{class:"note"},Object.entries(o.receipts).map(([k,v])=>v+" "+k).join(" · ")):null,
+        o.run_id?link("https://github.com/"+repo()+"/actions/runs/"+o.run_id,"Run "+o.run_id):null)));
+  }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function api(path, opts) {
     opts = opts || {};
@@ -599,7 +703,7 @@
       const r = await fetch(path, {
         method: opts.method || "GET", credentials: "same-origin", cache: "no-store", signal: ctrl.signal,
         headers: Object.assign({ accept: "application/json" }, opts.body ? { "content-type": "application/json" } : {}),
-        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        body: opts.body ? JSON.stringify({...opts.body,revision:DATA?.revision}) : undefined,
       });
       const ct = r.headers.get("content-type") || "";
       const j = ct.includes("application/json") ? await r.json().catch(() => null) : null;
@@ -622,6 +726,7 @@
       }
     }
     remote.checked = true;
+    if (DATA) await refreshOperations();
     paintRemote();
     if (DATA) render(true);
   }
@@ -676,7 +781,7 @@
     const url = actionsUrl();
     openPanel(o.title, h("div", { class: "panel-body" },
       o.what ? h("p", null, o.what) : null,
-      h("p", { class: "note" }, remoteLine()),
+      h("p", { class: "note" }, viaGitHub() ? "You start this one yourself as a workflow run on GitHub: nothing has been sent, and no issue is opened. The steps:" : remoteLine()),
       h("h3", null, "From GitHub (works in the GitHub mobile app)"),
       h("ol", { class: "plain-steps" },
         h("li", null, "Open ", url ? link(url, "Actions → AEO autopilot") : "Actions → AEO autopilot", " and choose ", h("strong", null, "Run workflow"), "."),
@@ -700,16 +805,15 @@
     }
     if (!remote.write) return commandPanel({ title: d.title, what: d.what, command: "decide", args, local: `python -m aeo decide ${args}` });
     confirmPanel({
-      title: d.title, what: d.what, cta: d.cta || cap(d.decision), danger: d.danger,
+      title: d.title, what: d.what, note: d.fixed ? false : undefined, cta: d.cta || cap(d.decision), danger: d.danger,
       send: async (note, prog) => {
         const step = prog.add("Recording the decision in the repository…");
-        const j = await api("/api/decide", { method: "POST", body: { kind: d.kind, target: d.target, decision: d.decision, note } });
+        const j = await api("/api/decide", { method: "POST", body: { kind: d.kind, target: d.target, decision: d.decision, note: d.fixed || note } });
         step.ok("Decision recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
-        sent.set(d.kind + "|" + d.target, { key: d.kind + "|" + d.target, kind: d.kind, target: d.target, decision: d.decision, at: new Date().toISOString(), by: remote.user, ts: Date.now() });
-        saveSent();
+        await refreshOperations();
         render(true);
         if (j.run && j.run.error) { prog.add("").fail(`The control run did not start (${j.run.error}). The decision applies on the next scheduled run.`); return; }
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       },
     });
   }
@@ -719,37 +823,37 @@
   }
   function runNow(r) {
     const site = state.site;
-    if (viaGitHub()) return runOnGitHub();
+    if (viaGitHub() && !["safe","recovery","execute","revert-content"].includes(r.command)) return runOnGitHub();
     const what = `${r.desc}, for ${site ? siteName(site) : "every site"}. It runs as a GitHub Actions run of the autopilot workflow.`;
-    if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, local: `python -m aeo ${r.local || r.command}` + (site ? ` --site ${site}` : "") });
+    if (!remote.write) return commandPanel({ title: `Run: ${r.label}`, what, command: r.command, site, args:r.record, local: `python -m aeo ${r.local || r.command}${r.record?" "+r.record:""}` + (site ? ` --site ${site}` : "") });
     confirmPanel({
       title: `Run: ${r.label}`, what, cta: "Start run", note: false,
       send: async (note, prog) => {
         const step = prog.add("Asking GitHub to start the run…");
-        await api("/api/run", { method: "POST", body: { command: r.command, site } });
+        const j = await api("/api/run", { method: "POST", body: { command: r.command, site, record:r.record } });
         step.ok("Run requested");
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       },
     });
   }
-  async function watchRuns(prog) {
-    const since = Date.now() - 2 * 60 * 1000;
-    const step = prog.add("Waiting for GitHub to pick up the run…");
-    for (let i = 0; i < 48; i++) {
-      await sleep(i === 0 ? 4000 : 8000);
-      let j;
-      try { j = await api("/api/runs", { timeout: 10000 }); } catch (e) { step.update("Could not read the run list: " + e.message); continue; }
-      const runs = (Array.isArray(j) ? j : j.runs || []).filter((r) => Date.parse(r.started) >= since).sort((a, b) => Date.parse(b.started) - Date.parse(a.started));
-      const run = runs[0];
-      if (!run) continue;
-      const lk = link(run.url, "open the run");
-      if (run.status !== "completed") { step.update([`Run ${String(run.status || "queued").replace(/_/g, " ")}, started ${rel(run.started)} · `, lk]); continue; }
-      runsCache = null;
-      if (run.conclusion === "success") { step.ok(["Run finished: success · ", lk, ". The dashboard shows the result after its next build."]); announce("Run finished: success"); }
-      else { step.fail([`Run finished: ${run.conclusion || "unknown"} · `, lk]); announce("Run finished: " + (run.conclusion || "unknown")); }
-      return;
+  async function watchRuns(prog, op) {
+    if (!op?.id) { prog.add("").update("No operation ID returned. Check operation history."); return; }
+    const step = prog.add("Request "+op.id.slice(0,10)+" · "+op.state);
+    for(let i=0;i<48;i++){
+      await sleep(i ? 8000 : 3000);
+      if (panel.hidden) return;
+      try {
+        const run=(await api("/api/operations?id="+op.id)).operations?.[0];
+        if (!run || run.id!==op.id) continue;
+        const message=[run.state+" · ",run.run_id?link("https://github.com/"+repo()+"/actions/runs/"+run.run_id,"Workflow "+run.run_id):"No run ID"];
+        if (run.state==="finished") {
+          step.ok([...message,". Check the next build for verified effects."]);runsCache=null;
+        } else if (["failed","unknown","expired","cancelled"].includes(run.state)) step.fail(message);
+        else {step.update(message);continue;}
+        await refreshOperations();render(true);return;
+      } catch (e) { step.update("Status unavailable · "+e.message); }
     }
-    step.update(["Still running after 6 minutes. ", link(actionsUrl(), "Follow it on GitHub"), "."]);
+    step.update("Still unresolved. Check operation history.");
   }
   function pendingMap() {
     const m = new Map();
@@ -891,11 +995,10 @@
         const step = prog.add("Recording the approval in the repository…");
         const j = await api("/api/decide", { method: "POST", body: { kind: "refresh", target: r.id, decision: "approve", note: text } });
         step.ok("Approval recorded" + (j.decision && j.decision.id ? ` (${j.decision.id})` : ""));
-        sent.set("refresh|" + r.id, { key: "refresh|" + r.id, kind: "refresh", target: r.id, decision: "approve", at: new Date().toISOString(), by: remote.user, ts: Date.now() });
-        saveSent();
+        await refreshOperations();
         render(true);
         if (j.run && j.run.error) { prog.add("").fail(`The control run did not start (${j.run.error}). The approval applies on the next scheduled run.`); return; }
-        await watchRuns(prog);
+        await watchRuns(prog,j.operation);
       } catch (e) { prog.add("").fail("Failed: " + e.message); go.disabled = false; }
     });
     const gw = growthText(r.growth_warning);
@@ -941,20 +1044,25 @@
   const priorityRank = (a) => { const m = String(a.priority || "").match(/^p?(\d)/i); return m ? +m[1] : 9; };
   // priority fields (docs contract A, aeo/priority.py): priority P1-P4, value (est., in unit; null = unvalued),
   // basis, confidence and executor (auto = the engine does it, owner = you, info = watched only, never in Do next)
-  // priority.sort_key exactly: priority, then unit (clicks before AI sessions before page counts), then value x
-  // confidence weight (unvalued -1, after every valued row of its priority), then the date added, then the id. A row
+  // priority.sort_key exactly: critical rows, priority, then unit (clicks before AI sessions before page counts), then
+  // value x confidence x risk weight (unvalued -1, after every valued row of its priority), then the cheaper measured
+  // handler, the date added and the id; used only between rows without the backend's rank. A row
   // without a P1-P4 priority sorts after every prioritised one, by its legacy impact.
   const UNIT_RANK = { "clicks/28d": 0, "ai_sessions/28d": 1, pages: 2 };
   const CONF_WEIGHT = { high: 1, medium: 0.6, low: 0.35 };
+  const RISK_WEIGHT = { low: 1, medium: 0.7, high: 0.35 };
   function sortKey(a) {
     const p = String(a.priority || "");
     if (!/^P[1-4]$/.test(p)) return [9, 9, -(Number(a.impact) || 0), String(a.added || ""), Number(a.id) || 0];
     const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
-    const w = isNum(a.value) ? a.value * cw : -1;
+    const rw = Object.prototype.hasOwnProperty.call(RISK_WEIGHT, a.risk || "") ? RISK_WEIGHT[a.risk] : 0.7;
+    const w = isNum(a.value) ? a.value * cw * rw : -1;
     const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
-    return [+p[1], unit, -w, String(a.added || ""), Number(a.id) || 0];
+    return [a.critical ? 0 : 1, +p[1], a.index_evidence ? 0 : 1, unit, String(a.unit || ""), isNum(a.value) ? 0 : 1, -w,
+      isNum(a.cost_seconds) && a.cost_seconds > 0 ? a.cost_seconds : Infinity, String(a.added || ""), Number(a.id) || 0];
   }
   function actionOrder(a, b) {
+    if (Number.isInteger(a.rank) && Number.isInteger(b.rank)) return a.rank - b.rank;
     const x = sortKey(a), y = sortKey(b);
     for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;
     return 0;
@@ -1818,10 +1926,12 @@
       d.url ? h("a", { href: d.url, target: "_blank", rel: "noopener" }, `issue #${d.issue}`) : `issue #${d.issue}`, ".");
   }
   // Tier A: content edits that add no new facts, published without the fact check (aeo/modules/tier_a.py)
+  // what one Tier A edit did, in words (Content refreshes, and Website → Changes in growth.js)
+  const editText = (x) => (x.type === "summary_added" ? `Summary added: “${x.after}”`
+    : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`);
   function tierAView() {
     const rows = DATA.content_edits || [];
-    const what = (e) => (e.edits || []).map((x) => x.type === "summary_added" ? `Summary added: “${x.after}”`
-      : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`).join(" · ");
+    const what = (e) => (e.edits || []).map(editText).join(" · ");
     return block({ title: "No-new-fact edits (Tier A)", sub: "Published without your fact check: unverifiable first-person money claims removed, answer-first summaries built only from the page's own text. Each has a backup; the undo command restores it while the post is unchanged since." },
       rows.length ? h("div", { class: "refresh-list" }, rows.map((e) => h("div", { class: "card refresh-item" },
         h("div", { class: "top" }, badge(e.fix === "content_revert" ? "undo" : (e.undone ? "undone" : e.result || "?"),
@@ -3375,14 +3485,14 @@
   }
   function labStrip(one) {
     const domains = labDomains(one);
-    const patterns = bloatRows(domains);
+    const patterns = domains.flatMap(d=>DATA.bloat?.[d]?.patterns||[]);
     const safeRules = patterns.filter((p) => p.candidate);
     const safeUrls = safeRules.reduce((s, p) => s + (p.count || 0), 0);
     const totalBloat = domains.reduce((s, d) => s + (((DATA.bloat || {})[d] || {}).total_issues || 0), 0);
-    const hubs = hubRows(domains);
+    const hubs = domains.flatMap(d=>DATA.links_hubs?.[d]||[]);
     const topHub = hubs.slice().sort((a, b) => (b.pagerank || 0) - (a.pagerank || 0))[0];
     const proofs = vaultRows(domains);
-    const exposed = exposedRows(domains);
+    const exposed = {length:domains.reduce((n,d)=>n+(DATA.quality?.[d]?.exposed?.length||0),0)};
     const aut = autonomyFor(one);
     const autoPct = aut.total ? Math.round(((aut.engine + aut.watched + aut.grouped) / aut.total) * 100) : 0;
     return h("section", { class: "card section lab-card", "aria-labelledby": "lab-h" },
@@ -3757,23 +3867,16 @@
   }
 
   /* ---------------- navigation and routing ---------------- */
-  const NAV = [
-    { items: [["today", "Today", "home"]] },
-    { label: "Optimization Lab", items: [["outcomes", "Engine outcomes", "pulse"], ["bloat", "Bloat & PageRank Hubs", "merge"], ["vault", "Evidence Vault", "vault"]] },
-    { label: "Decisions", items: [["decisions", "Inbox", "inbox"], ["refresh", "Content refreshes", "edit"]] },
-    { label: "Growth plan", items: [["plan", "90-day plan", "trend"], ["intel", "Growth intelligence", "pulse"], ["actions", "Actions", "check"]] },
-    { label: "Search & indexation", items: [["google", "Google updates", "globe"], ["indexation", "Indexation", "layers"], ["opportunities", "Search opportunities", "search"]] },
-    { label: "AI visibility", items: [["ai", "AI visibility", "spark"], ["answers", "AI answers", "doc"], ["citations", "Citation targets", "link"], ["brand", "Brand & competitors", "users"], ["crawlers", "Crawlers", "bot"]] },
-    { label: "Pages", items: [["pages", "Pages", "file"], ["quality", "Quality signals", "shield"]] },
-    { label: "Monetization", items: [["monetization", "Monetization", "coin"]] },
-    { label: "Autopilot", items: [["autopilot", "Runs & schedule", "clock"], ["reports", "Reports", "doc"]] },
-    { label: "Settings", items: [["settings", "Settings & connections", "gear"]] },
-  ];
+  const os = window.growthOS({h,sv,state,data:()=>DATA,api,remote,render,runNow,decide,pauseButton,actionButtons,num,
+    fmtDay,badge,siteName,siteRow,inbox,inboxList,failureBanner,pendingMap,link,available:v=>available(v),
+    operations,need,lazyNote,openPanel,closePanel,announce,deltaChip,editText});
+  const NAV = [{items:os.groups}];
   const TITLES = { today: "Today", outcomes: "Engine outcomes", bloat: "Bloat & PageRank Hubs", vault: "Evidence Vault", decisions: "Decisions", refresh: "Content refreshes", plan: "90-day plan", actions: "Actions", indexation: "Indexation",
     opportunities: "Search opportunities", answers: "AI answers", citations: "Citation targets", brand: "Brand & competitors", crawlers: "Crawlers", pages: "Pages",
     monetization: "Monetization", autopilot: "Runs & schedule", reports: "Reports", settings: "Settings & connections", site: "Site",
-    google: "Google updates", quality: "Quality signals", intel: "Growth intelligence", ai: "AI visibility" };
-  const VIEWS = { today: todayView, outcomes: outcomesView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
+    google: "Google updates", quality: "Quality signals", ...Object.fromEntries([["intel", "Growth intelligence"], ["ai", "AI visibility"]]) };
+  Object.assign(TITLES,Object.fromEntries(os.groups.map(([k,t])=>[k,t])),{website:"Website"});
+  const VIEWS = { ...os.views, today: todayView, outcomes: outcomesView, bloat: bloatView, vault: vaultView, decisions: decisionsView, refresh: () => (state.param ? refreshDetailView(state.param) : refreshListView()),
     site: () => siteView(state.param), plan: planView, actions: actionsView, indexation: indexationView, opportunities: opportunitiesView,
     answers: answersView, citations: citationsView, brand: brandView, crawlers: crawlersView, pages: pagesView, monetization: monetizationView,
     autopilot: autopilotView, reports: reportsView, settings: settingsView, google: googleView, quality: qualityView, intel: intelView, ai: aiView };
@@ -3796,16 +3899,13 @@
       })))));
   }
   function paintNav() {
-    const doms = labDomains(null);
-    const safe410 = bloatRows(doms).filter((p) => p.candidate).length;
-    const vaultN = vaultRows(doms).length;
-    const prepN = (DATA.prepared_items || []).filter((p) => doms.includes(p.site)).length;
-    const counts = { decisions: openDecisions(state.site), refresh: bySite(DATA.refreshes).filter(awaiting).length, bloat: safe410, vault: vaultN, outcomes: prepN };
+    const counts = {review: inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent).length};
+    const partial = MORE_TOUCHED && LAZY.more.state !== "ready";   // a count from part of the data is never shown
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
-      if ((view === state.view) || (state.view === "site" && view === "today")) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      const n = counts[view] || 0;
+      if (view === os.parent(state.view)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      const n = partial ? 0 : counts[view] || 0;
       count.hidden = !n;
       count.textContent = n ? String(n) : "";
       if (n) count.setAttribute("aria-label", `${n} waiting`);
@@ -3821,10 +3921,16 @@
       : view === "brand" && !Object.keys(DATA.comparison).length ? "Brand consistency" : TITLES[view];
     document.getElementById("view-title").textContent = title;
     document.title = `${title} · AEO Command Center`;
-    paintNav();
+    RENDERING = true;
+    MORE_TOUCHED = false;
     let content;
-    try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
-    fill(main, content);
+    try {
+      paintNav();
+      MORE_TOUCHED = false;
+      try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
+    } finally { RENDERING = false; }
+    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the first-paint slice
+    fill(main, content, os.contextual(view,TITLES));
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);
       if (el) { el.focus(); try { el.setSelectionRange(restore.pos, restore.pos); } catch (e) { /* ignore */ } }
@@ -3833,16 +3939,18 @@
   let firstRoute = true;
   function route() {
     const m = location.hash.match(/^#\/([a-z-]+)(?:\/([^?]*))?(?:\?(.*))?$/);
-    let view = m ? m[1] : "today";
+    let view = m ? m[1] : "command";
     view = ALIAS[view] || view;
     const param = m && m[2] ? decodeURIComponent(m[2]) : "";
     const query = new URLSearchParams(m && m[3] ? m[3] : "");
-    if (view === "site" && param && siteRow(param)) setSite(param);
+    state.tab=query.get("tab")||"overview";
+    if ((view === "site" || view === "website") && param && siteRow(param)) setSite(param);
     else if (query.get("site") !== null) setSite(siteRow(query.get("site")) ? query.get("site") : "");
     const section = view === "settings" ? param : "";
     state.view = VIEWS[view] ? (available(view) ? view : "ai") : "today";
     state.param = view === "settings" ? "" : param;
     if (!panel.hidden) closePanel();
+    LAZY.more.then = null;      // a click still waiting for more.json belonged to the view being left
     render();
     if (section) { const el = document.getElementById(section); if (el) el.scrollIntoView(); }
     else if (!firstRoute) window.scrollTo(0, 0);
@@ -3938,6 +4046,7 @@
   const siteSel = document.getElementById("site-filter");
   siteSel.addEventListener("change", () => {
     setSite(siteSel.value);
+    if(state.view==="website"){location.hash=state.site?"#/website/"+encodeURIComponent(state.site):"#/websites";return;}
     if (state.view === "site") { location.hash = state.site ? "#/site/" + encodeURIComponent(state.site) : "#/today"; return; }
     for (const st of Object.values(state)) if (st && typeof st === "object") for (const k of Object.keys(st)) if (/page$/.test(k)) st[k] = 0;
     render();
@@ -3965,20 +4074,20 @@
       return;
     }
     DATA = d;
-    for (const k of ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"]) DATA[k] = Array.isArray(DATA[k]) ? DATA[k] : [];
-    for (const k of ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"]) DATA[k] = DATA[k] && typeof DATA[k] === "object" ? DATA[k] : {};
-    TYPES = DATA.issue_types;
-    DATA.queue = DATA.queue.map((q) => expandIssue(q));
+    DATA.lazy = DATA.lazy && typeof DATA.lazy === "object" ? DATA.lazy : {};
+    const later = DATA.lazy.more && Array.isArray(DATA.lazy.more.keys) ? DATA.lazy.more.keys : [];
+    TYPES = DATA.issue_types && typeof DATA.issue_types === "object" ? DATA.issue_types : {};
+    for (const k of [...ARRAY_KEYS, ...OBJECT_KEYS]) if (!later.includes(k)) normalize(k);
+    const slices = DATA.lazy.more && DATA.lazy.more.slices && typeof DATA.lazy.more.slices === "object" ? DATA.lazy.more.slices : {};
+    for (const [k, spec] of Object.entries(slices)) DATA[k] = guard(DATA[k], spec, [k]);
+    if (later.length || Object.keys(slices).length) deferKeys(later); else LAZY.more.state = "ready";
     // an older build put the page audit and index verdicts in data.json itself
     if (DATA.pages.length || !DATA.lazy.pages) { LAZY.pages.state = "ready"; DATA.pages.forEach((p) => { p.issues = (p.issues || []).map((i) => expandIssue(i)); }); }
     if (DATA.index_pages.length || !DATA.lazy.index) LAZY.index.state = "ready";
     DATA.decisions = Object.assign({ pending: [], applied: [] }, DATA.decisions || {});
     DATA.control = Object.assign({ paused: [], fixes: {} }, DATA.control || {});
     DATA.setup = Object.assign({ items: [], wordpress: [], missing: [], problems: [] }, DATA.setup || {});
-    // a decision that data.json now shows (pending or applied) no longer needs the local "sent" marker
-    const seen = new Set([...(DATA.decisions.pending || []), ...(DATA.decisions.applied || [])].map((x) => x.kind + "|" + x.target));
-    for (const k of [...sent.keys()]) if (seen.has(k) && Date.parse((sent.get(k) || {}).at || 0) < Date.parse(DATA.generated || 0)) sent.delete(k);
-    saveSent();
+    if (remote.write && !ledger.length && !ledgerError) refreshOperations().then(()=>render(true));
     DATA.sites.forEach((s) => { s.answers7 = s.answers7 || {}; s.search = s.search || {}; siteSel.appendChild(h("option", { value: s.domain }, s.name)); });
     try { const saved = localStorage.getItem("aeo-site"); if (saved && siteRow(saved)) setSite(saved); } catch (e) { /* ignore */ }
     paintUpdated();
@@ -3987,7 +4096,9 @@
     paintRemote();   // the header label depends on the repository too, and the session check may have answered first
     fill(document.getElementById("sidebar-foot"), h("div", null, `Built ${fmtWhen(DATA.generated)}`),
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
+    BOOTED = true;
     route();
+    need("more");   // right after the first paint, so no view or button waits for it later
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

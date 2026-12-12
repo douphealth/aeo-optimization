@@ -37,6 +37,9 @@ def _write(p: Path, text: str) -> None:
 def _load(out: Path):
     """data.json, plus the lazy files unpacked the way the app does."""
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    more = json.loads((out / "more.json").read_text(encoding="utf-8"))     # v21 (C30.F): the keys loaded after the first paint
+    m = data["lazy"]["more"]                                                # and the first-paint slices' whole keys
+    data.update({k: more[k] for k in [*m["keys"], *m.get("slices", {})]})
     pages = site.unpack_rows(json.loads((out / "pages.json").read_text(encoding="utf-8")))
     index = site.unpack_rows(json.loads((out / "index.json").read_text(encoding="utf-8")))
     return data, pages, index
@@ -44,12 +47,14 @@ def _load(out: Path):
 
 def test_build_with_no_data_at_all(home, tmp_path):
     out = site.build(tmp_path / "dist", today=date(2026, 11, 30))
-    for name in ("index.html", "app.css", "app.js", "data.json", "pages.json", "index.json", "_headers", "robots.txt"):
+    for name in ("index.html", "app.css", "app.js", "data.json", "pages.json", "index.json", "more.json", "_headers", "robots.txt"):
         assert (out / name).exists(), name
     data, pages, index = _load(out)
     assert data["sites"] == [] and pages == [] and index == [] and data["portfolio"]["score"] is None
     assert "pages" not in data and "index_pages" not in data                # lazy files only
-    assert data["lazy"] == {"pages": {"file": "pages.json", "rows": 0}, "index": {"file": "index.json", "rows": 0}}
+    assert {k: v for k, v in data["lazy"].items() if k != "more"} == {"pages": {"file": "pages.json", "rows": 0},
+                                                                      "index": {"file": "index.json", "rows": 0}}
+    assert data["lazy"]["more"]["file"] == "more.json" and set(data["lazy"]["more"]["keys"]) <= set(site.DEFER)
     headers = (out / "_headers").read_text()
     assert "noindex" in headers
     assert "Content-Security-Policy:" in headers and "connect-src 'self'" in headers and "script-src 'self';" in headers
