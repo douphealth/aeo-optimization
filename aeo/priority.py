@@ -97,6 +97,22 @@ def weight(r: dict) -> float:
     return -1.0 if v is None else float(v) * CONF_WEIGHT.get(r.get("confidence") or "low", 0.35)
 
 
+def critical(r: dict) -> bool:
+    return bool(r.get("blocker") or r.get("source") in {
+        "index:site_suppression", "index:crawl_dropped", "triage:server_error",
+        "regression:noindex", "regression:canonical", "regression:robots"})
+
+
+def rank_value(r: dict) -> float:
+    """Compare like units only. Cost is observed executor seconds. No imputed prices."""
+    v = weight(r)
+    if v < 0:
+        return v
+    cost = r.get("cost_seconds")
+    discount = {"low": 1, "medium": .7, "high": .35}.get(r.get("risk"), .7)
+    return v * discount / (cost if isinstance(cost, (int, float)) and cost > 0 else 1)
+
+
 def sort_key(r: dict) -> tuple:
     """Priority, then unit (clicks before AI sessions before page counts), then weighted value, then the date added.
     A row apply() has not reached yet sorts after every prioritised one, by its legacy impact."""
@@ -104,7 +120,11 @@ def sort_key(r: dict) -> tuple:
     if not re.fullmatch(r"P[1-4]", p):
         return (9, 9, -float(r.get("impact") or 0), str(r.get("added", "")), r.get("id", 0))
     # v18 (C27.G): on an indexation-first site, rows on pages with search history or inlinks lead their priority
-    return (int(p[1]), 0 if r.get("index_evidence") else 1, UNIT_RANK.get(r.get("unit"), 3), -weight(r),
+    cost = r.get("cost_seconds")
+    known = isinstance(cost, (int, float)) and cost > 0
+    return (0 if critical(r) else 1, int(p[1]), 0 if r.get("index_evidence") else 1,
+            UNIT_RANK.get(r.get("unit"), 3), str(r.get("unit") or ""), r.get("value") is None,
+            0 if known else 1, -rank_value(r),
             str(r.get("added", "")), r.get("id", 0))
 
 
@@ -576,6 +596,10 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        if blocker:
+            r["blocker"] = True
+        else:
+            r.pop("blocker", None)
         if sx.index_first and (n := index_evidence(r, sx)):
             r["index_evidence"] = n
         else:

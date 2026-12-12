@@ -540,6 +540,14 @@ def main(argv: list[str] | None = None) -> int:
         # one Coord per run: submits, inspections and edits check the sibling engines' claims and record their own
         coord.current(today=day, log=ctx.log, repo=getattr(cfg, "repository", "") or coord.THIS_REPO)
 
+    if cmd == "recovery":
+        from . import growth
+        if args.control_failed:
+            return 1
+        for site in sites:
+            if site.domain not in paused:
+                print(site.domain, growth.investigate(site, day))
+        return 0
     if cmd == "pitch-seo":
         if args.site_out != "dist" and len(sites) != 1:
             ap.error("pitch-seo --site-out needs exactly one --site (without it, each site gets its own file)")

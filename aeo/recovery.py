@@ -155,7 +155,7 @@ CURRENT_SOURCES = ("live", "crawl")   # a status the engine fetched itself; Bing
 
 
 def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[str] | None = None,
-          commercial_why: str = "") -> dict | None:
+          commercial_why: str = "", *, persist: bool = True) -> dict | None:
     """The cohort for one site, or None when the triage inventory is missing (nothing to diagnose)."""
     triage = _csv(store.data("triage", f"{site.domain}.csv"))
     if triage is None:
@@ -238,7 +238,8 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
                           f"0.1 x impressions + {LINK_WEIGHT:g} x inbound links + {AFFILIATE_WEIGHT:g} x affiliate clicks "
                           f"+ {COMMERCIAL_WEIGHT:g} if ACE marks it commercial"),
            "counts": counts, "rows": rows[:MAX_ROWS]}
-    store.write_json(store.data("recovery", f"{site.domain}.json"), doc)
+    if persist:
+        store.write_json(store.data("recovery", f"{site.domain}.json"), doc)
     return doc
 
 

@@ -26,7 +26,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SPEC_FILE = HERE / "dashboard" / "first-paint.json"
-FIRST_PAINT_KEYS = ("actions", "prepared_items", "outcomes", "intel", "refreshes", "sites", "weekly", "connections", "google")
+FIRST_PAINT_KEYS = ("quality", "bloat", "links_hubs", "actions", "prepared_items", "outcomes", "intel", "refreshes", "sites", "weekly", "connections", "google")
 SEP = "\u0001"
 KEYS_MARK = "#keys"          # the probe saw the object's keys listed (Object.keys / entries / for-in)
 JS_PROPS = {"length", "constructor", "filter", "map", "find", "findIndex", "some", "every", "reduce", "slice", "forEach",

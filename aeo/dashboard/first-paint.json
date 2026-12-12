@@ -33,7 +33,10 @@
    "site": 1,
    "status": 1,
    "unit": 1,
-   "value": 1
+   "value": 1,
+   "rank": 1,
+   "index_evidence": 1,
+   "critical": 1
   },
   "[]by": "status",
   "[]when": {
@@ -75,7 +78,10 @@
     "site": 1,
     "status": 1,
     "unit": 1,
-    "value": 1
+    "value": 1,
+    "rank": 1,
+    "index_evidence": 1,
+    "critical": 1
    }
   }
  },
@@ -348,7 +354,8 @@
      "end": 1,
      "prior": 1
     }
-   }
+   },
+   "metrics": 1
   }
  },
  "weekly": {
@@ -358,6 +365,33 @@
     "name": 1,
     "published": 1,
     "site": 1
+   }
+  }
+ },
+ "quality": {
+  "*": {
+   "exposed": {
+    "[]": {}
+   }
+  }
+ },
+ "bloat": {
+  "*": {
+   "patterns": {
+    "[]": {
+     "candidate": 1,
+     "count": 1
+    }
+   },
+   "total_issues": 1
+  }
+ },
+ "links_hubs": {
+  "*": {
+   "[]": {
+    "pagerank": 1,
+    "url": 1,
+    "inlinks": 1
    }
   }
  }

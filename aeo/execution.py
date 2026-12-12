@@ -342,6 +342,30 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
     return out
 
 
+def mission(r: dict, site=None) -> dict:
+    """C31. A proposal/verification projection, never a capability to write."""
+    import hashlib
+    import json
+    from .priority import critical, row_urls
+    urls = row_urls(r, site)[0] if site else list(r.get("urls") or [])
+    change = r.get("action") or ""
+    key = [r.get("site"), r.get("id"), urls, change, r.get("handler"), r.get("evidence")]
+    op = hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:32]
+    return {"version": 1, "operation_id": op, "action_id": r.get("id"), "site": r.get("site"),
+            "url": urls[0] if len(urls) == 1 else None, "urls": urls, "diagnosis": r.get("source"),
+            "evidence": r.get("evidence") or r.get("basis"), "freshness": r.get("last_seen"),
+            "expected_benefit": None if critical(r) else r.get("value"),
+            "at_risk": r.get("value") if critical(r) else None, "unit": r.get("unit"),
+            "confidence": r.get("confidence"), "cost_seconds": r.get("cost_seconds"), "risk": r.get("risk"),
+            "priority": r.get("priority"), "critical": critical(r), "index_evidence": r.get("index_evidence"),
+            "executor": r.get("executor"), "handler": r.get("handler"), "execution": r.get("execution"),
+            "dependencies": r.get("depends_on") or [], "hold": r.get("held"), "change": change,
+            "state": "blocked" if r.get("held") or r.get("depends_on") else r.get("state", "unknown"),
+            "validation": r.get("validation"), "verification": r.get("verification"),
+            "window": {"before_days": 28, "after_days": 28}, "rollback": r.get("rollback"),
+            "next_attempt": r.get("next_attempt")}
+
+
 def apply_row(r: dict, fields: dict) -> None:
     """Write classify's fields on the row; empty optional fields are dropped (old readers see no change)."""
     for k in ("execution", "handler", "risk", "state", "validation", "rollback"):

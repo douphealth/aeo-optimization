@@ -47,7 +47,7 @@ DATA_FILES = ("data.json", "pages.json", "index.json", "more.json")
 # v21 (C30.F): keys no first view reads (today, the menu counts; measured with the dashboard harness) go to more.json,
 # which the app fetches right after the first paint; a view that reads one before it arrives shows "Loading more.json"
 # and is drawn again when it is in. Every view keeps every key.
-DEFER = ("queue", "impact_rows", "plans", "plan_top", "monetize_items", "monetize", "opportunities", "gsc_items", "gsc",
+DEFER = ("missions", "queue", "impact_rows", "plans", "plan_top", "monetize_items", "monetize", "opportunities", "gsc_items", "gsc",
          "reports", "runlog", "content_edits", "indexation", "bing", "impact", "triage")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
 ISSUE_FIELDS = ("category", "points", "message", "fix", "owner", "auto")
@@ -2105,7 +2105,8 @@ def collect(today: date | None = None) -> dict:
     plan_pf = _json(store.data("plan", "portfolio.json"), None)    # read once: plan_top, plan_revenue_top and intel
     plan_pf = plan_pf if isinstance(plan_pf, dict) else None
     revenue_top = [r for r in (plan_pf or {}).get("revenue_top") or [] if isinstance(r, dict)][:30]
-    return {
+    from . import growth
+    return growth.project({
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "today": str(today), "repository": repo, "owner": owner, "timezone": tz,
         "engines": engines, "last_run": _json(store.data("last-run.json"), None),
@@ -2146,7 +2147,7 @@ def collect(today: date | None = None) -> dict:
         "outcomes": _outcomes(sites, actions, today),
         "helper_status": _helper_status(sites),
         "prepared_items": _prepared_items(sites),
-    }
+    }, cfg)
 
 
 def _action_row(a: dict) -> dict:
@@ -2230,6 +2231,14 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                 (out / name).unlink(missing_ok=True)      # never left public from an earlier build
         else:
             (out / name).write_text(dump(doc), encoding="utf-8")
+    from . import growth
+    cfg = _config()[5]
+    if cfg:
+        folder = out / PRIVATE_DIR
+        folder.mkdir(exist_ok=True)
+        for site in cfg.sites:
+            doc = growth.detail(site, date.fromisoformat(payload["today"]))
+            (folder / f"growth-{site.domain}.json").write_text(dump({"generated": payload["generated"], **doc}), encoding="utf-8")
     if private:
         (out / "data.json").write_text(dump(public_summary(payload)), encoding="utf-8")
     (out / "_headers").write_text(HEADERS, encoding="utf-8")
