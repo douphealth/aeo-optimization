@@ -675,6 +675,7 @@
       h("p",{class:"note"},!remote.write?remoteLine():ledgerError || "Workflow status only. Live verification is reported separately."),
       rows.map(o=>h("div",{class:"os-row"},h("span",null,o.command," ",o.target||o.site||"portfolio"," · ",rel(o.created)),
         badge(o.state,["failed","unknown"].includes(o.state)?"bad":"info"),
+        o.receipts?h("span",{class:"note"},Object.entries(o.receipts).map(([k,v])=>v+" "+k).join(" · ")):null,
         o.run_id?link("https://github.com/"+repo()+"/actions/runs/"+o.run_id,"Run "+o.run_id):null)));
   }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

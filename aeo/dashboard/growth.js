@@ -49,7 +49,11 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
     const one=ss.length===1 ? ss[0] : null, p=data().portfolio;
     const stat=(label,value,extra)=>h("div",null,h("span",null,label),h("strong",null,value),note(extra));
     const traffic=(key,label)=>{
-      const x=(one?one.search?.[key]:p[key])||{}, v=key==="ai"?x.sessions:x.clicks;
+      const windows=ss.map(s=>s.search?.[key]).filter(x=>x!=null);
+      const field=key==="ai"?"sessions":"clicks";
+      const aligned = new Set(windows.map(w=>w.end)).size===1;
+      const x=(one?one.search?.[key]:p[key])||{}, v=aligned?sum(windows,w=>w[field]):null;
+      if (!aligned && windows.length) return stat(label,"—","Different source dates");
       return stat(label,num(v),[v!=null && x.prior!=null ? deltaChip(v,x.prior):null,
         x.end ? " to "+fmtDay(x.end)+(x.sites && x.sites<ss.length?" · "+x.sites+" sites":"") : "No window"]);
     };
@@ -131,13 +135,14 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
             h("strong",null,r.mission.change),note(r.proposal?.why||r.proposal?.basis),note("Google clicks (16 months) ",num(r.value.gsc_clicks_16m)," · Bing ",num(r.value.bing_clicks)," · inbound links ",num(r.value.inbound_links)),
             note("ACE commercial status · ",r.value.commercial==null?"unknown":r.value.commercial?"protected":"not marked"," · Content owner · ",r.owner||"unconfirmed"),
             note("HTTP before → after · ",num(r.mission.verification?.before)," → ",num(r.mission.verification?.http)," · next check due ",r.mission.next_attempt),
-            note("URL Inspection · ",r.diagnosis.inspected||"unavailable"," · ",r.diagnosis.verdict||"no verdict"),link(r.url,"View page"))));
+            note("URL Inspection · ",r.diagnosis.inspected||"unavailable"," · ",r.diagnosis.verdict||"no verdict"," · eligible from ",r.inspection_due||"not scheduled"," (subject to quota and sibling claims)"),link(r.url,"View page"))));
       })];
   }
   function missions() {
     if (!need("more")) return lazyNote("more");
     rows(state.site);
     const items=(data().missions||[]).filter(m=>!state.site||m.site===state.site);
+
     return box("Growth missions",run("execute","Prepare evidence","Run the registered research and validation handlers"),
       note("Blockers first, then backend priority and index evidence. Unknown costs and different units stay separate."),
       items.length?paged("missions"+state.site,items,m=>detail([badge(m.priority||"Review","info")," ",siteName(m.site)," · ",m.change],
@@ -166,7 +171,10 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       note("Organic key events · ",num(m.events)," · ",m.period?.end||"no period"," · Bing AI citations · ",num(m.citations)," · ",m.citation_period?.end||"no period"),
       note("Interventions measured · ",num(o.measured?.measured)," · awaiting window · ",num(o.measured?.measuring)),
       Object.entries(o.failures||{}).map(([k,v])=>note(k," · failed ",num(v?.failed)," · rolled back ",num(v?.rolled_back)))),
-      privateData(s,doc=>box("Matched comparisons",null,note("28 days before and after. Separate from observed changes. Unknown sibling edits prevent attribution."),
+      privateData(s,doc=>box("Matched comparisons",null,
+        detail("Observed index transitions · 28 days",note(num(doc.movement?.gains)," gains · ",num(doc.movement?.losses)," losses · ",num(doc.movement?.compared)," comparable URLs"),
+        (doc.movement?.changes||[]).map(x=>note(x.url," · ",x.before," → ",x.after," · ",x.inspected))),
+        note("28 days before and after. Separate from observed changes. Unknown sibling edits prevent attribution."),
         doc.works?Object.entries(doc.works).map(([kind,w])=>detail(kind+" · "+w.verdict,note(w.why),["clicks","bing_clicks","ai_referrals","ai_citations"].map(k=>{
           const x=w[k];
           return note(k," · ",x?.ci95_pct&&["helps","hurts","no effect"].includes(w.verdict)&&w.primary===k?

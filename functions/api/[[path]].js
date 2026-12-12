@@ -156,7 +156,10 @@ export async function onRequest({ request, env, params }) {
     if (route === "operations" && request.method === "GET") {
       const s = await session(request, env);
       if (!s.write) return json({error:s.reason},403);
-      return json({operations:await listOperations(env, gh, new URL(request.url).searchParams.get("id"))});
+      const operations = await listOperations(env, gh, new URL(request.url).searchParams.get("id"));
+      const manifest = await env.ASSETS.fetch(new Request(new URL("/private/operations.json", request.url)));
+      const receipts = manifest.ok ? (await manifest.json()).receipts || {} : {};
+      return json({operations:operations.map(o=>({...o,receipts:receipts[o.run_id] || null}))});
     }
     if (route === "runs" && request.method === "GET") {
       const user = await accessUser(request, env);

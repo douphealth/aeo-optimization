@@ -592,7 +592,9 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         ex, why = route_of(r, sx)
         # the execution model (v17, C26.A): what the engine does with the row first; `executor` derives from it
         d = sx.site.domain
-        fields = execution.classify(r, sx, ex, why, docs.setdefault(d, execution.results(d)), fixc.setdefault(d, {}))
+        if d not in docs:
+            docs[d] = execution.results(d)
+        fields = execution.classify(r, sx, ex, why, docs[d], fixc.setdefault(d, {}))
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
         r.update(f, executor=ex, priority=priority_of(f, ex, blocker))

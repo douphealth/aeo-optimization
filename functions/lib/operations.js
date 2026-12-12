@@ -66,6 +66,8 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
   if (!head.ok || (await head.json()).object?.sha !== revision)
     return json({error:"Main has changed. Refresh after the next build."}, 409);
   const resource = await hash([command, site, target]);
+  const activeRow = await sql(env,"SELECT * FROM operations WHERE resource=? AND state IN ('requested','queued','running','unknown')",resource).first();
+  if (activeRow) await reconcile(activeRow,env,gh);
   const claim = await sql(env, "INSERT OR IGNORE INTO operations(id,created,revision,command,site,target,decision,state,resource) VALUES(?,?,?,?,?,?,?,'requested',?)",
     id, new Date().toISOString(), revision, command, site, target, decision, resource).run();
   if (!claim.meta.changes) {

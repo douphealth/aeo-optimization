@@ -35,6 +35,7 @@ def project(payload, cfg):
     payload["portfolio_paused"] = store.path("control", "portfolio-pause.json").exists()
     payload["missions"] = [execution.mission(a, sites.get(a.get("site"))) for a in ordered
                            if priority.doable(a) or a.get("held") or a.get("depends_on")]
+    payload["missions"].sort(key=lambda m: m["state"] == "blocked")
     for m in payload["missions"]:
         if m["handler"]=="fix:internal_links" and not m["urls"]:
             links = store.read_json(store.data("links", m["site"]+".json"), {}) or {}
@@ -162,3 +163,34 @@ def movement(domain, day):
     return {"compared":compared, "changes":changes,
             "gains":sum(x["after"]=="indexed" for x in changes) if compared else None,
             "losses":sum(x["before"]=="indexed" for x in changes) if compared else None}
+
+def stamp(domain, rows):
+    """Persist actor and workflow at the save, never infer from a timestamp."""
+    for r in rows:
+        if r.get("result") not in {"live", "saved", "unverified", "failed", "reverted"}:
+            continue
+        r["intervention_id"] = fingerprint([domain, r.get("date"), r.get("url"), r.get("fix"),
+                                           r.get("post_id"), r.get("target"), r.get("backup")])[:32]
+        r["actor"] = "fixer"
+        if os.getenv("GITHUB_RUN_ID"):
+            r["workflow_run"] = os.environ["GITHUB_RUN_ID"]
+
+
+def receipts(domains):
+    """Only explicit run and intervention joins. Report mixed batches as separate counts."""
+    out = {}
+    for domain in domains:
+        fixes = store.read_json(store.data("fixes", domain+".json"), []) or []
+        impact = store.read_json(store.data("impact", domain+".json"), {}) or {}
+        measured = {m["intervention_id"] for m in (impact.get("changes") or []) if isinstance(m,dict)
+                    and m.get("intervention_id") and m.get("status") == "measured"} if isinstance(impact,dict) else set()
+        for r in fixes:
+            if not isinstance(r,dict) or not r.get("workflow_run") or not r.get("intervention_id"):
+                continue
+            batch = out.setdefault(str(r["workflow_run"]), {})
+            key = {"live":"verified", "saved":"saved", "unverified":"saved", "failed":"failed",
+                   "reverted":"rolled_back"}.get(r.get("result"),"unknown")
+            batch[key] = batch.get(key,0)+1
+            if r["intervention_id"] in measured:
+                batch["measured"] = batch.get("measured",0)+1
+    return dict(sorted(out.items(),reverse=True)[:100])

@@ -3389,6 +3389,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         lap("stored", t_stored)
         if stored["rechecked"]:
             ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
+        from ..growth import stamp
+        stamp(site.domain, log)
         history = unjournal(store.read_json(store.data("fixes", f"{site.domain}.json"), []) or [], tag)
         store.write_json(store.data("fixes", f"{site.domain}.json"),
                          history + [r for r in log if r["result"] not in ("planned", "deferred")] + info)

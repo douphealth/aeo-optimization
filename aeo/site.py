@@ -2241,6 +2241,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                     "sites": [s.domain for s in cfg.sites],
                     "drafts": {r["id"]: growth.fingerprint(r) for s in cfg.sites for r in refresh.load(s.domain) if r.get("id")},
                     "rollbacks": {r["id"]: r["site"] for r in payload.get("content_edits", []) if r.get("undo")}}
+        manifest["receipts"] = growth.receipts(manifest["sites"])
         (folder / "operations.json").write_text(dump(manifest), encoding="utf-8")
         for site in cfg.sites:
             doc = growth.detail(site, date.fromisoformat(payload["today"]))

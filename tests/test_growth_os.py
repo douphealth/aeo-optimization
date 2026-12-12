@@ -1,0 +1,103 @@
+"""Growth OS contracts. No network, credentials or live writes."""
+from datetime import date
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
+from aeo import control, execution, growth, journal, limits, priority, store
+from aeo.modules import impact
+from aeo.wp import WriteConflict
+from test_v21_recovery import D, S, site_files  # noqa: F401
+
+DAY = date(2026, 12, 12)
+
+
+@pytest.fixture
+def isolated(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+
+
+def test_api_cost_bands_and_index_precedence():
+    base = dict(priority="P2", value=10, unit="clicks/28d", confidence="medium", risk="low")
+    items = [{**base, "id":1}, {**base, "id":2, "index_evidence":1},
+             {**base, "id":3, "blocker":True, "value":None}, {**base, "id":4, "cost_seconds":2},
+             {**base, "id":5, "cost_seconds":1}, {**base, "id":6, "cost_seconds":2, "risk":"high"}]
+    assert [r["id"] for r in sorted(items,key=priority.sort_key)] == [3,2,5,4,6,1]
+    m = execution.mission({**items[2], "site":D, "action":"check", "depends_on":[2]})
+    assert m["state"]=="blocked" and m["expected_benefit"] is None
+    assert m["operation_id"] != execution.mission({**items[2],"site":D,"action":"changed"})["operation_id"]
+
+
+def test_cap_concurrent_ambiguous_sends_and_exclusions(isolated):
+    limits.apply("*",'{"limit":3,"exclude":["/hold/"]}',{})
+    def reserve(i):
+        try:
+            limits.reserve("save",D,"https://fit.example/u",False,req=str(i))
+            return True
+        except WriteConflict:
+            return False
+    with pytest.raises(WriteConflict):
+        limits.reserve("save",D,"https://fit.example/%68old/p",False)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        assert sum(pool.map(reserve,range(12)))==3
+    assert len(journal.unfinished(D))==3
+    limits.reserve("restore",D,"https://fit.example/hold/p",True,restore=True)
+    limits.path().write_text("{")
+    assert not reserve(13)
+
+
+def test_bounded_recovery_no_write_and_no_same_day_replay(site_files):
+    store.write_json(store.data("indexation",D+".json"), {"rate":.01})
+    seen=[]
+    def check(urls):
+        seen.extend(urls)
+        return {}
+    assert growth.investigate(S,DAY,limit=1,checker=check)=={"checked":1,"unknown":1}
+    growth.investigate(S,DAY,limit=1,checker=check)
+    assert len(set(seen))==len(seen)
+    doc=growth.cohort(S,DAY)
+    assert all(r["mission"]["url"]==r["url"] for r in doc["rows"])
+    assert not store.data("fixes").exists()
+    assert not store.data("recovery",D+".json").exists()
+    assert store.read_json(growth.checks_path(D))[seen[0]]["state"]=="unknown"
+
+
+def test_recovery_movement_requires_aligned_observations(monkeypatch):
+    rows={}
+    monkeypatch.setattr(impact,"inspection_log",lambda *a,**k:rows)
+    assert growth.movement(D,DAY)["gains"] is None
+    rows["u"]=[["2026-11-02","2026-11-06","crawled",""],["2026-12-01","2026-12-01","indexed",""]]
+    rows["v"]=[["2026-12-02","2026-12-02","indexed",""]]
+    x=growth.movement(D,DAY)
+    assert (x["compared"],x["gains"],x["losses"])==(1,1,0)
+
+
+def test_receipts_require_exact_ids(isolated,monkeypatch):
+    monkeypatch.setenv("GITHUB_RUN_ID","42")
+    rows=[{"date":str(DAY),"url":"https://fit.example/a","fix":"meta_trim","result":"live"}]
+    growth.stamp(D,rows)
+    store.write_json(store.data("fixes",D+".json"),rows+[{"result":"live"}])
+    assert growth.receipts([D])=={"42":{"verified":1}}
+    store.write_json(store.data("impact",D+".json"),{"changes":[{**rows[0],"status":"measured"}]})
+    assert growth.receipts([D])["42"]["measured"]==1
+
+
+def test_refresh_revision_drift_is_refused(isolated):
+    draft={"id":"r-a","status":"drafted","ops":[{"after":"first"}]}
+    path=store.data("refresh",D+".json")
+    store.write_json(path,{"items":[draft]})
+    fp=growth.fingerprint(draft)
+    assert control.matches_refresh("r-a",fp)
+    draft["ops"][0]["after"]="second"
+    store.write_json(path,{"items":[draft]})
+    assert not control.matches_refresh("r-a",fp)
+
+
+def test_portfolio_resume_preserves_owner_pauses(isolated):
+    from types import SimpleNamespace
+    cfg=SimpleNamespace(sites=[S,SimpleNamespace(domain="b.example")])
+    store.write_json(store.path("control","settings.json"),{"paused":[D],"fixes":{}})
+    for decision,expected in [("pause",[D,"b.example"]),("resume",[D])]:
+        control.record("portfolio","*",decision,cfg=cfg)
+        control.apply(SimpleNamespace(day=DAY),cfg)
+        assert sorted(control.settings()["paused"])==sorted(expected)
