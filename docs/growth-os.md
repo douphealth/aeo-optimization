@@ -35,6 +35,7 @@ The initial data reduction against the historical 1,543,167-byte pre-v21 referen
 - The production app exposed the historical menu and GitHub fallback. The isolated local app served production-derived data, refused mutations and denied protected details without Access.
 - Desktop at 1440 × 940 and 1366 × 840 and mobile at 390 × 844. Checked light and dark themes, menu navigation, portfolio sorting, GearUpToFit Overview, Recovery, Opportunities, Changes and Results, and the Access refusal. Mobile Results document width was 375 CSS pixels within the 390-pixel viewport.
 - Checked grouped Decisions, Growth Engine and Autopilot & Results. After the payload optimization, Enter expanded the first mission and Inspect mission opened its individual evidence, validation and rollback. All websites reset scope from GearUpToFit to nine sites.
+- In one warm automated run, the headings rendered after 171 ms for Websites, 449 ms cumulative for Decisions, 770 ms for Autopilot & Results, and 2,033 ms for the return to Command Center. This is navigation time only. It excludes human review.
 - The Chrome log included an asynchronous listener/channel warning on the Websites route. No failed navigation was observed. No full accessibility certification, approved mutation, authenticated production session or timed human review was performed.
 
 ### Measurement rules
