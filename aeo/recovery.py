@@ -237,7 +237,7 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
            "rank_basis": ("heuristic order, not an estimate: 10 x clicks (Google 16 months, Bing) + GA4 sessions + "
                           f"0.1 x impressions + {LINK_WEIGHT:g} x inbound links + {AFFILIATE_WEIGHT:g} x affiliate clicks "
                           f"+ {COMMERCIAL_WEIGHT:g} if ACE marks it commercial"),
-           "counts": counts, "rows": rows[:MAX_ROWS]}
+           "counts": counts, "rows": rows[:MAX_ROWS] if persist else rows}
     if persist:
         store.write_json(store.data("recovery", f"{site.domain}.json"), doc)
     return doc

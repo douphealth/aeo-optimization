@@ -239,7 +239,7 @@ def _fix_state(domain: str, kind: str, urls: list[str], cache: dict) -> str:
         return "rolled_back"
     if "failed" in res:
         return "failed"
-    if got and res <= {"live"}:
+    if got and len(got) == len(urls) and res <= {"live"}:
         return "verified"
     if res & {"saved", "unverified", "unconfirmed", "live"}:
         return "applied"

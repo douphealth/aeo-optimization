@@ -418,6 +418,9 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
                     from .modules import updates
                     hold, why = updates.evaluation_hold(ctx.day, site.domain)
                     stale = doctor.stale_for(site.domain, ("gsc",), ctx.day)
+                    fresh = ((store.read_json(store.data("connections.json"), {}) or {}).get("freshness") or {}).get(site.domain) or {}
+                    if (fresh.get("gsc") or {}).get("status") != "ok":
+                        return {"skipped": "Fresh GSC evidence required"}, None
                     if hold or stale:
                         return {"skipped": stale or why}, None
                     site.auto_fix = [k for k in ctx.cfg.fixes_for(site) if k in ("internal_links", "meta_trim")]
@@ -462,10 +465,14 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         return res, keys
 
-    if step in PARALLEL_STEPS and len(sites) > 1:
+    # No shared draft budget when AI is disabled. WordPress locks and daily caps still
+    # apply. Use two lanes for the heavier refresh step, retaining stable result order.
+    concurrent_refresh = (step == "refresh" and getattr(ctx.cfg, "ai_off", False)
+                          and getattr(ctx.drafter, "available", True) is False)
+    if (step in PARALLEL_STEPS or concurrent_refresh) and len(sites) > 1:
         # network-bound steps: a few sites at once (each keeps its own per-host concurrency); results in config order
         start = slowest_first(step, sites)
-        with ThreadPoolExecutor(max_workers=SITE_WORKERS) as pool:
+        with ThreadPoolExecutor(max_workers=2 if concurrent_refresh else SITE_WORKERS) as pool:
             by = {s.domain: r for s, r in zip(start, pool.map(one, start))}
         done = [by[s.domain] for s in sites]
     elif step == "refresh" and len(sites) > 1:

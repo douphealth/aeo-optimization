@@ -35,6 +35,13 @@ def project(payload, cfg):
     payload["portfolio_paused"] = store.path("control", "portfolio-pause.json").exists()
     payload["missions"] = [execution.mission(a, sites.get(a.get("site"))) for a in ordered
                            if priority.doable(a) or a.get("held") or a.get("depends_on")]
+    for m in payload["missions"]:
+        if m["handler"]=="fix:internal_links" and not m["urls"]:
+            links = store.read_json(store.data("links", m["site"]+".json"), {}) or {}
+            if isinstance(links, dict):
+                m["urls"] = [s["target"] for s in links.get("suggestions") or [] if isinstance(s,dict) and s.get("target")]
+                m["url"] = m["urls"][0] if len(m["urls"]) == 1 else None
+                m["operation_id"] = fingerprint([m["operation_id"],m["urls"]])[:32]
     for s in payload["sites"]:
         d = s["domain"]
         rev = (payload.get("intel", {}).get("revenue", {}).get("sites") or {}).get(d) or {}
@@ -61,15 +68,28 @@ def cohort(site, day):
     idx = store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}
     if not isinstance(idx, dict) or idx.get("rate") is None or idx["rate"] >= .5:
         return None
-    doc = store.read_json(store.data("recovery", f"{domain}.json"), {}) or {}
-    if not doc or doc.get("updated", "") < (idx.get("updated") or ""):
-        doc = recovery.build(site, day, idx, persist=False)
+    from . import ownership, coord
+    from .config import norm_url
+    from .searchdata import inspect_due_days
+    # Rebuild from current inspections, not the weekly, top-300 export.
+    co = coord.active()
+    protected, why = ownership.ace_commercial(domain, co) if co else (None, "no live claims at build time")
+    sibling, _ = ownership.recovering(domain, co, day) if co else (None, "")
+    doc = recovery.build(site, day, idx, protected, why, persist=False)
     if not doc:
         return None
     checks = store.read_json(checks_path(domain), {}) or {}
     for r in doc["rows"]:
         url, diag, p = r["url"], r["diagnosis"], r.get("proposal") or {}
         check = checks.get(url) or {}
+        r["owner"] = "Index Engine recovery claim" if sibling and norm_url(url) in sibling else check.get("owner")
+        r["inspection_due"] = None
+        if diag.get("in_sitemap") and diag.get("http_status") == 200:
+            try:
+                due = date.fromisoformat(diag["inspected"][:10]) + timedelta(days=inspect_due_days(url)+1)
+            except (TypeError, ValueError):
+                due = day
+            r["inspection_due"] = str(max(day, due))
         proposal = {"redirect_301": "Review 301 to " + str(p.get("to")),
                     "owner_check": "Confirm exclusion intent before changing robots, noindex or sitemap",
                     "recheck": "Recheck live HTTP before choosing a repair"}.get(p.get("kind"),
@@ -107,7 +127,7 @@ def investigate(site, day, limit=6, checker=None):
         old = checks.get(u) or {}
         code = answers.get(u)
         failures = 0 if code else old.get("failures", 0) + 1
-        checks[u] = {"day": str(day), "before": old.get("http", r["diagnosis"]["http_status"]),
+        checks[u] = {"day": str(day), "operation_id": r["mission"]["operation_id"], "owner": r.get("owner"), "before": old.get("http", r["diagnosis"]["http_status"]),
                      "http": code, "state": "unknown" if not code else "verified" if code == 200 else "blocked",
                      "scope": "HTTP only", "failures": failures,
                      "next": str(day + timedelta(days=min(14, 2 ** min(failures, 4)) if failures else 7))}
@@ -118,5 +138,27 @@ def detail(site, day):
     domain = site.domain
     raw = store.read_json(store.data("impact", f"{domain}.json"), {}) or {}
     raw = raw if isinstance(raw, dict) else {}
-    return {"recovery": cohort(site, day), "works": raw.get("works"),
+    return {"movement": movement(domain, day), "recovery": cohort(site, day), "works": raw.get("works"),
             "impact_date": raw.get("updated"), "policy": store.read_json(store.path("control/growth.json"), {})}
+
+def movement(domain, day):
+    """Count observed transitions, not differences between changing sitemap denominators."""
+    from .modules.impact import inspection_log
+    start = str(day - timedelta(days=27))
+    changes = []
+    compared = 0
+    for url, history in inspection_log(domain, write=False).items():
+        if not history or history[-1][1] < start or history[-1][1] > str(day):
+            continue
+        previous = [r for r in history if r[0] < start and r[1] >= str(day - timedelta(days=55))]
+        if not previous:
+            continue
+        before, after = previous[-1][2], history[-1][2]
+        if "other" in (before, after):
+            continue
+        compared += 1
+        if (before == "indexed") != (after == "indexed"):
+            changes.append({"url":url,"before":before,"after":after,"inspected":history[-1][1]})
+    return {"compared":compared, "changes":changes,
+            "gains":sum(x["after"]=="indexed" for x in changes) if compared else None,
+            "losses":sum(x["before"]=="indexed" for x in changes) if compared else None}

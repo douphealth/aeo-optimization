@@ -212,6 +212,7 @@ jobs:
         id: run
         timeout-minutes: 110
         env:
+          AEO_GROWTHPILOT_COORD: ${{ vars.AEO_GROWTHPILOT_COORD }}
           CMD: ${{ github.event_name == 'workflow_dispatch' && inputs.command || 'autopilot' }}
           SLOT: ${{ github.event_name == 'workflow_dispatch' && inputs.slot || 'auto' }}
           SITE: ${{ github.event_name == 'workflow_dispatch' && inputs.site || '' }}

@@ -516,7 +516,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     first = [u for u in dict.fromkeys(canary) if (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
              and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
     taken = {norm_url(u) for u in first}
-    todo = first + [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    # Reserve a bounded slice after canaries for verified recovery pages. Never bypass
+    # ownership, due dates or quota. Keep uninspected URLs first within each slice.
+    checks = store.read_json(store.data("recovery", f"{site.domain}-checks.json"), {}) or {}
+    pending = [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
+    follow = [u for u in pending if (checks.get(u) or {}).get("http") == 200][:min(12, limit//4)]
+    taken.update(norm_url(u) for u in follow)
+    todo = first + follow + [u for u in pending if norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
     todo = (todo + [u for u in leavers if norm_url(u) not in taken
