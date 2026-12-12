@@ -2211,10 +2211,10 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
     out.mkdir(parents=True, exist_ok=True)
     payload = collect(today)
     for name in ASSET_FILES:
-        if name == "app.js":
-            # Single-line literals only in the legacy bundle. Retain line numbers for diagnostics.
+        if name in ("app.js", "growth.js"):
+            # Single-line literals only (a test checks it), so whole-line comments and indentation go. Line numbers stay.
             js = (ASSETS / name).read_text(encoding="utf-8")
-            js = re.sub(r"(?m)^[ \t]*//[^\n]*", "", js)
+            js = re.sub(r"(?m)^[ \t]+", "", re.sub(r"(?m)^[ \t]*//[^\n]*", "", js))
             (out / name).write_bytes(js.encode("utf-8"))
         else:
             shutil.copyfile(ASSETS / name, out / name)

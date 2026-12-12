@@ -86,3 +86,15 @@ def test_a_workflow_panel_does_not_promise_an_issue(built, monkeypatch):
     monkeypatch.setenv("HARNESS_SESSION", "access-off")
     out = _render(built, NOW, "results", "click:Run safe batch")
     assert "Run workflow" in out["panel"] and "opens a new issue" not in out["panel"] and "no issue is opened" in out["panel"]
+
+
+def test_the_served_scripts_lose_only_comments_and_indentation(built):
+    """site.build strips whole-line comments and indentation: safe while no template literal spans lines."""
+    from aeo import site
+    for name in ("app.js", "growth.js"):
+        src = (site.ASSETS / name).read_text(encoding="utf-8")
+        served = (built.parent / name).read_text(encoding="utf-8")
+        assert [ln.strip() if not ln.strip().startswith("//") else "" for ln in src.split("\n")] == [ln.strip() for ln in served.split("\n")]
+        for n, ln in enumerate(src.split("\n"), 1):
+            code = ln.replace(r"[^\w`]", "")                                 # a regular expression naming the character
+            assert ln.strip().startswith("//") or code.count("`") % 2 == 0, f"{name}:{n}: a template literal over several lines"
