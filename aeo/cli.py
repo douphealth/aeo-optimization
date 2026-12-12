@@ -465,8 +465,8 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
         res = {k: v for k, v in (res or {}).items() if k not in ("post", "dm", "log", "current_keys")} | {"seconds": round(time.monotonic() - started, 1)}
         return res, keys
 
-    # No shared draft budget when AI is disabled. WordPress locks and daily caps still
-    # apply. Use two lanes for the heavier refresh step, retaining stable result order.
+    # C13.A exception: with AI off there is no draft budget to share, and refresh and Tier A then touch only their own
+    # site's files, or shared ones through locked helpers (store, journal, limits, coord, sharedlocks): two lanes.
     concurrent_refresh = (step == "refresh" and getattr(ctx.cfg, "ai_off", False)
                           and getattr(ctx.drafter, "available", True) is False)
     if (step in PARALLEL_STEPS or concurrent_refresh) and len(sites) > 1:

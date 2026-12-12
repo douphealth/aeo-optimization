@@ -61,3 +61,91 @@ def test_a_panel_approval_of_an_older_proposal_list_is_blocked(tmp_path, monkeyp
     panel.save_registry(site, reg)
     assert ask(3, "1").startswith("blocked")
     assert all(q["text"] != "Never shown?" for q in panel.load_registry(site)["questions"])
+
+
+# ---------------- refresh in two lanes while AI is off (C13.A) ----------------
+
+def _refresh_run(root, monkeypatch, lanes: bool):
+    """The real refresh step (approved refreshes without a WordPress login, Tier A on) for six sites; every file it
+    left under `root`, and the peak of sites at work at once."""
+    import argparse
+    import json
+    import threading
+    import time
+    from types import SimpleNamespace
+
+    from aeo import cli
+    from aeo.config import Config, Site
+    from aeo.modules import Ctx, doctor, refresh, tier_a
+    monkeypatch.setattr(store, "ROOT", root)
+    monkeypatch.setattr(doctor, "stale_for", lambda *a: "")
+    sites = [Site(domain=f"s{i}.com", wordpress=True, auto_fix=[tier_a.KIND]) for i in range(6)]
+    for s in sites:
+        monkeypatch.delenv("WP_AUTH_" + s.domain.upper().replace(".", "_"), raising=False)
+        url = f"https://{s.domain}/a/"
+        store.write_json(store.data("audit", f"{s.domain}.json"), {url: {"url": url, "status": 200}})
+        store.write_json(store.data("refresh", f"{s.domain}.json"), {"items": [
+            {"id": f"r-{s.domain}-{n}", "url": url, "post_id": n, "status": "approved", "approved": {"fact_checked": True},
+             "ops": [{"op": "replace_text", "find": "old text", "replace": "new text", "required": True}]} for n in (1, 2)]})
+    live, peak, lock = set(), [0], threading.Lock()
+
+    def rendered(url, pid):
+        with lock:
+            live.add(url)
+            peak[0] = max(peak[0], len(live))
+        time.sleep(0.02)
+        with lock:
+            live.discard(url)
+        return f"<p>old text of {url}</p>", "2026-01-01"
+    monkeypatch.setattr(refresh, "rendered", rendered)
+    cfg = Config(sites=sites, ai_provider="none" if lanes else "auto")
+    assert cfg.ai_off is lanes
+    ctx = Ctx(cfg=cfg, day=DAY, drafter=SimpleNamespace(available=False), log=lambda *a: None, deliver=False)
+    args = argparse.Namespace(apply=True, autopilot=False, no_fix=False, command="refresh", control_failed="", draft=False, slot="")
+    out = cli.run_step("refresh", ctx, sites, args)
+    assert list(out) == [s.domain for s in sites] and all(r["previewed"] == 2 and "error" not in r for r in out.values()), out
+    files = {}
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and p.name not in ("actions.json", "runlog.jsonl"):
+            doc = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(doc, dict):
+                doc.pop("timing", None)
+            files[str(p.relative_to(root))] = doc
+    rows = sorted((r["site"], r["action"]) for r in store.actions())
+    ids = [r["id"] for r in store.actions()]
+    assert len(set(ids)) == len(ids) == 6
+    return files, rows, sorted(r["site"] for r in store.read_jsonl(store.data("runlog.jsonl"))), peak[0]
+
+
+def test_two_refresh_lanes_with_ai_off_leave_exactly_what_one_lane_leaves(tmp_path, monkeypatch):
+    one = _refresh_run(tmp_path / "one", monkeypatch, lanes=False)
+    two = _refresh_run(tmp_path / "two", monkeypatch, lanes=True)
+    assert one[3] == 1 and two[3] == 2
+    assert one[:3] == two[:3] and any("tier_a" in f for f in one[0])
+
+
+def test_a_rollback_in_one_lane_is_no_rollback_in_the_other(tmp_path, monkeypatch):
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    from aeo import limits, sharedlocks
+    from aeo.wp import WriteConflict
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(limits.path(), {"*": {"limit": 0, "exclude": []}})
+    meet = threading.Barrier(2, timeout=10)
+
+    def undo():
+        with sharedlocks.restoring():
+            meet.wait()
+            limits.reserve("save", "a.com", "https://a.com/x", sharedlocks.restoring_now(), restore=True)
+            meet.wait()
+
+    def new():
+        meet.wait()
+        with pytest.raises(WriteConflict):
+            limits.reserve("save", "b.com", "https://b.com/x", sharedlocks.restoring_now())
+        meet.wait()
+    with ThreadPoolExecutor(2) as pool:
+        for f in [pool.submit(undo), pool.submit(new)]:
+            f.result()
+

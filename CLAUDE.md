@@ -194,7 +194,7 @@ line), `revenue.split`, `site.DEFER` with `more.json` and `aeo/firstpaint.py` (f
   `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
 - Parallel steps (`cli.PARALLEL_STEPS`: crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute; 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never
-  `refresh`, `prune`, `consolidate`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
+  `refresh` (except two lanes while AI is off, C13.A: keep its writes per site or behind a locked helper), `prune`, `consolidate`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,
   answerability). `aeo/housekeeping.py` deletes only per-run artefacts no code reads; keep history files plain text
   (gzip defeats git's delta compression: measured 2x the packed growth).
 - Demand briefs cluster query variants into one topic: one page or one section per topic, never per variant; a new

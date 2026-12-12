@@ -414,9 +414,17 @@ YMYL summaries only and is not offered to the drafting model (`refresh.DRAFT_OPS
   the corpus cache read-only and never reads `store.actions()` to save rows itself) run their sites
   `cli.SITE_WORKERS` (4) at a time; results are merged in sites.yaml order. Each of these touches only its own site's files and remote properties;
   shared files (`data/actions.json`, `data/runlog.jsonl`, posts, sections) are written only through the `store`
-  helpers, which hold `store.LOCK`. Serial on purpose: `refresh`, `prune`, `consolidate` (live writes, own caps; refresh shares the run's AI budget), `entity` and
+  helpers, which hold `store.LOCK`. Serial on purpose: `refresh` (while AI is on: it shares the run's AI budget), `prune`, `consolidate` (live writes, own caps), `entity` and
   `answerability` (they read `actions.json`, change rows and save outside the lock; answerability also shares
   `data/answerability/<retired>.json`), `bing-submit` (one Bing key, its quota and throttle state).
+- One exception (v22, C31): with `ai.provider: none` and no drafter, `refresh` (Tier A included) runs its sites in two
+  lanes. Checked line by line: `refresh.py` and `tier_a.py` then read and write only `data/{refresh,fixes,tier_a,quality,
+  evidence,audit}/<domain>…`, backups and the corpus cache of their own site; `actions.json`, `runlog.jsonl`, the journal,
+  the owner's limits (check and "sent" line under one lock), coord claims and the shared-lock counters go through helpers
+  that hold a lock; rows of `actions.json` are changed by id through `store`, never saved back whole; `restoring()` is a
+  context variable, so one lane's rollback is none in the other; the AI clock and drafter counters are not used. The
+  daily caps count per site from that site's files. Two lanes and one leave the same files (`tests/test_growth_os_fixes.py`).
+  With any AI provider on, refresh is serial again.
 - `searchdata.pull(..., workers=4)` (cli passes `SITE_WORKERS`): sites pulled in parallel, status dict in site order.
   URL Inspection time is shared through `_InspectBudget` (each site takes an equal part of what is left for the sites
   not yet started and gives back what it did not use, so concurrent sites never hold more than `INSPECT_BUDGET_S`);
