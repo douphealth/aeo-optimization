@@ -192,6 +192,12 @@ line), `revenue.split`, `site.DEFER` with `more.json` and `aeo/firstpaint.py` (f
   the newest, stay owner edits (fail closed); every write judges the post again; stored reviews only steer planning.
 - Only the GA4 properties sites.yaml configures now count: read GA4 fields of meta.json through
   `searchdata.read_meta` / `current_meta`, never the raw file (C17.B); a removed property never blocks or asks.
+- Growth OS (v22, C31): a pause is never refused (stale page, moved main, open operation, no manifest); other
+  decisions need a main build of the last 48 hours and are bound to what was shown when applied. Nothing in the
+  operations ledger is ever sent again by itself; a lost answer ends as found or "outcome unknown". Every rollback the
+  engine makes sits in `with sharedlocks.restoring()`: only that passes the owner's daily limit (`control/growth.json`)
+  and a missing journal line, and an edit of several requests asks `limits.refusal(need=n)` before its first one. Check
+  the HTTP status inside `send` (`wp.answered`): "done" means WordPress said so. Ranking: value before handler cost.
 - Parallel steps (`cli.PARALLEL_STEPS`: crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute; 4 sites at a time, pull too): a module may join only if it touches its own
   site's files and remote properties and writes shared files only through `store` helpers (store.LOCK). Never
   `refresh` (except two lanes while AI is off, C13.A: keep its writes per site or behind a locked helper), `prune`, `consolidate`, or a module that reads `store.actions()`, edits rows and saves them itself (entity,

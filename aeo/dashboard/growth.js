@@ -154,7 +154,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
     const items=(data().missions||[]).filter(m=>(!state.site||m.site===state.site) && (!direct || String(m.action_id)===direct));
 
     return box("Growth missions",run("execute","Prepare evidence","Run the registered research and validation handlers"),
-      note("Blockers first, then backend priority and index evidence. Unknown costs and different units stay separate."),
+      note("Blockers first, then priority, index evidence and estimated value. Handler cost only breaks ties, and different units are never compared."),
       direct?a("growth","All missions →"):null,
       items.length?paged("missions"+state.site+direct,items,m=>{const el=detail([badge(m.priority||"Review","info")," ",siteName(m.site)," · ",m.change],
         note(m.diagnosis," · ",m.evidence," · last seen ",m.freshness||"unknown"),note(m.execution," · ",m.state," · ",m.risk," risk · ",m.confidence," confidence"),

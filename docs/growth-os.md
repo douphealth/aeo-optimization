@@ -5,9 +5,10 @@ This upgrade includes the v21 branch at 8e0a655 and main at 2db1d8e. Use one int
 ## Daily workflow
 
 1. Open Command Center. Read the source dates before comparing traffic. Select either priority recovery link to see the inspection date, hypothesis, recorded value, proposed action, ownership, previous HTTP result and next check. A successful HTTP fetch only checks availability. A redirect proposal never authorizes a redirect.
-2. Open a mission with Enter and select Inspect mission for its evidence. One mission key describes a proposal. A separate submission key identifies the command, revision, scope and decision. The site selector persists across workspaces. All websites clears it.
+2. Open a mission with Enter and select Inspect mission for its evidence. One mission key describes a proposal. A separate operation id identifies each request (docs/engine-contracts.md C31.B). The site selector persists across workspaces. All websites clears it.
 3. Review owner decisions. In Autopilot & Results, inspect the candidate list and request limits before running a safe batch. The live handler revalidates the content and ownership. Only already enabled internal links and description trims are eligible. Anchor matches can come from other eligible published paragraphs. Housekeeping and HTTP checks do not count as executed growth fixes.
-4. Check operation history, then site Results after fresh data arrives. A workflow marked finished confirms only that GitHub completed it. Check the linked run and explicit fixer receipts for saved, verified, measured, failed or reversed items. A partially successful batch can have several counts. Never retry an unknown write blindly.
+4. Check operation history, then site Results after fresh data arrives. A workflow marked finished confirms only that GitHub completed it. Check the linked run and explicit fixer receipts for saved, verified, measured, failed or reversed items. A partially successful batch can have several counts. An operation whose GitHub answer was lost reads `unknown` until the workflow run it started is found, or `outcome unknown` after 30 minutes without one; it is never sent again by itself. Check the run list before asking again.
+5. Pause works at all times: on an old page, after main moved, with an operation still open, and without the build manifest. Other decisions work as long as the page is from a main build of the last 48 hours; a draft or proposal list that changed since is refused when the engine applies the decision.
 
 ## Read-only validation on 12 December 2026
 
@@ -28,7 +29,9 @@ Compared builds from the same nine-site repository snapshot. Gzip sizes sum inde
 | Morning runtime | 1,146 seconds on Dec 12 | Seven-minute target untested on a comparable production run |
 | All controls, security and accessibility | Production used GitHub fallback | Partial browser coverage and isolated API tests. Full live acceptance pending. |
 
-The initial data reduction against the historical 1,543,167-byte pre-v21 reference is 81.2% on this snapshot. Only the two builds in the table are matched. The secondary document grows because it carries the mission contract. Cold rendering of Command Center, Websites, Decisions, Results and GearUpToFit Overview was checked with the secondary file absent. More data is fetched on demand.
+The initial data reduction against the historical 1,543,167-byte pre-v21 reference is 81.2% on this snapshot. Only the two builds in the table are matched. The secondary document grows because it carries the mission contract. Cold rendering of Command Center, Websites, Decisions, Results and GearUpToFit Overview was checked with the secondary file absent. It is fetched right after the first paint; a button that needs it waits for it.
+
+After the review fixes (C31), on the same data snapshot: HTML, JS, CSS and initial JSON 652,553 B (gzip 147,640 B), data.json 289,843 B, more.json 1,728,615 B.
 
 ### Chrome observations
 
@@ -48,12 +51,12 @@ For launch acceptance, compare the same nine sites, same enabled steps and simil
 
 ## Installation gates
 
-1. Deploy only to an authorized isolated environment for the first authenticated rehearsal. Use a separate test repository with its own main branch, no production WordPress credentials or paid providers, a separate Access application and D1. Never attach write credentials to arbitrary PR previews. A preview SHA differing from configured main must be refused.
+1. Deploy only to an authorized isolated environment for the first authenticated rehearsal. Use a separate test repository with its own main branch, no production WordPress credentials or paid providers, a separate Access application and D1. Never attach write credentials to arbitrary PR previews. A preview build whose commit is not in main's history (GitHub compare: behind or diverged) is refused for everything but a pause; a build that cannot be compared is judged by its manifest alone.
 2. Apply [the additive schema](../infra/growth-operations.sql) to the selected D1 database and bind it as `AEO_OPS`. For example, with Wrangler configured and the database name in the environment, run `npx wrangler d1 execute "$AEO_DB" --remote --file=infra/growth-operations.sql`. Verify the operations table and both indexes. Keep the Pages ASSETS binding.
 3. Configure the Pages Functions environment with `CF_ACCESS_TEAM_DOMAIN`, `CF_ACCESS_AUD`, `ALLOWED_EMAILS`, `DASHBOARD_HOST`, `GITHUB_REPO` and the secret `GITHUB_TOKEN` scoped to repository Contents and Actions write. Use the production repository only after acceptance. Verify authorized identity, Access audience and hostname. Confirm anonymous /api/detail and /api/operations denial, direct /private/* denial and private no-store headers. Never serve dist as an unrestricted static directory.
 4. Keep No-AI policy, existing WordPress gates, update holds and sibling ownership. Confirm shared lock service connectivity and sibling publication before relying on cross-engine exclusion. Set `AEO_GROWTHPILOT_COORD=1` only after GrowthPilot publishes portfolio-coord/1 edit claims at data/coord/{domain}.json. The ACE cross-lock test uses the real ACE locks and config modules against a temporary shared store.
 5. The existing dashboard and repository visibility are unchanged. Existing public records and decisions remain public. Never enter confidential content in notes, paths or issue fallbacks. A separately approved migration must secure both repository history and hosted assets. Setting dashboard.public to summary alone cannot hide Git history.
-6. Rehearse a duplicate and stale request, a paused site, a zero budget, an excluded path, a failed dispatch, recovery inspection and an eligible backup restore on isolated content. Verify receipt IDs against the workflow and resulting page. D1 records requests, not provider spend. Verify revenue and citation feeds before interpreting missing values.
+6. Rehearse a duplicate request, a decision from a build older than 48 hours, a pause from such a build, two decisions in a row, a paused site, a zero budget, an excluded path, a failed dispatch, recovery inspection and an eligible backup restore on isolated content. Verify receipt IDs against the workflow and resulting page. D1 records requests, not provider spend. Verify revenue and citation feeds before interpreting missing values.
 
 ## Reproduce
 
@@ -67,7 +70,7 @@ python -m aeo site --site-out dist
 python -m aeo recovery --help
 ```
 
-The API replay test uses signed test JWTs, the production SQL in SQLite and an isolated dispatch adapter. It verifies a single dispatch under contention, lost responses, stale revisions and replay. It cannot certify network-level exactly-once delivery or every WordPress mutation.
+The API replay test uses signed test JWTs, the production SQL in SQLite and an isolated dispatch adapter. It verifies a single dispatch under contention, lost responses (reconciled or expired), old builds, the pause guarantee, back-to-back decisions and replay. It cannot certify network-level exactly-once delivery or every WordPress mutation.
 
 ## Rollback
 
