@@ -1820,6 +1820,9 @@ def seo_meta(ctx: Ctx, site: Site, rec: dict, wp: WordPress | None, apply: bool)
                       if write else True)            # nothing to write: the fields already hold the approved values
             except (requests.RequestException, NoAccess, ValueError):
                 ok = False
+            except WriteConflict as exc:     # the owner's limits or the shared lock: a wait, never a paste ask
+                ctx.log(f"[{site.domain}] refresh {rec['id']} SEO fields wait: {str(exc)[:160]}")
+                return "none"
             if ok:
                 rec["seo_meta"] = ({"date": str(ctx.day), "title": write.get("title"), "description": write.get("description"),
                                     "previous": previous} if write else {"date": str(ctx.day), "by": "owner"})
@@ -1913,6 +1916,8 @@ def grounded_seo_meta(ctx: Ctx, site: Site, rec: dict, wp) -> tuple[str, str]:
           "before": previous, "after": values}
     fx["backup"] = _backup_json(site, post, ctx.day, "seo_meta", {"before": previous, "after": values})
     SM._write(ctx, site, wp, post, fx, values)
+    if fx["result"] == "refused":
+        return "", f"waits: {fx['detail'][:160]}"
     SM._append(site, fx)
     if fx["result"] not in APPLIED:
         return "", f"the helper write was not confirmed ({fx['result']}: {fx['detail'][:120]})"

@@ -70,6 +70,7 @@ from collections import Counter
 from datetime import date, timedelta
 
 from .. import store
+from ..sharedlocks import restoring
 from ..config import Site, norm_url
 from ..http import fetch, fetch_as, is_challenge
 from . import Ctx
@@ -1267,7 +1268,8 @@ def write(ctx: Ctx, site: Site, wp, post: dict, recs: list[dict], fields_before:
     if not _ok(live) and not walled(live):
         restore = {f: fields_before.get(f, "") for f in values}
         try:
-            back = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True, **restore)
+            with restoring():
+                back = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True, **restore)
         except Exception:
             back = False
         for r in recs:

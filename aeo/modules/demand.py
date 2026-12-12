@@ -831,9 +831,13 @@ def create_draft(wp, title: str, content: str, key: str = "") -> dict:
     import hashlib
     import secrets
     from .. import journal
-    from ..wp import ambiguous
+    from .. import limits
+    from ..sharedlocks import restoring
+    from ..wp import WriteConflict, ambiguous
     domain = getattr(wp, "domain", "") or (urlsplit(str(getattr(wp, "base", "") or "")).hostname or "")
     req = secrets.token_hex(6)
+    if why := limits.refusal(domain, []):         # the owner's daily request limit counts this one too (C31.D)
+        raise WriteConflict(why)
     # v20 (C29.D): before the request; v21 review (C30.B): a "sent" line that cannot be stored stops the request
     # (journal.JournalError), and the line carries the op id of this brief and title
     oid = journal.op_id("create_draft", domain, "posts", 0, [key, hashlib.sha1(title.encode("utf-8")).hexdigest()[:16]])
@@ -864,7 +868,8 @@ def create_draft(wp, title: str, content: str, key: str = "") -> dict:
     out = {"post_id": pid, "saved_as": status}
     try:
         link = str(item.get("link") or "")
-        wp.set_status("posts", pid, "draft", url=link or None)
+        with restoring():      # taking back a post that must not be public: never held by the owner's daily limit
+            wp.set_status("posts", pid, "draft", url=link or None)
     except Exception as exc:
         out["revert_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
     try:

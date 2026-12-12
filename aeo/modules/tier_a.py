@@ -68,7 +68,7 @@ import time
 from datetime import date, timedelta
 
 from .. import store
-from ..sharedlocks import undo as _lock_undo
+from ..sharedlocks import restoring, undo as _lock_undo
 from ..config import Site, norm_url
 from ..http import fetch, fetch_as, is_challenge
 from . import Ctx
@@ -1627,7 +1627,8 @@ def _undo_visible(text: str, rec: dict) -> bool:
 def _restore(wp, post: dict, raw: str, keep: bool = False) -> tuple[bool, str]:
     """Put the backed-up content back and read it again: (restored, detail)."""
     try:
-        _save(wp, post, raw, keep)
+        with restoring():
+            _save(wp, post, raw, keep)
         again = wp.get(post["kind"], post["id"])
     except Exception as exc:
         return False, f"restore failed ({type(exc).__name__}: {str(exc)[:120]})"
@@ -1663,8 +1664,8 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool 
     rec["backup"] = write_backup(site, post["id"], ctx.day, [KIND], raw)
     rec.update(result="saving", before_sha=_sha(raw), new_sha=_sha(new), at=store.now().isoformat(timespec="seconds"))
     _put(site.domain, rec)
-    from ..wp import NoAccess, WriteConflict
-    saved = None
+    from ..wp import NoAccess, WriteConflict, ambiguous
+    saved, lost = None, False
     try:
         saved = _save(wp, post, new, keep)
         after = getattr(wp, "last_modified", None)
@@ -1678,12 +1679,19 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool 
         _put(site.domain, rec)
         return rec
     except Exception as exc:
-        rec["save_error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
+        rec["save_error"], lost = f"{type(exc).__name__}: {str(exc)[:160]}", ambiguous(exc)
     if saved is None:                     # the save raised: read the post to know what is there now
         try:
             now = wp.get(post["kind"], post["id"])
         except Exception:
             now = None
+        if now is not None and _same(now["raw"], raw) and lost:
+            # the answer was lost, not refused: the save may still land (the journal says "unknown"). The record stays
+            # "saving": it counts as an edit of the page, and the next run's reconcile reads what became of it (C31.D)
+            rec.update(detail=f"outcome unknown: the answer to the save was lost ({rec['save_error']}) and the post does not "
+                              "show the change yet; the next run settles it")
+            _put(site.domain, rec)
+            return rec
         if now is not None and _same(now["raw"], raw):
             rec.update(result="error", detail=f"save failed, nothing changed ({rec.get('save_error', '')})")
             _put(site.domain, rec)
@@ -1749,7 +1757,7 @@ def reconcile(ctx: Ctx, site: Site, wp) -> int:
         if sha == rec.get("new_sha"):
             rec.update(result="unconfirmed", after_sha=sha, detail="saved by a run that stopped before its live re-check")
         elif sha == rec.get("before_sha"):
-            rec.update(result="interrupted", detail="the run stopped before the save landed: nothing changed")
+            rec.update(result="interrupted", detail="the save never landed: nothing changed")
         else:
             rec.update(result="interrupted", detail="the run stopped around the save and the post now differs from both "
                                                     "copies: check it against the backup")

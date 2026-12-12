@@ -39,31 +39,39 @@ def apply(domain, note, sites):
     store.write_json(path(), rules)
 
 
-def reserve(op, domain, url, restoring, **fields):
-    """Check both day budgets inside the journal reservation, counting ambiguous sends too.
-    Workflow concurrency serializes runs. Emergency restores bypass the cap."""
-    from .wp import WriteConflict
+def refusal(domain, urls, need=1):
+    """Why the owner's limits do not allow `need` more requests today that change these pages of `domain`, or "". Counts
+    every "sent" journal line of the UTC day, ambiguous sends included and rollbacks left out; unreadable rules refuse.
+    An edit of several requests (a merge) asks for all of them before its first one, so it never stops half way."""
     from datetime import datetime, timezone
     from urllib.parse import unquote
+    if not path().exists():
+        return ""
+    try:
+        rules = read()
+        today = datetime.now(timezone.utc).date().isoformat()
+        rows = [r for r in journal.entries(days=1) if r.get("phase") == "sent"
+                and str(r.get("at", "")).startswith(today) and not r.get("restore")]
+        for scope in ("*", domain):
+            rule = rules.get(scope)
+            if not rule:
+                continue
+            for p in [unquote(urlsplit(u or "").path) for u in urls] if rule["exclude"] else []:
+                if not p.strip("/") or any(p.casefold().startswith(x.casefold()) for x in rule["exclude"]):
+                    return "Excluded or unresolved URL"
+            if rule["limit"] is not None and sum(1 for r in rows if scope == "*" or r.get("domain") == domain) + need > rule["limit"]:
+                return "Daily WP request limit reached"
+    except Exception:
+        return "Cannot verify owner limits"
+    return ""
+
+
+def reserve(op, domain, url, restoring, **fields):
+    """Check both day budgets inside the journal reservation. Workflow concurrency serializes runs. Only an explicit
+    rollback (sharedlocks.restoring) bypasses the limits, never a second new edit of a post."""
+    from .wp import WriteConflict
     with _reservation:
-        if not restoring and path().exists():
-            try:
-                rules = read()
-                today = datetime.now(timezone.utc).date().isoformat()
-                rows = [r for r in journal.entries(days=1) if r.get("phase") == "sent"
-                        and str(r.get("at", "")).startswith(today) and not r.get("restore")]
-                for scope in ("*", domain):
-                    rule = rules.get(scope)
-                    if not rule:
-                        continue
-                    u = urlsplit(url or "")
-                    if rule["exclude"] and (not u.path.strip("/") or any(
-                            unquote(u.path).casefold().startswith(p.casefold()) for p in rule["exclude"])):
-                        raise WriteConflict("Excluded or unresolved URL")
-                    if rule["limit"] is not None and sum(1 for r in rows if scope == "*" or r.get("domain") == domain) >= rule["limit"]:
-                        raise WriteConflict("Daily WP request limit reached")
-            except WriteConflict:
-                raise
-            except Exception as exc:
-                raise WriteConflict("Cannot verify owner limits") from exc
+        why = "" if restoring else refusal(domain, [url])
+        if why:
+            raise WriteConflict(why)
         journal.record(op, domain, "sent", required=True, url=url, **fields)

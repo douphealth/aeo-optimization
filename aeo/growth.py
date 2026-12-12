@@ -26,9 +26,14 @@ def fingerprint(row):
 
 def panel_fingerprint(site):
     """What a panel approval ("domain:1,3") points into: the newest proposal block's items (not its status, which an
-    earlier approval from the same list changes). None without one."""
+    earlier approval from the same list changes). None without one, or when the file cannot be read: it never stops a
+    build, and an approval then has nothing to bind to."""
+    import yaml
     from .modules import panel
-    blocks = panel.load_registry(site).get("proposals") or []
+    try:
+        blocks = panel.load_registry(site).get("proposals") or []
+    except (OSError, yaml.YAMLError):
+        return None
     return fingerprint(blocks[0].get("items")) if blocks else None
 
 

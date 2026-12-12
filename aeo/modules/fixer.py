@@ -64,7 +64,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from .. import coord, store
-from ..sharedlocks import undo as _lock_undo
+from ..sharedlocks import restoring, undo as _lock_undo
 from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
 from ..http import fetch_as, is_challenge, pmap, retry_budget
@@ -1116,7 +1116,8 @@ def draft_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool) -> di
         return rec
     seen = (_live_ok(after) or f"the live page answered HTTP 200 naming post(s) {', '.join(map(str, sorted(now))) or 'none'}")
     try:
-        back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"], url=before["link"] or url)
+        with restoring():
+            back = wp.set_status(state["kind"], pid, before["status"], slug=before["slug"], url=before["link"] or url)
     except NoAccess:
         back = "no access"
     except Exception as exc:
@@ -1895,6 +1896,9 @@ def meta_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep: 
         ok = wp.set_seo_meta(post["kind"], post["id"], description=new, keep_modified=True)
     except NoAccess:
         raise
+    except WriteConflict as exc:   # the owner's limits or the shared lock refused it: nothing sent, a later run tries
+        rec.update(result="deferred", detail=f"not saved: {str(exc)[:200]}")
+        return rec
     except Exception as exc:
         # a save can commit and still fail: look before calling it an error
         try:

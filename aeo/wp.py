@@ -55,13 +55,37 @@ def usable_link(link: str) -> bool:
 GATEWAY_STATUS = {502, 504, 520, 524}
 
 
+NEVER_SENT = (requests.ConnectTimeout, requests.exceptions.InvalidURL, requests.exceptions.MissingSchema,
+              requests.exceptions.InvalidSchema)
+
+
+def _no_connection(exc: BaseException) -> bool:
+    """A ConnectionError raised before there was a connection (urllib3: the name did not resolve, the host refused)."""
+    return isinstance(exc, requests.ConnectionError) and bool(re.search(
+        r"NameResolutionError|NewConnectionError|Failed to resolve|Failed to establish a new connection", repr(exc)))
+
+
+def answered(resp):
+    """The answer to a request that changes something, for use inside `send` (mutate, WordPress._write): an error status
+    raises there, so the journal says "failed", or the gateway's 502/504 goes the ambiguous way (C31.D); never "done"."""
+    if resp.status_code >= 400:
+        raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
+    return resp
+
+
+def status_of(exc: BaseException):
+    """The HTTP status an error carries, or None."""
+    return getattr(getattr(exc, "response", None), "status_code", None)
+
+
 def ambiguous(exc: BaseException) -> bool:
     """A request error after which the change may have been made: the answer was lost (read timeout, dropped
     connection, a body cut off mid-transfer), a proxy or CDN in front answered while PHP may still be saving (502,
     504, Cloudflare 520/524), or the answer came back but could not be read (a body that is not JSON, a field missing:
-    ValueError, KeyError, TypeError raised while reading it). A connect timeout never reached the server; any other
-    HTTP error status is WordPress's own answer (v21 review, C30.B)."""
-    if isinstance(exc, requests.ConnectTimeout):
+    ValueError, KeyError, TypeError raised while reading it). A connect timeout, an address that does not resolve or
+    refuses the connection and an invalid URL never reached the server; any other HTTP error status is WordPress's own
+    answer (v21 review, C30.B)."""
+    if isinstance(exc, NEVER_SENT) or _no_connection(exc):
         return False
     if isinstance(exc, requests.HTTPError):
         return getattr(getattr(exc, "response", None), "status_code", None) in GATEWAY_STATUS
@@ -216,8 +240,9 @@ class WordPress:
         return url or ""
 
     def _wrote_map(self) -> dict:
-        """(kind, id) -> page address of every post this client sent a write for in this run: a later write to the
-        same post restores the engine's own change (sharedlocks restore semantics, v20 review)."""
+        """(kind, id) -> page address of every post this client sent a write for in this run: for the shared lock a
+        later write to the same post is the engine's own follow-up (sharedlocks restore semantics, v20 review). It says
+        nothing about the owner's limits or the journal: only `with sharedlocks.restoring()` is a rollback (C31.D)."""
         if not isinstance(getattr(self, "_wrote", None), dict):
             self._wrote = {}
         return self._wrote
@@ -235,20 +260,25 @@ class WordPress:
         WordPress (a read timeout, a dropped connection) is never retried blind: `reconcile()` re-reads the post and
         returns ("done", value) when it holds the change, else ("unknown", None): a copy still without the change is no
         proof the save will not land a moment later (v21 review), so the line stays unfinished (may have landed);
-        without `reconcile` the line is "unknown" too."""
+        without `reconcile` the line is "unknown" too.
+
+        C31.D: only a rollback (sharedlocks.restoring, around every one the engine makes) passes the owner's limits and
+        goes ahead without its "sent" line; a second new edit of a post (a merge's redirect after its keeper save, an SEO
+        field after a content save) is a write like the first."""
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
             own = (kind, int(post_id)) if post_id else None
         except (TypeError, ValueError):
             own = None
-        restore = own is not None and own in self._wrote_map()
+        again = own is not None and own in self._wrote_map()      # for the lock only
+        undo = sharedlocks.restoring_now()
         sets = extra.get("rev_after") or sorted((k, str(v)) for k, v in extra.items())
         oid = journal.op_id(op, dom, kind, post_id, sets if what is None else [sets, what])
         base = {"req": req, "op_id": oid, "kind": kind, "post_id": post_id, "url": url,
-                **({"restore": True} if restore else {})}
+                **({"restore": True} if undo else {})}
         try:
-            with sharedlocks.guard(url, scopes, expect, restore=restore) as g:
+            with sharedlocks.guard(url, scopes, expect, restore=again or undo) as g:
                 if pre is not None:
                     try:
                         skip = pre()
@@ -261,13 +291,13 @@ class WordPress:
                 g.check()
                 try:
                     from . import limits
-                    limits.reserve(op, dom, restoring=restore or sharedlocks.restoring_now(), **base, token=g.token or None,
+                    limits.reserve(op, dom, restoring=undo, **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra)
                 except journal.JournalError as exc:
                     # v21 review: a restore of the engine's own change (or an owner undo) goes ahead without its line:
                     # leaving the engine's change live is worse than an unjournaled undo. Never a new write.
-                    if not (restore or sharedlocks.restoring_now()):
+                    if not undo:
                         raise
                     print(f"[journal] WARNING {exc}: the restore of {kind}/{post_id} goes ahead without its journal line",
                           flush=True)
@@ -676,14 +706,26 @@ class WordPress:
         body: dict = {"meta": meta}
         if keep_modified and "keep_modified" in self.helper_features():
             body["aeo_keep_modified"] = True
-        resp = self._write("seo_meta", kind, post_id, sharedlocks.META,
-                           lambda: self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,meta,modified"},
-                                                     json=body, timeout=60), url=url, fields=",".join(sorted(meta)), what=meta)
-        if resp.status_code in (400, 401, 403, 404):
-            return False
-        resp.raise_for_status()
-        item = resp.json()
-        self.last_modified = item.get("modified")
-        got = item.get("meta") or {}
-        return all(" ".join(str(got.get(k, "")).split()) == " ".join(v.split()) for k, v in meta.items())
+        same = lambda got: all(" ".join(str(got.get(k, "")).split()) == " ".join(v.split()) for k, v in meta.items())   # noqa: E731
+
+        def send():
+            item = answered(self.session.post(f"{self.base}/{kind}/{post_id}", json=body, timeout=60,
+                                              params={"context": "edit", "_fields": "id,meta,modified"})).json()
+            self.last_modified = item.get("modified")
+            return item.get("meta") or {}
+
+        def reconcile():
+            now = answered(self._http().get(f"{self.base}/{kind}/{post_id}", timeout=40,
+                                            params={"context": "edit", "_fields": "id,meta,modified"})).json()
+            if not same(now.get("meta") or {}):
+                return "unknown", None
+            self.last_modified = now.get("modified")
+            return "done", now["meta"]
+        try:
+            return same(self._write("seo_meta", kind, post_id, sharedlocks.META, send, url=url, reconcile=reconcile,
+                                    fields=",".join(sorted(meta)), what=meta))
+        except requests.HTTPError as exc:
+            if status_of(exc) in (400, 401, 403, 404):
+                return False
+            raise
 

@@ -69,8 +69,11 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import requests
+
 from .. import control, store
-from ..sharedlocks import undo as _lock_undo
+from ..journal import JournalError
+from ..sharedlocks import restoring, undo as _lock_undo
 from ..config import Site, norm_url
 from ..revisions import PROSE_MIN_WORDS   # changed prose words that make unexplained revisions an owner edit
 from ..wp import WriteConflict
@@ -1006,16 +1009,25 @@ def _read_state(wp, kind: str, pid: int) -> dict | None:
 def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None) -> dict:
     """The robots field through the helper, under the page's shared write lock (scope indexing) and the write journal
     (aeo/wp.py mutate, C29.A); enforce mode refuses with wp.LockRefused and nothing is written."""
-    from ..wp import mutate
+    from ..wp import answered, mutate, status_of
     from ..sharedlocks import ROBOTS
-    resp = mutate(wp, "robots", kind, pid, ROBOTS,
-                  lambda: wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
-                                          json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60), url=url,
-                  what={key: str(value)})          # noindex and its undo are two changes: two op ids (v21 review)
-    if resp.status_code in (400, 401, 403, 404):
-        return {"error": f"HTTP {resp.status_code}"}
-    resp.raise_for_status()
-    return resp.json() or {}
+
+    def send():
+        return answered(wp.session.post(f"{wp.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta,modified_gmt"},
+                                        json={"meta": {key: value}, "aeo_keep_modified": True}, timeout=60)).json() or {}
+
+    def reconcile():      # the answer was lost: does the field hold the value now?
+        now = _read_state(wp, kind, pid) or {}
+        meta = now.get("meta") if isinstance(now.get("meta"), dict) else {}
+        plugin = next((p for p, k in ROBOTS_KEYS.items() if k == key), "")
+        return ("done", now) if key in meta and _same(plugin, meta[key], value) else ("unknown", None)
+    try:
+        return mutate(wp, "robots", kind, pid, ROBOTS, send, url=url, reconcile=reconcile,
+                      what={key: str(value)})      # noindex and its undo are two changes: two op ids (v21 review)
+    except requests.HTTPError as exc:
+        if status_of(exc) in (400, 401, 403, 404):
+            return {"error": f"HTTP {status_of(exc)}"}
+        raise
 
 
 def _live(url: str) -> tuple[bool | None, str]:
@@ -1101,7 +1113,8 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     try:
         try:
             got = _write_meta(wp, kind, pid, key, new, url=url)
-        except WriteConflict as exc:     # v20 (C29.A): the shared lock refused it: nothing was written, nothing to undo
+        except (WriteConflict, JournalError) as exc:   # v20 (C29.A): the shared lock, the owner's limits or a journal
+            # line that could not be stored: nothing was sent, nothing to undo
             rec.update(result="skipped", detail=f"not written: {str(exc)[:200]}")
             return rec
         except Exception as exc:
@@ -1139,7 +1152,8 @@ def _revert_failed_action(site: Site, url: str, prior, rec: dict, day: date) -> 
 def _revert(wp, plugin: str, kind: str, pid: int, key: str, prior) -> str:
     empty = _same(plugin, prior, None)
     try:
-        got = _write_meta(wp, kind, pid, key, None if empty else prior)
+        with restoring():
+            got = _write_meta(wp, kind, pid, key, None if empty else prior)
     except Exception as exc:
         return f"failed: {type(exc).__name__}"
     if got.get("error"):

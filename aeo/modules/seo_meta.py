@@ -17,6 +17,7 @@ from .. import store
 from ..sharedlocks import undo as _lock_undo
 from ..config import Site, norm_url
 from ..http import fetch_as
+from ..wp import WriteConflict
 from . import Ctx, fixer
 
 TITLE_MAX, DESC_MAX = 60, 155
@@ -85,6 +86,9 @@ def _write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, values: dict) -> dic
     try:
         ok = wp.set_seo_meta(post["kind"], post["id"], keep_modified=True,
                              **{k: v for k, v in values.items() if k in FIELDS})
+    except WriteConflict as exc:   # the owner's limits or the shared lock refused it: nothing was sent
+        rec.update(result="refused", detail=f"not saved: {str(exc)[:200]}")
+        return rec
     except Exception as exc:     # a 5xx or timeout after WordPress stored the value: re-read before deciding
         try:
             now = wp.get_seo_meta(post["kind"], post["id"]) or {}

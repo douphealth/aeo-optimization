@@ -89,7 +89,7 @@ from .. import control, store
 from ..config import Site, exact_key, norm_url
 from ..sharedlocks import REDIRECT
 from ..sharedlocks import undo as _lock_undo
-from ..wp import mutate
+from ..wp import answered, mutate, status_of
 from . import Ctx, publish
 from . import prune
 
@@ -1138,6 +1138,18 @@ def affiliate_count(raw: str, base: str) -> int:
 
 # ---------------- redirects ----------------
 
+def _why(exc: Exception) -> str:
+    """An error of a redirect request for the record: the HTTP status with the helper's code, else the error's name."""
+    from ..wp import WriteConflict
+    if (code := status_of(exc)) is None:
+        return f"{type(exc).__name__}" + (f": {str(exc)[:160]}" if isinstance(exc, WriteConflict) else "")
+    try:
+        said = exc.response.json()
+    except Exception:
+        said = None
+    return f"HTTP {code} {str(said.get('code') or '') if isinstance(said, dict) else ''}".strip()
+
+
 class Redirects:
     """The helper's redirect map (version 4, feature `redirects`): GET/POST/DELETE /wp-json/aeo/v1/redirects."""
     via = "helper"
@@ -1164,18 +1176,18 @@ class Redirects:
 
     def add(self, path: str, post_id: int) -> str:
         """"" when the map now holds path -> post_id, else why not."""
+        key = redirect_key(path)
+
+        def reconcile():      # the answer was lost: does the map hold the entry now?
+            held = self.listing() or {}
+            return ("done", {"path": key, "post_id": post_id}) if held.get(key) == int(post_id) else ("unknown", None)
         try:
-            r = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
-                       lambda: self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)}, timeout=60),
-                       url=self._page(path), path=path)
+            data = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
+                          lambda: answered(self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)},
+                                                                timeout=60)).json(),
+                          url=self._page(path), path=path, reconcile=reconcile)
         except Exception as exc:
-            return f"{type(exc).__name__}"
-        try:
-            data = r.json()
-        except ValueError:
-            data = {}
-        if r.status_code != 200:
-            return f"HTTP {r.status_code} {str((data or {}).get('code') or '')}".strip()
+            return _why(exc)
         if not isinstance(data, dict) or data.get("path") != redirect_key(path) or int(data.get("post_id") or 0) != int(post_id):
             return "the helper did not confirm the entry"
         return ""
@@ -1183,13 +1195,11 @@ class Redirects:
     def remove(self, path: str) -> str:
         """"" when the map no longer holds the path (removed, or not there), else why not."""
         try:
-            r = mutate(self.wp, "redirect_remove", "posts", 0, REDIRECT,
-                       lambda: self.wp.session.delete(self.url, params={"path": path}, timeout=60),
-                       url=self._page(path), path=path)
+            mutate(self.wp, "redirect_remove", "posts", 0, REDIRECT,
+                   lambda: answered(self.wp.session.delete(self.url, params={"path": path}, timeout=60)),
+                   url=self._page(path), path=path)
         except Exception as exc:
-            return f"{type(exc).__name__}"
-        if r.status_code != 200:
-            return f"HTTP {r.status_code}"
+            return _why(exc)
         got = self.listing()
         if got is None:
             return "the map could not be read back"
@@ -1405,6 +1415,11 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     if not (m.get("thin_class") or 0 < weak_words < THIN_WORDS) and prep["words"] < MOVED_SHARE * weak_words:
         return {**rec, "detail": f"not thin ({weak_words} words) and {prep['words']} of them would move "
                                  f"(under {MOVED_SHARE:.0%}): its content would be lost"}
+    # the owner's daily request limit and excluded paths, for every request of the merge before its first one: a merge
+    # is done whole or not started (its undo passes the limits)
+    from .. import limits
+    if why := limits.refusal(site.domain, [m["keeper"], m["weak"]], need=(content is not None) + 2):
+        return {**rec, "result": "deferred", "detail": f"not started: {why}"}
     path = path_of(m["weak"])
     rec["redirect"] = {"via": red.via, "path": path, "key": redirect_key(path), "post_id": kpost["id"]}
     rec["keeper_backup"] = _backup(site, kpost["id"], day, {"post_id": kpost["id"], "kind": "posts", "url": m["keeper"],
