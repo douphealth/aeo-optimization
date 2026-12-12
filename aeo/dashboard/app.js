@@ -674,7 +674,7 @@
       remote.write?h("button",{class:"btn small",onclick:async()=>{await refreshOperations();render();}},"Refresh"):null),
       h("p",{class:"note"},!remote.write?remoteLine():ledgerError || "Workflow status only. Live verification is reported separately."),
       rows.map(o=>h("div",{class:"os-row"},h("span",null,o.command," ",o.target||o.site||"portfolio"," · ",rel(o.created)),
-        badge(o.state,["failed","unknown"].includes(o.state)?"bad":"info"),
+        badge(o.state==="expired"?"outcome unknown":o.state,["failed","unknown","expired"].includes(o.state)?"bad":"info"),
         o.receipts?h("span",{class:"note"},Object.entries(o.receipts).map(([k,v])=>v+" "+k).join(" · ")):null,
         o.run_id?link("https://github.com/"+repo()+"/actions/runs/"+o.run_id,"Run "+o.run_id):null)));
   }
@@ -832,7 +832,7 @@
         const message=[run.state+" · ",run.run_id?link("https://github.com/"+repo()+"/actions/runs/"+run.run_id,"Workflow "+run.run_id):"No run ID"];
         if (run.state==="finished") {
           step.ok([...message,". Check the next build for verified effects."]);runsCache=null;
-        } else if (["failed","unknown","blocked"].includes(run.state)) step.fail(message);
+        } else if (["failed","unknown","expired","cancelled"].includes(run.state)) step.fail(message);
         else {step.update(message);continue;}
         await refreshOperations();render(true);return;
       } catch (e) { step.update("Status unavailable · "+e.message); }

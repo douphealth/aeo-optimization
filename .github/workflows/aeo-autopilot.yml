@@ -15,7 +15,9 @@ name: AEO autopilot
 # GitHub's own schedule fired about once a day (measured Nov 28-Dec 3 2026), so a Cloudflare Worker cron
 # (infra/wake-worker.js, set up by infra/setup_remote.py) also dispatches an hourly wake-up (`wake: true`), which the
 # gate treats exactly like a scheduled one.
-run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.wake && 'AEO autopilot wake-up' || 'AEO autopilot' }}
+# A dispatched run carries its command (and site): the dashboard's control API finds by this title the run whose dispatch
+# answer it lost (functions/lib/operations.js findRun, C31.B).
+run-name: "${{ github.event_name == 'workflow_dispatch' && (inputs.wake && 'AEO autopilot wake-up' || format('AEO autopilot: {0}{1}{2}', inputs.command, inputs.site && ' ' || '', inputs.site)) || 'AEO autopilot' }}"
 on:
   schedule:
     - cron: "17 * * * *"

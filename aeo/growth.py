@@ -24,6 +24,14 @@ def fingerprint(row):
     return hashlib.sha256(json.dumps(row, sort_keys=True, default=str).encode()).hexdigest()
 
 
+def panel_fingerprint(site):
+    """What a panel approval ("domain:1,3") points into: the newest proposal block's items (not its status, which an
+    earlier approval from the same list changes). None without one."""
+    from .modules import panel
+    blocks = panel.load_registry(site).get("proposals") or []
+    return fingerprint(blocks[0].get("items")) if blocks else None
+
+
 def project(payload, cfg):
     sites = {s.domain: s for s in cfg.sites} if cfg else {}
     ordered = sorted((a for a in payload["actions"] if a.get("status") != "done"), key=priority.sort_key)

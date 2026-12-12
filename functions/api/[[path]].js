@@ -116,12 +116,16 @@ function enc(s) {
 }
 const dec = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
 
+// null once saved, else {error, refused}: refused means GitHub said no and saved nothing (4xx). A 409 is GitHub's answer
+// to two commits at once (an engine run pushing at the same moment): the same file is sent again, at most three times.
 async function writeDecision(env, rec) {
-  const r = await gh(env, `/contents/control/decisions/${rec.id}.json`, {
-    method: "PUT",
-    body: JSON.stringify({ message: `Dashboard: ${rec.kind} ${rec.target} ${rec.decision}`, content: enc(JSON.stringify(rec, null, 1) + "\n"), branch: "main" }),
-  });
-  return r.ok ? "" : `GitHub write failed (${r.status})`;
+  const body = JSON.stringify({ message: `Dashboard: ${rec.kind} ${rec.target} ${rec.decision}`, content: enc(JSON.stringify(rec, null, 1) + "\n"), branch: "main" });
+  let r;
+  for (let i = 0; i < 3; i++) {
+    r = await gh(env, `/contents/control/decisions/${rec.id}.json`, { method: "PUT", body });
+    if (r.status !== 409) break;
+  }
+  return r.ok ? null : { error: `GitHub write failed (${r.status})`, refused: r.status >= 400 && r.status < 500 };
 }
 
 

@@ -354,6 +354,7 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
     """Apply every pending decision once, recording each as soon as it is applied (a crash never re-applies one).
     A weekly approval waits for a run that delivers posts; with publishes=False (no refresh step follows in this
     run), a refresh approval waits for a run that publishes it. Returns [{id, kind, target, decision, result}]."""
+    from .growth import panel_fingerprint
     from .modules import panel, refresh, weekly
     out = []
     by_domain = {s.domain: s for s in cfg.sites}
@@ -402,7 +403,10 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
             elif kind == "panel":
                 domain, _, picks = target.partition(":")
                 site = by_domain.get(domain)
-                result = "; ".join(panel.approve(site, picks or "all", ctx.day)) if site else f"unknown site {domain}"
+                if site and d.get("fingerprint") and d["fingerprint"] != panel_fingerprint(site):
+                    result = "blocked: proposals changed since approval"     # the picks are numbers into the list shown
+                else:
+                    result = "; ".join(panel.approve(site, picks or "all", ctx.day)) if site else f"unknown site {domain}"
             elif kind == "seo_meta":
                 site = site_for_url(cfg, target)
                 if site is None:

@@ -2246,6 +2246,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         manifest = {"revision": payload.get("revision"), "generated": payload["generated"],
                     "sites": [s.domain for s in cfg.sites],
                     "drafts": {r["id"]: growth.fingerprint(r) for s in cfg.sites for r in refresh.load(s.domain) if r.get("id")},
+                    "panels": {s.domain: fp for s in cfg.sites if (fp := growth.panel_fingerprint(s))},
                     "rollbacks": {r["id"]: r["site"] for r in payload.get("content_edits", []) if r.get("undo")}}
         manifest["receipts"] = growth.receipts(manifest["sites"])
         batch = growth.batch_preview(cfg, date.fromisoformat(payload["today"]))
