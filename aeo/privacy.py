@@ -85,15 +85,42 @@ def _high_entropy(v: str) -> bool:
             and len(set(core)) >= 10 and not re.fullmatch(r"[a-z]+(?:_[a-z0-9]+)+", core))
 
 
+UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
+# a word (one case, or its first letter a capital) or a number of up to 4 digits
+WORD = re.compile(r"[a-z]+|[A-Z][a-z]+|[A-Z]+|\d{1,4}")
+FIREBASE = re.compile(r"https?://(?:firebasestorage\.googleapis\.com|[\w.-]+\.firebasestorage\.app)/[^\s\"'<>]*$")
+
+
+def _words_only(v: str, sep: str) -> bool:
+    """`v` is plain words: every part a WORD ("best-running-shoes-for-2026"). A generated key mixes letters and digits,
+    or cases, within its parts."""
+    parts = re.split(sep, v)
+    return len(parts) >= 3 and any(p.isalpha() for p in parts) and all(WORD.fullmatch(p) for p in parts)
+
+
+def _public_image(line: str, m: re.Match) -> bool:
+    """The download token of a public Firebase image, part of the address every page shows (?alt=media&token=<uuid>,
+    the & perhaps escaped): it opens that one public file only."""
+    before = FIREBASE.search(line[:m.start()])
+    return bool(UUID.fullmatch(m.group(1)) and before and "alt=media" in before.group(0))
+
+
 def _placeholder(name: str, line: str, m: re.Match) -> bool:
-    """A documented shape, not a value: a secret's NAME, an example password, a test's stub key."""
+    """A documented shape, not a value: a secret's NAME, an example password, a test's stub key, words in a slug or a
+    sentence, a public image's address."""
+    if name in ("assigned secret value", "unquoted secret value") and (
+            _words_only(m.group(1), "[-_/+]") or _public_image(line, m)):
+        return True
+    if name == "WordPress application password" and _words_only(m.group(0)[1:], " "):
+        return True      # "note:this will make your legs burn"
     if name == "assigned secret value":
         return bool(SECRET_NAME.match(m.group(1)))
     if name == "unquoted secret value":
         return bool(SECRET_NAME.match(m.group(1))) or not _high_entropy(m.group(1)) or bool(PLACEHOLDER.search(m.group(1)))
     if name == "WordPress application password after its name":
         v = m.group(1)
-        return not any(c.isdigit() for c in v) or not any(c.isalpha() for c in v) or bool(PLACEHOLDER.search(v))
+        return (not any(c.isdigit() for c in v) or not any(c.isalpha() for c in v) or bool(PLACEHOLDER.search(v))
+                or _words_only(v, " "))
     if name in ("private key", "Google service-account key"):
         end = line.find("END", m.end())
         return end != -1 and end - m.end() < 100      # a one-line stub; a real key's body is long
@@ -129,7 +156,7 @@ def scan_text(text: str, where: str = "", allow: frozenset = frozenset()) -> lis
             line = text[start:stop]
             if n in seen or ALLOW in line:
                 continue
-            lm = pat.search(line)
+            lm = pat.match(line, m.start() - start)      # this hit, not the line's first (which may be a public address)
             if lm is None or _placeholder(name, line, lm) or fingerprint(lm.group(0)) in allow:
                 continue
             seen.add(n)

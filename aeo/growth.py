@@ -143,7 +143,7 @@ def investigate(site, day, limit=6, checker=None):
         code = answers.get(u)
         failures = 0 if code else old.get("failures", 0) + 1
         checks[u] = {"day": str(day), "operation_id": r["mission"]["operation_id"], "owner": r.get("owner"), "before": old.get("http", r["diagnosis"]["http_status"]),
-                     "http": code, "state": "unknown" if not code else "verified" if code == 200 else "blocked",
+                     "http": code, "state": "unknown" if not code else "reachable" if code == 200 else "blocked",
                      "scope": "HTTP only", "failures": failures,
                      "next": str(day + timedelta(days=min(14, 2 ** min(failures, 4)) if failures else 7))}
     store.write_json(path, checks)

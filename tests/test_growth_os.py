@@ -61,6 +61,8 @@ def test_bounded_recovery_no_write_and_no_same_day_replay(site_files):
     assert not store.data("fixes").exists()
     assert not store.data("recovery",D+".json").exists()
     assert store.read_json(growth.checks_path(D))[seen[0]]["state"]=="unknown"
+    growth.investigate(S,DAY,limit=1,checker=lambda us:{u:200 for u in us})      # C31.A: an HTTP 200 is not a verification
+    assert {c["state"] for c in store.read_json(growth.checks_path(D)).values()}=={"unknown","reachable"}
 
 
 def test_recovery_movement_requires_aligned_observations(monkeypatch):
