@@ -260,7 +260,8 @@ class WordPress:
                         return skip
                 g.check()
                 try:
-                    journal.record(op, dom, "sent", required=True, **base, token=g.token or None,
+                    from . import limits
+                    limits.reserve(op, dom, restoring=restore or sharedlocks.restoring_now(), **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra)
                 except journal.JournalError as exc:

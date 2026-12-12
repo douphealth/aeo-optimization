@@ -36,7 +36,7 @@ from urllib.parse import urlsplit
 from . import store
 from .config import Config
 
-KINDS = {"refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
+KINDS = {"policy": {"set"}, "portfolio": {"pause", "resume"}, "refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
          "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"}}
 FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
          "duplicate_draft", "refresh", "prune_noindex",
@@ -305,6 +305,12 @@ def record(kind: str, target: str, decision: str, by: str = "owner", note: str =
 def _switch(d: dict, cfg: Config | None = None) -> None:
     s = settings()
     if d["kind"] == "site":
+        path = store.path("control", "portfolio-pause.json")
+        if path.exists():
+            if d["decision"] == "resume":
+                raise ValueError("Resume the portfolio before resuming a site")
+            prior = store.read_json(path, None)
+            store.write_json(path, {"paused": sorted(set(prior["paused"]) | {d["target"]})})
         paused = [p for p in s["paused"] if p != d["target"]]
         s["paused"] = paused + [d["target"]] if d["decision"] == "pause" else paused
     else:
@@ -337,6 +343,13 @@ def _mark(row: dict) -> None:
     store.write_json(_applied_path(), {"applied": [{"id": r["id"]} for r in old if r.get("id")] + new})
 
 
+def matches_refresh(target, digest):
+    from .growth import fingerprint
+    from .modules import refresh
+    hit = refresh.find(target)
+    return bool(hit and fingerprint(hit[2]) == digest)
+
+
 def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
     """Apply every pending decision once, recording each as soon as it is applied (a crash never re-applies one).
     A weekly approval waits for a run that delivers posts; with publishes=False (no refresh step follows in this
@@ -356,6 +369,29 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
             elif kind == "refresh" and decision == "approve" and not publishes:
                 log(f"decision {d['id']}: refresh {target} approve waits for a run that publishes refreshes")
                 continue
+            elif kind == "policy":
+                from . import limits
+                limits.apply(target, d["note"], by_domain)
+                result = "WP request limits saved"
+            elif kind == "portfolio":
+                if target != "*":
+                    raise ValueError("Invalid portfolio target")
+                current = settings()
+                # Resuming a portfolio must preserve pre-existing individual pauses.
+                path = store.path("control", "portfolio-pause.json")
+                saved = store.read_json(path, None)
+                if decision == "pause":
+                    if saved is None:
+                        store.write_json(path, {"paused": current["paused"]})
+                    current["paused"] = sorted(set(current["paused"]) | set(by_domain))
+                elif saved is not None:
+                    current["paused"] = saved["paused"]
+                store.write_json(_settings_path(), current)
+                if decision == "resume":
+                    path.unlink(missing_ok=True)
+                result = f"portfolio {decision}d"
+            elif kind == "refresh" and d.get("fingerprint") and not matches_refresh(target, d["fingerprint"]):
+                result = "blocked: draft changed since approval"
             elif kind == "refresh":
                 result = refresh.decide(target, decision, ctx.day, by=d.get("by", "owner"), via="dashboard", note=d.get("note", ""))
             elif kind == "action":

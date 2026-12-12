@@ -414,6 +414,15 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             if step == "weekly":
                 res = weekly.run(ctx, site, publish_now=getattr(args, "publish", False))
             elif step == "fix":
+                if getattr(args, "command", "") == "safe":
+                    from .modules import updates
+                    hold, why = updates.evaluation_hold(ctx.day, site.domain)
+                    stale = doctor.stale_for(site.domain, ("gsc",), ctx.day)
+                    if hold or stale:
+                        return {"skipped": stale or why}, None
+                    site.auto_fix = [k for k in ctx.cfg.fixes_for(site) if k in ("internal_links", "meta_trim")]
+                    if not site.auto_fix:
+                        return {"skipped": "No enabled low-risk handlers"}, None
                 res = fixer.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
             elif step == "prune":
                 res = prune.run(ctx, site, apply=getattr(args, "apply", False) or getattr(args, "autopilot", False))
@@ -536,6 +545,12 @@ def main(argv: list[str] | None = None) -> int:
         notify.disable()
     ctx = Ctx(cfg=cfg, day=day, drafter=Drafter(cfg.drafting_model, cfg.drafting_effort, cfg.max_drafts_per_run), deliver=not args.no_post)
     cmd = args.command
+    if cmd == "safe":
+        if args.control_failed or control.pending():
+            print("Apply pending decisions and verify settings before a safe batch.")
+            return 1
+        sites = [s for s in sites if s.domain not in paused]
+        cmd, args.apply = "fix", not args.no_fix
     if cmd in WRITES or cmd in ("coord", "pull", "impact"):   # impact: what-works judges only with the siblings read
         # one Coord per run: submits, inspections and edits check the sibling engines' claims and record their own
         coord.current(today=day, log=ctx.log, repo=getattr(cfg, "repository", "") or coord.THIS_REPO)

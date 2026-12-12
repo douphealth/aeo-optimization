@@ -755,6 +755,15 @@ def run(ctx, site: Site) -> dict:
             out["closed"] += bool(closed)
             out["failed"] += status == "failed"
         out["handlers"][name] = len(res)
+    if time.monotonic() - start < SITE_BUDGET_S - 12:
+        from .. import growth
+        try:
+            checks = growth.investigate(site, ctx.day, limit=2)
+            if checks["checked"]:
+                out["recovery"] = checks
+        except Exception as exc:
+            ctx.log(f"[{site.domain}] recovery deferred: {type(exc).__name__}")
+            out.setdefault("deferred", []).append("recovery")
     if out["handlers"]:
         ctx.log(f"[{site.domain}] execute: " + ", ".join(f"{k} {v}" for k, v in out["handlers"].items())
                 + (f"; {out['closed']} closed on evidence" if out["closed"] else ""))

@@ -32,6 +32,7 @@ def project(payload, cfg):
         if priority.critical(a):
             a["critical"] = True
     payload["revision"] = revision()
+    payload["portfolio_paused"] = store.path("control", "portfolio-pause.json").exists()
     payload["missions"] = [execution.mission(a, sites.get(a.get("site"))) for a in ordered
                            if priority.doable(a) or a.get("held") or a.get("depends_on")]
     for s in payload["sites"]:
