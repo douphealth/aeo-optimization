@@ -76,7 +76,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
   function command() {
     const ss=domains(), urgent=ss.filter(issue).sort((a,b)=>a.index.rate-b.index.rate);
     const todo=rows(state.site).slice(0,3), decisions=inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent);
-    return [failureBanner(),urgent.length?h("section",{class:"os-alert"},row(h("strong",null,urgent.length+" sites below 50% indexed"),a("websites?site=","All websites →")),
+    return [failureBanner(),urgent.length?h("section",{class:"os-alert"},row(h("strong",null,urgent.length+(urgent.length===1?" site":" sites")+" below 50% indexed"),a("websites?site=","All websites →")),
       h("div",{class:"os-links"},urgent.slice(0,3).map(s=>a(path(s.domain,"recovery"),s.name+" · "+s.index.indexed+"/"+s.index.total)))):null,
       metrics(ss),
       h("div",{class:"os-columns"},box("Next missions",a("growth","All missions →"),todo.length?todo.map(work):note("No eligible work in this snapshot.")),
@@ -110,7 +110,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
       api("/api/detail?file=growth-"+encodeURIComponent(key)+".json").then(doc=>{
         if (doc.generated!==data().generated) throw Error("Build changed. Reload the page.");
         cache.set(key,{doc});
-      }).catch(e=>cache.set(key,{error:e.message})).finally(()=>{if(state.site===key || (!state.site && state.view==="results"))render();});
+      }).catch(e=>cache.set(key,{error:e.message})).finally(()=>{if(state.site===key || key==="batch" && ["results","website"].includes(state.view))render();});
     }
     if (!ref || ref.loading) return note("Loading protected evidence…");
     if (ref.error) return box("Protected evidence",btn("Retry",()=>{cache.delete(key);render();}),note(ref.error),a("settings/remote","Access settings"));
@@ -152,7 +152,7 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
         note(m.critical?"At risk ":"Expected ",num(m.critical?m.at_risk:m.expected_benefit)," ",m.unit||""," · last handler cost (s/row) ",num(m.cost_seconds),m.cost_basis?" · "+m.cost_basis:""),
         note("Validation · ",m.validation," · measurement 28 days before and after"),note("Rollback · ",m.rollback),
         note("Dependencies · ",m.dependencies.join(", ")||"none",m.hold?" · "+m.hold:""),
-        m.urls.slice(0,10).map(u=>note(u)),note(m.operation_id),byId.has(m.action_id)&&m.executor==="owner"?actionButtons(byId.get(m.action_id)):null);el.open=!!direct;return el;}):note("No open missions."));
+        m.urls.length?detail(m.urls.length+" referenced URLs",m.urls.map(u=>note(u))):note("No specific URL recorded"),note(m.operation_id),byId.has(m.action_id)&&m.executor==="owner"?actionButtons(byId.get(m.action_id)):null);el.open=!!direct;return el;}):note("No open missions."));
   }
   function changes(s) {
     if (!need("more")) return lazyNote("more");
@@ -184,18 +184,18 @@ window.growthOS = function ({h, sv, state, data, api, remote, render, runNow, de
         }))):note("No matched estimates in this build.")))];
   }
   function limits(scope) {
-    const s=scope==="*"?data().sites[0]:siteRow(scope);
-    if (!s || !remote.write) return note("Request budgets and exclusions require Access. ",a("settings/remote","Connect remote control"));
-    return privateData(s,doc=>{
+    if (!remote.write) return note("Request budgets and exclusions require Access. ",a("settings/remote","Connect remote control"));
+    return privateData({domain:"batch"},doc=>{
       const rule=doc.policy?.[scope]||{}, cap=h("input",{type:"number",min:0,max:1000,value:rule.limit??"",placeholder:"Inherit limits","aria-label":"Daily WP requests"});
       const paths=h("textarea",{"aria-label":"Excluded path prefixes",placeholder:"One path prefix per line",rows:3});
       paths.value=(rule.exclude||[]).join("\n");
-      return detail("Request limits and exclusions",note("Daily UTC cap on WordPress requests that change data. Portfolio and site rules both apply. Empty removes this cap. Restores are exempt. Paths are committed publicly."),
+      const plans=domains().filter(s=>!s.paused).flatMap(s=>doc.plans[s.domain]||[]);
+      return [detail("Preview safe batch · "+plans.length+" candidates",note("Live checks and policy may reduce this list. Sources are suggestions."),plans.map(p=>detail(p.url,note(p.change),p.sources?.map(u=>note(u))))),detail("Request limits and exclusions",note("Daily UTC cap on WordPress requests that change data. Portfolio and site rules both apply. Empty removes this cap. Restores are exempt. Paths are committed publicly."),
         h("label",null,"Requests per day",cap),h("label",null,"Exclude paths",paths),btn("Review limits",()=>{
           if (!cap.checkValidity()) return cap.reportValidity();
           const v={limit:cap.value===""?null:Number(cap.value),exclude:paths.value.split("\n").map(v=>v.trim()).filter(Boolean)};
           decide({kind:"policy",target:scope,decision:"set",title:"Apply limits to "+scope,what:JSON.stringify(v),fixed:JSON.stringify(v)});
-        }));
+        }))];
     });
   }
   function controls(s) {

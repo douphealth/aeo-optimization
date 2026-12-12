@@ -33,16 +33,17 @@ def project(payload, cfg):
             a["critical"] = True
     payload["revision"] = revision()
     payload["portfolio_paused"] = store.path("control", "portfolio-pause.json").exists()
+    for a in ordered:
+        if a.get("source") != "links" or a.get("handler") != "fix:internal_links" or a.get("urls"):
+            continue
+        links = store.read_json(store.data("links", a["site"]+".json"), {}) or {}
+        if isinstance(links, dict) and links.get("suggestions"):
+            targets = list(dict.fromkeys(s["target"] for s in links["suggestions"] if isinstance(s, dict) and s.get("target")))
+            a.update(urls=targets, action=f"Check {len(targets)} planned link targets for eligible existing anchors",
+                     last_seen=links.get("updated") or a.get("last_seen"))
     payload["missions"] = [execution.mission(a, sites.get(a.get("site"))) for a in ordered
                            if priority.doable(a) or a.get("held") or a.get("depends_on")]
     payload["missions"].sort(key=lambda m: m["state"] == "blocked")
-    for m in payload["missions"]:
-        if m["handler"]=="fix:internal_links" and not m["urls"]:
-            links = store.read_json(store.data("links", m["site"]+".json"), {}) or {}
-            if isinstance(links, dict):
-                m["urls"] = [s["target"] for s in links.get("suggestions") or [] if isinstance(s,dict) and s.get("target")]
-                m["url"] = m["urls"][0] if len(m["urls"]) == 1 else None
-                m["operation_id"] = fingerprint([m["operation_id"],m["urls"]])[:32]
     for s in payload["sites"]:
         d = s["domain"]
         rev = (payload.get("intel", {}).get("revenue", {}).get("sites") or {}).get(d) or {}
@@ -135,12 +136,34 @@ def investigate(site, day, limit=6, checker=None):
     store.write_json(path, checks)
     return {"checked": len(batch), "unknown": sum(not answers.get(r["url"]) for r in batch)}
 
+def batch_preview(cfg, day):
+    """Use the fixer's saved inputs, without WordPress, network calls or mutation."""
+    from .modules import Ctx, fixer
+    ctx = Ctx(cfg=cfg, day=day, drafter=None, deliver=False)
+    plans = {}
+    for site in cfg.sites:
+        enabled = [k for k in cfg.fixes_for(site) if k in ("internal_links", "meta_trim")]
+        rows = plans[site.domain] = []
+        if not site.wordpress or not enabled:
+            continue
+        for job in fixer.plan(ctx, site, enabled):
+            if job["fix"] == "meta_trim":
+                before = job["served"].get("meta_description") or ""
+                after = fixer.trim_description(before)
+                if after:
+                    rows.append({"url": job["url"], "change": before + " → " + after})
+            else:
+                rows.append({"url": job["target"], "change": "Link from a matching published paragraph using " +
+                             " / ".join(job["anchors"]), "sources": job["sources"]})
+    return {"plans": plans, "policy": store.read_json(store.path("control/growth.json"), {})}
+
+
 def detail(site, day):
     domain = site.domain
     raw = store.read_json(store.data("impact", f"{domain}.json"), {}) or {}
     raw = raw if isinstance(raw, dict) else {}
     return {"movement": movement(domain, day), "recovery": cohort(site, day), "works": raw.get("works"),
-            "impact_date": raw.get("updated"), "policy": store.read_json(store.path("control/growth.json"), {})}
+            "impact_date": raw.get("updated")}
 
 def movement(domain, day):
     """Count observed transitions, not differences between changing sitemap denominators."""

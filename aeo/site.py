@@ -2248,6 +2248,8 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                     "drafts": {r["id"]: growth.fingerprint(r) for s in cfg.sites for r in refresh.load(s.domain) if r.get("id")},
                     "rollbacks": {r["id"]: r["site"] for r in payload.get("content_edits", []) if r.get("undo")}}
         manifest["receipts"] = growth.receipts(manifest["sites"])
+        batch = growth.batch_preview(cfg, date.fromisoformat(payload["today"]))
+        (folder / "growth-batch.json").write_text(dump({"generated": payload["generated"], **batch}), encoding="utf-8")
         (folder / "operations.json").write_text(dump(manifest), encoding="utf-8")
         for site in cfg.sites:
             doc = growth.detail(site, date.fromisoformat(payload["today"]))

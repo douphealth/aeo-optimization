@@ -138,3 +138,21 @@ def test_observed_handler_cost_only_for_matching_successful_work(monkeypatch, is
     assert execution.classify(*args, docs={"8": rec})["cost_seconds"] == 2.5
     for changes in ({"handler":"other"}, {"status":"failed"}, {"batch_rows":0}):
         assert "cost_seconds" not in execution.classify(*args, docs={"8": {**rec, **changes}})
+
+
+def test_preview_is_private_and_reuses_fixer_plan(home, monkeypatch):
+    import json
+    from aeo.modules import fixer
+    calls=[]
+    def plan(ctx, site, enabled):
+        assert set(enabled) <= {"internal_links", "meta_trim"}
+        assert not ctx.deliver
+        calls.append(site.domain)
+        return [{"fix":"internal_links", "target":"https://a.com/target", "anchors":["preview-only-anchor"], "sources":[]}]
+    monkeypatch.setattr(fixer,"plan",plan)
+    from aeo.config import Config
+    monkeypatch.setattr(Config,"fixes_for",lambda self, site: ["meta_trim","internal_links","duplicate_draft"])
+    data=_build(home)
+    batch=json.loads((data.parent/"private"/"growth-batch.json").read_text(encoding="utf-8"))
+    assert calls and "preview-only-anchor" in json.dumps(batch)
+    assert all("preview-only-anchor" not in p.read_text(encoding="utf-8") for p in data.parent.glob("*.json"))
