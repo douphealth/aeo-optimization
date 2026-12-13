@@ -2162,7 +2162,7 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   write was made against: failed; anything else: superseded (changed since; whether it landed cannot be told). Nothing
   is sent again. A line the copy cannot settle (no content revision, post unreadable) is noted `unresolved` once per run
   and the new write is held (`JournalPending`, phase `held`); an unreadable journal holds too. After
-  `journal.DEAD_LETTER_RUNS` (3) runs, doctor raises one owner row per operation (source `journal`, key
+  `journal.DEAD_LETTER_RUNS` (3) runs, doctor raises one owner row per lost send (source `journal`, key
   `journal dead-letter <request id>`) with the evidence. `pending` covers the whole kept journal (30 days), not 7.
 - v22 review: field writes (`status`, `seo_meta`, prune's `robots`, consolidate's `redirect_add`) store on their "sent"
   line `settle_by`, `expect_keys` and `expect` (journal.expect_hash of what they set: a hash, never the text), and the
