@@ -21,7 +21,7 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
 - **Crawl freshness** (C32.D): unchanged, clean URLs that nobody saved since wait for their weekly turn (replay: up to
   -39% planned page fetches). The pull reads the Search Console property list once, and publish-index reuses the
   pull's inspection of a due URL.
-- **Field writes settle from the field**; `python -m aeo decide journal settle <op_id>` settles one by hand.
+- **Field writes settle from the field**; `python -m aeo decide journal settle <request id>` settles one by hand.
 - **Empty prepares** ("0 of N") stay the engine's and are retried, never shown as prepared.
 - **Dashboard per site** (C32.G): a site view loads only its site's file (`dist/sites/<domain>.json`); today
   1.98 MB -> 1.25 MB on the same data.

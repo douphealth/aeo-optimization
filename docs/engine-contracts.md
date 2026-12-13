@@ -2163,14 +2163,20 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   is sent again. A line the copy cannot settle (no content revision, post unreadable) is noted `unresolved` once per run
   and the new write is held (`JournalPending`, phase `held`); an unreadable journal holds too. After
   `journal.DEAD_LETTER_RUNS` (3) runs, doctor raises one owner row per operation (source `journal`, key
-  `journal dead-letter <op_id>`) with the evidence. `pending` covers the whole kept journal (30 days), not 7.
+  `journal dead-letter <request id>`) with the evidence. `pending` covers the whole kept journal (30 days), not 7.
 - v22 review: field writes (`status`, `seo_meta`, prune's `robots`, consolidate's `redirect_add`) store on their "sent"
   line `settle_by`, `expect_keys` and `expect` (journal.expect_hash of what they set: a hash, never the text), and the
   gate settles them from the field itself (`journal.settle_field`: holds it: done; else superseded; unreadable:
   unresolved). A save the engine's own restore undid in the same run settles superseded, not failed. The owner settles
-  a line with `aeo decide journal settle <op_id>` (control kind `journal`, also accepted by the control API; appends
+  a line with `aeo decide journal settle <request id>` (control kind `journal`, also accepted by the control API; appends
   `superseded` and closes the row), or by closing its dead-letter row (`journal.owner_settled`). Doctor closes a
   dead-letter row once its line is settled or aged out of the journal, and keeps `locks_check` in connections.json.
+- v22 review 2: dead-letter rows and owner settlements are keyed by the request id (one send, `wp.py`
+  `secrets.token_hex(6)`), never the op id: an op id is stable across runs for the same change, so a closed row keyed
+  by it settled every later lost answer of that change unseen. Field settlement compares each value as its plugin
+  stores it (`journal.field_norm`: Yoast's unset, "" and "0" robots are one setting; Rank Math's robots list in any
+  order), so a landed robots revert settles done. The control API records which Access identity decided as
+  `actor: access:<first 12 hex of SHA-256(login)>`, never the email (decision files are in the public repository).
 - `contracts/ownership.yaml` v3: `writes` maps every engine write kind (control.FIXES, seo_meta, the undo commands, the
   helper install) to one scope, owned by exactly one engine; `conflicts` lists AEO write kinds in a scope another engine
   owns (today `affiliate_rel` in ACE's affiliate_compliance: the owner decides; nothing changed what runs); `siblings`
@@ -2215,6 +2221,10 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
   the fixer, refresh and merge records, and in a real run the siblings' edit claims; small engine edits keep the
   modified date, so lastmod does not show them). With no readable journal nothing is fresh. A fresh URL whose GPTBot
   comparison is 7+ days old joins the GPTBot sample (fetched as Googlebot and GPTBot that day).
+- v22 review 2: freshness counts from `verified_clean` (the last day this runner's own Googlebot fetch of the URL was
+  a clean 200), not `last_checked`: a page the runner could not verify keeps yesterday's row and was counted as
+  checked clean for 7 days. Stored data has no `verified_clean` yet, so the first run after deploy skips nothing; the
+  replay above is the upper bound from then on.
 - Pull: `searchdata.gsc_property` keeps the property list on the session (a pull read it 3 times per site: 27 calls on
   9 sites, now 1). publish-index takes the stored answer for a due URL the pull inspected on or after the day it fell
   due (`publish_index.already_inspected`) instead of asking again: 47 of 167 due inspections on the stored 12-13 queues.

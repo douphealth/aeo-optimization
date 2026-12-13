@@ -78,7 +78,7 @@ write to it; never resent; unsettled ones hold new writes and after 3 runs becom
 `writes`/`conflicts`/`siblings` (GrowthPilot publishes nothing), `recovery.cause/repairs_for/track` (root cause per URL,
 repair and handler, 7/14/28-day index state after a live repair), `crawler.fresh_urls` (weekly turn for unchanged clean
 URLs; never a URL saved since its last check, `recent_saves`), `priority.freshness`, `journal.settle_field` and
-`aeo decide journal settle <op_id>` (field writes settle from the field), `execution.empty_prepare` (a prepare with
+`aeo decide journal settle <request id>` (field writes settle from the field), `execution.empty_prepare` (a prepare with
 0 items is no result), `site.split_sites`/`read_more` (more.json per site, dist/sites/<domain>.json, C32.G).
 
 ## The owner queue (engine v14, C24)
