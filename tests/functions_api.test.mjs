@@ -37,7 +37,9 @@ let dispatches=0, interrupted=false;
 const ASSETS = {fetch:async()=>Response.json({revision,generated:new Date().toISOString(),
   sites:["a.com","plantastichaven.com"],rollbacks:{"ta-abc-1":"a.com"},
   drafts:{"r-3426-20261130":"abc","r-a-1-20261201":"def","r-a-2-20261201":"ghi"}})};
-const ENV = { AEO_OPS, ASSETS, CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r" };
+// v22 (C32.A): writes need the production host and the allow list, so the fixture configures both
+const ENV = { AEO_OPS, ASSETS, CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r",
+  DASHBOARD_HOST: "aeo.pages.dev", ALLOWED_EMAILS: "owner@example.com" };
 
 let calls = [];
 let stored = {};
@@ -51,6 +53,7 @@ globalThis.fetch = async (url, init = {}) => {
     return Response.json({ content: {} }, { status: 201 });
   }
   if (String(url).endsWith("/git/ref/heads/main")) return Response.json({object:{sha:revision}});
+  if (String(url).includes("/compare/")) return Response.json({status:"identical"});   // v22: main must be confirmed
   if (String(url).includes("/dispatches")) {
     dispatches++;
     if (interrupted) throw new Error("interrupted");
@@ -65,7 +68,8 @@ function req(path, { method = "GET", token, body, origin } = {}) {
   const headers = new Headers();
   if (token) headers.set("cf-access-jwt-assertion", token);
   if (body) headers.set("content-type", "application/json");
-  if (origin) headers.set("origin", origin);
+  // v22 (C32.A): a browser write carries its Origin; a write without origin evidence is refused
+  headers.set("origin", origin || "https://aeo.pages.dev");
   return new Request(`https://aeo.pages.dev/api/${path}`, { method, headers, body: body ? JSON.stringify({revision,...body}) : undefined });
 }
 const call = async (path, opts = {}, env = ENV) =>

@@ -47,6 +47,7 @@ globalThis.fetch = async (url, init = {}) => {
   }
   if (file) return gh.files[file] ? Response.json({}) : new Response("{}", { status: 404 });
   if (url.endsWith("/git/ref/heads/main")) return Response.json({ object: { sha: gh.main } });
+  if (url.includes("/contents/sites.yaml")) return Response.json({ content: Buffer.from("sites:\n  - domain: a.com\n  - domain: b.com\n").toString("base64") });
   if (url.includes("/compare/")) return gh.compare ? Response.json({ status: gh.compare }) : Response.json({ status: gh.main === REV ? "identical" : "ahead" });
   if (url.includes("/dispatches")) {
     gh.dispatches.push(JSON.parse(init.body).inputs);
@@ -58,11 +59,13 @@ globalThis.fetch = async (url, init = {}) => {
   if (url.includes("/runs?")) return Response.json({ workflow_runs: gh.runs });
   return new Response("", { status: 404 });
 };
-async function call(path, body, { env = {}, origin } = {}) {
-  const headers = { "cf-access-jwt-assertion": token, ...(body ? { "content-type": "application/json" } : {}), ...(origin ? { origin } : {}) };
+// v22 (C32.A): the production host, the allow list and a same-origin Origin header, as a browser on the dashboard sends
+async function call(path, body, { env = {}, origin = "https://aeo.pages.dev" } = {}) {
+  const headers = { "cf-access-jwt-assertion": token, ...(body ? { "content-type": "application/json" } : {}), origin };
   const ASSETS = { fetch: async () => (manifest === null ? new Response("", { status: 404 }) : Response.json(manifest)) };
   const request = new Request(`https://aeo.pages.dev/api/${path}`, { method: body ? "POST" : "GET", headers, body: body && JSON.stringify({ revision: REV, ...body }) });
-  return (await onRequest({ request, env: { AEO_OPS, ASSETS, CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r", ...env },
+  return (await onRequest({ request, env: { AEO_OPS, ASSETS, CF_ACCESS_TEAM_DOMAIN: TEAM, CF_ACCESS_AUD: AUD, GITHUB_TOKEN: "t", GITHUB_REPO: "o/r",
+    DASHBOARD_HOST: "aeo.pages.dev", ALLOWED_EMAILS: "owner@example.com", ...env },
     params: { path: path.split("?")[0].split("/") } })).json();
 }
 const decide = (kind, target, decision, more) => call("decide", { kind, target, decision, ...more });

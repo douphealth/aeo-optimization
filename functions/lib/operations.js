@@ -14,12 +14,13 @@ const read = (env, id) => sql(env, "SELECT * FROM operations WHERE id=?", id).fi
 const runTitle = row => "AEO autopilot: " + (row.decision ? "control" : row.command) + (row.site ? " " + row.site : "");
 
 // The run a lost dispatch answer started, or null: same title, created within two minutes of the request, the only
-// such run, and not already another operation's.
+// such run, and not already another operation's. undefined when GitHub's run list could not be read (v22, C32.A):
+// an unread list is no evidence that no run started, so the operation stays unknown and never expires on it.
 async function findRun(row, env, gh) {
   const at = Date.parse(row.created);
   const response = await gh(env, "/actions/workflows/aeo-autopilot.yml/runs?event=workflow_dispatch&per_page=100&created=" +
     encodeURIComponent(">=" + new Date(at - 5000).toISOString().slice(0, 19) + "Z"));
-  if (!response.ok) return null;
+  if (!response?.ok) return undefined;
   const hits = [];
   for (const run of (await response.json()).workflow_runs || []) {
     const started = Date.parse(run.created_at);
@@ -48,7 +49,7 @@ async function reconcile(row, env, gh) {
     }
     if (state === "unknown") run = await findRun(row, env, gh);
     if (run) runId = run.id;
-    else if (state === "unknown" && age > EXPIRE_MS) [state, conclusion] = ["expired", "outcome unknown"];
+    else if (run === null && state === "unknown" && age > EXPIRE_MS) [state, conclusion] = ["expired", "outcome unknown"];
   }
   if (run) {
     conclusion = run.conclusion || null;
@@ -78,6 +79,9 @@ export async function listOperations(env, gh, id) {
 // engine applies it, a refresh or panel approval by the fingerprint of what the build showed, a rollback by its record.
 async function refusal(env, request, gh, m, revision, {command, site, target, rec}) {
   if (!m) return ["Missing revision manifest", 503];
+  // v22 (C32.A): a manifest without its revision, build time or site list is no evidence: refused, never a crash
+  if (typeof m !== "object" || typeof m.revision !== "string" || typeof m.generated !== "string" || !Array.isArray(m.sites))
+    return ["Unreadable revision manifest", 503];
   const age = Date.now() - Date.parse(m.generated);
   if (m.revision !== revision || !Number.isFinite(age) || age < -60000 || age > SNAPSHOT_MS)
     return ["Stale snapshot. Reload the page, or wait for the next build, before acting.", 409];
@@ -91,11 +95,26 @@ async function refusal(env, request, gh, m, revision, {command, site, target, re
     if (!Object.hasOwn(shown || {}, key)) return [command === "refresh" ? "Draft no longer available" : "Proposal no longer available", 409];
     rec.fingerprint = shown[key];
   }
-  // a build of a branch (a preview) is not main's history: refused when GitHub says so
-  const compare = await gh(env, "/compare/" + revision + "...main");
-  if (compare.ok && ["behind", "diverged"].includes((await compare.json()).status))
+  // a build of a branch (a preview) is not main's history. v22 (C32.A): fails closed: only GitHub's own answer that the
+  // build is main or behind it ("identical" / "ahead" of the build) lets a decision through; an unreadable or any other
+  // answer refuses it (a pause never comes here)
+  const compare = await gh(env, "/compare/" + revision + "...main").catch(() => null);
+  if (!compare?.ok) return ["Cannot confirm this build is on main (GitHub " + (compare?.status || "unreachable") + "). Try again.", 503];
+  const status = (await compare.json().catch(() => ({})))?.status;
+  if (!["identical", "ahead"].includes(status))
     return ["This build is not from the main branch. Use the main dashboard.", 409];
   return null;
+}
+
+// The domains sites.yaml on main configures, or [] when it cannot be read (fail closed).
+async function mainSites(env, gh) {
+  const r = await gh(env, "/contents/sites.yaml?ref=main").catch(() => null);
+  if (!r?.ok) return [];
+  const doc = await r.json().catch(() => null);
+  let text = "";
+  try { text = new TextDecoder().decode(Uint8Array.from(atob(String(doc?.content || "").replace(/\n/g, "")), c => c.charCodeAt(0))); }
+  catch { return []; }
+  return [...text.matchAll(/^\s*-?\s*domain:\s*["']?([a-z0-9.-]+)["']?\s*$/gim)].map(x => x[1].toLowerCase());
 }
 
 export async function submit(env, request, gh, write, json, revision, inputs, rec = null) {
@@ -129,7 +148,10 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
   const r = await env.ASSETS.fetch(new Request(new URL("/private/operations.json", request.url))).catch(() => null);
   const m = r?.ok ? await r.json().catch(() => null) : null;
   if (pause) {
-    const known = command === "portfolio" ? target === "*" : Array.isArray(m?.sites) ? m.sites.includes(target) : DOMAIN.test(target);
+    // v22 (C32.A): a site pause names a configured site: the build's list, else sites.yaml on main (read through GitHub,
+    // which the pause needs anyway to be recorded); a name neither confirms is refused
+    const sites = Array.isArray(m?.sites) ? m.sites : command === "site" && DOMAIN.test(target) ? await mainSites(env, gh) : [];
+    const known = command === "portfolio" ? target === "*" : sites.includes(target);
     if (!known) return json({error:"Unknown scope"}, 400);
   } else {
     const why = await refusal(env, request, gh, m, revision, {command, site, target, rec});

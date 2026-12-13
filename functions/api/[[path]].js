@@ -90,9 +90,27 @@ async function accessUser(request, env) {
   return { email: email || "access-user" };
 }
 
+// Why this deployment may not write, or "" (v22, C32.A). Writes need the production deployment, proven positively:
+// DASHBOARD_HOST set and equal to the request's host (a preview's <hash>.<project>.pages.dev never is), and, where
+// Pages names the branch, the production branch. A preview given production secrets or the production D1 binding
+// still cannot write or read the ledger through this API.
+function productionGate(request, env) {
+  const host = new URL(request.url).hostname.toLowerCase();
+  const want = String(env.DASHBOARD_HOST || "").trim().toLowerCase();
+  if (!want) return "DASHBOARD_HOST is not set on the Pages project: this deployment is read-only";
+  if (host !== want) return `use https://${want}`;
+  const branch = String(env.CF_PAGES_BRANCH || "");
+  if (branch && branch !== String(env.PRODUCTION_BRANCH || "main")) return `a preview deployment (${branch}) is read-only`;
+  return "";
+}
+
 async function session(request, env) {
+  const gate = productionGate(request, env);
+  if (gate) return { write: false, user: null, reason: gate };
   const user = await accessUser(request, env);
   if (user.error) return { write: false, user: null, reason: user.error };
+  // v22 (C32.A): the allow list is required for writes; an Access login alone is not the owner
+  if (!(env.ALLOWED_EMAILS || "").split(",").some((e) => e.trim())) return { write: false, user: user.email, reason: "ALLOWED_EMAILS is not set on the Pages project" };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
   if (!env.AEO_OPS || !env.ASSETS) return {write:false, user:user.email, reason:"Operation storage or assets are unavailable"};
   return { write: true, user: user.email, reason: "" };
@@ -146,9 +164,12 @@ function seoNote(note) {
   return "";
 }
 
+// v22 (C32.A): a write proves it comes from this origin: the Origin header equal to it, or (a client that sends no
+// Origin) Sec-Fetch-Site "same-origin". Neither header is no evidence and is refused.
 function sameOrigin(request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (origin) return origin === new URL(request.url).origin;
+  return request.headers.get("sec-fetch-site") === "same-origin";
 }
 
 export async function onRequest({ request, env, params }) {
