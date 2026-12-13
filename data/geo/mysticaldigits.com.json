@@ -1,40 +1,40 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-12",
-   "end": "2026-12-09",
+   "start": "2026-11-13",
+   "end": "2026-12-10",
    "age_days": 3,
    "queries": 233,
-   "pages": 52,
+   "pages": 54,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 2,
+   "age_days": 3,
    "page_queries": 47,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-07",
-   "end": "2026-12-11",
+   "start": "2026-11-08",
+   "end": "2026-12-12",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 134,
-   "important": 25,
-   "checked_oldest": "2026-12-12",
-   "checked_newest": "2026-12-12",
+   "important": 26,
+   "checked_oldest": "2026-12-13",
+   "checked_newest": "2026-12-13",
    "age_days": 0,
    "v2_rows": 134,
    "full_text": false,
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 11,
+   "age_days": 12,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-12"
+   "updated": "2026-12-13"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-07",
-   "end": "2026-12-11"
+   "start": "2026-11-08",
+   "end": "2026-12-12"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 3,
@@ -131,7 +131,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 70,
+   "count": 72,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -151,22 +151,22 @@
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
      "clicks": 0,
-     "impressions": 92
+     "impressions": 93
     },
     {
      "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
      "clicks": 0,
-     "impressions": 70
+     "impressions": 72
     },
     {
      "url": "https://mysticaldigits.com/life-path-number-calculator/",
      "clicks": 0,
-     "impressions": 55
+     "impressions": 56
     },
     {
      "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
      "clicks": 1,
-     "impressions": 13
+     "impressions": 15
     },
     {
      "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
@@ -281,7 +281,7 @@
    },
    {
     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 92,
+    "impressions": 93,
     "clicks": 0,
     "queries": 47,
     "intents": {
@@ -328,7 +328,7 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "impressions": 70,
+    "impressions": 72,
     "clicks": 0,
     "queries": 24,
     "intents": {
@@ -432,7 +432,7 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "impressions": 55,
+    "impressions": 56,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -685,7 +685,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 2,
+  "age_days": 3,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -699,13 +699,13 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 24,
-  "listed": 4,
+  "checked": 25,
+  "listed": 7,
   "unknown_rows": 0,
-  "known": 24,
-  "listed_known": 4,
+  "known": 25,
+  "listed_known": 7,
   "first_hand_unknown": 0,
-  "no_byline": 0,
+  "no_byline": 2,
   "pages": [
    {
     "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -736,6 +736,20 @@
     "in_quality_exposed": false
    },
    {
+    "url": "https://mysticaldigits.com/numerology-calculators/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 23,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
     "url": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
     "intent": "",
     "ai_sessions": 0,
@@ -750,14 +764,44 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://mysticaldigits.com/numerology-calculators/",
+    "url": "https://mysticaldigits.com/contact-us/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 12,
+    "impressions": 11,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "author"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://mysticaldigits.com/numerology/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 11,
     "missing": [
      "first_hand",
      "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://mysticaldigits.com/astrology/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 10,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "author"
     ],
     "unknown": [],
     "no_first_hand": true,
@@ -768,10 +812,10 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 24,
+  "checked": 25,
   "lead": {
-   "yes": 21,
-   "partly": 2,
+   "yes": 20,
+   "partly": 4,
    "no": 1,
    "unknown": 0
   },
@@ -824,30 +868,56 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
+   },
+   {
+    "url": "https://mysticaldigits.com/numerology/",
+    "question": "site:mysticaldigits.com",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 3,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://mysticaldigits.com/astrology/",
+    "question": "site:mysticaldigits.com",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 1,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
    }
   ],
   "pages_more": 0
  },
  "ai_access": {
   "status": "measured",
-  "checked": 25,
-  "ok": 25,
+  "checked": 26,
+  "ok": 26,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-12",
+  "crawled": "2026-12-13",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-14",
-   "end": "2026-12-11"
+   "start": "2026-11-15",
+   "end": "2026-12-12"
   },
   "prior": {
-   "start": "2026-10-17",
-   "end": "2026-11-13"
+   "start": "2026-10-18",
+   "end": "2026-11-14"
   },
   "sessions": 2,
   "prior_sessions": 6,
@@ -885,10 +955,10 @@
    }
   ],
   "eligible": {
-   "checked": 25,
+   "checked": 26,
    "eligible": 17,
-   "index_and_crawl": 19,
-   "answer_first": 21
+   "index_and_crawl": 21,
+   "answer_first": 20
   },
   "bing_ai": {
    "status": "missing",
@@ -899,8 +969,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
-  "updated": "2026-12-12"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
+  "updated": "2026-12-13"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -991,6 +1061,22 @@
    "rank": 3
   },
   {
+   "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
+   "kind": "original_evidence",
+   "action": "on /numerology-calculators/, add what you tested, measured or photographed yourself",
+   "page": "https://mysticaldigits.com/numerology-calculators/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 23 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 23,
+   "est": "est. 23 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
    "key": "geo:original_evidence:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
    "kind": "original_evidence",
    "action": "on /angel-number-111-meaning-in-love-twin-flames-career/, add what you tested, measured or photographed yourself",
@@ -1004,23 +1090,55 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 5
   },
   {
-   "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
+   "key": "geo:original_evidence:mysticaldigits.com/contact-us",
    "kind": "original_evidence",
-   "action": "on /numerology-calculators/, add what you tested, measured or photographed yourself",
-   "page": "https://mysticaldigits.com/numerology-calculators/",
+   "action": "on /contact-us/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
+   "page": "https://mysticaldigits.com/contact-us/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 12 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 11 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 12,
-   "est": "est. 12 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 11,
+   "est": "est. 11 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 6
+  },
+  {
+   "key": "geo:original_evidence:mysticaldigits.com/numerology",
+   "kind": "original_evidence",
+   "action": "on /numerology/, add what you tested, measured or photographed yourself",
+   "page": "https://mysticaldigits.com/numerology/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 11 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 11,
+   "est": "est. 11 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 7
+  },
+  {
+   "key": "geo:original_evidence:mysticaldigits.com/astrology",
+   "kind": "original_evidence",
+   "action": "on /astrology/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
+   "page": "https://mysticaldigits.com/astrology/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 10 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 10,
+   "est": "est. 10 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 8
   },
   {
    "key": "geo:ai_index:mysticaldigits.com/the-role-of-birthdays-in-relationships",
@@ -1029,16 +1147,16 @@
    "page": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-14..2026-12-11: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
+   "evidence": "GA4 2026-11-15..2026-12-12: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
    "confidence": "medium",
    "status": "new",
    "existing_action": null,
-   "rank": 6
+   "rank": 9
   }
  ],
- "actions_total": 6,
- "actions_new": 6
+ "actions_total": 9,
+ "actions_new": 9
 }

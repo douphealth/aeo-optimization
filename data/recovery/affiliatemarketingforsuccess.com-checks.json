@@ -1,0 +1,24 @@
+{
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/": {
+  "day": "2026-12-13",
+  "operation_id": "56bc5dae534fec67192492ab5ccb0eac",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-20"
+ },
+ "http://affiliatemarketingforsuccess.com/": {
+  "day": "2026-12-13",
+  "operation_id": "a6a93bcc88fc3d5279beae3f96565c76",
+  "owner": null,
+  "before": 301,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-20"
+ }
+}

@@ -1,6 +1,6 @@
 {
  "domain": "gearuptogrow.com",
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,7 +36,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-12)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-13)",
    "updated": ""
   }
  },
@@ -54,8 +54,8 @@
     "posts_edited_by_both_3d": 3,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 18,
-      "they_duplicated_us": 82,
+      "we_duplicated_them": 19,
+      "they_duplicated_us": 81,
       "same_day": 9
      },
      "inspected_by_both_7d": {
@@ -73,8 +73,8 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 18,
-    "they_duplicated_us": 82,
+    "we_duplicated_them": 19,
+    "they_duplicated_us": 81,
     "same_day": 9
    },
    "inspected_by_both_7d": {
@@ -91,7 +91,7 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 5,
+    "we_duplicated_them": 6,
     "they_duplicated_us": 0,
     "same_day": 0
    },
@@ -108,9 +108,9 @@
   }
  },
  "inspect_today": {
-  "left": 1842,
+  "left": 1840,
   "used": {
-   "douphealth/aeo-optimization": 8
+   "douphealth/aeo-optimization": 10
   },
   "unknown": [
    "douphealth/index-engine"

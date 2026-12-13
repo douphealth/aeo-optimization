@@ -1,5 +1,5 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -55,6 +55,12 @@
     "modified": 16,
     "share": 0.119,
     "engine": 0
+   },
+   {
+    "date": "2026-12-12",
+    "modified": 9,
+    "share": 0.067,
+    "engine": 0
    }
   ],
   "max_share": 0.356,
@@ -66,7 +72,7 @@
    "engine": 0,
    "posts": 135,
    "visible": 16,
-   "clicks_28d": 2,
+   "clicks_28d": 0,
    "urls": [
     "https://plantastichaven.com/philodendron-cordatum-care/",
     "https://plantastichaven.com/heart-shaped-leaves/",
@@ -89,7 +95,7 @@
  },
  "exposed": [],
  "content": {
-  "day": "2026-12-12",
+  "day": "2026-12-13",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-11",

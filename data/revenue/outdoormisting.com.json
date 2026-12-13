@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "domain": "outdoormisting.com",
  "status": "no_ga4",
  "reason": "no GA4 property in sites.yaml",
@@ -32,5 +32,22 @@
    "owner": "owner"
   }
  ],
- "affiliate_clicks": null
+ "affiliate_clicks": null,
+ "split": {
+  "actual": {
+   "organic_revenue": null,
+   "organic_sessions": null,
+   "organic_key_events": null,
+   "currency": null,
+   "source": null
+  },
+  "estimate": null,
+  "attribution_confidence": null,
+  "attribution_basis": "revenue is credited to the default channel group of the session it happened in",
+  "missing": [
+   "GA4 revenue (no_ga4: no GA4 property in sites.yaml)",
+   "affiliate commissions: no earnings source (blocked: needs a network API secret, e.g. an Amazon Associates or affiliate-network reporting key, or the owner's earnings export for the period)",
+   "direct sales (blocked: no Stripe secret, e.g. a restricted STRIPE_API_KEY with read access)"
+  ]
+ }
 }

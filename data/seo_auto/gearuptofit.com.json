@@ -1,16 +1,16 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-09 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
  "candidates": 0,
  "stats": {
   "seo_title_not_seen_by_google": 240,
-  "seo_description_not_seen_by_google": 13,
+  "seo_description_not_seen_by_google": 20,
   "about_site_or_utility": 5,
   "pages": 0,
   "suffix": " | GearUpToFit",

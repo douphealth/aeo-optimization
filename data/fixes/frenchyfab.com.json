@@ -1730,5 +1730,31 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "the description is already 145 characters"
+ },
+ {
+  "date": "2026-12-13",
+  "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+  "target": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"raw food\" → https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "d7b2d65c86",
+  "anchor": "raw food",
+  "how": "pair",
+  "post_id": 4316,
+  "backup": "backups/frenchyfab.com/4316-2026-12-13-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-13T03:52:27Z",
+  "live_status": 200,
+  "intervention_id": "56fe9013358070b8575f63b3c78ae641",
+  "actor": "fixer",
+  "workflow_run": "49062864559"
+ },
+ {
+  "date": "2026-12-13",
+  "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 88 characters"
  }
 ]

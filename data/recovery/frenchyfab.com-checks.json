@@ -1,0 +1,24 @@
+{
+ "https://frenchyfab.com/french-bulldog-behavior-issues-guide/": {
+  "day": "2026-12-13",
+  "operation_id": "2fc6adbf642230da0f8ca44e3a24ef8e",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-20"
+ },
+ "https://frenchyfab.com/french-bulldog-care-guide/": {
+  "day": "2026-12-13",
+  "operation_id": "3f8507526496ddbfc5041f0320125402",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-20"
+ }
+}

@@ -1,28 +1,30 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "domain": "gearuptogrow.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-12..2026-12-09",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-13..2026-12-10",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-12",
-  "end": "2026-12-09",
+  "start": "2026-11-13",
+  "end": "2026-12-10",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 18,
+  "sessions": 17,
   "revenue": null,
-  "ad_impressions": 0
+  "ad_impressions": 0,
+  "key_events": 0.0
  },
  "all_channels": {
   "sessions": 446,
   "revenue": null,
-  "ad_impressions": 0
+  "ad_impressions": 0,
+  "key_events": 0.0
  },
  "revenue_per_organic_visit": null,
  "value_per_visit": null,
@@ -42,14 +44,14 @@
   {
    "key": "no_ad_revenue_link",
    "gap": "Ads are on the site but no ad revenue reaches GA4",
-   "evidence": "1 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-12..2026-12-09",
+   "evidence": "1 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-13..2026-12-10",
    "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
    "owner": "owner"
   },
   {
    "key": "no_affiliate_click_events",
    "gap": "Affiliate clicks are not measured",
-   "evidence": "48 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-12..2026-12-09",
+   "evidence": "48 pages carry affiliate links; GA4 recorded 0 outbound clicks and 0 affiliate events, 2026-11-13..2026-12-10",
    "fix": "Turn on Enhanced measurement > Outbound clicks in GA4, or send an affiliate_click event from the links",
    "owner": "owner"
   },
@@ -71,15 +73,33 @@
  "source": {
   "kind": "ga4",
   "property": "300847192",
-  "pulled": "2026-12-12",
+  "pulled": "2026-12-13",
   "time_zone": "Europe/Athens"
  },
  "affiliate_clicks": {
   "clicks": 0,
   "outbound_clicks": 0,
-  "period": "2026-11-14..2026-12-11",
+  "period": "2026-11-15..2026-12-12",
   "property": "300847192",
   "kind": "proxy",
   "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+ },
+ "split": {
+  "actual": {
+   "organic_revenue": null,
+   "organic_sessions": 17,
+   "organic_key_events": 0.0,
+   "currency": "USD",
+   "source": null
+  },
+  "estimate": null,
+  "attribution_confidence": null,
+  "attribution_basis": "revenue is credited to the default channel group of the session it happened in",
+  "missing": [
+   "GA4 revenue (not_tracked: GA4 recorded no revenue of any kind in any channel, 2026-11-13..2026-12-10)",
+   "affiliate commissions: no earnings source (blocked: needs a network API secret, e.g. an Amazon Associates or affiliate-network reporting key, or the owner's earnings export for the period)",
+   "ad revenue: the ad account is not linked to GA4",
+   "direct sales (blocked: no Stripe secret, e.g. a restricted STRIPE_API_KEY with read access)"
+  ]
  }
 }

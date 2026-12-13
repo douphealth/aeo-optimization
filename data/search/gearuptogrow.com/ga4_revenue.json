@@ -1,9 +1,9 @@
 {
  "property": "300847192",
- "start": "2026-11-12",
- "end": "2026-12-09",
+ "start": "2026-11-13",
+ "end": "2026-12-10",
  "aligned_with": "gsc",
- "pulled": "2026-12-12",
+ "pulled": "2026-12-13",
  "currency": "USD",
  "time_zone": "Europe/Athens",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -12,7 +12,8 @@
   "totalRevenue",
   "purchaseRevenue",
   "totalAdRevenue",
-  "publisherAdImpressions"
+  "publisherAdImpressions",
+  "keyEvents"
  ],
  "ad_impressions_available": true,
  "channels": [
@@ -22,7 +23,8 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Organic Social",
@@ -30,23 +32,26 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Organic Search",
-   "sessions": 18,
+   "sessions": 17,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Referral",
-   "sessions": 7,
+   "sessions": 8,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Unassigned",
@@ -54,7 +59,8 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   }
  ],
  "events": []

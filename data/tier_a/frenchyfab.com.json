@@ -1,5 +1,5 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "picked": [],
  "skipped": [
   {
@@ -8,22 +8,10 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-training-essentials/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-09 (box_updated); tried again on a later run"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-09 (box_updated); tried again on a later run"
-  },
-  {
-   "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
@@ -32,17 +20,17 @@
   }
  ],
  "owner": [],
- "candidates": 7,
- "ymyl_pages": 3,
+ "candidates": 4,
+ "ymyl_pages": 1,
  "counts": {
   "tier_a_quick_answer_tried": 1
  },
  "timing": {
   "select": 0.0,
-  "reads": 0.9,
-  "plan": 0.1,
+  "reads": 1.3,
+  "plan": 0.2,
   "writes": 0.0,
-  "posts_read": 1,
-  "seconds": 3.8
+  "posts_read": 2,
+  "seconds": 3.6
  }
 }

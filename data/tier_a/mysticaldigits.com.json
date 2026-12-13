@@ -1,26 +1,20 @@
 {
- "day": "2026-12-12",
- "picked": [],
+ "day": "2026-12-13",
+ "picked": [
+  {
+   "url": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
+   "id": "ta-mysticaldigits-1197-20261213",
+   "result": "live"
+  }
+ ],
  "skipped": [
   {
-   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
-   "reason": "claims need the owner: the paragraph left would be too short to keep but holds a link or other markup: \"Astro-Seek's numerology calculator? Free. Accurate.\""
-  },
-  {
    "url": "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/what-are-my-astrology-houses/",
    "reason": "held: this engine saved this post on 2026-12-10 (internal_404); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/how-to-learn-numerology-at-home/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/how-to-use-numerology-to-manifest-your-goals/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/numerology-for-creativity-2/",
@@ -28,19 +22,11 @@
   },
   {
    "url": "https://mysticaldigits.com/expression-number-insight/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/hearts-desire-fulfillment/",
    "reason": "held: this engine saved this post on 2026-12-10 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/",
@@ -55,10 +41,6 @@
    "reason": "held: this engine saved this post on 2026-12-12 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://mysticaldigits.com/numerical-secrets-unveiled-decoding-the-language-of-numbers/",
    "reason": "held: this engine saved this post on 2026-12-11 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
@@ -67,72 +49,24 @@
    "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://mysticaldigits.com/unraveling-the-secrets-of-numerology-number-25/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://mysticaldigits.com/how-to-read-astrology-houses/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/natal-astrology-unlocking-your-inner-potential-and-purpose/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-and-relationship-goals/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-sustainable-development/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/zero-in-numerology-the-gateway-to-infinite-possibilities/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "reason": "held: this engine saved this post on 2026-12-13 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://mysticaldigits.com/delve-into-the-meaning-of-26-through-number-numerology/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://mysticaldigits.com/numerology-for-personal-development/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://mysticaldigits.com/numerology-spiritual-practices/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "reason": "held: this engine saved this post on 2026-12-13 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://mysticaldigits.com/pinnacle-cycles-analysis/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/the-science-behind-numerology/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
@@ -143,79 +77,11 @@
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://mysticaldigits.com/finding-love-after-loss-with-numerology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://mysticaldigits.com/numerology-for-kids/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-self-improvement/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-soul-purpose/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/relationship-growth-and-numerology-life-cycles/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/soul-destiny-number/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+   "reason": "held: this engine saved this post on 2026-12-13 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-09 (box_removed); tried again on a later run"
-  },
-  {
-   "url": "https://mysticaldigits.com/best-numerology-calculator/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page's H1 sits inside a layout block: no safe place for a summary"
-  },
-  {
-   "url": "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://mysticaldigits.com/astrology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/how-to-read-numerology-chart/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-power-of-life-path-number-1-2/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-symbols-refresh/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/discovering-the-true-essence-of-life-path-number-13/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
@@ -223,31 +89,56 @@
    "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
+   "url": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  }
- ],
- "owner": [
+  },
   {
-   "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
-   "refresh": "r-mysticaldigits-305-20261212",
-   "why": "claims need the owner"
+   "url": "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/understanding-the-influence-of-number-4-in-numerology/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
+   "reason": "summary: the title asks no question (not read)"
   }
  ],
- "candidates": 65,
- "claims_remembered": 6,
+ "owner": [],
+ "candidates": 30,
+ "claims_remembered": 27,
  "ymyl_pages": 1,
  "counts": {
-  "tier_a_claims_remembered": 6,
-  "tier_a_quick_answer_tried": 3,
-  "tier_a_owner_drafts": 1
+  "tier_a_claims_remembered": 27,
+  "tier_a_live": 1
  },
  "timing": {
   "select": 0.1,
-  "reads": 21.5,
-  "plan": 1.6,
-  "writes": 0.0,
-  "posts_read": 35,
-  "seconds": 29.1
+  "reads": 7.6,
+  "plan": 1.0,
+  "writes": 8.7,
+  "posts_read": 11,
+  "seconds": 22.6
  }
 }

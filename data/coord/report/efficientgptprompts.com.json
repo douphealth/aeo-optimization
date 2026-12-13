@@ -1,6 +1,6 @@
 {
  "domain": "efficientgptprompts.com",
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,27 +36,27 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 1 internal-link suggestions for the owner (autopilot.json of 2026-12-12)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 1 internal-link suggestions for the owner (autopilot.json of 2026-12-13)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
-  "submitted_by_both": 409,
+  "submitted_by_both": 448,
   "inspected_by_both_7d": 1,
   "posts_edited_by_both": 2,
   "posts_edited_by_both_3d": 2,
   "by_repo": {
    "douphealth/amazon-optimization": {
-    "submitted_by_both": 409,
+    "submitted_by_both": 448,
     "inspected_by_both_7d": 1,
     "posts_edited_by_both": 2,
     "posts_edited_by_both_3d": 2,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 165,
-      "they_duplicated_us": 183,
-      "same_day": 61
+      "we_duplicated_them": 228,
+      "they_duplicated_us": 164,
+      "same_day": 56
      },
      "inspected_by_both_7d": {
       "we_duplicated_them": 0,
@@ -73,9 +73,9 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 165,
-    "they_duplicated_us": 183,
-    "same_day": 61
+    "we_duplicated_them": 228,
+    "they_duplicated_us": 164,
+    "same_day": 56
    },
    "inspected_by_both_7d": {
     "we_duplicated_them": 0,
@@ -91,7 +91,7 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 23,
+    "we_duplicated_them": 123,
     "they_duplicated_us": 0,
     "same_day": 0
    },
@@ -108,9 +108,9 @@
   }
  },
  "inspect_today": {
-  "left": 1775,
+  "left": 1776,
   "used": {
-   "douphealth/aeo-optimization": 75
+   "douphealth/aeo-optimization": 74
   },
   "unknown": [
    "douphealth/index-engine"

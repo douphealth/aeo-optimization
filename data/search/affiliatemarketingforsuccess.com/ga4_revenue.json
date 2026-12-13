@@ -1,9 +1,9 @@
 {
  "property": "260509481",
- "start": "2026-11-12",
- "end": "2026-12-09",
+ "start": "2026-11-13",
+ "end": "2026-12-10",
  "aligned_with": "gsc",
- "pulled": "2026-12-12",
+ "pulled": "2026-12-13",
  "currency": "USD",
  "time_zone": "Europe/Athens",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -12,25 +12,28 @@
   "totalRevenue",
   "purchaseRevenue",
   "totalAdRevenue",
-  "publisherAdImpressions"
+  "publisherAdImpressions",
+  "keyEvents"
  ],
  "ad_impressions_available": true,
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 2432,
+   "sessions": 2140,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Organic Search",
-   "sessions": 150,
+   "sessions": 151,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Organic Social",
@@ -38,15 +41,17 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Unassigned",
-   "sessions": 136,
+   "sessions": 127,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Referral",
@@ -54,7 +59,8 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "AI Assistant",
@@ -62,7 +68,8 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   },
   {
    "channel": "Email",
@@ -70,7 +77,8 @@
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
-   "ad_impressions": 0
+   "ad_impressions": 0,
+   "key_events": 0.0
   }
  ],
  "events": [

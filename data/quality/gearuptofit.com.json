@@ -1,5 +1,5 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -79,6 +79,12 @@
     "modified": 4,
     "share": 0.009,
     "engine": 0
+   },
+   {
+    "date": "2026-12-12",
+    "modified": 9,
+    "share": 0.021,
+    "engine": 0
    }
   ],
   "max_share": 0.451,
@@ -89,7 +95,7 @@
    "owner_modified": 197,
    "engine": 1,
    "posts": 439,
-   "visible": 193,
+   "visible": 190,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
@@ -805,18 +811,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
-   "title": "Best Running Shoes for Overpronation: Stability Shoe Guide | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "citations"
-   ],
-   "affiliate_links": 12,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/garmin-venu-4/",
    "title": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery | GearUpToFit",
    "intent": "review",
@@ -908,6 +902,18 @@
    "missing": [
     "first_hand",
     "own_photos"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "title": "Best Running Shoes for Overpronation: Stability Shoe Guide | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
    ],
    "affiliate_links": 10,
    "clicks_28d": 0
@@ -1069,7 +1075,8 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos"
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 8,
    "clicks_28d": 0
@@ -2472,7 +2479,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-12",
+  "day": "2026-12-13",
   "year": 2026,
   "audited": 468,
   "wordpress_day": "2026-12-09",

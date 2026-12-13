@@ -1,10 +1,14 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "picked": [],
  "skipped": [
   {
    "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/essential-gym-equipment-for-an-at-hom-workout-space/",
+   "reason": "held: this engine saved this post on 2026-12-13 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://gearuptofit.com/health/cardio-health/",
@@ -19,128 +23,96 @@
    "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
   },
   {
-   "url": "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://gearuptofit.com/review/nike-vomero-plus/",
    "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/exercising-with-kids/",
-   "reason": "summary: the title asks no question (not read)"
   },
   {
    "url": "https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/",
    "reason": "held for sibling: amazon-optimization saved this post on 2026-12-10 (box_updated); tried again on a later run"
   },
   {
-   "url": "https://gearuptofit.com/running/why-are-you-running/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://gearuptofit.com/about-us/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/ai-recipe-generator/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/calculators/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/editorial-policy/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
+   "url": "https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health/",
+   "url": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
+   "reason": "held: this engine saved this post on 2026-12-12 (meta_trim); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
+   "url": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hiit-for-mental-health/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/",
+   "url": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
+   "url": "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/",
+   "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/health-and-fitness-calculators/",
-   "reason": "summary: the title asks no question (not read)"
+   "url": "https://gearuptofit.com/health/easy-exercises-to-help-you-relieve-from-tinnitus-and-vertigo/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the title asks no question"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/how-body-fat-is-calculated/",
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
+   "url": "https://gearuptofit.com/nutrition/breakfast-recipes-to-lose-belly-fat/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/diet-for-calisthenics/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/good-vs-bad-calories/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/high-calorie-breakfast-for-weight-gain/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/the-best-tdee-calculator/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
+   "url": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 103,
- "claims_remembered": 62,
- "ymyl_pages": 48,
+ "candidates": 80,
+ "claims_remembered": 61,
+ "ymyl_pages": 31,
  "counts": {
-  "tier_a_claims_remembered": 62,
-  "tier_a_quick_answer_tried": 1
+  "tier_a_claims_remembered": 61,
+  "tier_a_quick_answer_tried": 2
  },
  "timing": {
-  "select": 0.3,
-  "reads": 8.7,
-  "plan": 0.5,
+  "select": 0.4,
+  "reads": 10.1,
+  "plan": 1.4,
   "writes": 0.0,
   "posts_read": 12,
-  "seconds": 11.7
+  "seconds": 14.6
  }
 }

@@ -1,79 +1,76 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "picked": [
   {
-   "url": "https://plantastichaven.com/how-to-stake-philodendron/",
-   "id": "ta-plantastichaven-3394-20261212",
+   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
+   "id": "ta-plantastichaven-10719-20261213",
+   "result": "live"
+  },
+  {
+   "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
+   "id": "ta-plantastichaven-3331-20261213",
    "result": "live"
   }
  ],
  "skipped": [
   {
-   "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/houseplants-for-mental-health/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://plantastichaven.com/philodendron-imperial-red-care/",
-   "reason": "held: this engine saved this post on 2026-12-09 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/monstera-care-guide/",
+   "url": "https://plantastichaven.com/houseplants-for-bedrooms/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/brick-planter-in-front-of-house/",
+   "url": "https://plantastichaven.com/philodendron-squamiferum/",
+   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://plantastichaven.com/pothos-propagation/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/bonnie-spider-plant/",
+   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/pruning-and-shaping-philodendron-plants/",
+   "url": "https://plantastichaven.com/blog/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no paragraph of running text"
+  },
+  {
+   "url": "https://plantastichaven.com/about/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page's H1 sits inside a layout block: no safe place for a summary"
+  },
+  {
+   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/houseplants-for-bathrooms/",
+   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/spider-plant-repotting/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+   "url": "https://plantastichaven.com/plant-care-checklist/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
-   "url": "https://plantastichaven.com/monstera-not-splitting/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "url": "https://plantastichaven.com/cane-house-plants/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 40,
- "ymyl_pages": 7,
+ "candidates": 27,
+ "ymyl_pages": 4,
  "counts": {
-  "tier_a_quick_answer_tried": 1,
-  "tier_a_live": 1
+  "tier_a_quick_answer_tried": 4,
+  "tier_a_live": 2
  },
  "timing": {
   "select": 0.0,
-  "reads": 9.5,
-  "plan": 0.3,
-  "writes": 5.7,
+  "reads": 8.1,
+  "plan": 0.7,
+  "writes": 11.5,
   "posts_read": 12,
-  "seconds": 22.3
+  "seconds": 25.6
  }
 }

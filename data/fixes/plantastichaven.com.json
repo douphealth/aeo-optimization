@@ -1709,5 +1709,83 @@
   "http_status": 200,
   "verified": true,
   "detail": "every change confirmed on the live page (read as a browser)"
+ },
+ {
+  "id": "ta-plantastichaven-10719-20261213",
+  "fix": "content_tier_a",
+  "date": "2026-12-13",
+  "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
+  "post_id": 10719,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "summary_added",
+    "after": "Terracotta pots can be good for indoor plants when faster drying and airflow around the root zone are useful, especially for plants that dislike staying wet.",
+    "method": "extractive",
+    "copied_from": {
+     "tested": 40,
+     "paragraph": 1,
+     "section": "",
+     "score": 3.65,
+     "overlap": "4/5",
+     "sentences": 1
+    }
+   }
+  ],
+  "ymyl": false,
+  "words_before": 1391,
+  "words_after": 1417,
+  "modified_before": "2026-11-28T07:48:11",
+  "note": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "backup": "backups/plantastichaven.com/10719-2026-12-13-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "5fcecca3eb0088097109dd22a3bb55e42684515a",
+  "new_sha": "1f0c03a32a86d9e550f8712005d927000f08b814",
+  "at": "2026-12-13T03:59:03+00:00",
+  "kept_modified": true,
+  "after_sha": "1f0c03a32a86d9e550f8712005d927000f08b814",
+  "modified_after": "2026-11-28T07:48:11",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page (read as a browser)"
+ },
+ {
+  "id": "ta-plantastichaven-3331-20261213",
+  "fix": "content_tier_a",
+  "date": "2026-12-13",
+  "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
+  "post_id": 3331,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "summary_added",
+    "after": "You can achieve a dramatically bushier spider plant by focusing on strategic light exposure, consistent watering, proper fertilization, regular trimming, and timely repotting.",
+    "method": "extractive",
+    "copied_from": {
+     "tested": 20,
+     "paragraph": 1,
+     "section": "",
+     "score": 2.3,
+     "overlap": "3/4",
+     "sentences": 1
+    }
+   }
+  ],
+  "ymyl": false,
+  "words_before": 1920,
+  "words_after": 1943,
+  "modified_before": "2026-11-28T07:47:30",
+  "note": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "backup": "backups/plantastichaven.com/3331-2026-12-13-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "c300275b7492fd9784a1156c254e9219ff870da8",
+  "new_sha": "aabdb69e7d3d35658a29c4a6faa64318f3945515",
+  "at": "2026-12-13T03:59:12+00:00",
+  "kept_modified": true,
+  "after_sha": "aabdb69e7d3d35658a29c4a6faa64318f3945515",
+  "modified_after": "2026-11-28T07:47:30",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page (read as a browser)"
  }
 ]
