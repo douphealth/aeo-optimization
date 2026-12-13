@@ -8,6 +8,18 @@ Answer Engine Optimization for a portfolio of websites, run as a loop every day:
 
 It implements the eleven **Answer Engine Optimization** skills, plus **search-console-seo**, **new-business-pitch-builder** and **portfolio-growth-command-center**, from [`.claude/skills/`](.claude/skills/) as code that GitHub Actions runs on schedule. On top it adds indexation, Bing index and crawl health, URL triage, internal links, a value-ranked 90-day plan, impact measurement and monetization. One scheduler, one config file ([`sites.yaml`](sites.yaml)), nine sites.
 
+## Engine v22.1: 2026-12-13
+
+- **Control API fails closed** (C32.A): no write from a preview host, without DASHBOARD_HOST, ALLOWED_EMAILS or a
+  same-origin request, or (except the pause) when GitHub cannot confirm the build is on main. `node --test tests/*.test.mjs`
+  includes the isolated acceptance suite (`tests/control_acceptance.test.mjs`).
+- **`python -m aeo locks-check`** (C32.B): read-only verdict on moving the shared write lock from observe to enforce.
+- **Lost write answers are settled** from the live post before the next write to it, never resent; unsettled ones become
+  one owner row after 3 runs. `contracts/ownership.yaml` v3 names one writer per write kind.
+- **Recovery loop** (C32.C): a root cause per unindexed URL with value, its repair, recovery URLs first in the link plan,
+  a fresh URL Inspection after a live repair and the index state at 7, 14 and 28 days (`data/recovery/<domain>.json`).
+- **Crawl freshness** (C32.D): unchanged, clean URLs wait for their weekly turn (replay: up to -39% planned page fetches).
+
 ## Engine v21: 2026-12-12
 
 - **Recovery cohort:** on a site under 50% indexed, `data/recovery/<domain>.json` ranks every unindexed URL with

@@ -2120,3 +2120,90 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
 - Not findings: the download token of a public Firebase image (a UUID after `alt=media&token=`, the & escaped or not,
   on Firebase's own hosts), values made of three or more whole words or short numbers joined by hyphens or spaces. Each
   match is judged by itself: a real value on the same line is still found.
+
+## C32 Engine v22.1: fail-closed control, settled write outcomes, recovery loop, fresher crawl (2026-12-13)
+
+### C32.A Control API fails closed (`functions/api/[[path]].js`, `functions/lib/operations.js`)
+- Writes (and the ledger read) need the production deployment, proven positively: `DASHBOARD_HOST` set and equal to the
+  request's host (a preview's `<hash>.<project>.pages.dev` never is) and, where Pages names it (`CF_PAGES_BRANCH`), the
+  production branch (`PRODUCTION_BRANCH`, default main). No `DASHBOARD_HOST`: read-only. A preview given production
+  secrets or the production D1 binding still cannot write. `ALLOWED_EMAILS` is required for writes.
+- A write carries `Origin` equal to the request's origin, or (no Origin) `Sec-Fetch-Site: same-origin`; neither is
+  refused (the pause too).
+- A decision other than the pause needs GitHub's own compare answer that the build is on main (`identical` or `ahead`);
+  an unreadable compare (any non-2xx, network error) or another status refuses it (503 / 409). A manifest without
+  `revision`, `generated` or `sites` refuses with "Unreadable revision manifest" (503), never a 500.
+- A lost dispatch answer expires to "outcome unknown" only after a run list that was read; while GitHub's run list
+  cannot be read it stays `unknown` (no evidence that no run started).
+- The pause: login, allow list, production host and same origin still required. A site pause names a site the build's
+  manifest lists, else one `sites.yaml` on main configures (read through GitHub); neither: "Unknown scope".
+- `tests/control_acceptance.test.mjs`: the real API on the production SQL in node:sqlite, signed test JWTs, a fake
+  GitHub: signed out, wrong audience/team/email, expired, preview host, branch build, no DASHBOARD_HOST, no allow list,
+  CSRF (cross-origin, no origin evidence), replay, 20 concurrent identical requests, lost answer, unreadable compare,
+  manifest without fields, pause without manifest, pause during an open operation.
+
+### C32.B Locks check, settled outcomes, write ownership (`aeo/lockscheck.py`, `aeo/journal.py`, `aeo/wp.py`, `contracts/ownership.yaml`)
+- `python -m aeo locks-check [--no-probe]` (read-only, no config): configuration, store reachability (one read of
+  `_probe/aeo-locks-check.json`; a missing record is reachable), locked writes and refusals over 14 days, this engine's
+  leftover live locks (listed on a file:// store; the journal's own-lock notes on any store), open and dead-lettered
+  outcomes, siblings publishing nothing, open write conflicts, and one verdict: off | not configured | store unreachable |
+  not ready | ready for enforce (the owner's switch) | enforcing. Written to `data/connections.json` `locks_check`; the
+  Autopilot workspace shows it. It never writes a lock, changes the mode or sets a secret.
+- Before any new write to a post (not a rollback), `WordPress._write` settles every earlier run's open "sent" line for
+  that post from the live copy (`journal.settle_from`): the post holds the change: done; it still holds the copy the
+  write was made against: failed; anything else: superseded (changed since; whether it landed cannot be told). Nothing
+  is sent again. A line the copy cannot settle (no content revision, post unreadable) is noted `unresolved` once per run
+  and the new write is held (`JournalPending`, phase `held`); an unreadable journal holds too. After
+  `journal.DEAD_LETTER_RUNS` (3) runs, doctor raises one owner row per operation (source `journal`, key
+  `journal dead-letter <op_id>`) with the evidence. `pending` covers the whole kept journal (30 days), not 7.
+- `contracts/ownership.yaml` v3: `writes` maps every engine write kind (control.FIXES, seo_meta, the undo commands, the
+  helper install) to one scope, owned by exactly one engine; `conflicts` lists AEO write kinds in a scope another engine
+  owns (today `affiliate_rel` in ACE's affiliate_compliance: the owner decides; nothing changed what runs); `siblings`
+  records GrowthPilot (douphealth/growthpilot-ai) as publishing nothing (checked 2026-12-13 with `gh api`: no
+  data/coord, edit or lock files on any of its 8 branches; it reads the siblings' coord files and submits to IndexNow
+  itself). No client is built for it. `tests/test_v22_ownership.py` fails on a write kind without an entry.
+
+### C32.C Indexation recovery loop (`aeo/recovery.py`, `links.py`, `execute.py`, `searchdata.refresh_index`)
+- `recovery.cause`: one class per unindexed URL with value, with evidence and `confirmed` (an observation names it:
+  Google's coverage words, the served tags, our Googlebot-UA fetch) or a hypothesis: live_404_equity, unverified_status,
+  waf_challenge (runner vantage; Google's successful fetch makes it a hypothesis), robots_blocked, noindex (`set_by`: the
+  engine's prune record, research.noindex's finding, else "not known"), redirect_chain (2+ hops), canonical_elsewhere,
+  duplicate_twin, soft_404 (Google's word, or a crawled-not-indexed page under 1,500 characters of text: hypothesis),
+  crawled_not_indexed, not_discovered (with "not in the sitemap" / "no internal links"), not_inspected.
+- `recovery.repairs_for` / `REPAIRS`: each class -> repairs with handler and executor: `fix:internal_links`,
+  `fix:internal_redirect`, owner proposals one per URL (`owner:sitemap`, `owner:canonical`, `owner:noindex_lift`,
+  `owner:robots`, `owner:waf`, `owner:redirect_301` only where propose_redirect found a target, `owner:refresh`),
+  `undo:unprune` for the engine's own prune, read-only research. `applied` is always false. A refresh candidate is held
+  while `updates.evaluation_hold` is on (an unknown hold holds); internal links judge no traffic and run.
+- `links.plan(priority=…)`: up to 20 cohort URLs whose repair is internal links go first, under every existing gate.
+- `execute` runs `recovery.track` daily: each fixer `internal_links` record with a cohort URL as target and result
+  `live` is a live repair with its operation id (the write journal's `op_id` for that post and day, else
+  `fix:<source>><target>@<day>`); `tracking[<url>]` holds `first_live`, the baseline (last inspection before it),
+  checkpoints 7/14/28 days (`state` from the last inspection up to the checkpoint + 3 days, `changed` only when both
+  states are known; no inspection: null, never "not indexed"), and `inspect_queued`. A rebuild of the cohort keeps
+  `tracking`. `searchdata.refresh_index` puts `inspect_queued` URLs first in its bounded recovery slice
+  (min(12, limit/4)), not twice a day, only where no sibling inspected them lately, inside the quota.
+
+### C32.D Crawl freshness (`crawler.fresh_urls`, `build_page_set(fresh=…)`)
+- A sitemap URL checked within 7 days, whose sitemap lastmod is known and equal to the one recorded at that check
+  (`lastmod_checked`), and whose last Googlebot fetch was a clean 200 (no challenge, no app shell) waits for its weekly
+  turn. Critical, recent, top-cited, top-demand and comparison pages stay daily; a URL without a lastmod is never
+  skipped; GPTBot sampling and per-UA rows are unchanged. No conditional GET (0 of 2,686 GETs answered 304).
+- Replay on the 2026-12-13 data (7 days of planning, no fetch, every lastmod assumed unchanged: an upper bound): planned
+  page fetches 15,295 -> 9,326 (-39%). Not a run-time claim.
+
+### C32.E Ranking and closure attribution (`priority.py`, `store.save_actions`)
+- `priority.freshness`: 1.0 when the row was last seen within 7 days, 0.7 within 28, 0.4 older, 0.7 unknown; `apply`
+  stores it on the row. `rank_value` = value x confidence x freshness x risk (risk is the penalty for irreversible or
+  costly work); the unit sorts before the value, so clicks, AI sessions and page counts are never compared or added;
+  cost breaks ties only. `app.js` `sortKey` mirrors it.
+- `store._last_note` reads "closed <day>: …" notes (answerability, entity) as evidence; a closure saved without any note
+  carries `closed_by.evidence_missing: true`. `tests/test_v22_closed_by.py` scans every close path and every
+  `store.close_action` / `close_group` call for evidence.
+- Since v20 merged (2026-12-11 23:47) one row closed (publish_index, with evidence): 1 of 1 attributed.
+
+### C32.F Execution counts
+- AUTO_RESEARCH / AUTO_PREPARE / AUTO_VALIDATE read 0 on 2026-12-13 by design (C26.A): all 39 routed rows had a current
+  (within RESULT_TTL_DAYS) done or partial handler result from the 12-10..12-12 execute runs, so `classify` hands them to
+  the owner with the findings. `execution.counts` adds `engine_prepared`: open owner rows whose decision carries an
+  engine result.
