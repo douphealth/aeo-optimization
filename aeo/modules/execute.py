@@ -739,7 +739,11 @@ def run(ctx, site: Site) -> dict:
     want = plan_rows(site, ctx.day)
     out = {"handlers": {}, "closed": 0, "failed": 0}
     start = time.monotonic()
-    for name, rows in sorted(want.items()):
+    from .. import priority
+    # The existing portfolio priority contract, not alphabetic handler names, drives the budget.
+    ordered = sorted(want.items(), key=lambda item: (min(priority.sort_key(r) for r in item[1]), item[0]))
+    for name, rows in ordered:
+        rows = sorted(rows, key=priority.sort_key)
         h = reg.get(name)
         if h is None or h.mode == "execute":
             continue

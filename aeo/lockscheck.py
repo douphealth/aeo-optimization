@@ -75,7 +75,7 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
     refusals = [{"phase": r.get("phase"), "at": r.get("at"), "domain": r.get("domain"), "why": str(r.get("why") or "")[:160]}
                 for r in rows if r.get("phase") in ("refused", "deferred")]
     open_outcomes = [{"domain": r.get("domain"), "op_id": r.get("op_id"), "at": r.get("at"), "url": r.get("url")}
-                     for r in journal.unfinished(days=sharedlocks.READY_DAYS)]
+                     for r in journal.unfinished(days=None)]
     dead = journal.dead_letters()
     if current == "off":
         verdict = "off"
@@ -85,7 +85,7 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
         verdict = "store unreachable"
     elif current == "enforce":
         verdict = "enforcing"
-    elif ready["ready"] and reachable and not stale["live"] and not stale["journal_notes"] and not dead:
+    elif ready["ready"] and reachable and not stale["live"] and not stale["journal_notes"] and not dead and not open_outcomes:
         verdict = "ready for enforce (the owner's switch)"
     else:
         verdict = "not ready"
@@ -96,6 +96,8 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
         why.append(f"{len(stale['live'])} lock(s) of this engine left in the store")
     if stale["journal_notes"]:
         why.append(f"{stale['journal_notes']} write(s) met this engine's own leftover lock")
+    if open_outcomes:
+        why.append(f"{len(open_outcomes)} unresolved write outcome(s); reconcile before enforcement")
     if dead:
         why.append(f"{len(dead)} write(s) with an outcome unresolved over {journal.DEAD_LETTER_RUNS} runs")
     from . import ownership

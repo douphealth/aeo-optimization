@@ -67,6 +67,9 @@ def record(op: str, domain: str, phase: str, required: bool = False, **fields) -
             p.parent.mkdir(parents=True, exist_ok=True)
             with p.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row, sort_keys=True) + "\n")
+                if required:
+                    f.flush()
+                    os.fsync(f.fileno())
     except OSError as exc:
         print(f"[journal] not written ({type(exc).__name__}): {op} {domain} {fields.get('post_id')}", flush=True)
         if required:
@@ -75,18 +78,47 @@ def record(op: str, domain: str, phase: str, required: bool = False, **fields) -
     return row
 
 
-def entries(domain: str | None = None, days: int = KEEP_DAYS) -> list[dict]:
+# Per-file cache: old run files are immutable. Never interpret a damaged or unreadable
+# write journal as an empty one. Cache invalidation includes inode, size and nanosecond mtime.
+_file_cache = {}
+
+
+def _read_rows(p) -> list[dict]:
+    st = p.stat()
+    stamp = (st.st_ino, st.st_size, st.st_mtime_ns)
+    cached = _file_cache.get(p)
+    if cached is not None and cached[0] == stamp:
+        return cached[1]
+    rows = []
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+            if not isinstance(row, dict):
+                raise ValueError("not a JSON object")
+        except ValueError as exc:
+            raise JournalError(f"unreadable journal {p.name}:{n}") from exc
+        rows.append(row)
+    _file_cache[p] = (stamp, rows)
+    return rows
+
+
+def entries(domain: str | None = None, days: int | None = KEEP_DAYS) -> list[dict]:
+    """Recent events for telemetry, or every retained event with days=None for safety."""
     d = _dir()
     if not d.exists():
         return []
-    oldest = (datetime.now(timezone.utc).date() - timedelta(days=days)).isoformat()
+    oldest = (datetime.now(timezone.utc).date() - timedelta(days=days)).isoformat() if days is not None else None
     out = []
-    for p in sorted(d.glob("*.jsonl")):
-        if p.name[:10] < oldest:
-            continue
-        for row in store.read_jsonl(p):
-            if isinstance(row, dict) and (domain is None or row.get("domain") == domain):
-                out.append(row)
+    with _lock:
+        paths = sorted(d.glob("*.jsonl"))
+        for p in paths:
+            if oldest is not None and p.name[:10] < oldest:
+                continue
+            for row in _read_rows(p):
+                if domain is None or row.get("domain") == domain:
+                    out.append(dict(row))
     return out
 
 
@@ -102,7 +134,7 @@ CLOSING = ("done", "failed", "skipped", "superseded")
 DEAD_LETTER_RUNS = 3      # v22 (C32.B): an outcome unresolved on this many runs becomes one owner row
 
 
-def unfinished(domain: str | None = None, days: int = 7) -> list[dict]:
+def unfinished(domain: str | None = None, days: int | None = 7) -> list[dict]:
     """"sent" lines with no "done", "failed" or "skipped" line of the same request: the save may or may not have
     landed ("unknown", a timeout the live re-read could not settle, stays here too)."""
     rows = entries(domain, days)
@@ -113,8 +145,8 @@ def unfinished(domain: str | None = None, days: int = 7) -> list[dict]:
 def pending(domain: str, post_id=None, kind: str | None = None, rows: list[dict] | None = None,
             other_runs: bool = True) -> list[dict]:
     """v22 (C32.B): "sent" lines of this site (of earlier runs with `other_runs`) whose outcome is still open over the
-    whole kept journal (KEEP_DAYS, not unfinished()'s 7 days: an old unknown is never forgotten by age)."""
-    rows = entries(domain, KEEP_DAYS) if rows is None else rows
+    whole retained journal (not a rolling window: unresolved requests never expire)."""
+    rows = entries(domain, None) if rows is None else rows
     closed = {r.get("req") for r in rows if r.get("phase") in CLOSING}
     me = run_id()
     return [r for r in rows if r.get("phase") == "sent" and r.get("req") not in closed
@@ -208,7 +240,7 @@ def owner_settle(req: str, by: str = "owner") -> int:
     """`aeo decide journal settle <request id>` (control): the open line of that one send is settled "superseded" by
     the owner (nothing sent again) and its dead-letter row closes. Returns the number of lines settled."""
     n = 0
-    for line in [r for r in unfinished(None, KEEP_DAYS) if str(r.get("req") or "") == req]:
+    for line in [r for r in unfinished(None, None) if str(r.get("req") or "") == req]:
         settle(line, "superseded", f"settled by {by}: the owner checked the live post")
         n += 1
     for r in store.actions():
@@ -220,14 +252,14 @@ def owner_settle(req: str, by: str = "owner") -> int:
 def settle(line: dict, phase: str, why: str) -> dict:
     """Close an open line with the outcome read from the live post (same `req`, so unfinished() drops it)."""
     keep = {k: line.get(k) for k in ("req", "op_id", "kind", "post_id", "url")}
-    return record(str(line.get("op") or ""), str(line.get("domain") or ""), phase, settled=True,
+    return record(str(line.get("op") or ""), str(line.get("domain") or ""), phase, required=True, settled=True,
                   settles_run=line.get("run"), why=why, **keep)
 
 
 def note_unresolved(line: dict, why: str, rows: list[dict] | None = None) -> bool:
     """Record once per run that an open line was looked at and could not be settled (phase "unresolved", not a
     closing phase). True when a line was written."""
-    rows = entries(line.get("domain"), KEEP_DAYS) if rows is None else rows
+    rows = entries(line.get("domain"), None) if rows is None else rows
     me = run_id()
     if any(r.get("phase") == "unresolved" and r.get("req") == line.get("req") and r.get("run") == me for r in rows):
         return False
@@ -239,7 +271,7 @@ def note_unresolved(line: dict, why: str, rows: list[dict] | None = None) -> boo
 
 def dead_letters(domain: str | None = None, rows: list[dict] | None = None) -> list[dict]:
     """Open lines that DEAD_LETTER_RUNS or more runs looked at without settling: {line, runs, last_why}."""
-    rows = entries(domain, KEEP_DAYS) if rows is None else rows
+    rows = entries(domain, None) if rows is None else rows
     closed = {r.get("req") for r in rows if r.get("phase") in CLOSING}
     seen: dict[str, list[dict]] = {}
     for r in rows:
@@ -257,14 +289,29 @@ def dead_letters(domain: str | None = None, rows: list[dict] | None = None) -> l
 
 
 def prune(days: int = KEEP_DAYS) -> int:
-    """Delete journal files older than `days` (housekeeping)."""
+    """Prune only a settled prefix. Preserve the earliest unresolved send and all subsequent evidence."""
     d = _dir()
     if not d.exists():
         return 0
     oldest = (datetime.now(timezone.utc).date() - timedelta(days=days)).isoformat()
-    n = 0
-    for p in d.glob("*.jsonl"):
-        if p.name[:10] < oldest:
-            p.unlink(missing_ok=True)
-            n += 1
-    return n
+    with _lock:
+        paths = sorted(d.glob("*.jsonl"))
+        try:
+            by_file = {p: _read_rows(p) for p in paths}
+        except (OSError, ValueError) as exc:
+            print(f"[journal] retention held: {type(exc).__name__}", flush=True)
+            return 0
+        closed = {r.get("req") for rows in by_file.values() for r in rows if r.get("phase") in CLOSING and r.get("req")}
+        for p, rows in by_file.items():
+            if any(r.get("phase") == "sent" and (not r.get("req") or r["req"] not in closed) for r in rows):
+                oldest = min(oldest, p.name[:10])
+        # Preserve terminal evidence for any sends kept in the retained suffix, even if file dates disagree.
+        retained = {r.get("req") for p, rows in by_file.items() if p.name[:10] >= oldest
+                    for r in rows if r.get("phase") == "sent" and r.get("req")}
+        n = 0
+        for p, rows in by_file.items():
+            if p.name[:10] < oldest and not any(r.get("req") in retained for r in rows):
+                p.unlink(missing_ok=True)
+                _file_cache.pop(p, None)
+                n += 1
+        return n

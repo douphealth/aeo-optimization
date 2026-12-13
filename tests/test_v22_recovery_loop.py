@@ -94,7 +94,7 @@ def test_a_live_repair_is_tracked_with_its_operation_and_checkpoints(site_files)
     keto = f"https://{D}/keto/keto-diet-basics/"
     store.write_json(store.data("fixes", f"{D}.json"), [
         {"fix": "internal_links", "result": "live", "url": f"https://{D}/running/best-trail-running-shoes/", "target": keto,
-         "post_id": "12", "at": "2026-11-20T03:00:00Z", "date": "2026-11-20"},
+         "post_id": "12", "request_id": "r1", "op_id": "op-77", "at": "2026-11-20T03:00:00Z", "date": "2026-11-20"},
         {"fix": "internal_links", "result": "skipped", "url": f"https://{D}/x/", "target": keto, "date": "2026-11-21"}])
     from aeo import journal
     journal.record("save", D, "done", req="r1", op_id="op-77", kind="posts", post_id=12)
@@ -104,19 +104,15 @@ def test_a_live_repair_is_tracked_with_its_operation_and_checkpoints(site_files)
        f"{keto},2026-11-28,PASS,Submitted and indexed,,,,,,2026-11-27,MOBILE\n")
     _w(root / "data" / "search" / D / "gsc_index_history.csv",
        "url,inspected,verdict,coverage\n" f"{keto},2026-11-10,NEUTRAL,Crawled - currently not indexed\n")
-    # the journal's op id for that save, matched by post and day
-    import aeo.recovery as rec
-    orig = rec._op_id
-    rec._op_id = lambda domain, pid, day: "op-77" if str(pid) == "12" and day[:10] == "2026-11-20" else orig(domain, pid, day)
-    try:
-        out = recovery.track(S, date(2026, 12, 13))
-    finally:
-        rec._op_id = orig
+    # The verified fix carries the exact receipt, not a guessed same-day operation.
+    out = recovery.track(S, date(2026, 12, 13))
     e = recovery.load(D)["tracking"][norm_url(keto)]
     assert [x["op_id"] for x in e["repairs"]] == ["op-77"], "one repair: the skipped record is not live"
     assert e["baseline"]["state"] == "Crawled - currently not indexed"
     assert e["checks"]["7"]["state"] == "indexed" and e["checks"]["7"]["changed"] is True
-    assert e["checks"]["14"]["inspected"] == "2026-11-28", "a checkpoint names the inspection its state comes from"
+    assert e["checks"]["14"]["inspected"] is None, "a day-8 observation is not a day-14 observation"
+    assert e["checks"]["14"]["direction"] == "unknown"
+    assert e["repairs"][0]["request_id"] == "r1"
     assert e["checks"]["28"] == {"due": "2026-12-18", "state": None}
     assert out["tracked"] == 1
     # a rebuild of the cohort never drops the measurement

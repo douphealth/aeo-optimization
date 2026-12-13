@@ -4197,7 +4197,7 @@
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     BOOTED = true;
     route();
-    need("more");   // right after the first paint, so no view or button waits for it later
+    // Deferred evidence is requested by the existing guarded reads, not by opening Today.
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

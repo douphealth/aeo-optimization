@@ -274,6 +274,10 @@ class WordPress:
         v22 review (C32.B): a field write passes `check` ({"settle_by": status | meta | redirect, "expect": the hash
         of what it sets (journal.expect_hash), "expect_keys", ...}), stored on its "sent" line only, so a later run can
         settle a lost answer from the field itself (journal.settle_field), not only content saves from rev_after."""
+        # A receipt is scoped to this thread and this attempted write, never a previous save.
+        if getattr(self, "_local", None) is None:
+            self._local = threading.local()
+        self._local.write_receipt = None
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
@@ -305,6 +309,7 @@ class WordPress:
                     limits.reserve(op, dom, restoring=undo, **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra, **(check or {}))
+                    self._local.write_receipt = {"request_id": req, "op_id": oid, "op": op, "post_id": post_id}
                 except journal.JournalError as exc:
                     # v21 review: a restore of the engine's own change (or an owner undo) goes ahead without its line:
                     # leaving the engine's change live is worse than an unjournaled undo. Never a new write.
@@ -340,6 +345,11 @@ class WordPress:
             journal.record(op, dom, "refused", **base, why=str(exc)[:200])
             raise LockRefused(str(exc)) from None
 
+    @property
+    def last_write_receipt(self) -> dict | None:
+        """Exact identity of this thread's most recent journaled send, not proof it landed."""
+        return getattr(getattr(self, "_local", None), "write_receipt", None)
+
     def _journal_gate(self, op: str, dom: str, post_id, base: dict) -> None:
         """v22 (C32.B): before any new write to a post, every earlier run's write to it whose outcome is open ("sent"
         with no outcome: a lost answer, "unknown") is settled from the live post (journal.settle_from: done, failed or
@@ -347,7 +357,7 @@ class WordPress:
         is deferred (JournalPending); after journal.DEAD_LETTER_RUNS runs it is one owner row (doctor). An unreadable
         journal is no evidence that nothing is open: deferred too. A rollback (restoring) never waits here."""
         try:
-            rows = journal.entries(dom, journal.KEEP_DAYS)
+            rows = journal.entries(dom, None)
         except Exception as exc:  # noqa: BLE001 - fail closed
             why = f"the write journal could not be read ({type(exc).__name__}): nothing new is sent to {post_id}"
             journal.record(op, dom, "held", **base, why=why)

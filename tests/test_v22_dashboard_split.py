@@ -54,7 +54,7 @@ def test_the_build_writes_per_site_files_and_views_load_only_their_scope(home): 
     assert "/sites/*\n  Cache-Control: no-cache" in (dist / "_headers").read_text(encoding="utf-8")
     assert data["lazy"]["more"]["split"] == ["missions"]          # the fixture's per-site deferred key
     today = _render(data_json, "2026-12-04T09:00:00Z", "today", "wait:50")
-    assert today["files"] == ["more.json"]                         # the today view reads no site's rows
+    assert today["files"] == []                                    # Today needs only its first-paint slice
     one = _render(data_json, "2026-12-04T09:00:00Z", "site/a.com", "wait:50", "growth", "wait:50")
     assert one["files"] == ["more.json", "sites/a.com.json"]
     every = _render(data_json, "2026-12-04T09:00:00Z", "growth", "wait:50")

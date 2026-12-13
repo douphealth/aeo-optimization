@@ -296,16 +296,15 @@ def journal_dead_letters(today: date | None = None) -> int:
     the number of dead letters."""
     from .. import journal
     dead = journal.dead_letters()
-    # a dead-letter row whose line is settled (by a later run or the owner) or aged out of the journal closes
+    # a dead-letter row closes only after the send has a terminal outcome; unresolved sends never age out
     # keyed by the request id (one send), never the op id (v22 review 2: stable across runs for the same change)
-    open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, journal.KEEP_DAYS)}
+    open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, None)}
     for r in store.actions():
         key = str(r.get("key") or "")
         if r.get("status") != "done" and r.get("source") == "journal" and key.startswith("journal dead-letter "):
             req = key.rsplit(" ", 1)[-1]
             if req not in open_reqs:
-                store.close_action(r["id"], today, f"journal: request {req} settled or aged out of the journal "
-                                                   f"({journal.KEEP_DAYS} days); nothing sent again")
+                store.close_action(r["id"], today, f"journal: request {req} no longer unresolved; nothing sent again")
     for d in dead:
         line = d["line"]
         op, req = str(line.get("op_id") or ""), str(line.get("req") or "")
