@@ -297,27 +297,28 @@ def journal_dead_letters(today: date | None = None) -> int:
     from .. import journal
     dead = journal.dead_letters()
     # a dead-letter row whose line is settled (by a later run or the owner) or aged out of the journal closes
-    open_ops = {str(r.get("op_id") or r.get("req") or "") for r in journal.unfinished(None, journal.KEEP_DAYS)}
+    # keyed by the request id (one send), never the op id (v22 review 2: stable across runs for the same change)
+    open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, journal.KEEP_DAYS)}
     for r in store.actions():
         key = str(r.get("key") or "")
         if r.get("status") != "done" and r.get("source") == "journal" and key.startswith("journal dead-letter "):
-            op = key.rsplit(" ", 1)[-1]
-            if op not in open_ops:
-                store.close_action(r["id"], today, f"journal: op {op} settled or aged out of the journal "
+            req = key.rsplit(" ", 1)[-1]
+            if req not in open_reqs:
+                store.close_action(r["id"], today, f"journal: request {req} settled or aged out of the journal "
                                                    f"({journal.KEEP_DAYS} days); nothing sent again")
     for d in dead:
         line = d["line"]
-        op = str(line.get("op_id") or line.get("req") or "")
+        op, req = str(line.get("op_id") or ""), str(line.get("req") or "")
         where = str(line.get("url") or f"{line.get('kind')}/{line.get('post_id')}")
         store.add_action(
             str(line.get("domain") or ""),
             f"Check whether the engine's {line.get('op')} of {where} (sent {line.get('at')}) is live, then settle it: "
             "its answer was lost and the live post cannot tell. New engine writes to this post are held; the change is "
-            "never sent again",
+            f"never sent again (settle: aeo decide journal settle {req})",
             "journal", owner="owner", link=str(line.get("url") or ""),
             evidence=(f"op {op}; request {line.get('req')}; run {line.get('run')}; unresolved on {len(d['runs'])} runs "
                       f"({', '.join(d['runs'])}): {d['last_why']}"),
-            when=today, key=f"journal dead-letter {op}", urls=[str(line["url"])] if line.get("url") else None)
+            when=today, key=f"journal dead-letter {req}", urls=[str(line["url"])] if line.get("url") else None)
     return len(dead)
 
 

@@ -123,14 +123,25 @@ def pending(domain: str, post_id=None, kind: str | None = None, rows: list[dict]
             and (kind is None or r.get("kind") == kind)]
 
 
+def field_norm(key: str, v):
+    """A field's setting as the write's own read-back compares it (v22 review 2): Yoast deletes a robots value equal to
+    its default, so unset, "" and "0" are one setting; Rank Math's robots list in any order, None as no list; text
+    with WordPress's whitespace folding."""
+    if key.startswith("_yoast_wpseo_meta-robots"):
+        return "" if v in (None, "", "0", 0) else str(v).strip()
+    if key == "rank_math_robots":
+        items = v if isinstance(v, (list, tuple)) else ([] if v in (None, "") else [v])
+        return sorted({str(x).strip() for x in items if str(x).strip()})
+    if isinstance(v, (list, tuple)):
+        return sorted(" ".join(str(x).split()) for x in v)
+    return " ".join(str(v if v is not None else "").split())
+
+
 def expect_hash(values: dict) -> str:
     """v22 review (C32.B): what a field write sets, as a short hash stored on its "sent" line (never the text itself),
-    so a later run can settle a lost answer from the field: whitespace is folded as WordPress folds it, lists sorted."""
-    def norm(v):
-        if isinstance(v, (list, tuple)):
-            return sorted(norm(x) for x in v)
-        return " ".join(str(v if v is not None else "").split())
-    raw = json.dumps({str(k): norm(v) for k, v in values.items()}, sort_keys=True)
+    so a later run can settle a lost answer from the field; each value normalised as its plugin stores it
+    (field_norm), so the hash of what was sent and of what landed agree."""
+    raw = json.dumps({str(k): field_norm(str(k), v) for k, v in values.items()}, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -181,8 +192,10 @@ def settle_field(line: dict, now: dict | None) -> tuple[str, str]:
 
 
 def owner_settled(domain: str) -> set[str]:
-    """op ids whose dead-letter row (doctor, key "journal dead-letter <op>") the owner closed: the owner looked and
-    settled it, so its line no longer holds writes."""
+    """Request ids whose dead-letter row (doctor, key "journal dead-letter <req>") is closed: the owner looked and
+    settled that one send, so its line no longer holds writes. Keyed by the request id, never the op id (v22 review
+    2): an op id is stable across runs for the same change, so a closed row keyed by it would settle every later lost
+    answer of that change without anyone looking."""
     out = set()
     for r in store.actions():
         key = str(r.get("key") or "")
@@ -191,16 +204,16 @@ def owner_settled(domain: str) -> set[str]:
     return out
 
 
-def owner_settle(op: str, by: str = "owner") -> int:
-    """`aeo decide journal settle <op_id>` (control): every open line of that op id is settled "superseded" by the
-    owner (nothing sent again) and its dead-letter row closes. Returns the number of lines settled."""
+def owner_settle(req: str, by: str = "owner") -> int:
+    """`aeo decide journal settle <request id>` (control): the open line of that one send is settled "superseded" by
+    the owner (nothing sent again) and its dead-letter row closes. Returns the number of lines settled."""
     n = 0
-    for line in [r for r in unfinished(None, KEEP_DAYS) if str(r.get("op_id") or r.get("req")) == op]:
+    for line in [r for r in unfinished(None, KEEP_DAYS) if str(r.get("req") or "") == req]:
         settle(line, "superseded", f"settled by {by}: the owner checked the live post")
         n += 1
     for r in store.actions():
-        if r.get("status") != "done" and str(r.get("key") or "") == f"journal dead-letter {op}":
-            store.close_action(r["id"], None, f"settled by {by} (aeo decide journal settle {op})")
+        if r.get("status") != "done" and str(r.get("key") or "") == f"journal dead-letter {req}":
+            store.close_action(r["id"], None, f"settled by {by} (aeo decide journal settle {req})")
     return n
 
 

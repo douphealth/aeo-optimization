@@ -10,18 +10,19 @@ from test_setup_remote import _load
 
 
 def _sent(op="abcdef0123456789", **kw):
-    return journal.record("seo_meta", "ex.com", "sent", req=kw.pop("req", "r1"), op_id=op, kind="posts", post_id=5,
+    return journal.record("seo_meta", "ex.com", "sent", req=kw.pop("req", "a1b2c3d4e5f6"), op_id=op, kind="posts", post_id=5,
                           url="https://ex.com/p/", **kw)
 
 
 def test_aeo_decide_journal_settle_settles_the_line_and_closes_its_row(monkeypatch, tmp_path):
     monkeypatch.setattr(store, "ROOT", tmp_path)
-    assert control.parse_cli(["journal", "settle", "abcdef0123456789"]) == ("journal", "abcdef0123456789", "settle", "")
-    assert control.validate("journal", "abcdef0123456789", "settle") is None
+    assert control.parse_cli(["journal", "settle", "a1b2c3d4e5f6"]) == ("journal", "a1b2c3d4e5f6", "settle", "")
+    assert control.validate("journal", "a1b2c3d4e5f6", "settle") is None
+    assert control.validate("journal", "abcdef0123456789", "settle")      # an op id is not a request id (review 2)
     assert control.validate("journal", "../x", "settle")
     _sent()
-    row = store.add_action("ex.com", "Check whether ...", "journal", owner="owner", key="journal dead-letter abcdef0123456789")[0]
-    assert journal.owner_settle("abcdef0123456789") == 1
+    row = store.add_action("ex.com", "Check whether ...", "journal", owner="owner", key="journal dead-letter a1b2c3d4e5f6")[0]
+    assert journal.owner_settle("a1b2c3d4e5f6") == 1
     assert not journal.pending("ex.com", 5, other_runs=False)
     assert next(r for r in store.actions() if r["id"] == row["id"])["status"] == "done"
 
@@ -29,7 +30,7 @@ def test_aeo_decide_journal_settle_settles_the_line_and_closes_its_row(monkeypat
 def test_doctor_closes_a_dead_letter_row_once_its_line_is_settled(monkeypatch, tmp_path):
     monkeypatch.setattr(store, "ROOT", tmp_path)
     line = _sent()
-    row = store.add_action("ex.com", "Check whether ...", "journal", owner="owner", key="journal dead-letter abcdef0123456789")[0]
+    row = store.add_action("ex.com", "Check whether ...", "journal", owner="owner", key="journal dead-letter a1b2c3d4e5f6")[0]
     doctor.journal_dead_letters(date(2026, 12, 13))
     assert next(r for r in store.actions() if r["id"] == row["id"])["status"] != "done"      # still open: stays
     journal.settle(line, "done", "the live field holds the change")

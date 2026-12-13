@@ -363,7 +363,7 @@ class WordPress:
         left = []
         for line in open_:
             k = str(line.get("kind") or "posts")
-            if str(line.get("op_id") or line.get("req")) in by_owner:
+            if str(line.get("req") or "") in by_owner:
                 phase, why = "superseded", "settled by the owner (the dead-letter row was closed): nothing sent again"
             elif line.get("settle_by"):
                 try:
