@@ -649,10 +649,21 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         if k in pages and k not in targets and k not in rejected and k not in held:
             targets[k] = {"reason": reason, "value": value}
 
+    def linkable(k: str) -> bool:
+        """The audit gates of the not-indexed paths below (v22 review): an article the crawl measured at
+        SITEMAP_MIN_WORDS+ words, with no noindex, canonical-elsewhere or thin finding. A thin page needs content first
+        (recovery's refresh repair), not links."""
+        r = pages.get(k) or {}
+        codes = {i.get("code") for i in r.get("issues") or [] if isinstance(i, dict)}
+        return (r.get("kind") == "article" and num(r.get("words")) >= SITEMAP_MIN_WORDS
+                and not codes & {"noindex", "canonical_elsewhere", "thin"})
+
     # v22 (C32.C): the recovery cohort's URLs whose root cause is a discovery or crawl-priority one go first, under the
-    # same gates as every target (a page the crawl knows, not rejected, not held back for prune or merge)
+    # same gates as every target (a page the crawl knows, not rejected, not held back for prune or merge) and the
+    # audit gates of the not-indexed paths (linkable)
     for k, t in (priority or {}).items():
-        add(k, t["reason"], t["value"])
+        if linkable(k):
+            add(k, t["reason"], t["value"])
     for p in (index_state or {}).get("pages", []):
         # a stale verdict (Google last saw noindex or an error; the page is fine now) is a target whatever its length:
         # a link from an indexed page is how it gets recrawled, and no date is ever moved for it (C24.I)

@@ -24,8 +24,13 @@ def test_each_root_cause_class_with_evidence_and_flag():
     assert _c({"http_status": 404, "status_current": False}) == {
         "class": "unverified_status", "confirmed": False, "evidence": ["HTTP 404 from crawl: not a fetch now"]}
     waf = _c(crawl={"status": 403})
-    assert waf["class"] == "waf_challenge" and waf["confirmed"] is True
+    # v22 review: the runner's wall is a hypothesis; Google's own refused fetch is the confirmed one; Google's
+    # coverage classes win over the runner's 403
+    assert waf["class"] == "waf_challenge" and waf["confirmed"] is False
     assert _c(crawl={"status": 403}, insp={"page_fetch": "SUCCESSFUL"})["confirmed"] is False
+    g403 = _c({"coverage": "Blocked due to access forbidden (403)"})
+    assert g403["class"] == "waf_challenge" and g403["confirmed"] is True
+    assert _c({"coverage": "Discovered - currently not indexed"}, crawl={"status": 403})["class"] == "not_discovered"
     assert _c({"robots_blocked": True})["class"] == "robots_blocked"
     n = _c({"noindex": True}, set_by="the SEO plugin's field (Yoast); not the engine (no prune record)")
     assert n["class"] == "noindex" and "Yoast" in n["set_by"]

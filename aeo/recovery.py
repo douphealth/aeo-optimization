@@ -195,11 +195,9 @@ def cause(url: str, r: dict, diag: dict, crawl: dict | None, inspection: dict, s
     if status and not diag.get("status_current"):
         return {"class": "unverified_status", "confirmed": False,
                 "evidence": [f"HTTP {status} from {diag.get('status_source') or 'an unknown source'}: not a fetch now"]}
-    if g.get("status") in CHALLENGE_CODES:
-        fetch_ok = str(inspection.get("page_fetch") or "").upper() == "SUCCESSFUL"
-        return {"class": "waf_challenge", "confirmed": not fetch_ok,
-                "evidence": [f"our fetch with Googlebot's user agent got HTTP {g.get('status')} (runner vantage, not Google's)"]
-                + ([f"Google's own fetch succeeded ({inspection.get('inspected')}): the block may be our runner only"] if fetch_ok else [])}
+    if "access forbidden" in low or "blocked due to" in low and "403" in low or "(401)" in low:
+        # Google's own fetch was refused: the one confirmed wall (v22 review)
+        return {"class": "waf_challenge", "confirmed": True, "evidence": [f"Google: {cov}"]}
     if diag.get("robots_blocked") or str(inspection.get("robots_txt") or "").upper() == "DISALLOWED":
         return {"class": "robots_blocked", "confirmed": True,
                 "evidence": ["robots.txt blocks Googlebot (" + ("triage" if diag.get("robots_blocked") else "URL Inspection") + ")"]}
@@ -233,6 +231,13 @@ def cause(url: str, r: dict, diag: dict, crawl: dict | None, inspection: dict, s
         if inl == 0:
             ev.append("no internal links on our crawl")
         return {"class": "not_discovered", "confirmed": True, "evidence": [f"Google: {cov}"] + ev}
+    if g.get("status") in CHALLENGE_CODES:
+        # v22 review: our runner's wall is no evidence about Google (C25.7): a hypothesis, after Google's own classes
+        fetch_ok = str(inspection.get("page_fetch") or "").upper() == "SUCCESSFUL"
+        return {"class": "waf_challenge", "confirmed": False,
+                "evidence": [f"our fetch with Googlebot's user agent got HTTP {g.get('status')} (runner vantage, not Google's)"]
+                + ([f"Google: {cov}"] if cov else [])
+                + ([f"Google's own fetch succeeded ({inspection.get('inspected')}): the block may be our runner only"] if fetch_ok else [])}
     if not cov:
         return {"class": "not_inspected", "confirmed": False, "evidence": ["no URL Inspection on record"]}
     return {"class": "not_inspected", "confirmed": False, "evidence": [f"Google: {cov}: no repair class matches"]}
@@ -547,4 +552,8 @@ def reinspect(e: dict, day: date, after: list[dict]) -> bool:
 def reinspect_urls(domain: str) -> list[str]:
     """URLs whose repair went live and need a fresh URL Inspection now (track's `inspect_queued`): searchdata.refresh_index
     puts them in its bounded recovery slice, inside the shared quota and the siblings' claims."""
-    return [e["url"] for e in (load(domain).get("tracking") or {}).values() if isinstance(e, dict) and e.get("inspect_queued")]
+    out: dict[str, str] = {}     # one URL once (v22 review: two repairs of one page are one inspection)
+    for e in (load(domain).get("tracking") or {}).values():
+        if isinstance(e, dict) and e.get("inspect_queued") and e.get("url"):
+            out.setdefault(norm_url(e["url"]), e["url"])
+    return list(out.values())
