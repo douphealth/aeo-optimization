@@ -36,7 +36,7 @@ def test_doctor_closes_a_dead_letter_row_once_its_line_is_settled(monkeypatch, t
     journal.settle(line, "done", "the live field holds the change")
     doctor.journal_dead_letters(date(2026, 12, 14))
     closed = next(r for r in store.actions() if r["id"] == row["id"])
-    assert closed["status"] == "done" and "settled or aged out" in closed["evidence"]
+    assert closed["status"] == "done" and "no longer unresolved" in closed["evidence"]
 
 
 def test_a_field_line_settles_from_the_field_value():
