@@ -41,6 +41,11 @@ UNIT_RANK = {CLICKS: 0, AI: 1, PAGES: 2, None: 3}
 CONF_WEIGHT = {"high": 1.0, "medium": 0.6, "low": 0.35}
 # P1 from / P2 from, on value x confidence weight
 RISK_WEIGHT = {"low": 1, "medium": .7, "high": .35}
+# v22 (C32.E): how current the evidence is: the row's last_seen (the day its module last found it) against the run day.
+# A factor within one unit only (units are never added: the unit sorts before the value)
+FRESH_WEIGHT = ((7, 1.0), (28, 0.7))      # seen within 7 days: 1; within 28: 0.7; older: STALE_WEIGHT
+STALE_WEIGHT = 0.4
+UNKNOWN_FRESH = 0.7                        # no last_seen: neither fresh nor stale
 THRESHOLDS = {CLICKS: (30.0, 10.0), AI: (20.0, 5.0)}
 PAGES_P3 = 10                        # a "pages" count is P3 from this many pages, else P4
 OWNER_LABELS = {"eng", "agent", "unassigned", "owner", "watch", "grouped"}
@@ -108,11 +113,23 @@ def critical(r: dict) -> bool:
         "regression:noindex", "regression:canonical", "regression:robots"})
 
 
+def freshness(r: dict, day: date) -> float:
+    """v22 (C32.E): FRESH_WEIGHT of the row's last_seen on `day`; UNKNOWN_FRESH without one."""
+    try:
+        age = (day - date.fromisoformat(str(r.get("last_seen") or "")[:10])).days
+    except ValueError:
+        return UNKNOWN_FRESH
+    return next((w for d, w in FRESH_WEIGHT if age <= d), STALE_WEIGHT)
+
+
 def rank_value(r: dict) -> float:
-    """Value x confidence x risk discount, for rows of one unit; -1 unvalued. Never divided by the handler's cost: most
-    rows have no measured cost, and seconds say nothing about a row that has none (C31.E)."""
+    """Value x confidence (the probability the estimate holds, from the evidence's quality) x freshness x risk discount,
+    for rows of one unit; -1 unvalued. Risk is the penalty for cost of being wrong and for what cannot be undone (high:
+    redirects, noindex, merges). Never divided by the handler's cost: most rows have no measured cost (C31.E); cost
+    breaks ties only. `freshness` is set by apply() (1 when absent, so an unapplied row is not penalised)."""
     v = weight(r)
-    return v if v < 0 else v * RISK_WEIGHT.get(r.get("risk"), .7)
+    f = r.get("freshness")
+    return v if v < 0 else v * RISK_WEIGHT.get(r.get("risk"), .7) * (f if isinstance(f, (int, float)) else 1.0)
 
 
 def sort_key(r: dict) -> tuple:
@@ -601,7 +618,7 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         fields = execution.classify(r, sx, ex, why, docs[d], fixc.setdefault(d, {}))
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
-        r.update(f, executor=ex, priority=priority_of(f, ex, blocker))
+        r.update(f, executor=ex, priority=priority_of(f, ex, blocker), freshness=freshness(r, day))
         if blocker:
             r["blocker"] = True
         else:

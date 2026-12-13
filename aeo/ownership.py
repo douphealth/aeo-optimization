@@ -24,7 +24,7 @@ import yaml
 from .config import norm_url
 
 PATH = Path(__file__).resolve().parents[1] / "contracts" / "ownership.yaml"
-VERSIONS = (2,)
+VERSIONS = (2, 3)       # v22: 3 adds writes, conflicts and siblings (C32.B)
 REPOS = {"index-engine": "douphealth/index-engine", "ace": "douphealth/amazon-optimization",
          "aeo": "douphealth/aeo-optimization"}
 
@@ -35,6 +35,31 @@ def matrix() -> dict:
     if doc.get("version") not in VERSIONS:
         raise ValueError(f"contracts/ownership.yaml: unknown version {doc.get('version')!r}")
     return doc
+
+
+def write_kinds() -> tuple[str, ...]:
+    """Every kind of WordPress write the engine makes (v22, C32.B): the auto_fix kinds, the owner's SEO meta, the owner's
+    undo commands and the helper install."""
+    from .cli import UNDO_COMMANDS
+    from .control import FIXES
+    return tuple(dict.fromkeys((*FIXES, "seo_meta", *UNDO_COMMANDS, "helper")))
+
+
+def writer_of(kind: str) -> tuple[str, str]:
+    """(scope, owning engine) of an engine write kind; ('', '') when the matrix does not name it."""
+    scope = str((matrix().get("writes") or {}).get(kind) or "")
+    if not scope:
+        return "", ""
+    owners = [e for e, v in (matrix().get("engines") or {}).items() if scope in (v or {}).get("owns", [])]
+    return scope, (owners[0] if len(owners) == 1 else "")
+
+
+def siblings() -> dict:
+    """{name: {repo, publishes, checked, note}} of siblings recorded as publishing no coordination data, plus the
+    open write conflicts ({kind: {owner, scope, note}})."""
+    m = matrix()
+    return {"publishes_nothing": {k: dict(v or {}) for k, v in (m.get("siblings") or {}).items()},
+            "conflicts": {k: dict(v or {}) for k, v in (m.get("conflicts") or {}).items()}}
 
 
 def owner_of(kind: str) -> str:

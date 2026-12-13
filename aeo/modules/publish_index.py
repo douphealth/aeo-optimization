@@ -254,6 +254,20 @@ def is_verdict(answer: str) -> bool:
     return bool(answer) and answer != "quota" and not ERROR_ANSWER.fullmatch(answer)
 
 
+def already_inspected(domain: str, urls: list[str], queue: dict[str, str]) -> dict[str, str]:
+    """v22 (C32.D): {url: answer} for due URLs this engine's pull (or a sibling's copy merged into gsc_index.csv)
+    inspected on or after the day they fell due: the same question already has its answer today, so it is not asked
+    again. The answer reads as inspect() would give it."""
+    from ..searchdata import _read_csv, folder
+    known = {norm_url(r["url"]): r for r in _read_csv(folder(domain) / "gsc_index.csv") if r.get("url")}
+    out = {}
+    for u in urls:
+        r = known.get(norm_url(u)) or {}
+        if r.get("inspected") and str(r["inspected"]) >= str(queue.get(u) or "9999"):
+            out[u] = "indexed" if r.get("verdict") == "PASS" else (r.get("coverage") or r.get("verdict") or "")
+    return {u: v for u, v in out.items() if v}
+
+
 def inspect(site: Site, urls: list[str], log=print) -> dict[str, str]:
     if not google_info() or not urls:
         return {}
@@ -534,6 +548,8 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
 
     def inspect_due() -> dict[str, str]:
         due = [u for u, d in sorted(queue.items(), key=lambda kv: (kv[1], kv[0])) if d <= str(day)][:INSPECT_PER_RUN]
+        known = already_inspected(site.domain, due, queue)       # v22 (C32.D): asked today already: not again
+        due = [u for u in due if u not in known]
         co = coord.active()
         res = None
         if co is not None and due:
@@ -546,6 +562,9 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
                 res = co.reserve(site.domain, "inspect", len(due[:INSPECT_PER_RUN]), day)   # v20: before any attempt
         started = time.monotonic()
         answers = inspect(site, due, ctx.log) if due else {}
+        if known:
+            ctx.log(f"[{site.domain}] publish-index: {len(known)} due URL(s) already inspected since they fell due "
+                    "(the morning pull): stored answer, not asked again")
         if co is not None and res is not None:
             co.settle(site.domain, res, len(answers))       # every attempt stays counted, failed ones included
         if co is not None and answers:
@@ -558,8 +577,10 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
         for u, v in answers.items():
             if v != "quota":       # out of quota: asked again on the next run
                 queue.pop(u, None)
+        for u in known:
+            queue.pop(u, None)
         save_state()
-        return answers
+        return {**known, **answers}
 
     save_state()
     migrate_kind_keys(site.domain)

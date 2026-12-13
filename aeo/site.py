@@ -50,6 +50,7 @@ DATA_FILES = ("data.json", "pages.json", "index.json", "more.json")
 DEFER = ("missions", "queue", "impact_rows", "plans", "plan_top", "monetize_items", "monetize", "opportunities", "gsc_items", "gsc",
          "reports", "runlog", "content_edits", "indexation", "bing", "impact", "triage")
 HEAVY = {"links", "intro", "faq_pairs", "meta_description"}
+SITES_DIR = "sites"   # v22 (C32.F): per-site parts of more.json's keys, dist/sites/<domain>.json (split_sites)
 ISSUE_FIELDS = ("category", "points", "message", "fix", "owner", "auto")
 ALERT_TYPES = ("LOST NAME", "LOST CITE", "TAKEOVER", "WIN", "NEW SOURCE")
 AI_SOURCE = re.compile(r"(chatgpt|openai|perplexity|claude\.ai|anthropic|gemini|bard|copilot|you\.com|phind|mistral|grok|deepseek|meta\.ai)", re.I)
@@ -61,7 +62,8 @@ HEADERS = ("/*\n  X-Robots-Tag: noindex, nofollow\n  Referrer-Policy: no-referre
            f"  Content-Security-Policy: {CSP}\n  X-Frame-Options: DENY\n"
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
            # always revalidated (never stale), but an unchanged file costs a 304, not a download
-           + "".join(f"/{name}\n  Cache-Control: no-cache\n" for name in DATA_FILES))
+           + "".join(f"/{name}\n  Cache-Control: no-cache\n" for name in DATA_FILES)
+           + f"/{SITES_DIR}/*\n  Cache-Control: no-cache\n")
 # v18 (C27.D): with sites.yaml `dashboard: {public: summary}` the full data files go to dist/private/ (served only through
 # /api/detail behind the Cloudflare Access check; functions/private/ answers 404 to direct requests) and data.json is a
 # public summary with no operational detail
@@ -2185,6 +2187,67 @@ def split(payload: dict) -> tuple[dict, dict, dict, dict]:
     return data, pages_doc, index_doc, {**head, **more}
 
 
+def split_sites(more: dict, data: dict, domains: list[str]) -> tuple[dict, dict[str, dict]]:
+    """v22 (C32.F): (more.json, {domain: sites/<domain>.json}) from split()'s more.json. Each deferred key (DEFER, not
+    a first-paint slice: the slices keep their whole arrays, which the app reads by path) whose rows all belong to one
+    site each is cut by site: a list keeps every row's place in the whole list (`i`), so the app joins the sites it
+    loaded back in the original order; a dict keyed by domain keeps its key order. Rows of no configured site stay in
+    more.json (`rest`). data.json's lazy.more names the files and the split keys. A single-site view loads only its
+    site's file; a portfolio view loads every one, and the whole is then exactly the unsplit key."""
+    doms = set(domains)
+    lazy = data.get("lazy", {}).get("more", {})
+    slices = set(lazy.get("slices") or {})
+    shared = dict(more)
+    per: dict[str, dict] = {d: {"generated": more.get("generated"), "today": more.get("today"), "site": d} for d in domains}
+    meta: dict[str, dict] = {}
+    for k in [k for k in DEFER if k in more and k not in slices]:
+        v = more[k]
+        if isinstance(v, list) and v and all(isinstance(r, dict) for r in v):
+            rest = {"i": [], "rows": []}
+            parts: dict[str, dict] = {}
+            for i, r in enumerate(v):
+                d = r.get("site") if r.get("site") in doms else r.get("domain") if r.get("domain") in doms else None
+                tgt = parts.setdefault(d, {"i": [], "rows": []}) if d else rest
+                tgt["i"].append(i)
+                tgt["rows"].append(r)
+            meta[k] = {"type": "list", "n": len(v), "rest": rest}
+        elif isinstance(v, dict) and v and set(v) & doms:
+            parts = {d: {"v": v[d]} for d in v if d in doms}
+            meta[k] = {"type": "dict", "order": list(v), "rest": {x: y for x, y in v.items() if x not in doms}}
+        else:
+            continue
+        shared.pop(k)
+        for d, part in parts.items():
+            per[d][k] = part
+    shared["split"] = meta
+    lazy["sites"] = {d: f"{SITES_DIR}/{d}.json" for d in domains}
+    lazy["split"] = sorted(meta)
+    return shared, per
+
+
+def read_more(folder: Path) -> dict:
+    """more.json with its per-site keys joined back from sites/<domain>.json (split_sites), in the whole key's order:
+    what a portfolio view holds once every site is in (tools and tests)."""
+    folder = Path(folder)
+    more = json.loads((folder / "more.json").read_text(encoding="utf-8"))
+    meta = more.pop("split", None) or {}
+    per = {}
+    for f in sorted((folder / SITES_DIR).glob("*.json")) if (folder / SITES_DIR).is_dir() else []:
+        per[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    for k, m in meta.items():
+        if m.get("type") == "list":
+            out = [None] * int(m.get("n") or 0)
+            for part in [m.get("rest") or {}] + [doc[k] for doc in per.values() if k in doc]:
+                for i, r in zip(part.get("i") or [], part.get("rows") or []):
+                    out[i] = r
+            more[k] = [r for r in out if r is not None]
+        else:
+            rest = m.get("rest") or {}
+            more[k] = {x: rest[x] if x in rest else per[x][k]["v"] for x in m.get("order") or []
+                       if x in rest or (x in per and k in per[x])}
+    return more
+
+
 def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict | None:
     """Portfolio index share at least 7 days ago, from each site's indexation history; None unless every
     site with a current figure also has an earlier one (a partial sum would fake a trend)."""
@@ -2229,7 +2292,13 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         payload["privacy"] = {"split": False, "note": OPEN_NOTE}
     dump = lambda doc: json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str)   # noqa: E731
     shutil.rmtree(out / PRIVATE_DIR, ignore_errors=True)
-    for name, doc in zip(DATA_FILES, split(payload)):
+    shutil.rmtree(out / SITES_DIR, ignore_errors=True)
+    docs = list(split(payload))
+    domains = [s["domain"] for s in payload.get("sites") or [] if isinstance(s, dict)
+               and re.fullmatch(r"[a-z0-9][a-z0-9.-]*\.[a-z]{2,}", str(s.get("domain") or ""))]
+    docs[3], per_site = split_sites(docs[3], docs[0], domains)      # v22 (C32.F): more.json per site
+    where = out / PRIVATE_DIR if private else out
+    for name, doc in zip(DATA_FILES, docs):
         if private:
             (out / PRIVATE_DIR).mkdir(exist_ok=True)
             (out / PRIVATE_DIR / name).write_text(dump(doc), encoding="utf-8")
@@ -2237,6 +2306,10 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                 (out / name).unlink(missing_ok=True)      # never left public from an earlier build
         else:
             (out / name).write_text(dump(doc), encoding="utf-8")
+    if per_site:
+        (where / SITES_DIR).mkdir(parents=True, exist_ok=True)
+        for d, doc in per_site.items():
+            (where / SITES_DIR / f"{d}.json").write_text(dump(doc), encoding="utf-8")
     from . import growth
     cfg = _config()[5]
     if cfg:
@@ -2272,6 +2345,9 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
             if (out / name).exists():
                 shutil.copyfile(out / name, target / name)
         shutil.rmtree(target / PRIVATE_DIR, ignore_errors=True)
+        shutil.rmtree(target / SITES_DIR, ignore_errors=True)
+        if (out / SITES_DIR).is_dir():
+            shutil.copytree(out / SITES_DIR, target / SITES_DIR)
         if private:
             shutil.rmtree(target / "previews", ignore_errors=True)
         if (out / PRIVATE_DIR).is_dir():

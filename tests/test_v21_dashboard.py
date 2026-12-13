@@ -17,7 +17,7 @@ NOW = "2026-12-04T08:00:00Z"
 def test_deferred_keys_leave_data_json_for_more_json(home):  # noqa: F811
     data_json = _build(home)
     data = json.loads(data_json.read_text(encoding="utf-8"))
-    more = json.loads((data_json.parent / "more.json").read_text(encoding="utf-8"))
+    more = site.read_more(data_json.parent)          # v22 (C32.F): with the per-site files joined
     keys = data["lazy"]["more"]["keys"]
     assert keys and set(keys) <= set(site.DEFER) and not set(keys) & set(data)
     assert set(keys) <= set(more) and more["generated"] == data["generated"]
@@ -27,7 +27,7 @@ def test_deferred_keys_leave_data_json_for_more_json(home):  # noqa: F811
 def test_every_view_draws_the_same_as_one_data_json(home, tmp_path):  # noqa: F811
     data_json = _build(home)
     data = json.loads(data_json.read_text(encoding="utf-8"))
-    more = json.loads((data_json.parent / "more.json").read_text(encoding="utf-8"))
+    more = site.read_more(data_json.parent)          # v22 (C32.F): with the per-site files joined
     m = data["lazy"]["more"]
     whole = {**data, **{k: more[k] for k in [*m["keys"], *m.get("slices", {})]}}
     whole["lazy"] = {k: v for k, v in data["lazy"].items() if k != "more"}      # a v20 build: one file

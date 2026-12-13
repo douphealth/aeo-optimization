@@ -8,15 +8,15 @@
 # reports whether the owner is doing the kind on the site: its file is readable, at most `fresh_days` old AND holds
 # its own claims or usage of that kind on the site within `active_days` (its `covers` list alone is no evidence).
 # A sibling that publishes no claims file does not block anything; a file it publishes that cannot be read does.
-version: 2
-updated: "2026-12-11"
+version: 3
+updated: "2026-12-13"
 engines:
   index-engine:
     repo: douphealth/index-engine
     owns: [url_inspection, sitemap_indexability, bing_url_submission, indexnow_submission, canonical_redirect_index_recovery]
   aeo:
     repo: douphealth/aeo-optimization
-    owns: [content, answerability, entity, drafts, internal_links, seo_titles_descriptions, tier_a, refresh, prune_noindex, consolidate]
+    owns: [content, answerability, entity, drafts, internal_links, seo_titles_descriptions, tier_a, refresh, prune_noindex, consolidate, engine_helper]
   ace:
     repo: douphealth/amazon-optimization
     owns: [affiliate_links, product_boxes, disclosures, affiliate_compliance]
@@ -31,3 +31,39 @@ protect:
   recovery: {owner: index-engine, kinds: [bing, indexnow, edit], days: 28}
   # a page with affiliate value: own crawl (affiliate_links) or ACE's evidence (data/evidence/urls.csv)
   commercial: {owner: ace, path: data/evidence/urls.csv}
+# v22 (C32.B): every WordPress write kind the engine has (control.FIXES, the owner's seo_meta, the owner's undo commands,
+# the helper install) -> the scope it writes. One authoritative writer per URL and scope: the scope's owner above.
+# tests/test_v22_ownership.py fails when a write kind has no entry, or when a kind another engine owns is not listed
+# under `conflicts` (each one waits for the owner's decision on who writes it; nothing here changes what runs).
+writes:
+  faq_schema: answerability
+  answer_box: answerability
+  internal_links: internal_links
+  internal_redirect: internal_links
+  internal_404: internal_links
+  unlink: internal_links
+  affiliate_rel: affiliate_compliance
+  meta_trim: seo_titles_descriptions
+  seo_title: seo_titles_descriptions
+  seo_description: seo_titles_descriptions
+  seo_meta: seo_titles_descriptions
+  duplicate_draft: content
+  refresh: refresh
+  content_tier_a: tier_a
+  revert-content: tier_a
+  demand_draft: drafts
+  prune_noindex: prune_noindex
+  unprune: prune_noindex
+  consolidate: consolidate
+  unmerge: consolidate
+  helper: engine_helper
+# AEO write kinds in a scope another engine owns: open for the owner's decision (reported by locks-check)
+conflicts:
+  affiliate_rel: {owner: ace, scope: affiliate_compliance, note: "AEO adds rel=sponsored to affiliate links (auto_fix since v6); ACE owns affiliate compliance"}
+# siblings that publish no coordination data (checked read-only with gh api: contents and every branch's tree)
+siblings:
+  growthpilot:
+    repo: douphealth/growthpilot-ai
+    publishes: nothing
+    checked: "2026-12-13"
+    note: "no data/coord, edit or lock files on any of its 8 branches; it reads the siblings' data/coord files and submits URLs to IndexNow itself, which AEO cannot see"

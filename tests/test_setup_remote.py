@@ -79,7 +79,10 @@ def test_remote_setup_creates_login_and_saves_pages_settings(monkeypatch, capsys
         return Resp(200, {"permissions": {"push": True}})
 
     monkeypatch.setattr(m.requests, "get", get)
+    recorded = []      # v22 review: control/remote-setup.json, never written into the repository by a test
+    monkeypatch.setattr(m, "record_setup", lambda host, names, allowed: recorded.append((host, names, allowed)))
     assert m.main(["--emails", "Owner@Example.com"]) == 0
+    assert recorded == [("aeo-optimization.pages.dev", sorted(recorded[0][1]), 1)] and "ALLOWED_EMAILS" in recorded[0][1]
     out = capsys.readouterr().out
     assert "cf-secret-token" not in out and "gh-secret-token" not in out
     assert "Access login created" in out and "now asks for a login" in out

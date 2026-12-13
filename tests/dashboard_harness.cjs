@@ -51,7 +51,7 @@ const document = {
 };
 const location = { hash: "#/" + (hashes[0] || "today"), protocol: "http:" };
 const store = {};
-const opened = [], apiCalls = [];
+const opened = [], apiCalls = [], files = [];
 const SESSION = process.env.HARNESS_SESSION || "", MORE_MS = Number(process.env.HARNESS_MORE_MS || 0);
 const jsonResp = (obj, status) => ({ ok: (status || 200) < 400, status: status || 200, headers: { get: () => "application/json" }, json: async () => obj });
 Object.assign(globalThis, {
@@ -64,7 +64,8 @@ Object.assign(globalThis, {
     if (url === "data.json") { const j = JSON.parse(fs.readFileSync(dataPath, "utf8")); return { ok: true, json: async () => j }; }
     // pages.json, index.json and more.json beside data.json (a build's lazy files), when the build wrote them
     const side = require("path").join(require("path").dirname(dataPath), String(url));
-    if (/^[a-z]+\.json$/.test(String(url)) && fs.existsSync(side)) { if (url === "more.json" && MORE_MS) await new Promise((r) => setTimeout(r, MORE_MS)); const j = JSON.parse(fs.readFileSync(side, "utf8")); return { ok: true, json: async () => j }; }
+    // v22 (C32.F): sites/<domain>.json too; `files` lists every lazy file asked for, in order
+    if (/^(sites\/)?[a-z0-9.-]+\.json$/.test(String(url)) && fs.existsSync(side)) { files.push(String(url)); if (url === "more.json" && MORE_MS) await new Promise((r) => setTimeout(r, MORE_MS)); const j = JSON.parse(fs.readFileSync(side, "utf8")); return { ok: true, json: async () => j }; }
     if (String(url).startsWith("/api/")) {
       apiCalls.push(String(url));
       if (url === "/api/session" && SESSION === "write") return jsonResp({ write: true, user: "owner", reason: "" });
@@ -113,6 +114,6 @@ const fire = (el, type) => (el.listeners[type] || []).forEach((fn) => fn({ type,
     }
     await tick();
   }
-  Object.assign(out, { opened, api: apiCalls, panel: ids["panel-body"] ? ids["panel-body"].textContent : "", toast: ids.toast ? ids.toast.textContent : "" });
+  Object.assign(out, { opened, api: apiCalls, files, panel: ids["panel-body"] ? ids["panel-body"].textContent : "", toast: ids.toast ? ids.toast.textContent : "" });
   process.stdout.write(JSON.stringify(out), () => process.exit(0));
 })().catch((e) => { process.stderr.write(String(e && e.stack || e)); process.exit(1); });

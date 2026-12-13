@@ -412,7 +412,7 @@ def prepare_og_image(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         n = sum(1 for p in patches if p.get("proposed_og_image"))
         rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
         out.append((r["id"], "done" if n else "partial", f"og:image proposed for {n} of {len(patches)} page(s) from the "
-                    f"featured image; set it in the SEO plugin's social image field{more}", rel, False, cov))
+                    f"featured image; set it in the SEO plugin's social image field{more}", rel, False, {**cov, "prepared_items": n}))
     return out
 
 
@@ -460,7 +460,7 @@ def prepare_article_schema(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         n = sum(1 for p in patches if p.get("jsonld"))
         rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
         out.append((r["id"], "done" if n else "partial", f"Article JSON-LD prepared for {n} of {len(patches)} page(s){more}",
-                    rel, False, cov))
+                    rel, False, {**cov, "prepared_items": n}))
     return out
 
 
@@ -516,7 +516,8 @@ def prepare_seo_title(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         n = sum(1 for p in props if p.get("title"))
         rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "proposals": props})
         out.append((r["id"], "done" if n else "partial", f"{n} of {len(props)} title(s) proposed from the page's own words "
-                    f"(seo_auto's grounding checks), each a one-click seo_meta decision{more}", rel, False, cov))
+                    f"(seo_auto's grounding checks), each a one-click seo_meta decision{more}", rel, False,
+                    {**cov, "prepared_items": n}))
     return out
 
 
@@ -598,7 +599,8 @@ def prepare_entity_facts(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                + (f"; About page {about['url']}" if about else "; no About page readable")
                + (f"; still missing: {', '.join(missing)}" if missing else ""))
     status = "done" if block or about else "partial"
-    return [(r["id"], status, summary, rel, False) for r in rows]
+    items = len(block) + bool(about)
+    return [(r["id"], status, summary, rel, False, {"prepared_items": items}) for r in rows]
 
 
 # ---------------- validate.refetch ----------------
@@ -705,7 +707,8 @@ def helper_inspect(ctx, site: Site, rows: list[dict]) -> list[tuple]:
 
 def plan_rows(site: Site, day: date) -> dict[str, list[dict]]:
     """handler name -> the site's open rows whose research / prepare / validate handler (the row's `handler`, kept
-    after its result made the row the owner's) has no result younger than execution.RESULT_TTL_DAYS."""
+    after its result made the row the owner's) has no result younger than execution.RESULT_TTL_DAYS, or whose result
+    prepared nothing (execution.empty_prepare, v22 C32.F) on an earlier day."""
     docs = execution.results(site.domain)
     reg = execution.registry()
     want: dict[str, list[dict]] = {}
@@ -717,7 +720,7 @@ def plan_rows(site: Site, day: date) -> dict[str, list[dict]]:
         if h is None or h.mode == "execute":
             continue
         rec = execution.result_for(site.domain, r.get("id"), handler, day, docs)
-        if not rec or _uncovered(site, r, rec, day):
+        if not rec or _uncovered(site, r, rec, day) or execution.retry_empty(rec, r, day):
             want.setdefault(handler, []).append(r)
     return want
 
@@ -765,6 +768,10 @@ def run(ctx, site: Site) -> dict:
             checks = growth.investigate(site, ctx.day, limit=2)
             if checks["checked"]:
                 out["recovery"] = checks
+            from .. import recovery            # v22 (C32.C): repairs gone live, their re-inspection and 7/14/28 days
+            tracked = recovery.track(site, ctx.day)
+            if tracked.get("tracked"):
+                out["recovery_tracking"] = tracked
         except Exception as exc:
             ctx.log(f"[{site.domain}] recovery deferred: {type(exc).__name__}")
             out.setdefault("deferred", []).append("recovery")

@@ -210,9 +210,17 @@ def _gsc_query(sess, prop: str, body: dict) -> list[dict]:
 
 
 def gsc_property(sess, site: Site) -> str | None:
-    r = sess.get("https://www.googleapis.com/webmasters/v3/sites", timeout=60)
-    r.raise_for_status()
-    have = [e["siteUrl"] for e in r.json().get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]
+    """The site's Search Console property among those the account can read. v22 (C32.D): the list is read once per
+    session (kept on the session object), not once per site and step: a pull asked it three times per site."""
+    have = getattr(sess, "_aeo_properties", None)
+    if have is None:
+        r = sess.get("https://www.googleapis.com/webmasters/v3/sites", timeout=60)
+        r.raise_for_status()
+        have = [e["siteUrl"] for e in r.json().get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]
+        try:
+            sess._aeo_properties = have
+        except AttributeError:      # a session that takes no attributes reads the list each time, as before
+            pass
     for c in (site.gsc_property, f"sc-domain:{site.domain}", f"https://{site.domain}/", f"https://www.{site.domain}/"):
         if c and c in have:
             return c
@@ -520,7 +528,17 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     # ownership, due dates or quota. Keep uninspected URLs first within each slice.
     checks = store.read_json(store.data("recovery", f"{site.domain}-checks.json"), {}) or {}
     pending = [u for u in sorted(wanted, key=rank) if due(u) and norm_url(u) not in taken]
-    follow = [u for u in pending if (checks.get(u) or {}).get("http") == 200][:min(12, limit//4)]
+    # v22 (C32.C): a URL whose recovery repair went live gets a fresh inspection (after the repair, then at 7/14/28 days)
+    # in the same bounded slice, inside the quota (limit) and only where no sibling inspected it lately
+    try:
+        from .recovery import reinspect_urls
+        after = [u for u in reinspect_urls(site.domain) if norm_url(u) not in taken and
+                 (known.get(norm_url(u)) or {}).get("inspected", "") < str(today)
+                 and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)]
+    except Exception as exc:  # noqa: BLE001 - a missing queue only loses the extra slice
+        after = []
+        log(f"[{site.domain}] recovery re-inspections skipped: {type(exc).__name__}")
+    follow = (after + [u for u in pending if (checks.get(u) or {}).get("http") == 200 and u not in after])[:min(12, limit//4)]
     taken.update(norm_url(u) for u in follow)
     todo = first + follow + [u for u in pending if norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}

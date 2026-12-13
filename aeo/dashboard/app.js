@@ -466,7 +466,75 @@
   const NOT_LOADED = new Error("more.json is not loaded yet");
   function miss() {
     MORE_TOUCHED = true;
-    if (!need("more") && BOOTED && !RENDERING) throw NOT_LOADED;
+    if (!moreReady(true) && BOOTED && !RENDERING) throw NOT_LOADED;
+  }
+  // v22 (C32.F): more.json's per-site keys come in dist/sites/<domain>.json. A view with a site chosen needs that
+  // site's file; any other view needs every site's. A split key reads as the rows of the sites loaded, in the whole
+  // key's order, and only once every site of the view's scope is in (never a partial portfolio).
+  const SITE_FILES = {};      // domain -> {file, state, err}
+  const splitInfo = () => (DATA && DATA.lazy && DATA.lazy.more) || {};
+  const splitKeys = () => (Array.isArray(splitInfo().split) ? splitInfo().split : []);
+  function scopeSites() {
+    const all = Object.keys(splitInfo().sites || {});
+    return state.site && all.includes(state.site) ? [state.site] : all;
+  }
+  // true once more.json and the scope's site files are in; with `load`, starts what is missing
+  function moreReady(load) {
+    if (!(load ? need("more") : LAZY.more.state === "ready")) return false;
+    let ready = true;
+    for (const d of scopeSites()) {
+      const F = SITE_FILES[d] || (SITE_FILES[d] = { file: (DETAIL ? "api/detail?file=" : "") + splitInfo().sites[d], state: "idle", err: "" });
+      if (F.state === "ready") continue;
+      ready = false;
+      if (load && F.state === "idle") loadSite(d, F);
+    }
+    return ready;
+  }
+  // more.json's state as one file: the first site file that failed, else loading until the scope is in
+  function moreState() {
+    if (LAZY.more.state !== "ready") return LAZY.more;
+    const bad = scopeSites().map((d) => SITE_FILES[d]).find((F) => F && F.state === "error");
+    return bad || { file: "the site data", state: moreReady(false) ? "ready" : "loading", err: "" };
+  }
+  function loadSite(d, F) {
+    F.state = "loading";
+    fetch(F.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((doc) => {
+      if (doc && doc.generated && DATA.generated && doc.generated !== DATA.generated) {
+        throw new Error(`${F.file} is from another build (${doc.generated}, this page ${DATA.generated}): reload the page`);
+      }
+      SITE_DOCS[d] = doc || {};
+      MERGED.clear();
+      F.state = "ready";
+    }).catch((e) => { F.state = "error"; F.err = e.message; }).then(() => {
+      render(true);
+      if (moreReady(false) || F.state === "error") { const fn = LAZY.more.then; LAZY.more.then = null; if (fn) fn(); }
+    });
+  }
+  const SITE_DOCS = {}, MERGED = new Map();
+  let SPLIT = {};             // more.json's "split": {key: {type, n, rest, order}}
+  // the whole key over the scope's sites, in the whole key's order (cached: a row read twice is the same row)
+  function merged(k) {
+    const sites = scopeSites(), id = k + "|" + sites.join(",");
+    if (MERGED.has(id)) return MERGED.get(id);
+    const m = SPLIT[k] || {};
+    let v;
+    if (m.type === "list") {
+      const out = new Array(m.n);
+      const put = (part) => { if (part && Array.isArray(part.i)) part.i.forEach((i, j) => { out[i] = part.rows[j]; }); };
+      put(m.rest);
+      for (const d of sites) put((SITE_DOCS[d] || {})[k]);
+      v = out.filter((x) => x !== undefined);
+      if (k === "queue") v = v.map((q) => expandIssue(q));
+    } else {
+      v = {};
+      const rest = m.rest || {};
+      for (const key of m.order || []) {
+        if (Object.hasOwn(rest, key)) v[key] = rest[key];
+        else if (sites.includes(key) && SITE_DOCS[key] && SITE_DOCS[key][k]) v[key] = SITE_DOCS[key][k].v;
+      }
+    }
+    MERGED.set(id, v);
+    return v;
   }
   // C31.F: an event handler built by h(). One that needs more.json before it is in waits for it, then acts (the last one
   // asked for; leaving the view drops it), or says why the file did not load.
@@ -474,10 +542,10 @@
   function whenLoaded(act) {
     try { return act(); } catch (e) {
       if (e !== NOT_LOADED) throw e;
-      const L = LAZY.more;
+      const L = moreState();
       if (L.state === "error") { announce(loadError(L)); return undefined; }
       announce("Loading the rest of the data. This opens as soon as it is in");
-      L.then = () => (L.state === "ready" ? act() : announce(loadError(L)));
+      LAZY.more.then = () => (moreState().state === "error" ? announce(loadError(moreState())) : whenLoaded(act));
       return undefined;
     }
   }
@@ -521,7 +589,13 @@
   }
   // until more.json is in, each of its keys reads as empty and starts the download
   function deferKeys(keys) {
-    for (const k of keys) {
+    const split = splitKeys();
+    for (const k of split) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
+        get: () => { if (!moreReady(false)) { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; } return merged(k); },
+        set: () => {} });
+    }
+    for (const k of keys.filter((x) => !split.includes(x))) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
         get: () => { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; },
         set: (v) => { Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: v }); } });
@@ -529,7 +603,9 @@
   }
   function applyMore(doc) {
     const m = (DATA.lazy || {}).more || {};
-    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})]) {
+    SPLIT = doc.split && typeof doc.split === "object" ? doc.split : {};
+    const split = splitKeys();
+    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})].filter((x) => !split.includes(x))) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: doc[k] });
       normalize(k);
     }
@@ -579,10 +655,10 @@
     return false;
   }
   function lazyNote(name) {
-    const L = LAZY[name];
+    const L = name === "more" ? moreState() : LAZY[name];
     if (L.state === "error") {
       return h("div", { class: "empty" }, `Could not load ${L.file} (${L.err}). `,
-        h("button", { type: "button", class: "btn small", onclick: () => { L.state = "idle"; need(name); render(); } }, "Try again"));
+        h("button", { type: "button", class: "btn small", onclick: () => { L.state = "idle"; if (name === "more") moreReady(true); else need(name); render(); } }, "Try again"));
     }
     return h("p", { class: "note", role: "status" }, `Loading ${L.file}…`);
   }
@@ -1056,7 +1132,8 @@
     if (!/^P[1-4]$/.test(p)) return [9, 9, -(Number(a.impact) || 0), String(a.added || ""), Number(a.id) || 0];
     const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
     const rw = Object.prototype.hasOwnProperty.call(RISK_WEIGHT, a.risk || "") ? RISK_WEIGHT[a.risk] : 0.7;
-    const w = isNum(a.value) ? a.value * cw * rw : -1;
+    const fw = isNum(a.freshness) ? a.freshness : 1;   // v22 (C32.E): priority.freshness, set by the engine
+    const w = isNum(a.value) ? a.value * cw * rw * fw : -1;
     const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
     return [a.critical ? 0 : 1, +p[1], a.index_evidence ? 0 : 1, unit, String(a.unit || ""), isNum(a.value) ? 0 : 1, -w,
       isNum(a.cost_seconds) && a.cost_seconds > 0 ? a.cost_seconds : Infinity, String(a.added || ""), Number(a.id) || 0];
@@ -1930,7 +2007,7 @@
   const editText = (x) => (x.type === "summary_added" ? `Summary added: “${x.after}”`
     : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`);
   function tierAView() {
-    const rows = DATA.content_edits || [];
+    const rows = bySite(DATA.content_edits || []);   // v22 (C32.F): the chosen site's edits, as every list
     const what = (e) => (e.edits || []).map(editText).join(" · ");
     return block({ title: "No-new-fact edits (Tier A)", sub: "Published without your fact check: unverifiable first-person money claims removed, answer-first summaries built only from the page's own text. Each has a backup; the undo command restores it while the post is unchanged since." },
       rows.length ? h("div", { class: "refresh-list" }, rows.map((e) => h("div", { class: "card refresh-item" },
@@ -2187,7 +2264,8 @@
   function actionsView() {
     const st = state.actions;
     const acts = bySite(DATA.actions.filter((a) => a.status !== "done")).sort(actionOrder);   // ties keep priority, then value
-    const owners = [...new Set(acts.map((a) => a.owner).concat(DATA.queue.map((q) => q.owner)).filter(Boolean))].sort();
+    // the owners of the rows in view (v22, C32.F: a site view holds only its site's page fixes)
+    const owners = [...new Set(acts.map((a) => a.owner).concat(bySite(DATA.queue).map((q) => q.owner)).filter(Boolean))].sort();
     const sources = [...new Set(acts.map((a) => a.source).filter(Boolean))].sort();
     const q = st.q.toLowerCase();
     const match = (txt) => !q || String(txt).toLowerCase().includes(q);
@@ -2908,6 +2986,26 @@
       .catch((e) => { runsCache = { at: Date.now(), rows: [], err: e.message }; draw([], e.message); });
     return box;
   }
+  // v22 (C32.B): `python -m aeo locks-check` (data/connections.json locks_check): observe -> enforce evidence, report only
+  function locksBlock() {
+    const lc = (DATA.connections || {}).locks_check;
+    const sub = "Whether the shared write lock could move from observe to enforce. Turning enforce on stays the owner's repository variable AEO_SHARED_LOCKS.";
+    if (!lc) return block({ title: "Shared write lock", sub }, empty("No lock check recorded yet.", "python -m aeo locks-check"));
+    const tone = lc.verdict === "enforcing" || String(lc.verdict).startsWith("ready") ? "good" : lc.verdict === "off" ? "muted" : "warn";
+    const sib = (lc.siblings || {}).publishes_nothing || {}, conf = (lc.siblings || {}).conflicts || {};
+    return block({ title: "Shared write lock", sub: sub + ` Checked ${fmtDay(lc.checked)}.` },
+      h("section", { class: "card" },
+        h("p", null, badge(String(lc.verdict || "unknown"), tone), " mode ", String(lc.mode || "?")),
+        h("dl", { class: "kv" },
+          kv("Store", lc.configured ? `${lc.store} (${lc.reachable === true ? "reachable" : lc.reachable === false ? "unreachable" : "not checked"})` : "not configured"),
+          kv(`Locked writes, ${lc.days} days`, `${lc.locked_writes} of ${lc.needed_locked_writes} needed (${lc.writes} writes)`),
+          kv("Refusals", String((lc.refusals || []).length)),
+          kv("Own leftover locks", String(((lc.own_stale || {}).live || []).length + ((lc.own_stale || {}).journal_notes || 0))),
+          kv("Unresolved write outcomes", `${lc.open_outcomes} open, ${lc.dead_letters} past 3 runs`),
+          kv("Siblings publishing nothing", Object.keys(sib).map((k) => `${k} (${sib[k].checked || "?"})`).join(", ")),
+          kv("Write conflicts for the owner", Object.keys(conf).map((k) => `${k}: ${conf[k].owner}`).join(", "))),
+        (lc.why || []).length ? h("ul", { class: "plain" }, lc.why.map((w) => h("li", null, String(w)))) : null));
+  }
   function autopilotView() {
     const sc = DATA.schedule || {};
     const base = dailySteps();
@@ -2926,6 +3024,7 @@
             (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${auto ? "from " : ""}${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
           h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
+      locksBlock(),
       block({ title: "Workflow runs", sub: "The last 10 runs of the autopilot workflow, live from GitHub through the control API." }, runsBox()),
       block({ title: "Next runs", sub: auto ? `Times in ${city()}: the first hourly wake-up from each slot's hour. The other wake-ups find nothing due and exit; a late or dropped one moves the run to the next hour.`
         : `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },
@@ -3900,7 +3999,7 @@
   }
   function paintNav() {
     const counts = {review: inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent).length};
-    const partial = MORE_TOUCHED && LAZY.more.state !== "ready";   // a count from part of the data is never shown
+    const partial = MORE_TOUCHED && !moreReady(false);   // a count from part of the data is never shown
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
@@ -3929,7 +4028,7 @@
       MORE_TOUCHED = false;
       try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
     } finally { RENDERING = false; }
-    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the first-paint slice
+    if (MORE_TOUCHED && !moreReady(false)) content = lazyNote("more");   // never drawn from the first-paint slice
     fill(main, content, os.contextual(view,TITLES));
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);

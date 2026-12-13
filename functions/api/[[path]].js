@@ -22,6 +22,7 @@ const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   /
 const KINDS = {
   policy: ["set"], portfolio: ["pause", "resume"], refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
+  journal: ["settle"],   // v22 review (C32.B): the owner settles a lost write answer by its op id (aeo/journal.py owner_settle)
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh", "prune_noindex",
   "content_tier_a"];
@@ -90,12 +91,39 @@ async function accessUser(request, env) {
   return { email: email || "access-user" };
 }
 
+// Why this deployment may not write, or "" (v22, C32.A). Writes need the production deployment, proven positively:
+// DASHBOARD_HOST set and equal to the request's host (a preview's <hash>.<project>.pages.dev never is), and, where
+// Pages names the branch, the production branch. A preview given production secrets or the production D1 binding
+// still cannot write or read the ledger through this API.
+function productionGate(request, env) {
+  const host = new URL(request.url).hostname.toLowerCase();
+  const want = String(env.DASHBOARD_HOST || "").trim().toLowerCase();
+  if (!want) return "DASHBOARD_HOST is not set on the Pages project: this deployment is read-only";
+  if (host !== want) return `use https://${want}`;
+  const branch = String(env.CF_PAGES_BRANCH || "");
+  if (branch && branch !== String(env.PRODUCTION_BRANCH || "main")) return `a preview deployment (${branch}) is read-only`;
+  return "";
+}
+
 async function session(request, env) {
+  const gate = productionGate(request, env);
+  if (gate) return { write: false, user: null, reason: gate };
   const user = await accessUser(request, env);
   if (user.error) return { write: false, user: null, reason: user.error };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
   if (!env.AEO_OPS || !env.ASSETS) return {write:false, user:user.email, reason:"Operation storage or assets are unavailable"};
+  // v22 (C32.A): the allow list is required for writes; an Access login alone is not the owner. v22 review: the
+  // emergency pause stays available to a verified Access login on the production host (the brake never waits for a
+  // setting); doctor flags the missing list (control/remote-setup.json)
+  if (!(env.ALLOWED_EMAILS || "").split(",").some((e) => e.trim())) return { write: false, pause: true, user: user.email, reason: "ALLOWED_EMAILS is not set on the Pages project: only the emergency pause is accepted" };
   return { write: true, user: user.email, reason: "" };
+}
+
+// v22 review 2: which Access identity decided, without committing the login email (decision files are in the
+// repository): "access:" and the first 12 hex digits of the email's SHA-256
+async function actorOf(email) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(email).toLowerCase())));
+  return "access:" + [...d].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
 }
 
 async function gh(env, path, init = {}) {
@@ -146,15 +174,19 @@ function seoNote(note) {
   return "";
 }
 
+// v22 (C32.A): a write proves it comes from this origin: the Origin header equal to it, or (a client that sends no
+// Origin) Sec-Fetch-Site "same-origin". Neither header is no evidence and is refused.
 function sameOrigin(request) {
   const origin = request.headers.get("origin");
-  return !origin || origin === new URL(request.url).origin;
+  if (origin) return origin === new URL(request.url).origin;
+  return request.headers.get("sec-fetch-site") === "same-origin";
 }
 
 export async function onRequest({ request, env, params }) {
   const route = (params.path || []).join("/");
   const host = new URL(request.url).hostname.toLowerCase();
-  if (env.DASHBOARD_HOST && host !== String(env.DASHBOARD_HOST).toLowerCase()) return json({ error: `use https://${env.DASHBOARD_HOST}` }, 403);
+  const home = String(env.DASHBOARD_HOST || "").trim().toLowerCase();   // trimmed as productionGate trims it
+  if (home && host !== home) return json({ error: `use https://${home}` }, 403);
   try {
     if (route === "session" && request.method === "GET") return json(await session(request, env));
     if (route === "operations" && request.method === "GET") {
@@ -181,7 +213,8 @@ export async function onRequest({ request, env, params }) {
       const user = await accessUser(request, env);
       if (user.error) return json({ error: user.error }, 403);
       const file = new URL(request.url).searchParams.get("file") || "data.json";
-      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file)) return json({ error: "not found" }, 404);
+      // v22 (C32.F): a site's part of more.json, dist/private/sites/<domain>.json
+      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file) && !/^sites\/[a-z0-9][a-z0-9.-]*\.json$/.test(file)) return json({ error: "not found" }, 404);
       if (!env.ASSETS) return json({ error: "no static assets binding" }, 500);
       const r = await env.ASSETS.fetch(new Request(new URL(`/private/${file}`, request.url)));
       if (!r.ok) return json({ error: `detail not built (${r.status})` }, 404);
@@ -191,14 +224,17 @@ export async function onRequest({ request, env, params }) {
     if (request.method !== "POST" || !["decide", "run"].includes(route)) return json({ error: "not found" }, 404);
     if (!sameOrigin(request) || !(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad request" }, 400);
     const s = await session(request, env);
-    if (!s.write) return json({ error: s.reason }, 403);
     const body = await request.json().catch(() => ({}));
+    const brake = route === "decide" && ["site", "portfolio"].includes(String(body.kind || "")) && body.decision === "pause";
+    if (!s.write && !(s.pause && brake)) return json({ error: s.reason }, 403);
     if (route === "decide") {
       const kind = String(body.kind || ""), decision = String(body.decision || "");
       // a page URL is refused, never cut, when too long: a cut URL would name another page
       const target = kind === "seo_meta" ? String(body.target || "") : String(body.target || "").slice(0, 200);
       if (!Object.hasOwn(KINDS, kind) || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
+      // v22 review 2: the request id of one open dead-letter line (the row names it); the engine settles only that line
+      if (kind === "journal" && !/^[0-9a-f]{12}$/.test(target)) return json({ error: "journal target is the request id the dead-letter row names" }, 400);
       if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
         return json({ error: "seo_meta target is the page's full URL" }, 400);
       }
@@ -220,7 +256,7 @@ export async function onRequest({ request, env, params }) {
         note = JSON.stringify({limit:v.limit,exclude:v.exclude});
       }
       return await submit(env,request,gh,writeDecision,json,body.revision,{command:"control"},
-        {at:new Date().toISOString(),by:"owner",kind,target,decision,note});
+        {at:new Date().toISOString(),by:"owner",...(s.user ? {actor:await actorOf(s.user)} : {}),kind,target,decision,note});
     }
     const command = String(body.command || "");
     if (!COMMANDS.includes(command)) return json({ error: "command not allowed" }, 400);

@@ -275,6 +275,53 @@ def close_ai_key_asks(today: date, decision: str = "") -> int:
     return n
 
 
+def control_api_setup() -> dict:
+    """What infra/setup_remote.py last saved on the Pages project (control/remote-setup.json: names and the allow
+    list's size only). Without ALLOWED_EMAILS the control API refuses every write, the pause included (C32.A): a
+    problem. No file: {} (not known here; never read as "set" or "missing")."""
+    rec = store.read_json(store.path("control", "remote-setup.json"), None)
+    if not isinstance(rec, dict):
+        return {}
+    out = {k: rec.get(k) for k in ("saved", "host", "env", "allowed_emails")}
+    if "ALLOWED_EMAILS" not in (rec.get("env") or []) or not int(rec.get("allowed_emails") or 0):
+        out["problem"] = ("Remote control: no allow list (ALLOWED_EMAILS) on the Pages project, so the dashboard's "
+                          "buttons, the emergency pause included, are refused. Do next: run "
+                          "python infra/setup_remote.py --emails <owner email>")
+    return out
+
+
+def journal_dead_letters(today: date | None = None) -> int:
+    """v22 (C32.B): every write whose outcome stayed unresolved over journal.DEAD_LETTER_RUNS runs (the live post could
+    not settle it, so new writes to that post are held) is one owner row with the evidence; never sent again. Returns
+    the number of dead letters."""
+    from .. import journal
+    dead = journal.dead_letters()
+    # a dead-letter row whose line is settled (by a later run or the owner) or aged out of the journal closes
+    # keyed by the request id (one send), never the op id (v22 review 2: stable across runs for the same change)
+    open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, journal.KEEP_DAYS)}
+    for r in store.actions():
+        key = str(r.get("key") or "")
+        if r.get("status") != "done" and r.get("source") == "journal" and key.startswith("journal dead-letter "):
+            req = key.rsplit(" ", 1)[-1]
+            if req not in open_reqs:
+                store.close_action(r["id"], today, f"journal: request {req} settled or aged out of the journal "
+                                                   f"({journal.KEEP_DAYS} days); nothing sent again")
+    for d in dead:
+        line = d["line"]
+        op, req = str(line.get("op_id") or ""), str(line.get("req") or "")
+        where = str(line.get("url") or f"{line.get('kind')}/{line.get('post_id')}")
+        store.add_action(
+            str(line.get("domain") or ""),
+            f"Check whether the engine's {line.get('op')} of {where} (sent {line.get('at')}) is live, then settle it: "
+            "its answer was lost and the live post cannot tell. New engine writes to this post are held; the change is "
+            f"never sent again (settle: aeo decide journal settle {req})",
+            "journal", owner="owner", link=str(line.get("url") or ""),
+            evidence=(f"op {op}; request {line.get('req')}; run {line.get('run')}; unresolved on {len(d['runs'])} runs "
+                      f"({', '.join(d['runs'])}): {d['last_why']}"),
+            when=today, key=f"journal dead-letter {req}", urls=[str(line["url"])] if line.get("url") else None)
+    return len(dead)
+
+
 def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
     old = store.read_json(store.data("connections.json"), {}) or {}
@@ -343,6 +390,17 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     ready = sharedlocks.readiness(journal.entries(days=sharedlocks.READY_DAYS), url, token)
     report["shared_locks"] = ready
     log("doctor: " + sharedlocks.readiness_line(ready))
+    dead = journal_dead_letters(today)          # v22 (C32.B)
+    # v22 review: locks-check's report (aeo/lockscheck.py) is its own; doctor rebuilds the file and keeps it
+    if isinstance(old.get("locks_check"), dict):
+        report["locks_check"] = old["locks_check"]
+    ctl = control_api_setup()
+    if ctl:
+        report["control_api"] = ctl
+        if ctl.get("problem"):
+            problems.append({"kind": "control_api", "sites": [], "text": ctl["problem"]})
+    if dead:
+        log(f"doctor: {dead} write(s) with an outcome unresolved over {journal.DEAD_LETTER_RUNS} runs: owner rows")
     if auto["stale"]:
         problems.append({"kind": "autopilot", "sites": [], "text": (
             f"Autopilot: last morning run {auto['last_morning']} ({(today - _d(auto['last_morning'])).days} days ago)"

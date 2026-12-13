@@ -594,7 +594,8 @@ def internal_pagerank(pages: dict[str, dict], damping: float = 0.85, iterations:
 def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, opp_state: dict,
          inventory: dict | None = None, stale_keys: set[str] | frozenset = frozenset(),
          corpus: dict[str, dict] | None = None, used_related: set[str] | frozenset = frozenset(),
-         share: float | None = None, sitemap: set[str] | None = None, held: set[str] | frozenset = frozenset()) -> dict:
+         share: float | None = None, sitemap: set[str] | None = None, held: set[str] | frozenset = frozenset(),
+         priority: dict[str, dict] | None = None) -> dict:
     """`stale_keys`: inspection rows for URLs out of the sitemap (searchdata.stale_index_keys), left out. On a site
     the indexation check found suppressed, a link counts only from a source that already has value (indexed in
     Google, or Google or Bing clicks or impressions): links between unindexed pages do nothing there.
@@ -648,6 +649,21 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
         if k in pages and k not in targets and k not in rejected and k not in held:
             targets[k] = {"reason": reason, "value": value}
 
+    def linkable(k: str) -> bool:
+        """The audit gates of the not-indexed paths below (v22 review): an article the crawl measured at
+        SITEMAP_MIN_WORDS+ words, with no noindex, canonical-elsewhere or thin finding. A thin page needs content first
+        (recovery's refresh repair), not links."""
+        r = pages.get(k) or {}
+        codes = {i.get("code") for i in r.get("issues") or [] if isinstance(i, dict)}
+        return (r.get("kind") == "article" and num(r.get("words")) >= SITEMAP_MIN_WORDS
+                and not codes & {"noindex", "canonical_elsewhere", "thin"})
+
+    # v22 (C32.C): the recovery cohort's URLs whose root cause is a discovery or crawl-priority one go first, under the
+    # same gates as every target (a page the crawl knows, not rejected, not held back for prune or merge) and the
+    # audit gates of the not-indexed paths (linkable)
+    for k, t in (priority or {}).items():
+        if linkable(k):
+            add(k, t["reason"], t["value"])
     for p in (index_state or {}).get("pages", []):
         # a stale verdict (Google last saw noindex or an error; the page is fine now) is a target whatever its length:
         # a link from an indexed page is how it gets recrawled, and no date is ever moved for it (C24.I)
@@ -781,6 +797,16 @@ def plan(site: Site, audit_rows: dict, sd, index_state: dict, gsc_state: dict, o
     return res
 
 
+def _recovery_targets(site: Site, day: date) -> dict[str, dict]:
+    """v22 (C32.C): recovery.link_targets, or {} when the cohort cannot be read (reported, never a stop)."""
+    try:
+        from .. import recovery
+        return recovery.link_targets(site, day)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[{site.domain}] links: recovery targets not read ({type(exc).__name__})", flush=True)
+        return {}
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
@@ -798,7 +824,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                store.read_json(store.data("opportunities", f"{site.domain}.json"), {}) or {},
                inventory=store.read_json(store.data("indexation", "inventory", f"{site.domain}.json"), None),
                stale_keys=stale_index_keys(site.domain), corpus=corpus, used_related=related_used(site.domain),
-               share=index_share(site.domain), sitemap={norm_url(u) for u in sm} if sm else None, held=held_back(site, day))
+               share=index_share(site.domain), sitemap={norm_url(u) for u in sm} if sm else None, held=held_back(site, day),
+               priority=_recovery_targets(site, day))
     if not res:
         return {"suggestions": 0}
     sug = res["suggestions"]

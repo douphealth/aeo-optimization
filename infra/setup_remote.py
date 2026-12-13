@@ -95,6 +95,32 @@ def ensure_policy(cf: CF, acct: str, app: dict, emails: list[str], apply: bool) 
     return f"login policy added for {', '.join(emails)}"
 
 
+def policy_emails(cf: CF, acct: str, app: dict) -> list[str]:
+    """The emails the Access app's allow policies name (v22 review, C32.A): the control API's ALLOWED_EMAILS when the
+    owner gave no --emails. Empty when none can be read: then nothing is saved (the API would refuse every write)."""
+    code, data = cf.call("GET", f"/accounts/{acct}/access/apps/{app['id']}/policies")
+    out = set()
+    for p in first(data) if code == 200 else []:
+        if p.get("decision") != "allow":
+            continue
+        for i in p.get("include") or []:
+            e = ((i.get("email") or {}).get("email", "") if isinstance(i, dict) else "").strip().lower()
+            if re.match(r"[^@\s]+@[^@\s]+\.[a-z]{2,}$", e, re.I):
+                out.add(e)
+    return sorted(out)
+
+
+def record_setup(host: str, names: list[str], allowed: int) -> None:
+    """control/remote-setup.json: what this setup saved on the Pages project (variable names and the allow list's
+    size, never a value or an email), so doctor can tell a missing allow list (v22 review, C32.A). Commit it."""
+    import json
+    from datetime import datetime, timezone
+    path = ROOT / "control" / "remote-setup.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"saved": datetime.now(timezone.utc).isoformat(timespec="seconds"), "host": host,
+                                "env": names, "allowed_emails": allowed}, indent=2) + "\n", encoding="utf-8")
+
+
 def check_github(token: str, repo: str) -> str | None:
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     try:
@@ -212,6 +238,14 @@ def main(argv=None) -> int:
         print("  " + ensure_policy(cf, a, app, emails, apply))
     if not apply:
         return 0
+    if not emails:
+        emails = policy_emails(cf, a, app)
+        if emails:
+            print(f"  allow list taken from the login policy: {', '.join(emails)}")
+    if not emails:
+        # v22 review (C32.A): the control API refuses every write, the pause included, without ALLOWED_EMAILS
+        print("  no allowed emails: pass --emails owner@example.com (the login policy names none); nothing saved")
+        return 1
 
     gh_token = os.environ.get("GITHUB_DASHBOARD_TOKEN", "").strip() or hidden(f"GitHub fine-grained token for {args.repo}")
     problem = check_github(gh_token, args.repo) if gh_token else "no token given"
@@ -223,15 +257,15 @@ def main(argv=None) -> int:
            "GITHUB_REPO": {"type": "plain_text", "value": args.repo},
            "CF_ACCESS_TEAM_DOMAIN": {"type": "plain_text", "value": team},
            "CF_ACCESS_AUD": {"type": "plain_text", "value": app["aud"]},
-           "DASHBOARD_HOST": {"type": "plain_text", "value": domain}}
-    if emails:
-        env["ALLOWED_EMAILS"] = {"type": "plain_text", "value": ",".join(emails)}
+           "DASHBOARD_HOST": {"type": "plain_text", "value": domain},
+           "ALLOWED_EMAILS": {"type": "plain_text", "value": ",".join(emails)}}
     code, data = cf.call("PATCH", f"/accounts/{a}/pages/projects/{args.project}",
                          {"deployment_configs": {"production": {"env_vars": env}}})
     if code != 200:
         print(f"  could not save the Pages settings: {errors(data)}")
         return 1
     print(f"  Pages settings saved: {', '.join(env)}")
+    record_setup(domain, sorted(env), len(emails))
     print("  " + deploy_wake(cf, a, gh_token, args.repo))
     code, data = cf.call("GET", f"/accounts/{a}/pages/projects/{args.project}/deployments?env=production&per_page=1")
     latest = first(data)[0]["id"] if code == 200 and first(data) else None

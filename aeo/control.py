@@ -37,7 +37,9 @@ from . import store
 from .config import Config
 
 KINDS = {"policy": {"set"}, "portfolio": {"pause", "resume"}, "refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
-         "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"}}
+         "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"},
+         "journal": {"settle"}}   # v22 review (C32.B): the owner settles a lost write answer (journal.owner_settle)
+REQ_ID = re.compile(r"^[0-9a-f]{12}$")   # one write's request id (wp.py: secrets.token_hex(6))
 FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
          "duplicate_draft", "refresh", "prune_noindex",
          "content_tier_a")
@@ -239,6 +241,8 @@ def validate(kind: str, target: str, decision: str) -> str | None:
         return f"fix target is site:fix, fix one of {', '.join(FIXES)}"
     if kind == "seo_meta" and not URL.match(str(target)):
         return "seo_meta target is the page's full URL"
+    if kind == "journal" and not REQ_ID.match(str(target)):
+        return "journal target is the request id the dead-letter row names"
     return None
 
 
@@ -257,6 +261,8 @@ def parse_cli(rest: list[str], note: str = "") -> tuple[str, str, str, str]:
             raise ValueError(f"unexpected {parts[0].strip()!r}: decide seo_meta <url> title=… description=…")
         fields = dict(zip(parts[1::2], parts[2::2]))
         return "seo_meta", rest[1], "set", seo_meta.note_for(fields.get("title"), fields.get("description"))
+    if len(rest) == 3 and rest[0] == "journal" and rest[1] == "settle":     # aeo decide journal settle <request id>
+        return "journal", rest[2], "settle", note
     if len(rest) != 3:
         raise ValueError("decide <kind> <target> <decision>, e.g. decide refresh r-plantastichaven-3426-20261201 approve, "
                          "or decide seo_meta <url> title=… description=…")
@@ -426,6 +432,10 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
                     else:
                         rec = seo_meta.revert(ctx, site, target, by=d.get("by", "owner"))
                     result = f"{rec['result']}: {rec['detail']}"
+            elif kind == "journal":
+                from . import journal
+                n = journal.owner_settle(target, by=str(d.get("by") or "owner"))
+                result = f"{n} open journal line(s) of request {target} settled by the owner; nothing sent again"
             elif kind == "weekly":
                 site = by_domain.get(target)
                 if site is None:

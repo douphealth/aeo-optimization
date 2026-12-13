@@ -144,13 +144,81 @@ def steady(old: dict | None, new: dict) -> dict:
     return out
 
 
+FRESH_DAYS = 7          # v22 (C32.D): a URL checked this recently, clean, whose sitemap lastmod has not moved is skipped
+
+
+SAVE_OPS = ("save", "seo_meta", "status", "robots", "redirect_add")   # journal ops that change what a page serves
+
+
+def recent_saves(domain: str, day) -> dict[str, str] | None:
+    """v22 review (C32.D): norm url -> the last day a post save touched it within FRESH_DAYS: the engine's own writes
+    (the write journal, every "sent" line: it may have landed; the fixer, refresh and merge records) and, inside a real
+    run, the siblings' published edit claims (coord). Small engine edits keep the modified date (keep_modified), so the
+    sitemap lastmod does not show them. None when the journal cannot be read: no evidence that nothing was saved."""
+    from .. import coord, journal
+    try:
+        if not journal._dir().exists():
+            return None
+        lines = journal.entries(domain, journal.KEEP_DAYS)
+    except Exception:  # noqa: BLE001 - unreadable: unknown
+        return None
+    since = str(day - timedelta(days=FRESH_DAYS))
+    out: dict[str, str] = {}
+
+    def note(url, d) -> None:
+        k, d = norm_url(str(url or "")), str(d or "")[:10]
+        if k and d >= since and d > out.get(k, ""):
+            out[k] = d
+    for r in lines:
+        if r.get("phase") == "sent" and r.get("op") in SAVE_OPS:
+            note(r.get("url"), r.get("at"))
+    try:
+        for r in coord._derived(domain):
+            if r.get("kind") == "edit":
+                note(r.get("url"), r.get("day"))
+        run = coord.active()
+        for k, seen in (run.sibling_edits(domain) if run is not None else {}).items():
+            for d, _repo in seen:
+                note(k, d)
+    except Exception:  # noqa: BLE001 - the journal alone still counts; a sibling that publishes nothing never blocks
+        pass
+    return out
+
+
+def fresh_urls(sitemap: dict, verified: dict[str, str], lastmods: dict[str, str], rows: dict, day,
+               saved: dict[str, str] | None = None) -> set[str]:
+    """v22 (C32.D): norm URLs the crawl may skip today: verified clean within FRESH_DAYS (`verified`: the last day this
+    runner's own Googlebot fetch of the URL was a clean 200, crawler.run's `verified_clean`; a walled, unverifiable or
+    failed fetch removes it, so such a page is never fresh: C25.7), the sitemap's lastmod known and equal to the one
+    seen at that verification, the stored Googlebot row a clean 200, and no save since (v22 review: `saved`,
+    recent_saves; small engine edits keep the modified date, so lastmod does not move for them). A URL without a
+    lastmod is never fresh, and with no readable save record nothing is: no evidence it is unchanged."""
+    if saved is None:
+        host = next((urlsplit(u).hostname or "" for u in sitemap), "")
+        saved = recent_saves(host[4:] if host.startswith("www.") else host, day) if host else None
+        if saved is None:
+            return set()
+    since = str(day - timedelta(days=FRESH_DAYS - 1))
+    out = set()
+    for u, e in sitemap.items():
+        k = norm_url(u)
+        now = str(getattr(e, "lastmod", "") or "")
+        row = rows.get(f"{u}|Googlebot") or {}
+        checked = verified.get(k, "")
+        if (now and lastmods.get(k) == now and checked >= since and saved.get(k, "") < checked
+                and row.get("status") == 200 and not row.get("challenge") and not row.get("shell")):
+            out.add(k)
+    return out
+
+
 def _hash(s: str) -> int:
     return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
 
 
 def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: Counter, day,
                    first_seen: dict[str, str] | None = None,
-                   last_checked: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
+                   last_checked: dict[str, str] | None = None,
+                   fresh: set[str] | None = None) -> tuple[list[str], set[str]]:
     """The URLs to check today, and the ones that get the full crawler set.
 
     "Recent" means first seen in the sitemap within RECENT_DAYS, not a recent lastmod: the fixer's own saves move
@@ -167,6 +235,10 @@ def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: C
     by_norm = {norm_url(u): u for u in urls}
     top_cited = set(list(dict.fromkeys(by_norm[k] for k, _ in cited.most_common() if k in by_norm))[:20])
     full_set = critical | top_cited
+    if fresh:
+        # v22 (C32.D): the always-checked pages stay daily; any other URL fresh (fresh_urls) waits for its weekly turn
+        keep = critical | top_cited | top_demand | comparisons | recent
+        urls = [u for u in urls if u in keep or norm_url(u) not in fresh]
     if len(urls) + len(critical) <= site.max_pages:
         return list(dict.fromkeys([*critical, *urls])), full_set
     always = list(dict.fromkeys([*critical, *sorted(recent), *sorted(top_cited), *sorted(top_demand), *sorted(comparisons)]))
@@ -975,15 +1047,29 @@ def run(ctx: Ctx, site: Site) -> dict:
     first_seen = update_first_seen(base, {norm_url(u) for u in sitemap}, day)
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     last_checked = checked_dates(base, audit_rows)
-    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen, last_checked)
-    log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler)")
+    lastmods = dict((base or {}).get("lastmod_checked") or {})
+    # v22 review 2: the last day each URL was verified clean by this runner's own Googlebot fetch (not "checked": a
+    # walled or unverifiable page keeps yesterday's row, and is never fresh)
+    verified = {k: str(v) for k, v in ((base or {}).get("verified_clean") or {}).items() if v}
+    saved = recent_saves(site.domain, day)
+    fresh = fresh_urls(sitemap, verified, lastmods, old_rows, day, saved) if saved is not None else set()
+    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen, last_checked, fresh)
+    # v22 review: the GPTBot sample rotates over every URL, the fresh ones too: a fresh URL whose GPTBot comparison
+    # is FRESH_DAYS old or more joins the pool (fetched as Googlebot and GPTBot today, so the pair is one day's)
+    gpt_checked = {k: v for k, v in ((base or {}).get("gpt_checked") or {}).items() if v}
+    if fresh:
+        have, due = set(urls), str(day - timedelta(days=FRESH_DAYS))
+        pool = urls + [u for u in sitemap if norm_url(u) in fresh and u not in have and in_scope(site, u)
+                       and gpt_checked.get(norm_url(u), "") <= due]
+        urls += [u for u in gpt_sample(pool, full_set, gpt_checked) if u not in have]
+    log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler, "
+        f"{len(fresh)} fresh: unchanged lastmod, clean within {FRESH_DAYS} days)")
     last_checked.update({norm_url(u): str(day) for u in urls})
     if sitemap:
         live_norms = {norm_url(u) for u in sitemap}
         last_checked = {k: v for k, v in last_checked.items() if k in live_norms}
     coverage = sitemap_coverage(site, sitemap, last_checked, day)
 
-    gpt_checked = {k: v for k, v in ((base or {}).get("gpt_checked") or {}).items() if v}
     gpt_urls = set(gpt_sample(urls, full_set, gpt_checked))
     jobs = [(u, ua) for u in urls for ua in (CRAWLERS if u in full_set else ("Googlebot", "GPTBot") if u in gpt_urls else ("Googlebot",))]
     fetched, walled = fetch_jobs(jobs, site.concurrency)
@@ -1021,6 +1107,18 @@ def run(ctx: Ctx, site: Site) -> dict:
         log(f"[{site.domain}] {len(by_google)} of {len(unverifiable)} pages the runner cannot see verified by Google's fetch "
             f"(URL Inspection, last crawl {crawls[0]} to {crawls[-1]}, oldest used {crawls[0]}, none older than "
             f"{GOOGLE_FETCH_MAX_DAYS} days; not a live check); {len(still)} stay unverifiable")
+    # v22 review 2: verified clean today only from today's own Googlebot fetch of the page (a clean 200, not walled,
+    # not unverifiable); anything else removes the URL's verified day, so it is fetched again on the next run
+    for u in urls:
+        k, f = norm_url(u), fetched.get((u, "Googlebot"))
+        g = facts.get(f"{u}|Googlebot") or {}
+        if (u not in unverifiable and f is not None and f.status == 200 and g.get("status") == 200
+                and not blocked(g) and not g.get("shell")):
+            verified[k] = str(day)
+            if u in sitemap:
+                lastmods[k] = str(getattr(sitemap.get(u), "lastmod", "") or "")
+        else:
+            verified.pop(k, None)
     # AI crawlers the runner is walled from: an owner-recorded fetch from an outside address is cited as information
     ai_walled = sorted(set(walled) & set(AI_CRAWLERS))
     ai_seen = outside_reach(site.domain, day) if ai_walled else None
@@ -1039,7 +1137,10 @@ def run(ctx: Ctx, site: Site) -> dict:
         "sitemap_failures": sitemap_failures[:20], "llms_urls": sorted(llms_urls),
         "llms_status": llms_main.status if llms_main else 0, "first_seen": first_seen,
         "last_checked": dict(sorted(last_checked.items())),
+        # v22 (C32.D): the sitemap lastmod each URL had when it was last fetched (fresh_urls)
+        "lastmod_checked": dict(sorted((k, v) for k, v in lastmods.items() if v and (not sitemap or k in live_norms))),
         "gpt_checked": dict(sorted((k, v) for k, v in gpt_checked.items() if not sitemap or k in live_norms)),
+        "verified_clean": dict(sorted((k, v) for k, v in verified.items() if not sitemap or k in live_norms)),
         "links_checked": (base or {}).get("links_checked") or {},
         # what this run could not see live, and what Google's own fetch says about it (site.py _unlock reads `covered`)
         "vantage": {"day": str(day), "unverifiable_live": len(unverifiable), "google_verified": len(by_google),

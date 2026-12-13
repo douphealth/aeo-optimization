@@ -96,12 +96,164 @@ def recent(domain: str, post_id, days: int = 7) -> list[dict]:
     return [r for r in entries(domain, days) if str(r.get("post_id")) == pid]
 
 
+# phases that end a request: "superseded" (v22) is a settled line whose post changed since, so whether the save
+# landed cannot be told; nothing is ever sent again for it
+CLOSING = ("done", "failed", "skipped", "superseded")
+DEAD_LETTER_RUNS = 3      # v22 (C32.B): an outcome unresolved on this many runs becomes one owner row
+
+
 def unfinished(domain: str | None = None, days: int = 7) -> list[dict]:
     """"sent" lines with no "done", "failed" or "skipped" line of the same request: the save may or may not have
     landed ("unknown", a timeout the live re-read could not settle, stays here too)."""
     rows = entries(domain, days)
-    closed = {r.get("req") for r in rows if r.get("phase") in ("done", "failed", "skipped")}
+    closed = {r.get("req") for r in rows if r.get("phase") in CLOSING}
     return [r for r in rows if r.get("phase") == "sent" and r.get("req") not in closed]
+
+
+def pending(domain: str, post_id=None, kind: str | None = None, rows: list[dict] | None = None,
+            other_runs: bool = True) -> list[dict]:
+    """v22 (C32.B): "sent" lines of this site (of earlier runs with `other_runs`) whose outcome is still open over the
+    whole kept journal (KEEP_DAYS, not unfinished()'s 7 days: an old unknown is never forgotten by age)."""
+    rows = entries(domain, KEEP_DAYS) if rows is None else rows
+    closed = {r.get("req") for r in rows if r.get("phase") in CLOSING}
+    me = run_id()
+    return [r for r in rows if r.get("phase") == "sent" and r.get("req") not in closed
+            and r.get("domain") == domain and not (other_runs and r.get("run") == me)
+            and (post_id is None or str(r.get("post_id")) == str(post_id))
+            and (kind is None or r.get("kind") == kind)]
+
+
+def field_norm(key: str, v):
+    """A field's setting as the write's own read-back compares it (v22 review 2): Yoast deletes a robots value equal to
+    its default, so unset, "" and "0" are one setting; Rank Math's robots list in any order, None as no list; text
+    with WordPress's whitespace folding."""
+    if key.startswith("_yoast_wpseo_meta-robots"):
+        return "" if v in (None, "", "0", 0) else str(v).strip()
+    if key == "rank_math_robots":
+        items = v if isinstance(v, (list, tuple)) else ([] if v in (None, "") else [v])
+        return sorted({str(x).strip() for x in items if str(x).strip()})
+    if isinstance(v, (list, tuple)):
+        return sorted(" ".join(str(x).split()) for x in v)
+    return " ".join(str(v if v is not None else "").split())
+
+
+def expect_hash(values: dict) -> str:
+    """v22 review (C32.B): what a field write sets, as a short hash stored on its "sent" line (never the text itself),
+    so a later run can settle a lost answer from the field; each value normalised as its plugin stores it
+    (field_norm), so the hash of what was sent and of what landed agree."""
+    raw = json.dumps({str(k): field_norm(str(k), v) for k, v in values.items()}, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def rolled_back(line: dict, rows: list[dict] | None) -> bool:
+    """The engine's own restore of the same post finished after the line in the same run: whatever the save did, the
+    engine undid it (a later run must not call that save "failed")."""
+    if not rows:
+        return False
+    at, run = str(line.get("at") or ""), line.get("run")
+    return any(r.get("phase") == "done" and r.get("restore") and r.get("run") == run and str(r.get("at") or "") >= at
+               and str(r.get("post_id")) == str(line.get("post_id")) and r.get("kind") == line.get("kind")
+               and r.get("req") != line.get("req") for r in rows)
+
+
+def settle_from(line: dict, raw: str | None, rows: list[dict] | None = None) -> tuple[str, str]:
+    """(phase, why) for an open "sent" content save from the post's content as WordPress holds it now; phase "" when
+    the copy cannot settle it (the post is gone or unreadable, or the line names no content revision: a field write,
+    settled by settle_field instead). The post holds the change: done. It still holds the copy the write was made
+    against, a run later: failed (the save did not land), unless the engine's own restore undid it in that run
+    (superseded). Anything else: superseded (changed since; whether it landed cannot be told)."""
+    from .sharedlocks import revision
+    after, before = line.get("rev_after"), line.get("rev_before")
+    if raw is None or not after:
+        return "", ("the post could not be read" if raw is None else "the line names no content revision to compare")
+    now = revision(raw)
+    if now == after:
+        return "done", "the live post holds the change (settled on a later run, nothing sent again)"
+    if rolled_back(line, rows):
+        return "superseded", "the engine's own restore undid this save in the same run (nothing sent again)"
+    if before and now == before:
+        return "failed", "the live post still holds the copy before the change a run later: the save did not land"
+    return "superseded", "the post changed since; whether the save landed cannot be told (nothing sent again)"
+
+
+def settle_field(line: dict, now: dict | None) -> tuple[str, str]:
+    """(phase, why) for an open field write (status, SEO fields, robots field, redirect entry) from the value read now
+    (`now`: {name: value} of the names the line's `expect_keys` lists; None when unreadable). It holds what the line
+    set (`expect`): done. Else superseded: the field differs now, so the write did not land or something changed it
+    since; it is never sent again and the next write reads the field itself."""
+    want = line.get("expect")
+    if not want:
+        return "", "the line names no expected value"
+    if now is None:
+        return "", "the field could not be read"
+    if expect_hash(now) == want:
+        return "done", "the live field holds the change (settled on a later run, nothing sent again)"
+    return "superseded", "the live field holds another value; nothing sent again"
+
+
+def owner_settled(domain: str) -> set[str]:
+    """Request ids whose dead-letter row (doctor, key "journal dead-letter <req>") is closed: the owner looked and
+    settled that one send, so its line no longer holds writes. Keyed by the request id, never the op id (v22 review
+    2): an op id is stable across runs for the same change, so a closed row keyed by it would settle every later lost
+    answer of that change without anyone looking."""
+    out = set()
+    for r in store.actions():
+        key = str(r.get("key") or "")
+        if r.get("status") == "done" and r.get("site") == domain and key.startswith("journal dead-letter "):
+            out.add(key.rsplit(" ", 1)[-1])
+    return out
+
+
+def owner_settle(req: str, by: str = "owner") -> int:
+    """`aeo decide journal settle <request id>` (control): the open line of that one send is settled "superseded" by
+    the owner (nothing sent again) and its dead-letter row closes. Returns the number of lines settled."""
+    n = 0
+    for line in [r for r in unfinished(None, KEEP_DAYS) if str(r.get("req") or "") == req]:
+        settle(line, "superseded", f"settled by {by}: the owner checked the live post")
+        n += 1
+    for r in store.actions():
+        if r.get("status") != "done" and str(r.get("key") or "") == f"journal dead-letter {req}":
+            store.close_action(r["id"], None, f"settled by {by} (aeo decide journal settle {req})")
+    return n
+
+
+def settle(line: dict, phase: str, why: str) -> dict:
+    """Close an open line with the outcome read from the live post (same `req`, so unfinished() drops it)."""
+    keep = {k: line.get(k) for k in ("req", "op_id", "kind", "post_id", "url")}
+    return record(str(line.get("op") or ""), str(line.get("domain") or ""), phase, settled=True,
+                  settles_run=line.get("run"), why=why, **keep)
+
+
+def note_unresolved(line: dict, why: str, rows: list[dict] | None = None) -> bool:
+    """Record once per run that an open line was looked at and could not be settled (phase "unresolved", not a
+    closing phase). True when a line was written."""
+    rows = entries(line.get("domain"), KEEP_DAYS) if rows is None else rows
+    me = run_id()
+    if any(r.get("phase") == "unresolved" and r.get("req") == line.get("req") and r.get("run") == me for r in rows):
+        return False
+    record(str(line.get("op") or ""), str(line.get("domain") or ""), "unresolved", req=line.get("req"),
+           op_id=line.get("op_id"), kind=line.get("kind"), post_id=line.get("post_id"), url=line.get("url"),
+           why=why[:200])
+    return True
+
+
+def dead_letters(domain: str | None = None, rows: list[dict] | None = None) -> list[dict]:
+    """Open lines that DEAD_LETTER_RUNS or more runs looked at without settling: {line, runs, last_why}."""
+    rows = entries(domain, KEEP_DAYS) if rows is None else rows
+    closed = {r.get("req") for r in rows if r.get("phase") in CLOSING}
+    seen: dict[str, list[dict]] = {}
+    for r in rows:
+        if r.get("phase") == "unresolved":
+            seen.setdefault(str(r.get("req")), []).append(r)
+    out = []
+    for r in rows:
+        if r.get("phase") != "sent" or r.get("req") in closed:
+            continue
+        checks = seen.get(str(r.get("req")), [])
+        runs = sorted({str(c.get("run")) for c in checks})
+        if len(runs) >= DEAD_LETTER_RUNS:
+            out.append({"line": r, "runs": runs, "last_why": str(checks[-1].get("why") or "")})
+    return out
 
 
 def prune(days: int = KEEP_DAYS) -> int:

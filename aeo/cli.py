@@ -510,6 +510,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["pitch"]:
         return pitch.main(argv[1:])
+    if argv[:1] == ["locks-check"]:      # v22 (C32.B): read-only lock readiness report, no config needed
+        from . import lockscheck
+        return lockscheck.main(argv[1:])
     if argv[:1] in (["secret-scan"], ["retention"], ["privacy-plan"]):   # v21 (C30.E): read-only, no config needed
         from . import privacy
         return privacy.main(argv)
