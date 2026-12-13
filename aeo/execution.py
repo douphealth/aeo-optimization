@@ -28,6 +28,7 @@ No network here: data/ only.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
 from datetime import date, timedelta
 from typing import Callable
 
@@ -246,6 +247,30 @@ def _fix_state(domain: str, kind: str, urls: list[str], cache: dict) -> str:
     return "approved"
 
 
+_NOTHING = re.compile(r"(?:proposed|prepared) for 0 of \d+|^0 of \d+ ")
+
+
+def empty_prepare(rec: dict | None) -> bool:
+    """v22 (C32.F): a partial result that prepared nothing for the owner ("og:image proposed for 0 of 3"). It counts
+    as no result: tried again the next day, back to the owner only through the stall fallback. `prepared_items`
+    (written since v22) decides; older results are read from their summary."""
+    if not isinstance(rec, dict) or rec.get("status") != "partial":
+        return False
+    if isinstance(rec.get("prepared_items"), int):
+        return rec["prepared_items"] == 0
+    return bool(_NOTHING.search(str(rec.get("summary") or "")))
+
+
+def retry_empty(rec: dict | None, r: dict, day: date) -> bool:
+    """execute.plan_rows runs an empty prepare (empty_prepare) again the next day only while the row is inside its
+    stall window (execution_since, else the day it was added, within STALL_DAYS); after that it waits for expiry
+    like any other result, so a page set that never yields anything costs one run a week, not one a day."""
+    if not empty_prepare(rec) or str(rec.get("day") or "") >= str(day):
+        return False
+    since = str(r.get("execution_since") or r.get("added") or "")[:10]
+    return bool(since) and since >= str(day - timedelta(days=STALL_DAYS))
+
+
 def next_attempt(rec: dict | None, day: date) -> str:
     """When execute's plan_rows runs the row's handler again (v21, C30.I): today without a current result; the day
     after the result for a prepare that covered fewer URLs than the row has (modules/execute._uncovered, v19 C28.D);
@@ -256,7 +281,7 @@ def next_attempt(rec: dict | None, day: date) -> str:
         made = date.fromisoformat(str(rec["day"])[:10])
     except ValueError:
         return str(day)
-    if isinstance(rec.get("of"), int) and int(rec.get("covered") or 0) < rec["of"]:
+    if (isinstance(rec.get("of"), int) and int(rec.get("covered") or 0) < rec["of"]) or empty_prepare(rec):
         return str(max(day, made + timedelta(days=1)))
     return str(made + timedelta(days=RESULT_TTL_DAYS))
 
@@ -274,6 +299,9 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
     if cls in AUTO and cls != AUTO_EXECUTE:
         rec = result_for(domain, r.get("id"), handler, day, docs)
         st = str(rec.get("status") or "") if rec else ""
+        nothing = empty_prepare(rec)
+        if nothing:                # v22 (C32.F): prepared nothing: no finding for the owner, the engine looks again
+            st = ""
         cut = str(day - timedelta(days=STALL_DAYS))
         # a result past its TTL restarts the clock: the stall counts from the day it expired, not from `since`
         raw = (docs if docs is not None else results(domain)).get(str(r.get("id")))
@@ -297,7 +325,12 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
             if st == "partial":       # v21 review: the engine still runs it again (the rest of the URLs, or at expiry)
                 out["next_attempt"] = next_attempt(rec, day)
         elif clock and clock < cut and st in ("", "skipped"):
-            if st == "skipped":
+            nxt = next_attempt(rec, day)
+            if nothing:
+                why = (f"the engine's {handler} prepared nothing since {since} "
+                       f"({str(rec.get('summary') or '')[:160]}): the owner's again")
+                nxt = str(date.fromisoformat(str(rec["day"])[:10]) + timedelta(days=RESULT_TTL_DAYS))  # retry_empty
+            elif st == "skipped":
                 # skipped (walled pages, C25.7; nothing listed; no status): the engine cannot finish it
                 why = (f"the engine's {handler} could not finish it since {since} "
                        f"({str(rec.get('summary') or '')[:160]}): the owner's again")
@@ -306,7 +339,7 @@ def classify(r: dict, sx, ex: str, why: str, docs: dict | None = None, cache: di
                        f"{clock}: the owner's again")
             else:
                 why = f"the engine's {handler} has produced no result since {since}: the owner's again"
-            out.update(execution=HUMAN, state="proposed", why=why, next_attempt=next_attempt(rec, day))
+            out.update(execution=HUMAN, state="proposed", why=why, next_attempt=nxt)
         elif st == "failed" and clock and clock < cut:
             out.update(execution=HUMAN, state="failed", next_attempt=next_attempt(rec, day),
                        why=f"the engine's {handler} failed ({str(rec.get('summary') or '')[:160]}): the owner's again")
