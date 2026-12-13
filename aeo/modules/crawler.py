@@ -144,13 +144,34 @@ def steady(old: dict | None, new: dict) -> dict:
     return out
 
 
+FRESH_DAYS = 7          # v22 (C32.D): a URL checked this recently, clean, whose sitemap lastmod has not moved is skipped
+
+
+def fresh_urls(sitemap: dict, last_checked: dict[str, str], lastmods: dict[str, str], rows: dict, day) -> set[str]:
+    """v22 (C32.D): norm URLs the crawl may skip today: checked within FRESH_DAYS (so the weekly full pass stays),
+    the sitemap's lastmod known and equal to the one seen at that check (an edit, the engine's own included, moves it),
+    and the last Googlebot fetch a clean 200 (no challenge, nothing to re-test). A URL without a lastmod is never
+    fresh: no evidence it is unchanged."""
+    since = str(day - timedelta(days=FRESH_DAYS - 1))
+    out = set()
+    for u, e in sitemap.items():
+        k = norm_url(u)
+        now = str(getattr(e, "lastmod", "") or "")
+        row = rows.get(f"{u}|Googlebot") or {}
+        if (now and lastmods.get(k) == now and last_checked.get(k, "") >= since
+                and row.get("status") == 200 and not row.get("challenge") and not row.get("shell")):
+            out.add(k)
+    return out
+
+
 def _hash(s: str) -> int:
     return int(hashlib.sha1(s.encode()).hexdigest()[:8], 16)
 
 
 def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: Counter, day,
                    first_seen: dict[str, str] | None = None,
-                   last_checked: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
+                   last_checked: dict[str, str] | None = None,
+                   fresh: set[str] | None = None) -> tuple[list[str], set[str]]:
     """The URLs to check today, and the ones that get the full crawler set.
 
     "Recent" means first seen in the sitemap within RECENT_DAYS, not a recent lastmod: the fixer's own saves move
@@ -167,6 +188,10 @@ def build_page_set(site: Site, sitemap: dict, demand: dict[str, float], cited: C
     by_norm = {norm_url(u): u for u in urls}
     top_cited = set(list(dict.fromkeys(by_norm[k] for k, _ in cited.most_common() if k in by_norm))[:20])
     full_set = critical | top_cited
+    if fresh:
+        # v22 (C32.D): the always-checked pages stay daily; any other URL fresh (fresh_urls) waits for its weekly turn
+        keep = critical | top_cited | top_demand | comparisons | recent
+        urls = [u for u in urls if u in keep or norm_url(u) not in fresh]
     if len(urls) + len(critical) <= site.max_pages:
         return list(dict.fromkeys([*critical, *urls])), full_set
     always = list(dict.fromkeys([*critical, *sorted(recent), *sorted(top_cited), *sorted(top_demand), *sorted(comparisons)]))
@@ -975,8 +1000,12 @@ def run(ctx: Ctx, site: Site) -> dict:
     first_seen = update_first_seen(base, {norm_url(u) for u in sitemap}, day)
     audit_rows = store.read_json(store.data("audit", f"{site.domain}.json"), {}) or {}
     last_checked = checked_dates(base, audit_rows)
-    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen, last_checked)
-    log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler)")
+    lastmods = dict((base or {}).get("lastmod_checked") or {})
+    fresh = fresh_urls(sitemap, last_checked, lastmods, old_rows, day)
+    urls, full_set = build_page_set(site, sitemap, demand, cited, day, first_seen, last_checked, fresh)
+    lastmods.update({norm_url(u): str(getattr(sitemap.get(u), "lastmod", "") or "") for u in urls if u in sitemap})
+    log(f"[{site.domain}] {len(sitemap)} sitemap URLs, checking {len(urls)} today ({len(full_set)} with every crawler, "
+        f"{len(fresh)} fresh: unchanged lastmod, clean within {FRESH_DAYS} days)")
     last_checked.update({norm_url(u): str(day) for u in urls})
     if sitemap:
         live_norms = {norm_url(u) for u in sitemap}
@@ -1039,6 +1068,8 @@ def run(ctx: Ctx, site: Site) -> dict:
         "sitemap_failures": sitemap_failures[:20], "llms_urls": sorted(llms_urls),
         "llms_status": llms_main.status if llms_main else 0, "first_seen": first_seen,
         "last_checked": dict(sorted(last_checked.items())),
+        # v22 (C32.D): the sitemap lastmod each URL had when it was last fetched (fresh_urls)
+        "lastmod_checked": dict(sorted((k, v) for k, v in lastmods.items() if v and (not sitemap or k in live_norms))),
         "gpt_checked": dict(sorted((k, v) for k, v in gpt_checked.items() if not sitemap or k in live_norms)),
         "links_checked": (base or {}).get("links_checked") or {},
         # what this run could not see live, and what Google's own fetch says about it (site.py _unlock reads `covered`)

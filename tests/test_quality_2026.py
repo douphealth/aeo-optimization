@@ -334,7 +334,14 @@ def test_crawler_fetches_in_full_keeps_rows_steady_and_writes_quality(tmp_path, 
     assert second["regressions"] == 0 and second["fixes"] == 0
     assert rows_path.read_bytes() == before
     after = store.read_json(store.data("audit", "example.com.json"))
-    assert all(after[norm_url(u)]["checked"] == str(day2) for u in pages)
+    # v22 (C32.D): a page whose sitemap lastmod has not moved since a clean check waits for its weekly turn; the
+    # always-checked pages (the home page, the comparison page) are fetched every day
+    daily = {"https://example.com/", "https://example.com/best-trail-shoes/"}
+    assert all(after[norm_url(u)]["checked"] == str(day2 if u in daily else DAY) for u in pages)
+    third = crawler.run(_ctx(DAY + timedelta(days=7)), site)
+    assert third["regressions"] == 0
+    weekly = store.read_json(store.data("audit", "example.com.json"))
+    assert all(weekly[norm_url(u)]["checked"] == str(DAY + timedelta(days=7)) for u in pages)
 
 
 def test_challenged_host_is_probed_then_skipped(tmp_path, monkeypatch):
