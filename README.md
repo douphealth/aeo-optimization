@@ -18,7 +18,13 @@ It implements the eleven **Answer Engine Optimization** skills, plus **search-co
   one owner row after 3 runs. `contracts/ownership.yaml` v3 names one writer per write kind.
 - **Recovery loop** (C32.C): a root cause per unindexed URL with value, its repair, recovery URLs first in the link plan,
   a fresh URL Inspection after a live repair and the index state at 7, 14 and 28 days (`data/recovery/<domain>.json`).
-- **Crawl freshness** (C32.D): unchanged, clean URLs wait for their weekly turn (replay: up to -39% planned page fetches).
+- **Crawl freshness** (C32.D): unchanged, clean URLs that nobody saved since wait for their weekly turn (replay: up to
+  -39% planned page fetches). The pull reads the Search Console property list once, and publish-index reuses the
+  pull's inspection of a due URL.
+- **Field writes settle from the field**; `python -m aeo decide journal settle <op_id>` settles one by hand.
+- **Empty prepares** ("0 of N") stay the engine's and are retried, never shown as prepared.
+- **Dashboard per site** (C32.G): a site view loads only its site's file (`dist/sites/<domain>.json`); today
+  1.98 MB -> 1.25 MB on the same data.
 
 ## Engine v21: 2026-12-12
 

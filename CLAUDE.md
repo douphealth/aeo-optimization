@@ -77,7 +77,9 @@ Engine v22.1 (C32): `aeo/lockscheck.py` (`python -m aeo locks-check`, read-only 
 write to it; never resent; unsettled ones hold new writes and after 3 runs become one owner row), ownership.yaml v3
 `writes`/`conflicts`/`siblings` (GrowthPilot publishes nothing), `recovery.cause/repairs_for/track` (root cause per URL,
 repair and handler, 7/14/28-day index state after a live repair), `crawler.fresh_urls` (weekly turn for unchanged clean
-URLs), `priority.freshness`.
+URLs; never a URL saved since its last check, `recent_saves`), `priority.freshness`, `journal.settle_field` and
+`aeo decide journal settle <op_id>` (field writes settle from the field), `execution.empty_prepare` (a prepare with
+0 items is no result), `site.split_sites`/`read_more` (more.json per site, dist/sites/<domain>.json, C32.G).
 
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
@@ -207,6 +209,10 @@ URLs), `priority.freshness`.
 - Control API (v22.1, C32.A): fail closed. Writes need DASHBOARD_HOST equal to the host (never a preview), the
   production branch, ALLOWED_EMAILS and Origin (or Sec-Fetch-Site same-origin); decisions other than the pause need
   GitHub's compare to say the build is on main. Never add a path that accepts a write when evidence is unreadable.
+  The pause is the exception: an unreadable sites.yaml or a missing allow list never refuses it (login, host and
+  origin still do).
+- A field write passes `check` (settle_by, expect hash) to `WordPress._write`/`mutate` so a lost answer can be settled
+  from the field; a write without it holds the post's later writes until the owner settles it.
 - Write ownership (C32.B): a new write kind needs an entry in contracts/ownership.yaml `writes`
   (tests/test_v22_ownership.py). A recovery 301 is a proposal only; never apply it without an approved control kind.
 - Parallel steps (`cli.PARALLEL_STEPS`: crawl, publish-index, indexation, triage, bing, fix, links, seo-auto, execute; 4 sites at a time, pull too): a module may join only if it touches its own
