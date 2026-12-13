@@ -99,10 +99,15 @@ test("a preview deployment never writes or reads the ledger, even with productio
   assert.equal(gh.dispatches, 0);
 });
 
-test("ALLOWED_EMAILS is required for writes", async () => {
+test("ALLOWED_EMAILS is required for writes; without it only the pause is accepted (v22 review)", async () => {
   assert.match((await call("session", null, { env: { ALLOWED_EMAILS: "" } })).reason, /ALLOWED_EMAILS/);
-  assert.equal((await decide("site", "a.com", "pause", { env: { ALLOWED_EMAILS: " , " } })).status, 403);
+  assert.equal((await decide("fix", "a.com:meta_trim", "disable", { env: { ALLOWED_EMAILS: " , " } })).status, 403);
+  assert.equal((await call("run", { command: "crawl", site: "a.com" }, { env: { ALLOWED_EMAILS: "" } })).status, 403);
   assert.equal(rows(), 0);
+  assert.equal((await decide("site", "a.com", "pause", { env: { ALLOWED_EMAILS: " , " } })).ok, true);
+  // the brake still needs the Access login and the production host
+  assert.equal((await decide("site", "b.com", "pause", { env: { ALLOWED_EMAILS: "" }, token: null })).ok, undefined);
+  assert.equal((await decide("site", "b.com", "pause", { env: { ALLOWED_EMAILS: "" }, host: "x.aeo.pages.dev" })).ok, undefined);
 });
 
 test("CSRF: a cross-origin write, or one with no origin evidence at all, is refused (the pause too)", async () => {
@@ -158,8 +163,11 @@ test("a pause without the manifest needs a site sites.yaml on main configures", 
   manifest = null;
   assert.equal((await decide("site", "a.com", "pause")).ok, true);
   assert.match((await decide("site", "zzz.com", "pause")).error, /Unknown scope/);
+  // v22 review: a failed read of sites.yaml is no answer about the site: a domain-shaped name is accepted (the engine
+  // pauses only what it configures), never "Unknown scope"; a name that is not a domain is still refused
   gh.sitesYaml = 500;
-  assert.match((await decide("site", "b.com", "pause")).error, /Unknown scope/);
+  assert.equal((await decide("site", "b.com", "pause")).ok, true);
+  assert.equal((await decide("site", "not a domain", "pause")).ok, undefined);
   assert.equal((await decide("portfolio", "*", "pause")).ok, true);       // the whole portfolio names no site
 });
 

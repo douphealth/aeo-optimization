@@ -106,14 +106,15 @@ async function refusal(env, request, gh, m, revision, {command, site, target, re
   return null;
 }
 
-// The domains sites.yaml on main configures, or [] when it cannot be read (fail closed).
+// The domains sites.yaml on main configures, or null when it cannot be read (v22 review: a failed read is no answer
+// about the site, so the pause takes a domain-shaped name then; the engine ignores a domain it does not configure).
 async function mainSites(env, gh) {
   const r = await gh(env, "/contents/sites.yaml?ref=main").catch(() => null);
-  if (!r?.ok) return [];
+  if (!r?.ok) return null;
   const doc = await r.json().catch(() => null);
   let text = "";
   try { text = new TextDecoder().decode(Uint8Array.from(atob(String(doc?.content || "").replace(/\n/g, "")), c => c.charCodeAt(0))); }
-  catch { return []; }
+  catch { return null; }
   return [...text.matchAll(/^\s*-?\s*domain:\s*["']?([a-z0-9.-]+)["']?\s*$/gim)].map(x => x[1].toLowerCase());
 }
 
@@ -151,7 +152,9 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
     // v22 (C32.A): a site pause names a configured site: the build's list, else sites.yaml on main (read through GitHub,
     // which the pause needs anyway to be recorded); a name neither confirms is refused
     const sites = Array.isArray(m?.sites) ? m.sites : command === "site" && DOMAIN.test(target) ? await mainSites(env, gh) : [];
-    const known = command === "portfolio" ? target === "*" : sites.includes(target);
+    // sites.yaml unreadable (rate limit, outage): a domain-shaped name is accepted; the engine pauses only what it
+    // configures. "Unknown scope" only when a list was read and does not name it.
+    const known = command === "portfolio" ? target === "*" : sites === null ? DOMAIN.test(target) : sites.includes(target);
     if (!known) return json({error:"Unknown scope"}, 400);
   } else {
     const why = await refusal(env, request, gh, m, revision, {command, site, target, rec});

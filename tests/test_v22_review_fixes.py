@@ -87,3 +87,31 @@ def test_one_reinspection_per_url(monkeypatch, tmp_path):
         "b": {"url": "https://www.ex.com/p", "inspect_queued": True},
         "c": {"url": "https://ex.com/q/", "inspect_queued": False}}})
     assert recovery.reinspect_urls("ex.com") == ["https://ex.com/p/"]
+
+
+def test_setup_remote_saves_nothing_without_an_allow_list(monkeypatch, capsys):
+    m = _load()
+    dom = "aeo-optimization.pages.dev"
+    app = {"id": "APP", "aud": "AUD9", "domain": dom, "self_hosted_domains": [dom, f"*.{dom}"]}
+    calls = []
+
+    def call(self, method, path, body=None):
+        calls.append((method, path))
+        if path.startswith("/accounts?"):
+            return 200, {"result": [{"id": "A1", "name": "Mine"}]}
+        if path == "/accounts/A1/pages/projects/aeo-optimization":
+            return 200, {"result": {"subdomain": dom, "deployment_configs": {"production": {"env_vars": {}}}}}
+        if path == "/accounts/A1/access/organizations":
+            return 200, {"result": {"auth_domain": "acme.cloudflareaccess.com"}}
+        if path.startswith("/accounts/A1/access/apps?"):
+            return 200, {"result": [app]}
+        if path == "/accounts/A1/access/apps/APP/policies":
+            return 200, {"result": []}
+        return 404, {"errors": [{"message": "unexpected " + path}]}
+    monkeypatch.setattr(m.CF, "call", call)
+    monkeypatch.setattr(m, "record_setup", lambda *a: (_ for _ in ()).throw(AssertionError("recorded")))
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "cf")
+    monkeypatch.setenv("GITHUB_DASHBOARD_TOKEN", "gh")
+    assert m.main([]) == 1
+    assert "pass --emails" in capsys.readouterr().out
+    assert not [c for c in calls if c[0] in ("POST", "PATCH", "PUT")]

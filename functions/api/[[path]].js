@@ -22,6 +22,7 @@ const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   /
 const KINDS = {
   policy: ["set"], portfolio: ["pause", "resume"], refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
+  journal: ["settle"],   // v22 review (C32.B): the owner settles a lost write answer by its op id (aeo/journal.py owner_settle)
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh", "prune_noindex",
   "content_tier_a"];
@@ -109,10 +110,12 @@ async function session(request, env) {
   if (gate) return { write: false, user: null, reason: gate };
   const user = await accessUser(request, env);
   if (user.error) return { write: false, user: null, reason: user.error };
-  // v22 (C32.A): the allow list is required for writes; an Access login alone is not the owner
-  if (!(env.ALLOWED_EMAILS || "").split(",").some((e) => e.trim())) return { write: false, user: user.email, reason: "ALLOWED_EMAILS is not set on the Pages project" };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
   if (!env.AEO_OPS || !env.ASSETS) return {write:false, user:user.email, reason:"Operation storage or assets are unavailable"};
+  // v22 (C32.A): the allow list is required for writes; an Access login alone is not the owner. v22 review: the
+  // emergency pause stays available to a verified Access login on the production host (the brake never waits for a
+  // setting); doctor flags the missing list (control/remote-setup.json)
+  if (!(env.ALLOWED_EMAILS || "").split(",").some((e) => e.trim())) return { write: false, pause: true, user: user.email, reason: "ALLOWED_EMAILS is not set on the Pages project: only the emergency pause is accepted" };
   return { write: true, user: user.email, reason: "" };
 }
 
@@ -175,7 +178,8 @@ function sameOrigin(request) {
 export async function onRequest({ request, env, params }) {
   const route = (params.path || []).join("/");
   const host = new URL(request.url).hostname.toLowerCase();
-  if (env.DASHBOARD_HOST && host !== String(env.DASHBOARD_HOST).toLowerCase()) return json({ error: `use https://${env.DASHBOARD_HOST}` }, 403);
+  const home = String(env.DASHBOARD_HOST || "").trim().toLowerCase();   // trimmed as productionGate trims it
+  if (home && host !== home) return json({ error: `use https://${home}` }, 403);
   try {
     if (route === "session" && request.method === "GET") return json(await session(request, env));
     if (route === "operations" && request.method === "GET") {
@@ -212,14 +216,16 @@ export async function onRequest({ request, env, params }) {
     if (request.method !== "POST" || !["decide", "run"].includes(route)) return json({ error: "not found" }, 404);
     if (!sameOrigin(request) || !(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad request" }, 400);
     const s = await session(request, env);
-    if (!s.write) return json({ error: s.reason }, 403);
     const body = await request.json().catch(() => ({}));
+    const brake = route === "decide" && ["site", "portfolio"].includes(String(body.kind || "")) && body.decision === "pause";
+    if (!s.write && !(s.pause && brake)) return json({ error: s.reason }, 403);
     if (route === "decide") {
       const kind = String(body.kind || ""), decision = String(body.decision || "");
       // a page URL is refused, never cut, when too long: a cut URL would name another page
       const target = kind === "seo_meta" ? String(body.target || "") : String(body.target || "").slice(0, 200);
       if (!Object.hasOwn(KINDS, kind) || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
+      if (kind === "journal" && !/^[0-9a-f]{8,16}$/.test(target)) return json({ error: "journal target is an op id" }, 400);
       if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
         return json({ error: "seo_meta target is the page's full URL" }, 400);
       }
