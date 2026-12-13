@@ -119,6 +119,13 @@ async function session(request, env) {
   return { write: true, user: user.email, reason: "" };
 }
 
+// v22 review 2: which Access identity decided, without committing the login email (decision files are in the
+// repository): "access:" and the first 12 hex digits of the email's SHA-256
+async function actorOf(email) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(email).toLowerCase())));
+  return "access:" + [...d].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
+}
+
 async function gh(env, path, init = {}) {
   return fetch(`https://api.github.com/repos/${env.GITHUB_REPO}${path}`, {
     ...init,
@@ -226,7 +233,8 @@ export async function onRequest({ request, env, params }) {
       const target = kind === "seo_meta" ? String(body.target || "") : String(body.target || "").slice(0, 200);
       if (!Object.hasOwn(KINDS, kind) || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
-      if (kind === "journal" && !/^[0-9a-f]{8,16}$/.test(target)) return json({ error: "journal target is an op id" }, 400);
+      // v22 review 2: the request id of one open dead-letter line (the row names it); the engine settles only that line
+      if (kind === "journal" && !/^[0-9a-f]{12}$/.test(target)) return json({ error: "journal target is the request id the dead-letter row names" }, 400);
       if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
         return json({ error: "seo_meta target is the page's full URL" }, 400);
       }
@@ -248,7 +256,7 @@ export async function onRequest({ request, env, params }) {
         note = JSON.stringify({limit:v.limit,exclude:v.exclude});
       }
       return await submit(env,request,gh,writeDecision,json,body.revision,{command:"control"},
-        {at:new Date().toISOString(),by:"owner",kind,target,decision,note});
+        {at:new Date().toISOString(),by:"owner",...(s.user ? {actor:await actorOf(s.user)} : {}),kind,target,decision,note});
     }
     const command = String(body.command || "");
     if (!COMMANDS.includes(command)) return json({ error: "command not allowed" }, 400);
