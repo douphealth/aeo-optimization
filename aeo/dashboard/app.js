@@ -466,7 +466,75 @@
   const NOT_LOADED = new Error("more.json is not loaded yet");
   function miss() {
     MORE_TOUCHED = true;
-    if (!need("more") && BOOTED && !RENDERING) throw NOT_LOADED;
+    if (!moreReady(true) && BOOTED && !RENDERING) throw NOT_LOADED;
+  }
+  // v22 (C32.F): more.json's per-site keys come in dist/sites/<domain>.json. A view with a site chosen needs that
+  // site's file; any other view needs every site's. A split key reads as the rows of the sites loaded, in the whole
+  // key's order, and only once every site of the view's scope is in (never a partial portfolio).
+  const SITE_FILES = {};      // domain -> {file, state, err}
+  const splitInfo = () => (DATA && DATA.lazy && DATA.lazy.more) || {};
+  const splitKeys = () => (Array.isArray(splitInfo().split) ? splitInfo().split : []);
+  function scopeSites() {
+    const all = Object.keys(splitInfo().sites || {});
+    return state.site && all.includes(state.site) ? [state.site] : all;
+  }
+  // true once more.json and the scope's site files are in; with `load`, starts what is missing
+  function moreReady(load) {
+    if (!(load ? need("more") : LAZY.more.state === "ready")) return false;
+    let ready = true;
+    for (const d of scopeSites()) {
+      const F = SITE_FILES[d] || (SITE_FILES[d] = { file: (DETAIL ? "api/detail?file=" : "") + splitInfo().sites[d], state: "idle", err: "" });
+      if (F.state === "ready") continue;
+      ready = false;
+      if (load && F.state === "idle") loadSite(d, F);
+    }
+    return ready;
+  }
+  // more.json's state as one file: the first site file that failed, else loading until the scope is in
+  function moreState() {
+    if (LAZY.more.state !== "ready") return LAZY.more;
+    const bad = scopeSites().map((d) => SITE_FILES[d]).find((F) => F && F.state === "error");
+    return bad || { file: "the site data", state: moreReady(false) ? "ready" : "loading", err: "" };
+  }
+  function loadSite(d, F) {
+    F.state = "loading";
+    fetch(F.file, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((doc) => {
+      if (doc && doc.generated && DATA.generated && doc.generated !== DATA.generated) {
+        throw new Error(`${F.file} is from another build (${doc.generated}, this page ${DATA.generated}): reload the page`);
+      }
+      SITE_DOCS[d] = doc || {};
+      MERGED.clear();
+      F.state = "ready";
+    }).catch((e) => { F.state = "error"; F.err = e.message; }).then(() => {
+      render(true);
+      if (moreReady(false) || F.state === "error") { const fn = LAZY.more.then; LAZY.more.then = null; if (fn) fn(); }
+    });
+  }
+  const SITE_DOCS = {}, MERGED = new Map();
+  let SPLIT = {};             // more.json's "split": {key: {type, n, rest, order}}
+  // the whole key over the scope's sites, in the whole key's order (cached: a row read twice is the same row)
+  function merged(k) {
+    const sites = scopeSites(), id = k + "|" + sites.join(",");
+    if (MERGED.has(id)) return MERGED.get(id);
+    const m = SPLIT[k] || {};
+    let v;
+    if (m.type === "list") {
+      const out = new Array(m.n);
+      const put = (part) => { if (part && Array.isArray(part.i)) part.i.forEach((i, j) => { out[i] = part.rows[j]; }); };
+      put(m.rest);
+      for (const d of sites) put((SITE_DOCS[d] || {})[k]);
+      v = out.filter((x) => x !== undefined);
+      if (k === "queue") v = v.map((q) => expandIssue(q));
+    } else {
+      v = {};
+      const rest = m.rest || {};
+      for (const key of m.order || []) {
+        if (Object.hasOwn(rest, key)) v[key] = rest[key];
+        else if (sites.includes(key) && SITE_DOCS[key] && SITE_DOCS[key][k]) v[key] = SITE_DOCS[key][k].v;
+      }
+    }
+    MERGED.set(id, v);
+    return v;
   }
   // C31.F: an event handler built by h(). One that needs more.json before it is in waits for it, then acts (the last one
   // asked for; leaving the view drops it), or says why the file did not load.
@@ -474,10 +542,10 @@
   function whenLoaded(act) {
     try { return act(); } catch (e) {
       if (e !== NOT_LOADED) throw e;
-      const L = LAZY.more;
+      const L = moreState();
       if (L.state === "error") { announce(loadError(L)); return undefined; }
       announce("Loading the rest of the data. This opens as soon as it is in");
-      L.then = () => (L.state === "ready" ? act() : announce(loadError(L)));
+      LAZY.more.then = () => (moreState().state === "error" ? announce(loadError(moreState())) : whenLoaded(act));
       return undefined;
     }
   }
@@ -521,7 +589,13 @@
   }
   // until more.json is in, each of its keys reads as empty and starts the download
   function deferKeys(keys) {
-    for (const k of keys) {
+    const split = splitKeys();
+    for (const k of split) {
+      Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
+        get: () => { if (!moreReady(false)) { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; } return merged(k); },
+        set: () => {} });
+    }
+    for (const k of keys.filter((x) => !split.includes(x))) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true,
         get: () => { miss(); return ARRAY_KEYS.includes(k) ? [] : {}; },
         set: (v) => { Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: v }); } });
@@ -529,7 +603,9 @@
   }
   function applyMore(doc) {
     const m = (DATA.lazy || {}).more || {};
-    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})]) {
+    SPLIT = doc.split && typeof doc.split === "object" ? doc.split : {};
+    const split = splitKeys();
+    for (const k of [...(m.keys || []), ...Object.keys(m.slices || {})].filter((x) => !split.includes(x))) {
       Object.defineProperty(DATA, k, { configurable: true, enumerable: true, writable: true, value: doc[k] });
       normalize(k);
     }
@@ -579,10 +655,10 @@
     return false;
   }
   function lazyNote(name) {
-    const L = LAZY[name];
+    const L = name === "more" ? moreState() : LAZY[name];
     if (L.state === "error") {
       return h("div", { class: "empty" }, `Could not load ${L.file} (${L.err}). `,
-        h("button", { type: "button", class: "btn small", onclick: () => { L.state = "idle"; need(name); render(); } }, "Try again"));
+        h("button", { type: "button", class: "btn small", onclick: () => { L.state = "idle"; if (name === "more") moreReady(true); else need(name); render(); } }, "Try again"));
     }
     return h("p", { class: "note", role: "status" }, `Loading ${L.file}…`);
   }
@@ -1931,7 +2007,7 @@
   const editText = (x) => (x.type === "summary_added" ? `Summary added: “${x.after}”`
     : `Removed: ${(x.sentences || []).map((t) => `“${t}”`).join(" ")}${x.paragraph_removed ? " (paragraph removed)" : ""}`);
   function tierAView() {
-    const rows = DATA.content_edits || [];
+    const rows = bySite(DATA.content_edits || []);   // v22 (C32.F): the chosen site's edits, as every list
     const what = (e) => (e.edits || []).map(editText).join(" · ");
     return block({ title: "No-new-fact edits (Tier A)", sub: "Published without your fact check: unverifiable first-person money claims removed, answer-first summaries built only from the page's own text. Each has a backup; the undo command restores it while the post is unchanged since." },
       rows.length ? h("div", { class: "refresh-list" }, rows.map((e) => h("div", { class: "card refresh-item" },
@@ -2188,7 +2264,8 @@
   function actionsView() {
     const st = state.actions;
     const acts = bySite(DATA.actions.filter((a) => a.status !== "done")).sort(actionOrder);   // ties keep priority, then value
-    const owners = [...new Set(acts.map((a) => a.owner).concat(DATA.queue.map((q) => q.owner)).filter(Boolean))].sort();
+    // the owners of the rows in view (v22, C32.F: a site view holds only its site's page fixes)
+    const owners = [...new Set(acts.map((a) => a.owner).concat(bySite(DATA.queue).map((q) => q.owner)).filter(Boolean))].sort();
     const sources = [...new Set(acts.map((a) => a.source).filter(Boolean))].sort();
     const q = st.q.toLowerCase();
     const match = (txt) => !q || String(txt).toLowerCase().includes(q);
@@ -3922,7 +3999,7 @@
   }
   function paintNav() {
     const counts = {review: inbox(state.site,true,0).filter(i=>i.group==="decision"&&!i.sent).length};
-    const partial = MORE_TOUCHED && LAZY.more.state !== "ready";   // a count from part of the data is never shown
+    const partial = MORE_TOUCHED && !moreReady(false);   // a count from part of the data is never shown
     for (const { a, view, count } of navLinks) {
       a.parentNode.hidden = !available(view);
       if (view === "brand") a.querySelector("span").textContent = Object.keys(DATA.comparison).length ? "Brand & competitors" : "Brand consistency";
@@ -3951,7 +4028,7 @@
       MORE_TOUCHED = false;
       try { content = VIEWS[view](); } catch (err) { content = empty("This view could not be drawn: " + err.message); console.error(err); }
     } finally { RENDERING = false; }
-    if (MORE_TOUCHED && LAZY.more.state !== "ready") content = lazyNote("more");   // never drawn from the first-paint slice
+    if (MORE_TOUCHED && !moreReady(false)) content = lazyNote("more");   // never drawn from the first-paint slice
     fill(main, content, os.contextual(view,TITLES));
     if (restore) {
       const el = [...main.querySelectorAll("input")].find((x) => x.getAttribute("aria-label") === restore.label);

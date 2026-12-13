@@ -86,3 +86,16 @@ test("the static private copy answers 404 to every direct request", async () => 
     assert.match(r.headers.get("cache-control"), /no-store/);
   }
 });
+
+test("v22 (C32.F): a site's part of more.json is detail too, and nothing else under sites/", async () => {
+  const t = await jwt({});
+  const ok = await detail("?file=sites/gearuptofit.com.json", t);
+  assert.equal(ok.status, 200);
+  assert.deepEqual(asked, ["/private/sites/gearuptofit.com.json"]);
+  for (const q of ["?file=sites/../sites.yaml", "?file=sites/..%2Fsites.yaml", "?file=sites/a/b.json", "?file=sites/.json",
+    "?file=sites/A.com.json", "?file=sites/a.com.json%00", "?file=sites%2F..%2Fdata.json"]) {
+    const r = await detail(q, t);
+    assert.equal(r.status, 404, q);
+    assert.deepEqual(asked, [], q);
+  }
+});

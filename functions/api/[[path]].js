@@ -206,7 +206,8 @@ export async function onRequest({ request, env, params }) {
       const user = await accessUser(request, env);
       if (user.error) return json({ error: user.error }, 403);
       const file = new URL(request.url).searchParams.get("file") || "data.json";
-      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file)) return json({ error: "not found" }, 404);
+      // v22 (C32.F): a site's part of more.json, dist/private/sites/<domain>.json
+      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file) && !/^sites\/[a-z0-9][a-z0-9.-]*\.json$/.test(file)) return json({ error: "not found" }, 404);
       if (!env.ASSETS) return json({ error: "no static assets binding" }, 500);
       const r = await env.ASSETS.fetch(new Request(new URL(`/private/${file}`, request.url)));
       if (!r.ok) return json({ error: `detail not built (${r.status})` }, 404);
