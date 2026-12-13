@@ -1056,7 +1056,8 @@
     if (!/^P[1-4]$/.test(p)) return [9, 9, -(Number(a.impact) || 0), String(a.added || ""), Number(a.id) || 0];
     const cw = Object.prototype.hasOwnProperty.call(CONF_WEIGHT, a.confidence || "low") ? CONF_WEIGHT[a.confidence || "low"] : 0.35;
     const rw = Object.prototype.hasOwnProperty.call(RISK_WEIGHT, a.risk || "") ? RISK_WEIGHT[a.risk] : 0.7;
-    const w = isNum(a.value) ? a.value * cw * rw : -1;
+    const fw = isNum(a.freshness) ? a.freshness : 1;   // v22 (C32.E): priority.freshness, set by the engine
+    const w = isNum(a.value) ? a.value * cw * rw * fw : -1;
     const unit = Object.prototype.hasOwnProperty.call(UNIT_RANK, a.unit) ? UNIT_RANK[a.unit] : 3;
     return [a.critical ? 0 : 1, +p[1], a.index_evidence ? 0 : 1, unit, String(a.unit || ""), isNum(a.value) ? 0 : 1, -w,
       isNum(a.cost_seconds) && a.cost_seconds > 0 ? a.cost_seconds : Infinity, String(a.added || ""), Number(a.id) || 0];

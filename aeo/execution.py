@@ -401,7 +401,9 @@ def link_dependencies(rows: list[dict]) -> int:
 def counts(rows: list[dict]) -> dict:
     """Open rows by execution, owner-visible rows (owner executor, not grouped), AUTO_* rows with a registered handler."""
     reg = registry()
-    out = {"by_execution": {}, "owner_visible": 0, "auto_rows": 0, "auto_with_handler": 0}
+    # v22 (C32.F): engine_prepared: owner rows whose AUTO_* handler already produced its result (the engine did its
+    # part and handed the decision back with the findings), so a 0 for AUTO_* is not read as "the engine did nothing"
+    out = {"by_execution": {}, "owner_visible": 0, "auto_rows": 0, "auto_with_handler": 0, "engine_prepared": 0}
     for r in rows:
         if r.get("status") == "done":
             continue
@@ -409,6 +411,8 @@ def counts(rows: list[dict]) -> dict:
         out["by_execution"][ex] = out["by_execution"].get(ex, 0) + 1
         if r.get("executor") == "owner" and not r.get("grouped_into"):
             out["owner_visible"] += 1
+        if ex == HUMAN and r.get("handler") and str(r.get("route") or "").startswith("engine "):
+            out["engine_prepared"] += 1
         if ex in AUTO:
             out["auto_rows"] += 1
             h = reg.get(str(r.get("handler") or ""))

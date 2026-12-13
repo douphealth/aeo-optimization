@@ -186,7 +186,8 @@ def _closer_module() -> str:
 
 
 def _last_note(r: dict) -> str:
-    notes = re.findall(r"done: ([^·]*)", str(r.get("evidence") or ""))
+    # v22 (C32.E): "closed <day>: why" (answerability, entity) is a closing note too; it was read as no evidence
+    notes = re.findall(r"(?:done|closed \d{4}-\d{2}-\d{2}): ([^·]*)", str(r.get("evidence") or ""))
     return notes[-1].strip()[:240] if notes else ""
 
 
@@ -204,7 +205,10 @@ def save_actions(rows: list[dict]) -> None:
     for r in rows:
         if isinstance(r, dict) and r.get("status") == "done" and not r.get("closed_by") and r.get("id") not in before:
             caller = caller or _closer_module()
-            r["closed_by"] = {"module": caller, "how": "closer", "day": str(r.get("done") or ""), "evidence": _last_note(r)}
+            note = _last_note(r)
+            r["closed_by"] = {"module": caller, "how": "closer", "day": str(r.get("done") or ""), "evidence": note}
+            if not note:            # v22 (C32.E): a closer that gave no evidence is marked, never silently blank
+                r["closed_by"]["evidence_missing"] = True
     write_json(data(ACTIONS), rows)
 
 
