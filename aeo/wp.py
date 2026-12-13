@@ -253,7 +253,7 @@ class WordPress:
         return self._wrote
 
     def _write(self, op: str, kind: str, post_id, scopes, send, url: str | None = None, expect=None, pre=None,
-               reconcile=None, what=None, **extra):
+               reconcile=None, what=None, check: dict | None = None, **extra):
         """One mutation: take the page's shared lock (sharedlocks.guard; observe logs, enforce refuses with
         LockRefused), run `pre` (the copy check: may raise WriteConflict, or return a value that makes the request
         unnecessary), check the fencing token right before the request, journal "sent", send, journal "done" or
@@ -269,7 +269,11 @@ class WordPress:
 
         C31.D: only a rollback (sharedlocks.restoring, around every one the engine makes) passes the owner's limits and
         goes ahead without its "sent" line; a second new edit of a post (a merge's redirect after its keeper save, an SEO
-        field after a content save) is a write like the first."""
+        field after a content save) is a write like the first.
+
+        v22 review (C32.B): a field write passes `check` ({"settle_by": status | meta | redirect, "expect": the hash
+        of what it sets (journal.expect_hash), "expect_keys", ...}), stored on its "sent" line only, so a later run can
+        settle a lost answer from the field itself (journal.settle_field), not only content saves from rev_after."""
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
@@ -300,7 +304,7 @@ class WordPress:
                     from . import limits
                     limits.reserve(op, dom, restoring=undo, **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
-                                   **extra)
+                                   **extra, **(check or {}))
                 except journal.JournalError as exc:
                     # v21 review: a restore of the engine's own change (or an owner undo) goes ahead without its line:
                     # leaving the engine's change live is worse than an unjournaled undo. Never a new write.
@@ -351,17 +355,30 @@ class WordPress:
         open_ = journal.pending(dom, post_id, rows=rows)
         if not open_:
             return
+        try:
+            by_owner = journal.owner_settled(dom)
+        except Exception:  # noqa: BLE001 - an unreadable queue settles nothing by the owner
+            by_owner = set()
         copies: dict = {}
         left = []
         for line in open_:
             k = str(line.get("kind") or "posts")
-            if k not in copies:
+            if str(line.get("op_id") or line.get("req")) in by_owner:
+                phase, why = "superseded", "settled by the owner (the dead-letter row was closed): nothing sent again"
+            elif line.get("settle_by"):
                 try:
-                    now = self._raw_now(k, int(post_id))
-                    copies[k] = now[0] if now else None
+                    now = self._field_now(line)
                 except Exception:  # noqa: BLE001 - unreadable settles nothing
-                    copies[k] = None
-            phase, why = journal.settle_from(line, copies[k])
+                    now = None
+                phase, why = journal.settle_field(line, now)
+            else:
+                if k not in copies:
+                    try:
+                        now = self._raw_now(k, int(post_id))
+                        copies[k] = now[0] if now else None
+                    except Exception:  # noqa: BLE001 - unreadable settles nothing
+                        copies[k] = None
+                phase, why = journal.settle_from(line, copies[k], rows)
             if phase:
                 journal.settle(line, phase, why)
             else:
@@ -372,6 +389,31 @@ class WordPress:
                    f"{left[0].get('op_id') or left[0].get('req')}): nothing new is sent until it is settled")
             journal.record(op, dom, "held", **base, why=why)
             raise JournalPending(why)
+
+    def _field_now(self, line: dict) -> dict | None:
+        """{name: value} now of the names an open field write's line lists (`expect_keys`), read the way the write
+        reads its own answer; None when unreadable or a name is not exposed (never guessed empty)."""
+        how, keys = line.get("settle_by"), list(line.get("expect_keys") or [])
+        kind, pid = str(line.get("kind") or "posts"), int(line.get("post_id") or 0)
+        if how == "status":
+            st = self.post_state(kind, pid)
+            return {"status": st.get("status")} if st else None
+        if how == "meta":
+            resp = self._http().get(f"{self.base}/{kind}/{pid}", params={"context": "edit", "_fields": "id,meta"}, timeout=40)
+            if resp.status_code in (401, 403, 404):
+                return None
+            meta = (self._check(resp).json() or {}).get("meta")
+            if not isinstance(meta, dict) or not keys or not all(k in meta for k in keys):
+                return None
+            return {k: meta[k] for k in keys}
+        if how == "redirect":
+            from .modules.consolidate import redirect_tool
+            tool, _ = redirect_tool(self)
+            held = tool.listing() if tool is not None else None
+            if held is None or not line.get("path_key"):
+                return None
+            return {"path": line["path_key"], "post_id": held.get(str(line["path_key"]), 0)}
+        return None
 
     def _raw_now(self, kind: str, post_id: int) -> tuple[str, str] | None:
         """(raw content, modified) of the post as WordPress holds it now, in any status; None when it is gone."""
@@ -625,7 +667,8 @@ class WordPress:
             return self._check(self.session.post(f"{self.base}/{kind}/{post_id}", params={"context": "edit", "_fields": "id,status"},
                                                  json=body, timeout=60))
         url = self._url_for(kind, post_id, url, slug=slug)
-        resp = self._write("status", kind, post_id, sharedlocks.STATUS, send, url=url, status=status)
+        check = {"settle_by": "status", "expect": journal.expect_hash({"status": status}), "expect_keys": ["status"]}
+        resp = self._write("status", kind, post_id, sharedlocks.STATUS, send, url=url, check=check, status=status)
         return str(resp.json().get("status") or "")
 
     def helper(self) -> dict:
@@ -766,8 +809,9 @@ class WordPress:
             self.last_modified = now.get("modified")
             return "done", now["meta"]
         try:
+            check = {"settle_by": "meta", "expect": journal.expect_hash(meta), "expect_keys": sorted(meta)}
             return same(self._write("seo_meta", kind, post_id, sharedlocks.META, send, url=url, reconcile=reconcile,
-                                    fields=",".join(sorted(meta)), what=meta))
+                                    fields=",".join(sorted(meta)), what=meta, check=check))
         except requests.HTTPError as exc:
             if status_of(exc) in (400, 401, 403, 404):
                 return False

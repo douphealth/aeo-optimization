@@ -85,7 +85,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from .. import control, store
+from .. import control, journal, store
 from ..config import Site, exact_key, norm_url
 from ..sharedlocks import REDIRECT
 from ..sharedlocks import undo as _lock_undo
@@ -1185,7 +1185,9 @@ class Redirects:
             data = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
                           lambda: answered(self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)},
                                                                 timeout=60)).json(),
-                          url=self._page(path), path=path, reconcile=reconcile)
+                          url=self._page(path), path=path, reconcile=reconcile,
+                          check={"settle_by": "redirect", "path_key": key, "expect_keys": ["path", "post_id"],
+                                 "expect": journal.expect_hash({"path": key, "post_id": int(post_id)})})
         except Exception as exc:
             return _why(exc)
         if not isinstance(data, dict) or data.get("path") != redirect_key(path) or int(data.get("post_id") or 0) != int(post_id):

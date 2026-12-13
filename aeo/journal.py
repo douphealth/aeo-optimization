@@ -123,11 +123,34 @@ def pending(domain: str, post_id=None, kind: str | None = None, rows: list[dict]
             and (kind is None or r.get("kind") == kind)]
 
 
-def settle_from(line: dict, raw: str | None) -> tuple[str, str]:
-    """(phase, why) for an open "sent" line from the post's content as WordPress holds it now; phase "" when the
-    copy cannot settle it (the post is gone or unreadable, or the line names no content revision: an SEO field
-    write). The post holds the change: done. It still holds the copy the write was made against, a run later:
-    failed (the save did not land). Anything else: superseded (changed since; whether it landed cannot be told)."""
+def expect_hash(values: dict) -> str:
+    """v22 review (C32.B): what a field write sets, as a short hash stored on its "sent" line (never the text itself),
+    so a later run can settle a lost answer from the field: whitespace is folded as WordPress folds it, lists sorted."""
+    def norm(v):
+        if isinstance(v, (list, tuple)):
+            return sorted(norm(x) for x in v)
+        return " ".join(str(v if v is not None else "").split())
+    raw = json.dumps({str(k): norm(v) for k, v in values.items()}, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def rolled_back(line: dict, rows: list[dict] | None) -> bool:
+    """The engine's own restore of the same post finished after the line in the same run: whatever the save did, the
+    engine undid it (a later run must not call that save "failed")."""
+    if not rows:
+        return False
+    at, run = str(line.get("at") or ""), line.get("run")
+    return any(r.get("phase") == "done" and r.get("restore") and r.get("run") == run and str(r.get("at") or "") >= at
+               and str(r.get("post_id")) == str(line.get("post_id")) and r.get("kind") == line.get("kind")
+               and r.get("req") != line.get("req") for r in rows)
+
+
+def settle_from(line: dict, raw: str | None, rows: list[dict] | None = None) -> tuple[str, str]:
+    """(phase, why) for an open "sent" content save from the post's content as WordPress holds it now; phase "" when
+    the copy cannot settle it (the post is gone or unreadable, or the line names no content revision: a field write,
+    settled by settle_field instead). The post holds the change: done. It still holds the copy the write was made
+    against, a run later: failed (the save did not land), unless the engine's own restore undid it in that run
+    (superseded). Anything else: superseded (changed since; whether it landed cannot be told)."""
     from .sharedlocks import revision
     after, before = line.get("rev_after"), line.get("rev_before")
     if raw is None or not after:
@@ -135,9 +158,50 @@ def settle_from(line: dict, raw: str | None) -> tuple[str, str]:
     now = revision(raw)
     if now == after:
         return "done", "the live post holds the change (settled on a later run, nothing sent again)"
+    if rolled_back(line, rows):
+        return "superseded", "the engine's own restore undid this save in the same run (nothing sent again)"
     if before and now == before:
         return "failed", "the live post still holds the copy before the change a run later: the save did not land"
     return "superseded", "the post changed since; whether the save landed cannot be told (nothing sent again)"
+
+
+def settle_field(line: dict, now: dict | None) -> tuple[str, str]:
+    """(phase, why) for an open field write (status, SEO fields, robots field, redirect entry) from the value read now
+    (`now`: {name: value} of the names the line's `expect_keys` lists; None when unreadable). It holds what the line
+    set (`expect`): done. Else superseded: the field differs now, so the write did not land or something changed it
+    since; it is never sent again and the next write reads the field itself."""
+    want = line.get("expect")
+    if not want:
+        return "", "the line names no expected value"
+    if now is None:
+        return "", "the field could not be read"
+    if expect_hash(now) == want:
+        return "done", "the live field holds the change (settled on a later run, nothing sent again)"
+    return "superseded", "the live field holds another value; nothing sent again"
+
+
+def owner_settled(domain: str) -> set[str]:
+    """op ids whose dead-letter row (doctor, key "journal dead-letter <op>") the owner closed: the owner looked and
+    settled it, so its line no longer holds writes."""
+    out = set()
+    for r in store.actions():
+        key = str(r.get("key") or "")
+        if r.get("status") == "done" and r.get("site") == domain and key.startswith("journal dead-letter "):
+            out.add(key.rsplit(" ", 1)[-1])
+    return out
+
+
+def owner_settle(op: str, by: str = "owner") -> int:
+    """`aeo decide journal settle <op_id>` (control): every open line of that op id is settled "superseded" by the
+    owner (nothing sent again) and its dead-letter row closes. Returns the number of lines settled."""
+    n = 0
+    for line in [r for r in unfinished(None, KEEP_DAYS) if str(r.get("op_id") or r.get("req")) == op]:
+        settle(line, "superseded", f"settled by {by}: the owner checked the live post")
+        n += 1
+    for r in store.actions():
+        if r.get("status") != "done" and str(r.get("key") or "") == f"journal dead-letter {op}":
+            store.close_action(r["id"], None, f"settled by {by} (aeo decide journal settle {op})")
+    return n
 
 
 def settle(line: dict, phase: str, why: str) -> dict:

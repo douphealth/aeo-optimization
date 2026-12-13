@@ -1022,8 +1022,10 @@ def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None
         plugin = next((p for p, k in ROBOTS_KEYS.items() if k == key), "")
         return ("done", now) if key in meta and _same(plugin, meta[key], value) else ("unknown", None)
     try:
+        from .. import journal
         return mutate(wp, "robots", kind, pid, ROBOTS, send, url=url, reconcile=reconcile,
-                      what={key: str(value)})      # noindex and its undo are two changes: two op ids (v21 review)
+                      what={key: str(value)},
+                      check={"settle_by": "meta", "expect_keys": [key], "expect": journal.expect_hash({key: value})})      # noindex and its undo are two changes: two op ids (v21 review)
     except requests.HTTPError as exc:
         if status_of(exc) in (400, 401, 403, 404):
             return {"error": f"HTTP {status_of(exc)}"}
