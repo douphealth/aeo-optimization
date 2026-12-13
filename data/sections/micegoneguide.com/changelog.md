@@ -1,3 +1,12 @@
+- 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
+- 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
+- 2026-12-13 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
+- 2026-12-13 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: Crawled - currently not indexed
+- 2026-12-13 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
+- 2026-12-13 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-13 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-13 rechecked https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-13 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-11 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: GSC inspection queued for 2026-12-13; fixes: shorten the title (77 chars)
 - 2026-12-11 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC inspection queued for 2026-12-13

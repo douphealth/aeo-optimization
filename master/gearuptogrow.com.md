@@ -146,6 +146,10 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 
 ## Changelog
 
+- 2026-12-13 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-15
+- 2026-12-13 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-15
+- 2026-12-13 GSC inspection of https://gearuptogrow.com/health/focus-supplements/: Crawled - currently not indexed
+- 2026-12-13 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-12 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-14
 - 2026-12-12 published https://gearuptogrow.com/personal-development/build-confidence/; indexing: GSC inspection queued for 2026-12-14
 - 2026-12-12 GSC inspection of https://gearuptogrow.com/: indexed
@@ -222,11 +226,7 @@ Non-overlapping estimate: **+12 organic clicks a month** across 55 pages after c
 - 2026-11-28 published https://gearuptogrow.com/productivity/free-time-blocking-template/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/time-management/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/weekly-review-checklist/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/morning-routine/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/learning-development/assertiveness-training/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/; indexing: IndexNow report-only, GSC not inspected
-_… 19 older lines in data/sections/gearuptogrow.com/_
+_… 23 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

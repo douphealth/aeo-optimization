@@ -25,7 +25,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "route": "seo_title takes 0 of 0 page(s)"
+  "route": "seo_title takes 0 of 0 page(s)",
+  "freshness": 1.0
  },
  {
   "id": 2,
@@ -146,7 +147,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 8,
@@ -202,7 +204,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "route": "seo_title takes 0 of 0 page(s)"
+  "route": "seo_title takes 0 of 0 page(s)",
+  "freshness": 1.0
  },
  {
   "id": 11,
@@ -231,7 +234,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 12,
@@ -259,7 +263,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 0.7
  },
  {
   "id": 13,
@@ -287,7 +292,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 14,
@@ -315,7 +321,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 15,
@@ -343,7 +350,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 16,
@@ -371,7 +379,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 17,
@@ -400,7 +409,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 18,
@@ -428,7 +438,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 0.7
  },
  {
   "id": 19,
@@ -456,7 +467,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 20,
@@ -484,7 +496,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 21,
@@ -532,7 +545,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 23,
@@ -560,7 +574,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 24,
@@ -588,7 +603,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 25,
@@ -636,25 +652,26 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 27,
   "site": "gearuptofit.com",
-  "action": "shorten the title on 375 new/updated page(s), e.g. /weight-loss/the-physician-weight-loss-diet-plan/",
+  "action": "shorten the title on 384 new/updated page(s), e.g. /weight-loss/the-best-meal-plan-for-losing-belly-fat/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
-  "evidence": "2026-12-12: 36 pages",
+  "link": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+  "evidence": "2026-12-13: 35 pages",
   "impact": 74.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-12",
-  "value": 375.0,
+  "last_seen": "2026-12-13",
+  "value": 384.0,
   "unit": "pages",
-  "basis": "375 page(s) fail a publish check; not valued in clicks",
+  "basis": "384 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -695,9 +712,73 @@
    {
     "day": "2026-12-12",
     "action": "shorten the title on 36 new/updated page(s), e.g. /weight-loss/the-physician-weight-loss-diet-plan/"
+   },
+   {
+    "day": "2026-12-12",
+    "action": "shorten the title on 375 new/updated page(s), e.g. /weight-loss/the-physician-weight-loss-diet-plan/",
+    "evidence": "2026-12-12: 36 pages",
+    "link": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/"
+   },
+   {
+    "day": "2026-12-13",
+    "action": "shorten the title on 35 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
+    "link": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/"
    }
   ],
   "urls": [
+   "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+   "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+   "https://gearuptofit.com/running/running-form-drills/",
+   "https://gearuptofit.com/running/running-for-seniors/",
+   "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
+   "https://gearuptofit.com/running/how-to-increase-stamina-for-running/",
+   "https://gearuptofit.com/running/garmin-enduro-3/",
+   "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
+   "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
+   "https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/",
+   "https://gearuptofit.com/review/polar-pacer-pro-gps-watch/",
+   "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
+   "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
+   "https://gearuptofit.com/review/nike-pegasus-41/",
+   "https://gearuptofit.com/review/hoka-speedgoat-7/",
+   "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
+   "https://gearuptofit.com/review/garmin-venu-sq-2/",
+   "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
+   "https://gearuptofit.com/review/garmin-fenix-8/",
+   "https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/",
+   "https://gearuptofit.com/review/garmin-fenix-7x-review/",
+   "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
+   "https://gearuptofit.com/review/galaxy-watch-ultra/",
+   "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
+   "https://gearuptofit.com/review/best-smartwatches-for-kids/",
+   "https://gearuptofit.com/review/best-racquetball-glove/",
+   "https://gearuptofit.com/review/best-fitness-trackers/",
+   "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+   "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
+   "https://gearuptofit.com/review-methodology/",
+   "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+   "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+   "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
+   "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
+   "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
+   "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/",
+   "https://gearuptofit.com/health/easy-exercises-to-help-you-relieve-from-tinnitus-and-vertigo/",
+   "https://gearuptofit.com/fitness/video-workout/the-best-abs-workout/",
+   "https://gearuptofit.com/fitness/mobility-training/",
+   "https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss/",
+   "https://gearuptofit.com/fitness/how-good-are-hiit-workouts/",
+   "https://gearuptofit.com/fitness/get-out-of-shape/",
+   "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+   "https://gearuptofit.com/fitness/crossfit-vs-bodybuilding/",
+   "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss/",
+   "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/",
+   "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+   "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-macronutrients-for-weight-loss/",
+   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
+   "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
+   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
    "https://gearuptofit.com/weight-loss/cortisol-belly-fat/",
    "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
@@ -719,12 +800,10 @@
    "https://gearuptofit.com/nutrition/low-carb-diet/",
    "https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/",
    "https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/",
-   "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
    "https://gearuptofit.com/nutrition/best-vitamin-e-supplements/",
    "https://gearuptofit.com/nutrition/best-almond-butter/",
    "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
    "https://gearuptofit.com/health/what-is-your-metabolic-age/",
-   "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-to-reduce-cortisol/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
@@ -732,7 +811,6 @@
    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
    "https://gearuptofit.com/fitness/why-is-it-important-to-assess-flexibility/",
    "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
-   "https://gearuptofit.com/fitness/video-workout/the-best-abs-workout/",
    "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
    "https://gearuptofit.com/fitness/pistol-squats-exercise/",
    "https://gearuptofit.com/fitness/low-intensity-interval-training/",
@@ -753,7 +831,6 @@
    "https://gearuptofit.com/fitness-and-health-calculators/body-fat-percentage-for-men-and-women/",
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health/",
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
-   "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
    "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
    "https://gearuptofit.com/running/why-are-you-running/",
    "https://gearuptofit.com/running/tapering-strategies/",
@@ -778,7 +855,6 @@
    "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
    "https://gearuptofit.com/review/adidas-takumi-sen-11/",
    "https://gearuptofit.com/review/adidas-hyperboost-edge/",
-   "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
    "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
    "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-iron-supplement-for-women/",
@@ -802,7 +878,6 @@
    "https://gearuptofit.com/fitness-and-health-calculators/calculate-your-calorie-burn-today/",
    "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-for-active-lifestyles/",
-   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/",
    "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
@@ -846,10 +921,8 @@
    "https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/",
    "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
    "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
-   "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calculate-macronutrients-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
    "https://gearuptofit.com/running/when-was-running-invented/",
    "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor/",
@@ -881,11 +954,9 @@
    "https://gearuptofit.com/fitness/how-long-does-it-take-for-hiit-results/",
    "https://gearuptofit.com/fitness/hiit-for-mental-health/",
    "https://gearuptofit.com/fitness/exercising-with-kids/",
-   "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
    "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/",
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-reduction-tips/",
-   "https://gearuptofit.com/running/garmin-enduro-3/",
    "https://gearuptofit.com/running/best-running-sunglasses/",
    "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
    "https://gearuptofit.com/review/oneplus-watch-3/",
@@ -905,15 +976,10 @@
    "https://gearuptofit.com/review/amazfit-gts-4-mini-review/",
    "https://gearuptofit.com/review/airpods-pro-3/",
    "https://gearuptofit.com/review-methodology/testing-log/",
-   "https://gearuptofit.com/review-methodology/",
    "https://gearuptofit.com/nutrition/ranking-the-best-paleo-protein-powders/",
-   "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
    "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
    "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
-   "https://gearuptofit.com/fitness/get-out-of-shape/",
-   "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss/",
    "https://gearuptofit.com/fitness-and-health-calculators/body-mass-index-calculation-tool/",
-   "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
    "https://gearuptofit.com/running/running-mental-training/",
    "https://gearuptofit.com/running/running-gut-health/",
    "https://gearuptofit.com/running/running-economy/",
@@ -934,13 +1000,11 @@
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr/",
    "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
    "https://gearuptofit.com/running/morning-jogging/",
-   "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
    "https://gearuptofit.com/review/suunto-vertical-2-2/",
    "https://gearuptofit.com/review/saucony-endorphin-azura/",
    "https://gearuptofit.com/review/nike-vomero-18/",
    "https://gearuptofit.com/review/nike-vaporfly-4/",
    "https://gearuptofit.com/review/garmin-venu-x1/",
-   "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
    "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
    "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
    "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
@@ -953,7 +1017,6 @@
    "https://gearuptofit.com/review/upright-go-s-posture-trainer-review/",
    "https://gearuptofit.com/review/suunto-5-peak-review/",
    "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
-   "https://gearuptofit.com/review/polar-pacer-pro-gps-watch/",
    "https://gearuptofit.com/review/on-cloudsurfer-2/",
    "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
    "https://gearuptofit.com/review/garmin-venu-4/",
@@ -974,7 +1037,6 @@
    "https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/",
    "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
    "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
-   "https://gearuptofit.com/fitness/mobility-training/",
    "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
    "https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/",
    "https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/",
@@ -994,7 +1056,6 @@
    "https://gearuptofit.com/review/resistance-bands-vs-free-weights/",
    "https://gearuptofit.com/review/puma-deviate-elite-4/",
    "https://gearuptofit.com/review/oura-ring-5/",
-   "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
    "https://gearuptofit.com/review/nike-vomero-plus/",
    "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
    "https://gearuptofit.com/review/hoka-clifton-10/",
@@ -1023,7 +1084,6 @@
    "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
    "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
    "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
-   "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
    "https://gearuptofit.com/nutrition/ranking-the-best-multivitamins-for-women/",
    "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
    "https://gearuptofit.com/nutrition/high-calorie-breakfast-for-weight-gain/",
@@ -1041,38 +1101,15 @@
    "https://gearuptofit.com/fitness/beginners-guide-to-pilates/",
    "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
    "https://gearuptofit.com/fitness-and-health-calculators/daily-calorie-intake-calculation-tool/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
    "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
    "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
-   "https://gearuptofit.com/running/running-for-seniors/",
-   "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
    "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
    "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/",
    "https://gearuptofit.com/review/suunto-vertical-titanium/",
    "https://gearuptofit.com/review/suunto-race-titanium/",
    "https://gearuptofit.com/review/suunto-race-2/",
-   "https://gearuptofit.com/review/suunto-9-peak-pro/",
-   "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
-   "https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/",
-   "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
-   "https://gearuptofit.com/review/nike-pegasus-41/",
-   "https://gearuptofit.com/review/hoka-speedgoat-7/",
-   "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
-   "https://gearuptofit.com/review/garmin-venu-sq-2/",
-   "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
-   "https://gearuptofit.com/review/garmin-fenix-8/",
-   "https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/",
-   "https://gearuptofit.com/review/garmin-fenix-7x-review/",
-   "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
-   "https://gearuptofit.com/review/galaxy-watch-ultra/",
-   "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
-   "https://gearuptofit.com/review/best-smartwatches-for-kids/",
-   "https://gearuptofit.com/review/best-racquetball-glove/",
-   "https://gearuptofit.com/review/best-fitness-trackers/",
-   "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
-   "https://gearuptofit.com/review/best-crossfit-skipping-rope/"
+   "https://gearuptofit.com/review/suunto-9-peak-pro/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 19 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1083,7 +1120,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
-  "index_evidence": 336
+  "index_evidence": 345,
+  "freshness": 1.0
  },
  {
   "id": 28,
@@ -1116,13 +1154,13 @@
  {
   "id": 30,
   "site": "gearuptofit.com",
-  "action": "fix broken internal link on 9 new/updated page(s), e.g. /running/interval-training-for-runners/",
+  "action": "fix broken internal link on 9 new/updated page(s), e.g. /review/headphones/aftershokz-trekz-air-review/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://gearuptofit.com/running/interval-training-for-runners/",
+  "link": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
   "evidence": "2026-12-12: 2 pages",
   "impact": 12.0,
   "key": "publish fix broken internal link",
@@ -1159,9 +1197,15 @@
     "day": "2026-12-12",
     "action": "fix broken internal link on 2 new/updated page(s), e.g. /fitness-and-health-calculators/bmi-and-body-composition/",
     "link": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/"
+   },
+   {
+    "day": "2026-12-12",
+    "action": "fix broken internal link on 9 new/updated page(s), e.g. /running/interval-training-for-runners/",
+    "link": "https://gearuptofit.com/running/interval-training-for-runners/"
    }
   ],
   "urls": [
+   "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
    "https://gearuptofit.com/running/interval-training-for-runners/",
    "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
    "https://gearuptofit.com/review/new-balance-1080-v14/",
@@ -1169,8 +1213,7 @@
    "https://gearuptofit.com/fitness/low-impact-workout/",
    "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
    "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/",
-   "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/"
+   "https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise/"
   ],
   "execution": "AUTO_EXECUTE",
   "handler": "fix:internal_404",
@@ -1180,7 +1223,8 @@
   "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
   "index_evidence": 9,
   "execution_since": "2026-12-12",
-  "route": "auto_fix internal_404 on this site"
+  "route": "auto_fix internal_404 on this site",
+  "freshness": 1.0
  },
  {
   "id": 31,
@@ -1293,13 +1337,13 @@
  {
   "id": 37,
   "site": "micegoneguide.com",
-  "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
+  "action": "shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+  "link": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
   "evidence": "2026-12-11: 1 pages",
   "impact": 14.0,
   "key": "publish shorten the title",
@@ -1311,8 +1355,8 @@
   "executor": "owner",
   "priority": "P4",
   "urls": [
-   "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-   "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/"
+   "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
+   "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 1 of 2 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "history": [
@@ -1330,6 +1374,11 @@
    {
     "day": "2026-12-11",
     "action": "shorten the title on 1 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/",
+    "link": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1339,7 +1388,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/micegoneguide.com/seo-title-37.json"
+  "prepared": "data/prepared/micegoneguide.com/seo-title-37.json",
+  "freshness": 1.0
  },
  {
   "id": 38,
@@ -1386,7 +1436,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 3 of 3 page(s)",
-  "prepared": "data/prepared/micegoneguide.com/article-schema-38.json"
+  "prepared": "data/prepared/micegoneguide.com/article-schema-38.json",
+  "freshness": 0.7
  },
  {
   "id": 39,
@@ -1556,20 +1607,20 @@
  {
   "id": 49,
   "site": "mysticaldigits.com",
-  "action": "shorten the title on 71 new/updated page(s), e.g. /numerology-year-2025/",
+  "action": "shorten the title on 57 new/updated page(s), e.g. /the-zodiac-signs-and-their-flowers/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://mysticaldigits.com/numerology-year-2025/",
+  "link": "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
   "evidence": "2026-12-10: 8 pages",
   "impact": 44.0,
   "key": "publish shorten the title",
   "last_seen": "2026-12-10",
-  "value": 71.0,
+  "value": 57.0,
   "unit": "pages",
-  "basis": "71 page(s) fail a publish check; not valued in clicks",
+  "basis": "57 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -1599,9 +1650,27 @@
     "day": "2026-12-10",
     "action": "shorten the title on 89 new/updated page(s), e.g. /how-effective-is-numerology-2025/",
     "link": "https://mysticaldigits.com/how-effective-is-numerology-2025/"
+   },
+   {
+    "day": "2026-12-10",
+    "action": "shorten the title on 71 new/updated page(s), e.g. /numerology-year-2025/",
+    "link": "https://mysticaldigits.com/numerology-year-2025/"
    }
   ],
   "urls": [
+   "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
+   "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
+   "https://mysticaldigits.com/the-magic-behind-28-numerology/",
+   "https://mysticaldigits.com/personal-year-numerology/",
+   "https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/",
+   "https://mysticaldigits.com/numerology-name-numbers-reading-calculator/",
+   "https://mysticaldigits.com/numerology-in-architecture-and-design/",
+   "https://mysticaldigits.com/numerology-and-mindfulness/",
+   "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/",
+   "https://mysticaldigits.com/karmic-relationships-and-numerology/",
+   "https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/",
+   "https://mysticaldigits.com/daily-numerology-insights/",
+   "https://mysticaldigits.com/astrology-for-beginners-guide/",
    "https://mysticaldigits.com/numerology-year-2025/",
    "https://mysticaldigits.com/numerology-house-number-51-meaning/",
    "https://mysticaldigits.com/numerology-for-personal-transformation/",
@@ -1626,7 +1695,6 @@
    "https://mysticaldigits.com/numerology-self-expression/",
    "https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/",
    "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/",
-   "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
    "https://mysticaldigits.com/how-is-number-3-in-numerology/",
    "https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/",
    "https://mysticaldigits.com/free-numerology-love-compatibility-score/",
@@ -1638,41 +1706,15 @@
    "https://mysticaldigits.com/unlocking-hidden-meanings-the-power-of-numerology-2/",
    "https://mysticaldigits.com/numerology-spiritual-gifts/",
    "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
-   "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
-   "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
    "https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/",
-   "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
    "https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/",
-   "https://mysticaldigits.com/angel-numbers/",
-   "https://mysticaldigits.com/angel-number-666-meaning/",
-   "https://mysticaldigits.com/angel-number-1221-meaning/",
-   "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
    "https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6/",
    "https://mysticaldigits.com/the-power-of-number-9-in-numerology-revealed/",
    "https://mysticaldigits.com/the-numerology-of-world-religions/",
    "https://mysticaldigits.com/the-numerology-of-coincidences-how-can-we-understand-the-meaning-of-the-numbers-we-see-in-our-lives/",
    "https://mysticaldigits.com/the-essence-of-24-numerology/",
    "https://mysticaldigits.com/the-art-of-electional-astrology/",
-   "https://mysticaldigits.com/revealing-birth-number-6-personality/",
-   "https://mysticaldigits.com/life-path-interpretation/",
-   "https://mysticaldigits.com/decoding-the-power-of-life-path-number-30/",
-   "https://mysticaldigits.com/daily-numerology-insights/",
-   "https://mysticaldigits.com/astrology-for-beginners-guide/",
-   "https://mysticaldigits.com/a-comprehensive-guide-to-understanding-numerology/",
-   "https://mysticaldigits.com/unlocking-the-secrets-behind-your-birthday-numerology-26/",
-   "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
-   "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
-   "https://mysticaldigits.com/the-magic-behind-28-numerology/",
-   "https://mysticaldigits.com/relationship-growth-and-numerology-life-cycles/",
-   "https://mysticaldigits.com/personal-year-numerology/",
-   "https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/",
-   "https://mysticaldigits.com/numerology-name-numbers-reading-calculator/",
-   "https://mysticaldigits.com/numerology-marriage-compatibility/",
-   "https://mysticaldigits.com/numerology-in-architecture-and-design/",
-   "https://mysticaldigits.com/numerology-and-mindfulness/",
-   "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/",
-   "https://mysticaldigits.com/karmic-relationships-and-numerology/",
-   "https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/"
+   "https://mysticaldigits.com/revealing-birth-number-6-personality/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 16 of 20 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1682,7 +1724,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json"
+  "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json",
+  "freshness": 1.0
  },
  {
   "id": 50,
@@ -1738,20 +1781,20 @@
  {
   "id": 51,
   "site": "efficientgptprompts.com",
-  "action": "fix og:image on 51 new/updated page(s), e.g. /the-victorian-age-society-and-change/",
+  "action": "fix og:image on 56 new/updated page(s), e.g. /ya-fantasy-adventure-ideas/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
-  "evidence": "2026-12-12: 10 pages",
+  "link": "https://efficientgptprompts.com/ya-fantasy-adventure-ideas/",
+  "evidence": "2026-12-13: 6 pages",
   "impact": 20.0,
   "key": "publish fix og:image",
-  "last_seen": "2026-12-12",
-  "value": 51.0,
+  "last_seen": "2026-12-13",
+  "value": 56.0,
   "unit": "pages",
-  "basis": "51 page(s) fail a publish check; not valued in clicks",
+  "basis": "56 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -1793,9 +1836,37 @@
     "day": "2026-12-12",
     "action": "fix og:image on 10 new/updated page(s), e.g. /the-elizabethan-era-intrigue-and-conquest/",
     "link": "https://efficientgptprompts.com/the-elizabethan-era-intrigue-and-conquest/"
+   },
+   {
+    "day": "2026-12-12",
+    "action": "fix og:image on 51 new/updated page(s), e.g. /the-victorian-age-society-and-change/",
+    "evidence": "2026-12-12: 10 pages",
+    "link": "https://efficientgptprompts.com/the-victorian-age-society-and-change/"
+   },
+   {
+    "day": "2026-12-13",
+    "action": "fix og:image on 6 new/updated page(s), e.g. /cyberpunk-ya-writing-ideas/",
+    "link": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/"
    }
   ],
   "urls": [
+   "https://efficientgptprompts.com/ya-fantasy-adventure-ideas/",
+   "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
+   "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
+   "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
+   "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
+   "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
+   "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
+   "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
+   "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",
+   "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+   "https://efficientgptprompts.com/environmental-ya-story-themes/",
+   "https://efficientgptprompts.com/echoes-of-the-past-historical-prompts/",
+   "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+   "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
+   "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+   "https://efficientgptprompts.com/alternative-reality-plots/",
+   "https://efficientgptprompts.com/a-different-lens-diverse-perspectives-prompts/",
    "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
    "https://efficientgptprompts.com/the-science-of-happiness/",
    "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
@@ -1834,19 +1905,7 @@
    "https://efficientgptprompts.com/ya-horror-story-ideas/",
    "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
    "https://efficientgptprompts.com/the-tangle-of-technology/",
-   "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
-   "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
-   "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-   "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
-   "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
-   "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
-   "https://efficientgptprompts.com/summer-romance-and-seasonal-love/",
-   "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",
-   "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
-   "https://efficientgptprompts.com/environmental-ya-story-themes/",
-   "https://efficientgptprompts.com/echoes-of-the-past-historical-prompts/",
-   "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
-   "https://efficientgptprompts.com/alternative-reality-plots/"
+   "https://efficientgptprompts.com/the-rhythm-of-the-rain/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.og_image",
@@ -1856,25 +1915,26 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.og_image 2026-12-10: og:image proposed for 20 of 20 page(s) from the featured image; set it in the SEO plugin's social image field",
-  "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json"
+  "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
+  "freshness": 1.0
  },
  {
   "id": 52,
   "site": "efficientgptprompts.com",
-  "action": "shorten the title on 12 new/updated page(s), e.g. /twist-of-fate-unexpected-plot-twist-prompts/",
+  "action": "shorten the title on 13 new/updated page(s), e.g. /the-role-of-leadership-in-organizational-success/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-28",
   "done": "",
-  "link": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
-  "evidence": "2026-12-12: 1 pages",
+  "link": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
+  "evidence": "2026-12-13: 1 pages",
   "impact": 12.0,
   "key": "publish shorten the title",
-  "last_seen": "2026-12-12",
-  "value": 12.0,
+  "last_seen": "2026-12-13",
+  "value": 13.0,
   "unit": "pages",
-  "basis": "12 page(s) fail a publish check; not valued in clicks",
+  "basis": "13 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
@@ -1910,12 +1970,20 @@
     "day": "2026-12-12",
     "action": "shorten the title on 1 new/updated page(s), e.g. /lgbtq-love-stories-diversity-and-acceptance/",
     "link": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/"
+   },
+   {
+    "day": "2026-12-12",
+    "action": "shorten the title on 12 new/updated page(s), e.g. /twist-of-fate-unexpected-plot-twist-prompts/",
+    "evidence": "2026-12-12: 1 pages",
+    "link": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/"
+   },
+   {
+    "day": "2026-12-13",
+    "action": "shorten the title on 1 new/updated page(s), e.g. /the-role-of-leadership-in-organizational-success/"
    }
   ],
   "urls": [
-   "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
-   "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
-   "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
+   "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
    "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
    "https://efficientgptprompts.com/outreach-email-prompt/",
    "https://efficientgptprompts.com/offer-positioning-prompt/",
@@ -1924,7 +1992,10 @@
    "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
    "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
    "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
-   "https://efficientgptprompts.com/"
+   "https://efficientgptprompts.com/",
+   "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+   "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
+   "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/"
   ],
   "route": "engine prepare.seo_title 2026-12-11: 10 of 11 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -1934,7 +2005,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json"
+  "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json",
+  "freshness": 1.0
  },
  {
   "id": 53,
@@ -2059,13 +2131,13 @@
  {
   "id": 59,
   "site": "affiliatemarketingforsuccess.com",
-  "action": "shorten the title on 17 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+  "action": "shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-11-29",
   "done": "",
-  "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+  "link": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
   "evidence": "2026-11-29: 6 pages",
   "impact": 22.0,
   "key": "publish shorten the title",
@@ -2091,11 +2163,14 @@
     "day": "2026-12-09",
     "action": "shorten the title on 17 new/updated page(s), e.g. /seo/programmatic-seo/",
     "link": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "shorten the title on 17 new/updated page(s), e.g. /affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+    "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/"
    }
   ],
   "urls": [
-   "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
    "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
    "https://affiliatemarketingforsuccess.com/review/writesonic-review/",
    "https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/",
@@ -2110,7 +2185,9 @@
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
-   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/"
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 11 of 17 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -2121,7 +2198,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json",
-  "index_evidence": 14
+  "index_evidence": 14,
+  "freshness": 1.0
  },
  {
   "id": 60,
@@ -2212,7 +2290,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 11%): no redirect; sharpen each page's angle",
-  "prepared": "data/prepared/plantastichaven.com/cannibalization-64.json"
+  "prepared": "data/prepared/plantastichaven.com/cannibalization-64.json",
+  "freshness": 0.7
  },
  {
   "id": 65,
@@ -2276,7 +2355,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 23%): no redirect; sharpen each page's angle",
-  "prepared": "data/prepared/outdoormisting.com/cannibalization-67.json"
+  "prepared": "data/prepared/outdoormisting.com/cannibalization-67.json",
+  "freshness": 1.0
  },
  {
   "id": 68,
@@ -2432,7 +2512,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 76,
@@ -2454,13 +2535,14 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-12: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 36, edited within 90 days 20, published within 180 days 11, affiliate links (commercial value) 4); consolidate ran 2026-12-12: 0 pages passed its gates",
+  "route": "prune ran 2026-12-13: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 36, edited within 90 days 20, published within 180 days 11, affiliate links (commercial value) 4); consolidate ran 2026-12-13: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 77,
@@ -2489,7 +2571,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 78,
@@ -2546,7 +2629,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 81,
@@ -2568,13 +2652,14 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-12: 0 pages passed its gates (skipped: edited within 90 days 30, affiliate value (ACE evidence) 22, GA4 visits in 90 days 14, published within 180 days 10); consolidate ran 2026-12-12: 0 pages passed its gates",
+  "route": "prune ran 2026-12-13: 0 pages passed its gates (skipped: edited within 90 days 27, affiliate value (ACE evidence) 22, GA4 visits in 90 days 17, published within 180 days 10); consolidate ran 2026-12-13: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 82,
@@ -2602,7 +2687,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 83,
@@ -2630,7 +2716,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 84,
@@ -2652,13 +2739,14 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-12: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 107, edited within 90 days 25, Bing clicks 6, published within 180 days 4); consolidate ran 2026-12-12: 0 pages passed its gates",
+  "route": "prune ran 2026-12-13: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 107, edited within 90 days 25, Bing clicks 6, published within 180 days 4); consolidate ran 2026-12-13: 0 pages passed its gates",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 85,
@@ -2687,7 +2775,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 86,
@@ -2729,7 +2818,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 88,
@@ -2751,13 +2841,14 @@
   "executor": "info",
   "priority": "P4",
   "last_seen": "2026-12-07",
-  "route": "prune ran 2026-12-12: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 109, edited within 90 days 17, trust or utility page 3, published within 180 days 2); consolidate ran 2026-12-12: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 1)",
+  "route": "prune ran 2026-12-13: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 109, edited within 90 days 17, trust or utility page 3, published within 180 days 2); consolidate ran 2026-12-13: 0 pages passed its gates (skipped: affiliate value (ACE evidence) 1)",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 89,
@@ -2786,7 +2877,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 90,
@@ -2841,7 +2933,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 93,
@@ -2883,7 +2976,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 95,
@@ -2912,7 +3006,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 96,
@@ -2939,7 +3034,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 97,
@@ -3066,7 +3162,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 105,
@@ -3095,7 +3192,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 106,
@@ -3124,7 +3222,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 107,
@@ -3153,7 +3252,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 108,
@@ -3182,7 +3282,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 109,
@@ -3211,7 +3312,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 110,
@@ -3240,7 +3342,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 111,
@@ -3267,7 +3370,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 0.7
  },
  {
   "id": 112,
@@ -3295,7 +3399,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 113,
@@ -3323,7 +3428,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 114,
@@ -3352,7 +3458,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 115,
@@ -3381,7 +3488,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 116,
@@ -3410,7 +3518,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 117,
@@ -3438,7 +3547,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 118,
@@ -3466,7 +3576,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 119,
@@ -3494,7 +3605,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 120,
@@ -3522,7 +3634,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 121,
@@ -3550,7 +3663,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 122,
@@ -3578,7 +3692,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 123,
@@ -3626,7 +3741,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 125,
@@ -3655,7 +3771,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 126,
@@ -3683,7 +3800,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 127,
@@ -3711,7 +3829,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 128,
@@ -3738,7 +3857,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 0.7
  },
  {
   "id": 129,
@@ -3766,7 +3886,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 130,
@@ -3796,7 +3917,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.cannibalization 2026-12-10: different intents (title/heading overlap 3%): no redirect; sharpen each page's angle",
-  "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json"
+  "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json",
+  "freshness": 1.0
  },
  {
   "id": 131,
@@ -3872,7 +3994,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 135,
@@ -3935,7 +4058,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 0.7
  },
  {
   "id": 138,
@@ -3964,7 +4088,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 139,
@@ -3991,7 +4116,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 140,
@@ -4140,13 +4266,13 @@
  {
   "id": 149,
   "site": "frenchyfab.com",
-  "action": "shorten the title on 5 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/",
+  "action": "shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-01",
   "done": "",
-  "link": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
+  "link": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
   "evidence": "2026-12-01: 1 pages",
   "impact": 12.0,
   "key": "publish shorten the title",
@@ -4172,14 +4298,19 @@
     "day": "2026-12-09",
     "action": "shorten the title on 5 new/updated page(s), e.g. /what-can-french-bulldogs-not-eat/",
     "link": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "shorten the title on 5 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/",
+    "link": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/"
    }
   ],
   "urls": [
-   "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
    "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
    "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
    "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
-   "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/"
+   "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/"
   ],
   "route": "engine prepare.seo_title 2026-12-10: 5 of 5 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -4189,7 +4320,8 @@
   "validation": "a title proposal per page that passes seo_auto's grounding checks, offered as a seo_meta decision",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "prepared": "data/prepared/frenchyfab.com/seo-title-149.json"
+  "prepared": "data/prepared/frenchyfab.com/seo-title-149.json",
+  "freshness": 1.0
  },
  {
   "id": 150,
@@ -4245,7 +4377,8 @@
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "index_evidence": 1,
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 152,
@@ -4282,7 +4415,8 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 153,
@@ -4343,7 +4477,8 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 155,
@@ -4374,7 +4509,8 @@
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "index_evidence": 1,
-  "blocker": true
+  "blocker": true,
+  "freshness": 0.7
  },
  {
   "id": 156,
@@ -4430,7 +4566,8 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 158,
@@ -4477,7 +4614,8 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 159,
@@ -4515,7 +4653,7 @@
   "executor": "auto",
   "priority": "P3",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
-  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-12) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
+  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-13) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
@@ -4540,7 +4678,8 @@
   "state": "approved",
   "validation": "the live page serves the approved fields (re-fetch)",
   "rollback": "the helper's backup of the fields",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 161,
@@ -4563,7 +4702,7 @@
   "executor": "auto",
   "priority": "P3",
   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
-  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-12) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
+  "route": "the refresh step writes them through the helper (seo_meta on, refresh run of 2026-12-13) when each field is grounded in the page (refresh.grounded_seo_meta: no new facts, never over a hand-set field)",
   "history": [
    {
     "day": "2026-12-09",
@@ -4588,7 +4727,8 @@
   "state": "approved",
   "validation": "the live page serves the approved fields (re-fetch)",
   "rollback": "the helper's backup of the fields",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 162,
@@ -4617,7 +4757,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 163,
@@ -5344,7 +5485,8 @@
     "evidence": "2026-11-25: 1 posts by hand; 2026-11-28: 17 posts by hand; 2026-11-30: 3 posts by hand + 8 engine saves; 2026-12-03: 4 posts by hand"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 210,
@@ -5387,7 +5529,7 @@
   "site": "micegoneguide.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5400,21 +5542,21 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "urls": [
    "https://micegoneguide.com/mouse-elimination-plan/"
   ],
-  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "execution": "AUTO_PREPARE",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
-  "prepared": "data/prepared/micegoneguide.com/og-image-212.json",
-  "next_attempt": "2026-12-17"
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides",
+  "next_attempt": "2026-12-13",
+  "freshness": 0.7
  },
  {
   "id": 213,
@@ -5527,7 +5669,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.og_image 2026-12-10: og:image proposed for 2 of 2 page(s) from the featured image; set it in the SEO plugin's social image field",
-  "prepared": "data/prepared/frenchyfab.com/og-image-217.json"
+  "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
+  "freshness": 0.7
  },
  {
   "id": 218,
@@ -5568,17 +5711,17 @@
  {
   "id": 220,
   "site": "gearuptofit.com",
-  "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/",
+  "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
   "source": "publish-to-index",
   "owner": "owner",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
-  "link": "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
-  "evidence": "2026-12-03: 1 pages",
+  "link": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+  "evidence": "2026-12-13: 2 pages",
   "impact": 12.0,
   "key": "publish use exactly one H1",
-  "last_seen": "2026-12-09",
+  "last_seen": "2026-12-13",
   "value": 3.0,
   "unit": "pages",
   "basis": "3 page(s) fail a publish check; not valued in clicks",
@@ -5600,11 +5743,21 @@
     "day": "2026-12-09",
     "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/",
     "link": "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "use exactly one H1 on 3 new/updated page(s), e.g. /fitness-and-health-calculators/advanced-fitness-calculator/",
+    "evidence": "2026-12-03: 1 pages",
+    "link": "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/"
+   },
+   {
+    "day": "2026-12-13",
+    "action": "use exactly one H1 on 2 new/updated page(s), e.g. /fitness-and-health-calculators/sleep-efficiency-calculator/"
    }
   ],
   "urls": [
-   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/sleep-efficiency-calculator/",
+   "https://gearuptofit.com/fitness-and-health-calculators/advanced-fitness-calculator/",
    "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning/"
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -5616,7 +5769,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.one_h1 2026-12-10: H1->H2 diff for 3 of 3 page(s)",
   "prepared": "data/prepared/gearuptofit.com/one-h1-220.json",
-  "index_evidence": 2
+  "index_evidence": 2,
+  "freshness": 1.0
  },
  {
   "id": 221,
@@ -5638,7 +5792,7 @@
   "site": "frenchyfab.com",
   "action": "set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5651,7 +5805,7 @@
   "unit": "pages",
   "basis": "1 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -5662,16 +5816,16 @@
   "urls": [
    "https://frenchyfab.com/french-bulldog-product-hub/"
   ],
-  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "execution": "AUTO_PREPARE",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
-  "prepared": "data/prepared/frenchyfab.com/og-image-222.json",
-  "next_attempt": "2026-12-17"
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides",
+  "next_attempt": "2026-12-13",
+  "freshness": 0.7
  },
  {
   "id": 223,
@@ -5697,7 +5851,7 @@
  {
   "id": 224,
   "site": "mysticaldigits.com",
-  "action": "shorten the meta description on 4 new/updated page(s), e.g. /numerology-house-number-1-meaning/",
+  "action": "shorten the meta description on 2 new/updated page(s), e.g. /numerology-house-number-1-meaning/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
@@ -5708,9 +5862,9 @@
   "impact": 16.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-06",
-  "value": 4.0,
+  "value": 2.0,
   "unit": "pages",
-  "basis": "4 page(s) fail a publish check; not valued in clicks",
+  "basis": "2 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "auto",
   "priority": "P4",
@@ -5733,22 +5887,25 @@
     "day": "2026-12-06",
     "action": "shorten the meta description on 6 new/updated page(s), e.g. /why-do-i-keep-seeing-1111/",
     "link": "https://mysticaldigits.com/why-do-i-keep-seeing-1111/"
+   },
+   {
+    "day": "2026-12-06",
+    "action": "shorten the meta description on 4 new/updated page(s), e.g. /numerology-house-number-1-meaning/"
    }
   ],
   "urls": [
    "https://mysticaldigits.com/numerology-house-number-1-meaning/",
-   "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
-   "https://mysticaldigits.com/angel-number-666-meaning/",
-   "https://mysticaldigits.com/numerology-compatibility-for-marriage-by-date-of-birth/"
+   "https://mysticaldigits.com/why-do-i-keep-seeing-1111/"
   ],
-  "route": "the fixer's meta_trim judged its 4 page(s) (2026-12-13); seo_description writes the ones it could not cut from the page's own words: the description is already 157 characters; no hand-set description: the page shows the SEO plugin's template or the excerpt; the description is already 154 characters",
+  "route": "the fixer's meta_trim judged its 2 page(s) (2026-12-13); seo_description writes the ones it could not cut from the page's own words: the description is already 157 characters; no hand-set description: the page shows the SEO plugin's template or the excerpt",
   "execution": "AUTO_EXECUTE",
   "handler": "fix:seo_description",
   "risk": "low",
   "state": "approved",
   "validation": "the live page serves the engine's field (re-fetch); impact measures CTR after",
   "rollback": "a revert restores only fields still holding the engine's text (C19)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 225,
@@ -5831,7 +5988,8 @@
   "state": "applied",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 227,
@@ -5902,14 +6060,15 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 7 of 7 page(s)",
-  "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json"
+  "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json",
+  "freshness": 0.7
  },
  {
   "id": 229,
   "site": "efficientgptprompts.com",
   "action": "set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/",
   "source": "publish-to-index",
-  "owner": "owner",
+  "owner": "agent",
   "status": "open",
   "added": "2026-12-03",
   "done": "",
@@ -5922,7 +6081,7 @@
   "unit": "pages",
   "basis": "7 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
-  "executor": "owner",
+  "executor": "auto",
   "priority": "P4",
   "history": [
    {
@@ -5950,16 +6109,16 @@
    "https://efficientgptprompts.com/ai-localization-workflows-for-enterprise-brand-voice/",
    "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/"
   ],
-  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "execution": "AUTO_PREPARE",
   "handler": "prepare.og_image",
   "risk": "low",
   "state": "proposed",
   "validation": "a proposed og:image per page from its featured image (REST read)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "engine prepare.og_image 2026-12-10: og:image proposed for 0 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
-  "prepared": "data/prepared/efficientgptprompts.com/og-image-229.json",
-  "next_attempt": "2026-12-17"
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides",
+  "next_attempt": "2026-12-13",
+  "freshness": 0.7
  },
  {
   "id": 230,
@@ -5994,7 +6153,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 0.7
  },
  {
   "id": 231,
@@ -6040,12 +6200,13 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 232,
   "site": "gearuptofit.com",
-  "action": "shorten the meta description on 19 new/updated page(s), e.g. /nutrition/vegan-diet-for-fitness/",
+  "action": "shorten the meta description on 16 new/updated page(s), e.g. /nutrition/vegan-diet-for-fitness/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
@@ -6056,9 +6217,9 @@
   "impact": 28.0,
   "key": "publish shorten the meta description",
   "last_seen": "2026-12-11",
-  "value": 19.0,
+  "value": 16.0,
   "unit": "pages",
-  "basis": "19 page(s) fail a publish check; not valued in clicks",
+  "basis": "16 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "auto",
   "priority": "P3",
@@ -6093,6 +6254,10 @@
     "day": "2026-12-11",
     "action": "shorten the meta description on 21 new/updated page(s), e.g. /review/adidas-hyperboost-edge/",
     "link": "https://gearuptofit.com/review/adidas-hyperboost-edge/"
+   },
+   {
+    "day": "2026-12-11",
+    "action": "shorten the meta description on 19 new/updated page(s), e.g. /nutrition/vegan-diet-for-fitness/"
    }
   ],
   "urls": [
@@ -6103,7 +6268,6 @@
    "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
    "https://gearuptofit.com/fitness/low-impact-workout/",
    "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
-   "https://gearuptofit.com/fitness-and-health-calculators/calculate-macronutrients-for-weight-loss/",
    "https://gearuptofit.com/review/apple-watch-ultra-4/",
    "https://gearuptofit.com/fitness/swimming-workouts-for-runners/",
    "https://gearuptofit.com/review/best-running-shoes/",
@@ -6112,9 +6276,7 @@
    "https://gearuptofit.com/review/garmin-hrm-600/",
    "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
    "https://gearuptofit.com/review/amazfit-balance-2/",
-   "https://gearuptofit.com/nutrition/36-hour-fasting/",
-   "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
-   "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/"
+   "https://gearuptofit.com/nutrition/36-hour-fasting/"
   ],
   "execution": "AUTO_EXECUTE",
   "handler": "fix:meta_trim",
@@ -6122,9 +6284,10 @@
   "state": "applied",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore the description from the fix's backup",
-  "index_evidence": 19,
+  "index_evidence": 16,
   "execution_since": "2026-12-12",
-  "route": "auto_fix meta_trim on this site"
+  "route": "auto_fix meta_trim on this site",
+  "freshness": 1.0
  },
  {
   "id": 233,
@@ -6156,18 +6319,19 @@
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
   "index_evidence": 1,
-  "route": "seo_description takes 0 of 1 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 1 no Search Console impression in 28 days and no indexed URL Inspection verdict"
+  "route": "seo_description takes 0 of 1 page(s) (a missing or cut-off field on a page Google shows or has indexed); the rest: 1 no Search Console impression in 28 days and no indexed URL Inspection verdict",
+  "freshness": 0.7
  },
  {
   "id": 234,
   "site": "efficientgptprompts.com",
-  "action": "shorten the meta description on 4 new/updated page(s), e.g. /promptgrade/",
+  "action": "shorten the meta description on 4 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
   "added": "2026-12-04",
   "done": "",
-  "link": "https://efficientgptprompts.com/promptgrade/",
+  "link": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
   "evidence": "2026-12-04: 2 pages",
   "impact": 14.0,
   "key": "publish shorten the meta description",
@@ -6197,13 +6361,18 @@
    {
     "day": "2026-12-07",
     "action": "shorten the meta description on 5 new/updated page(s), e.g. /promptgrade/"
+   },
+   {
+    "day": "2026-12-07",
+    "action": "shorten the meta description on 4 new/updated page(s), e.g. /promptgrade/",
+    "link": "https://efficientgptprompts.com/promptgrade/"
    }
   ],
   "urls": [
+   "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
    "https://efficientgptprompts.com/promptgrade/",
    "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
-   "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
-   "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/"
+   "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/"
   ],
   "execution": "AUTO_EXECUTE",
   "handler": "fix:meta_trim",
@@ -6212,7 +6381,8 @@
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore the description from the fix's backup",
   "execution_since": "2026-12-12",
-  "route": "auto_fix meta_trim on this site"
+  "route": "auto_fix meta_trim on this site",
+  "freshness": 1.0
  },
  {
   "id": 235,
@@ -6266,7 +6436,8 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "route": "engine prepare.article_schema 2026-12-10: Article JSON-LD prepared for 1 of 1 page(s)",
-  "prepared": "data/prepared/gearuptogrow.com/article-schema-236.json"
+  "prepared": "data/prepared/gearuptogrow.com/article-schema-236.json",
+  "freshness": 1.0
  },
  {
   "id": 237,
@@ -6317,7 +6488,8 @@
   "validation": "the page answers 200, is indexable and open to AI crawlers",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 239,
@@ -6346,7 +6518,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 240,
@@ -6374,7 +6547,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 241,
@@ -6403,7 +6577,8 @@
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "index_evidence": 1,
-  "route": "indexation first: Google indexes 1 of 530 sitemap URLs (0.2%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched"
+  "route": "indexation first: Google indexes 1 of 530 sitemap URLs (0.2%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched",
+  "freshness": 1.0
  },
  {
   "id": 242,
@@ -6431,7 +6606,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 243,
@@ -6459,7 +6635,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 244,
@@ -6487,7 +6664,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 245,
@@ -6515,7 +6693,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 246,
@@ -6543,7 +6722,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 247,
@@ -6571,7 +6751,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 248,
@@ -6599,7 +6780,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 249,
@@ -6627,7 +6809,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 250,
@@ -6655,7 +6838,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 251,
@@ -6684,7 +6868,8 @@
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "index_evidence": 1,
-  "route": "indexation first: Google indexes 1 of 120 sitemap URLs (0.8%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched"
+  "route": "indexation first: Google indexes 1 of 120 sitemap URLs (0.8%, data/indexation of 2026-12-07); no new content ask until indexation work is done: watched",
+  "freshness": 1.0
  },
  {
   "id": 252,
@@ -6712,7 +6897,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 253,
@@ -6740,7 +6926,8 @@
   "risk": "medium",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 254,
@@ -6769,7 +6956,8 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 255,
@@ -6800,7 +6988,8 @@
   "execution_since": "2026-12-10",
   "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
   "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
-  "grouped_into": 321
+  "grouped_into": 321,
+  "freshness": 1.0
  },
  {
   "id": 256,
@@ -6828,7 +7017,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 257,
@@ -6856,7 +7046,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 258,
@@ -6887,7 +7078,8 @@
   "execution_since": "2026-12-10",
   "route": "engine research.noindex 2026-12-10: 24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
-  "grouped_into": 320
+  "grouped_into": 320,
+  "freshness": 1.0
  },
  {
   "id": 259,
@@ -6915,7 +7107,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 260,
@@ -6946,7 +7139,8 @@
   "execution_since": "2026-12-10",
   "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
   "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
-  "grouped_into": 321
+  "grouped_into": 321,
+  "freshness": 1.0
  },
  {
   "id": 261,
@@ -6977,7 +7171,8 @@
   "execution_since": "2026-12-10",
   "route": "engine research.noindex 2026-12-10: 8 post(s) checked: noindex served on 7, not on 1, 0 not judged; 8 per-URL proposals",
   "prepared": "data/prepared/gearuptofit.com/noindex-lift.json",
-  "grouped_into": 321
+  "grouped_into": 321,
+  "freshness": 1.0
  },
  {
   "id": 262,
@@ -7004,7 +7199,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 263,
@@ -7032,7 +7228,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 264,
@@ -7060,7 +7257,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 265,
@@ -7091,7 +7289,8 @@
   "execution_since": "2026-12-10",
   "route": "engine research.noindex 2026-12-10: 24 post(s) checked: noindex served on 21, not on 3, 0 not judged; 24 per-URL proposals",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/noindex-lift.json",
-  "grouped_into": 320
+  "grouped_into": 320,
+  "freshness": 1.0
  },
  {
   "id": 266,
@@ -7113,13 +7312,14 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-12 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned",
+  "route": "consolidate ran 2026-12-13 with triage's 1 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 267,
@@ -7147,7 +7347,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 268,
@@ -7169,13 +7370,14 @@
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
-  "route": "consolidate ran 2026-12-12 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: affiliate value (ACE evidence) 1)",
+  "route": "consolidate ran 2026-12-13 with triage's 9 twin(s) as candidates: 0 passed its similarity gates, 0 merges planned (skipped: affiliate value (ACE evidence) 1)",
   "execution": "MONITOR",
   "handler": "",
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 269,
@@ -7203,7 +7405,8 @@
   "risk": "low",
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)"
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0
  },
  {
   "id": 270,
@@ -7233,7 +7436,8 @@
   "validation": "each affiliate link answers (read-only check)",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 271,
@@ -7272,7 +7476,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 272,
@@ -7301,7 +7506,8 @@
   "state": "approved",
   "validation": "the GA4 Admin API reports the setting",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 273,
@@ -7328,7 +7534,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 274,
@@ -7366,7 +7573,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 275,
@@ -7395,7 +7603,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 276,
@@ -7432,7 +7641,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 277,
@@ -7468,7 +7678,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 278,
@@ -7503,7 +7714,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 279,
@@ -7537,7 +7749,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 280,
@@ -7565,7 +7778,8 @@
   "risk": "low",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 281,
@@ -7598,7 +7812,8 @@
   "risk": "high",
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
-  "rollback": "the owner's change, undone by the owner"
+  "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0
  },
  {
   "id": 282,
@@ -7643,7 +7858,8 @@
   "execution_since": "2026-12-10",
   "route": "engine validate.refetch 2026-12-10: re-fetched 2026-12-10: still wrong on 3: /review-methodology/ still noindex (Googlebot); /editorial-policy-micegoneguide/ still noindex (Googlebot); /about-us/ still noindex (Googlebot)",
   "prepared": "data/research/micegoneguide.com/validate-282.json",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 283,
@@ -7725,7 +7941,8 @@
     "day": "2026-12-10"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 284,
@@ -7802,7 +8019,8 @@
     "day": "2026-12-10"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 285,
@@ -7881,7 +8099,8 @@
     "day": "2026-12-10"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 286,
@@ -7969,7 +8188,8 @@
     "day": "2026-12-10"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 287,
@@ -8080,18 +8300,19 @@
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore from the fix's backup (backups/<domain>/<id>-<day>-internal_404.html)",
   "execution_since": "2026-12-10",
-  "index_evidence": 2
+  "index_evidence": 2,
+  "freshness": 1.0
  },
  {
   "id": 290,
   "site": "frenchyfab.com",
-  "action": "shorten the meta description on 4 new/updated page(s), e.g. /french-bulldog-instagram-stars/",
+  "action": "shorten the meta description on 3 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/",
   "source": "publish-to-index",
   "owner": "agent",
   "status": "open",
   "added": "2026-12-09",
   "done": "",
-  "link": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+  "link": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
   "evidence": "2026-12-09: 1 pages",
   "impact": 12.0,
   "key": "publish shorten the meta description",
@@ -8110,17 +8331,21 @@
     "day": "2026-12-09",
     "action": "shorten the meta description on 4 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/",
     "link": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/"
+   },
+   {
+    "day": "2026-12-09",
+    "action": "shorten the meta description on 4 new/updated page(s), e.g. /french-bulldog-instagram-stars/",
+    "link": "https://frenchyfab.com/french-bulldog-instagram-stars/"
    }
   ],
   "urls": [
-   "https://frenchyfab.com/french-bulldog-instagram-stars/",
    "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
    "https://frenchyfab.com/french-bulldog-winter-care-bible/",
-   "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/"
+   "https://frenchyfab.com/french-bulldog-instagram-stars/"
   ],
-  "value": 4.0,
+  "value": 3.0,
   "unit": "pages",
-  "basis": "4 page(s) fail a publish check; not valued in clicks",
+  "basis": "3 page(s) fail a publish check; not valued in clicks",
   "confidence": "low",
   "executor": "auto",
   "priority": "P4",
@@ -8131,7 +8356,8 @@
   "state": "approved",
   "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
   "rollback": "restore the description from the fix's backup",
-  "execution_since": "2026-12-10"
+  "execution_since": "2026-12-10",
+  "freshness": 1.0
  },
  {
   "id": 291,
@@ -8397,7 +8623,8 @@
     "day": "2026-12-10"
    }
   ],
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 292,
@@ -8602,6 +8829,7 @@
   "state": "measuring",
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "freshness": 1.0,
   "route": "group of 8 rows: #151, #155, #323, #209, #152, #154, #157, #158"
  },
  {
@@ -8847,6 +9075,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 4 rows: #11, #12, #137, #271"
  },
  {
@@ -9131,6 +9360,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 10 rows: #125, #239, #124, #111, #242, #112, #243, #162, #230, #244"
  },
  {
@@ -9203,6 +9433,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 2 rows: #13, #14"
  },
  {
@@ -9291,6 +9522,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #245, #246, #247"
  },
  {
@@ -9303,7 +9535,7 @@
   "added": "2026-12-10",
   "done": "",
   "link": "",
-  "evidence": "#126 Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page. [Impr +5800%, pos ↑78.0 · est. 18 clicks/28d] | #248 add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections th [111 impressions, position 18.0] | #249 add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections th [127 impressions, position 56.1] | #250 add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that c [75 impressions, position 23.3] | #127 Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page. [Impr +862%, pos ↑18.7 · est. 0 clicks/28d] | #128 Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page. [Impr +191%, pos ↑35.4 · est. 0 clicks/28d] | #240 Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedi [Impr +256%, pos ↑5.4 · est. 0 clicks/28d]",
+  "evidence": "#126 Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page. [Impr +5800%, pos ↑78.0 · est. 18 clicks/28d] | #248 add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections th [111 impressions, position 18.0] | #249 add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections th [127 impressions, position 56.1] | #250 add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that c [75 impressions, position 23.3] | #127 Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page. [Impr +862%, pos ↑18.7 · est. 0 clicks/28d] | #240 Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedi [Impr +256%, pos ↑5.4 · est. 0 clicks/28d] | #128 Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page. [Impr +191%, pos ↑35.4 · est. 0 clicks/28d]",
   "impact": 0.0,
   "key": "group content",
   "last_seen": "2026-12-13",
@@ -9311,6 +9543,10 @@
    {
     "day": "2026-12-10",
     "evidence": ""
+   },
+   {
+    "day": "2026-12-13",
+    "evidence": "#126 Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page. [Impr +5800%, pos ↑78.0 · est. 18 clicks/28d] | #248 add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections th [111 impressions, position 18.0] | #249 add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections th [127 impressions, position 56.1] | #250 add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that c [75 impressions, position 23.3] | #127 Build on momentum for \"context switching\": strengthen the ranking page or create a dedicated page. [Impr +862%, pos ↑18.7 · est. 0 clicks/28d] | #128 Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page. [Impr +191%, pos ↑35.4 · est. 0 clicks/28d] | #240 Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedi [Impr +256%, pos ↑5.4 · est. 0 clicks/28d]"
    }
   ],
   "members": [
@@ -9319,8 +9555,8 @@
    249,
    250,
    127,
-   128,
-   240
+   240,
+   128
   ],
   "member_since": {
    "126": "2026-12-10",
@@ -9328,8 +9564,8 @@
    "249": "2026-12-10",
    "250": "2026-12-10",
    "127": "2026-12-10",
-   "128": "2026-12-10",
-   "240": "2026-12-10"
+   "240": "2026-12-10",
+   "128": "2026-12-10"
   },
   "member_rows": [
    {
@@ -9403,20 +9639,6 @@
     "prepared": null
    },
    {
-    "id": 128,
-    "site": "gearuptogrow.com",
-    "action": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page.",
-    "source": "gsc:rising_query",
-    "link": "https://gearuptogrow.com/learning/active-recall/",
-    "priority": "P3",
-    "value": 0.1,
-    "unit": "clicks/28d",
-    "confidence": "low",
-    "executor": "owner",
-    "evidence": "Impr +191%, pos ↑35.4 · est. 0 clicks/28d",
-    "prepared": null
-   },
-   {
     "id": 240,
     "site": "gearuptogrow.com",
     "action": "Build on momentum for \"content switching productivity solutions\": strengthen the ranking page or create a dedicated page.",
@@ -9428,6 +9650,20 @@
     "confidence": "low",
     "executor": "owner",
     "evidence": "Impr +256%, pos ↑5.4 · est. 0 clicks/28d",
+    "prepared": null
+   },
+   {
+    "id": 128,
+    "site": "gearuptogrow.com",
+    "action": "Build on momentum for \"active recall\": strengthen the ranking page or create a dedicated page.",
+    "source": "gsc:rising_query",
+    "link": "https://gearuptogrow.com/learning/active-recall/",
+    "priority": "P3",
+    "value": 0.1,
+    "unit": "clicks/28d",
+    "confidence": "low",
+    "executor": "owner",
+    "evidence": "Impr +191%, pos ↑35.4 · est. 0 clicks/28d",
     "prepared": null
    }
   ],
@@ -9443,7 +9679,8 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "route": "group of 7 rows: #126, #248, #249, #250, #127, #128, #240"
+  "freshness": 1.0,
+  "route": "group of 7 rows: #126, #248, #249, #250, #127, #240, #128"
  },
  {
   "id": 300,
@@ -9531,6 +9768,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #15, #16, #274"
  },
  {
@@ -9635,6 +9873,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 4 rows: #17, #18, #275, #276"
  },
  {
@@ -9792,6 +10031,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #19, #20, #277"
  },
  {
@@ -9880,6 +10120,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #22, #134, #278"
  },
  {
@@ -9968,6 +10209,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #252, #253, #129"
  },
  {
@@ -10056,6 +10298,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #23, #24, #279"
  },
  {
@@ -10255,6 +10498,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #26, #280, #281"
  },
  {
@@ -10287,7 +10531,8 @@
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://gearuptofit.com/about/; still missing: description, founder, foundingDate, sameAs",
   "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
   "grouped_into": 319,
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 310,
@@ -10318,7 +10563,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate",
   "prepared": "data/prepared/plantastichaven.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 311,
@@ -10349,7 +10595,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://micegoneguide.com/about/; still missing: description, founder, foundingDate, sameAs",
   "prepared": "data/prepared/micegoneguide.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 312,
@@ -10380,7 +10627,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://gearuptogrow.com/about/; still missing: founder, foundingDate",
   "prepared": "data/prepared/gearuptogrow.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 313,
@@ -10412,7 +10660,8 @@
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, foundingDate, sameAs; About page https://affiliatemarketingforsuccess.com/about-us/; still missing: founder",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/entity-facts.json",
   "grouped_into": 319,
-  "index_evidence": 1
+  "index_evidence": 1,
+  "freshness": 1.0
  },
  {
   "id": 314,
@@ -10443,7 +10692,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: sameAs; About page https://frenchyfab.com/about/; still missing: description, founder, foundingDate",
   "prepared": "data/prepared/frenchyfab.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 315,
@@ -10474,7 +10724,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; About page https://mysticaldigits.com/about/; still missing: description, founder, foundingDate, sameAs",
   "prepared": "data/prepared/mysticaldigits.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 316,
@@ -10506,7 +10757,8 @@
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: no canonical fact; no About page readable; still missing: description, founder, foundingDate, sameAs",
   "prepared": "data/prepared/outdoormisting.com/entity-facts.json",
   "grouped_into": 319,
-  "next_attempt": "2026-12-17"
+  "next_attempt": "2026-12-17",
+  "freshness": 1.0
  },
  {
   "id": 317,
@@ -10537,7 +10789,8 @@
   "execution_since": "2026-12-10",
   "route": "engine prepare.entity_facts 2026-12-10: found on the site: description, sameAs; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate",
   "prepared": "data/prepared/efficientgptprompts.com/entity-facts.json",
-  "grouped_into": 319
+  "grouped_into": 319,
+  "freshness": 1.0
  },
  {
   "id": 318,
@@ -10907,6 +11160,7 @@
    "data/prepared/outdoormisting.com/entity-facts.json",
    "data/prepared/efficientgptprompts.com/entity-facts.json"
   ],
+  "freshness": 1.0,
   "route": "group of 9 rows: #309, #313, #310, #311, #312, #314, #315, #316, #317"
  },
  {
@@ -10980,6 +11234,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 2 rows: #258, #265"
  },
  {
@@ -11069,6 +11324,7 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 3 rows: #255, #260, #261"
  },
  {
@@ -11104,7 +11360,8 @@
   "confidence": "medium",
   "executor": "owner",
   "priority": "P3",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 323,
@@ -11134,7 +11391,8 @@
   "executor": "info",
   "priority": "P4",
   "route": "the engine never moves dates; it records each bulk change and the clicks on those posts: watched",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 324,
@@ -11198,7 +11456,8 @@
   "executor": "owner",
   "priority": "P3",
   "route": "engine research.sitemap_drops 2026-12-12: 2 URL(s) out of the sitemap, 2 fetched this run; causes: 1 unpublished in WordPress (trash); 1 redirects. Most demand: /ai-revenue-operator-pack (Google 0 clicks/67 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d)); /product/ai-revenue-operator-pack-product (Google 0 clicks/31 impr. (16 mo), Bing",
-  "blocker": true
+  "blocker": true,
+  "freshness": 1.0
  },
  {
   "id": 325,
@@ -11226,7 +11485,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 326,
@@ -11254,7 +11514,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 327,
@@ -11282,7 +11543,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 328,
@@ -11310,7 +11572,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 329,
@@ -11338,7 +11601,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 330,
@@ -11366,7 +11630,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 331,
@@ -11394,7 +11659,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 332,
@@ -11422,7 +11688,8 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "grouped_into": 333
+  "grouped_into": 333,
+  "freshness": 1.0
  },
  {
   "id": 333,
@@ -11620,6 +11887,83 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
+  "freshness": 1.0,
   "route": "group of 8 rows: #325, #326, #327, #328, #329, #330, #331, #332"
+ },
+ {
+  "id": 334,
+  "site": "mysticaldigits.com",
+  "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /numerology-chart/",
+  "source": "publish-to-index",
+  "owner": "agent",
+  "status": "open",
+  "added": "2026-12-13",
+  "done": "",
+  "link": "https://mysticaldigits.com/numerology-chart/",
+  "evidence": "2026-12-13: 2 pages",
+  "impact": 14.0,
+  "key": "publish add Article/BlogPosting schema",
+  "last_seen": "2026-12-13",
+  "urls": [
+   "https://mysticaldigits.com/numerology-chart/",
+   "https://mysticaldigits.com/astrology/"
+  ],
+  "history": [
+   {
+    "day": "2026-12-13",
+    "action": "add Article/BlogPosting schema on 2 new/updated page(s), e.g. /astrology/",
+    "link": "https://mysticaldigits.com/astrology/"
+   }
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.article_schema",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-13",
+  "next_attempt": "2026-12-13",
+  "value": 2.0,
+  "unit": "pages",
+  "basis": "2 page(s) fail a publish check; not valued in clicks",
+  "confidence": "low",
+  "executor": "auto",
+  "priority": "P4",
+  "freshness": 1.0,
+  "route": "the engine runs prepare.article_schema (prepare, read-only) before anyone decides"
+ },
+ {
+  "id": 335,
+  "site": "mysticaldigits.com",
+  "action": "fix og:image on 1 new/updated page(s), e.g. /angel-number-222-meaning-in-love-twin-flames-career/",
+  "source": "publish-to-index",
+  "owner": "agent",
+  "status": "open",
+  "added": "2026-12-13",
+  "done": "",
+  "link": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/",
+  "evidence": "2026-12-13: 1 pages",
+  "impact": 12.0,
+  "key": "publish fix og:image",
+  "last_seen": "2026-12-13",
+  "urls": [
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  ],
+  "execution": "AUTO_PREPARE",
+  "handler": "prepare.og_image",
+  "risk": "low",
+  "state": "proposed",
+  "validation": "a proposed og:image per page from its featured image (REST read)",
+  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "execution_since": "2026-12-13",
+  "next_attempt": "2026-12-13",
+  "value": 1.0,
+  "unit": "pages",
+  "basis": "1 page(s) fail a publish check; not valued in clicks",
+  "confidence": "low",
+  "executor": "auto",
+  "priority": "P4",
+  "freshness": 1.0,
+  "route": "the engine runs prepare.og_image (prepare, read-only) before anyone decides"
  }
 ]

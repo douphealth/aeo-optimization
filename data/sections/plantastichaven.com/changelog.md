@@ -1,3 +1,8 @@
+- 2026-12-13 published https://plantastichaven.com/philodendron-birkin/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-13 published https://plantastichaven.com/houseplants-for-office-spaces/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-13 published https://plantastichaven.com/split-leaf-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-13 published https://plantastichaven.com/rare-philodendron-varieties/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
+- 2026-12-13 published https://plantastichaven.com/houseplants-for-air-conditioning/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-12 published https://plantastichaven.com/are-spider-plants-toxic-to-cats/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-12 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-12 published https://plantastichaven.com/houseplants-for-bathrooms/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
