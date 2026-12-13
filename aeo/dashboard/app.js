@@ -2908,6 +2908,26 @@
       .catch((e) => { runsCache = { at: Date.now(), rows: [], err: e.message }; draw([], e.message); });
     return box;
   }
+  // v22 (C32.B): `python -m aeo locks-check` (data/connections.json locks_check): observe -> enforce evidence, report only
+  function locksBlock() {
+    const lc = (DATA.connections || {}).locks_check;
+    const sub = "Whether the shared write lock could move from observe to enforce. Turning enforce on stays the owner's repository variable AEO_SHARED_LOCKS.";
+    if (!lc) return block({ title: "Shared write lock", sub }, empty("No lock check recorded yet.", "python -m aeo locks-check"));
+    const tone = lc.verdict === "enforcing" || String(lc.verdict).startsWith("ready") ? "good" : lc.verdict === "off" ? "muted" : "warn";
+    const sib = (lc.siblings || {}).publishes_nothing || {}, conf = (lc.siblings || {}).conflicts || {};
+    return block({ title: "Shared write lock", sub: sub + ` Checked ${fmtDay(lc.checked)}.` },
+      h("section", { class: "card" },
+        h("p", null, badge(String(lc.verdict || "unknown"), tone), " mode ", String(lc.mode || "?")),
+        h("dl", { class: "kv" },
+          kv("Store", lc.configured ? `${lc.store} (${lc.reachable === true ? "reachable" : lc.reachable === false ? "unreachable" : "not checked"})` : "not configured"),
+          kv(`Locked writes, ${lc.days} days`, `${lc.locked_writes} of ${lc.needed_locked_writes} needed (${lc.writes} writes)`),
+          kv("Refusals", String((lc.refusals || []).length)),
+          kv("Own leftover locks", String(((lc.own_stale || {}).live || []).length + ((lc.own_stale || {}).journal_notes || 0))),
+          kv("Unresolved write outcomes", `${lc.open_outcomes} open, ${lc.dead_letters} past 3 runs`),
+          kv("Siblings publishing nothing", Object.keys(sib).map((k) => `${k} (${sib[k].checked || "?"})`).join(", ")),
+          kv("Write conflicts for the owner", Object.keys(conf).map((k) => `${k}: ${conf[k].owner}`).join(", "))),
+        (lc.why || []).length ? h("ul", { class: "plain" }, lc.why.map((w) => h("li", null, String(w)))) : null));
+  }
   function autopilotView() {
     const sc = DATA.schedule || {};
     const base = dailySteps();
@@ -2926,6 +2946,7 @@
             (sc.slots || []).map((s, i) => [i ? " · " : "", `${s.slot} ${auto ? "from " : ""}${s.local} ${city()} (${s.utc} UTC)`]), ". ", actionsUrl() ? link(actionsUrl(), "Workflow on GitHub") : "")),
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
           h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
+      locksBlock(),
       block({ title: "Workflow runs", sub: "The last 10 runs of the autopilot workflow, live from GitHub through the control API." }, runsBox()),
       block({ title: "Next runs", sub: auto ? `Times in ${city()}: the first hourly wake-up from each slot's hour. The other wake-ups find nothing due and exit; a late or dropped one moves the run to the next hour.`
         : `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },

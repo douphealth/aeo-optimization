@@ -275,6 +275,28 @@ def close_ai_key_asks(today: date, decision: str = "") -> int:
     return n
 
 
+def journal_dead_letters(today: date | None = None) -> int:
+    """v22 (C32.B): every write whose outcome stayed unresolved over journal.DEAD_LETTER_RUNS runs (the live post could
+    not settle it, so new writes to that post are held) is one owner row with the evidence; never sent again. Returns
+    the number of dead letters."""
+    from .. import journal
+    dead = journal.dead_letters()
+    for d in dead:
+        line = d["line"]
+        op = str(line.get("op_id") or line.get("req") or "")
+        where = str(line.get("url") or f"{line.get('kind')}/{line.get('post_id')}")
+        store.add_action(
+            str(line.get("domain") or ""),
+            f"Check whether the engine's {line.get('op')} of {where} (sent {line.get('at')}) is live, then settle it: "
+            "its answer was lost and the live post cannot tell. New engine writes to this post are held; the change is "
+            "never sent again",
+            "journal", owner="owner", link=str(line.get("url") or ""),
+            evidence=(f"op {op}; request {line.get('req')}; run {line.get('run')}; unresolved on {len(d['runs'])} runs "
+                      f"({', '.join(d['runs'])}): {d['last_why']}"),
+            when=today, key=f"journal dead-letter {op}", urls=[str(line["url"])] if line.get("url") else None)
+    return len(dead)
+
+
 def run(cfg: Config, sites, today: date, log=print) -> dict:
     env = {k: bool(os.environ.get(k, "").strip()) for k in SECRETS}
     old = store.read_json(store.data("connections.json"), {}) or {}
@@ -343,6 +365,9 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     ready = sharedlocks.readiness(journal.entries(days=sharedlocks.READY_DAYS), url, token)
     report["shared_locks"] = ready
     log("doctor: " + sharedlocks.readiness_line(ready))
+    dead = journal_dead_letters(today)          # v22 (C32.B)
+    if dead:
+        log(f"doctor: {dead} write(s) with an outcome unresolved over {journal.DEAD_LETTER_RUNS} runs: owner rows")
     if auto["stale"]:
         problems.append({"kind": "autopilot", "sites": [], "text": (
             f"Autopilot: last morning run {auto['last_morning']} ({(today - _d(auto['last_morning'])).days} days ago)"

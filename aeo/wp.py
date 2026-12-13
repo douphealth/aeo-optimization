@@ -42,6 +42,11 @@ class LockDeferred(LockRefused):
     """enforce mode past the run's locked-write cap (sharedlocks.max_writes): not saved, tried again next run."""
 
 
+class JournalPending(LockDeferred):
+    """v22 (C32.B): an earlier run's write to this post has an outcome nobody settled (a lost answer) and the live
+    post cannot settle it: nothing new is sent to the post until it is settled. Tried again next run."""
+
+
 def usable_link(link: str) -> bool:
     """A post link that names the page itself: not a draft's home/?p=ID (norm_url drops the query, which would lock
     the home page) and not the bare home address."""
@@ -277,6 +282,8 @@ class WordPress:
         oid = journal.op_id(op, dom, kind, post_id, sets if what is None else [sets, what])
         base = {"req": req, "op_id": oid, "kind": kind, "post_id": post_id, "url": url,
                 **({"restore": True} if undo else {})}
+        if not undo and post_id:
+            self._journal_gate(op, dom, post_id, base)
         try:
             with sharedlocks.guard(url, scopes, expect, restore=again or undo) as g:
                 if pre is not None:
@@ -328,6 +335,43 @@ class WordPress:
         except sharedlocks.Refused as exc:
             journal.record(op, dom, "refused", **base, why=str(exc)[:200])
             raise LockRefused(str(exc)) from None
+
+    def _journal_gate(self, op: str, dom: str, post_id, base: dict) -> None:
+        """v22 (C32.B): before any new write to a post, every earlier run's write to it whose outcome is open ("sent"
+        with no outcome: a lost answer, "unknown") is settled from the live post (journal.settle_from: done, failed or
+        superseded; never sent again). One that cannot be settled is noted "unresolved" for this run and the new write
+        is deferred (JournalPending); after journal.DEAD_LETTER_RUNS runs it is one owner row (doctor). An unreadable
+        journal is no evidence that nothing is open: deferred too. A rollback (restoring) never waits here."""
+        try:
+            rows = journal.entries(dom, journal.KEEP_DAYS)
+        except Exception as exc:  # noqa: BLE001 - fail closed
+            why = f"the write journal could not be read ({type(exc).__name__}): nothing new is sent to {post_id}"
+            journal.record(op, dom, "held", **base, why=why)
+            raise JournalPending(why) from None
+        open_ = journal.pending(dom, post_id, rows=rows)
+        if not open_:
+            return
+        copies: dict = {}
+        left = []
+        for line in open_:
+            k = str(line.get("kind") or "posts")
+            if k not in copies:
+                try:
+                    now = self._raw_now(k, int(post_id))
+                    copies[k] = now[0] if now else None
+                except Exception:  # noqa: BLE001 - unreadable settles nothing
+                    copies[k] = None
+            phase, why = journal.settle_from(line, copies[k])
+            if phase:
+                journal.settle(line, phase, why)
+            else:
+                journal.note_unresolved(line, why, rows)
+                left.append(line)
+        if left:
+            why = (f"{len(left)} earlier write(s) to post {post_id} have an unresolved outcome (op "
+                   f"{left[0].get('op_id') or left[0].get('req')}): nothing new is sent until it is settled")
+            journal.record(op, dom, "held", **base, why=why)
+            raise JournalPending(why)
 
     def _raw_now(self, kind: str, post_id: int) -> tuple[str, str] | None:
         """(raw content, modified) of the post as WordPress holds it now, in any status; None when it is gone."""

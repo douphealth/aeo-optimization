@@ -40,7 +40,7 @@ def home(tmp_path, monkeypatch):
 
 def test_the_matrix_is_versioned_and_names_each_engines_work():
     m = ownership.matrix()
-    assert m["version"] == 2
+    assert m["version"] == 3      # v22 (C32.B) added writes, conflicts and siblings
     assert {"url_inspection", "bing_url_submission", "indexnow_submission", "canonical_redirect_index_recovery"} <= set(m["engines"]["index-engine"]["owns"])
     assert {"content", "answerability", "entity", "drafts", "internal_links"} <= set(m["engines"]["aeo"]["owns"])
     assert "affiliate_links" in m["engines"]["ace"]["owns"]
