@@ -765,6 +765,10 @@ def run(ctx, site: Site) -> dict:
             checks = growth.investigate(site, ctx.day, limit=2)
             if checks["checked"]:
                 out["recovery"] = checks
+            from .. import recovery            # v22 (C32.C): repairs gone live, their re-inspection and 7/14/28 days
+            tracked = recovery.track(site, ctx.day)
+            if tracked.get("tracked"):
+                out["recovery_tracking"] = tracked
         except Exception as exc:
             ctx.log(f"[{site.domain}] recovery deferred: {type(exc).__name__}")
             out.setdefault("deferred", []).append("recovery")

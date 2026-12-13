@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import csv
 import re
-from datetime import date
+from datetime import date, timedelta
 from urllib.parse import unquote, urlsplit
 
 from . import store
@@ -151,6 +151,127 @@ def propose_redirect(url: str, queries: list[str], live: dict[str, dict]) -> dic
             "decision": "owner, one per URL", "applied": False}
 
 
+# ---------------- v22 (C32.C): root cause per URL, its repair and handler ----------------
+
+# class -> (repairs in order, each (kind, handler, executor)). A handler "fix:<kind>" is an existing auto_fix path; an
+# "owner:<kind>" repair is one decision per URL through the owner queue (never bulk, never applied by the engine); a
+# "research:" one is read-only. Nothing here writes.
+REPAIRS = {
+    "live_404_equity": [("redirect_301_proposal", "owner:redirect_301", "owner")],
+    "unverified_status": [("recheck", "research:recovery_recheck", "auto")],
+    "waf_challenge": [("waf_allow_ask", "owner:waf", "owner")],
+    "robots_blocked": [("robots_fix_ask", "owner:robots", "owner")],
+    "noindex": [("noindex_lift_proposal", "owner:noindex_lift", "owner")],
+    "redirect_chain": [("internal_redirect", "fix:internal_redirect", "auto"), ("redirect_chain_ask", "owner:redirect_chain", "owner")],
+    "canonical_elsewhere": [("canonical_fix_proposal", "owner:canonical", "owner")],
+    "duplicate_twin": [("canonical_or_merge_review", "owner:duplicate", "owner")],
+    "soft_404": [("refresh_candidate", "owner:refresh", "owner")],
+    "crawled_not_indexed": [("internal_links", "fix:internal_links", "auto"), ("refresh_candidate", "owner:refresh", "owner")],
+    "not_discovered": [("internal_links", "fix:internal_links", "auto"), ("sitemap_fix_ask", "owner:sitemap", "owner")],
+    "not_inspected": [("inspect", "research:url_inspection", "auto")],
+}
+CHALLENGE_CODES = (401, 403, 429, 503)
+THIN_TEXT = 1500            # characters of visible text under which a crawled page reads as a thin or empty template
+HELD_IN_UPDATE = ("refresh_candidate",)   # judged on traffic: held while updates.evaluation_hold is on (CLAUDE.md)
+
+
+def _same(a: str, b: str) -> bool:
+    return bool(a) and bool(b) and norm_url(a) == norm_url(b)
+
+
+def cause(url: str, r: dict, diag: dict, crawl: dict | None, inspection: dict, set_by: str | None,
+          pruned: bool) -> dict:
+    """{class, confirmed, evidence[], detail} for one unindexed URL with value, from stored data only. `confirmed` is
+    true only when an observation names the cause (Google's own coverage words, the page's served tags, a fetch of
+    ours as Googlebot); a cause inferred from absence is a hypothesis."""
+    status = diag.get("http_status")
+    cov = str(diag.get("coverage") or "")
+    low = cov.lower()
+    ev: list[str] = []
+    g = crawl or {}
+    if status in (404, 410) and diag.get("status_current"):
+        return {"class": "live_404_equity", "confirmed": True,
+                "evidence": [f"HTTP {status} on our fetch ({diag.get('status_source')})", "recorded value (see value)"]}
+    if status and not diag.get("status_current"):
+        return {"class": "unverified_status", "confirmed": False,
+                "evidence": [f"HTTP {status} from {diag.get('status_source') or 'an unknown source'}: not a fetch now"]}
+    if g.get("status") in CHALLENGE_CODES:
+        fetch_ok = str(inspection.get("page_fetch") or "").upper() == "SUCCESSFUL"
+        return {"class": "waf_challenge", "confirmed": not fetch_ok,
+                "evidence": [f"our fetch with Googlebot's user agent got HTTP {g.get('status')} (runner vantage, not Google's)"]
+                + ([f"Google's own fetch succeeded ({inspection.get('inspected')}): the block may be our runner only"] if fetch_ok else [])}
+    if diag.get("robots_blocked") or str(inspection.get("robots_txt") or "").upper() == "DISALLOWED":
+        return {"class": "robots_blocked", "confirmed": True,
+                "evidence": ["robots.txt blocks Googlebot (" + ("triage" if diag.get("robots_blocked") else "URL Inspection") + ")"]}
+    if diag.get("noindex") or "noindex" in low:
+        who = ("the engine (prune record)" if pruned else set_by) or "not known (no prune record; research.noindex has not named it)"
+        return {"class": "noindex", "confirmed": True,
+                "evidence": [("noindex served (triage)" if diag.get("noindex") else f"Google: {cov}"), f"set by: {who}"],
+                "set_by": who}
+    if int(g.get("redirects") or 0) >= 2:
+        return {"class": "redirect_chain", "confirmed": True,
+                "evidence": [f"{g.get('redirects')} redirects to {g.get('final_url')} on our Googlebot fetch"]}
+    canon = str(diag.get("canonical") or g.get("canonical") or "")
+    if canon and not _same(canon, url):
+        return {"class": "canonical_elsewhere", "confirmed": True, "evidence": [f"the page's canonical is {canon}"]}
+    gcanon = str(diag.get("google_canonical") or "")
+    if (gcanon and not _same(gcanon, url)) or "duplicate" in low:
+        return {"class": "duplicate_twin", "confirmed": True,
+                "evidence": [f"Google: {cov or 'canonical chosen elsewhere'}" + (f"; Google's canonical {gcanon}" if gcanon else "")]}
+    if r.get("soft_404") == "yes" or "soft 404" in low:
+        return {"class": "soft_404", "confirmed": True, "evidence": ["soft 404 (" + ("triage" if r.get("soft_404") == "yes" else "Google") + ")"]}
+    text = g.get("text")
+    if "crawled - currently not indexed" in low:
+        if isinstance(text, (int, float)) and (text < THIN_TEXT or g.get("shell")):
+            return {"class": "soft_404", "confirmed": False,
+                    "evidence": [f"Google: {cov}", f"{int(text)} characters of text on our fetch: a thin or empty template (not proven)"]}
+        return {"class": "crawled_not_indexed", "confirmed": True, "evidence": [f"Google: {cov} (last crawl {diag.get('last_crawl') or 'none'})"]}
+    if "unknown to google" in low or "discovered - currently not indexed" in low:
+        if diag.get("in_sitemap") is False:
+            ev.append("not in the sitemap")
+        inl = r.get("_inlinks")
+        if inl == 0:
+            ev.append("no internal links on our crawl")
+        return {"class": "not_discovered", "confirmed": True, "evidence": [f"Google: {cov}"] + ev}
+    if not cov:
+        return {"class": "not_inspected", "confirmed": False, "evidence": ["no URL Inspection on record"]}
+    return {"class": "not_inspected", "confirmed": False, "evidence": [f"Google: {cov}: no repair class matches"]}
+
+
+def repairs_for(c: dict, diag: dict, hold: tuple[bool, str], proposal: dict | None) -> list[dict]:
+    """The repairs a cause maps to, in order, with handler and executor; a sitemap ask only when the URL is out of the
+    sitemap; a refresh candidate held during an update hold; a 301 only as propose_redirect found one."""
+    out = []
+    for kind, handler, executor in REPAIRS.get(c["class"], []):
+        if kind == "sitemap_fix_ask" and diag.get("in_sitemap") is not False:
+            continue
+        rep = {"kind": kind, "handler": handler, "executor": executor, "applied": False}
+        if kind == "redirect_301_proposal":
+            if (proposal or {}).get("kind") != "redirect_301":
+                rep.update(kind="restore_or_redirect_review", note=(proposal or {}).get("why") or "no 301 target found")
+            else:
+                rep.update(to=proposal.get("to"), similarity=proposal.get("similarity"), decision="owner, one per URL")
+        if kind in HELD_IN_UPDATE and hold[0]:
+            rep.update(held=True, held_why=hold[1])
+        if kind == "noindex_lift_proposal" and str(c.get("set_by") or "").startswith("the engine"):
+            rep.update(handler="undo:unprune", note="the engine's own prune: `aeo unprune <url> --site D` restores it")
+        out.append(rep)
+    return out
+
+
+def _noindex_set_by(domain: str) -> dict[str, str]:
+    doc = store.read_json(store.data("prepared", domain, "noindex-lift.json"), {}) or {}
+    return {norm_url(p["url"]): str(p.get("set_by") or "") for p in doc.get("proposals") or [] if isinstance(p, dict) and p.get("url")}
+
+
+def _pruned(domain: str) -> set[str]:
+    try:
+        from .modules.links import prune_held
+        return {norm_url(u) for u in prune_held(domain)}
+    except Exception:  # noqa: BLE001 - unreadable prune records name no setter (the class still says noindex)
+        return set()
+
+
 CURRENT_SOURCES = ("live", "crawl")   # a status the engine fetched itself; Bing's last crawl or an inspection is not now
 
 
@@ -168,6 +289,15 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
     queries = _top_queries(site)
     live = _live_pages(site, triage, index_doc)
     suppressed = bool((index_doc.get("suppression") or {}).get("suppressed"))
+    crawl_rows = store.read_json(store.data("crawl", f"{site.domain}-rows.json"), {}) or {}
+    as_google = {norm_url(str(k).split("|", 1)[0]): v for k, v in crawl_rows.items()
+                 if isinstance(v, dict) and str(k).endswith("|Googlebot")}
+    set_by, pruned = _noindex_set_by(site.domain), _pruned(site.domain)
+    try:
+        from .modules.updates import evaluation_hold
+        hold = evaluation_hold(day, site.domain)
+    except Exception as exc:  # noqa: BLE001 - an unknown hold holds (fail closed)
+        hold = (True, f"update hold unknown ({type(exc).__name__})")
     rows = []
     for r in triage:
         url = r.get("url") or ""
@@ -214,6 +344,8 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
         if diag["coverage"] and "not indexed" in diag["coverage"].lower() and "crawled" in diag["coverage"].lower():
             hyp.append("Google crawled it and chose not to index it: a quality or duplication judgment (not proven)")
         row = {"url": url, "rank": round(rank, 1), "value": value, "diagnosis": diag, "observed": observed, "hypotheses": hyp}
+        r["_inlinks"] = value["internal_inlinks"]
+        c = cause(url, r, diag, as_google.get(k), i, set_by.get(k), k in pruned)
         if status and not current:
             row["proposal"] = {"kind": "recheck", "why": f"HTTP {status} is from {diag['status_source'] or 'an unknown source'}, "
                                                          "not a fetch of the page now: triage's live check decides first",
@@ -223,6 +355,7 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
         elif status == "200" and (diag["noindex"] or diag["robots_blocked"] or diag["in_sitemap"] is False):
             row["proposal"] = {"kind": "owner_check", "why": "a page with recorded value is held out of the index by the "
                                                              "site itself (see observed)", "applied": False}
+        row["cause"] = {**c, "repairs": repairs_for(c, diag, hold, row.get("proposal"))}
         rows.append(row)
     rows.sort(key=lambda x: (-x["rank"], x["url"]))
     counts = {"cohort": len(rows),
@@ -230,7 +363,9 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
               "rechecks": sum((r.get("proposal") or {}).get("kind") == "recheck" for r in rows),
               "redirect_proposals": sum((r.get("proposal") or {}).get("kind") == "redirect_301" for r in rows),
               "owner_checks": sum((r.get("proposal") or {}).get("kind") == "owner_check" for r in rows),
-              "commercial": sum(bool(r["value"]["commercial"]) for r in rows)}
+              "commercial": sum(bool(r["value"]["commercial"]) for r in rows),
+              "causes": dict(sorted(_count(r["cause"]["class"] for r in rows).items())),
+              "confirmed": sum(bool(r["cause"]["confirmed"]) for r in rows)}
     doc = {"updated": str(day), "domain": site.domain, "indexed": index_doc.get("indexed"), "total": index_doc.get("total"),
            "suppressed": suppressed, "missing": missing,
            "commercial_source": commercial_why or ("not read" if commercial is None else "ACE evidence"),
@@ -239,8 +374,18 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
                           f"+ {COMMERCIAL_WEIGHT:g} if ACE marks it commercial"),
            "counts": counts, "rows": rows[:MAX_ROWS] if persist else rows}
     if persist:
+        old = store.read_json(store.data("recovery", f"{site.domain}.json"), {}) or {}
+        if isinstance(old, dict) and isinstance(old.get("tracking"), dict):
+            doc["tracking"] = old["tracking"]           # track() owns it; a rebuild never drops a measurement
         store.write_json(store.data("recovery", f"{site.domain}.json"), doc)
     return doc
+
+
+def _count(items) -> dict:
+    out: dict = {}
+    for x in items:
+        out[x] = out.get(x, 0) + 1
+    return out
 
 
 def summary_line(doc: dict) -> str:
@@ -250,3 +395,156 @@ def summary_line(doc: dict) -> str:
             f"{c['redirect_proposals']} with a 301 proposal for the owner, {c['owner_checks']} held out by the site, "
             f"{c.get('rechecks', 0)} to re-check: status from Bing's last crawl)"
             + (f"; top: {top}" if top else "") + (f"; missing: {', '.join(doc['missing'])}" if doc["missing"] else ""))
+
+
+# ---------------- v22 (C32.C): after a repair goes live: a fresh inspection, then 7/14/28-day index state ----------------
+
+CHECKPOINTS = (7, 14, 28)
+REINSPECT_GRACE = 3          # a checkpoint's inspection may come this many days after it
+LINK_TARGETS_MAX = 20        # recovery URLs fed to the internal-link plan as priority targets per site
+
+
+def load(domain: str) -> dict:
+    doc = store.read_json(store.data("recovery", f"{domain}.json"), {}) or {}
+    return doc if isinstance(doc, dict) else {}
+
+
+def cohort_doc(site: Site, day: date, max_age_days: int = 7) -> dict | None:
+    """The stored cohort when it is at most `max_age_days` old, else one built now from stored files (not saved)."""
+    doc = load(site.domain)
+    try:
+        fresh = (day - date.fromisoformat(str(doc.get("updated"))[:10])).days <= max_age_days
+    except ValueError:
+        fresh = False
+    if doc.get("rows") is not None and fresh:
+        return doc
+    idx = store.read_json(store.data("indexation", f"{site.domain}.json"), {}) or {}
+    if not isinstance(idx, dict) or idx.get("rate") is None or idx["rate"] >= 0.5:
+        return None
+    return build(site, day, idx, persist=False)
+
+
+def link_targets(site: Site, day: date) -> dict[str, dict]:
+    """norm_url -> {reason, value}: the cohort's URLs whose cause maps to internal links (not discovered, crawled not
+    indexed), best ranked first, at most LINK_TARGETS_MAX. The link plan puts them first (links.plan `priority`)."""
+    doc = cohort_doc(site, day)
+    out: dict[str, dict] = {}
+    for r in (doc or {}).get("rows") or []:
+        c = r.get("cause") or {}
+        if any(x.get("handler") == "fix:internal_links" for x in c.get("repairs") or []):
+            out[norm_url(r["url"])] = {"reason": f"recovery: {c.get('class')} ({'confirmed' if c.get('confirmed') else 'hypothesis'})",
+                                       "value": 1000.0 + float(r.get("rank") or 0)}
+        if len(out) >= LINK_TARGETS_MAX:
+            break
+    return out
+
+
+def _inspections(domain: str) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for r in _csv(store.data("search", domain, "gsc_index.csv")) or []:
+        if r.get("url") and r.get("inspected"):
+            out.setdefault(norm_url(r["url"]), []).append(r)
+    hist = store.data("search", domain, "gsc_index_history.csv")
+    for r in _csv(hist) or []:
+        if r.get("url") and r.get("inspected"):
+            out.setdefault(norm_url(r["url"]), []).append(r)
+    for v in out.values():
+        v.sort(key=lambda x: str(x.get("inspected")))
+    return out
+
+
+def _state(r: dict | None) -> str | None:
+    if not r:
+        return None
+    return "indexed" if r.get("verdict") == "PASS" else str(r.get("coverage") or r.get("verdict") or "") or None
+
+
+def _op_id(domain: str, post_id, day: str) -> str:
+    from . import journal
+    for line in journal.entries(domain):
+        if (line.get("phase") == "done" and str(line.get("post_id")) == str(post_id)
+                and str(line.get("at") or "")[:10] == day[:10] and line.get("op_id")):
+            return str(line["op_id"])
+    return ""
+
+
+def track(site: Site, day: date, persist: bool = True) -> dict:
+    """Record, per cohort URL, each engine repair that went live (the fixer's internal_links record with this URL as
+    target and result "live": the link is on a live page, so the repair is live) with its operation id (the write
+    journal's op_id, else the fix record's own key), whether a fresh URL Inspection after it is still to come, and
+    the index state at 7, 14 and 28 days against the last inspection before it. A missing inspection is None,
+    never "not indexed"; a change is judged only when both states are known. Writes data/recovery/<domain>.json
+    `tracking`. Reads stored files only."""
+    doc = cohort_doc(site, day)
+    if doc is None:
+        return {"tracked": 0}
+    cohort = {norm_url(r["url"]): r for r in doc.get("rows") or []}
+    stored = load(site.domain)
+    tracking = dict(stored.get("tracking") or {}) if isinstance(stored.get("tracking"), dict) else {}
+    fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
+    for f in fixes if isinstance(fixes, list) else []:
+        if f.get("fix") != "internal_links" or f.get("result") != "live" or not f.get("target"):
+            continue
+        k = norm_url(f["target"])
+        if k not in cohort and k not in tracking:
+            continue
+        e = tracking.setdefault(k, {"url": cohort.get(k, {}).get("url") or f["target"], "repairs": []})
+        at = str(f.get("at") or f.get("date") or "")
+        rid = _op_id(site.domain, f.get("post_id"), at) or f"fix:{norm_url(f.get('url') or '')}>{k}@{at[:10]}"
+        if not any(x.get("op_id") == rid for x in e["repairs"]):
+            e["repairs"].append({"kind": "internal_links", "from": f.get("url"), "live_at": at, "op_id": rid,
+                                 "cause": (cohort.get(k, {}).get("cause") or {}).get("class")})
+    insp = _inspections(site.domain)
+    due = 0
+    for k, e in tracking.items():
+        lives = sorted(str(x.get("live_at") or "")[:10] for x in e.get("repairs") or [] if x.get("live_at"))
+        if not lives:
+            continue
+        start = date.fromisoformat(lives[0])
+        rows = insp.get(k, [])
+        before = [r for r in rows if str(r["inspected"])[:10] <= str(start)]
+        after = [r for r in rows if str(r["inspected"])[:10] > str(start)]
+        e["first_live"] = str(start)
+        e["baseline"] = {"state": _state(before[-1] if before else None), "inspected": before[-1]["inspected"] if before else None}
+        checks = {}
+        for n in CHECKPOINTS:
+            at = start + timedelta(days=n)
+            if day < at:
+                checks[str(n)] = {"due": str(at), "state": None}
+                continue
+            seen = [r for r in after if str(r["inspected"])[:10] <= str(at + timedelta(days=REINSPECT_GRACE))]
+            st = _state(seen[-1]) if seen else None
+            base = e["baseline"]["state"]
+            checks[str(n)] = {"due": str(at), "state": st, "inspected": seen[-1]["inspected"] if seen else None,
+                              "changed": None if st is None or base is None else st != base}
+        e["checks"] = checks
+        e["inspect_queued"] = reinspect(e, day, after)
+        due += bool(e["inspect_queued"])
+    if persist:
+        with store.LOCK:
+            cur = load(site.domain) or {"domain": site.domain}
+            cur["tracking"] = tracking
+            store.write_json(store.data("recovery", f"{site.domain}.json"), cur)
+    return {"tracked": len(tracking), "inspect_due": due,
+            "changed": sum(1 for e in tracking.values() for c in (e.get("checks") or {}).values() if c.get("changed"))}
+
+
+def reinspect(e: dict, day: date, after: list[dict]) -> bool:
+    """A fresh inspection is due: none since the repair went live, or a checkpoint passed with none in its window."""
+    if not e.get("first_live"):
+        return False
+    start = date.fromisoformat(e["first_live"])
+    if not after:
+        return day > start
+    last = str(after[-1]["inspected"])[:10]
+    for n in CHECKPOINTS:
+        at = start + timedelta(days=n)
+        if at <= day <= at + timedelta(days=REINSPECT_GRACE) and last < str(at):
+            return True
+    return False
+
+
+def reinspect_urls(domain: str) -> list[str]:
+    """URLs whose repair went live and need a fresh URL Inspection now (track's `inspect_queued`): searchdata.refresh_index
+    puts them in its bounded recovery slice, inside the shared quota and the siblings' claims."""
+    return [e["url"] for e in (load(domain).get("tracking") or {}).values() if isinstance(e, dict) and e.get("inspect_queued")]
