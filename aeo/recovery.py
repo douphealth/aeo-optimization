@@ -469,7 +469,7 @@ def _repair_identity(f: dict, target: str) -> dict:
     if f.get("request_id") and f.get("op_id"):
         return {"request_id": f["request_id"], "op_id": f["op_id"], "attribution": "exact_request"}
     at = str(f.get("at") or f.get("date") or "")
-    return {"op_id": f"fix:{norm_url(f.get('url') or '')}>{target}@{at}",
+    return {"op_id": f"fix:{f.get('fix') or 'unknown'}:{norm_url(f.get('url') or '')}>{target}@{at}",
             "attribution": "legacy_fix_record"}
 
 
@@ -495,13 +495,16 @@ def _measure(start: date, rows: list[dict], day: date) -> tuple[dict, dict, list
     return baseline, checks, after
 
 
+# Only actual verified fixes are admitted; proposed, saved-only and unverified operations are not outcomes.
+RECOVERY_FIXES = frozenset({"internal_links", "internal_404", "internal_redirect", "unlink", "refresh",
+                            "content_tier_a", "answer_box", "faq_schema", "seo_title", "seo_description",
+                            "seo_meta", "meta_trim"})
+
+
 def track(site: Site, day: date, persist: bool = True) -> dict:
-    """Record, per cohort URL, each engine repair that went live (the fixer's internal_links record with this URL as
-    target and result "live": the link is on a live page, so the repair is live) with its operation id (the write
-    journal's op_id, else the fix record's own key), whether a fresh URL Inspection after it is still to come, and
-    the index state at 7, 14 and 28 days against the last inspection before it. A missing inspection is None,
-    never "not indexed"; a change is judged only when both states are known. Writes data/recovery/<domain>.json
-    `tracking`. Reads stored files only."""
+    """Track verified interventions on recovery URLs, each with its own operation receipt and inspection windows.
+    Distinguish public verification from WordPress/crawl evidence. Observed transitions are not causal lift.
+    Reads stored records only; redirect/canonical/sitemap proposals are not treated as implemented repairs."""
     doc = cohort_doc(site, day)
     stored = load(site.domain)
     tracking = dict(stored.get("tracking") or {}) if isinstance(stored.get("tracking"), dict) else {}
@@ -510,28 +513,46 @@ def track(site: Site, day: date, persist: bool = True) -> dict:
     cohort = {norm_url(r["url"]): r for r in (doc or {}).get("rows") or []}
     fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     for f in fixes if isinstance(fixes, list) else []:
-        if f.get("fix") != "internal_links" or f.get("result") != "live" or not f.get("target"):
+        if not isinstance(f, dict) or f.get("fix") not in RECOVERY_FIXES or f.get("result") != "live":
             continue
-        k = norm_url(f["target"])
+        kind = f["fix"]
+        target = f.get("target") if kind == "internal_links" else f.get("url")
+        if not target or not site.owns(target):
+            continue
+        k = norm_url(target)
         if k not in cohort and k not in tracking:
             continue
-        e = tracking.setdefault(k, {"url": cohort.get(k, {}).get("url") or f["target"], "repairs": []})
         at = str(f.get("at") or f.get("date") or "")
+        try:
+            if date.fromisoformat(at[:10]) > day:
+                continue
+        except ValueError:
+            continue
+        e = tracking.setdefault(k, {"url": cohort.get(k, {}).get("url") or target, "repairs": []})
         identity = _repair_identity(f, k)
         key = identity.get("request_id") or identity["op_id"]
-        if not any((x.get("request_id") or x.get("op_id")) == key
+        if not any(x.get("kind") == kind and ((x.get("request_id") or x.get("op_id")) == key
                    or (not identity.get("request_id") and not x.get("request_id")
-                       and x.get("from") == f.get("url") and x.get("live_at") == at)
+                       and x.get("from") == f.get("url") and x.get("live_at") == at))
                    for x in e["repairs"]):
-            e["repairs"].append({"kind": "internal_links", "from": f.get("url"), "live_at": at, **identity,
+            e["repairs"].append({"kind": kind, "from": f.get("url"), "live_at": at, **identity,
+                                 "verified_at": str(f.get("rechecked") or f.get("at") or f.get("date") or ""),
+                                 "verification_source": f.get("verified_by") or "live_fix_record",
                                  "cause": (cohort.get(k, {}).get("cause") or {}).get("class")})
     insp = _inspections(site.domain)
     due = 0
     for k, e in tracking.items():
-        lives = sorted(str(x.get("live_at") or "")[:10] for x in e.get("repairs") or [] if x.get("live_at"))
+        lives = []
+        for x in e.get("repairs") or []:
+            try:
+                dt = date.fromisoformat(str(x.get("live_at") or "")[:10])
+                if dt <= day:
+                    lives.append(dt)
+            except ValueError:
+                continue
         if not lives:
             continue
-        start = date.fromisoformat(lives[0])
+        start = min(lives)
         rows = insp.get(k, [])
         e["first_live"] = str(start)
         e["baseline"], e["checks"], after = _measure(start, rows, day)
@@ -562,6 +583,7 @@ def reinspect(e: dict, day: date, after: list[dict]) -> bool:
         return False
     start = date.fromisoformat(e["first_live"])
     if not after:
+        # A first verification remains useful even if a checkpoint was missed.
         return day > start
     last = str(after[-1]["inspected"])[:10]
     for n in CHECKPOINTS:

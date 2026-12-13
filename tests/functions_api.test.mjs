@@ -117,7 +117,7 @@ test("a signed-in owner can decide; the decision is committed and a control run 
   // v22 review 2: the Access identity that decided, as a hash of the login (never the email)
   assert.match(saved.actor, /^access:[0-9a-f]{12}$/);
   const dispatch = calls.find((c) => c.url.includes("/dispatches"));
-  assert.deepEqual(JSON.parse(dispatch.body), { ref: "main", inputs: { command: "control" } });
+  assert.deepEqual(JSON.parse(dispatch.body), { ref: "main", inputs: { command: "control", operation_id: out.operation.id } });
   await call("decide", { method: "POST", token: await good(), body: { kind: "action", target: "12", decision: "done" } });
   assert.equal(Object.keys(stored).length, 2);                                  // one file per decision
 });

@@ -362,7 +362,7 @@ class WordPress:
             why = f"the write journal could not be read ({type(exc).__name__}): nothing new is sent to {post_id}"
             journal.record(op, dom, "held", **base, why=why)
             raise JournalPending(why) from None
-        open_ = journal.pending(dom, post_id, rows=rows)
+        open_ = journal.pending(dom, post_id, rows=rows, other_runs=False)
         if not open_:
             return
         try:
@@ -372,6 +372,12 @@ class WordPress:
         copies: dict = {}
         left = []
         for line in open_:
+            # Even a successful immediate read can race a request still in flight. A same-run
+            # unknown must be held until a later run can reconcile it, not bypassed as a follow-up.
+            if line.get("run") == journal.run_id():
+                journal.note_unresolved(line, "same-run send may still be in flight", rows)
+                left.append(line)
+                continue
             k = str(line.get("kind") or "posts")
             if str(line.get("req") or "") in by_owner:
                 phase, why = "superseded", "settled by the owner (the dead-letter row was closed): nothing sent again"

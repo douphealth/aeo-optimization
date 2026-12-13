@@ -1167,10 +1167,13 @@ def publish(ctx: Ctx, site: Site, rec: dict, wp: WordPress, allowed: set[str]) -
     if not backup.exists():
         store.write_text(backup, post["raw"])
     wp.save(post["kind"], post["id"], pv["result"].raw)
-    rec["result"] = {"date": str(ctx.day), "status": "saved", "post_id": post["id"], "kind": post["kind"]}   # recorded before the re-check
+    receipt = getattr(wp, "last_write_receipt", None)
+    identity = {k: receipt[k] for k in ("request_id", "op_id") if isinstance(receipt, dict) and receipt.get(k)}
+    rec["result"] = {"date": str(ctx.day), "status": "saved", "post_id": post["id"], "kind": post["kind"], **identity}   # recorded before the re-check
     time.sleep(3)
     live, via = recheck(rec["url"])
     base = {"post_id": post["id"], "kind": post["kind"], "backup": str(backup.relative_to(store.path())).replace("\\", "/")}
+    base.update(identity)
     show, cut = _snippets(spec, pv["result"].applied)
     gone = [norm_text(h) for h in pv["result"].removed_headings if h] + cut
     # what recheck_saved looks for on a later day when this check could not confirm the edits (v13)
@@ -2004,7 +2007,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                     _log_fix(site, {"date": str(ctx.day), "url": rec["url"], "fix": "refresh",
                                     "result": res["status"],   # live, saved or unverified as found (impact measures all three)
                                     "verified": res["status"] == "live", "http_status": res.get("http_status"),
-                                    "detail": f"{rec['id']}: {len(with_evidence(rec)['ops'])} edits", "post_id": res.get("post_id")})
+                                    "detail": f"{rec['id']}: {len(with_evidence(rec)['ops'])} edits", "post_id": res.get("post_id"),
+                                    **{k: res[k] for k in ("request_id", "op_id") if res.get(k)}})
                 continue
             # an evidence-only follow-up has nothing to check until the owner writes the evidence
             content, _ = rendered(rec["url"], rec.get("post_id")) if with_evidence(rec)["ops"] else ("", "")

@@ -76,3 +76,40 @@ def test_repair_identity_never_guesses_same_day_journal_write():
     a = recovery._repair_identity({**f, "request_id": "r1", "op_id": "same"}, "example.com/target")
     b = recovery._repair_identity({**f, "request_id": "r2", "op_id": "same"}, "example.com/target")
     assert a["request_id"] != b["request_id"] and a["attribution"] == "exact_request"
+
+def test_same_run_pending_write_is_never_bypassed(monkeypatch, tmp_path):
+    from aeo import wp as wpmod
+    from test_v20_locks import FakeWP
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    fake = FakeWP(None)
+    client = wpmod.WordPress("gearuptofit.com", session=fake)
+    client.get("posts", 5)
+    journal.record("save", "gearuptofit.com", "sent", req="same-run", op_id="first", post_id=5, kind="posts")
+    with pytest.raises(wpmod.JournalPending):
+        client.save("posts", 5, "new content")
+    assert not fake.posts
+
+
+def test_recovery_tracks_verified_content_and_distinct_kinds_in_same_request(monkeypatch, tmp_path):
+    from aeo.config import Site, norm_url
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    site = Site(domain="example.com")
+    url = "https://example.com/page/"
+    k = norm_url(url)
+    store.write_json(store.data("recovery", "example.com.json"), {"domain": "example.com", "updated": "2026-12-13",
+                     "rows": [{"url": url, "cause": {"class": "crawled_not_indexed"}}]})
+    common = {"url": url, "date": "2026-12-11", "request_id": "shared", "op_id": "operation"}
+    store.write_json(store.data("fixes", "example.com.json"), [
+        {**common, "fix": "refresh", "result": "live"},
+        {**common, "fix": "answer_box", "result": "live"},
+        {**common, "fix": "content_tier_a", "result": "saved"},
+        {**common, "fix": "seo_title", "result": "unverified"},
+        {**common, "url": "https://other.example/page", "fix": "refresh", "result": "live"},
+    ])
+    out = recovery.track(site, date(2026, 12, 13))
+    assert out["tracked"] == 1
+    repairs = recovery.load(site.domain)["tracking"][k]["repairs"]
+    assert {r["kind"] for r in repairs} == {"refresh", "answer_box"}
+    assert all(r["request_id"] == "shared" for r in repairs)
+    recovery.track(site, date(2026, 12, 13))
+    assert len(recovery.load(site.domain)["tracking"][k]["repairs"]) == 2

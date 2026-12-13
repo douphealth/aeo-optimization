@@ -275,7 +275,7 @@ def run(ctx: Ctx, site: Site, write: bool = True, why_not: str = "--no-fix") -> 
         if f.get("result") in ("live", "saved", "unverified"):
             url = f.get("target") or f.get("url")
             new.append({"date": f["date"], "url": url, "type": f"fix:{f['fix']}", "from": "", "to": f.get("detail", "")[:160], "source": "fixer",
-                        **{k: f[k] for k in ("intervention_id", "workflow_run") if k in f}})
+                        **{k: f[k] for k in ("intervention_id", "workflow_run", "request_id", "op_id") if k in f}})
     new += other_changes(site)
     added = []
     for c in new:

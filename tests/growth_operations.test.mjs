@@ -166,15 +166,16 @@ test("a lost dispatch answer is settled by the run it started, and never sent ag
   const lost = await call("run", { command: "crawl", site: "a.com" });
   assert.equal(lost.operation.state, "unknown");
   const at = new Date().toISOString();
-  gh.runs = [{ id: 7, display_title: "AEO autopilot: crawl b.com", created_at: at, status: "queued" },
-    { id: 8, display_title: "AEO autopilot: crawl a.com", created_at: "2026-01-01T00:00:00Z", status: "completed", conclusion: "success" },
-    { id: 9, display_title: "AEO autopilot: crawl a.com", created_at: at, status: "completed", conclusion: "success" }];
+  assert.equal(gh.dispatches[0].operation_id, lost.operation.id);
+  gh.runs = [{ id: 7, display_title: "AEO autopilot: crawl b.com [op:" + lost.operation.id + "]", created_at: at, status: "queued" },
+    { id: 8, display_title: "AEO autopilot: crawl a.com", created_at: at, status: "completed", conclusion: "success" },
+    { id: 9, display_title: "AEO autopilot: crawl a.com [op:" + lost.operation.id + "]", created_at: at, status: "completed", conclusion: "success" }];
   const row = (await call("operations")).operations[0];
   assert.deepEqual([row.state, row.run_id], ["finished", 9]);
   assert.equal(gh.dispatches.length, 1);
   // two candidates: not a guess
-  await call("run", { command: "bing", site: "a.com" });
-  gh.runs = [10, 11].map((id) => ({ id, display_title: "AEO autopilot: bing a.com", created_at: at, status: "queued" }));
+  const ambiguous = await call("run", { command: "bing", site: "a.com" });
+  gh.runs = [10, 11].map((id) => ({ id, display_title: "AEO autopilot: bing a.com [op:" + ambiguous.operation.id + "]", created_at: at, status: "queued" }));
   assert.equal((await call("operations")).operations.find((x) => x.command === "bing").state, "unknown");
 });
 
@@ -212,5 +213,32 @@ test("a decision that was never saved fails and can be repeated; one that was sa
 
 test("the workflow titles a dispatched run the way the ledger looks for it", () => {
   const wf = readFileSync(".github/workflows/aeo-autopilot.yml", "utf8");
-  assert.match(wf, /format\('AEO autopilot: \{0\}\{1\}\{2\}', inputs\.command, inputs\.site && ' ' \|\| '', inputs\.site\)/);
+  assert.ok(wf.includes("format('AEO autopilot: {0}{1}{2}{3}', inputs.command"));
+  assert.ok(wf.includes("format(' [op:{0}]', inputs.operation_id)"));
+  assert.match(wf, /queue: max/);
+  assert.ok(wf.includes("github.ref == 'refs/heads/main'"));
+});
+
+test("an older active operation is reconciled even outside the last fifty rows", async () => {
+  gh.lost = true;
+  const lost = await call("run", {command:"crawl",site:"a.com"});
+  age(40);
+  const at = new Date().toISOString();
+  for (let i=0;i<55;i++) db.prepare("INSERT INTO operations (id,created,revision,command,site,target,decision,state,resource) VALUES (?,?,?,?,?,?,?,?,?)")
+    .run("completed-"+i,at,REV,"crawl","b.com","","","finished","c-"+i);
+  gh.runs = [{id:901,display_title:"AEO autopilot: crawl a.com [op:"+lost.operation.id+"]",created_at:at,status:"completed",conclusion:"success"}];
+  const row = (await call("operations")).operations.find(x=>x.id===lost.operation.id);
+  assert.equal(row.state,"finished");
+  assert.equal(row.run_id,901);
+});
+
+test("incomplete or ambiguous correlation never permits replay by age", async () => {
+  gh.lost = true;
+  const lost = await call("run",{command:"crawl",site:"a.com"});
+  age(45);
+  const at = new Date().toISOString();
+  gh.runs = [41,42].map(id=>({id,display_title:"AEO autopilot: crawl a.com [op:"+lost.operation.id+"]",created_at:at,status:"queued"}));
+  assert.equal((await call("operations")).operations[0].state,"unknown");
+  assert.match((await call("run",{command:"crawl",site:"a.com"})).error,/unknown/);
+  assert.equal(gh.dispatches.length,1);
 });
