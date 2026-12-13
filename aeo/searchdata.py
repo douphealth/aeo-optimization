@@ -210,9 +210,17 @@ def _gsc_query(sess, prop: str, body: dict) -> list[dict]:
 
 
 def gsc_property(sess, site: Site) -> str | None:
-    r = sess.get("https://www.googleapis.com/webmasters/v3/sites", timeout=60)
-    r.raise_for_status()
-    have = [e["siteUrl"] for e in r.json().get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]
+    """The site's Search Console property among those the account can read. v22 (C32.D): the list is read once per
+    session (kept on the session object), not once per site and step: a pull asked it three times per site."""
+    have = getattr(sess, "_aeo_properties", None)
+    if have is None:
+        r = sess.get("https://www.googleapis.com/webmasters/v3/sites", timeout=60)
+        r.raise_for_status()
+        have = [e["siteUrl"] for e in r.json().get("siteEntry", []) if e.get("permissionLevel") != "siteUnverifiedUser"]
+        try:
+            sess._aeo_properties = have
+        except AttributeError:      # a session that takes no attributes reads the list each time, as before
+            pass
     for c in (site.gsc_property, f"sc-domain:{site.domain}", f"https://{site.domain}/", f"https://www.{site.domain}/"):
         if c and c in have:
             return c
