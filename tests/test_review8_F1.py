@@ -60,9 +60,10 @@ def test_the_concurrency_group_is_the_run_jobs_and_a_gate_without_one_decides_fi
     gate, run = wf["jobs"]["gate"], wf["jobs"]["run"]
     assert "concurrency" not in gate and gate["permissions"] == {"actions": "read"}
     assert gate["outputs"]["go"] == "${{ steps.check.outputs.go }}"
-    assert run["needs"] == "gate" and run["concurrency"] == {"group": "aeo-engine", "cancel-in-progress": False}
-    assert "needs.gate.outputs.go != 'false'" in run["if"] and "!cancelled()" in run["if"]
-    assert not re.search(r"^\s*queue\s*:", WORKFLOW.read_text(encoding="utf-8"), re.M)   # no unverified `queue:` key
+    assert run["needs"] == "gate" and run["concurrency"] == {"group": "aeo-engine", "cancel-in-progress": False, "queue": "max"}
+    assert "needs.gate.outputs.go == 'true'" in run["if"] and "!cancelled()" in run["if"]
+    assert "github.ref == 'refs/heads/main'" in run["if"]
+    assert "inputs.wake" in run["if"]
     env = gate["steps"][0]["env"]
     assert env["GH_TOKEN"] == "${{ github.token }}" and env["EVENT"] == "${{ github.event_name }}"
     assert env["RUN_ID"] == "${{ github.run_id }}" and env["GH_REPO"] == "${{ github.repository }}"
@@ -86,7 +87,7 @@ def _gate_script() -> str:
                   {"databaseId": 10, "status": "in_progress", "event": "schedule"}], False, "true"),       # of two wake-ups, the older goes
     ("schedule", [{"databaseId": 10, "status": "in_progress", "event": "schedule"},
                   {"databaseId": 8, "status": "completed", "event": "workflow_dispatch"}], False, "true"),  # finished runs do not count
-    ("schedule", [], True, "true"),                                                                         # the API failed: as before
+    ("schedule", [], True, "false"),                                                                        # fail closed: defer to next wake-up
 ])
 def test_the_gate_lets_a_wake_up_go_only_when_no_other_run_is_active(tmp_path, event, runs, fail, go):
     out, listing, calls = tmp_path / "out", tmp_path / "runs.json", tmp_path / "calls"
