@@ -1,85 +1,36 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "suggestions": [
   {
-   "target": "https://frenchyfab.com/french-bulldog-potty-training/",
-   "title": "French Bulldog Potty Training: A Practical Schedule, Setup",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
+   "target": "https://frenchyfab.com/frenchie-homemade-dog-food-recipes/",
+   "title": "Homemade Dog Food for French Bulldogs: How to Do It Safely",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 2097.5,
    "anchors": [
-    "french bulldog potty training",
-    "french bulldog potty training tips",
-    "Bulldog Potty Training",
-    "Potty Training"
+    "Homemade Food for French Bulldogs",
+    "Homemade Dog Food for French Bulldogs",
+    "Homemade Food",
+    "Homemade Dog Food"
    ],
-   "context": {
-    "Bulldog Potty Training": [
-     "French"
-    ],
-    "Potty Training": [
-     "French",
-     "Bulldog"
-    ]
-   },
+   "context": {},
    "sources": [
     {
-     "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
-     "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
-     "relevance": 0.38,
-     "strength": 0.1,
-     "pagerank": 0.035,
-     "score": 0.396
+     "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+     "title": "Senior French Bulldog Nutrition: Step-by-Step Guide",
+     "relevance": 0.24,
+     "strength": 3.2,
+     "pagerank": 0.0349,
+     "score": 0.986
     }
    ]
   },
   {
-   "target": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
-   "title": "French Bulldog Rescue And Adoption",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Rescue And Adoption",
-    "Bulldog Rescue And Adoption",
-    "Rescue And Adoption"
-   ],
-   "context": {
-    "Bulldog Rescue And Adoption": [
-     "French"
-    ],
-    "Rescue And Adoption": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-colors-guide/",
-   "title": "French Bulldog Colors: Standard and Rare Coats Explained",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Coat Colors and Patterns",
-    "French Bulldog Colors",
-    "Bulldog Coat Colors and Patterns",
-    "Coat Colors and Patterns"
-   ],
-   "context": {
-    "Bulldog Coat Colors and Patterns": [
-     "French"
-    ],
-    "Coat Colors and Patterns": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
    "target": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
    "title": "French Bulldog Sleeping Habits: How Much They Sleep & Why",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1686.2,
    "anchors": [
     "frenchie sleeping",
     "sleeping french bulldog",
@@ -97,51 +48,272 @@
      "Bulldog"
     ]
    },
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+     "title": "French Bulldog Exercise: Safe Daily Needs & Tips",
+     "relevance": 0.1,
+     "strength": 0.8,
+     "pagerank": 0.0905,
+     "score": 0.188
+    }
+   ]
   },
   {
-   "target": "https://frenchyfab.com/stop-french-bulldog-barking/",
-   "title": "Stop French Bulldog Barking: Causes and Calm Training Steps",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
+   "target": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+   "title": "French Bulldog Heat Stroke: Overheating Signs & How to Cool",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1592.3,
    "anchors": [
-    "Stop French Bulldog Barking",
-    "French Bulldog Barking",
-    "Bulldog Barking"
+    "French Bulldog Overheating Guide",
+    "French Bulldog Heat Stroke",
+    "French Bulldog Overheating",
+    "Bulldog Overheating Guide",
+    "Bulldog Overheating",
+    "Overheating Guide"
    ],
    "context": {
-    "Bulldog Barking": [
+    "Bulldog Overheating Guide": [
      "French"
+    ],
+    "Bulldog Overheating": [
+     "French"
+    ],
+    "Overheating Guide": [
+     "French",
+     "Bulldog"
     ]
    },
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
+     "title": "How to Bond With Your French Bulldog Puppy Faster: The Guide",
+     "relevance": 0.08,
+     "strength": 0.1,
+     "pagerank": 0.0378,
+     "score": 0.089
+    }
+   ]
   },
   {
-   "target": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
-   "title": "Probiotics for French Bulldogs: Do They Help? What to Know",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
+   "target": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
+   "title": "French Bulldog Genetic Testing: DNA Tests, Health Screening, and Breeder Questions",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1473.1,
    "anchors": [
-    "Probiotics for French Bulldogs"
+    "frenche breed health testing",
+    "French Bulldog Genetic Testing",
+    "Bulldog Genetic Testing",
+    "Genetic Testing"
    ],
-   "context": {},
-   "sources": []
+   "context": {
+    "Bulldog Genetic Testing": [
+     "French"
+    ],
+    "Genetic Testing": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+     "title": "French Bulldog Overheating Guide: Heatstroke Signs, Walking Temperatures, and Emergency Cooling",
+     "relevance": 0.35,
+     "strength": 4.4,
+     "pagerank": 0.9865,
+     "score": 1.874
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+     "title": "French Bulldog Puppy Health: Essential Care Guide",
+     "relevance": 0.16,
+     "strength": 0.1,
+     "pagerank": 0.0836,
+     "score": 0.183
+    }
+   ]
   },
   {
-   "target": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
-   "title": "Can French Bulldogs Eat a Vegan Diet?",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
+   "target": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
+   "title": "French Bulldog Nail Trimming: Safe Step-by-Step Guide",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1385.8,
    "anchors": [
-    "Can French Bulldogs Eat a Vegan Diet?"
+    "French Bulldog Nail Trimming",
+    "Bulldog Nail Trimming",
+    "Nail Trimming"
+   ],
+   "context": {
+    "Bulldog Nail Trimming": [
+     "French"
+    ],
+    "Nail Trimming": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+     "title": "French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags",
+     "relevance": 0.15,
+     "strength": 19.7,
+     "pagerank": 0.1533,
+     "score": 3.172
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-tantrum-management/",
+     "title": "French Bulldog Tantrums and Screaming: Why It Happens and How to Calm It",
+     "relevance": 0.13,
+     "strength": 3.1,
+     "pagerank": 0.0285,
+     "score": 0.543
+    },
+    {
+     "url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+     "title": "Best French Bulldog Toys: Safe Chews, Enrichment, and What to Avoid",
+     "relevance": 0.08,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.083
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+   "title": "Hip Dysplasia in French Bulldogs: Signs, Treatment & Care",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1381.1,
+   "anchors": [
+    "Hip Dysplasia in French Bulldogs",
+    "Hip Dysplasia"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/",
+     "title": "French Bulldog Exercise Guide: Walks, Play, Heat Limits, and Breathing Signs",
+     "relevance": 0.13,
+     "strength": 0.1,
+     "pagerank": 0.0491,
+     "score": 0.143
+    },
+    {
+     "url": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
+     "title": "Fluffy French Bulldog Guide: Coat Genetics, Grooming, Health, and Buyer Questions",
+     "relevance": 0.11,
+     "strength": 7.8,
+     "pagerank": 0.0323,
+     "score": 0.995
+    },
+    {
+     "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+     "title": "French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help",
+     "relevance": 0.09,
+     "strength": 0.1,
+     "pagerank": 0.0376,
+     "score": 0.097
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
+   "title": "French Bulldog Ear Infections: Signs, Cleaning & Vet Care",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1255.0,
+   "anchors": [
+    "French Bulldog Ear Infection Guide",
+    "French Bulldog Ear Infections",
+    "French Bulldog Ear Infection",
+    "Bulldog Ear Infection Guide",
+    "Bulldog Ear Infection",
+    "Ear Infection Guide",
+    "Ear Infection",
+    "Bulldog Ear Infections",
+    "Ear Infections"
+   ],
+   "context": {
+    "Bulldog Ear Infection Guide": [
+     "French"
+    ],
+    "Bulldog Ear Infection": [
+     "French"
+    ],
+    "Ear Infection Guide": [
+     "French",
+     "Bulldog"
+    ],
+    "Ear Infection": [
+     "French",
+     "Bulldog"
+    ],
+    "Bulldog Ear Infections": [
+     "French"
+    ],
+    "Ear Infections": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/",
+     "title": "French Bulldog Vitamins: Nutrition Basics, Deficiencies, and Supplement Caution",
+     "relevance": 0.08,
+     "strength": 0.0,
+     "pagerank": 0.0306,
+     "score": 0.084
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-weight-guide/",
+   "title": "French Bulldog Weight: Healthy Range and Body Condition",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "french bulldog body weight"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
+     "title": "French Bulldog Nutrition Guide: Food, Portions, Allergies, Weight, and Feeding Routine",
+     "relevance": 0.23,
+     "strength": 4.6,
+     "pagerank": 0.988,
+     "score": 1.285
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-feeding-guide/",
+     "title": "French Bulldog Feeding Guide: What to Feed, How Much and How Often",
+     "relevance": 0.22,
+     "strength": 0.4,
+     "pagerank": 0.1954,
+     "score": 0.307
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-health-101-guide/",
+     "title": "French Bulldog Health Problems: The Practical Owner’s Guide to Spotting Issues Early, Preventing Crises, and Partnering With the Right Vet",
+     "relevance": 0.21,
+     "strength": 2.4,
+     "pagerank": 0.2651,
+     "score": 0.723
+    }
+   ]
   },
   {
    "target": "https://frenchyfab.com/french-bulldog-boundary-training/",
    "title": "French Bulldog Boundary Training: Limits, Doorways",
    "reason": "not indexed (discovered)",
+   "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
     "French Bulldog Boundary Training",
@@ -157,446 +329,45 @@
      "Bulldog"
     ]
    },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
-   "title": "French Bulldog Vet Checkups: Routine Care, Screening",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Vet Checkups",
-    "Bulldog Vet Checkups",
-    "Vet Checkups"
-   ],
-   "context": {
-    "Bulldog Vet Checkups": [
-     "French"
-    ],
-    "Vet Checkups": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/stopping-french-bulldog-destruction/",
-   "title": "French Bulldog Destructive Behavior: Causes and Fixes",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Destructive Behavior",
-    "Bulldog Destructive Behavior",
-    "Destructive Behavior"
-   ],
-   "context": {
-    "Bulldog Destructive Behavior": [
-     "French"
-    ],
-    "Destructive Behavior": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-hydration-tips/",
-   "title": "How Much Water Should a French Bulldog Drink? Hydration Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "can french bulldogs have water",
-    "French Bulldog Hydration Tips",
-    "French Bulldog Hydration",
-    "Bulldog Hydration Tips",
-    "Bulldog Hydration",
-    "Hydration Tips",
-    "Hydration Guide"
-   ],
-   "context": {
-    "Bulldog Hydration Tips": [
-     "French"
-    ],
-    "Bulldog Hydration": [
-     "French"
-    ],
-    "Hydration Tips": [
-     "French",
-     "Bulldog"
-    ],
-    "Hydration Guide": [
-     "Water",
-     "French",
-     "Bulldog",
-     "Drink?"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
-   "title": "Senior French Bulldog Nutrition: Step-by-Step Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Senior French Bulldog Nutrition"
-   ],
-   "context": {},
    "sources": [
     {
-     "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
-     "title": "Senior French Bulldog Care: Health, Diet, and Happiness Tips",
-     "relevance": 0.4,
-     "strength": 3.2,
-     "pagerank": 0.0786,
-     "score": 1.7
+     "url": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+     "title": "How to Stop French Bulldog Digging: Triggers, Enrichment, and Training",
+     "relevance": 0.16,
+     "strength": 0.1,
+     "pagerank": 0.0632,
+     "score": 0.175
     }
    ]
-  },
-  {
-   "target": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
-   "title": "Managing French Bulldog Hyperactivity",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Managing French Bulldog Hyperactivity"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
-   "title": "French Bulldog Arthritis Symptoms: Signs, Comfort, Mobility",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Arthritis Symptoms",
-    "Bulldog Arthritis Symptoms",
-    "Arthritis Symptoms"
-   ],
-   "context": {
-    "Bulldog Arthritis Symptoms": [
-     "French"
-    ],
-    "Arthritis Symptoms": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
-   "title": "French Bulldog Alone Time: Safe Duration & Tips",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Alone Time",
-    "Bulldog Alone Time",
-    "Alone Time"
-   ],
-   "context": {
-    "Bulldog Alone Time": [
-     "French"
-    ],
-    "Alone Time": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-separation-anxiety/",
-   "title": "French Bulldog Separation Anxiety: Signs, Training Plan",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Separation Anxiety",
-    "Bulldog Separation Anxiety",
-    "Separation Anxiety"
-   ],
-   "context": {
-    "Bulldog Separation Anxiety": [
-     "French"
-    ],
-    "Separation Anxiety": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
-   "title": "High-Protein Diets for French Bulldogs: When They Help",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "High-Protein Diets for French Bulldogs",
-    "High-Protein Diets"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
-   "title": "Are French Bulldogs Protective? Temperament, Guarding",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Are French Bulldogs Protective? Temperament, Guarding"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
-   "title": "French Bulldog Joint Health: Mobility Signs, Weight",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Joint Health",
-    "Bulldog Joint Health",
-    "Joint Health"
-   ],
-   "context": {
-    "Bulldog Joint Health": [
-     "French"
-    ],
-    "Joint Health": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-apartment-living/",
-   "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldogs in Apartments",
-    "French Bulldog Apartment Living Guide",
-    "Bulldogs in Apartments",
-    "French Bulldog Apartment Living",
-    "Bulldog Apartment Living Guide",
-    "Bulldog Apartment Living",
-    "Apartment Living Guide",
-    "Apartment Living"
-   ],
-   "context": {
-    "Bulldogs in Apartments": [
-     "French"
-    ],
-    "Bulldog Apartment Living Guide": [
-     "French"
-    ],
-    "Bulldog Apartment Living": [
-     "French"
-    ],
-    "Apartment Living Guide": [
-     "French",
-     "Bulldog"
-    ],
-    "Apartment Living": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
-   "title": "Why French Bulldogs Fart So Much: Food, Fast Eating",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Why French Bulldogs Fart So Much",
-    "French Bulldogs Fart So",
-    "Bulldogs Fart So",
-    "Fart So"
-   ],
-   "context": {
-    "Bulldogs Fart So": [
-     "French"
-    ],
-    "Fart So": [
-     "French",
-     "Bulldogs"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
-   "title": "French Bulldog Games: Fun, Safe Games to Play at Home",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Games to Play With Your French Bulldog",
-    "Games to Play"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
-   "title": "French Bulldog in Snow: Winter Care, Coats and Paw Safety",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "french bulldog cold weather",
-    "French Bulldog Winter Care",
-    "French Bulldog in Snow",
-    "French Bulldog Winter",
-    "Bulldog Winter Care",
-    "Bulldog Winter",
-    "Winter Care"
-   ],
-   "context": {
-    "Bulldog Winter Care": [
-     "French"
-    ],
-    "Bulldog Winter": [
-     "French"
-    ],
-    "Winter Care": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
-   "title": "French Bulldog Supplements Guide: Joints, Skin, Gut and Calm",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "best supplements for french bulldog skin"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
-   "title": "French Bulldog Socialization Training: A Practical Plan",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Social Interaction Training",
-    "French Bulldog Socialization Training",
-    "Bulldog Social Interaction Training",
-    "Social Interaction Training"
-   ],
-   "context": {
-    "Bulldog Social Interaction Training": [
-     "French"
-    ],
-    "Social Interaction Training": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
-   "title": "Agility Training for French Bulldogs: Safe Practice",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Agility Training for French Bulldogs",
-    "Agility Training"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
-   "title": "French Bulldog Skin Allergies: Relief Tips",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Skin Allergies",
-    "Bulldog Skin Allergies",
-    "Skin Allergies"
-   ],
-   "context": {
-    "Bulldog Skin Allergies": [
-     "French"
-    ],
-    "Skin Allergies": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
   },
   {
    "target": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
    "title": "Raw Food Diet for French Bulldogs: Risks, Safer Choices",
    "reason": "not indexed (discovered)",
+   "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
+    "raw food diet for frenchies",
     "Raw Food Diet for French Bulldogs",
     "Raw Food Diet"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
-   "title": "French Bulldog Tail Pocket: How to Clean It & Infection Signs",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "what is a tail pocket on a frenchie",
-    "french bulldog tail pocket",
-    "french bulldog tail pocket infection",
-    "Bulldog Tail Pocket",
-    "Tail Pocket"
-   ],
-   "context": {
-    "Bulldog Tail Pocket": [
-     "French"
-    ],
-    "Tail Pocket": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
-   "title": "French Bulldog Vaccination Schedule: Puppy Shots & Boosters",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "French Bulldog Vaccination Schedule",
-    "Bulldog Vaccination Schedule",
-    "Vaccination Schedule"
-   ],
-   "context": {
-    "Bulldog Vaccination Schedule": [
-     "French"
-    ],
-    "Vaccination Schedule": [
-     "French",
-     "Bulldog"
-    ]
-   },
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+     "title": "Healthy Treats for French Bulldogs: Calories and Safe Picks",
+     "relevance": 0.22,
+     "strength": 0.1,
+     "pagerank": 0.054,
+     "score": 0.241
+    }
+   ]
   },
   {
    "target": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
    "title": "French Bulldog Resource Guarding: Signs, Safety, Training",
    "reason": "not indexed (discovered)",
+   "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
     "French Bulldog Resource Guarding",
@@ -612,32 +383,587 @@
      "Bulldog"
     ]
    },
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+     "title": "French Bulldog Territorial Behavior: Triggers, Management, Training, and Safety",
+     "relevance": 0.14,
+     "strength": 0.0,
+     "pagerank": 0.031,
+     "score": 0.149
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+     "title": "French Bulldog Behavior Problems: Causes, Fixes, Vet Red Flags, and Training Plan",
+     "relevance": 0.13,
+     "strength": 19.3,
+     "pagerank": 0.1287,
+     "score": 2.575
+    }
+   ]
   },
   {
-   "target": "https://frenchyfab.com/territorial-french-bulldog-fix/",
-   "title": "French Bulldog Territorial Behavior: Triggers, Management",
+   "target": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
+   "title": "French Bulldog Chewing: Why They Chew and How to Stop It",
    "reason": "not indexed (discovered)",
+   "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "French Bulldog Territorial Behavior",
-    "Bulldog Territorial Behavior",
-    "Territorial Behavior"
+    "French Bulldogs Chew Everything",
+    "Bulldogs Chew Everything",
+    "Chew Everything"
    ],
    "context": {
-    "Bulldog Territorial Behavior": [
+    "Bulldogs Chew Everything": [
      "French"
     ],
-    "Territorial Behavior": [
+    "Chew Everything": [
+     "French",
+     "Bulldogs"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+     "title": "Best French Bulldog Toys: Safe Chews, Enrichment, and What to Avoid",
+     "relevance": 0.15,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.153
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+   "title": "Positive Reinforcement for French Bulldogs: Rewards, Timing",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Positive Reinforcement for French Bulldogs",
+    "Positive Reinforcement"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/crate-training-french-bulldog-guide/",
+     "title": "French Bulldog Crate Training Guide: Safe Setup, First Nights, and Calm Progress",
+     "relevance": 0.19,
+     "strength": 5.4,
+     "pagerank": 0.212,
+     "score": 1.195
+    },
+    {
+     "url": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
+     "title": "Fluffy French Bulldog Guide: Coat Genetics, Grooming, Health, and Buyer Questions",
+     "relevance": 0.17,
+     "strength": 7.8,
+     "pagerank": 0.0323,
+     "score": 1.467
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-care-plan/",
+     "title": "French Bulldog Care Plan: Feeding, Health, Training & Daily Routine",
+     "relevance": 0.1,
+     "strength": 3.5,
+     "pagerank": 0.9832,
+     "score": 0.434
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-hiking/",
+   "title": "French Bulldog Hiking: Heat Safety, Trail Distance, Gear",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Hiking",
+    "Bulldog Hiking"
+   ],
+   "context": {
+    "Bulldog Hiking": [
+     "French"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+     "title": "French Bulldog Exercise: Safe Daily Needs & Tips",
+     "relevance": 0.19,
+     "strength": 0.8,
+     "pagerank": 0.0905,
+     "score": 0.345
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "title": "French Bulldog Skin Allergies: Relief Tips",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Skin Allergies",
+    "Bulldog Skin Allergies",
+    "Skin Allergies"
+   ],
+   "context": {
+    "Bulldog Skin Allergies": [
+     "French"
+    ],
+    "Skin Allergies": [
      "French",
      "Bulldog"
     ]
    },
-   "sources": []
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/",
+     "title": "French Bulldog Body Language: Signals, Stress Signs, and Communication Basics",
+     "relevance": 0.07,
+     "strength": 3.4,
+     "pagerank": 0.0616,
+     "score": 0.32
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-stress-signs-fixes/",
+   "title": "Low-Calorie Treats for French Bulldogs: Safe Rewards",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Top Low-Calorie Treats for French Bulldogs",
+    "Low-Calorie Treats for French Bulldogs",
+    "Low-Calorie Treats"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+     "title": "Homemade Dog Treat Recipes for French Bulldogs: Safe and Simple",
+     "relevance": 0.17,
+     "strength": 12.8,
+     "pagerank": 0.0308,
+     "score": 2.379
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
+   "title": "Noise Fear in French Bulldogs: What Helps, What to Avoid",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Noise Fear in French Bulldogs",
+    "Noise Fear"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+     "title": "French Bulldog Supplements: What the Evidence Supports and What to Skip",
+     "relevance": 0.08,
+     "strength": 3.2,
+     "pagerank": 0.0308,
+     "score": 0.339
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-training-tips/",
+   "title": "French Bulldog Training Tips That Actually Work",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Training Tips That Actually Work",
+    "Training Tips That Actually Work",
+    "Tips That Actually Work",
+    "Actually Work"
+   ],
+   "context": {
+    "Training Tips That Actually Work": [
+     "French",
+     "Bulldog"
+    ],
+    "Tips That Actually Work": [
+     "French",
+     "Bulldog",
+     "Training"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-care-guide/",
+     "title": "French Bulldog Care Guide: Daily Health, Feeding, Grooming, Training, Safety, and Comfort",
+     "relevance": 0.14,
+     "strength": 11.4,
+     "pagerank": 0.1369,
+     "score": 1.774
+    },
+    {
+     "url": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+     "title": "How to Stop French Bulldog Digging: Triggers, Enrichment, and Training",
+     "relevance": 0.13,
+     "strength": 0.1,
+     "pagerank": 0.0632,
+     "score": 0.143
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
+     "title": "Best Mental Stimulation Toys for French Bulldogs: Puzzle, Snuffle, Chew, and Calm Picks",
+     "relevance": 0.08,
+     "strength": 5.1,
+     "pagerank": 0.0526,
+     "score": 0.5
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-digestive-problems/",
+   "title": "French Bulldog Digestive Problems: Diarrhea, Vomiting",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Digestive Problems",
+    "Bulldog Digestive Problems",
+    "Digestive Problems"
+   ],
+   "context": {
+    "Bulldog Digestive Problems": [
+     "French"
+    ],
+    "Digestive Problems": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+     "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach: Triage, Choices, and Transition Plan",
+     "relevance": 0.38,
+     "strength": 2.2,
+     "pagerank": 0.0843,
+     "score": 1.233
+    },
+    {
+     "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+     "title": "Why French Bulldogs Fart So Much: Food, Fast Eating, Allergies, and Red Flags",
+     "relevance": 0.3,
+     "strength": 0.1,
+     "pagerank": 0.0367,
+     "score": 0.32
+    },
+    {
+     "url": "https://frenchyfab.com/french-bulldog-potty-training/",
+     "title": "French Bulldog Potty Training: A Practical Schedule, Setup, and Troubleshooting Guide",
+     "relevance": 0.24,
+     "strength": 3.3,
+     "pagerank": 0.1549,
+     "score": 1.017
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/leash-training-french-bulldogs/",
+   "title": "How to Leash Train a French Bulldog",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "how to leash train a frenchie",
+    "How to Leash Train a French Bulldog",
+    "Leash Train a French Bulldog",
+    "Leash Train"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-off-leash-training/",
+     "title": "French Bulldog Off-Leash Training: Recall, Safety, and Realistic Limits",
+     "relevance": 0.11,
+     "strength": 0.0,
+     "pagerank": 0.0285,
+     "score": 0.118
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
+   "title": "How to Stop French Bulldog Biting and Puppy Mouthing",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "related",
+   "est_clicks": 1871.0,
+   "anchors": [
+    "can a french bulldog really bite",
+    "do french bulldogs bites",
+    "french bull biting",
+    "How to Stop French Bulldog Biting",
+    "French Bulldog Biting",
+    "Bulldog Biting",
+    "Bulldog Biting and Puppy Mouthing",
+    "Biting and Puppy Mouthing"
+   ],
+   "context": {
+    "Bulldog Biting": [
+     "French"
+    ],
+    "Bulldog Biting and Puppy Mouthing": [
+     "French"
+    ],
+    "Biting and Puppy Mouthing": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+     "title": "French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice",
+     "relevance": 0.32,
+     "strength": 0.1,
+     "pagerank": 0.0414,
+     "score": 0.336
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+   "title": "Homemade French Bulldog Treats: 4 Safe, Simple Recipes",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "related",
+   "est_clicks": 1358.0,
+   "anchors": [
+    "dog treat recipes that are safe for frenchies",
+    "Homemade Dog Treat Recipes for French Bulldogs",
+    "Homemade French Bulldog Treats",
+    "Homemade Dog Treat Recipes"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+     "title": "Healthy Treats for French Bulldogs: Calories and Safe Picks",
+     "relevance": 0.3,
+     "strength": 0.1,
+     "pagerank": 0.054,
+     "score": 0.327
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+   "title": "2026 French Bulldog Training: 7 Fun Games & Tips",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Puppy Training Games",
+    "Bulldog Puppy Training Games",
+    "Puppy Training Games"
+   ],
+   "context": {
+    "Bulldog Puppy Training Games": [
+     "French"
+    ],
+    "Puppy Training Games": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+     "title": "French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help",
+     "relevance": 0.3,
+     "strength": 0.1,
+     "pagerank": 0.0376,
+     "score": 0.319
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+   "title": "French Bulldog Licking Paws at Night: Allergy, Yeast, Pain",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Licking Paws at Night",
+    "Bulldog Licking Paws at Night",
+    "Licking Paws at Night"
+   ],
+   "context": {
+    "Bulldog Licking Paws at Night": [
+     "French"
+    ],
+    "Licking Paws at Night": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+     "title": "French Bulldog Skin Allergies: Relief Tips",
+     "relevance": 0.31,
+     "strength": 1.4,
+     "pagerank": 0.9653,
+     "score": 0.771
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+   "title": "Best Brushes for French Bulldogs: Shiny Coats",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Best Brushes for French Bulldogs",
+    "Brushes for French Bulldogs"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+     "title": "French Bulldog Social Interaction Training - Confident Happy Frenchies",
+     "relevance": 0.31,
+     "strength": 0.1,
+     "pagerank": 0.0556,
+     "score": 0.358
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "title": "French Bulldog Alone Time: Safe Duration & Tips",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Alone Time",
+    "Bulldog Alone Time",
+    "Alone Time"
+   ],
+   "context": {
+    "Bulldog Alone Time": [
+     "French"
+    ],
+    "Alone Time": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
+     "title": "How to Stop French Bulldog Biting: Puppy Mouthing, Triggers, and Training Tips",
+     "relevance": 0.31,
+     "strength": 4.6,
+     "pagerank": 0.1536,
+     "score": 1.737
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
+   "title": "French Bulldog Stubbornness: Motivation, Short Sessions",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Stubbornness",
+    "Bulldog Stubbornness"
+   ],
+   "context": {
+    "Bulldog Stubbornness": [
+     "French"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+     "title": "French Bulldog Behavior Problems: Triggers, Training Plans, and When to Get Help",
+     "relevance": 0.33,
+     "strength": 3.2,
+     "pagerank": 0.0459,
+     "score": 1.378
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+   "title": "French Bulldog Puppy Health: Essential Care Guide [2025]",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "French Bulldog Puppy Health",
+    "Bulldog Puppy Health",
+    "Puppy Health"
+   ],
+   "context": {
+    "Bulldog Puppy Health": [
+     "French"
+    ],
+    "Puppy Health": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
+     "title": "French Bulldog Health: Daily Care Tips for a Healthy Frenchie",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.0304,
+     "score": 0.349
+    }
+   ]
+  },
+  {
+   "target": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+   "title": "French Bulldog Puppy Nutrition: Feeding Schedule, Portions",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "french bulldog puppy feeding guide",
+    "French Bulldog Puppy Nutrition",
+    "Bulldog Puppy Nutrition",
+    "Puppy Nutrition"
+   ],
+   "context": {
+    "Bulldog Puppy Nutrition": [
+     "French"
+    ],
+    "Puppy Nutrition": [
+     "French",
+     "Bulldog"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+     "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach: Triage, Choices, and Transition Plan",
+     "relevance": 0.4,
+     "strength": 2.2,
+     "pagerank": 0.0843,
+     "score": 1.297
+    }
+   ]
   }
  ],
- "targets": 121,
- "orphans": 14,
+ "targets": 120,
+ "orphans": 13,
  "suppressed": false,
  "stopped": 0,
  "noindex_links": [
@@ -708,6 +1034,12 @@
    "inlinks": 149
   }
  ],
+ "corpus": 156,
+ "checked": 90,
+ "no_anchor": 61,
+ "anchor": 20,
+ "related": 9,
+ "cap": 150,
  "low_share": true,
  "expanded": 0
 }

@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:micegoneguide.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 1,
   "clicks_prior": 0,
-  "impressions": 1799,
-  "impressions_prior": 321,
-  "position": 41.77,
-  "position_prior": 70.13,
+  "impressions": 2259,
+  "impressions_prior": 341,
+  "position": 42.94,
+  "position_prior": 63.84,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,12 +25,63 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 0
+  "unrated": 1
  },
  "low_volume": true,
- "items": [],
+ "items": [
+  {
+   "type": "rising_query",
+   "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
+   "query": "mice in attic",
+   "priority": "unrated",
+   "est_clicks": 1.0,
+   "basis": "est.",
+   "evidence": "Impr +3575%, pos ↑10.0",
+   "action": "Build on momentum for \"mice in attic\": strengthen the ranking page or create a dedicated page.",
+   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+  }
+ ],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "allergic reaction to mice",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 10.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "allergic reaction to mouse droppings",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 64.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "allergic to mice",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 91.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "allergic to mouse poop",
    "clicks": 0,
@@ -45,52 +96,13 @@
    "note": ""
   },
   {
-   "query": "are house mice dangerous to humans",
-   "clicks": 0,
-   "devices": {
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 8.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "are mice dangerous",
+   "query": "allergy to mouse droppings",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 61.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "are mice harmful to humans",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 74.4
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "are mouse traps humane",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 79.33
+     "position": 68.0
     }
    },
    "countries": [],
@@ -98,5 +110,5 @@
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

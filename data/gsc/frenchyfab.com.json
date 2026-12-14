@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:frenchyfab.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 0,
   "clicks_prior": 0,
-  "impressions": 65,
-  "impressions_prior": 86,
-  "position": 15.06,
-  "position_prior": 4.73,
+  "impressions": 40,
+  "impressions_prior": 117,
+  "position": 32.2,
+  "position_prior": 4.02,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -31,6 +31,19 @@
  "items": [],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "best dog food for french bulldog puppy with sensitive stomach",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 61.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "best french bulldog harness",
    "clicks": 0,
@@ -82,21 +95,8 @@
    },
    "countries": [],
    "note": ""
-  },
-  {
-   "query": "dog food for french bulldog",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 29.0
-    }
-   },
-   "countries": [],
-   "note": ""
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

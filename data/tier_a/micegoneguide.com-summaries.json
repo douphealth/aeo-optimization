@@ -33,5 +33,10 @@
   "date": "2026-12-10",
   "url": "https://micegoneguide.com/mouse-elimination-plan/",
   "problem": "the page already opens with an answer"
+ },
+ "micegoneguide.com/best-mouse-traps-for-homes": {
+  "date": "2026-12-14",
+  "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
+  "problem": "the page's H1 sits inside a layout block: no safe place for a summary"
  }
 }

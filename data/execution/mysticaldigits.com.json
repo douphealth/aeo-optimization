@@ -38,5 +38,31 @@
   "summary": "re-fetched 2026-12-10: all 1 page(s) show the claimed state (validate.refetch)",
   "prepared": "data/research/mysticaldigits.com/validate-225.json",
   "closed": true
+ },
+ "334": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-14",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 2 of 2 page(s)",
+  "prepared": "data/prepared/mysticaldigits.com/article-schema-334.json",
+  "closed": false,
+  "covered": 2,
+  "of": 2,
+  "prepared_items": 2,
+  "batch_seconds": 0.388578,
+  "batch_rows": 1
+ },
+ "335": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-14",
+  "status": "partial",
+  "summary": "og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/mysticaldigits.com/og-image-335.json",
+  "closed": false,
+  "covered": 1,
+  "of": 1,
+  "prepared_items": 0,
+  "batch_seconds": 1.389209,
+  "batch_rows": 1
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "changes": [
   {
    "date": "2026-11-28",
@@ -8,7 +8,15 @@
    "from": "",
    "to": "#8 answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /popular-outdoor-cooling",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-05"
+   "status": "measuring: first full window after the change ends about 2027-01-05",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-05",
+    "crawled_since": false,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-28",
@@ -17,7 +25,15 @@
    "from": "",
    "to": "#9 answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-c",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-05"
+   "status": "measuring: first full window after the change ends about 2027-01-05",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -26,7 +42,15 @@
    "from": "",
    "to": "#201 replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to \"Ultimate Guide to Outdoor Cooling",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -35,7 +59,15 @@
    "from": "",
    "to": "#202 replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to \"evaporative cooling\"",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -57,5 +89,696 @@
    "lifts": [],
    "early": 0
   }
+ },
+ "works": {
+  "internal_links": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "internal_redirect": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "internal_404": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "meta_trim": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "affiliate_rel": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)",
+   "note": "Google asks for rel=\"sponsored\" on affiliate links: required hygiene, reported, never switched off"
+  },
+  "faq_schema": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "duplicate_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "prune_noindex": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says nothing about the site; counted, not judged"
+  },
+  "content_tier_a": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "consolidate": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "refresh": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "demand_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "an engine draft is not live; the owner publishes it by hand as a new page or section, with no before period to compare; counted, not judged"
+  }
+ },
+ "works_history": {
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_links": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "content_tier_a": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ]
  }
 }

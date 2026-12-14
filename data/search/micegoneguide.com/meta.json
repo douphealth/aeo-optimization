@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:micegoneguide.com",
-  "start": "2026-11-13",
-  "end": "2026-12-10",
-  "prior_start": "2026-10-16",
-  "prior_end": "2026-11-12",
+  "start": "2026-11-14",
+  "end": "2026-12-11",
+  "prior_start": "2026-10-17",
+  "prior_end": "2026-11-13",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "546636374"
   ],
   "streams": "primary",
-  "start": "2026-11-08",
-  "end": "2026-12-12",
+  "start": "2026-11-09",
+  "end": "2026-12-13",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,18 +26,18 @@
  "bing": {
   "source": "api",
   "site_url": "https://micegoneguide.com/",
-  "pulled": "2026-12-13",
+  "pulled": "2026-12-14",
   "weeks": 4,
   "start": "2026-11-13",
   "end": "2026-12-10",
   "pages_all_start": "2025-08-22",
-  "pages_all_end": "2026-12-03",
-  "pages_all_weeks": 67,
-  "daily_end": "2026-12-11",
-  "crawl_end": "2026-12-12",
+  "pages_all_end": "2026-12-10",
+  "pages_all_weeks": 68,
+  "daily_end": "2026-12-12",
+  "crawl_end": "2026-12-13",
   "crawl_ok": true,
   "site_clicks_in_window": 154,
-  "page_clicks_in_window": 125,
+  "page_clicks_in_window": 143,
   "page_queries_pulled": "2026-12-12",
   "page_queries_complete": true,
   "links_day": "2026-12-09",
@@ -47,22 +47,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-13"
+  "pulled": "2026-12-14"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-13",
-  "crawl_end": "2026-12-12"
+  "pulled": "2026-12-14",
+  "crawl_end": "2026-12-13"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:micegoneguide.com",
-  "start": "2026-08-13",
-  "end": "2026-12-10",
-  "pulled": "2026-12-13",
-  "settled_through": "2026-12-08",
+  "start": "2026-08-14",
+  "end": "2026-12-11",
+  "pulled": "2026-12-14",
+  "settled_through": "2026-12-09",
   "days_fetched": 3,
-  "rows": 1358
+  "rows": 1355
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "546636374",
-  "start": "2026-11-15",
-  "end": "2026-12-12",
-  "pulled": "2026-12-13",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "pulled": "2026-12-14",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "546636374",
-  "start": "2026-11-13",
-  "end": "2026-12-10",
-  "pulled": "2026-12-13",
+  "start": "2026-11-14",
+  "end": "2026-12-11",
+  "pulled": "2026-12-14",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "546636374": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-13",
+   "checked": "2026-12-14",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-12"
+    "end": "2026-12-13"
    },
    "fetched": {
-    "start": "2026-12-09",
-    "end": "2026-12-12"
+    "start": "2026-12-10",
+    "end": "2026-12-13"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "546636374"
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
  },
  "index": {
   "source": "api",

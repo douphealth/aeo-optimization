@@ -1,5 +1,5 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,21 +9,15 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-11-30",
-    "modified": 255,
-    "share": 2.198,
-    "engine": 10
-   },
-   {
     "date": "2026-12-01",
     "modified": 6,
-    "share": 0.052,
+    "share": 0.055,
     "engine": 0
    },
    {
     "date": "2026-12-02",
     "modified": 8,
-    "share": 0.069,
+    "share": 0.073,
     "engine": 0
    },
    {
@@ -35,7 +29,7 @@
    {
     "date": "2026-12-04",
     "modified": 2,
-    "share": 0.017,
+    "share": 0.018,
     "engine": 0
    },
    {
@@ -47,37 +41,43 @@
    {
     "date": "2026-12-08",
     "modified": 2,
-    "share": 0.017,
+    "share": 0.018,
     "engine": 0
    },
    {
     "date": "2026-12-09",
     "modified": 133,
-    "share": 1.147,
+    "share": 1.209,
     "engine": 0
    },
    {
     "date": "2026-12-10",
     "modified": 54,
-    "share": 0.466,
+    "share": 0.491,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 55,
-    "share": 0.474,
+    "share": 0.5,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-13",
+    "modified": 1,
+    "share": 0.009,
     "engine": 0
    }
   ],
-  "max_share": 2.198,
+  "max_share": 1.209,
   "alert": true,
-  "posts": 116,
+  "posts": 110,
   "bulk": {
    "date": "2026-12-11",
    "owner_modified": 55,
    "engine": 0,
-   "posts": 116,
-   "visible": 55,
+   "posts": 110,
+   "visible": 54,
    "clicks_28d": 0,
    "urls": [
     "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
@@ -148,9 +148,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "year": 2026,
-  "audited": 134,
+  "audited": 128,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 560,
   "wordpress_complete": true,

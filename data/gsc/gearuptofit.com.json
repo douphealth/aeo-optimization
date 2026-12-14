@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "https://gearuptofit.com/",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 1,
-  "clicks_prior": 1,
-  "impressions": 33,
-  "impressions_prior": 34,
-  "position": 16.73,
-  "position_prior": 1.97,
+  "clicks": 3,
+  "clicks_prior": 2,
+  "impressions": 29,
+  "impressions_prior": 42,
+  "position": 14.86,
+  "position_prior": 5.07,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -71,18 +71,26 @@
    "note": ""
   },
   {
-   "query": "site:gearuptofit.com",
+   "query": "gear up",
    "clicks": 0,
    "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 1.0
-    },
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 1.0
+     "position": 11.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "indpire",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 6.0
     }
    },
    "countries": [],
@@ -90,5 +98,5 @@
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

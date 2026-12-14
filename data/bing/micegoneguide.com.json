@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "sitemap_urls": 46,
  "source": "api",
- "pulled": "2026-12-07",
- "crawl_end": "2026-12-06",
- "in_index": 1017,
- "in_index_28d_ago": 1035,
- "crawled_7d": 595,
+ "pulled": "2026-12-14",
+ "crawl_end": "2026-12-13",
+ "in_index": 1004,
+ "in_index_28d_ago": 1028,
+ "crawled_7d": 685,
  "code_5xx": 0,
- "code_4xx": 0,
+ "code_4xx": 2,
  "blocked_by_robots": 3,
  "code_5xx_7d_ago": 0,
  "code_5xx_28d_ago": 0,
- "crawled_per_day": 85,
+ "crawled_per_day": 98,
  "in_index_trend": [
-  {
-   "date": "2026-09-13",
-   "in_index": 1077
-  },
   {
    "date": "2026-09-20",
    "in_index": 1073
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-06",
    "in_index": 1017
+  },
+  {
+   "date": "2026-12-13",
+   "in_index": 1004
   }
  ],
  "redirect_patterns": [],
@@ -77,24 +77,24 @@
   {
    "url": "https://micegoneguide.com/rodent-proofing-for-new-constructions/",
    "clicks": 2.0,
-   "impressions": 6.0
+   "impressions": 4.0
   }
  ],
  "traffic": {
-  "end": "2026-12-05",
-  "clicks": 193,
-  "clicks_prior": 331,
-  "impressions": 19656,
-  "impressions_prior": 19987
+  "end": "2026-12-12",
+  "clicks": 143,
+  "clicks_prior": 323,
+  "impressions": 18249,
+  "impressions_prior": 19885
  },
- "submitted_7d": 9,
+ "submitted_7d": 5,
  "submitted_total": 46,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 1,017 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "1,017 in Bing's index vs 46 sitemap URLs (22x)"
+   "action": "Bing indexes 1,004 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "1,004 in Bing's index vs 46 sitemap URLs (22x)"
   }
  ],
  "evaluated": [

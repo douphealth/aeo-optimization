@@ -1,23 +1,74 @@
 {
- "updated": "2026-12-07",
- "urls": 53,
+ "updated": "2026-12-14",
+ "urls": 49,
  "counts": {
-  "indexable-not-indexed": 19,
-  "unclassified": 7,
-  "healthy-indexed": 27
+  "suppressed-historical": 3,
+  "indexable-not-indexed": 17,
+  "unclassified": 3,
+  "nonindexable": 1,
+  "healthy-indexed": 25
  },
  "risk": {
-  "high": 14,
-  "medium": 12,
-  "low": 27
+  "critical": 3,
+  "high": 12,
+  "medium": 9,
+  "low": 25
  },
  "status_sources": {
   "crawl": 46,
-  "none": 7
+  "none": 3
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,
  "confirmed_5xx": [],
- "review": [],
- "noindex_review": null
+ "review": [
+  {
+   "url": "https://micegoneguide.com/review-methodology/",
+   "class": "suppressed-historical",
+   "risk": "critical",
+   "review": "review-indexability-conflict",
+   "reason": "Nonindexable URL has historical signals.",
+   "http_status": "200",
+   "status_source": "crawl",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "gsc_clicks": 0.0,
+   "sources": "crawl gsc-clicks gsc-inspection",
+   "in_indexation": false
+  },
+  {
+   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+   "class": "suppressed-historical",
+   "risk": "critical",
+   "review": "review-indexability-conflict",
+   "reason": "Nonindexable URL has historical signals.",
+   "http_status": "200",
+   "status_source": "crawl",
+   "clicks": 0.0,
+   "impressions": 2.0,
+   "gsc_clicks": 0.0,
+   "sources": "crawl gsc-clicks gsc-inspection",
+   "in_indexation": false
+  },
+  {
+   "url": "https://micegoneguide.com/editorial-policy-micegoneguide/",
+   "class": "suppressed-historical",
+   "risk": "critical",
+   "review": "review-indexability-conflict",
+   "reason": "Nonindexable URL has historical signals.",
+   "http_status": "200",
+   "status_source": "crawl",
+   "clicks": 0.0,
+   "impressions": 1.0,
+   "gsc_clicks": 0.0,
+   "sources": "crawl gsc-clicks gsc-inspection",
+   "in_indexation": false
+  }
+ ],
+ "noindex_review": null,
+ "redirects": {
+  "total": 0,
+  "in_sitemap": 0,
+  "bing_last_crawl_only": 0
+ }
 }

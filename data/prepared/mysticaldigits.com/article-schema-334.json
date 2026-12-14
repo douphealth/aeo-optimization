@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-14",
+ "row": 334,
+ "patches": [
+  {
+   "url": "https://mysticaldigits.com/numerology-chart/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://mysticaldigits.com/numerology-chart/#article",
+    "mainEntityOfPage": "https://mysticaldigits.com/numerology-chart/",
+    "headline": "Numerology Chart Starter Guide",
+    "publisher": {
+     "@id": "https://mysticaldigits.com/#organization"
+    },
+    "datePublished": "2026-09-21",
+    "dateModified": "2026-12-11",
+    "image": "https://mysticaldigits.com/wp-content/uploads/2026/09/mysticaldigits-com-numerology-chart.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-14"
+  },
+  {
+   "url": "https://mysticaldigits.com/astrology/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://mysticaldigits.com/astrology/#article",
+    "mainEntityOfPage": "https://mysticaldigits.com/astrology/",
+    "headline": "Astrology Guides: Signs, Houses and Compatibility",
+    "publisher": {
+     "@id": "https://mysticaldigits.com/#organization"
+    },
+    "datePublished": "2026-04-20",
+    "dateModified": "2026-12-10",
+    "image": "https://mysticaldigits.com/wp-content/uploads/2026/04/Mystical-Digits-Home-Page.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-14"
+  }
+ ]
+}

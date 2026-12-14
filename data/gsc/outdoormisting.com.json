@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:outdoormisting.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 14,
-  "clicks_prior": 3,
-  "impressions": 2014,
-  "impressions_prior": 1487,
-  "position": 25.14,
-  "position_prior": 22.22,
+  "clicks": 12,
+  "clicks_prior": 7,
+  "impressions": 2238,
+  "impressions_prior": 1620,
+  "position": 25.66,
+  "position_prior": 23.38,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,7 +25,7 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 2
+  "unrated": 3
  },
  "low_volume": true,
  "items": [
@@ -34,20 +34,31 @@
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "outdoor cooling solutions",
    "priority": "unrated",
-   "est_clicks": 1.4,
+   "est_clicks": 1.8,
    "basis": "est.",
-   "evidence": "2 URLs share 103 impr.: /popular-outdoor-cooling-brands/ 70%, /outdoor-cooling-solutions-humid-climates/ 21%",
+   "evidence": "2 URLs share 133 impr.: /popular-outdoor-cooling-brands/ 68%, /outdoor-cooling-solutions-humid-climates/ 23%",
    "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check."
+  },
+  {
+   "type": "cannibalization",
+   "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
+   "query": "outdoor cooling",
+   "priority": "unrated",
+   "est_clicks": 1.3,
+   "basis": "est.",
+   "evidence": "2 URLs share 114 impr.: /outdoor-cooling-solutions-humid-climates/ 16%, /popular-outdoor-cooling-brands/ 75%",
+   "action": "Consolidate \"outdoor cooling\" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check."
   },
   {
    "type": "rising_query",
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "outdoor cooling system",
    "priority": "unrated",
-   "est_clicks": 0.0,
+   "est_clicks": 0.1,
    "basis": "est.",
-   "evidence": "Impr +58%, pos ↓7.1",
-   "action": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page."
+   "evidence": "Impr +66%, pos ↓6.9",
+   "action": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page.",
+   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
   }
  ],
  "declining_source": "page totals",
@@ -59,7 +70,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 94.0
+     "position": 79.0
     }
    },
    "countries": [],
@@ -79,13 +90,13 @@
    "note": ""
   },
   {
-   "query": "air cooler for humid weather",
+   "query": "and outdoor systems operating under demanding environmental conditions.",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 25.0
+     "position": 70.0
     }
    },
    "countries": [],
@@ -98,25 +109,20 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 20.35
+     "position": 18.95
     }
    },
    "countries": [],
    "note": ""
   },
   {
-   "query": "best cooling system for wenatchee summers",
+   "query": "best cooling",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 40.0
-    },
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 37.0
+     "position": 12.0
     }
    },
    "countries": [],
@@ -124,5 +130,5 @@
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

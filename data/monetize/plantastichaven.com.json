@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "summary": {
   "pages": 161,
   "monetized": 138,
@@ -33,23 +33,34 @@
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-09",
-  "end": "2026-12-06",
-  "tracked": false,
-  "outbound_clicks": 0,
-  "clicks": 0,
-  "sessions": 133,
-  "amazon_clicks": 0,
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "tracked": true,
+  "outbound_clicks": 1,
+  "clicks": 1,
+  "sessions": 375,
+  "amazon_clicks": 1,
   "ctr_note": "affiliate clicks / sessions on the page",
-  "top": [],
+  "top": [
+   {
+    "url": "https://plantastichaven.com/how-to-stake-philodendron/",
+    "clicks": 1,
+    "sessions": 6,
+    "ctr": 0.167,
+    "affiliate_links": 14,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   }
+  ],
   "zero_click": [],
   "redirect_unmeasured_count": 0,
   "redirect_unmeasured": []
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "none found",
+  "amazon_links": "1 clicks on Amazon links in GA4 (2026-11-16 to 2026-12-13)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-07"
+  "checked": "2026-12-14"
  }
 }

@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:affiliatemarketingforsuccess.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 3,
+  "clicks": 4,
   "clicks_prior": 2,
-  "impressions": 27,
-  "impressions_prior": 30,
-  "position": 2.78,
-  "position_prior": 10.73,
+  "impressions": 25,
+  "impressions_prior": 35,
+  "position": 2.56,
+  "position_prior": 5.49,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -33,7 +33,7 @@
  "breakdown": [
   {
    "query": "site:affiliatemarketingforsuccess.com",
-   "clicks": 3,
+   "clicks": 4,
    "devices": {
     "desktop": {
      "clicks": 0,
@@ -41,31 +41,31 @@
      "position": 1.0
     },
     "mobile": {
-     "clicks": 3,
+     "clicks": 4,
      "share": 1.0,
      "position": 1.0
     }
    },
    "countries": [
     {
-     "country": "che",
-     "clicks": 1,
-     "share": 0.333
+     "country": "rus",
+     "clicks": 2,
+     "share": 0.5
     },
     {
-     "country": "rus",
+     "country": "che",
      "clicks": 1,
-     "share": 0.333
+     "share": 0.25
     },
     {
      "country": "usa",
      "clicks": 1,
-     "share": 0.333
+     "share": 0.25
     }
    ],
    "note": ""
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

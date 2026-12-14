@@ -1,86 +1,11 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "suggestions": [
-  {
-   "target": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
-   "title": "Outdoor Cooling Solutions 2025: Misting, Fans & More - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Ultimate Guide to Outdoor Cooling Solutions in 2025"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
-   "title": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Outdoor Cooling Benefits in 2025",
-    "Outdoor Cooling Benefits",
-    "Cooling Benefits in 2025",
-    "Benefits in 2025",
-    "Cooling Benefits"
-   ],
-   "context": {
-    "Cooling Benefits in 2025": [
-     "Outdoor"
-    ],
-    "Benefits in 2025": [
-     "Outdoor",
-     "Cooling"
-    ],
-    "Cooling Benefits": [
-     "Outdoor"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/",
-   "title": "Outdoor Cooling Fixes: 7 Surprising Ways to Instantly Cool! - outdoormisting.com",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Outdoor Cooling Fixes",
-    "Cooling Fixes"
-   ],
-   "context": {
-    "Cooling Fixes": [
-     "Outdoor"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
-   "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Tipping-Point Year for Backyard Comfort"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
-   "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Comparing Outdoor Cooling Technologies"
-   ],
-   "context": {},
-   "sources": []
-  },
   {
    "target": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
    "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide 2024 - outdoormisting.com",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.1,
+   "reason": "recovery: not_discovered (confirmed)",
+   "est_clicks": 1040.0,
    "anchors": [
     "Outdoor Cooling Systems Case Studies",
     "Cooling Systems Case Studies",
@@ -99,6 +24,81 @@
      "Outdoor",
      "Cooling",
      "Systems"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
+   "title": "Outdoor Cooling Solutions 2025: Misting, Fans & More - outdoormisting.com",
+   "reason": "recovery: not_discovered (confirmed)",
+   "est_clicks": 1040.0,
+   "anchors": [
+    "Ultimate Guide to Outdoor Cooling Solutions in 2025"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/",
+   "title": "Outdoor Cooling Fixes: 7 Surprising Ways to Instantly Cool! - outdoormisting.com",
+   "reason": "recovery: not_discovered (confirmed)",
+   "est_clicks": 1031.6,
+   "anchors": [
+    "Outdoor Cooling Fixes",
+    "Cooling Fixes"
+   ],
+   "context": {
+    "Cooling Fixes": [
+     "Outdoor"
+    ]
+   },
+   "sources": []
+  },
+  {
+   "target": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
+   "reason": "recovery: not_discovered (confirmed)",
+   "est_clicks": 1010.0,
+   "anchors": [
+    "Comparing Outdoor Cooling Technologies"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
+   "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Tipping-Point Year for Backyard Comfort"
+   ],
+   "context": {},
+   "sources": []
+  },
+  {
+   "target": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
+   "title": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
+   "reason": "not indexed (unknown)",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Outdoor Cooling Benefits in 2025",
+    "Outdoor Cooling Benefits",
+    "Cooling Benefits in 2025",
+    "Benefits in 2025",
+    "Cooling Benefits"
+   ],
+   "context": {
+    "Cooling Benefits in 2025": [
+     "Outdoor"
+    ],
+    "Benefits in 2025": [
+     "Outdoor",
+     "Cooling"
+    ],
+    "Cooling Benefits": [
+     "Outdoor"
     ]
    },
    "sources": []

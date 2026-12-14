@@ -1,51 +1,38 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "items": [
   {
-   "type": "questions",
+   "type": "striking",
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "best outdoor cooling system",
-   "queries": [
-    "best outdoor cooling system",
-    "which cooling solutions work well for a backyard adu?",
-    "best natural cooler",
-    "who offers reliable cooling maintenance during summer?",
-    "best cooling system for wenatchee summers",
-    "best outdoor patio cooling system",
-    "cool-off vs aeromist",
-    "most popular cooling solutions for a home right now",
-    "tommy cool air alternatives",
-    "what are a list of cooling devices for cooling people in hot climates"
-   ],
-   "clicks": 0,
-   "impressions": 67.0,
-   "position": 10.9,
-   "action": "add a specific answer for these 10 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: \"best outdoor cooling system\"; \"which cooling solutions work well for a backyard adu?\"; \"best natural cooler\" and 7 more",
-   "impact": 5.3
+   "clicks": 0.0,
+   "impressions": 44.0,
+   "position": 10.32,
+   "action": "answer \"best outdoor cooling system\" directly in the section that covers it (its first one or two sentences)",
+   "impact": 3.6
   },
   {
    "type": "questions",
-   "page": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
-   "query": "how do evaporative coolers work",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "which cooling solutions work well for a backyard adu?",
    "queries": [
-    "how do evaporative coolers work",
-    "how does evaporative cooling work",
-    "how evaporative cooling works",
-    "how does an evaporative cooler work",
-    "how does an evap cooler work",
-    "how does evaporative cooler work",
-    "how do swamp cooler related to physics",
-    "evaporative cooling how does it work",
-    "how do evaporative air coolers work",
-    "how does a evaporative cooler work",
-    "how does evap cooling work",
-    "how does evaporative air conditioning work"
+    "which cooling solutions work well for a backyard adu?",
+    "what are good cooling options for large open spaces and outdoor patios",
+    "best outdoor patio air cooler",
+    "best natural cooler",
+    "best outdoor patio cooling system",
+    "best cooling system for wenatchee summers",
+    "best outdoor cooling",
+    "most popular cooling solutions for a home right now",
+    "cooling options for outdoor events with limited power",
+    "we need outdoor cooling devices that are easy to store. what options are available?",
+    "who offers reliable cooling maintenance during summer?"
    ],
    "clicks": 0,
-   "impressions": 43.0,
-   "position": 65.7,
-   "action": "add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover them: \"how do evaporative coolers work\"; \"how does evaporative cooling work\"; \"how evaporative cooling works\" and 9 more",
-   "impact": 0.9
+   "impressions": 41.0,
+   "position": 9.1,
+   "action": "add a specific answer for these 11 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: \"which cooling solutions work well for a backyard adu?\"; \"what are good cooling options for large open spaces and outdoor patios\"; \"best outdoor patio air cooler\" and 8 more",
+   "impact": 1.9
   },
   {
    "type": "template",

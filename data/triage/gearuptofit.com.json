@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-07",
- "urls": 1315,
+ "updated": "2026-12-14",
+ "urls": 1193,
  "counts": {
-  "indexable-not-indexed": 529,
-  "unclassified": 143,
+  "indexable-not-indexed": 467,
+  "unclassified": 83,
   "redirect": 542,
   "missing-no-known-value": 100,
   "healthy-indexed": 1
  },
  "risk": {
-  "high": 140,
-  "medium": 1174,
+  "high": 134,
+  "medium": 1058,
   "low": 1
  },
  "status_sources": {
-  "crawl": 530,
-  "none": 143,
+  "crawl": 468,
+  "none": 83,
   "bing-last-crawl": 592,
   "live": 50
  },
@@ -29,8 +29,14 @@
   "outside": 849,
   "groups": {
    "lift_noindex": {
-    "count": 8,
+    "count": 6,
     "urls": [
+     {
+      "url": "https://gearuptofit.com/review/adidas-dropset-pro-hybrid/",
+      "inlinks": 0,
+      "search_value": 1.1,
+      "noindex": null
+     },
      {
       "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
       "inlinks": 0,
@@ -41,12 +47,6 @@
       "url": "https://gearuptofit.com/fitness/crossfit-or-weight-training/",
       "inlinks": 0,
       "search_value": 0.3,
-      "noindex": null
-     },
-     {
-      "url": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
-      "inlinks": 0,
-      "search_value": 0.1,
       "noindex": null
      },
      {
@@ -62,18 +62,6 @@
       "noindex": true
      },
      {
-      "url": "https://gearuptofit.com/health/metabolic-health/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://gearuptofit.com/fitness/how-to-lead-a-healthier-life/",
-      "inlinks": 1,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
       "url": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
       "inlinks": 0,
       "search_value": 0.0,
@@ -82,7 +70,7 @@
     ]
    },
    "merge_301": {
-    "count": 62,
+    "count": 52,
     "urls": [
      {
       "url": "https://gearuptofit.com/nutrition/ai-recipe-generator/",
@@ -165,14 +153,6 @@
       "similarity": 1.0
      },
      {
-      "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach-2/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
-      "similarity": 1.0
-     },
-     {
       "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week/",
       "inlinks": 0,
       "search_value": 0.0,
@@ -221,30 +201,6 @@
       "similarity": 0.75
      },
      {
-      "url": "https://gearuptofit.com/health/how-to-speed-up-your-metabolism/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
-      "similarity": 0.75
-     },
-     {
-      "url": "https://gearuptofit.com/nutrition/meal-prep-and-planning-for-athletes/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://gearuptofit.com/nutrition/meal-planning-for-athletes/",
-      "similarity": 0.75
-     },
-     {
-      "url": "https://gearuptofit.com/nutrition/the-low-carb-diet-for-beginners/",
-      "inlinks": 1,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://gearuptofit.com/nutrition/low-carb-diet/",
-      "similarity": 0.75
-     },
-     {
       "url": "https://gearuptofit.com/nutrition/vegan-1200-calorie-meal-plan/",
       "inlinks": 1,
       "search_value": 0.0,
@@ -283,11 +239,43 @@
       "noindex": null,
       "into": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
       "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/samsung-galaxy-watch-5-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/samsung-galaxy-watch-7/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/review/smartwatch/garmin-venu-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/review/garmin-venu-2-plus-review/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/running/best-outdoor-running-shoes/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://gearuptofit.com/running/proper-running-form/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://gearuptofit.com/running/master-proper-running-form/",
+      "similarity": 0.75
      }
     ]
    },
    "gone_410": {
-    "count": 779,
+    "count": 791,
     "urls": [
      {
       "url": "https://gearuptofit.com/weight-loss/5-healthy-dinners-for-weight-loss/",
@@ -368,6 +356,12 @@
       "noindex": true
      },
      {
+      "url": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
       "url": "https://gearuptofit.com/nutrition/low-calorie-meal-prep-ideas/",
       "inlinks": 1,
       "search_value": 0.0,
@@ -390,6 +384,12 @@
       "inlinks": 1,
       "search_value": 0.0,
       "noindex": true
+     },
+     {
+      "url": "https://gearuptofit.com/fitness/improving-your-running-performance/",
+      "inlinks": 1,
+      "search_value": 0.0,
+      "noindex": null
      },
      {
       "url": "https://gearuptofit.com/health/how-to-live-longer-ways-to-increase-your-life-expectancy/",
@@ -426,21 +426,14 @@
       "inlinks": 1,
       "search_value": 0.0,
       "noindex": null
-     },
-     {
-      "url": "https://gearuptofit.com/weight-loss/calorie-deficit-diet-plan/",
-      "inlinks": 1,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/",
-      "inlinks": 1,
-      "search_value": 0.0,
-      "noindex": null
      }
     ]
    }
   }
+ },
+ "redirects": {
+  "total": 542,
+  "in_sitemap": 0,
+  "bing_last_crawl_only": 542
  }
 }

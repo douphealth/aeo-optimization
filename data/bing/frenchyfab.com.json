@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-07",
- "sitemap_urls": 161,
+ "updated": "2026-12-14",
+ "sitemap_urls": 150,
  "source": "api",
- "pulled": "2026-12-07",
- "crawl_end": "2026-12-06",
- "in_index": 429,
- "in_index_28d_ago": 471,
- "crawled_7d": 4745,
- "code_5xx": 9,
- "code_4xx": 7,
- "blocked_by_robots": 18,
- "code_5xx_7d_ago": 8,
- "code_5xx_28d_ago": 15,
- "crawled_per_day": 678,
+ "pulled": "2026-12-14",
+ "crawl_end": "2026-12-13",
+ "in_index": 421,
+ "in_index_28d_ago": 465,
+ "crawled_7d": 5085,
+ "code_5xx": 7,
+ "code_4xx": 11,
+ "blocked_by_robots": 25,
+ "code_5xx_7d_ago": 9,
+ "code_5xx_28d_ago": 12,
+ "crawled_per_day": 726,
  "in_index_trend": [
-  {
-   "date": "2026-09-13",
-   "in_index": 463
-  },
   {
    "date": "2026-09-20",
    "in_index": 484
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-06",
    "in_index": 429
+  },
+  {
+   "date": "2026-12-13",
+   "in_index": 421
   }
  ],
  "issue_urls": 0,
@@ -79,24 +79,19 @@
    "impressions": 6.0
   },
   {
-   "url": "https://frenchyfab.com/the-importance-of-proper-hydration-for-french-bulldogs/",
-   "clicks": 1.0,
-   "impressions": 20.0
-  },
-  {
-   "url": "https://frenchyfab.com/homemade-treats-for-french-bulldogs-healthy-and-tasty/",
+   "url": "https://frenchyfab.com/why-french-bulldogs-expensive/",
    "clicks": 1.0,
    "impressions": 1.0
   }
  ],
  "traffic": {
-  "end": "2026-12-05",
-  "clicks": 102,
-  "clicks_prior": 121,
-  "impressions": 14605,
-  "impressions_prior": 12331
+  "end": "2026-12-12",
+  "clicks": 94,
+  "clicks_prior": 114,
+  "impressions": 14081,
+  "impressions_prior": 12145
  },
- "submitted_7d": 72,
+ "submitted_7d": 31,
  "submitted_total": 161,
  "findings": [],
  "evaluated": [
