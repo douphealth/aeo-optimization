@@ -244,7 +244,7 @@ def _journal_line(phase, req, **k):
 
 
 @pytest.mark.parametrize("raw, lines, want", [
-    (RAW, [], prepared.NOT_SENT),                                    # nothing sent: may be applied again
+    (RAW, [], "not_sent"),                                             # nothing sent: may be applied again
     (NEW, [("sent", "r1"), ("done", "r1")], "unverified"),            # landed
     (RAW, [("sent", "r1"), ("failed", "r1")], "failed"),              # WordPress refused it
     (RAW, [("sent", "r1")], "unknown"),                               # still open: never resent, keeps waiting
