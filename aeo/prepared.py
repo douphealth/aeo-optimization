@@ -137,17 +137,47 @@ def receipts(domain):
     return rows
 
 
+def archived(domain):
+    """Receipts set aside when a later approval of the same id started a new attempt (archive_receipt)."""
+    rows = []
+    for p in sorted(store.data("prepared-applied", domain, "archive").glob("p-*.json")):
+        rec = store.read_json(p, None)
+        if isinstance(rec, dict):
+            rows.append(rec)
+    return rows
+
+
 def lift_held(domain):
-    """(norm URLs with a noindex-lift receipt in any status but not_sent, unreadable receipts): prune never noindexes
-    a page the owner had un-noindexed here, and holds while a receipt cannot be read (it may be one)."""
+    """(norm URLs with a noindex-lift receipt in any status but not_sent, archived ones included, and unreadable
+    receipts): prune never noindexes a page the owner had un-noindexed here, and holds while a receipt cannot be
+    read (it may be one)."""
     from .config import norm_url
     held, bad = set(), []
-    for r in receipts(domain):
-        if r["status"] == "unreadable":
+    for r in receipts(domain) + archived(domain):
+        if r.get("status") == "unreadable":
             bad.append(r["detail"])
         elif r.get("kind") == "noindex-lift" and r.get("status") != NOT_SENT and r.get("url"):
             held.add(norm_url(r["url"]))
     return held, bad
+
+
+def unreadable_rows(day, sites):
+    """One owner row per prepared receipt that does not parse (it blocks prune and merges on its site), naming the
+    file; closed once it reads again or is gone."""
+    bad = {}
+    for site in sites:
+        for r in receipts(site.domain):
+            if r["status"] == "unreadable":
+                bad[f"prepared receipt unreadable {r['id']}"] = (site.domain, r["detail"])
+    for row in store.actions():
+        key = str(row.get("key") or "")
+        if row.get("status") != "done" and key.startswith("prepared receipt unreadable ") and key not in bad:
+            store.close_action(row["id"], day, "the receipt reads again or is gone")
+    for key, (domain, detail) in bad.items():
+        store.add_action(domain, f"Repair or remove the prepared repair receipt named here: {detail}. Prune and merges on "
+                         "this site are held until it reads (check its backup in data/backups first)", "prepared",
+                         owner="owner", evidence=detail, when=day, key=key)
+    return len(bad)
 
 
 def result(status, detail):
@@ -175,13 +205,28 @@ UNJUDGED = _Unjudged()
 WALLED = (401, 403, 429)
 
 
+def unjudged(r):
+    """A fetch the runner cannot judge: no answer, a wall (401/403/429 or a challenge page) or a 5xx (C25.7)."""
+    from .http import is_challenge
+    return bool(r.error or not r.status or r.status in WALLED or r.status >= 500 or is_challenge(r.status, r.headers, r.text))
+
+
+def redirect_live(old, to):
+    """consolidate.old_live with live()'s rule for what cannot be judged: (True, why) a 301 to the target; (False,
+    why) a readable answer that is not; (None, why) a fetch the runner cannot judge, which never undoes anything."""
+    r = consolidate._fetch(old, follow=False)
+    if unjudged(r):
+        return None, f"old address not judged ({r.error or r.status})"
+    return consolidate.old_live(old, to)
+
+
 def live(url):
     """The parsed live page (HTTP 200 at that exact address); None when it definitively is not one (another status,
     a redirect away); UNJUDGED when the runner could not judge it (C25.7: a wall is never judged)."""
     from .page import parse
-    from .http import fetch_as, is_challenge
+    from .http import fetch_as
     r = fetch_as(fixer.busted(url), "Googlebot", follow=False, timeout=30, tries=2)
-    if r.error or not r.status or r.status in WALLED or r.status >= 500 or is_challenge(r.status, r.headers, r.text):
+    if unjudged(r):
         return UNJUDGED
     if fixer._live_ok(r) or exact_key(fixer.unbusted(r.final_url or r.url)) != exact_key(url):
         return None
@@ -235,18 +280,50 @@ REVERTIBLE = ("verified", "unverified", "revert_failed")
 def begin(ctx, site, pid, kind, item, before, after, post):
     p = store.path("backups", site.domain, pid + ".json")
     if p.exists():
-        try:
-            prev = _read(site.domain, pid)
-        except (ValueError, OSError):
-            prev = None
-        if not prev or prev.get("status") != NOT_SENT:      # only a receipt that sent nothing may be tried again
+        # a backup with no receipt (a crash between the two writes: the receipt is written before any request) or
+        # with a not_sent receipt sent nothing and may be replaced; an unreadable receipt may be anything
+        prev = _read(site.domain, pid)
+        if prev is not None and prev.get("status") != NOT_SENT:
             raise ValueError("Existing prepared backup; reconcile before sending again")
     store.write_json(p, {"url": item["url"], "kind": kind, "before": before, "after": after,
                          "post_id": post["id"], "post_kind": post["kind"]})
+    # begun_at: every journal "sent" line to the post at or after it may be this request (settle, review 2)
     rec = {"id": pid, "site": site.domain, "kind": kind, "url": item["url"], "to": item.get("to"),
-           "date": str(ctx.day), "status": "sending", "detail": "Intent persisted before mutation"}
+           "date": str(ctx.day), "begun_at": _now(), "status": "sending", "detail": "Intent persisted before mutation"}
     store.write_json(_path(site.domain, pid), rec)
     return rec
+
+
+def _now():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _stamp(x):
+    """A decision or receipt time as an aware UTC datetime (a bare date is its midnight); None when unreadable."""
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+# terminal receipts with nothing of the repair live: a later approval may start a new attempt (archive_receipt)
+RETRYABLE = ("failed", "reverted", "rolled_back")
+
+
+def archive_receipt(site, rec):
+    """Set a terminal, nothing-live receipt and its backup aside (data/prepared-applied/<d>/archive/, data/backups/<d>/
+    archive/) so a later approval of the same id starts a new attempt; lift_held still reads the archive."""
+    n = len(list(store.data("prepared-applied", site.domain, "archive").glob(rec["id"] + "*.json")))
+    name = f"{rec['id']}-{n + 1}.json"
+    store.write_json(store.data("prepared-applied", site.domain, "archive", name), rec)
+    b = store.path("backups", site.domain, rec["id"] + ".json")
+    if b.exists():
+        store.write_json(store.path("backups", site.domain, "archive", name), store.read_json(b, None))
+        b.unlink()
+    _path(site.domain, rec["id"]).unlink()
 
 
 def finish(site, rec, status, detail, wp=None, field="request_id"):
@@ -256,7 +333,7 @@ def finish(site, rec, status, detail, wp=None, field="request_id"):
             rec[field] = receipt["request_id"]
             if field == "request_id" and receipt.get("op_id"):
                 rec["op_id"] = receipt["op_id"]
-    rec.update(status=status, detail=detail)
+    rec.update(status=status, detail=detail, updated_at=_now())
     store.write_json(_path(site.domain, rec["id"]), rec)
     return rec
 
@@ -330,7 +407,12 @@ def apply(ctx, cfg, pid, approved_at, decision="approve"):
                 return result(existing["status"], "Existing receipt: " + existing["detail"] + "; never sent again")
             existing = settled
         if decision == "revert":
-            return revert(ctx, site, existing)
+            return revert(ctx, site, existing, approved_at)
+        if existing["status"] in RETRYABLE:
+            when, then = _stamp(approved_at), _stamp(existing.get("updated_at") or existing.get("date"))
+            if when is not None and then is not None and when > then:
+                archive_receipt(site, existing)     # nothing of the earlier attempt is live: a new approval, a new try
+                break
         if existing["status"] != NOT_SENT:
             return result(existing["status"], "Existing receipt: " + existing["detail"] + "; never sent again")
         break               # nothing was sent for this approval: it may be applied now
@@ -353,6 +435,22 @@ def apply(ctx, cfg, pid, approved_at, decision="approve"):
         if hold:
             return result("waiting", why)
     wp = WordPress(site.domain)
+    try:
+        return _apply(ctx, site, wp, pid, kind, item)
+    except Exception as exc:  # noqa: BLE001
+        # every step after begin() catches its own errors; one escaping here came before anything was written (a read
+        # that failed: a 5xx, a dropped connection), unless a receipt says otherwise. The approval stays pending,
+        # bounded by its 7-day freshness (checked above on every run).
+        try:
+            rec = _read(site.domain, pid)
+        except (ValueError, OSError):
+            rec = {"status": "unreadable"}
+        if rec is not None and rec.get("status") != NOT_SENT:
+            raise
+        return result("waiting", "A read before the write failed (" + _why(exc) + "); tried again on the next run")
+
+
+def _apply(ctx, site, wp, pid, kind, item):
     url = item["url"]
     if kind == "recovery-redirect":
         return redirect(ctx, site, wp, pid, item)
@@ -423,26 +521,27 @@ def lift(ctx, site, wp, pid, item, post, pf):
         if not _sent(wp):
             return _not_sent(site, rec, str(ans["error"]))
         return finish(site, rec, "failed", f"WordPress refused the field write ({ans['error']}); nothing changed", wp)
+    note = ""
     if not (key in (ans.get("meta") or {}) and prune._same(plugin, ans["meta"][key], after)):
         held = _state(site, rec, _backup(site, rec), wp)
         if held == "before":
             return finish(site, rec, "failed", "The robots field still holds its earlier value; nothing changed", wp)
-        if held != "after":
-            return undo(ctx, site, rec, wp, "The robots field does not hold the approved value after the write")
+        if held == "other":         # a read showing another value: definitive
+            return undo(ctx, site, rec, wp, "The robots field holds another value than approved after the write")
+        if held is None:            # no evidence either way: never undone on that alone (review 2)
+            note = "field saved; read-back failed; "
     now = _look(url)
     if now is UNJUDGED:
-        return finish(site, rec, "unverified", "Field saved; the live page could not be judged from the runner", wp)
+        return finish(site, rec, "unverified", note + "Field saved; the live page could not be judged from the runner", wp)
     if canonical(now, url) and not now.noindex:
         return finish(site, rec, "verified", "Public noindex removed; sitemap and indexation remain separate checks", wp)
     return undo(ctx, site, rec, wp, "Live re-check failed: the page still serves noindex or another canonical")
 
 
 def redirect(ctx, site, wp, pid, item):
-    from .http import is_challenge
     url, to = item["url"], item["to"]
     response = consolidate._fetch(url, follow=False)
-    if (response.error or not response.status or response.status in WALLED or response.status >= 500
-            or is_challenge(response.status, response.headers, response.text)):
+    if unjudged(response):
         return result("waiting", "Source could not be judged from the runner; tried again on the next run")
     if response.status != 404:
         return result("blocked", "Source not a confirmed 404; never retire a live page")
@@ -478,7 +577,7 @@ def redirect(ctx, site, wp, pid, item):
             return _not_sent(site, rec, err)
         return finish(site, rec, "unknown", err, wp)
     try:
-        ok, how = consolidate.old_live(url, to)
+        ok, how = redirect_live(url, to)
     except Exception as exc:  # noqa: BLE001 - could not judge
         ok, how = None, f"re-check failed: {type(exc).__name__}"
     if ok is None:
@@ -517,9 +616,12 @@ def _state(site, rec, b, wp):
         return None
 
 
-def _journal(domain, req, post_id):
-    """The request's journal outcome: "open", one of journal.CLOSING, or "none" (no "sent" line); without a request id,
-    "open" when any send to the post is unsettled, else "none". None when the journal cannot be read."""
+def _journal(domain, req, post_id, since=""):
+    """The request's journal outcome: "open", one of journal.CLOSING, or "none" (no "sent" line). Without a request id
+    (a run stopped between the request and finish()): every "sent" line to the post at or after `since` (the
+    receipt's begun_at, else its day) may be this request: "open" when one is unsettled, "maybe" when one closed in
+    any way (it may have landed: never "no request was sent"), "none" only when there is none. Any unsettled send to
+    the post is "open" too. None when the journal cannot be read."""
     from . import journal
     try:
         rows = journal.entries(domain, None)
@@ -531,7 +633,11 @@ def _journal(domain, req, post_id):
         if closing:
             return closing[-1]
         return "open" if any(r.get("phase") == "sent" for r in mine) else "none"
-    return "open" if journal.pending(domain, post_id, rows=rows, other_runs=False) else "none"
+    if journal.pending(domain, post_id, rows=rows, other_runs=False):
+        return "open"
+    sent = [r for r in rows if r.get("phase") == "sent" and str(r.get("post_id")) == str(post_id)
+            and str(r.get("at") or "") >= str(since or "")]
+    return "maybe" if sent else "none"
 
 
 def settle(site, rec):
@@ -545,7 +651,8 @@ def settle(site, rec):
     wp = WordPress(site.domain)
     now = _state(site, rec, b, wp)
     rolling = rec["status"].startswith("rollback_")
-    phase = _journal(site.domain, rec.get("rollback_request_id" if rolling else "request_id"), b.get("post_id"))
+    phase = _journal(site.domain, rec.get("rollback_request_id" if rolling else "request_id"), b.get("post_id"),
+                     rec.get("begun_at") or rec.get("date") or "")
     if now is None or phase is None:
         return None
     if rolling:
@@ -649,12 +756,17 @@ def undo(ctx, site, rec, wp, why, holds=None):
     return rec
 
 
-def revert(ctx, site, rec):
+def revert(ctx, site, rec, approved_at=None):
     """The owner's revert of one repair: an owner undo (sharedlocks.restoring, like cli.UNDO_COMMANDS) that keeps the
     expect checks. A refusal before anything was sent restores the receipt's status and waits (the decision stays
     pending), so a held lock never leaves an ambiguous receipt."""
     from . import control, sharedlocks
     from .wp import WordPress, auth_for
+
+    def wait(detail):        # like approve: a revert decision waits at most 7 days, then expires with its reason
+        if approved_at is None or fresh(ctx.day, approved_at):
+            return result("waiting", detail)
+        return result("expired", "Revert decision older than 7 days, not carried out: " + detail + "; ask again")
     if rec["status"] == "rolled_back":
         return result("rolled_back", "Already rolled back")
     if rec["status"] == "reverted":
@@ -662,9 +774,9 @@ def revert(ctx, site, rec):
     if rec["status"] not in REVERTIBLE:
         return result("blocked", f"Nothing to roll back ({rec['status']}): " + rec["detail"])
     if site.domain in control.settings()["paused"] or not auth_for(site.domain):
-        return result("waiting", "Site paused or login missing")
+        return wait("Site paused or login missing")
     if sharedlocks.mode() != "enforce" or not sharedlocks.settings()[0]:
-        return result("waiting", "Shared write locks must be enforcing")
+        return wait("Shared write locks must be enforcing")
     b = _backup(site, rec)
     if b is None:
         return result("blocked", "Backup missing or inconsistent")
@@ -675,10 +787,10 @@ def revert(ctx, site, rec):
     if state == "changed":
         return result("blocked", detail)
     if state == "waiting":
-        return result("waiting", detail + "; tried again on the next run")
+        return wait(detail + "; tried again on the next run")
     if state == "not_sent":
         finish(site, rec, rec.get("prior") or prior, "Rollback not sent: " + detail)
-        return result("waiting", "Rollback not sent, tried again on the next run: " + detail)
+        return wait("Rollback not sent, tried again on the next run: " + detail)
     if state == "done":
         return finish(site, rec, "rolled_back", detail)
     return finish(site, rec, "rollback_unverified" if state == "unverified" else "rollback_unknown", detail)
