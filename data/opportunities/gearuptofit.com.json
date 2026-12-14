@@ -1,26 +1,33 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "items": [
   {
    "type": "questions",
-   "page": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
-   "query": "best weight loss pills that actually work over the counter",
+   "page": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+   "query": "what is stored as glycogen",
    "queries": [
-    "best weight loss pills that actually work over the counter",
-    "over the counter weight loss pills",
-    "what good diet pill is good over the counter for",
-    "best over the counter weight loss pills",
-    "best otc weight loss pills",
-    "best weight loss pill for women otc",
-    "best otc weight loss medicine thats works quickly",
-    "felix weight loss pills over the counter",
-    "best over the counter weight loss medication"
+    "what is stored as glycogen",
+    "how does glycogen act as an energy source"
    ],
    "clicks": 0,
-   "impressions": 41.0,
-   "position": 8.0,
-   "action": "add a specific answer for these 9 questions to /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/, inside the sections that cover them: \"best weight loss pills that actually work over the counter\"; \"over the counter weight loss pills\"; \"what good diet pill is good over the counter for\" and 6 more",
-   "impact": 2.8
+   "impressions": 46.0,
+   "position": 16.7,
+   "action": "add a specific answer for these 2 questions to /nutrition/glycogen-metabolism/, inside the sections that cover them: \"what is stored as glycogen\"; \"how does glycogen act as an energy source\"",
+   "impact": 1.6
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "query": "garmin forerunner 70 vs 165",
+   "queries": [
+    "garmin forerunner 70 vs 165",
+    "garmin forerunner 165 vs 70"
+   ],
+   "clicks": 0,
+   "impressions": 49.0,
+   "position": 3.8,
+   "action": "add a specific answer for these 2 questions to /review/garmin-forerunner-165/, inside the sections that cover them: \"garmin forerunner 70 vs 165\"; \"garmin forerunner 165 vs 70\"",
+   "impact": 1.5
   },
   {
    "type": "template",
@@ -30,7 +37,7 @@
    "clicks": 0,
    "impressions": 0,
    "position": 0,
-   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 433 titles over 65 characters at once)",
+   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 375 titles over 65 characters at once)",
    "impact": null
   }
  ],

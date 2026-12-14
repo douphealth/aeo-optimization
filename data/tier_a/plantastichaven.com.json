@@ -1,76 +1,75 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "picked": [
   {
-   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
-   "id": "ta-plantastichaven-10719-20261213",
-   "result": "live"
-  },
-  {
-   "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
-   "id": "ta-plantastichaven-3331-20261213",
+   "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+   "id": "ta-plantastichaven-3344-20261214",
    "result": "live"
   }
  ],
  "skipped": [
   {
-   "url": "https://plantastichaven.com/philodendron-imperial-red-care/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/houseplants-for-bedrooms/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://plantastichaven.com/philodendron-squamiferum/",
-   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://plantastichaven.com/pothos-propagation/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+   "url": "https://plantastichaven.com/how-to-repot-a-philodendron/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/blog/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no paragraph of running text"
-  },
-  {
-   "url": "https://plantastichaven.com/about/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page's H1 sits inside a layout block: no safe place for a summary"
-  },
-  {
-   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
+   "url": "https://plantastichaven.com/hydrangeas-where-to-plant-them/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/plant-care-checklist/",
+   "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
-   "url": "https://plantastichaven.com/cane-house-plants/",
+   "url": "https://plantastichaven.com/how-to-repot-houseplants/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-cordatum-care/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-silver-stripe-care/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/humidity-and-spider-plants/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-melanochrysum/",
+   "reason": "held: this engine saved this post on 2026-12-11 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-room-in-house/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/pothos-yellow-leaves/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-care-guide/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 27,
- "ymyl_pages": 4,
+ "candidates": 15,
+ "ymyl_pages": 2,
  "counts": {
   "tier_a_quick_answer_tried": 4,
-  "tier_a_live": 2
+  "tier_a_live": 1
  },
  "timing": {
   "select": 0.0,
-  "reads": 8.1,
-  "plan": 0.7,
-  "writes": 11.5,
+  "reads": 9.6,
+  "plan": 1.0,
+  "writes": 5.9,
   "posts_read": 12,
-  "seconds": 25.6
+  "seconds": 24.9
  }
 }

@@ -1,410 +1,97 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "suggestions": [
-  {
-   "target": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-   "title": "Time Blocking Template: Build a Weekly Schedule",
-   "reason": "rising query: \"time blocking\"",
-   "est_clicks": 19.1,
-   "anchors": [
-    "blocking schedule",
-    "time block schedule",
-    "block work schedule"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/context-switching/",
-   "title": "Context Switching: How to Stop the Silent Focus Killer",
-   "reason": "rising query: \"context switching\"",
-   "est_clicks": 0.3,
-   "anchors": [
-    "context switching"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
-   "title": "Self-Improvement Steps: Simple Personal Growth Plan",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Self-Improvement Steps"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/mini-habits/",
-   "title": "Mini Habits: Build Consistency with Tiny Actions",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Mini Habits"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
-   "title": "Journaling for Self-Improvement: A Practical Guide",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Journaling for Self-Improvement"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
-     "title": "Self-Improvement Steps: Simple Personal Growth Plan",
-     "relevance": 0.32,
-     "strength": 0.1,
-     "pagerank": 0.0946,
-     "score": 0.371
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptogrow.com/learning-development/learn-faster/",
-   "title": "Accelerated Learning: Learn Faster & Retain More",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Accelerated Learning"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/stress-relief/",
-   "title": "Stress Relief Ideas: Calm Now | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Stress Relief Ideas"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
-   "title": "Journaling Benefits: 9 Evidence-Backed Ways to Reduce Stress",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Journaling Benefits"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/health/cognitive-function/",
-   "title": "Cognitive Function: How to Support Focus and Memory",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Cognitive Function Basics",
-    "Cognitive Function"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/reward-yourself/",
-   "title": "How to Reward Yourself: A Monthly Self-Reward System",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Reward Yourself"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/stress-response/",
-   "title": "Stress Response: What Happens in Your Mind and Body",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Stress Response"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-   "title": "Growth Mindset: A Practical Guide | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Growth Mindset"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/learning-development/employee-empowerment/",
-   "title": "Employee Empowerment: Boost Ownership & Productivity",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Employee Empowerment"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/development-plan/",
-   "title": "Personal Development Plan Template (12-Month Example)",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "personal development plan template",
-    "personal development plan",
-    "Personal Development Plan Template (12-Month Example)"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/morning-routine/",
-   "title": "Morning Routine: Realistic Guide | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Morning Routine"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/goal-achievement/",
-   "title": "Goal Achievement: A 7-Step Framework to Finish Goals",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Goal Achievement"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/goal-setting/",
-   "title": "Goal Setting: Follow Through & Achieve Your Goals",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Goal Setting"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/time-management/",
-   "title": "Time Management: Practical Weekly System | Gear Up to Grow",
-   "reason": "not indexed (discovered)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Time Management System for Real Workweeks"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/stress-creativity/",
-   "title": "Stress and Creativity: Use Pressure for Peak Ideas",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Stress and Creativity"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
-   "title": "How to Stop Comparing Yourself to Other People",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Stop Comparing Yourself to Other People",
-    "Comparing Yourself"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/learning-development/chunking-method/",
-   "title": "Chunking Method: Learn Faster & Improve Recall",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "The Chunking Method",
-    "Chunking Method"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
-   "title": "Burnout at Work: Signs, Support, and Next Steps",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Burnout at Work"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
-   "title": "Daily Affirmations That Work: Evidence-Based Guide",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Daily Affirmations That Feel Grounded and Useful",
-    "Daily Affirmations That Work"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/task-priority/",
-   "title": "Task Prioritization: A Decision Framework | Gear Up to Grow",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Task Prioritization"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
-   "title": "Free Time Blocking Template: Daily, Weekly, Deep Work",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Free Time Blocking Template"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
-   "title": "Deep Work Schedule Examples: Students, Managers, Creators",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Deep Work Schedule Examples"
-   ],
-   "context": {},
-   "sources": []
-  },
   {
    "target": "https://gearuptogrow.com/personal-development/life-management/",
    "title": "Life Management Skills: Organize Time, Energy & Priorities",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1071.6,
    "anchors": [
     "life management how do it work",
     "Life Management",
     "Life Management Skills"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://gearuptogrow.com/personal-development/development-plan/",
+     "title": "How to Create a Personal Development Plan You Will Actually Use",
+     "relevance": 0.27,
+     "strength": 1.3,
+     "pagerank": 0.1297,
+     "score": 0.626
+    },
+    {
+     "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
+     "title": "Goal Achievement: How to Turn Goals Into Finished Results",
+     "relevance": 0.24,
+     "strength": 0.2,
+     "pagerank": 0.1157,
+     "score": 0.296
+    },
+    {
+     "url": "https://gearuptogrow.com/productivity/",
+     "title": "Productivity Hub: Planning, Prioritization, Focus, and Weekly Execution Systems",
+     "relevance": 0.21,
+     "strength": 9.2,
+     "pagerank": 0.9965,
+     "score": 2.135
+    }
+   ]
   },
   {
    "target": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
    "title": "How to Prioritize Tasks When Everything Feels Urgent",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1069.0,
    "anchors": [
-    "all tasks feel urgent how to prioritize",
     "How to Prioritize Tasks When Everything Feels Urgent"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+     "title": "Free Time Blocking Template: Daily, Weekly, and Deep Work Versions",
+     "relevance": 0.23,
+     "strength": 0.3,
+     "pagerank": 0.1737,
+     "score": 0.301
+    }
+   ]
   },
   {
-   "target": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
-   "title": "Surprising Mindfulness Exercises for Stress (10 Min a Day)",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
+   "target": "https://gearuptogrow.com/personal-development/morning-routine/",
+   "title": "Morning Routine: Realistic Guide | Gear Up to Grow",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1055.5,
    "anchors": [
-    "Mindfulness for Stress"
+    "Morning Routine"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/self-esteem/",
-   "title": "How to Improve Self-Esteem and Self-Image",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "How to Improve Self-Esteem and Self-Image",
-    "Improve Self-Esteem and Self-Image",
-    "Self-Esteem and Self-Image",
-    "Improve Self-Esteem"
-   ],
-   "context": {
-    "Self-Esteem and Self-Image": [
-     "Improve"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/productivity/productivity-mindset/",
-   "title": "Productivity Mindset: Think for Better Execution",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Productivity Mindset"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/success-habits/",
-   "title": "Success Habits That Actually Compound Over Time",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Success Habits That Actually Compound Over Time"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/personal-development/build-confidence/",
-   "title": "Build Self-Confidence: Practical Ways Through Repetition",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Build Self-Confidence"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://gearuptogrow.com/health/focus-supplements/",
-   "title": "Do Focus Supplements Work? Evidence, Risks, Safer Picks",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.2,
-   "anchors": [
-    "Focus Supplements",
-    "Do Focus Supplements Work? Evidence, Risks, Safer Picks"
-   ],
-   "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://gearuptogrow.com/productivity/time-management/",
+     "title": "Time Management: Practical Weekly System",
+     "relevance": 0.13,
+     "strength": 0.3,
+     "pagerank": 0.2273,
+     "score": 0.179
+    },
+    {
+     "url": "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
+     "title": "Time Blocking for Adults With ADHD: A Flexible Planning Guide",
+     "relevance": 0.12,
+     "strength": 9.9,
+     "pagerank": 0.1404,
+     "score": 1.355
+    }
+   ]
   }
  ],
- "targets": 45,
+ "targets": 40,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -477,7 +164,7 @@
   },
   {
    "url": "https://gearuptogrow.com/",
-   "pagerank": 0.9992,
+   "pagerank": 0.9988,
    "inlinks": 78
   },
   {
@@ -506,21 +193,27 @@
    "inlinks": 78
   },
   {
+   "url": "https://gearuptogrow.com/habits/",
+   "pagerank": 0.9781,
+   "inlinks": 78
+  },
+  {
    "url": "https://gearuptogrow.com/learning/",
    "pagerank": 0.9762,
    "inlinks": 78
   },
   {
-   "url": "https://gearuptogrow.com/habits/",
-   "pagerank": 0.9762,
-   "inlinks": 78
-  },
-  {
    "url": "https://gearuptogrow.com/focus/",
-   "pagerank": 0.9741,
+   "pagerank": 0.9762,
    "inlinks": 78
   }
  ],
+ "corpus": 101,
+ "checked": 34,
+ "no_anchor": 31,
+ "anchor": 3,
+ "related": 0,
+ "cap": 150,
  "low_share": true,
  "expanded": 0
 }

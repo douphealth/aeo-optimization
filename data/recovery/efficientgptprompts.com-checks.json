@@ -20,5 +20,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-20"
+ },
+ "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/": {
+  "day": "2026-12-14",
+  "operation_id": "4ad4e98625fa69d58aec8f31ba5ff633",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-21"
+ },
+ "https://efficientgptprompts.com/underwater-horror-story-ideas/": {
+  "day": "2026-12-14",
+  "operation_id": "23558ea53ce5bc79fa11fa456a6b2444",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-21"
  }
 }

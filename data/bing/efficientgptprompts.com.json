@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-07",
- "sitemap_urls": 492,
+ "updated": "2026-12-14",
+ "sitemap_urls": 490,
  "source": "api",
- "pulled": "2026-12-07",
- "crawl_end": "2026-12-06",
- "in_index": 550,
- "in_index_28d_ago": 517,
- "crawled_7d": 586,
+ "pulled": "2026-12-14",
+ "crawl_end": "2026-12-13",
+ "in_index": 551,
+ "in_index_28d_ago": 524,
+ "crawled_7d": 733,
  "code_5xx": 2,
- "code_4xx": 4,
- "blocked_by_robots": 38,
+ "code_4xx": 5,
+ "blocked_by_robots": 26,
  "code_5xx_7d_ago": 2,
  "code_5xx_28d_ago": 2,
- "crawled_per_day": 84,
+ "crawled_per_day": 105,
  "in_index_trend": [
-  {
-   "date": "2026-09-13",
-   "in_index": 405
-  },
   {
    "date": "2026-09-20",
    "in_index": 367
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-06",
    "in_index": 550
+  },
+  {
+   "date": "2026-12-13",
+   "in_index": 551
   }
  ],
  "issue_urls": 0,
@@ -72,16 +72,22 @@
  "sitemap_errors": [],
  "sitemap_recovered": [],
  "sitemap_redirects": [],
- "bing_pages_outside_sitemap": [],
+ "bing_pages_outside_sitemap": [
+  {
+   "url": "https://efficientgptprompts.com/category/young-adult-ya-writing-prompts/",
+   "clicks": 1.0,
+   "impressions": 2.0
+  }
+ ],
  "traffic": {
-  "end": "2026-12-05",
-  "clicks": 38,
-  "clicks_prior": 47,
-  "impressions": 4214,
-  "impressions_prior": 4499
+  "end": "2026-12-12",
+  "clicks": 34,
+  "clicks_prior": 42,
+  "impressions": 4310,
+  "impressions_prior": 4520
  },
- "submitted_7d": 312,
- "submitted_total": 405,
+ "submitted_7d": 334,
+ "submitted_total": 488,
  "findings": [],
  "evaluated": [
   "bing_5xx",

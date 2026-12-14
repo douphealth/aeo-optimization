@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -24,6 +24,14 @@
    "location": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
@@ -126,14 +134,6 @@
    "href": "https://affiliatemarketingforsuccess.com/category/about-us/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
    "final_status": 200,
    "final_canonical_self": true
   },

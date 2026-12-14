@@ -1186,7 +1186,7 @@
   "url": "https://gearuptofit.com/nutrition/high-calorie-healthy-foods/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-13 (change not on the page)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
   "redirects": {
    "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
    "https://gearuptofit.com/nutrition/gearuptofit": "https://gearuptofit.com/about-us/"
@@ -1205,15 +1205,15 @@
   "kept_modified": true,
   "at": "2026-12-12T03:45:28Z",
   "live_status": 200,
-  "rechecked": "2026-12-13",
-  "rechecks": 1
+  "rechecked": "2026-12-14",
+  "rechecks": 2
  },
  {
   "date": "2026-12-12",
   "url": "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-13 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
   "redirects": {
    "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/gearuptofit": "https://gearuptofit.com/about-us/"
   },
@@ -1229,8 +1229,8 @@
   "kept_modified": true,
   "at": "2026-12-12T03:45:32Z",
   "live_status": 200,
-  "rechecked": "2026-12-13",
-  "rechecks": 1
+  "rechecked": "2026-12-14",
+  "rechecks": 2
  },
  {
   "date": "2026-12-12",
@@ -1699,7 +1699,7 @@
   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
   "fix": "meta_trim",
   "result": "saved",
-  "detail": "meta description cut from 172 to 72 characters at a sentence or clause end; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-13 (change not on the page)",
+  "detail": "meta description cut from 172 to 72 characters at a sentence or clause end; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
   "before": {
    "description": "Discover the best pills to reduce belly fat with our top picks for 2024. Uncover effective solutions and find the right products to help you achieve your weight loss goals."
   },
@@ -1712,8 +1712,8 @@
   "kept_modified": true,
   "at": "2026-12-12T03:47:03Z",
   "live_status": 200,
-  "rechecked": "2026-12-13",
-  "rechecks": 1
+  "rechecked": "2026-12-14",
+  "rechecks": 2
  },
  {
   "date": "2026-12-12",
@@ -2522,5 +2522,640 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "no hand-set description: the page shows the SEO plugin's template or the excerpt"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/finding-fitness-motivation-during-lockdown/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 38611,
+  "backup": "backups/gearuptofit.com/38611-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:22Z",
+  "live_status": 200,
+  "intervention_id": "237e7c8a266d32e98d54472f93867431",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/get-ready-to-get-fit-for-summer/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 31603,
+  "backup": "backups/gearuptofit.com/31603-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:25Z",
+  "live_status": 200,
+  "intervention_id": "3d07c6d54c353c989e9d471291e5a325",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/hiit-training-great-results-in-a-short-time/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 37628,
+  "backup": "backups/gearuptofit.com/37628-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:29Z",
+  "live_status": 200,
+  "intervention_id": "8e5ac91ffefc838d27e6746a4b3f5681",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/hiit-training-on-the-treadmill/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 39888,
+  "backup": "backups/gearuptofit.com/39888-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:33Z",
+  "live_status": 200,
+  "intervention_id": "dfa412be9c74a18177bff94797c7b99f",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/hiit-workout-for-maximum-results/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/fitness/personalized-workout-plan": "https://gearuptofit.com/fitness/personalized-workout-plan/",
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/fitness/personalized-workout-plan/": 1,
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/fitness/personalized-workout-plan",
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 51881,
+  "backup": "backups/gearuptofit.com/51881-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:36Z",
+  "live_status": 200,
+  "intervention_id": "2c428cbed630ac3c0597c839d84a33f9",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-does-hiit-affect-your-health/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 44228,
+  "backup": "backups/gearuptofit.com/44228-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:40Z",
+  "live_status": 200,
+  "intervention_id": "c2b44a0f26ee1137ce72b981c9755e6a",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-does-hiit-improve-cardiovascular-endurance/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 63226,
+  "backup": "backups/gearuptofit.com/63226-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:43Z",
+  "live_status": 200,
+  "intervention_id": "a11cf607a42c1e4eb57b86da6ebe248b",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-long-hiit-workout-to-lose-weight/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 66943,
+  "backup": "backups/gearuptofit.com/66943-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:47Z",
+  "live_status": 200,
+  "intervention_id": "debd3a2879bc123dbbac191a96a552a5",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-much-hiit-cardio-for-fat-loss/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 66951,
+  "backup": "backups/gearuptofit.com/66951-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:50Z",
+  "live_status": 200,
+  "intervention_id": "a3b57fca2465387925b6ca098b8543f8",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-achieve-your-fitness-goals-after-40s/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 44924,
+  "backup": "backups/gearuptofit.com/44924-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:54Z",
+  "live_status": 200,
+  "intervention_id": "8b473e35675380d16813af9ea71a4fc5",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-burn-fat-fast-with-high-intensity-resistance-training/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 54395,
+  "backup": "backups/gearuptofit.com/54395-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:21:57Z",
+  "live_status": 200,
+  "intervention_id": "78ee8449e21b2dbd26d563cb55e7fe12",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-change-fitness-goals-on-apple-watch/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 48912,
+  "backup": "backups/gearuptofit.com/48912-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:01Z",
+  "live_status": 200,
+  "intervention_id": "04bc8863823dcb74d575e37050b89c93",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-choose-the-best-home-gym-equipment-on-a-budget/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 67640,
+  "backup": "backups/gearuptofit.com/67640-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:04Z",
+  "live_status": 200,
+  "intervention_id": "ffdcf05bb7809a258d3d2714538537f4",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-choose-the-best-running-shoe/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 48690,
+  "backup": "backups/gearuptofit.com/48690-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:08Z",
+  "live_status": 200,
+  "intervention_id": "e69496a18a40cfb9490c40987dddfe5f",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-find-a-personal-trainer/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 67454,
+  "backup": "backups/gearuptofit.com/67454-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:11Z",
+  "live_status": 200,
+  "intervention_id": "fcef737a21a1dd2b6073be9b590ac667",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-get-started-with-running/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 67459,
+  "backup": "backups/gearuptofit.com/67459-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:15Z",
+  "live_status": 200,
+  "intervention_id": "4e651cb37a0e395b9edf8b49c9cedd91",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-increase-v02-max/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 3,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 3
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 71039,
+  "backup": "backups/gearuptofit.com/71039-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:18Z",
+  "live_status": 200,
+  "intervention_id": "792dc24ddc98b7a33c5c0bb9bcedc9a6",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/how-to-make-fitness-a-part-of-your-lifestyle/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 67448,
+  "backup": "backups/gearuptofit.com/67448-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:22Z",
+  "live_status": 200,
+  "intervention_id": "4217f99e02fced90cdba2a8ba88c0269",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/improving-your-running-performance/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 37508,
+  "backup": "backups/gearuptofit.com/37508-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:26Z",
+  "live_status": 200,
+  "intervention_id": "92b571b68663499a1c7393a1838ff781",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/intermittent-fasting-and-hiit-synergy/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 73130,
+  "backup": "backups/gearuptofit.com/73130-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:30Z",
+  "live_status": 200,
+  "intervention_id": "eb270120bd7f888efd294174e3767013",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/is-crossfit-bad-for-you/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 2
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 68730,
+  "backup": "backups/gearuptofit.com/68730-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:35Z",
+  "live_status": 200,
+  "intervention_id": "f5bb0f1e78026cdbe7e9989671e17da4",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/make-fitness-easier-in-your-home/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/running/interval-training-for-runners": "https://gearuptofit.com/running/interval-training-for-runners/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/running/interval-training-for-runners/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/running/interval-training-for-runners"
+  ],
+  "post_id": 54103,
+  "backup": "backups/gearuptofit.com/54103-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:39Z",
+  "live_status": 200,
+  "intervention_id": "30aad38e982dadf55018a236770ebebc",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/outdoor-activities-to-get-your-body-moving/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 51328,
+  "backup": "backups/gearuptofit.com/51328-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:42Z",
+  "live_status": 200,
+  "intervention_id": "3cb45b75a168cbb652ed7dde4a0c3918",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/overcome-knee-problems/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 39515,
+  "backup": "backups/gearuptofit.com/39515-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:46Z",
+  "live_status": 200,
+  "intervention_id": "69449fcda2317681bec504a9a5943b64",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/fitness/resistance-band-workouts/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptofit.com/review/best-treadmill/": "https://gearuptofit.com/review/best-treadmills-for-home/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptofit.com/review/best-treadmills-for-home/": 1
+  },
+  "changed": [
+   "https://gearuptofit.com/review/best-treadmill/"
+  ],
+  "post_id": 72141,
+  "backup": "backups/gearuptofit.com/72141-2026-12-14-internal_redirect.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:22:49Z",
+  "live_status": 200,
+  "intervention_id": "08233212cdd20bc3ea4fe0e534f88a72",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 133 characters"
  }
 ]

@@ -296,7 +296,8 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         live, _ = facts(u)
         pub = _public_post(site, u, "id,status,yoast_head_json")
         yo = ((pub or {}).get("yoast_head_json") or {}).get("robots") if isinstance((pub or {}).get("yoast_head_json"), dict) else None
-        plugin = (str(yo.get("index") or "") if isinstance(yo, dict) else "")
+        plugin = (str(yo.get("index") or "").lower() if isinstance(yo, dict) else "")
+        plugin = plugin if plugin in ("index", "noindex") else ""
         plugin_name = "Yoast" if plugin else ""
         if not plugin and wp is not None and wp_has_robots and isinstance(pub, dict) and pub.get("id"):
             try:
@@ -304,14 +305,19 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                 plug, _ = prune._robots_helper(wp)
                 state = prune._read_state(wp, str(pub.get("_kind") or "posts"), int(pub["id"])) or {}
                 key = prune.ROBOTS_KEYS.get(plug)
-                meta = state.get("meta") or {}
-                rob = prune._noindex_value(plug, meta[key])[1] if key in meta and plug else None
-                if rob is True:
-                    plugin = "noindex"
-                    plugin_name = wp.seo_plugin() or "SEO plugin"
-                elif rob is False:
-                    plugin = "index"
-                    plugin_name = wp.seo_plugin() or "SEO plugin"
+                meta = state.get("meta")
+                # An absent, malformed or unsupported field is unknown, not "index".
+                # The read-only probe must use the same actual REST contract as the
+                # approved repair, rather than a removed get_robots() interface.
+                raw = meta.get(key) if isinstance(meta, dict) and key else None
+                if plug == "yoast" and isinstance(raw, (str, int)) and not isinstance(raw, bool) and str(raw) in ("", "0", "1", "2"):
+                    plugin = "noindex" if str(raw) == "1" else "index"
+                    plugin_name = plug
+                elif plug == "rankmath" and isinstance(raw, list) and all(isinstance(d, str) for d in raw):
+                    directives = set(raw)
+                    if directives <= prune.RANKMATH_KNOWN and not {"index", "noindex"} <= directives:
+                        plugin = "noindex" if "noindex" in directives else "index"
+                        plugin_name = plug
             except Exception:
                 pass
         served = None if live is None else ("noindex" in str(live.get("robots") or ""))

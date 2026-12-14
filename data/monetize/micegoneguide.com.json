@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "summary": {
   "pages": 46,
   "monetized": 44,
@@ -11,22 +11,15 @@
   "no_channel_pages": 2,
   "no_disclosure": 0
  },
- "items": [
-  {
-   "url": "https://micegoneguide.com/",
-   "issue": "GA4 recorded 0 outbound link clicks in 28 days on pages with a combined 1125 sessions",
-   "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
-   "impact": 3.0
-  }
- ],
+ "items": [],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-09",
-  "end": "2026-12-06",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
   "tracked": false,
   "outbound_clicks": 0,
   "clicks": 0,
-  "sessions": 1125,
+  "sessions": 1025,
   "amazon_clicks": 0,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [],
@@ -38,6 +31,6 @@
   "robots": "allowed",
   "amazon_links": "34 audited pages link to Amazon",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-07"
+  "checked": "2026-12-14"
  }
 }

@@ -1,28 +1,43 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "summary": {
-  "pages": 530,
-  "monetized": 516,
-  "affiliate_pages": 362,
-  "ad_pages": 481,
+  "pages": 468,
+  "monetized": 320,
+  "affiliate_pages": 320,
+  "ad_pages": 8,
   "email_capture_pages": 0,
   "email_only_pages": 0,
-  "multi_channel_pages": 327,
-  "no_channel_pages": 14,
+  "multi_channel_pages": 8,
+  "no_channel_pages": 148,
   "no_disclosure": 0
  },
  "items": [
   {
-   "url": "https://gearuptofit.com/shoe-finder/",
-   "issue": "demand 11, earns nothing",
+   "url": "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
+   "issue": "demand 9, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 10.8
+   "impact": 9.1
   },
   {
    "url": "https://gearuptofit.com/fitness/low-impact-workout/",
-   "issue": "266 sessions, 1 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
-   "impact": 7.3
+   "issue": "304 sessions, 1 affiliate links, 0 affiliate clicks in 28 days; the engine checked 1 affiliate link(s) on 2026-12-14: 0 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 8.1,
+   "liveness": {
+    "url": "https://gearuptofit.com/fitness/low-impact-workout/",
+    "day": "2026-12-14",
+    "checked": 1,
+    "live": 0,
+    "dead": [],
+    "unknown": 1,
+    "links": 1
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "issue": "demand 8, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 7.9
   },
   {
    "url": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
@@ -31,16 +46,19 @@
    "impact": 6.2
   },
   {
-   "url": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 5.7
-  },
-  {
    "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
-   "issue": "183 sessions, 7 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
-   "impact": 5.7
+   "issue": "182 sessions, 7 affiliate links, 0 affiliate clicks in 28 days; the engine checked 5 affiliate link(s) on 2026-12-14: 1 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 5.6,
+   "liveness": {
+    "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
+    "day": "2026-12-14",
+    "checked": 5,
+    "live": 1,
+    "dead": [],
+    "unknown": 4,
+    "links": 5
+   }
   },
   {
    "url": "https://gearuptofit.com/fitness/crossfit-vs-weightlifting/",
@@ -49,27 +67,51 @@
    "impact": 3.5
   },
   {
-   "url": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+   "url": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3.3
   },
   {
    "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
-   "issue": "67 sessions, 4 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
-   "impact": 3.3
+   "issue": "66 sessions, 4 affiliate links, 0 affiliate clicks in 28 days; the engine checked 2 affiliate link(s) on 2026-12-14: 1 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 3.3,
+   "liveness": {
+    "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+    "day": "2026-12-14",
+    "checked": 2,
+    "live": 1,
+    "dead": [],
+    "unknown": 1,
+    "links": 2
+   }
   },
   {
    "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
-   "issue": "65 sessions, 6 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
-   "impact": 3.3
+   "issue": "58 sessions, 6 affiliate links, 0 affiliate clicks in 28 days; the engine checked 3 affiliate link(s) on 2026-12-14: 2 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 3.2,
+   "liveness": {
+    "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
+    "day": "2026-12-14",
+    "checked": 3,
+    "live": 2,
+    "dead": [],
+    "unknown": 1,
+    "links": 3
+   }
   },
   {
-   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
-   "issue": "57 sessions, 14 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
+   "url": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.1
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3.1
   },
   {
@@ -109,12 +151,6 @@
    "impact": 3
   },
   {
-   "url": "https://gearuptofit.com/fitness/tabata-vs-hiit/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://gearuptofit.com/running/does-running-give-you-abs/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
@@ -128,12 +164,6 @@
   },
   {
    "url": "https://gearuptofit.com/fitness/the-best-cardio-for-weight-loss/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -163,91 +193,96 @@
    "impact": 3
   },
   {
+   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+   "issue": "51 sessions, 12 affiliate links, 0 affiliate clicks in 28 days; the engine checked 6 affiliate link(s) on 2026-12-14: 5 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 3.0,
+   "liveness": {
+    "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+    "day": "2026-12-14",
+    "checked": 6,
+    "live": 5,
+    "dead": [],
+    "unknown": 1,
+    "links": 6
+   }
+  },
+  {
    "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
    "issue": "51 sessions, 2 affiliate links, 0 affiliate clicks in 28 days",
-   "action": "check the affiliate links still work and put the top pick next to the answer",
+   "action": "put the top pick next to the answer",
    "impact": 3.0
   }
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-09",
-  "end": "2026-12-06",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
   "tracked": true,
-  "outbound_clicks": 89,
-  "clicks": 88,
-  "sessions": 7194,
-  "amazon_clicks": 88,
+  "outbound_clicks": 71,
+  "clicks": 69,
+  "sessions": 5989,
+  "amazon_clicks": 69,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [
    {
-    "url": "https://gearuptofit.com/review/best-smartwatches-for-kids/",
-    "clicks": 13,
-    "sessions": 67,
-    "ctr": 0.194,
-    "affiliate_links": 18,
-    "link_domains": {
-     "amazon.com": 13
-    }
-   },
-   {
     "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
-    "clicks": 10,
-    "sessions": 82,
-    "ctr": 0.122,
+    "clicks": 7,
+    "sessions": 68,
+    "ctr": 0.103,
     "affiliate_links": 18,
     "link_domains": {
-     "amazon.com": 10
+     "amazon.com": 7
     }
    },
    {
     "url": "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
-    "clicks": 8,
-    "sessions": 27,
-    "ctr": 0.296,
+    "clicks": 6,
+    "sessions": 12,
+    "ctr": 0.5,
     "affiliate_links": 19,
     "link_domains": {
-     "amazon.com": 8
+     "amazon.com": 6
     }
    },
    {
-    "url": "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
-    "clicks": 4,
-    "sessions": 86,
-    "ctr": 0.047,
-    "affiliate_links": 6,
+    "url": "https://gearuptofit.com/review/best-smartwatches-for-kids/",
+    "clicks": 5,
+    "sessions": 52,
+    "ctr": 0.096,
+    "affiliate_links": 18,
     "link_domains": {
-     "amazon.com": 4
+     "amazon.com": 5
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+    "clicks": 5,
+    "sessions": 33,
+    "ctr": 0.152,
+    "affiliate_links": 12,
+    "link_domains": {
+     "amazon.com": 5
     }
    },
    {
     "url": "https://gearuptofit.com/shoe-finder/",
     "clicks": 4,
-    "sessions": 52,
-    "ctr": 0.077,
+    "sessions": 68,
+    "ctr": 0.059,
     "affiliate_links": 0,
     "link_domains": {
      "amazon.com": 4
     }
    },
    {
-    "url": "https://gearuptofit.com/review/best-treadmills-for-home/",
-    "clicks": 4,
-    "sessions": 40,
-    "ctr": 0.1,
-    "affiliate_links": 18,
-    "link_domains": {
-     "amazon.com": 4
-    }
-   },
-   {
     "url": "https://gearuptofit.com/review/best-compression-boots/",
-    "clicks": 4,
-    "sessions": 17,
-    "ctr": 0.235,
+    "clicks": 3,
+    "sessions": 13,
+    "ctr": 0.231,
     "affiliate_links": 30,
     "link_domains": {
-     "amazon.com": 4
+     "amazon.com": 3
     }
    },
    {
@@ -256,16 +291,6 @@
     "sessions": 12,
     "ctr": 0.25,
     "affiliate_links": 22,
-    "link_domains": {
-     "amazon.com": 3
-    }
-   },
-   {
-    "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
-    "clicks": 3,
-    "sessions": 8,
-    "ctr": 0.375,
-    "affiliate_links": 18,
     "link_domains": {
      "amazon.com": 3
     }
@@ -293,7 +318,7 @@
    {
     "url": "https://gearuptofit.com/running/vo2-max-calculator/",
     "clicks": 2,
-    "sessions": 508,
+    "sessions": 525,
     "ctr": 0.004,
     "affiliate_links": 4,
     "link_domains": {
@@ -301,21 +326,31 @@
     }
    },
    {
-    "url": "https://gearuptofit.com/review/best-running-shoes/",
+    "url": "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
     "clicks": 2,
-    "sessions": 48,
-    "ctr": 0.042,
-    "affiliate_links": 9,
+    "sessions": 70,
+    "ctr": 0.029,
+    "affiliate_links": 6,
     "link_domains": {
      "amazon.com": 2
     }
    },
    {
-    "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+    "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
     "clicks": 2,
-    "sessions": 31,
-    "ctr": 0.065,
-    "affiliate_links": 5,
+    "sessions": 21,
+    "ctr": 0.095,
+    "affiliate_links": null,
+    "link_domains": {
+     "amazon.com": 2
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+    "clicks": 2,
+    "sessions": 11,
+    "ctr": 0.182,
+    "affiliate_links": 16,
     "link_domains": {
      "amazon.com": 2
     }
@@ -323,19 +358,19 @@
    {
     "url": "https://gearuptofit.com/review/apple-watch-series-12/",
     "clicks": 1,
-    "sessions": 64,
-    "ctr": 0.016,
+    "sessions": 60,
+    "ctr": 0.017,
     "affiliate_links": 5,
     "link_domains": {
      "amazon.com": 1
     }
    },
    {
-    "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+    "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
     "clicks": 1,
     "sessions": 44,
     "ctr": 0.023,
-    "affiliate_links": 18,
+    "affiliate_links": 13,
     "link_domains": {
      "amazon.com": 1
     }
@@ -343,39 +378,9 @@
    {
     "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
     "clicks": 1,
-    "sessions": 43,
-    "ctr": 0.023,
+    "sessions": 34,
+    "ctr": 0.029,
     "affiliate_links": 4,
-    "link_domains": {
-     "amazon.com": 1
-    }
-   },
-   {
-    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
-    "clicks": 1,
-    "sessions": 42,
-    "ctr": 0.024,
-    "affiliate_links": 12,
-    "link_domains": {
-     "amazon.com": 1
-    }
-   },
-   {
-    "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
-    "clicks": 1,
-    "sessions": 37,
-    "ctr": 0.027,
-    "affiliate_links": 24,
-    "link_domains": {
-     "amazon.com": 1
-    }
-   },
-   {
-    "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
-    "clicks": 1,
-    "sessions": 36,
-    "ctr": 0.028,
-    "affiliate_links": 6,
     "link_domains": {
      "amazon.com": 1
     }
@@ -383,9 +388,59 @@
    {
     "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
     "clicks": 1,
-    "sessions": 33,
-    "ctr": 0.03,
+    "sessions": 29,
+    "ctr": 0.034,
     "affiliate_links": null,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+    "clicks": 1,
+    "sessions": 28,
+    "ctr": 0.036,
+    "affiliate_links": 6,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+    "clicks": 1,
+    "sessions": 25,
+    "ctr": 0.04,
+    "affiliate_links": 24,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/garmin-fenix-8/",
+    "clicks": 1,
+    "sessions": 22,
+    "ctr": 0.045,
+    "affiliate_links": 6,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+    "clicks": 1,
+    "sessions": 22,
+    "ctr": 0.045,
+    "affiliate_links": 5,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-running-shoes/",
+    "clicks": 1,
+    "sessions": 21,
+    "ctr": 0.048,
+    "affiliate_links": 9,
     "link_domains": {
      "amazon.com": 1
     }
@@ -393,39 +448,29 @@
    {
     "url": "https://gearuptofit.com/review/nike-vomero-plus/",
     "clicks": 1,
-    "sessions": 30,
-    "ctr": 0.033,
-    "affiliate_links": 10,
+    "sessions": 21,
+    "ctr": 0.048,
+    "affiliate_links": 8,
     "link_domains": {
      "amazon.com": 1
     }
    },
    {
-    "url": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
+    "url": "https://gearuptofit.com/review/amazfit-falcon/",
     "clicks": 1,
-    "sessions": 27,
-    "ctr": 0.037,
-    "affiliate_links": null,
+    "sessions": 17,
+    "ctr": 0.059,
+    "affiliate_links": 1,
     "link_domains": {
      "amazon.com": 1
     }
    },
    {
-    "url": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
+    "url": "https://gearuptofit.com/running/best-running-sunglasses/",
     "clicks": 1,
-    "sessions": 26,
-    "ctr": 0.038,
-    "affiliate_links": 3,
-    "link_domains": {
-     "amazon.com": 1
-    }
-   },
-   {
-    "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
-    "clicks": 1,
-    "sessions": 26,
-    "ctr": 0.038,
-    "affiliate_links": 18,
+    "sessions": 15,
+    "ctr": 0.067,
+    "affiliate_links": 20,
     "link_domains": {
      "amazon.com": 1
     }
@@ -435,7 +480,7 @@
    {
     "url": "https://gearuptofit.com/fitness/low-impact-workout/",
     "clicks": 0,
-    "sessions": 266,
+    "sessions": 304,
     "ctr": 0.0,
     "affiliate_links": 1,
     "link_domains": {}
@@ -443,7 +488,7 @@
    {
     "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
     "clicks": 0,
-    "sessions": 183,
+    "sessions": 182,
     "ctr": 0.0,
     "affiliate_links": 7,
     "link_domains": {}
@@ -451,7 +496,7 @@
    {
     "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
     "clicks": 0,
-    "sessions": 67,
+    "sessions": 66,
     "ctr": 0.0,
     "affiliate_links": 4,
     "link_domains": {}
@@ -459,7 +504,7 @@
    {
     "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
     "clicks": 0,
-    "sessions": 65,
+    "sessions": 58,
     "ctr": 0.0,
     "affiliate_links": 6,
     "link_domains": {}
@@ -467,9 +512,9 @@
    {
     "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
     "clicks": 0,
-    "sessions": 57,
+    "sessions": 51,
     "ctr": 0.0,
-    "affiliate_links": 14,
+    "affiliate_links": 12,
     "link_domains": {}
    },
    {
@@ -486,8 +531,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "88 clicks on Amazon links in GA4 (2026-11-09 to 2026-12-06)",
+  "amazon_links": "69 clicks on Amazon links in GA4 (2026-11-16 to 2026-12-13)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-07"
+  "checked": "2026-12-14"
  }
 }

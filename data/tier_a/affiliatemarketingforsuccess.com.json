@@ -1,21 +1,9 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "picked": [],
  "skipped": [
   {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
-   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/blogging/the-blogging-lifestyle/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-succeed-in-email-marketing/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
@@ -23,39 +11,31 @@
    "reason": "held: this engine saved this post on 2026-12-11 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/blogging/overcoming-blog-stagnation/",
-   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
    "reason": "held: this engine saved this post on 2026-12-13 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
-   "reason": "held: this engine saved this post on 2026-12-10 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 10,
- "claims_remembered": 42,
+ "candidates": 5,
+ "claims_remembered": 46,
  "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 42
+  "tier_a_claims_remembered": 46
  },
  "timing": {
   "select": 0.1,
-  "reads": 31.8,
+  "reads": 22.2,
   "plan": 0.5,
   "writes": 0.0,
-  "posts_read": 5,
-  "seconds": 40.8
+  "posts_read": 3,
+  "seconds": 30.7
  }
 }

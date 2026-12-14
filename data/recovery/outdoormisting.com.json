@@ -1,0 +1,594 @@
+{
+ "updated": "2026-12-14",
+ "domain": "outdoormisting.com",
+ "indexed": 8,
+ "total": 21,
+ "suppressed": false,
+ "missing": [
+  "ga4_sessions_90d",
+  "affiliate_clicks_90d"
+ ],
+ "commercial_source": "ACE's data/evidence/urls.csv",
+ "rank_basis": "heuristic order, not an estimate: 10 x clicks (Google 16 months, Bing) + GA4 sessions + 0.1 x impressions + 25 x inbound links + 5 x affiliate clicks + 50 if ACE marks it commercial",
+ "counts": {
+  "cohort": 11,
+  "http_404": 0,
+  "rechecks": 0,
+  "redirect_proposals": 0,
+  "owner_checks": 0,
+  "commercial": 0,
+  "causes": {
+   "crawled_not_indexed": 3,
+   "not_discovered": 6,
+   "not_inspected": 2
+  },
+  "confirmed": 9
+ },
+ "rows": [
+  {
+   "url": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
+   "rank": 100.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 10.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 8,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions",
+   "rank": 53.0,
+   "value": {
+    "gsc_clicks_16m": 1.0,
+    "gsc_impressions_16m": 30.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 9,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": null,
+    "coverage": null,
+    "google_canonical": null,
+    "inspected": null,
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP status not recorded"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_inspected",
+    "confirmed": false,
+    "evidence": [
+     "no URL Inspection on record"
+    ],
+    "repairs": [
+     {
+      "kind": "inspect",
+      "handler": "research:url_inspection",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+   "rank": 53.0,
+   "value": {
+    "gsc_clicks_16m": 1.0,
+    "gsc_impressions_16m": 30.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 9,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+    "inspected": "2026-12-13",
+    "last_crawl": "2026-11-21"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-11-21)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-11-21)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling",
+   "rank": 48.8,
+   "value": {
+    "gsc_clicks_16m": 1.0,
+    "gsc_impressions_16m": 188.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": null,
+    "coverage": null,
+    "google_canonical": null,
+    "inspected": null,
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP status not recorded",
+    "not in the sitemap"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_inspected",
+    "confirmed": false,
+    "evidence": [
+     "no URL Inspection on record"
+    ],
+    "repairs": [
+     {
+      "kind": "inspect",
+      "handler": "research:url_inspection",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
+   "rank": 40.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 4,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-11",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/outdoor-cooling-solutions/",
+   "rank": 40.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 0,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "no internal links on our crawl"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
+   "rank": 37.2,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 72.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/",
+    "inspected": "2026-12-13",
+    "last_crawl": "2026-10-16"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-10-16)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-10-16)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/",
+   "rank": 31.6,
+   "value": {
+    "gsc_clicks_16m": 1.0,
+    "gsc_impressions_16m": 16.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+   "rank": 25.6,
+   "value": {
+    "gsc_clicks_16m": 1.0,
+    "gsc_impressions_16m": 56.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 3,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+    "inspected": "2026-12-13",
+    "last_crawl": "2026-08-18"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-08-18)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-08-18)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/",
+   "rank": 12.9,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 29.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 10,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-12",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-12, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
+   "rank": 10.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": null,
+    "affiliate_clicks_90d": null,
+    "inbound_links": 0.0,
+    "internal_inlinks": 8,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-12",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  }
+ ],
+ "tracking": {}
+}

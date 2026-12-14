@@ -1756,5 +1756,50 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "the description is already 88 characters"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+  "target": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"social interaction\" → https://frenchyfab.com/french-bulldog-social-interaction-training/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "40d5ac683b",
+  "anchor": "social interaction",
+  "how": "pair",
+  "post_id": 132,
+  "backup": "backups/frenchyfab.com/132-2026-12-14-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:18:51Z",
+  "live_status": 200,
+  "intervention_id": "93643d256797390bc8554ec5d06781aa",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://frenchyfab.com/french-bulldog-digestive-problems/",
+  "target": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Raw food\" → https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "d7b2d65c86",
+  "anchor": "Raw food",
+  "how": "pair",
+  "post_id": 12750,
+  "backup": "backups/frenchyfab.com/12750-2026-12-14-internal_links.html.gz",
+  "kept_modified": true,
+  "at": "2026-12-14T03:18:54Z",
+  "live_status": 200,
+  "intervention_id": "192a9966bee967567527a5609be138fe",
+  "actor": "fixer",
+  "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-14",
+  "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the description is already 155 characters"
  }
 ]

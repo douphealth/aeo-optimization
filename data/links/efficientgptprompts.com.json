@@ -1,69 +1,667 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "suggestions": [
   {
-   "target": "https://efficientgptprompts.com/joy-and-happiness-journal-prompts/",
-   "title": "Happiness Journal Prompts: 50 Questions for Gratitude",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "target": "https://efficientgptprompts.com/journey-through-time-prompts/",
+   "title": "Journey Through Time: Prompts | EfficientGPTPrompts",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1070.0,
    "anchors": [
-    "Joy and Happiness Journal Prompts",
-    "Happiness Journal Prompts",
-    "Joy and Happiness Journal"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/post-apocalyptic-horror-scenarios/",
-   "title": "Post-Apocalyptic Horror Scenarios | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Post-Apocalyptic Horror Scenarios"
+    "Journey Through Time"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/post-apocalyptic-ya-survival-prompts/",
-     "title": "The Power of Survival Themes in Young Adult Post-Apocalyptic Stories",
-     "relevance": 0.58,
+     "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+     "title": "The Road Not Taken: Alternative History",
+     "relevance": 0.26,
      "strength": 2.0,
-     "pagerank": 0.0086,
-     "score": 1.757
+     "pagerank": 0.0097,
+     "score": 0.792
     }
    ]
   },
   {
-   "target": "https://efficientgptprompts.com/exploring-idioms-and-phrases-prompts/",
-   "title": "Idiom Writing Prompts: Story Ideas from Phrases",
+   "target": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
+   "title": "Young Adult Fiction Writing Prompts | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "anchor",
+   "est_clicks": 0.1,
    "anchors": [
-    "Exploring Idioms and Phrases Prompts",
-    "Idiom Writing Prompts",
-    "Exploring Idioms and Phrases"
+    "Young Adult Fiction Writing Prompts",
+    "Young Adult Fiction Writing",
+    "Young Adult Fiction"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
+     "title": "Teen Mystery and Thriller Ideas",
+     "relevance": 0.21,
+     "strength": 0.0,
+     "pagerank": 0.0083,
+     "score": 0.215
+    },
+    {
+     "url": "https://efficientgptprompts.com/teen-adventure-and-survival-prompts/",
+     "title": "Teen Adventure and Survival Prompts: 30 Wilderness Ideas (2026)",
+     "relevance": 0.21,
+     "strength": 0.2,
+     "pagerank": 0.0287,
+     "score": 0.24
+    },
+    {
+     "url": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+     "title": "YA Mythology and Legend Prompts",
+     "relevance": 0.16,
+     "strength": 0.0,
+     "pagerank": 0.0093,
+     "score": 0.159
+    },
+    {
+     "url": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
+     "title": "Alien Encounter YA Story Prompts",
+     "relevance": 0.15,
+     "strength": 0.0,
+     "pagerank": 0.0085,
+     "score": 0.147
+    }
+   ]
   },
   {
-   "target": "https://efficientgptprompts.com/the-rhythm-of-the-rain/",
-   "title": "The Rhythm of the Rain: Writing Prompts & Narrative Ideas",
+   "target": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
+   "title": "Victorian Era Horror Writing Prompts: 25 Gothic Ideas",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "anchor",
+   "est_clicks": 0.1,
    "anchors": [
-    "The Rhythm of the Rain",
-    "Rhythm of the Rain"
+    "Victorian Era Horror Writing Prompts",
+    "Victorian Era Horror Writing",
+    "Victorian Era Horror"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
+     "title": "The Victorian Age: Society and Change",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.0115,
+     "score": 0.308
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/historical-drama-inspirations/",
+   "title": "Historical Drama Inspirations | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Historical Drama Inspirations"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/",
+     "title": "Nonfiction: Crafting Informative and Captivating Narratives",
+     "relevance": 0.33,
+     "strength": 2.0,
+     "pagerank": 0.0107,
+     "score": 0.981
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-power-of-love-romance-prompts/",
+   "title": "The Power of Love: Romance Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Power of Love",
+    "Power of Love"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+     "title": "Healing and Love: Overcoming Personal Traumas",
+     "relevance": 0.27,
+     "strength": 2.0,
+     "pagerank": 0.012,
+     "score": 0.819
+    },
+    {
+     "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
+     "title": "Love in the Time of War",
+     "relevance": 0.23,
+     "strength": 0.1,
+     "pagerank": 0.0145,
+     "score": 0.26
+    },
+    {
+     "url": "https://efficientgptprompts.com/the-assassins-last-target/",
+     "title": "The Assassin's Last Target",
+     "relevance": 0.14,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.14
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
+   "title": "The Relationship Between Science and Religion | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Relationship Between Science and Religion",
+    "Relationship Between Science and Religion"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-tangle-of-technology/",
+     "title": "The Tangle of Technology",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.0083,
+     "score": 0.203
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
+   "title": "Celebrity Culture Essay Prompts: Fame and Society",
+   "reason": "not indexed (stale)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Celebrity Culture Writing Prompts",
+    "Celebrity Culture Essay Prompts",
+    "Celebrity Culture Writing",
+    "Celebrity Culture",
+    "Celebrity Culture Essay"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-celebritys-last-night/",
+     "title": "The Celebrity's Last Night",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.0078,
+     "score": 0.363
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
+   "title": "The Art of Worldbuilding: Creating Immersive and Believable",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Art of Worldbuilding",
+    "Art of Worldbuilding"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
+     "title": "Virtual Reality YA Story Ideas",
+     "relevance": 0.25,
+     "strength": 2.0,
+     "pagerank": 0.0079,
+     "score": 0.753
+    },
+    {
+     "url": "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
+     "title": "Unlock Vivid Scenes: Writing Prompts & Exercises",
+     "relevance": 0.24,
+     "strength": 0.0,
+     "pagerank": 0.0096,
+     "score": 0.243
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/middle-school-debate-topics/",
+   "title": "Middle School Debate Topics | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Middle School Debate Topics"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/",
+     "title": "Persuasive Writing Topics for Teenagers",
+     "relevance": 0.29,
+     "strength": 0.2,
+     "pagerank": 0.0101,
+     "score": 0.336
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-mystery-of-the-night-sky/",
+   "title": "The Mystery of the Night Sky | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Mystery of the Night Sky",
+    "Mystery of the Night Sky"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
+     "title": "Cosmic Wonder and Space Exploration",
+     "relevance": 0.28,
+     "strength": 0.0,
+     "pagerank": 0.0089,
+     "score": 0.287
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/climate-change-challenges-and-solutions/",
+   "title": "Climate Change: Challenges and Solutions | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Climate Change"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/environmental-ya-story-themes/",
+     "title": "Environmental YA Story Themes",
+     "relevance": 0.27,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.273
+    },
+    {
+     "url": "https://efficientgptprompts.com/the-rise-of-renewable-energy/",
+     "title": "The Rise of Renewable Energy",
+     "relevance": 0.27,
+     "strength": 0.0,
+     "pagerank": 0.0088,
+     "score": 0.272
+    },
+    {
+     "url": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
+     "title": "YA Sci-Fi Writing Prompts",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.207
+    },
+    {
+     "url": "https://efficientgptprompts.com/the-human-impact-on-oceans/",
+     "title": "The Human Impact on Oceans",
+     "relevance": 0.17,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.173
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/student-life-opinion-piece-topics/",
+   "title": "Student Life Opinion Piece Topics | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Student Life Opinion Piece Topics"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/writing-for-social-impact-using-your-writing-to-make-a-difference-in-the-world/",
+     "title": "Social Impact Writing Prompts: 20 Change-Making Story Ideas (2026)",
+     "relevance": 0.29,
+     "strength": 0.0,
+     "pagerank": 0.011,
+     "score": 0.291
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/mental-health-awareness-in-the-modern-world/",
+   "title": "Mental Health Writing Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Mental Health Writing Prompts",
+    "Mental Health Writing",
+    "Mental Health"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
+     "title": "Aging and Love: Romance in Later Years",
+     "relevance": 0.26,
+     "strength": 0.1,
+     "pagerank": 0.0383,
+     "score": 0.27
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/personal-growth-journal-prompts/",
+   "title": "Personal Growth Journal Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Personal Growth Journal Prompts",
+    "Personal Growth Journal"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
+     "title": "Overcoming Challenges Journal Prompts",
+     "relevance": 0.44,
+     "strength": 0.0,
+     "pagerank": 0.0092,
+     "score": 0.453
+    },
+    {
+     "url": "https://efficientgptprompts.com/introspection-and-inner-dialogue-prompts/",
+     "title": "3 Introspection Prompts to Unlock Your Potential",
+     "relevance": 0.23,
+     "strength": 0.0,
+     "pagerank": 0.0078,
+     "score": 0.229
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
+   "title": "Magical World Prompts for Kids | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Magical World Prompts for Kids"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+     "title": "YA Mythology and Legend Prompts",
+     "relevance": 0.25,
+     "strength": 0.0,
+     "pagerank": 0.0093,
+     "score": 0.257
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/overcoming-writers-block-techniques-to-get-your-creative-juices-flowing/",
+   "title": "Overcoming Writer's Block | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Overcoming Writer’s Block",
+    "Overcoming Writer's Block"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
+     "title": "Flash Fiction Horror Prompts",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.205
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
+   "title": "Plot Development Prompts: 25 Story Arc and Twist Ideas",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Plot Development Prompts",
+    "Plot Development"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/episodic-series-concepts/",
+     "title": "Episodic Series Concepts",
+     "relevance": 0.27,
+     "strength": 0.0,
+     "pagerank": 0.0081,
+     "score": 0.277
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-industrial-revolution-progress-and-turmoil/",
+   "title": "The Industrial Revolution: Progress and Turmoil",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Industrial Revolution",
+    "Industrial Revolution"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
+     "title": "The Victorian Age: Society and Change",
+     "relevance": 0.13,
+     "strength": 0.0,
+     "pagerank": 0.0115,
+     "score": 0.137
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/understanding-different-political-systems/",
+   "title": "Demystify Political Systems: A Guide & Engaging Prompts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Demystify Political Systems"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/",
+     "title": "Design Epic Fictional Governments: Worldbuilding Prompts & Ideas",
+     "relevance": 0.28,
+     "strength": 0.0,
+     "pagerank": 0.0097,
+     "score": 0.279
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
+   "title": "Pirate Adventure Writing Prompts: 25 High Seas Ideas",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "related",
+   "est_clicks": 1084.7,
+   "anchors": [
+    "pirate writing prompts",
+    "ideas for pirate story",
+    "Pirate Adventure Writing Prompts",
+    "Pirate Adventure Writing",
+    "Pirate Adventure"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-golden-age-of-piracy-adventures-at-sea/",
+     "title": "The Golden Age of Piracy: Adventures at Sea",
+     "relevance": 0.35,
+     "strength": 0.0,
+     "pagerank": 0.0095,
+     "score": 0.356
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
+   "title": "Dark Fantasy Writing Prompts: 50 Gothic & Cursed Ideas",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "related",
+   "est_clicks": 1064.2,
+   "anchors": [
+    "prompts dark fantasy",
+    "dark fantasy writing prompts",
+    "dark fantasy writing ideas",
+    "Dark Fantasy Writing"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/psychological-horror-writing-ideas/",
+     "title": "7 Psychological Horror Writing Ideas Revealed",
+     "relevance": 0.31,
+     "strength": 2.0,
+     "pagerank": 0.0129,
+     "score": 0.943
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/interstellar-exploration-prompts/",
+   "title": "Interstellar Exploration Prompts | EfficientGPTPrompts",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "related",
+   "est_clicks": 1060.0,
+   "anchors": [
+    "Interstellar Exploration Prompts",
+    "Interstellar Exploration"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+     "title": "Cosmic Encounters: Alien Prompts",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.0097,
+     "score": 0.331
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/",
+   "title": "Persuasive Writing Topics for Teenagers | EfficientGPTPrompts",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "related",
+   "est_clicks": 1060.0,
+   "anchors": [
+    "persuasive writing topics for teens",
+    "Persuasive Writing Topics for Teenagers"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/middle-school-debate-topics/",
+     "title": "Middle School Debate Topics",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.0121,
+     "score": 0.306
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
+   "title": "Technology and Society Essay Prompts | EfficientGPTPrompts",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "related",
+   "est_clicks": 1051.0,
+   "anchors": [
+    "Technology and Society Essay Prompts",
+    "Technology and Society Essay"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/high-school-reflective-essay-prompts/",
+     "title": "High School Reflective Essay Prompts",
+     "relevance": 0.34,
+     "strength": 0.0,
+     "pagerank": 0.0258,
+     "score": 0.349
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
+   "title": "Apocalyptic Horror Writing Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Apocalyptic Horror Writing Prompts",
+    "Apocalyptic Horror Writing"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
+     "title": "Dark Horizons: Apocalyptic Prompts",
+     "relevance": 0.37,
+     "strength": 0.0,
+     "pagerank": 0.0083,
+     "score": 0.378
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
+   "title": "Futuristic Technology and Innovations | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Futuristic Technology and Innovations"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
+     "title": "Futuristic Utopia YA Ideas",
+     "relevance": 0.35,
+     "strength": 0.0,
+     "pagerank": 0.0094,
+     "score": 0.356
+    }
+   ]
   },
   {
    "target": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
    "title": "Travel Reflection Journal Prompts | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "Travel Reflection Journal Prompts",
     "Travel Reflection Journal"
@@ -71,68 +669,12 @@
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
-     "title": "Nature Journal Prompts: Observation & Reflection Ideas",
-     "relevance": 0.63,
-     "strength": 10.3,
-     "pagerank": 0.008,
-     "score": 7.151
-    },
-    {
-     "url": "https://efficientgptprompts.com/current-events-journaling-prompts/",
-     "title": "Current Events Journal Prompts: 100 Media Literacy Questions",
-     "relevance": 0.63,
-     "strength": 0.5,
-     "pagerank": 0.0117,
-     "score": 0.947
-    },
-    {
-     "url": "https://efficientgptprompts.com/letting-go-journal-prompts/",
-     "title": "Letting Go Journal Prompts: 50 Questions for Closure",
-     "relevance": 0.63,
-     "strength": 0.2,
-     "pagerank": 0.0087,
-     "score": 0.78
-    },
-    {
-     "url": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
-     "title": "Childhood Memory Journal Prompts: 75 Reflection Questions",
-     "relevance": 0.63,
-     "strength": 0.2,
-     "pagerank": 0.0299,
-     "score": 0.762
-    },
-    {
-     "url": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
-     "title": "Overcoming Challenges Journal Prompts: 50 Reflection Ideas",
-     "relevance": 0.63,
-     "strength": 0.0,
-     "pagerank": 0.0084,
-     "score": 0.653
-    },
-    {
-     "url": "https://efficientgptprompts.com/daily-successes-journal-prompts/",
-     "title": "Daily Success Journal Prompts: 50 Reflection Questions",
-     "relevance": 0.63,
-     "strength": 0.0,
-     "pagerank": 0.0084,
-     "score": 0.653
-    },
-    {
-     "url": "https://efficientgptprompts.com/spiritual-reflection-journal-prompts/",
-     "title": "Spiritual Reflection Journal Prompts | EfficientGPTPrompts",
-     "relevance": 0.63,
-     "strength": 0.0,
-     "pagerank": 0.0099,
-     "score": 0.642
-    },
-    {
      "url": "https://efficientgptprompts.com/relationship-reflection-journal-prompts/",
-     "title": "Relationship Reflection Journal Prompts | EfficientGPTPrompts",
-     "relevance": 0.63,
+     "title": "Relationship Reflection Journal Prompts",
+     "relevance": 0.42,
      "strength": 0.0,
-     "pagerank": 0.0088,
-     "score": 0.641
+     "pagerank": 0.0109,
+     "score": 0.423
     }
    ]
   },
@@ -140,155 +682,63 @@
    "target": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
    "title": "Cosmic Encounters: Alien Prompts | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "Cosmic Encounters"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
-     "title": "Alien Encounter YA Story Prompts | EfficientGPTPrompts",
-     "relevance": 0.67,
-     "strength": 0.0,
-     "pagerank": 0.0078,
-     "score": 0.677
-    },
-    {
-     "url": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
-     "title": "Cosmic Wonder and Space Exploration | EfficientGPTPrompts",
+     "url": "https://efficientgptprompts.com/interstellar-exploration-prompts/",
+     "title": "Interstellar Exploration Prompts",
      "relevance": 0.33,
      "strength": 0.0,
-     "pagerank": 0.0083,
-     "score": 0.335
-    },
-    {
-     "url": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear/",
-     "title": "Sci-Fi Horror and Cosmic Fear | EfficientGPTPrompts",
-     "relevance": 0.33,
-     "strength": 0.0,
-     "pagerank": 0.0081,
-     "score": 0.335
+     "pagerank": 0.0082,
+     "score": 0.332
     }
    ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
-   "title": "Cyberpunk YA Writing Ideas: Prompts for Near-Future Fiction",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Cyberpunk YA Writing Ideas",
-    "Cyberpunk YA Writing"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
-   "title": "Inner Demons: Psychological Thriller Prompts | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Inner Demons"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/disability-representation-prompts/",
-   "title": "Disability Representation Writing Guide | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Disability Representation Writing Guide",
-    "Disability Representation Writing",
-    "Disability Representation"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
-   "title": "Virtual Reality and Simulation Writing Prompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Virtual Reality and Simulation Writing Prompts",
-    "Virtual Reality and Simulation Writing",
-    "Virtual Reality and Simulation"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/world-war-ii-untold-stories/",
-   "title": "World War II Writing Prompts: 25 Untold Stories (2026)",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "world war 2 writing",
-    "World War II Writing Prompts",
-    "World War II Writing",
-    "World War II"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/forgiveness-and-reconciliation-prompts/",
-   "title": "Forgiveness Journal Prompts: 50 Reconciliation Questions",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Forgiveness Journal Prompts",
-    "Forgiveness Journal"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
-   "title": "Philosophical Questions for High Schoolers: Debate Prompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "high school school philosophy discussion questions",
-    "philosophy questions for high schoolers",
-    "Philosophical Questions for High Schoolers"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
    "title": "Exploring Different Cultures and Traditions | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "Exploring Different Cultures and Traditions"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/cultural-and-folk-tales-for-children/",
+     "title": "Cultural and Folk Tales for Children",
+     "relevance": 0.34,
+     "strength": 0.0,
+     "pagerank": 0.0082,
+     "score": 0.349
+    }
+   ]
   },
   {
-   "target": "https://efficientgptprompts.com/the-future-of-space-exploration/",
-   "title": "The Future of Space Exploration | EfficientGPTPrompts",
+   "target": "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
+   "title": "Supernatural YA Story Ideas: Plot Prompts for Writers",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
-    "The Future of Space Exploration",
-    "Future of Space Exploration"
+    "Supernatural YA Story Ideas",
+    "Supernatural YA Story"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/science-fiction-futuristic-visions-space-exploration-and-technological-advancements/",
-     "title": "Science Fiction: Futuristic Visions, Space Exploration",
-     "relevance": 0.66,
-     "strength": 0.0,
-     "pagerank": 0.0076,
-     "score": 0.666
+     "url": "https://efficientgptprompts.com/supernatural-horror-writing-prompts/",
+     "title": "Supernatural Horror Writing Prompts",
+     "relevance": 0.39,
+     "strength": 2.0,
+     "pagerank": 0.0086,
+     "score": 1.185
     }
    ]
   },
@@ -296,7 +746,8 @@
    "target": "https://efficientgptprompts.com/teen-detective-story-ideas/",
    "title": "Teen Detective Story Ideas: Prompts for Mystery Writers",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "Teen Detective Story Prompts",
     "Teen Detective Story Ideas",
@@ -306,282 +757,66 @@
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
-     "title": "Mystery Writing Prompts: 100 Detective & Cold Case Ideas",
-     "relevance": 0.43,
-     "strength": 6.2,
-     "pagerank": 0.0114,
-     "score": 3.085
-    },
-    {
-     "url": "https://efficientgptprompts.com/film-noir-style-stories/",
-     "title": "Film Noir Writing Prompts | EfficientGPTPrompts",
-     "relevance": 0.36,
-     "strength": 0.3,
-     "pagerank": 0.0305,
-     "score": 0.449
-    }
-   ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/high-school-reflective-essay-prompts/",
-   "title": "High School Reflective Essay Prompts | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "High School Reflective Essay Prompts",
-    "High School Reflective Essay"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
-   "title": "Fairy Tale Rewriting Ideas: Prompts for Modern Retellings",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Fairy Tale Rewriting Ideas",
-    "Fairy Tale Rewriting"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
-   "title": "Anxiety Journal Prompts: 30 Stress Relief Writing Exercises",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Anxiety Journal Prompts",
-    "Anxiety Journal"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/current-events-journaling-prompts/",
-   "title": "Current Events Journal Prompts: 100 Media Literacy Questions",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "current events journal prompts",
-    "Current Events Journal Prompts for Students"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/cultivating-resilience-journal-prompts/",
-   "title": "Resilience Journal Prompts: 50 Questions for Tough Seasons",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Resilience Journal Prompts",
-    "Resilience Journal"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/",
-   "title": "Wilderness Survival Writing Prompts: 75 Isolation & Rescue Ideas",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Wilderness Survival Writing Prompts",
-    "Wilderness Survival Writing"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/survival-scenario-challenges/",
-   "title": "Survival Scenario Writing Prompts for Scripts & Stories",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Survival Scenario Writing Prompts",
-    "Survival Scenario Writing Prompts for Scripts & Stories",
-    "Survival Scenario Writing"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://efficientgptprompts.com/post-apocalyptic-ya-survival-prompts/",
-     "title": "The Power of Survival Themes in Young Adult Post-Apocalyptic Stories",
-     "relevance": 0.35,
-     "strength": 2.0,
-     "pagerank": 0.0086,
-     "score": 1.06
-    },
-    {
-     "url": "https://efficientgptprompts.com/survival-horror-scenario-prompts/",
-     "title": "Survival Horror Scenario Prompts | EfficientGPTPrompts",
-     "relevance": 0.38,
+     "url": "https://efficientgptprompts.com/detective-stories-for-children/",
+     "title": "Detective Stories for Children",
+     "relevance": 0.3,
      "strength": 0.0,
-     "pagerank": 0.0095,
-     "score": 0.386
+     "pagerank": 0.0079,
+     "score": 0.307
     }
    ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/childhood-memories-journal-prompts/",
-   "title": "Childhood Memory Journal Prompts: 75 Reflection Questions",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Childhood Memory Journal Prompts",
-    "Childhood Memory Journal"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://efficientgptprompts.com/biographical-story-ideas/",
    "title": "Biography Writing Prompts: 50 Life Story Ideas",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
-    "ideas for a biography",
     "Biography Writing Prompts",
     "Biography Writing"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
-   "title": "Young Adult Fiction Writing Prompts | EfficientGPTPrompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Young Adult Fiction Writing Prompts",
-    "Young Adult Fiction Writing",
-    "Young Adult Fiction"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/mindful-eating-journal-prompts/",
-   "title": "Mindful Eating Journal Prompts: 50 Food Awareness Exercises",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Mindful Eating Journal Prompts",
-    "Mindful Eating Journal"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
-   "title": "Magical School YA Story Prompts: Academy Fantasy Ideas",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "magic academy writing prompts",
-    "Magical School YA Story Prompts",
-    "Magical School YA Story",
-    "Magical School YA",
-    "Magical School"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/horror-comedy-writing-prompts/",
-   "title": "Horror Comedy Writing Prompts: Scary-Funny Story Ideas",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Horror Comedy Writing Prompts",
-    "Horror Comedy Writing",
-    "Horror Comedy"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
-   "title": "Underwater Horror Story Ideas: 25 Deep-Sea Prompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Underwater Horror Story Ideas",
-    "Underwater Horror Story",
-    "Underwater Horror"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/mystery-island-exploration-stories/",
-   "title": "Mystery Island Story Prompts: Exploration Ideas",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Mystery Island Exploration Prompts",
-    "Mystery Island Story Prompts",
-    "Mystery Island Exploration"
-   ],
-   "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/isolated-island-mystery/",
-     "title": "Isolated Island Mystery | EfficientGPTPrompts",
-     "relevance": 0.43,
-     "strength": 0.0,
-     "pagerank": 0.0084,
-     "score": 0.433
+     "url": "https://efficientgptprompts.com/historical-figure-biography-prompts/",
+     "title": "Historical Figure Biography Prompts",
+     "relevance": 0.36,
+     "strength": 2.1,
+     "pagerank": 0.01,
+     "score": 1.1
     }
    ]
-  },
-  {
-   "target": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
-   "title": "Ethical Dilemmas in Sci-Fi: Society-Building Prompts",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Ethical Dilemmas in Advanced Sci-Fi Societies",
-    "Ethical Dilemmas in Sci-Fi"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://efficientgptprompts.com/body-horror-writing-ideas/",
-   "title": "Body Horror Writing Prompts: 25 Ideas & How to Write Them",
-   "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Body Horror Writing Ideas",
-    "Body Horror Writing Prompts",
-    "Body Horror Writing",
-    "Body Horror"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://efficientgptprompts.com/space-opera-drama-prompts/",
    "title": "Space Opera Writing Prompts | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "Space Opera Writing Prompts",
     "Space Opera Writing",
     "Space Opera"
    ],
    "context": {},
-   "sources": []
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
+     "title": "Tales of Tomorrow: 25 Dystopian Writing Prompts (2026)",
+     "relevance": 0.4,
+     "strength": 2.0,
+     "pagerank": 0.0297,
+     "score": 1.221
+    }
+   ]
   },
   {
    "target": "https://efficientgptprompts.com/the-significance-of-historical-events/",
    "title": "The Significance of Historical Events | EfficientGPTPrompts",
    "reason": "not indexed (stale)",
-   "est_clicks": 0.0,
+   "how": "related",
+   "est_clicks": 0.1,
    "anchors": [
     "The Significance of Historical Events",
     "Significance of Historical Events"
@@ -589,82 +824,1468 @@
    "context": {},
    "sources": [
     {
-     "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
-     "title": "Historical Event Writing Prompts: 75 Research Questions",
-     "relevance": 0.6,
-     "strength": 9.6,
-     "pagerank": 0.0096,
-     "score": 6.344
-    },
-    {
      "url": "https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/",
-     "title": "Historical Fiction Prompts | EfficientGPTPrompts",
-     "relevance": 0.6,
+     "title": "Historical Fiction Prompts: 35 Eras and Events to Write (2026)",
+     "relevance": 0.31,
      "strength": 2.0,
+     "pagerank": 0.0163,
+     "score": 0.924
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/creative-book-report-ideas/",
+   "title": "Creative Book Report Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Creative Book Report Ideas",
+    "Creative Book Report"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/supernatural-and-paranormal-themes/",
+     "title": "Supernatural and Paranormal Themes",
+     "relevance": 0.43,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.434
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/teen-mystery-and-thriller-ideas/",
+   "title": "Teen Mystery and Thriller Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Teen Mystery and Thriller Ideas",
+    "Teen Mystery and Thriller"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/teen-spy-and-espionage-prompts/",
+     "title": "Teen Spy and Espionage Prompts",
+     "relevance": 0.35,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.356
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/teen-spy-and-espionage-prompts/",
+   "title": "Teen Spy and Espionage Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Teen Spy and Espionage Prompts",
+    "Teen Spy and Espionage"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-cold-war-espionage-and-intrigue/",
+     "title": "The Cold War: Espionage and Intrigue",
+     "relevance": 0.34,
+     "strength": 2.0,
+     "pagerank": 0.0124,
+     "score": 1.024
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/overcoming-challenges-journal-prompts/",
+   "title": "Overcoming Challenges Journal Prompts: 50 Reflection Ideas",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Overcoming Challenges Journal Prompts",
+    "Overcoming Challenges Journal"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/personal-growth-journal-prompts/",
+     "title": "Personal Growth Journal Prompts",
+     "relevance": 0.43,
+     "strength": 0.0,
+     "pagerank": 0.0081,
+     "score": 0.431
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/holiday-romance-adventures/",
+   "title": "Holiday Romance Adventures | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Holiday Romance Adventures"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/holiday-themed-story-prompts/",
+     "title": "Holiday Themed Story Prompts",
+     "relevance": 0.34,
+     "strength": 0.1,
+     "pagerank": 0.0096,
+     "score": 0.375
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/ya-sci-fi-writing-prompts/",
+   "title": "YA Sci-Fi Writing Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "YA Sci-Fi Writing Prompts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/sci-fi-universe-concepts/",
+     "title": "Sci-Fi Universe Concepts",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0082,
+     "score": 0.313
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+   "title": "Time Travel Story Ideas and Writing Prompts for Writers",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Time Travel Adventure Ideas"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
+     "title": "Love Beyond Time: Time Travel Romance",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.0102,
+     "score": 0.308
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/supernatural-and-paranormal-themes/",
+   "title": "Supernatural and Paranormal Themes | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Supernatural and Paranormal Themes"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/mystery-and-thriller-unraveling-enigmas-suspenseful-plots-and-intriguing-characters/",
+     "title": "Mystery and Thriller: Unraveling Enigmas, Suspenseful Plots, and Intriguing Characters",
+     "relevance": 0.43,
+     "strength": 0.0,
+     "pagerank": 0.0098,
+     "score": 0.44
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/alien-civilizations-and-first-contact/",
+   "title": "Alien Civilizations and First Contact | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Alien Civilizations and First Contact"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/alien-encounter-horror-prompts/",
+     "title": "Alien Encounter Horror Prompts",
+     "relevance": 0.46,
+     "strength": 2.0,
+     "pagerank": 0.0097,
+     "score": 1.373
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/building-vocabulary-story-prompts/",
+   "title": "Building Vocabulary Story Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Building Vocabulary Story Prompts",
+    "Building Vocabulary Story",
+    "Building Vocabulary"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-world-of-mythology-writing-prompts/",
+     "title": "The World of Mythology: Writing Prompts",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.016,
+     "score": 0.309
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/",
+   "title": "Friendship and Teamwork Story Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Friendship and Teamwork Story Ideas",
+    "Friendship and Teamwork Story",
+    "Friendship and Teamwork"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/sports-and-teamwork-ya-prompts/",
+     "title": "Sports and Teamwork YA Prompts",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.336
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/ya-horror-story-ideas/",
+   "title": "YA Horror Story Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "YA Horror Story Ideas"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
+     "title": "Flash Fiction Horror Prompts",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.331
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
+   "title": "Magical Realism Love Stories: Prompts & Story Ideas",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Magical Realism in Love Stories",
+    "Magical Realism Love Stories"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/",
+     "title": "Friendship and Teamwork Story Ideas",
+     "relevance": 0.38,
+     "strength": 0.0,
+     "pagerank": 0.0091,
+     "score": 0.381
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/second-chance-at-romance/",
+   "title": "Second Chance Romance Prompts: Reunion Story Ideas",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Second Chance Romance Writing Prompts",
+    "Second Chance Romance Prompts",
+    "Second Chance Romance Writing",
+    "Second Chance Romance"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
+     "title": "Aging and Love: Romance in Later Years",
+     "relevance": 0.3,
+     "strength": 0.1,
+     "pagerank": 0.0383,
+     "score": 0.322
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
+   "title": "Dystopian World YA Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Dystopian World YA Prompts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/everyday-heroes-childrens-stories/",
+     "title": "Everyday Heroes Children’s Stories",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.009,
+     "score": 0.364
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/mythical-creatures-and-legends/",
+   "title": "Mythical Creatures and Legends | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Mythical Creatures and Legends"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
+     "title": "Fantasy Worlds and Romantic Quests",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.0088,
+     "score": 0.334
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
+   "title": "Alien Encounter YA Story Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Alien Encounter YA Story Prompts",
+    "Alien Encounter YA Story"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/alien-civilizations-and-first-contact/",
+     "title": "Alien Civilizations and First Contact",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.0083,
+     "score": 0.367
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/underwater-world-story-prompts/",
+   "title": "Underwater World Story Prompts: Ocean-Bound Ideas",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Underwater World Story Prompts",
+    "Underwater World Story"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
+     "title": "Underwater Worlds and Aquatic Civilizations",
+     "relevance": 0.45,
+     "strength": 2.0,
+     "pagerank": 0.0101,
+     "score": 1.359
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
+   "title": "Nature Story Ideas for Writers: Prompts, Settings & Conflict",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Nature and Environment Story Ideas",
+    "Nature Story Ideas for Writers",
+    "Nature and Environment Story"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/childrens-literature-prompts-for-engaging-and-educational-stories/",
+     "title": "Children's Literature: Prompts for Engaging and Educational Stories",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0107,
+     "score": 0.315
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+   "title": "Twist of Fate: Unexpected Plot Twist Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Twist of Fate"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
+     "title": "Plot Development Prompts: 25 Story Arc and Twist Ideas (2026)",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0107,
+     "score": 0.321
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
+   "title": "Mythical Creature Writing Prompts for Kids: 60 Ideas",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Mythical Creature Writing Prompts for Kids"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/time-travel-adventures-for-kids/",
+     "title": "Time Travel Adventure Prompts for Kids: 20 Kid-Friendly Ideas (2026)",
+     "relevance": 0.31,
+     "strength": 2.7,
+     "pagerank": 0.0411,
+     "score": 1.134
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/fantasy-kingdom-story-ideas/",
+   "title": "Fantasy Kingdom Story Ideas: Prompts for Worldbuilders",
+   "reason": "not indexed (stale)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Fantasy Kingdom Story Ideas",
+    "Fantasy Kingdom Story"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
+     "title": "Dark Fantasy Writing Prompts: 50 Gothic, Cursed, Monster, and Moral-Dilemma Ideas",
+     "relevance": 0.31,
+     "strength": 0.6,
+     "pagerank": 0.0412,
+     "score": 0.489
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/life-lessons-journal-prompts/",
+   "title": "Life Lessons Journal Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Life Lessons Journal Prompts",
+    "Life Lessons Journal"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/self-discovery-journal-questions/",
+     "title": "Self-Discovery Journal Questions",
+     "relevance": 0.4,
+     "strength": 2.0,
+     "pagerank": 0.0133,
+     "score": 1.2
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/lgbtq-ya-story-ideas/",
+   "title": "LGBTQ+ YA Story Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "LGBTQ+ YA Story Ideas"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
+     "title": "LGBTQ+ Love Stories: Diversity and Acceptance",
+     "relevance": 0.53,
+     "strength": 2.0,
+     "pagerank": 0.0089,
+     "score": 1.598
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/love-in-the-time-of-war/",
+   "title": "Love in the Time of War | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Love in the Time of War"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-journey-of-healing/",
+     "title": "Healing Journey: 7 Steps to Redemption",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0084,
+     "score": 0.309
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/time-travel-ya-writing-ideas/",
+   "title": "Time Travel YA Writing Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Time Travel YA Writing Ideas"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/",
+     "title": "At the Crossroads of Time: Time Travel Prompts",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.0095,
+     "score": 0.321
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-world-of-mythology-writing-prompts/",
+   "title": "Mythology Writing Prompts: Myth & Legend Story Ideas",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The World of Mythology",
+    "World of Mythology"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
+     "title": "Legends Reimagined: Mythology Prompts",
+     "relevance": 0.41,
+     "strength": 0.0,
+     "pagerank": 0.0092,
+     "score": 0.411
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-tangle-of-technology/",
+   "title": "The Tangle of Technology | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Tangle of Technology",
+    "Tangle of Technology"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+     "title": "Technology Impact on Society Prompts: 20 Tech Ethics Ideas (2026)",
+     "relevance": 0.31,
+     "strength": 0.1,
+     "pagerank": 0.0346,
+     "score": 0.326
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
+   "title": "The American Frontier: Pioneers and Natives | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The American Frontier",
+    "American Frontier"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
+     "title": "25+ Space Adventure Story Prompts: Ignite Your Imagination!",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.01,
+     "score": 0.318
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/ya-fantasy-adventure-ideas/",
+   "title": "YA Fantasy Adventure Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "YA Fantasy Adventure Ideas"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
+     "title": "Epic Fantasy: Quests, Magic, and Ancient Prophecies",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.011,
+     "score": 0.339
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/future-visualization-journal-prompts/",
+   "title": "Future Visualization Journal Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Future Visualization Journal Prompts",
+    "Future Visualization Journal"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/mindfulness-journaling-ideas/",
+     "title": "Mindfulness Journaling Ideas",
+     "relevance": 0.45,
+     "strength": 0.1,
+     "pagerank": 0.0529,
+     "score": 0.491
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+   "title": "YA Mythology and Legend Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "YA Mythology and Legend Prompts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/realistic-fiction-ya-prompts/",
+     "title": "Realistic Fiction YA Prompts",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.313
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/futuristic-utopia-ya-ideas/",
+   "title": "Futuristic Utopia YA Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Futuristic Utopia YA Ideas",
+    "Futuristic Utopia YA",
+    "Futuristic Utopia"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/futuristic-technology-and-innovations/",
+     "title": "Futuristic Technology and Innovations",
+     "relevance": 0.35,
+     "strength": 0.0,
+     "pagerank": 0.0196,
+     "score": 0.356
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-journey-of-healing/",
+   "title": "Healing Journey: 7 Steps to Redemption | EfficientGPTPrompts",
+   "reason": "not indexed (discovered)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Healing Journey"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
+     "title": "Healing and Love: Overcoming Personal Traumas",
+     "relevance": 0.38,
+     "strength": 2.0,
+     "pagerank": 0.012,
+     "score": 1.159
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/environmental-conservation-efforts/",
+   "title": "Environmental Conservation Efforts | EfficientGPTPrompts",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Environmental Conservation Efforts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/environmental-ya-story-themes/",
+     "title": "Environmental YA Story Themes",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.339
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/mindfulness-journaling-ideas/",
+   "title": "Mindfulness Journaling Ideas | EfficientGPTPrompts",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Mindfulness Journaling Ideas",
+    "Mindfulness Journaling"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/future-visualization-journal-prompts/",
+     "title": "Future Visualization Journal Prompts",
+     "relevance": 0.46,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.463
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
+   "title": "The Renaissance Era: Art and Discovery | EfficientGPTPrompts",
+   "reason": "not indexed (unknown)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Renaissance Era",
+    "Renaissance Era"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+     "title": "Renaissance Italy Story Prompts: 20 Art and Intrigue Ideas (2026)",
+     "relevance": 0.44,
+     "strength": 0.0,
+     "pagerank": 0.0231,
+     "score": 0.456
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
+   "title": "Flash Fiction Horror Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Flash Fiction Horror Prompts",
+    "Flash Fiction Horror"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/ya-horror-story-ideas/",
+     "title": "YA Horror Story Ideas",
+     "relevance": 0.33,
+     "strength": 0.0,
+     "pagerank": 0.0081,
+     "score": 0.33
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
+   "title": "25+ Space Adventure Story Prompts: Ignite Your Imagination!",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "25+ Space Adventure Story Prompts",
+    "Space Adventure Story Prompts",
+    "Space Adventure Story"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-future-of-space-exploration/",
+     "title": "The Future of Space Exploration",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.0091,
+     "score": 0.328
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/sci-fi-universe-concepts/",
+   "title": "Sci-Fi Universe Concepts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Sci-Fi Universe Concepts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/parallel-universe-exploration/",
+     "title": "Parallel Universe Exploration",
+     "relevance": 0.45,
+     "strength": 2.1,
+     "pagerank": 0.008,
+     "score": 1.36
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/satirical-comedy-concepts/",
+   "title": "Satirical Comedy Concepts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Satirical Comedy Concepts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/satirical-prompts-that-poke-fun-at-current-events-or-societal-trends/",
+     "title": "Satirical prompts that poke fun at current events or societal trends",
+     "relevance": 0.37,
+     "strength": 0.0,
+     "pagerank": 0.0106,
+     "score": 0.373
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/cultural-exploration-writing-prompts/",
+   "title": "Cultural Exploration Writing Prompts for Fiction Writers",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Cultural Exploration Writing Prompts",
+    "Cultural Exploration Writing Prompts for Fiction Writers",
+    "Cultural Exploration Writing",
+    "Cultural Exploration"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
+     "title": "Science Fiction Writing Prompts",
+     "relevance": 0.37,
+     "strength": 0.0,
      "pagerank": 0.0078,
-     "score": 1.807
+     "score": 0.379
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/ancient-civilizations-myths-and-realities/",
+   "title": "Unleash Your Epic: 3 Ancient Civilization Writing Prompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Unleash Your Epic"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-ancient-curse-unleashed/",
+     "title": "The Ancient Curse Unleashed",
+     "relevance": 0.4,
+     "strength": 0.0,
+     "pagerank": 0.0079,
+     "score": 0.404
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/creative-storytelling-prompts-for-kids/",
+   "title": "Creative Storytelling Prompts for Kids | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Creative Storytelling Prompts for Kids"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
+     "title": "Magical World Prompts for Kids",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0108,
+     "score": 0.314
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/cultural-and-folk-tales-for-children/",
+   "title": "Cultural and Folk Tales for Children | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Cultural and Folk Tales for Children"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
+     "title": "Exploring Different Cultures and Traditions",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0082,
+     "score": 0.314
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/relationship-reflection-journal-prompts/",
+   "title": "Relationship Reflection Journal Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Relationship Reflection Journal Prompts",
+    "Relationship Reflection Journal"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/travel-reflection-journal-prompts/",
+     "title": "Travel Reflection Journal Prompts",
+     "relevance": 0.52,
+     "strength": 0.0,
+     "pagerank": 0.0082,
+     "score": 0.529
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
+   "title": "Superhero Adventure Prompts for Kids | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Superhero Adventure Prompts for Kids"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
+     "title": "Exploring the Human Brain and Its Mysteries",
+     "relevance": 0.42,
+     "strength": 0.0,
+     "pagerank": 0.0078,
+     "score": 0.429
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
+   "title": "Heroes and Villains in Fantasy: 25 Character Prompts (2026)",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Heroes and Villains in Fantasy"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+     "title": "Hero's Journey Narrative Prompts",
+     "relevance": 0.31,
+     "strength": 8.6,
+     "pagerank": 0.0096,
+     "score": 2.992
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/love-across-cultures/",
+   "title": "Love Across Cultures | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Love Across Cultures"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
+     "title": "Dystopian World YA Prompts",
+     "relevance": 0.3,
+     "strength": 3.0,
+     "pagerank": 0.0091,
+     "score": 1.21
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
+   "title": "Exploring the Human Brain and Its Mysteries | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Exploring the Human Brain and Its Mysteries"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+     "title": "Folklore and Myth Horror Prompts",
+     "relevance": 0.46,
+     "strength": 5.2,
+     "pagerank": 0.0112,
+     "score": 2.828
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
+   "title": "Dark Horizons: Apocalyptic Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Dark Horizons"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
+     "title": "Apocalyptic Horror Writing Prompts",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.0081,
+     "score": 0.368
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/psychological-thriller-elements/",
+   "title": "Psychological Thriller Elements | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Psychological Thriller Elements"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
+     "title": "Inner Demons: Psychological Thriller Prompts",
+     "relevance": 0.41,
+     "strength": 0.0,
+     "pagerank": 0.0096,
+     "score": 0.415
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/childrens-literature-prompts-for-engaging-and-educational-stories/",
+   "title": "Children's Literature: Prompts for Engaging and Educational",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Children’s Literature",
+    "Children's Literature"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/animal-adventure-story-prompts/",
+     "title": "Animal Adventure Story Prompts",
+     "relevance": 0.36,
+     "strength": 2.3,
+     "pagerank": 0.0098,
+     "score": 1.211
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/writing-as-a-career-insights-into-the-writing-profession/",
+   "title": "Writing Career Guide: Skills, Jobs and How to Start (2026)",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Writing Career Guide",
+    "Writing Career"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/character-conflict-scenarios/",
+     "title": "Character Conflict Scenarios",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.01,
+     "score": 0.311
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
+   "title": "Fantasy Worlds and Romantic Quests | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Fantasy Worlds and Romantic Quests"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/dragons-and-mythical-beasts/",
+     "title": "Dragons and Mythical Beasts",
+     "relevance": 0.34,
+     "strength": 0.0,
+     "pagerank": 0.0084,
+     "score": 0.345
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/character-conflict-scenarios/",
+   "title": "Character Conflict Scenarios | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Character Conflict Scenarios"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/survival-horror-scenario-prompts/",
+     "title": "Survival Horror Scenario Prompts",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.013,
+     "score": 0.326
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/cyberpunk-dystopian-visions/",
+   "title": "Cyberpunk Dystopian Visions | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Cyberpunk Dystopian Visions"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+     "title": "Cyberpunk YA Writing Ideas",
+     "relevance": 0.4,
+     "strength": 0.0,
+     "pagerank": 0.0104,
+     "score": 0.411
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
+   "title": "Science Fiction Writing Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Science Fiction Writing Prompts",
+    "Science Fiction Writing"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
+     "title": "Creative Nonfiction Prompts for Students",
+     "relevance": 0.36,
+     "strength": 2.0,
+     "pagerank": 0.0235,
+     "score": 1.084
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/environmental-ya-story-themes/",
+   "title": "Environmental YA Story Themes | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Environmental YA Story Themes"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/environmental-awareness-essay-prompts/",
+     "title": "Environmental Awareness Essay Prompts",
+     "relevance": 0.53,
+     "strength": 2.0,
+     "pagerank": 0.0079,
+     "score": 1.583
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/realistic-fiction-ya-prompts/",
+   "title": "Realistic Fiction YA Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Realistic Fiction YA Prompts",
+    "Realistic Fiction YA",
+    "Realistic Fiction"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+     "title": "YA Mythology and Legend Prompts",
+     "relevance": 0.3,
+     "strength": 0.0,
+     "pagerank": 0.0093,
+     "score": 0.306
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/space-exploration-childrens-prompts/",
+   "title": "Space Exploration Children’s Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Space Exploration Children’s Prompts"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+     "title": "Space Opera Writing Prompts: 25 Epic Space Adventure Ideas (2026)",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0256,
+     "score": 0.322
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-celebritys-last-night/",
+   "title": "The Celebrity's Last Night | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.1,
+   "anchors": [
+    "The Celebrity’s Last Night",
+    "Celebrity’s Last Night",
+    "The Celebrity's Last Night",
+    "Celebrity's Last Night"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
+     "title": "Celebrity Culture Writing Prompts: 20 Fame and Society Ideas (2026)",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.0138,
+     "score": 0.326
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
+   "title": "Music and Culture Writing Prompts | EfficientGPTPrompts",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Music and Culture Writing Prompts",
+    "Music and Culture Writing",
+    "Music and Culture"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/the-role-of-art-in-society/",
+     "title": "The Role of Art in Society",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.008,
+     "score": 0.32
+    }
+   ]
+  },
+  {
+   "target": "https://efficientgptprompts.com/the-history-and-impact-of-feminism/",
+   "title": "Feminism Writing Prompts: 25 Gender Equality Story Ideas",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Feminism Writing Prompts",
+    "Feminism Writing"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://efficientgptprompts.com/equality-and-social-justice/",
+     "title": "Equality and social justice",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.0105,
+     "score": 0.328
     }
    ]
   }
  ],
- "targets": 347,
+ "targets": 345,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
  "noindex_links": [],
  "top_hubs": [
   {
-   "url": "https://efficientgptprompts.com/",
+   "url": "https://efficientgptprompts.com/creative-writing-prompts/",
    "pagerank": 1.0,
-   "inlinks": 491
+   "inlinks": 488
+  },
+  {
+   "url": "https://efficientgptprompts.com/",
+   "pagerank": 0.9941,
+   "inlinks": 488
   },
   {
    "url": "https://efficientgptprompts.com/chatgpt-prompt-template-for-seo-content-briefs/",
-   "pagerank": 0.9926,
-   "inlinks": 491
+   "pagerank": 0.9858,
+   "inlinks": 488
   },
   {
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
-   "pagerank": 0.9872,
-   "inlinks": 491
+   "pagerank": 0.982,
+   "inlinks": 488
   },
   {
    "url": "https://efficientgptprompts.com/ai-prompt-library/",
-   "pagerank": 0.977,
-   "inlinks": 491
-  },
-  {
-   "url": "https://efficientgptprompts.com/promptgrade/",
-   "pagerank": 0.977,
-   "inlinks": 491
-  },
-  {
-   "url": "https://efficientgptprompts.com/blog/",
-   "pagerank": 0.9747,
-   "inlinks": 491
+   "pagerank": 0.9695,
+   "inlinks": 488
   },
   {
    "url": "https://efficientgptprompts.com/about/",
-   "pagerank": 0.9623,
-   "inlinks": 491
+   "pagerank": 0.9549,
+   "inlinks": 488
+  },
+  {
+   "url": "https://efficientgptprompts.com/promptgrade/",
+   "pagerank": 0.9536,
+   "inlinks": 487
+  },
+  {
+   "url": "https://efficientgptprompts.com/blog/",
+   "pagerank": 0.9515,
+   "inlinks": 487
+  },
+  {
+   "url": "https://efficientgptprompts.com/editorial-policy/",
+   "pagerank": 0.9459,
+   "inlinks": 488
   },
   {
    "url": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
-   "pagerank": 0.9623,
-   "inlinks": 491
-  },
-  {
-   "url": "https://efficientgptprompts.com/services/",
-   "pagerank": 0.9532,
-   "inlinks": 491
-  },
-  {
-   "url": "https://efficientgptprompts.com/ai-revenue-operator-pack/",
-   "pagerank": 0.9475,
-   "inlinks": 491
+   "pagerank": 0.9372,
+   "inlinks": 487
   }
  ],
+ "corpus": 481,
+ "checked": 307,
+ "no_anchor": 209,
+ "anchor": 19,
+ "related": 79,
+ "cap": 150,
  "low_share": true,
  "expanded": 0,
- "held_back": 20
+ "held_back": 2
 }

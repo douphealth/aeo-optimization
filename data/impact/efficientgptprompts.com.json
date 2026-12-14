@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "changes": [
   {
    "date": "2026-11-30",
@@ -8,7 +8,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -17,7 +25,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -26,7 +42,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -35,7 +59,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -44,7 +76,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -53,7 +93,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -62,7 +110,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -71,7 +127,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -80,7 +144,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -89,7 +161,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -98,7 +178,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -107,7 +195,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -116,7 +212,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -125,7 +229,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -134,7 +246,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -143,7 +263,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -152,7 +280,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -161,7 +297,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -170,7 +314,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -179,7 +331,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -188,7 +348,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -197,7 +365,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -206,7 +382,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -215,7 +399,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -224,7 +416,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -233,7 +433,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -242,7 +450,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -251,7 +467,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -260,7 +484,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -269,7 +501,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -278,7 +518,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -287,7 +535,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -296,7 +552,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -305,7 +569,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -314,7 +586,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -323,7 +603,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -332,7 +620,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -341,7 +637,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -350,7 +654,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -359,7 +671,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -368,7 +688,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -377,7 +705,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -386,7 +722,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -395,7 +739,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -404,7 +756,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -413,7 +773,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -422,7 +790,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -431,7 +807,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -440,7 +824,15 @@
    "from": "",
    "to": "\"World War II\" → https://efficientgptprompts.com/world-war-ii-untold-stories/ (not visible yet); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-02",
@@ -449,7 +841,15 @@
    "from": "",
    "to": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not inst",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-09"
+   "status": "measuring: first full window after the change ends about 2027-01-09",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-03",
@@ -458,7 +858,15 @@
    "from": "",
    "to": "\"young adult fiction\" → https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/; modified date moved (AEO helper not inst",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-10"
+   "status": "measuring: first full window after the change ends about 2027-01-10",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -467,7 +875,409 @@
    "from": "",
    "to": "#207 replace the intro on https://efficientgptprompts.com/historical-events-report-prompts/ with the drafted answer to \"how to write a paper on h",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "since": "2026-12-07",
+   "url": "https://efficientgptprompts.com/",
+   "type": "edit:meta",
+   "from": "450+ free creative writing prompts organised by genre and audience, plus a structured AI prompt library for marketing and business teams.",
+   "to": "465 free prompt guides: creative writing prompts in 13 genre libraries, plus structured AI prompt workflows for marketing, sales and research.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-21",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-10",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "since": "2026-12-07",
+   "url": "https://efficientgptprompts.com/contact/",
+   "type": "edit:meta",
+   "from": "Questions about prompt workflows, PromptGrade, the AI Revenue Operator Pack, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
+   "to": "Questions about prompt workflows, PromptGrade, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-20",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "since": "2026-12-07",
+   "url": "https://efficientgptprompts.com/shop/",
+   "type": "edit:meta",
+   "from": "Prompt packs and workflow tools for writers and marketing teams, including the AI Revenue Operator Pack and the free PromptGrade analyser.",
+   "to": "Prompt packs and workflow tools for writers and marketing teams, plus the free PromptGrade analyser.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-20",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Cosmic Encounters: Alien Prompts\" → https://efficientgptprompts.com/cosmic-encounters-alien-prompts/ (no anchor phrase in any post); modified date mov",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://efficientgptprompts.com/seasons-of-life/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Seasons of Life\" → https://efficientgptprompts.com/seasons-of-life/ (no anchor phrase in any post); modified date moved (AEO helper not installed); no",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Cyberpunk YA Writing Ideas\" → https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/ (no anchor phrase in any post); modified date moved (AEO hel",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-29",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Exploring Different Cultures and Traditions\" → https://efficientgptprompts.com/exploring-different-cultures-and-traditions/ (no anchor phrase in any p",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"fairy tales\" → https://efficientgptprompts.com/fairy-tale-rewriting-ideas/; modified date moved (AEO helper not installed); confirmed on a cache-bypassing fetc",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-21",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Cosmic Encounters: Alien Prompts\" → https://efficientgptprompts.com/cosmic-encounters-alien-prompts/ (no anchor phrase in any post); modified date mov",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Cyberpunk YA Writing Ideas\" → https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/ (no anchor phrase in any post); modified date moved (AEO hel",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-29",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Anxiety Journal Prompts: 30 Stress Relief Writing Exercises (2026)\" → https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/ (no a",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"deep sea\" → https://efficientgptprompts.com/underwater-horror-story-ideas/; modified date moved (AEO helper not installed); confirmed on a cache-bypassing fetc",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-29",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Space Opera Writing Prompts: 25 Epic Space Adventure Ideas (2026)\" → https://efficientgptprompts.com/space-opera-drama-prompts/ (no anchor phrase in a",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Space Opera Writing Prompts: 25 Epic Space Adventure Ideas (2026)\" → https://efficientgptprompts.com/space-opera-drama-prompts/ (no anchor phrase in a",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/sales-email-prompt/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
+   "type": "fix:internal_404",
+   "from": "",
+   "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 189 to 72 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "technical",
+    "before_crawl": "2026-08-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/ai-prompts-for-financial-modeling-and-saas-metrics/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 166 to 103 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/ai-prompts-for-supply-chain-sustainability-analysis/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 180 to 117 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-02",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/ai-prompts-for-esg-reporting-and-csr-analysis/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 164 to 83 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/",
+   "type": "fix:meta_trim",
+   "from": "",
+   "to": "meta description cut from 163 to 77 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-02",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "type": "fix:seo_description",
+   "from": "",
+   "to": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-12",
+   "url": "https://efficientgptprompts.com/promptgrade/",
+   "type": "fix:seo_description",
+   "from": "",
+   "to": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -481,7 +1291,7 @@
    "early": 0
   },
   "fix:internal_links": {
-   "changes": 3,
+   "changes": 14,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -497,6 +1307,796 @@
    "click_gain": 0.0,
    "lifts": [],
    "early": 0
+  },
+  "edit:meta": {
+   "changes": 3,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_404": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:meta_trim": {
+   "changes": 5,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:seo_description": {
+   "changes": 2,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
+ },
+ "works": {
+  "internal_links": {
+   "units": 10,
+   "mixed": 3,
+   "confounded": 7,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 7,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 3,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 3 mixed with other changes, 7 overlap a Google update)"
+  },
+  "internal_redirect": {
+   "units": 1,
+   "mixed": 0,
+   "confounded": 1,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 1,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 1 overlap a Google update)"
+  },
+  "internal_404": {
+   "units": 1,
+   "mixed": 0,
+   "confounded": 1,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 1,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 1 overlap a Google update)"
+  },
+  "meta_trim": {
+   "units": 5,
+   "mixed": 0,
+   "confounded": 5,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 5,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 5 overlap a Google update)"
+  },
+  "affiliate_rel": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)",
+   "note": "Google asks for rel=\"sponsored\" on affiliate links: required hygiene, reported, never switched off"
+  },
+  "faq_schema": {
+   "units": 48,
+   "mixed": 3,
+   "confounded": 45,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 24,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 21,
+    "mixed": 3,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 3 mixed with other changes, 45 overlap a Google update)"
+  },
+  "duplicate_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "prune_noindex": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says nothing about the site; counted, not judged"
+  },
+  "content_tier_a": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "consolidate": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "refresh": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "demand_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "an engine draft is not live; the owner publishes it by hand as a new page or section, with no before period to compare; counted, not judged"
+  },
+  "seo_description": {
+   "units": 2,
+   "mixed": 1,
+   "confounded": 1,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 1,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 1,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 1 overlap a Google update)"
+  }
+ },
+ "works_history": {
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_links": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "content_tier_a": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ]
  }
 }

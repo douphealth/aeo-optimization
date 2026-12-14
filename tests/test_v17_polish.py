@@ -1,6 +1,6 @@
 """Tests for v17.1 bottleneck fixes:
 - group:noindex preserves member `prepared` path across regroup + execution.classify; group:helper links helper status
-- execute.research_noindex falls back to wp.get_robots() for Rank Math / non-Yoast SEO plugins
+- execute.research_noindex reads the registered WordPress REST robots fields (Yoast / Rank Math)
 - execute.prepare_seo_title quotes title=... safely for shell copy-paste
 - site.collect() surfaces helper_status and prepared_items cleanly for the dashboard
 """
@@ -11,8 +11,10 @@ from datetime import date
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
+import pytest
+
 from aeo import execution, routing, site as site_mod, store
-from aeo.modules import execute
+from aeo.modules import execute, prune
 from tests.test_v17 import D, P, SITE, ctx, home, page  # noqa: F401
 
 
@@ -43,7 +45,18 @@ def test_group_rows_preserve_prepared_and_link_helper_status(home):
     assert hf["prepared"] == f"data/helper/{D}-status.json"
 
 
-def test_research_noindex_uses_wp_get_robots_for_rankmath(home, monkeypatch):
+@pytest.mark.parametrize("plugin,meta,expected", [
+    ("rankmath", {"rank_math_robots": ["noindex", "follow"]}, "noindex"),
+    ("rankmath", {"rank_math_robots": ["index", "follow"]}, "index"),
+    ("rankmath", {"rank_math_robots": "noindex"}, "not readable"),
+    ("rankmath", {"rank_math_robots": ["index", "noindex"]}, "not readable"),
+    ("rankmath", {"rank_math_robots": ["noindex", "unknown"]}, "not readable"),
+    ("rankmath", {}, "not readable"),
+    ("yoast", {"_yoast_wpseo_meta-robots-noindex": "1"}, "noindex"),
+    ("yoast", {"_yoast_wpseo_meta-robots-noindex": "2"}, "index"),
+    ("yoast", {"_yoast_wpseo_meta-robots-noindex": None}, "not readable"),
+])
+def test_research_noindex_uses_registered_rest_robots_field(home, monkeypatch, plugin, meta, expected):
     store.write_json(store.data("triage", f"{D}.json"), {
         "noindex_review": {"groups": {"lift_noindex": {"urls": [{"url": f"{P}/rm-post/", "noindex": True, "inlinks": 3}]}}}
     })
@@ -51,17 +64,26 @@ def test_research_noindex_uses_wp_get_robots_for_rankmath(home, monkeypatch):
     monkeypatch.setattr(execute, "fetch", lambda url, *a, **k: page(200, noindex_html)(url))
     monkeypatch.setattr(execute, "_public_post", lambda site, u, fields: {"id": 55, "status": "publish", "_kind": "posts"})
     wp = MagicMock()
+    wp.base = f"{P}/wp-json/wp/v2"
     wp.helper_features.return_value = frozenset({"robots"})
-    wp.get_robots.return_value = True
-    wp.seo_plugin.return_value = "rankmath"
+    wp.helper.return_value = {"version": prune.HELPER_MIN_VERSION, "seo_plugin": plugin}
+    wp.seo_plugin.return_value = plugin
+    response = wp.session.get.return_value
+    response.status_code = 200
+    response.json.return_value = {"id": 55, "status": "publish", "link": f"{P}/rm-post/", "meta": meta}
     monkeypatch.setattr(execute, "_wp", lambda site: wp)
 
     out = execute.research_noindex(ctx(), SITE, [{"id": 10}])
     assert out[0][1] == "done"
-    doc = store.read_json(store.data("prepared", D, "noindex-lift.json"), {})
-    p = doc["proposals"][0]
-    assert p["seo_plugin_field"] == "noindex"
-    assert "rankmath" in p["set_by"]
+    p = store.read_json(store.data("prepared", D, "noindex-lift.json"), {})["proposals"][0]
+    assert p["seo_plugin_field"] == expected
+    assert p["noindex_served"] is True
+    assert wp.session.get.call_count == 1
+    assert wp.session.get.call_args.kwargs["params"]["context"] == "edit"
+    if expected == "noindex":
+        assert plugin in p["set_by"]
+    elif expected == "not readable":
+        assert "origin unknown" in p["set_by"]
 
 
 def test_prepare_seo_title_quotes_shell_command(home, monkeypatch):

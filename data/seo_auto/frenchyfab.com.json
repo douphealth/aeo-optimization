@@ -1,5 +1,5 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -11,7 +11,7 @@
    "reason": "held: this engine saved this post on 2026-12-11 (seo_description); one edit per post in 3 days unless the last one failed its live check"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)",
  "candidates": 1,
  "stats": {
   "seo_description_not_seen_by_google": 2,
