@@ -34,8 +34,12 @@ def test_catalog_is_current_and_receipts_prevent_repeat(monkeypatch, tmp_path):
     cfg = SimpleNamespace(sites=[S])
     assert prepared.apply(ctx, cfg, pid, "2026-12-14")["status"] == "blocked"
     prepared.begin(ctx, S, pid, "one-h1", H, "old", "new", {"id": 5, "kind": "posts"})
-    assert prepared.apply(ctx, cfg, pid, "2026-12-14")["status"] == "sending"
-    assert prepared.apply(ctx, cfg, pid, "2026-12-14", "revert")["status"] == "blocked"
+    # v23 review: an open outcome that cannot be settled now (no login here) keeps a fresh approval pending; it is
+    # never sent again, and an expired approval reports the receipt as it stands
+    assert prepared.apply(ctx, cfg, pid, "2026-12-14")["status"] == "waiting"
+    assert prepared.apply(ctx, cfg, pid, "2026-12-01")["status"] == "sending"
+    assert prepared.apply(ctx, cfg, pid, "2026-12-14", "revert")["status"] == "waiting"
+    assert prepared._read(S.domain, pid)["status"] == "sending"
 
 
 def test_redirect_refuses_live_source_before_any_mutation(monkeypatch):
