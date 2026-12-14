@@ -1,6 +1,7 @@
 """Tests for v17.1 bottleneck fixes:
 - group:noindex preserves member `prepared` path across regroup + execution.classify; group:helper links helper status
-- execute.research_noindex falls back to wp.get_robots() for Rank Math / non-Yoast SEO plugins
+- execute.research_noindex reads the robots field through the helper (prune._robots_helper/_read_state/_noindex_value)
+  for Rank Math / non-Yoast SEO plugins
 - execute.prepare_seo_title quotes title=... safely for shell copy-paste
 - site.collect() surfaces helper_status and prepared_items cleanly for the dashboard
 """
@@ -43,17 +44,27 @@ def test_group_rows_preserve_prepared_and_link_helper_status(home):
     assert hf["prepared"] == f"data/helper/{D}-status.json"
 
 
-def test_research_noindex_uses_wp_get_robots_for_rankmath(home, monkeypatch):
+def test_research_noindex_reads_rankmath_field_through_helper(home, monkeypatch):
     store.write_json(store.data("triage", f"{D}.json"), {
         "noindex_review": {"groups": {"lift_noindex": {"urls": [{"url": f"{P}/rm-post/", "noindex": True, "inlinks": 3}]}}}
     })
     noindex_html = '<html><head><meta name="robots" content="noindex"></head><body>hi</body></html>'
     monkeypatch.setattr(execute, "fetch", lambda url, *a, **k: page(200, noindex_html)(url))
     monkeypatch.setattr(execute, "_public_post", lambda site, u, fields: {"id": 55, "status": "publish", "_kind": "posts"})
-    wp = MagicMock()
+    from aeo.modules import prune
+    wp = MagicMock(spec=["helper", "helper_features", "seo_plugin", "session", "base"])
+    wp.base = "https://example.com/wp-json/wp/v2"
+    wp.helper.return_value = {"version": prune.HELPER_MIN_VERSION, "seo_plugin": "rankmath", "features": ["robots"]}
     wp.helper_features.return_value = frozenset({"robots"})
-    wp.get_robots.return_value = True
     wp.seo_plugin.return_value = "rankmath"
+    seen = []
+
+    def get(url, params=None, timeout=None):
+        seen.append(url)
+        resp = MagicMock(status_code=200)
+        resp.json.return_value = {"id": 55, "status": "publish", "meta": {prune.ROBOTS_KEYS["rankmath"]: ["noindex", "follow"]}}
+        return resp
+    wp.session.get.side_effect = get
     monkeypatch.setattr(execute, "_wp", lambda site: wp)
 
     out = execute.research_noindex(ctx(), SITE, [{"id": 10}])
@@ -62,6 +73,7 @@ def test_research_noindex_uses_wp_get_robots_for_rankmath(home, monkeypatch):
     p = doc["proposals"][0]
     assert p["seo_plugin_field"] == "noindex"
     assert "rankmath" in p["set_by"]
+    assert seen == ["https://example.com/wp-json/wp/v2/posts/55"]     # the field read through the helper's REST meta
 
 
 def test_prepare_seo_title_quotes_shell_command(home, monkeypatch):
