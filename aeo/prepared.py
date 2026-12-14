@@ -41,7 +41,9 @@ def identify(domain, kind, path, item):
         ok = (item.get("kind") == "redirect_301" and item.get("applied") is False
               and exact_url(domain, item.get("to", "")) and exact_key(item["url"]) != exact_key(item["to"])
               and isinstance(item.get("similarity"), (float, int))
-              and item["similarity"] >= .25 and item["similarity"] - float(item.get("runner_up") or 0) >= .05 - 1e-8)
+              and isinstance(item.get("runner_up"), (float, int))
+              and 0 <= item["runner_up"] <= item["similarity"] <= 1
+              and item["similarity"] >= .25 and item["similarity"] - item["runner_up"] >= .05 - 1e-8)
     if not ok:
         return None
     return "p-" + hashlib.sha256(json.dumps([domain, kind, path, item], sort_keys=True).encode()).hexdigest()[:40]

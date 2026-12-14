@@ -17,6 +17,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Syntax preflight
+        run: |
+          python -m compileall -q aeo tests
+          node --check aeo/dashboard/app.js
+          node --check 'functions/api/[[path]].js'
+          node --check functions/lib/operations.js
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
       # v20 (C29.A): the shared write lock against amazon-optimization's own ace/locks.py (the owner's lock

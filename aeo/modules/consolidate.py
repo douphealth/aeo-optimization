@@ -1189,9 +1189,9 @@ class Redirects:
             return None
         try:
             data = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
-                          **({"pre": pre} if absent else {}),
                           lambda: answered(self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)},
                                                                 timeout=60)).json(),
+                          **({"pre": pre} if absent else {}),
                           url=self._page(path), path=path, reconcile=reconcile,
                           check={"settle_by": "redirect", "path_key": key, "expect_keys": ["path", "post_id"],
                                  "expect": journal.expect_hash({"path": key, "post_id": int(post_id)})})
@@ -1211,8 +1211,8 @@ class Redirects:
             return None
         try:
             mutate(self.wp, "redirect_remove", "posts", expect_post or 0, REDIRECT,
-                   **({"pre": pre} if expect_post is not None else {}),
                    lambda: answered(self.wp.session.delete(self.url, params={"path": path}, timeout=60)),
+                   **({"pre": pre} if expect_post is not None else {}),
                    url=self._page(path), path=path)
         except Exception as exc:
             return _why(exc)
