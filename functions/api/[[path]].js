@@ -22,6 +22,7 @@ const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   /
 const KINDS = {
   policy: ["set"], portfolio: ["pause", "resume"], refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
+  prepared: ["approve", "revert"],
   journal: ["settle"],   // v22 review (C32.B): the owner settles a lost write answer by its op id (aeo/journal.py owner_settle)
 };
 const FIXES = ["faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404", "duplicate_draft", "refresh", "prune_noindex",
@@ -234,6 +235,7 @@ export async function onRequest({ request, env, params }) {
       if (!Object.hasOwn(KINDS, kind) || !KINDS[kind].includes(decision) || !target.trim()) return json({ error: "unknown decision" }, 400);
       if (kind === "fix" && !FIXES.includes(target.split(":")[1] || "")) return json({ error: "fix target is site:fix" }, 400);
       // v22 review 2: the request id of one open dead-letter line (the row names it); the engine settles only that line
+      if (kind === "prepared" && !/^p-[0-9a-f]{40}$/.test(target)) return json({error:"Invalid prepared repair ID"},400);
       if (kind === "journal" && !/^[0-9a-f]{12}$/.test(target)) return json({ error: "journal target is the request id the dead-letter row names" }, 400);
       if (kind === "seo_meta" && (target.length > URL_MAX || !/^https?:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/i.test(target))) {
         return json({ error: "seo_meta target is the page's full URL" }, 400);

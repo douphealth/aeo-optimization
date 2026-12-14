@@ -1006,7 +1006,7 @@ def _read_state(wp, kind: str, pid: int) -> dict | None:
     return resp.json() or None
 
 
-def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None) -> dict:
+def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None, expect_before: dict | None = None) -> dict:
     """The robots field through the helper, under the page's shared write lock (scope indexing) and the write journal
     (aeo/wp.py mutate, C29.A); enforce mode refuses with wp.LockRefused and nothing is written."""
     from ..wp import answered, mutate, status_of
@@ -1021,9 +1021,18 @@ def _write_meta(wp, kind: str, pid: int, key: str, value, url: str | None = None
         meta = now.get("meta") if isinstance(now.get("meta"), dict) else {}
         plugin = next((p for p, k in ROBOTS_KEYS.items() if k == key), "")
         return ("done", now) if key in meta and _same(plugin, meta[key], value) else ("unknown", None)
+    def pre():
+        from ..wp import WriteConflict
+        meta = (_read_state(wp, kind, pid) or {}).get("meta") or {}
+        plugin = next((p for p, k in ROBOTS_KEYS.items() if k == key), "")
+        if key not in meta or not _same(plugin, meta[key], expect_before["value"]):
+            raise WriteConflict("Robots field changed since approval")
+        return None
+
     try:
         from .. import journal
         return mutate(wp, "robots", kind, pid, ROBOTS, send, url=url, reconcile=reconcile,
+                      **({"pre": pre} if expect_before is not None else {}),
                       what={key: str(value)},
                       check={"settle_by": "meta", "expect_keys": [key], "expect": journal.expect_hash({key: value})})      # noindex and its undo are two changes: two op ids (v21 review)
     except requests.HTTPError as exc:

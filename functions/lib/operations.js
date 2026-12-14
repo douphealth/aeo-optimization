@@ -114,6 +114,10 @@ async function refusal(env, request, gh, m, revision, {command, site, target, re
       (command === "portfolio" && target !== "*")) return ["Unknown scope", 400];
   if (command === "revert-content" && (!site || !/^ta-[a-z0-9-]+$/.test(target) || m.rollbacks?.[target] !== site))
     return ["Missing or obsolete rollback record", 409];
+  if (rec && command === "prepared") {
+    const allowed = rec.decision === "revert" ? m.prepared_reverts : m.prepared;
+    if (!Object.hasOwn(allowed || {}, target) || !m.sites.includes(allowed[target])) return ["Prepared proposal or rollback no longer available",409];
+  }
   if (rec && ["refresh", "panel"].includes(command)) {
     const shown = command === "refresh" ? m.drafts : m.panels, key = command === "refresh" ? target : target.split(":")[0];
     if (!Object.hasOwn(shown || {}, key)) return [command === "refresh" ? "Draft no longer available" : "Proposal no longer available", 409];

@@ -242,3 +242,13 @@ test("incomplete or ambiguous correlation never permits replay by age", async ()
   assert.match((await call("run",{command:"crawl",site:"a.com"})).error,/unknown/);
   assert.equal(gh.dispatches.length,1);
 });
+
+test("prepared approval binds to an exact proposal in the authenticated build", async () => {
+  const pid="p-"+"a".repeat(40);
+  manifest.prepared={[pid]:"a.com"};
+  assert.equal((await decide("prepared",pid,"approve")).ok,true);
+  assert.match((await decide("prepared","p-"+"b".repeat(40),"approve")).error,/no longer available/);
+  assert.match((await decide("prepared",pid,"revert")).error,/no longer available/);
+  manifest.prepared_reverts={[pid]:"a.com"};
+  assert.equal((await decide("prepared",pid,"revert")).ok,true);
+});

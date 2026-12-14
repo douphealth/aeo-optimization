@@ -300,7 +300,12 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         plugin_name = "Yoast" if plugin else ""
         if not plugin and wp is not None and wp_has_robots and isinstance(pub, dict) and pub.get("id"):
             try:
-                rob = wp.get_robots(str(pub.get("_kind") or "posts"), int(pub["id"]))
+                from . import prune
+                plug, _ = prune._robots_helper(wp)
+                state = prune._read_state(wp, str(pub.get("_kind") or "posts"), int(pub["id"])) or {}
+                key = prune.ROBOTS_KEYS.get(plug)
+                meta = state.get("meta") or {}
+                rob = prune._noindex_value(plug, meta[key])[1] if key in meta and plug else None
                 if rob is True:
                     plugin = "noindex"
                     plugin_name = wp.seo_plugin() or "SEO plugin"

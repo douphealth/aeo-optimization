@@ -367,7 +367,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
     if step == "control":
         errors = []
         try:
-            res = {"applied": control.apply(ctx, ctx.cfg, log=ctx.log, publishes=getattr(args, "refresh_follows", True))}
+            res = {"applied": control.apply(ctx, ctx.cfg, log=ctx.log, publishes=getattr(args, "refresh_follows", True), writes=not getattr(args, "no_fix", False))}
         except Exception as exc:   # a broken decision file must not stop the run, but nothing may write after it
             ctx.log(f"control FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
@@ -636,7 +636,7 @@ def main(argv: list[str] | None = None) -> int:
             ap.error(str(exc))
         print(f"recorded {d['id']}: {d['kind']} {d['target']} {d['decision']}")
         try:
-            rows = control.apply(ctx, cfg)
+            rows = control.apply(ctx, cfg, writes=not args.no_fix)
         except control.SettingsUnreadable as exc:
             print(f"not applied: {exc}")
             return 1
