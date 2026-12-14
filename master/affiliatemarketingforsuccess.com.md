@@ -146,6 +146,7 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 
 ## Changelog
 
+- 2026-12-14 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-16
 - 2026-12-13 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (92 chars)
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (74 chars)
@@ -225,8 +226,7 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (94 chars); shorten the meta description (188 chars)
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the meta description (356 chars)
 - 2026-12-03 published https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
-- 2026-12-03 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04; fixes: shorten the title (68 chars)
-_… 80 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 81 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

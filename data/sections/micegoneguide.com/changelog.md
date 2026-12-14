@@ -1,3 +1,4 @@
+- 2026-12-14 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
 - 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
 - 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
 - 2026-12-13 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed

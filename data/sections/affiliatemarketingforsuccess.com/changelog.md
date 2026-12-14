@@ -1,3 +1,4 @@
+- 2026-12-14 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-16
 - 2026-12-13 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (92 chars)
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (74 chars)

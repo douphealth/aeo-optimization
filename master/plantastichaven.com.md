@@ -109,6 +109,15 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 
 ## Changelog
 
+- 2026-12-14 GSC inspection of https://plantastichaven.com/are-spider-plants-toxic-to-cats/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/bonnie-spider-plant/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/houseplants-for-bathrooms/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/pet-friendly-houseplants/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/philodendron-micans-care/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/pink-spider-plant/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/purple-spider-plant/: indexed
+- 2026-12-14 GSC inspection of https://plantastichaven.com/solid-green-spider-plants/: indexed
 - 2026-12-13 published https://plantastichaven.com/philodendron-birkin/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-13 published https://plantastichaven.com/houseplants-for-office-spaces/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-13 published https://plantastichaven.com/split-leaf-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
@@ -180,16 +189,7 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 - 2026-12-07 published https://plantastichaven.com/houseplant-styling-tips/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-07 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-07 published https://plantastichaven.com/pet-friendly-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-07 published https://plantastichaven.com/plant-room-in-house/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-07 published https://plantastichaven.com/transform-your-home-with-philodendrons/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-06 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-06 GSC inspection of https://plantastichaven.com/why-is-my-philodendron-turning-brown/: Crawled - currently not indexed
-- 2026-12-05 published https://plantastichaven.com/bonnie-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-05 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
-- 2026-12-05 GSC inspection of https://plantastichaven.com/pothos-yellow-leaves/: indexed
-- 2026-12-04 published https://plantastichaven.com/why-is-my-philodendron-turning-brown/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-03 recovered https://plantastichaven.com/philodendron-gloriosum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 157 older lines in data/sections/plantastichaven.com/_
+_… 166 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

@@ -135,6 +135,7 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Changelog
 
+- 2026-12-14 GSC inspection of https://gearuptogrow.com/personal-development/build-confidence/: Crawled - currently not indexed
 - 2026-12-13 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 GSC inspection of https://gearuptogrow.com/health/focus-supplements/: Crawled - currently not indexed
@@ -214,8 +215,7 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 - 2026-11-28 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/free-time-blocking-template/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/productivity/time-management/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/weekly-review-checklist/; indexing: IndexNow report-only, GSC not inspected
-_… 23 older lines in data/sections/gearuptogrow.com/_
+_… 24 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 
