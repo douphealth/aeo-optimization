@@ -98,7 +98,7 @@ def _read_rows(p) -> list[dict]:
             if not isinstance(row, dict):
                 raise ValueError("not a JSON object")
         except ValueError as exc:
-            raise JournalError(f"unreadable journal {p.name}:{n}") from exc
+            raise JournalError(f"unreadable journal data/journal/{p.name}:{n}") from exc
         rows.append(row)
     _file_cache[p] = (stamp, rows)
     return rows
@@ -120,6 +120,19 @@ def entries(domain: str | None = None, days: int | None = KEEP_DAYS) -> list[dic
                 if domain is None or row.get("domain") == domain:
                     out.append(dict(row))
     return out
+
+
+def damage() -> str:
+    """"" when every retained journal file reads, else where it does not ("unreadable journal data/journal/<file>:<line>").
+    For reporters (doctor, locks-check, planners): they name the place to the owner and carry on, while the write gate
+    (wp.WordPress._journal_gate) keeps failing closed on the same error: nothing new is sent (v23 review)."""
+    try:
+        entries(None, None)
+    except JournalError as exc:
+        return str(exc)
+    except (OSError, ValueError) as exc:
+        return f"unreadable journal ({type(exc).__name__})"
+    return ""
 
 
 def recent(domain: str, post_id, days: int = 7) -> list[dict]:

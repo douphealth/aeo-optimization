@@ -297,7 +297,13 @@ def active_keepers(domain: str, recs: list | None = None) -> set[str]:
     out = {norm_url((r.get("keeper") or {}).get("url") or "") for r in (records(domain) if recs is None else recs)
            if isinstance(r, dict) and r.get("result") in HOLDS_SECTIONS and (r.get("keeper") or {}).get("url")}
     from .. import journal
-    ids = {str(r.get("post_id")) for r in journal.entries(domain) if r.get("op") == "redirect_add"
+    try:
+        rows = journal.entries(domain)
+    except (journal.JournalError, OSError):
+        # v23 review: a damaged journal cannot say which keepers its redirects hold: prune.protection blocks the site
+        # (and the write gate holds every new write), so the records' keepers are all this can give
+        rows = []
+    ids = {str(r.get("post_id")) for r in rows if r.get("op") == "redirect_add"
            and r.get("phase") in ("sent", "done") and r.get("post_id")}
     if ids:
         audit = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}

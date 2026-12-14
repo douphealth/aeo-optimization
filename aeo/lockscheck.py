@@ -62,7 +62,14 @@ def own_stale(lock_store, rows: list[dict], now: datetime | None = None) -> dict
 def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, today: date | None = None) -> dict:
     url, token = sharedlocks.settings()
     current = sharedlocks.mode()
-    rows = journal.entries(days=sharedlocks.READY_DAYS) if rows is None else rows
+    damaged = ""
+    try:          # v23 review: a damaged journal is a reason this report names, never a crash (the write gate holds)
+        rows = journal.entries(days=sharedlocks.READY_DAYS) if rows is None else rows
+        open_outcomes = [{"domain": r.get("domain"), "op_id": r.get("op_id"), "at": r.get("at"), "url": r.get("url")}
+                         for r in journal.unfinished(days=None)]
+        dead = journal.dead_letters()
+    except (journal.JournalError, OSError) as exc:
+        damaged, rows, open_outcomes, dead = str(exc), [] if rows is None else rows, [], []
     ready = sharedlocks.readiness(rows, url, token, current)
     if lock_store is None and url and probe:
         try:
@@ -74,9 +81,6 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
     stale = own_stale(lock_store, rows)
     refusals = [{"phase": r.get("phase"), "at": r.get("at"), "domain": r.get("domain"), "why": str(r.get("why") or "")[:160]}
                 for r in rows if r.get("phase") in ("refused", "deferred")]
-    open_outcomes = [{"domain": r.get("domain"), "op_id": r.get("op_id"), "at": r.get("at"), "url": r.get("url")}
-                     for r in journal.unfinished(days=None)]
-    dead = journal.dead_letters()
     if current == "off":
         verdict = "off"
     elif not ready["configured"]:
@@ -85,11 +89,14 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
         verdict = "store unreachable"
     elif current == "enforce":
         verdict = "enforcing"
-    elif ready["ready"] and reachable and not stale["live"] and not stale["journal_notes"] and not dead and not open_outcomes:
+    elif (ready["ready"] and reachable and not stale["live"] and not stale["journal_notes"] and not dead and not open_outcomes
+          and not damaged):
         verdict = "ready for enforce (the owner's switch)"
     else:
         verdict = "not ready"
     why = list(ready["gaps"])
+    if damaged:
+        why.append(f"write journal damaged ({damaged}): new writes are held until it reads")
     if reachable is None and ready["configured"]:
         why.append("store reachability not checked")
     if stale["live"]:
@@ -106,7 +113,7 @@ def check(lock_store=None, rows: list[dict] | None = None, probe: bool = True, t
             "reachable": reachable, "reach_detail": detail, "days": sharedlocks.READY_DAYS,
             "writes": ready["writes"], "locked_writes": ready["locked_writes"], "needed_locked_writes": sharedlocks.READY_MIN_WRITES,
             "would_block": ready["would_block"], "conflicts": ready["conflicts"], "refusals": refusals[-20:],
-            "own_stale": stale, "open_outcomes": len(open_outcomes), "dead_letters": len(dead),
+            "own_stale": stale, "open_outcomes": len(open_outcomes), "dead_letters": len(dead), "journal_damage": damaged,
             "siblings": ownership.siblings()}
 
 
