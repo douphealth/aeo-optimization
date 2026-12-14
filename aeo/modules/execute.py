@@ -325,8 +325,10 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             who = f"the engine (prune, {pruned[norm_url(u)].get('date') or pruned[norm_url(u)].get('day') or 'date not recorded'})"
         elif plugin == "noindex":
             who = f"the SEO plugin's field ({plugin_name or 'Yoast'}); not the engine (no prune record)"
-        elif served:
+        elif served and plugin == "index":
             who = "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting"
+        elif served:
+            who = "not the engine (no prune record); SEO plugin field unreadable, origin unknown"
         else:
             who = "not the engine (no prune record)"
         if served is None:
