@@ -21,6 +21,7 @@ Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from collections import Counter
@@ -293,6 +294,25 @@ def control_api_setup() -> dict:
 JOURNAL_DAMAGE_KEY = "journal damaged"
 
 
+def _damaged_site(where: str) -> str:
+    """The one site whose writes the damaged run file holds (its readable lines), else "" (portfolio-wide)."""
+    from .. import journal
+    name = where.removeprefix("unreadable journal ").removeprefix("data/journal/").rsplit(":", 1)[0]
+    try:
+        text = (journal._dir() / name).read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return ""
+    sites = set()
+    for line in text.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("domain"):
+            sites.add(str(row["domain"]))
+    return sites.pop() if len(sites) == 1 else ""
+
+
 def journal_damage(today: date | None = None, site: str = "") -> str:
     """v23 review: a journal line that does not parse (a run stopped mid-append) is one owner row naming file:line,
     raised again while it stays and closed once every file reads. The write gate holds every new write meanwhile
@@ -304,8 +324,9 @@ def journal_damage(today: date | None = None, site: str = "") -> str:
                 and str(r.get("key") or "").startswith(JOURNAL_DAMAGE_KEY) and r.get("key") != f"{JOURNAL_DAMAGE_KEY} {where}"):
             store.close_action(r["id"], today, "journal: every retained file reads again" if not where else f"now: {where}")
     if where:
+        # filed under the site whose writes the file holds when that is one site, else portfolio-wide (no site)
         store.add_action(
-            site, f"Repair the write journal: {where.removeprefix('unreadable journal ')} does not parse (a run stopped "
+            site or _damaged_site(where), f"Repair the write journal: {where.removeprefix('unreadable journal ')} does not parse (a run stopped "
             "mid-append?). New engine writes are held until it reads; check whether that line's request landed, then fix "
             "or remove the line in the repository", "journal", owner="owner", evidence=where, when=today,
             key=f"{JOURNAL_DAMAGE_KEY} {where}")
@@ -425,7 +446,11 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         problems.append({"kind": "journal_damaged", "sites": [], "text": f"{damaged}: new engine writes are held until it reads"})
     report["shared_locks"] = ready
     log("doctor: " + sharedlocks.readiness_line(ready))
-    dead = journal_dead_letters(today, min(known) if known else "")          # v22 (C32.B)
+    dead = journal_dead_letters(today)          # v22 (C32.B)
+    from .. import prepared
+    if prepared.unreadable_rows(today, [s for s in cfg.sites if getattr(s, "wordpress", True)]):   # v23 review 2
+        problems.append({"kind": "prepared_receipt_unreadable", "sites": [],
+                         "text": "a prepared repair receipt does not parse: prune and merges on its site are held"})
     # v22 review: locks-check's report (aeo/lockscheck.py) is its own; doctor rebuilds the file and keeps it
     if isinstance(old.get("locks_check"), dict):
         report["locks_check"] = old["locks_check"]
