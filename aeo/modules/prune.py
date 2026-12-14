@@ -707,14 +707,21 @@ def protection(domain: str, day: date) -> tuple[dict[str, str], list[str], list[
     contracts/ownership.yaml) and ACE's commercial pages (data/evidence/urls.csv: a product box, Amazon clicks,
     estimated Amazon clicks or an ACE lease). Inside a run (coordination active) a source that cannot be read
     blocks the site: nobody could say which pages are safe. Without run coordination (tests, local views) they are
-    a note; the engine's own crawl (affiliate links) is checked in select() either way."""
-    from .. import coord, ownership
+    a note; the engine's own crawl (affiliate links) is checked in select() either way.
+
+    v23 review, either way: a page the owner un-noindexed through an approved prepared repair (any noindex-lift
+    receipt but not_sent) is never picked, and an unreadable prepared receipt or a damaged write journal blocks the
+    site (which keepers or lifts they hold is not known)."""
+    from .. import coord, journal, ownership, prepared
     co = coord.active()
-    out: dict[str, str] = {}
+    lifted, bad = prepared.lift_held(domain)
+    out: dict[str, str] = {u: "the owner lifted noindex here (approved prepared repair)" for u in lifted}
+    blockers = [f"prepared repair receipt unreadable: {b}" for b in bad]
+    if (damaged := journal.damage()):
+        blockers.append(f"write journal damaged ({damaged}): merge keepers and earlier writes not known")
     if co is None:
-        return out, [], ["sibling evidence not read (no run coordination): the Index Engine's recovery work and ACE's "
-                         "commercial pages are not checked"]
-    blockers = []
+        return out, blockers, ["sibling evidence not read (no run coordination): the Index Engine's recovery work and ACE's "
+                               "commercial pages are not checked"]
     rec, why = ownership.recovering(domain, co, day)
     if rec is None:
         blockers.append(f"Index Engine recovery work not known: {why}")
@@ -1072,6 +1079,12 @@ def noindex_one(ctx: Ctx, site: Site, wp, plugin: str, item: dict, why: str) -> 
     rec = {"id": f"{KIND}-{norm_url(url)}-{day}", "date": str(day), "url": url, "why": why, "fix": KIND,
            "evidence": item.get("evidence") or {}, "backlinks": (item.get("evidence") or {}).get("backlinks") or BACKLINKS_UNKNOWN,
            "result": "planned"}
+    from .. import prepared
+    lifted, bad = prepared.lift_held(site.domain)
+    if norm_url(url) in lifted:     # v23 review: the owner's approved lift is never undone by prune
+        return {**rec, "result": "skipped", "detail": "the owner lifted noindex here through an approved prepared repair"}
+    if bad:
+        return {**rec, "result": "skipped", "detail": f"a prepared repair receipt cannot be read: {bad[0]}"}
     post = wp.find(url)
     if not post:
         return {**rec, "result": "skipped", "detail": "no published post or page at this address"}

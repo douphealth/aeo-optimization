@@ -2331,7 +2331,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         from . import prepared
         manifest["prepared"] = {pid: entry[0].domain for pid, entry in prepared.catalog(cfg.sites).items()}
         manifest["prepared_reverts"] = {r["id"]: s.domain for s in cfg.sites for r in prepared.receipts(s.domain)
-                                        if r["status"] in ("verified", "unverified")}
+                                        if r["status"] in prepared.REVERTIBLE}
         manifest["receipts"] = growth.receipts(manifest["sites"])
         batch = growth.batch_preview(cfg, date.fromisoformat(payload["today"]))
         (folder / "growth-batch.json").write_text(dump({"generated": payload["generated"], **batch}), encoding="utf-8")
