@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:mysticaldigits.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 1,
   "clicks_prior": 0,
-  "impressions": 501,
-  "impressions_prior": 7,
-  "position": 53.98,
-  "position_prior": 1.29,
+  "impressions": 534,
+  "impressions_prior": 8,
+  "position": 51.33,
+  "position_prior": 1.38,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -103,5 +103,5 @@
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

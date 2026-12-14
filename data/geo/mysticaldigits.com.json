@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-13",
-   "end": "2026-12-10",
+   "start": "2026-11-14",
+   "end": "2026-12-11",
    "age_days": 3,
    "queries": 233,
    "pages": 54,
@@ -17,39 +17,39 @@
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 3,
+   "age_days": 4,
    "page_queries": 47,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-08",
-   "end": "2026-12-12",
+   "start": "2026-11-09",
+   "end": "2026-12-13",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 134,
-   "important": 26,
-   "checked_oldest": "2026-12-13",
-   "checked_newest": "2026-12-13",
+   "pages": 128,
+   "important": 22,
+   "checked_oldest": "2026-12-14",
+   "checked_newest": "2026-12-14",
    "age_days": 0,
-   "v2_rows": 134,
+   "v2_rows": 128,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 12,
+   "age_days": 13,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,12 +77,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-08",
-   "end": "2026-12-12"
+   "start": "2026-11-09",
+   "end": "2026-12-13"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 3,
-  "pages_with_sessions": 3,
+  "sessions": 2,
+  "pages_with_sessions": 2,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -92,18 +92,6 @@
     "assistant_channel": 1,
     "first": "2026-11-17",
     "last": "2026-11-17",
-    "sources": {
-     "chatgpt.com": 1
-    },
-    "google_index": "Submitted and indexed"
-   },
-   {
-    "url": "https://mysticaldigits.com/life-path-numbers",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 1,
-    "first": "2026-11-08",
-    "last": "2026-11-08",
     "sources": {
      "chatgpt.com": 1
     },
@@ -125,33 +113,43 @@
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 3,
+   "inspected": 2,
    "not_indexed": 1,
    "not_inspected": 0
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 72,
+   "count": 99,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
      "clicks": 0,
-     "impressions": 553
+     "impressions": 713
+    },
+    {
+     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+     "clicks": 4,
+     "impressions": 99
     },
     {
      "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
      "clicks": 0,
-     "impressions": 115
-    },
-    {
-     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-     "clicks": 1,
-     "impressions": 69
+     "impressions": 176
     },
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
      "clicks": 0,
      "impressions": 93
+    },
+    {
+     "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+     "clicks": 2,
+     "impressions": 11
+    },
+    {
+     "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+     "clicks": 2,
+     "impressions": 3
     },
     {
      "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
@@ -162,16 +160,6 @@
      "url": "https://mysticaldigits.com/life-path-number-calculator/",
      "clicks": 0,
      "impressions": 56
-    },
-    {
-     "url": "https://mysticaldigits.com/house-numerology-calculator-guide/",
-     "clicks": 1,
-     "impressions": 15
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
-     "clicks": 1,
-     "impressions": 5
     }
    ]
   },
@@ -195,7 +183,7 @@
   "pages": [
    {
     "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-    "impressions": 553,
+    "impressions": 713,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -227,7 +215,7 @@
    },
    {
     "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "impressions": 115,
+    "impressions": 176,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -276,6 +264,71 @@
     ],
     "not_seen_total": 3,
     "not_seen_impressions": 37,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+    "impressions": 99,
+    "clicks": 4,
+    "queries": 10,
+    "intents": {
+     "how": {
+      "queries": 2,
+      "impressions": 5
+     },
+     "what": {
+      "queries": 2,
+      "impressions": 5
+     },
+     "core": {
+      "queries": 3,
+      "impressions": 5
+     },
+     "examples": {
+      "queries": 2,
+      "impressions": 2
+     },
+     "tool": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [
+     {
+      "q": "how many countries still have the original zodiac",
+      "intent": "how",
+      "impressions": 4,
+      "position": 9.0,
+      "seen": false
+     },
+     {
+      "q": "what cultures have a zodiac",
+      "intent": "what",
+      "impressions": 3,
+      "position": 2.0,
+      "seen": false
+     },
+     {
+      "q": "which zodiac signs determined based of different cultures are more close to science",
+      "intent": "what",
+      "impressions": 2,
+      "position": 2.0,
+      "seen": false
+     },
+     {
+      "q": "birth chart equivalents in other countries",
+      "intent": "tool",
+      "impressions": 1,
+      "position": 2.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 6,
+    "not_seen_impressions": 12,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -362,71 +415,6 @@
     ],
     "not_seen_total": 2,
     "not_seen_impressions": 3,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "impressions": 69,
-    "clicks": 1,
-    "queries": 10,
-    "intents": {
-     "how": {
-      "queries": 2,
-      "impressions": 5
-     },
-     "what": {
-      "queries": 2,
-      "impressions": 5
-     },
-     "core": {
-      "queries": 3,
-      "impressions": 5
-     },
-     "examples": {
-      "queries": 2,
-      "impressions": 2
-     },
-     "tool": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 1,
-    "not_seen": [
-     {
-      "q": "how many countries still have the original zodiac",
-      "intent": "how",
-      "impressions": 4,
-      "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "what cultures have a zodiac",
-      "intent": "what",
-      "impressions": 3,
-      "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "which zodiac signs determined based of different cultures are more close to science",
-      "intent": "what",
-      "impressions": 2,
-      "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "birth chart equivalents in other countries",
-      "intent": "tool",
-      "impressions": 1,
-      "position": 2.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 6,
-    "not_seen_impressions": 12,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -685,7 +673,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 3,
+  "age_days": 4,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -699,20 +687,20 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 25,
-  "listed": 7,
+  "checked": 21,
+  "listed": 4,
   "unknown_rows": 0,
-  "known": 25,
-  "listed_known": 7,
+  "known": 21,
+  "listed_known": 4,
   "first_hand_unknown": 0,
-  "no_byline": 2,
+  "no_byline": 0,
   "pages": [
    {
     "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 553,
+    "impressions": 713,
     "missing": [
      "first_hand",
      "own_images"
@@ -726,7 +714,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 115,
+    "impressions": 176,
     "missing": [
      "first_hand",
      "own_images"
@@ -762,60 +750,16 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/contact-us/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 11,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "author"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/numerology/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 11,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/astrology/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 10,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "author"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
    }
   ],
   "pages_more": 0
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 25,
+  "checked": 21,
   "lead": {
-   "yes": 20,
-   "partly": 4,
+   "yes": 18,
+   "partly": 2,
    "no": 1,
    "unknown": 0
   },
@@ -868,64 +812,38 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/numerology/",
-    "question": "site:mysticaldigits.com",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 3,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/astrology/",
-    "question": "site:mysticaldigits.com",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 1,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
    }
   ],
   "pages_more": 0
  },
  "ai_access": {
   "status": "measured",
-  "checked": 26,
-  "ok": 26,
+  "checked": 22,
+  "ok": 22,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-13",
+  "crawled": "2026-12-14",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-15",
-   "end": "2026-12-12"
+   "start": "2026-11-16",
+   "end": "2026-12-13"
   },
   "prior": {
-   "start": "2026-10-18",
-   "end": "2026-11-14"
+   "start": "2026-10-19",
+   "end": "2026-11-15"
   },
-  "sessions": 2,
+  "sessions": 1,
   "prior_sessions": 6,
   "by_source": [
    {
     "source": "chatgpt.com",
-    "sessions": 2,
-    "prior": 3
+    "sessions": 1,
+    "prior": 4
    }
   ],
   "pages": [
@@ -940,25 +858,13 @@
     "bing_ai_citations": null,
     "answer_first": false,
     "crawlers_ok": true
-   },
-   {
-    "url": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
-    "sessions": 1,
-    "sources": [
-     "chatgpt.com"
-    ],
-    "google_index": "not_indexed",
-    "google_verdict": "Crawled - currently not indexed",
-    "bing_ai_citations": null,
-    "answer_first": true,
-    "crawlers_ok": true
    }
   ],
   "eligible": {
-   "checked": 26,
-   "eligible": 17,
-   "index_and_crawl": 21,
-   "answer_first": 20
+   "checked": 22,
+   "eligible": 13,
+   "index_and_crawl": 15,
+   "answer_first": 18
   },
   "bing_ai": {
    "status": "missing",
@@ -969,8 +875,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-10 now)",
-  "updated": "2026-12-13"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)",
+  "updated": "2026-12-14"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1019,10 +925,10 @@
    "page": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 553 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 713 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 553,
-   "est": "est. 553 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 713,
+   "est": "est. 713 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1035,10 +941,10 @@
    "page": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 115 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 176 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 115,
-   "est": "est. 115 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 176,
+   "est": "est. 176 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1091,72 +997,8 @@
    "status": "new",
    "existing_action": null,
    "rank": 5
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/contact-us",
-   "kind": "original_evidence",
-   "action": "on /contact-us/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
-   "page": "https://mysticaldigits.com/contact-us/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 11 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 11,
-   "est": "est. 11 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/numerology",
-   "kind": "original_evidence",
-   "action": "on /numerology/, add what you tested, measured or photographed yourself",
-   "page": "https://mysticaldigits.com/numerology/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 11 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 11,
-   "est": "est. 11 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/astrology",
-   "kind": "original_evidence",
-   "action": "on /astrology/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
-   "page": "https://mysticaldigits.com/astrology/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, author; 10 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 10,
-   "est": "est. 10 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
-  },
-  {
-   "key": "geo:ai_index:mysticaldigits.com/the-role-of-birthdays-in-relationships",
-   "kind": "ai_index",
-   "action": "find why Google does not index /the-role-of-birthdays-in-relationships (\"Crawled - currently not indexed\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
-   "page": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "GA4 2026-11-15..2026-12-12: 1 AI-assistant session (chatgpt.com); URL Inspection: Crawled - currently not indexed",
-   "metric": "ai_sessions",
-   "value": 1,
-   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "medium",
-   "status": "new",
-   "existing_action": null,
-   "rank": 9
   }
  ],
- "actions_total": 9,
- "actions_new": 9
+ "actions_total": 5,
+ "actions_new": 5
 }

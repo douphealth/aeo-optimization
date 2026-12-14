@@ -1,6 +1,6 @@
 {
- "date": "2026-12-13",
- "share": 0.101,
+ "date": "2026-12-14",
+ "share": 0.32,
  "blockers": [],
  "clusters": [
   {
@@ -17,9 +17,9 @@
     "published": "",
     "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
     "windows": {
-     "google": "2025-08-04..2026-12-10 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-14..2026-12-10",
-     "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+     "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-15..2026-12-11",
+     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
      "ga4": "2026-09-09..2026-12-07 (387055444)",
      "ai": "since 2026-10-03"
@@ -45,9 +45,9 @@
       "published": "",
       "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
       "windows": {
-       "google": "2025-08-04..2026-12-10 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-14..2026-12-10",
-       "bing": "2025-08-22..2026-12-03 (67 weekly buckets)",
+       "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-15..2026-12-11",
+       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
        "ga4": "2026-09-09..2026-12-07 (387055444)",
        "ai": "since 2026-10-03"
@@ -62,14 +62,14 @@
       "queries": null
      },
      "query_share": null,
-     "why": "affiliate value (ACE evidence)"
+     "why": "affiliate links not known (crawl)"
     }
    ]
   }
  ],
  "merges": [],
  "skipped": {
-  "affiliate value (ACE evidence)": 1
+  "affiliate links not known (crawl)": 1
  },
  "engine_edits": {
   "not_read": [
@@ -77,8 +77,8 @@
   ]
  },
  "triage_twins": {
-  "proposed": 9,
-  "in_corpus": 8,
+  "proposed": 4,
+  "in_corpus": 3,
   "paired": 0
  },
  "pairs": 1,

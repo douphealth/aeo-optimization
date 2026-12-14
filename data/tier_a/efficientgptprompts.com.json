@@ -1,5 +1,5 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "picked": [],
  "skipped": [
   {
@@ -7,92 +7,80 @@
    "reason": "held: this engine saved this post on 2026-12-12 (internal_404); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-art-heist-puzzle/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-art-of-letting-go/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-crusades-religion-and-conflict/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-cryptic-journal-enigma/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-elizabethan-era-intrigue-and-conquest/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-ethics-of-artificial-intelligence/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-fabric-of-friendship/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-future-of-democracy/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-gilded-age-wealth-and-contrast/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-harlem-renaissance-culture-and-creativity/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-history-and-impact-of-feminism/",
+   "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the title asks no question"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-importance-of-sustainable-living/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-industrial-revolution-progress-and-turmoil/",
+   "url": "https://efficientgptprompts.com/the-ottoman-empire-crossroads-of-cultures/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
+   "url": "https://efficientgptprompts.com/the-power-of-imagination-prompts-to-unleash-your-creativity/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-psychology-of-social-media/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-regency-era-romance-and-manners/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-role-of-activism-in-society/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-role-of-art-in-society/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
+  },
+  {
+   "url": "https://efficientgptprompts.com/understanding-different-political-systems/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/world-literature-comparative-essay-prompts/",
+   "reason": "summary: the title asks no question (not read)"
   }
  ],
  "owner": [],
- "candidates": 34,
+ "candidates": 16,
  "claims_remembered": 2,
- "ymyl_pages": 3,
+ "ymyl_pages": 2,
  "counts": {
   "tier_a_claims_remembered": 2,
-  "tier_a_quick_answer_tried": 11
+  "tier_a_quick_answer_tried": 2
  },
  "timing": {
   "select": 0.0,
-  "reads": 18.6,
-  "plan": 0.2,
+  "reads": 8.7,
+  "plan": 0.1,
   "writes": 0.0,
-  "posts_read": 12,
-  "seconds": 38.3
+  "posts_read": 6,
+  "seconds": 17.0
  }
 }

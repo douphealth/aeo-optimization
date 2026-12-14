@@ -1,17 +1,22 @@
 {
- "day": "2026-12-13",
+ "day": "2026-12-14",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page's H1 sits inside a layout block: no safe place for a summary"
+  }
+ ],
  "owner": [],
- "candidates": 0,
- "ymyl_pages": 0,
+ "candidates": 1,
+ "ymyl_pages": 1,
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 0.0,
+  "reads": 0.5,
   "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 3.5
+  "posts_read": 1,
+  "seconds": 1.8
  }
 }

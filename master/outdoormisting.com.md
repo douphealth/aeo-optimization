@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-12-13 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-14 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,10 +8,10 @@ _Generated 2026-12-13 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 21 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 0
-- Open actions: 8
-- Google index: 8/21 sitemap URLs indexed (38%) · 3 crawled-not-indexed · 3 discovered · 7 unknown (inspected 2026-12-04)
-- Search Console 2026-11-07..2026-12-04: 14 clicks · 2014 impressions · position 25.1 · 2 findings (period-over-period (api))
-- 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Open actions: 9
+- Google index: 8/21 sitemap URLs indexed (38%) · 3 crawled-not-indexed · 6 discovered · 4 unknown (inspected 2026-12-13)
+- Search Console 2026-11-14..2026-12-11: 12 clicks · 2238 impressions · position 25.7 · 3 findings (period-over-period (api))
+- 90-day plan: +1547 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -21,17 +21,19 @@ _Generated 2026-12-13 from data/ by the AEO engine. Do not edit by hand: change 
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | grouped | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | grouped | open | 2026-11-28 |  |
 | 316 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 252 | add a specific answer for these 10 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: "best outdoor cooling system"; "which coo | seo:questions | grouped | open | 2026-12-07 |  |
-| 139 | add internal links to 10 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
+| 252 | add a specific answer for these 11 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: "which cooling solutions work well for a  | seo:questions | grouped | open | 2026-12-07 |  |
+| 344 | answer "best outdoor cooling system" directly in the section that covers it (its first one or two sentences) on /popular-outdoor-cooling-brands/ | seo:striking | grouped | open | 2026-12-14 |  |
+| 139 | add internal links to 6 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
 | 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
+| 337 | Consolidate "outdoor cooling" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-12-14 |  |
 | 94 | drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
 | 279 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 253 | add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover them: "how do evaporative coolers work"; "how doe | seo:questions | grouped | open | 2026-12-07 |  |
 | 113 | remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) | index:sitemap_stale | watch | open | 2026-11-30 |  |
 | 129 | Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 305 | Content that needs first-hand facts: 3 pages on outdoormisting.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write  | group:content | owner | open | 2026-12-10 |  |
 | 306 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on outdoormisting.com | group:monetization | owner | open | 2026-12-10 |  |
+| 253 | add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover them: "how do evaporative coolers work"; "how doe | seo:questions | owner | done | 2026-12-07 | 2026-12-14 |
 | 71 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | owner | done | 2026-11-30 | 2026-12-07 |
 | 198 | replace the intro on https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/ with the drafted answer to "Why 2025 Is the Tipping-Point Year for  | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
 | 199 | replace the intro on https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/ with the drafted answer to "Outdoor Cooling Benefits in 2025: How I Cut  | docs pass | unassigned | done | 2026-12-01 | 2026-12-05 |
@@ -49,34 +51,33 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+1547 organic clicks a month** across 11 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /outdoor-cooling-solutions/ from )
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /case-studies-outdoor-cooling-solutions/ from )
 - Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "- outdoormisting.com" from the SEO title template (fixes 18 titles over 65 characters at once))
-  - link /outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
-  - link /benefits-outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
-  - link /troubleshooting-outdoor-cooling-solutions/ from  · +0/mo adj. · 35% conf. · 1w
-  - link /choosing-right-outdoor-cooling-solution/ from  · +0/mo adj. · 35% conf. · 1w
+  - link /case-studies-outdoor-cooling-solutions/ from  · +390/mo adj. · 35% conf. · 1w
+  - link /outdoor-cooling-solutions/ from  · +390/mo adj. · 35% conf. · 1w
+  - link /troubleshooting-outdoor-cooling-solutions/ from  · +387/mo adj. · 35% conf. · 1w
+  - link /comparing-outdoor-cooling-technologies/ from  · +379/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
+- Expand near-page-1 pages with what the top results have and they lack (driver: answer "best outdoor cooling system" directly in the section that covers it (its first one or two sentences))
 - One URL per query: merge split pages and redirect the rest (driver: Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing)
 - Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link )
-- Expand near-page-1 pages with what the top results have and they lack (driver: Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page.)
+  - answer "best outdoor cooling system" directly in the section that covers it (its first one or two sentences) · +1/mo adj. · 35% conf. · 2w
   - Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. · +1/mo adj. · 40% conf. · 3w
+  - Consolidate "outdoor cooling" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check. · +1/mo adj. · 40% conf. · 3w
   - 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
-  - Build on momentum for "outdoor cooling system": strengthen the ranking page or create a dedicated page. · +0/mo adj. · 35% conf. · 2w
-  - remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /cost-efficiency-outdoor-cool · +0/mo adj. · 25% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /outdoor-cooling-solutions-ho · +0/mo adj. · 25% conf. · 4w
   - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /installation-tips-outdoor-co · +0/mo adj. · 25% conf. · 4w
 
-**Monetization** (not valued in clicks)
-- #23 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ · P3 · unvalued
-- #24 owner: add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ · P3 · unvalued
-- #279 owner: check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robot · P3 · unvalued
+**AI visibility** (not valued in clicks)
+- #305 owner: Content that needs first-hand facts: 4 pages on outdoormisting.com (questions, rising queries, striking distance, video, own evidence); the  · P3 · est. +5.3 clicks/28d, None conf.
+- #306 owner: Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on outdoormisting.com · P3 · unvalued
 
 ## Entity audit
 
@@ -87,6 +88,7 @@ Organization sameAs: none
 
 ## Weekly results
 
+- 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 12.0, 'weekday': 7.0, 'nonbrand': None, 'impressions': 2238.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 14.0, 'weekday': 10.0, 'nonbrand': None, 'impressions': 2014.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 275.0}
 - 2026-11-22–2026-11-28 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': 0.0, 'impressions': 275.0}
@@ -98,6 +100,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-09 · suggested: none · cited threads this week: 0 · fresh-target research skipped: no approved Reddit API access (REDDIT_CLIENT_ID/SECRET)
@@ -116,7 +119,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-11_
+_Week to 2026-12-14_
 
 ## Docs answerability
 

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -1227,14 +1227,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
-   "href": "/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue",
-   "status": 301,
-   "location": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
    "href": "/health/try-training-your-brain-instead-of-your-body",
    "status": 301,
    "location": "https://gearuptofit.com/health/try-training-your-brain-instead-of-your-body/",
@@ -1246,6 +1238,14 @@
    "href": "/nutrition/12-life-changing-tips-for-healthy-transformation",
    "status": 301,
    "location": "https://gearuptofit.com/nutrition/12-life-changing-tips-for-healthy-transformation/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+   "href": "/nutrition/determine-your-metabolism-type",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/determine-your-metabolism-type/",
    "final_status": 200,
    "final_canonical_self": null
   },
@@ -3290,6 +3290,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
+   "href": "https://gearuptofit.com/nutrition/foods-to-boost-your-immunity/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3311,6 +3319,14 @@
    "status": 301,
    "location": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-shakes-of-2020/",
    "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
+   "href": "https://gearuptofit.com/nutrition/getting-enough-protein/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
    "final_canonical_self": null
   },
   {
@@ -3735,6 +3751,14 @@
    "status": 404,
    "location": null,
    "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips/",
+   "final_status": 200,
    "final_canonical_self": null
   },
   {
@@ -9643,14 +9667,6 @@
   },
   {
    "source": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
-   "href": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
@@ -9744,6 +9760,14 @@
    "location": "https://gearuptofit.com/nutrition/10-pre-workout-meals-that-will-help-you-perform-like-a-beast/",
    "final_status": 200,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+   "href": "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/everything-you-need-to-know-about-leptin-and-weight-loss/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",

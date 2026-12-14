@@ -1,11 +1,12 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "suggestions": [
   {
    "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
    "title": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes - PlantasticHaven",
    "reason": "page1 opportunity: \"string of pearls indoor care\"",
-   "est_clicks": 30.0,
+   "how": "anchor",
+   "est_clicks": 27.0,
    "anchors": [
     "string of pearls indoor care",
     "how to care for string of pearls",
@@ -14,325 +15,115 @@
     "String of Pearls"
    ],
    "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
-   "title": "How Cold Can Philodendrons Get? Temperature Limits",
-   "reason": "page1 opportunity: \"when to plant philodendron\"",
-   "est_clicks": 20.0,
-   "anchors": [
-    "philodendron cold tolerance",
-    "philodendron temperature tolerance",
-    "how cold can philodendron tolerate",
-    "How Cold Can Philodendron Tolerate?",
-    "How Cold Can Philodendrons Get? Temperature Limits"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/houseplants-for-low-light/",
-   "title": "Best Low-Light Houseplants That Really Survive Dark Rooms (2026)",
-   "reason": "rising query: \"indoor plants low light\"",
-   "est_clicks": 19.6,
-   "anchors": [
-    "low light house plants",
-    "dark room low light indoor plants"
-   ],
-   "context": {},
    "sources": [
     {
-     "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
-     "title": "Best Houseplants for Air-Conditioned Rooms That Handle Dry Air",
-     "relevance": 0.32,
-     "strength": 8.6,
-     "pagerank": 0.0656,
-     "score": 3.114
+     "url": "https://plantastichaven.com/philodendron-undulata-cinderella/",
+     "title": "Philodendron Cinderella Care: 7 Expert Tips for Thriving Plants",
+     "relevance": 0.21,
+     "strength": 2.0,
+     "pagerank": 0.0323,
+     "score": 0.642
     }
    ]
   },
   {
-   "target": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "title": "How to Start a Philodendron: Beginner Setup and Early Care Guide",
-   "reason": "rising query: \"when to plant philodendron\"",
-   "est_clicks": 9.3,
+   "target": "https://plantastichaven.com/monstera-care-guide/",
+   "title": "Monstera Care Guide: Grow Bigger, Healthier Split Leaves Indoors",
+   "reason": "striking distance: \"how to care for monstera\" at 6",
+   "how": "anchor",
+   "est_clicks": 4.3,
    "anchors": [
-    "starter philodendron"
+    "how to care for monstera",
+    "healthy monstera plant",
+    "how to care for monstera plant",
+    "monstera care tips indoors",
+    "monstera deliciosa care",
+    "Monstera Care Guide",
+    "Monstera Deliciosa"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://plantastichaven.com/monstera-care-guide/",
-     "title": "Monstera Care Guide: Grow Bigger, Healthier Split Leaves Indoors",
-     "relevance": 0.38,
-     "strength": 3.4,
-     "pagerank": 0.2618,
-     "score": 1.672
-    }
-   ]
-  },
-  {
-   "target": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "title": "House Plants in Fish Tanks: Safe Roots-Only Setups",
-   "reason": "page1 opportunity: \"difference between fish tank and houseplant\"",
-   "est_clicks": 8.0,
-   "anchors": [
-    "houseplant vs fish tank",
-    "fish tank vs houseplant",
-    "house plants in aquarium",
-    "house plants in fish tank",
-    "House Plants in Fish Tanks"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/houseplants-for-mental-health/",
-   "title": "8 Low-Maintenance Houseplants That Support a Calmer Space",
-   "reason": "striking distance: \"quiet houseplant ideas\" at 7",
-   "est_clicks": 6.5,
-   "anchors": [
-    "Houseplants for Mental Health",
-    "8 Low-Maintenance Houseplants That Support a Calmer Space",
-    "Mental Health"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/blue-house-plants/",
-   "title": "Blue House Plants: The Best Blue-Toned Indoor Plants",
-   "reason": "striking distance: \"blue house plants\" at 8",
-   "est_clicks": 6.2,
-   "anchors": [
-    "blue house plants",
-    "blue indoor plants",
-    "blue houseplants",
-    "blue plants indoor",
-    "blue house plant",
-    "blue indoor plant"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/purple-spider-plant/",
-   "title": "Purple Spider Plant: What It Is, Lookalikes & Care (Tradescantia)",
-   "reason": "page1 opportunity: \"purple spider plant\"",
-   "est_clicks": 5.0,
-   "anchors": [
-    "purple spider plant",
-    "spider plant purple",
-    "purple spiderwort plant",
-    "purple spiderwort"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
-   "title": "Airplane Plant vs Spider Plant: Same Plant, Two Names",
-   "reason": "page1 opportunity: \"airplane plant vs spider plant\"",
-   "est_clicks": 3.0,
-   "anchors": [
-    "airplane plant vs spider plant",
-    "airplane plant",
-    "airplane plants",
-    "airplane plant spider plant",
-    "spider plant vs airplane plant"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "title": "Plants That Look Like Spider Plants: 7 Lookalikes + ID Chart",
-   "reason": "striking distance: \"plants similar to spider plant\" at 5",
-   "est_clicks": 2.0,
-   "anchors": [
-    "plants that look like spider plants",
-    "plant that looks like spider plant"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/what-does-philodendron-look-like/",
-     "title": "What Does a Philodendron Look Like? Identification Guide",
-     "relevance": 0.57,
-     "strength": 4.0,
-     "pagerank": 0.0359,
-     "score": 2.821
-    }
-   ]
-  },
-  {
-   "target": "https://plantastichaven.com/prince-of-orange-philodendron/",
-   "title": "Prince of Orange Philodendron Care: Expert Tips for Success",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.5,
-   "anchors": [
-    "Prince of Orange Philodendron Care",
-    "Prince of Orange Philodendron",
-    "Prince of Orange"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/philodendron-pink-princess-care/",
-     "title": "Philodendron Pink Princess Care: Light, Water, Soil, Variegation & Reversion Fixes - PlantasticHaven",
-     "relevance": 0.37,
-     "strength": 3.8,
-     "pagerank": 0.0331,
-     "score": 1.75
+     "url": "https://plantastichaven.com/split-leaf-philodendron-care/",
+     "title": "Split Leaf Philodendron Care: Expert Guide for Lush Growth",
+     "relevance": 0.34,
+     "strength": 2.1,
+     "pagerank": 0.0368,
+     "score": 1.048
     },
     {
-     "url": "https://plantastichaven.com/white-princess-philodendron-care/",
-     "title": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
-     "relevance": 0.37,
-     "strength": 0.0,
-     "pagerank": 0.0305,
-     "score": 0.384
+     "url": "https://plantastichaven.com/philodendron-light-requirements/",
+     "title": "Philodendron Light Requirements: How Much Light They Need and Where to Place Them",
+     "relevance": 0.26,
+     "strength": 11.2,
+     "pagerank": 0.1755,
+     "score": 3.207
+    },
+    {
+     "url": "https://plantastichaven.com/philodendron-billietiae-care/",
+     "title": "Philodendron Billietiae Care: Expert Tips for Thriving Plants",
+     "relevance": 0.26,
+     "strength": 2.2,
+     "pagerank": 0.0309,
+     "score": 0.815
+    },
+    {
+     "url": "https://plantastichaven.com/monstera-yellow-leaves/",
+     "title": "Why Are My Monstera Leaves Turning Yellow? Common Causes and Fixes",
+     "relevance": 0.21,
+     "strength": 5.3,
+     "pagerank": 0.0951,
+     "score": 1.302
+    },
+    {
+     "url": "https://plantastichaven.com/monstera-watering-guide/",
+     "title": "Monstera Watering Guide: How to Water Without Root Stress",
+     "relevance": 0.2,
+     "strength": 2.5,
+     "pagerank": 0.0445,
+     "score": 0.681
     }
    ]
-  },
-  {
-   "target": "https://plantastichaven.com/silver-sword-philodendron/",
-   "title": "Philodendron Silver Sword Care: The Complete Growing Guide 🪴",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.5,
-   "anchors": [
-    "Philodendron Silver Sword Care",
-    "Philodendron Silver Sword",
-    "Silver Sword Care",
-    "Silver Sword"
-   ],
-   "context": {
-    "Silver Sword Care": [
-     "Philodendron"
-    ],
-    "Silver Sword": [
-     "Philodendron"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/philodendron-splendid/",
-   "title": "Philodendron Splendid",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.5,
-   "anchors": [
-    "Philodendron Splendid Care",
-    "Philodendron Splendid",
-    "Splendid Care"
-   ],
-   "context": {
-    "Splendid Care": [
-     "Philodendron"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/plant-house-nursery/",
-   "title": "How to Choose Healthy Houseplants at a Nursery",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "How to Choose Healthy Houseplants at a Nursery"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/philodendron-melanochrysum/",
-   "title": "Philodendron Melanochrysum Care: Expert Tips for Lush Growth",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Philodendron Melanochrysum Care",
-    "Philodendron Melanochrysum",
-    "Melanochrysum Care"
-   ],
-   "context": {
-    "Melanochrysum Care": [
-     "Philodendron"
-    ]
-   },
-   "sources": []
-  },
-  {
-   "target": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
-   "title": "Fuzzy Petiole Philodendron Care: Complete Guide [2026]",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "Fuzzy Petiole Philodendron Care",
-    "Fuzzy Petiole Philodendron",
-    "Fuzzy Petiole"
-   ],
-   "context": {},
-   "sources": []
   },
   {
    "target": "https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
    "title": "Philodendron Brown Leaves: Brown Tips, Edges & Spots",
    "reason": "not indexed (crawled)",
-   "est_clicks": 0.4,
+   "how": "anchor",
+   "est_clicks": 0.2,
    "anchors": [
     "Philodendron Brown Leaves"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://plantastichaven.com/brown-spots-on-houseplant-leaves/",
-     "title": "Brown Spots on Houseplant Leaves: Causes, Diagnosis, and Fixes",
-     "relevance": 0.51,
-     "strength": 2.4,
-     "pagerank": 0.0964,
-     "score": 1.707
-    }
-   ]
-  },
-  {
-   "target": "https://plantastichaven.com/white-princess-philodendron-care/",
-   "title": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
-   "reason": "not indexed (crawled)",
-   "est_clicks": 0.4,
-   "anchors": [
-    "White Princess Philodendron Care Guide (2026)"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://plantastichaven.com/philodendron-pink-princess-care/",
-     "title": "Philodendron Pink Princess Care: Light, Water, Soil, Variegation & Reversion Fixes - PlantasticHaven",
-     "relevance": 0.6,
-     "strength": 3.8,
-     "pagerank": 0.0331,
-     "score": 2.885
+     "url": "https://plantastichaven.com/philodendron-shangri-la/",
+     "title": "Philodendron Shangri La Care: Expert Tips for Thriving Plants",
+     "relevance": 0.24,
+     "strength": 4.0,
+     "pagerank": 0.034,
+     "score": 1.207
     },
     {
-     "url": "https://plantastichaven.com/philodendron-white-knight-care/",
-     "title": "Philodendron White Knight Care: Light, Water, Soil, Variegation & Identification - PlantasticHaven",
-     "relevance": 0.6,
-     "strength": 3.6,
-     "pagerank": 0.0275,
-     "score": 2.783
+     "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
+     "title": "Painted Lady Philodendron Care: Expert Tips for Vibrant Leaves",
+     "relevance": 0.23,
+     "strength": 2.1,
+     "pagerank": 0.0342,
+     "score": 0.709
     },
     {
-     "url": "https://plantastichaven.com/prince-of-orange-philodendron/",
-     "title": "Prince of Orange Philodendron Care: Expert Tips for Success",
-     "relevance": 0.38,
-     "strength": 0.0,
-     "pagerank": 0.0332,
-     "score": 0.395
+     "url": "https://plantastichaven.com/philodendron-melanochrysum/",
+     "title": "Philodendron Melanochrysum Care: Expert Tips for Lush Growth",
+     "relevance": 0.22,
+     "strength": 2.1,
+     "pagerank": 0.0349,
+     "score": 0.672
     }
    ]
   }
  ],
- "targets": 19,
+ "targets": 6,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -399,5 +190,11 @@
    "pagerank": 0.9501,
    "inlinks": 159
   }
- ]
+ ],
+ "corpus": 155,
+ "checked": 6,
+ "no_anchor": 3,
+ "anchor": 3,
+ "related": 0,
+ "cap": 40
 }

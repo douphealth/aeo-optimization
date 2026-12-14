@@ -1,9 +1,9 @@
 {
  "property": "546666742",
- "start": "2026-11-13",
- "end": "2026-12-10",
+ "start": "2026-11-14",
+ "end": "2026-12-11",
  "aligned_with": "gsc",
- "pulled": "2026-12-13",
+ "pulled": "2026-12-14",
  "currency": "USD",
  "time_zone": "Europe/Athens",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -19,7 +19,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 184,
+   "sessions": 205,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -63,5 +63,12 @@
    "key_events": 0.0
   }
  ],
- "events": []
+ "events": [
+  {
+   "kind": "affiliate_event",
+   "event": "outbound_promptgrade",
+   "channel": "Direct",
+   "count": 2
+  }
+ ]
 }

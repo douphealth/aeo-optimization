@@ -1,14 +1,6 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "links": [
-  {
-   "source": "https://efficientgptprompts.com/a-choose-your-own-adventure-style-story-with-multiple-endings/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
   {
    "source": "https://efficientgptprompts.com/a-choose-your-own-adventure-style-story-with-multiple-endings/",
    "href": "https://efficientgptprompts.com/author/alexios/",
@@ -243,14 +235,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/artificial-intelligence-and-consciousness/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/artificial-intelligence-and-consciousness/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -371,14 +355,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/character-development-story-prompts/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/character-development-story-prompts/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -424,14 +400,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/climate-change-challenges-and-solutions/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/climate-change-challenges-and-solutions/",
@@ -699,14 +667,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/dark-horizons-apocalyptic-prompts/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -720,14 +680,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/designing-a-new-form-of-government-for-a-fictional-world/",
@@ -824,14 +776,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/editorial-policy/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/elementary-science-discovery-prompts/",
@@ -960,14 +904,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
@@ -1304,14 +1240,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/high-stakes-plot-twists/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/high-stakes-plot-twists/",
@@ -1923,14 +1851,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -2035,14 +1955,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -2136,14 +2048,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/poetry-exploring-emotions-ideas-and-the-beauty-of-language/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/poetry-exploring-emotions-ideas-and-the-beauty-of-language/",
@@ -2283,27 +2187,11 @@
   },
   {
    "source": "https://efficientgptprompts.com/royal-love-affairs/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/royal-love-affairs/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/sales-email-prompt/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/sales-email-prompt/",
@@ -2376,14 +2264,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/science-fiction-writing-prompts/",
@@ -3299,14 +3179,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/the-psychology-of-social-media/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/the-psychology-of-social-media/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -3707,14 +3579,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/urban-rhythms-and-cityscapes/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/urban-rhythms-and-cityscapes/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
@@ -3747,27 +3611,11 @@
   },
   {
    "source": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
-  },
-  {
-   "source": "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
    "href": "https://efficientgptprompts.com/author/alexios/",
    "status": 301,
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
@@ -3840,14 +3688,6 @@
    "location": "https://efficientgptprompts.com",
    "final_status": 200,
    "final_canonical_self": true
-  },
-  {
-   "source": "https://efficientgptprompts.com/ya-horror-story-ideas/",
-   "href": "/checkout/",
-   "status": 302,
-   "location": "https://efficientgptprompts.com/cart/",
-   "final_status": 200,
-   "final_canonical_self": null
   },
   {
    "source": "https://efficientgptprompts.com/ya-horror-story-ideas/",

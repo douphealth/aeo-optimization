@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "summary": {
-  "pages": 120,
-  "monetized": 118,
-  "affiliate_pages": 8,
+  "pages": 93,
+  "monetized": 91,
+  "affiliate_pages": 6,
   "ad_pages": 2,
-  "email_capture_pages": 118,
-  "email_only_pages": 108,
-  "multi_channel_pages": 10,
+  "email_capture_pages": 91,
+  "email_only_pages": 83,
+  "multi_channel_pages": 8,
   "no_channel_pages": 2,
   "no_disclosure": 0
  },
@@ -19,25 +19,19 @@
    "impact": 3.1
   },
   {
+   "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.1
+  },
+  {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/discover-why-affiliate-marketing-is-the-best-business-model/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -97,24 +91,6 @@
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/skool-affiliate-program-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
@@ -139,31 +115,7 @@
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/surfer-ai/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/katteb-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-review/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -176,18 +128,6 @@
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -211,12 +151,6 @@
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/ai/is-turnitin-free/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
@@ -224,12 +158,6 @@
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
@@ -257,22 +185,16 @@
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/",
-   "issue": "GA4 recorded 0 outbound link clicks in 28 days on pages with a combined 1786 sessions",
-   "action": "check GA4 Admin > Data streams > Enhanced measurement > Outbound clicks is on, so affiliate clicks per page can be measured",
-   "impact": 3.0
   }
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-09",
-  "end": "2026-12-06",
-  "tracked": false,
-  "outbound_clicks": 0,
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "tracked": true,
+  "outbound_clicks": 1,
   "clicks": 0,
-  "sessions": 1786,
+  "sessions": 1184,
   "amazon_clicks": 0,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [],
@@ -282,8 +204,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "5 audited pages link to Amazon",
+  "amazon_links": "3 audited pages link to Amazon",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-07"
+  "checked": "2026-12-14"
  }
 }

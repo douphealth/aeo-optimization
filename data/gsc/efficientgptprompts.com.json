@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "mode": "period-over-period (api)",
  "property": "sc-domain:efficientgptprompts.com",
  "window": [
-  "2026-11-07",
-  "2026-12-04"
+  "2026-11-14",
+  "2026-12-11"
  ],
  "prior": [
-  "2026-10-10",
-  "2026-11-06"
+  "2026-10-17",
+  "2026-11-13"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 8,
-  "clicks_prior": 8,
-  "impressions": 1833,
-  "impressions_prior": 667,
-  "position": 29.39,
-  "position_prior": 52.85,
+  "clicks": 12,
+  "clicks_prior": 7,
+  "impressions": 2235,
+  "impressions_prior": 692,
+  "position": 28.28,
+  "position_prior": 51.61,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,23 +25,68 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 1
+  "unrated": 2
  },
  "low_volume": true,
  "items": [
   {
    "type": "cannibalization",
-   "page": "https://efficientgptprompts.com/prompt-testing-methodology/",
+   "page": "https://promptgrade.efficientgptprompts.com/",
    "query": "prompt score",
    "priority": "unrated",
    "est_clicks": 0.2,
    "basis": "est.",
-   "evidence": "3 URLs share 80 impr.: /prompt-testing-methodology/ 10%, / 54%, /promptgrade/ 36%",
-   "action": "Consolidate \"prompt score\" onto /prompt-testing-methodology/; merge or redirect the competing URLs after an intent check."
+   "evidence": "2 URLs share 68 impr.: / 54%, /promptgrade/ 37%",
+   "action": "Consolidate \"prompt score\" onto /; merge or redirect the competing URLs after an intent check."
   }
  ],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "short story writing prompts unusual setting",
+   "clicks": 1,
+   "devices": {
+    "desktop": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 3.0
+    }
+   },
+   "countries": [
+    {
+     "country": "usa",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "absurd writing",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 52.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "absurdres prompt meaning",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 7.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
   {
    "query": "adventure story ideas",
    "clicks": 0,
@@ -49,7 +94,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 5.0
+     "position": 8.0
     },
     "mobile": {
      "clicks": 0,
@@ -67,46 +112,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 95.33
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "ai earnings preview workflow",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 18.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "ai prompt libraries for customer service workflows",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 85.33
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "ai prompt library for business",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 90.52
+     "position": 94.33
     }
    },
    "countries": [],
@@ -114,5 +120,5 @@
   }
  ],
  "not_evaluated": [],
- "held": ""
+ "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
 }

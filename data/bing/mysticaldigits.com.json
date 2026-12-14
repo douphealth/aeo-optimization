@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-07",
- "sitemap_urls": 474,
+ "updated": "2026-12-14",
+ "sitemap_urls": 128,
  "source": "api",
- "pulled": "2026-12-07",
- "crawl_end": "2026-12-06",
- "in_index": 3693,
- "in_index_28d_ago": 3665,
- "crawled_7d": 12097,
- "code_5xx": 17,
- "code_4xx": 3,
- "blocked_by_robots": 6,
- "code_5xx_7d_ago": 18,
- "code_5xx_28d_ago": 96,
- "crawled_per_day": 1728,
+ "pulled": "2026-12-14",
+ "crawl_end": "2026-12-13",
+ "in_index": 3573,
+ "in_index_28d_ago": 3667,
+ "crawled_7d": 10976,
+ "code_5xx": 16,
+ "code_4xx": 4,
+ "blocked_by_robots": 5,
+ "code_5xx_7d_ago": 17,
+ "code_5xx_28d_ago": 58,
+ "crawled_per_day": 1568,
  "in_index_trend": [
-  {
-   "date": "2026-09-13",
-   "in_index": 3393
-  },
   {
    "date": "2026-09-20",
    "in_index": 3464
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-06",
    "in_index": 3693
+  },
+  {
+   "date": "2026-12-13",
+   "in_index": 3573
   }
  ],
  "redirect_patterns": [],
@@ -73,22 +73,43 @@
  "sitemap_errors": [],
  "sitemap_recovered": [],
  "sitemap_redirects": [],
- "bing_pages_outside_sitemap": [],
+ "bing_pages_outside_sitemap": [
+  {
+   "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+   "clicks": 2.0,
+   "impressions": 3.0
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+   "clicks": 1.0,
+   "impressions": 5.0
+  },
+  {
+   "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
+   "clicks": 1.0,
+   "impressions": 4.0
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-use-astrology-dice/",
+   "clicks": 1.0,
+   "impressions": 1.0
+  }
+ ],
  "traffic": {
-  "end": "2026-12-05",
-  "clicks": 6,
-  "clicks_prior": 10,
-  "impressions": 8010,
-  "impressions_prior": 8757
+  "end": "2026-12-12",
+  "clicks": 17,
+  "clicks_prior": 7,
+  "impressions": 8235,
+  "impressions_prior": 8354
  },
- "submitted_7d": 306,
- "submitted_total": 403,
+ "submitted_7d": 166,
+ "submitted_total": 426,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 3,693 URLs but the sitemap lists 474: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "3,693 in Bing's index vs 474 sitemap URLs (8x)"
+   "action": "Bing indexes 3,573 URLs but the sitemap lists 128: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "3,573 in Bing's index vs 128 sitemap URLs (28x)"
   }
  ],
  "evaluated": [

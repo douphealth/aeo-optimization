@@ -1787,5 +1787,44 @@
   "http_status": 200,
   "verified": true,
   "detail": "every change confirmed on the live page (read as a browser)"
+ },
+ {
+  "id": "ta-plantastichaven-3344-20261214",
+  "fix": "content_tier_a",
+  "date": "2026-12-14",
+  "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+  "post_id": 3344,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "summary_added",
+    "after": "The Fuzzy Petiole Philodendron is a tropical plant with broad, heart-shaped leaves and fuzzy stems.",
+    "method": "extractive",
+    "copied_from": {
+     "tested": 135,
+     "paragraph": 55,
+     "section": "What is a Fuzzy Petiole Philodendron?",
+     "score": 3.41,
+     "overlap": "3/4",
+     "sentences": 1
+    }
+   }
+  ],
+  "ymyl": false,
+  "words_before": 3240,
+  "words_after": 3255,
+  "modified_before": "2026-12-09T08:50:43",
+  "note": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "backup": "backups/plantastichaven.com/3344-2026-12-14-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "4539070ac95cbde96768ed1cce65644275c1708a",
+  "new_sha": "464723c3ccde4400cc392e560ce52caeb42ce352",
+  "at": "2026-12-14T03:27:01+00:00",
+  "kept_modified": true,
+  "after_sha": "464723c3ccde4400cc392e560ce52caeb42ce352",
+  "modified_after": "2026-12-09T08:50:43",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page (read as a browser)"
  }
 ]

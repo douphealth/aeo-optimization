@@ -20,5 +20,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-20"
+ },
+ "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/": {
+  "day": "2026-12-14",
+  "operation_id": "bb894a5b13c39a0978a468b7c5631b6b",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-21"
+ },
+ "https://mysticaldigits.com/the-best-career-paths-based-on-your-numerology-numbers/": {
+  "day": "2026-12-14",
+  "operation_id": "4a78f6171e0446b31de432ef7f0a69e3",
+  "owner": null,
+  "before": 200,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-21"
  }
 }

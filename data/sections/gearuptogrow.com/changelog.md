@@ -1,3 +1,8 @@
+- 2026-12-14 GSC inspection of https://gearuptogrow.com/personal-development/build-confidence/: Crawled - currently not indexed
+- 2026-12-13 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-15
+- 2026-12-13 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-15
+- 2026-12-13 GSC inspection of https://gearuptogrow.com/health/focus-supplements/: Crawled - currently not indexed
+- 2026-12-13 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-12 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-14
 - 2026-12-12 published https://gearuptogrow.com/personal-development/build-confidence/; indexing: GSC inspection queued for 2026-12-14
 - 2026-12-12 GSC inspection of https://gearuptogrow.com/: indexed

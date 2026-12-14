@@ -1,9 +1,9 @@
 {
  "property": "407291494",
- "start": "2026-11-13",
- "end": "2026-12-10",
+ "start": "2026-11-14",
+ "end": "2026-12-11",
  "aligned_with": "gsc",
- "pulled": "2026-12-13",
+ "pulled": "2026-12-14",
  "currency": "EUR",
  "time_zone": "Etc/GMT",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -19,7 +19,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 480,
+   "sessions": 513,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -28,7 +28,7 @@
   },
   {
    "channel": "Organic Search",
-   "sessions": 108,
+   "sessions": 109,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -37,7 +37,7 @@
   },
   {
    "channel": "Organic Social",
-   "sessions": 29,
+   "sessions": 30,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -67,7 +67,25 @@
   {
    "kind": "affiliate_event",
    "event": "ff_affiliate_click",
+   "channel": "Direct",
+   "count": 3
+  },
+  {
+   "kind": "affiliate_event",
+   "event": "ff_affiliate_click",
    "channel": "Organic Search",
+   "count": 3
+  },
+  {
+   "kind": "affiliate_event",
+   "event": "ff_careplan_outbound",
+   "channel": "Direct",
+   "count": 4
+  },
+  {
+   "kind": "outbound_click",
+   "event": "click",
+   "channel": "Direct",
    "count": 3
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-14",
  "changes": [
   {
    "date": "2026-11-30",
@@ -8,7 +8,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -17,7 +25,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -26,7 +42,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -35,7 +59,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -44,7 +76,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -53,7 +93,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -62,7 +110,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -71,7 +127,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -80,7 +144,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -89,7 +161,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -98,7 +178,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -107,7 +195,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -116,7 +212,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -125,7 +229,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -134,7 +246,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -143,7 +263,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -152,7 +280,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -161,7 +297,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -170,7 +314,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -179,7 +331,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -188,7 +348,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -197,7 +365,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -206,7 +382,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-11-30",
@@ -215,7 +399,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-07"
+   "status": "measuring: first full window after the change ends about 2027-01-07",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -224,7 +416,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -233,7 +433,15 @@
    "from": "",
    "to": "confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -242,7 +450,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -251,7 +467,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -260,7 +484,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -269,7 +501,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -278,7 +518,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -287,7 +535,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -296,7 +552,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -305,7 +569,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -314,7 +586,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -323,7 +603,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -332,7 +620,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -341,7 +637,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -350,7 +654,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -359,7 +671,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -368,7 +688,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -377,7 +705,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -386,7 +722,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -395,7 +739,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -404,7 +756,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -413,7 +773,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -422,7 +790,15 @@
    "from": "",
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-03",
@@ -431,7 +807,15 @@
    "from": "",
    "to": "\"pet insurance\" → https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/; confirmed on the live page",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-10"
+   "status": "measuring: first full window after the change ends about 2027-01-10",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-05",
@@ -440,7 +824,15 @@
    "from": "",
    "to": "meta description cut from 175 to 147 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-05",
@@ -449,7 +841,15 @@
    "from": "",
    "to": "meta description cut from 170 to 82 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-05",
@@ -458,7 +858,15 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -467,7 +875,15 @@
    "from": "",
    "to": "#148 shorten the meta description on 3 new/updated page(s), e.g. /are-french-bulldogs-hypoallergenic/",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-01",
@@ -476,7 +892,15 @@
    "from": "",
    "to": "#191 replace the intro on https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/ with the drafted answer to \"French Bulldog History: Whe",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-08"
+   "status": "measuring: first full window after the change ends about 2027-01-08",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-03",
@@ -485,7 +909,412 @@
    "from": "",
    "to": "#221 add Article/BlogPosting schema on 2 new/updated page(s), e.g. /french-bulldog-product-hub/",
    "source": "tracker",
-   "status": "measuring: first full window after the change ends about 2027-01-10"
+   "status": "measuring: first full window after the change ends about 2027-01-10",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Frenchie sleeps\" → https://frenchyfab.com/french-bulldog-sleeping-habits/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Probiotics for French Bulldogs: What the Evidence Shows\" → https://frenchyfab.com/probiotics-french-bulldogs-guide/ (no anchor phrase in any post); no",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no ancho",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Hydration Tips: Vet-Informed Guide\" → https://frenchyfab.com/french-bulldog-hydration-tips/ (no anchor phrase in any post); not visible",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Senior French Bulldog Nutrition: Step-by-Step Guide\" → https://frenchyfab.com/french-bulldog-diet-for-seniors/ (no anchor phrase in any post); not vis",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Safe Human Foods for French Bulldogs: List\" → https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/ (no anchor phrase in any post); not",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Bulldog alone\" → https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no ancho",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Alone Time: Safe Duration & Tips\" → https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/ (no anchor phrase in any post); ",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Why French Bulldogs Fart So Much: Food, Fast Eating, Allergies, and Red Flags\" → https://frenchyfab.com/why-french-bulldogs-fart-so-much/ (no anchor p",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Supplements: What the Evidence Supports and What to Skip\" → https://frenchyfab.com/french-bulldog-dietary-supplements-guide/ (no anchor",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Social Interaction Training - Confident Happy Frenchies\" → https://frenchyfab.com/french-bulldog-social-interaction-training/ (no ancho",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"allergy relief\" → https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags\" → https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/ (no ancho",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help\" → https://frenchyfab.com/training-against-french-bulldog-guarding/ (",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Supplements: What the Evidence Supports and What to Skip\" → https://frenchyfab.com/french-bulldog-dietary-supplements-guide/ (no anchor",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Skin Allergies: Relief Tips\" → https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/ (no anchor phrase in any post); ",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags\" → https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/ (no ancho",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help\" → https://frenchyfab.com/training-against-french-bulldog-guarding/ (",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "type": "fix:seo_description",
+   "from": "",
+   "to": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"raw food\" → https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "56fe9013358070b8575f63b3c78ae641",
+   "workflow_run": "49062864559",
+   "status": "measuring: first full window after the change ends about 2027-01-20",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"social interaction\" → https://frenchyfab.com/french-bulldog-social-interaction-training/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "93643d256797390bc8554ec5d06781aa",
+   "workflow_run": "49203918248",
+   "status": "measuring: first full window after the change ends about 2027-01-21",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Raw food\" → https://frenchyfab.com/raw-food-diet-for-french-bulldogs/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "192a9966bee967567527a5609be138fe",
+   "workflow_run": "49203918248",
+   "status": "measuring: first full window after the change ends about 2027-01-21",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -499,7 +1328,7 @@
    "early": 0
   },
   "fix:internal_links": {
-   "changes": 1,
+   "changes": 23,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -542,6 +1371,760 @@
    "click_gain": 0.0,
    "lifts": [],
    "early": 0
+  },
+  "fix:seo_description": {
+   "changes": 1,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
   }
+ },
+ "works": {
+  "internal_links": {
+   "units": 15,
+   "mixed": 11,
+   "confounded": 4,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 4,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 11,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 11 mixed with other changes, 4 overlap a Google update)"
+  },
+  "internal_redirect": {
+   "units": 1,
+   "mixed": 0,
+   "confounded": 1,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 1,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 1 overlap a Google update)"
+  },
+  "internal_404": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "meta_trim": {
+   "units": 2,
+   "mixed": 0,
+   "confounded": 2,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 2,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 2 overlap a Google update)"
+  },
+  "affiliate_rel": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)",
+   "note": "Google asks for rel=\"sponsored\" on affiliate links: required hygiene, reported, never switched off"
+  },
+  "faq_schema": {
+   "units": 47,
+   "mixed": 27,
+   "confounded": 20,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 10,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 10,
+    "mixed": 27,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 27 mixed with other changes, 20 overlap a Google update)"
+  },
+  "duplicate_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "prune_noindex": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says nothing about the site; counted, not judged"
+  },
+  "content_tier_a": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "consolidate": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "refresh": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 0,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+  },
+  "demand_draft": {
+   "units": 0,
+   "mixed": 0,
+   "confounded": 0,
+   "waiting": 0,
+   "verdict": "not judged",
+   "why": "an engine draft is not live; the owner publishes it by hand as a new page or section, with no before period to compare; counted, not judged"
+  },
+  "seo_description": {
+   "units": 1,
+   "mixed": 1,
+   "confounded": 0,
+   "waiting": 0,
+   "index": {
+    "days": 14,
+    "waiting": 0,
+    "unreadable": 0,
+    "no_control": 0,
+    "confounded": 0,
+    "mixed": 1,
+    "crawl": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    },
+    "index": {
+     "n": 0,
+     "clusters": 0,
+     "verdict": "not enough data"
+    }
+   },
+   "clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_clicks": {
+    "n": 0,
+    "clusters": 0
+   },
+   "bing_impressions": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_referrals": {
+    "n": 0,
+    "clusters": 0
+   },
+   "ai_citations": {
+    "n": 0,
+    "clusters": 0,
+    "why": "no data source"
+   },
+   "primary": "impressions",
+   "weeks": [],
+   "halves": null,
+   "verdict": "not enough data",
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 0 overlap a Google update)"
+  }
+ },
+ "works_history": {
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_links": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "content_tier_a": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ]
  }
 }

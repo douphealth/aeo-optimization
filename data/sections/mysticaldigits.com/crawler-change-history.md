@@ -1,3 +1,11 @@
+- 2026-12-14 · 7 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · GPTBot · 710,000 → 220,000 bytes
+  - REGRESSION https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/free-personal-numerology-reading-calculator ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/what-are-my-astrology-houses ·  · dropped from the sitemap
 - 2026-12-11 · 1 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · Googlebot · 710,000 → 190,000 bytes
 - 2026-12-10 · 40 regressions · 0 fixes
