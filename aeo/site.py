@@ -1868,11 +1868,18 @@ def _helper_status(sites: list[dict]) -> dict:
 
 
 def _prepared_items(sites: list[dict]) -> list[dict]:
-    """Prepared patches and research reports from data/prepared/<domain>/ and data/research/<domain>/ (capped cleanly
-    for data.json so the dashboard can inspect findings and offer one-click approvals for seo_meta proposals)."""
+    """Prepared reports and per-URL approval capabilities."""
+    from . import prepared
     out = []
     for s in sites:
         d = s["domain"]
+        recovery = prepared.recovery_report(d)
+        if recovery["items"]:
+            out.append(prepared.attach(recovery))
+        receipts = prepared.receipts(d)
+        if receipts:
+            out.append({"site": d, "folder": "prepared", "kind": "repair-receipts", "path": f"data/prepared-applied/{d}",
+                        "updated": max(r["date"] or "" for r in receipts), "items": receipts[-25:], "count": len(receipts)})
         for folder in ("prepared", "research"):
             base = store.data(folder, d)
             if not base.is_dir():
@@ -1915,7 +1922,7 @@ def _prepared_items(sites: list[dict]) -> list[dict]:
                     rec["count"] = len(rec["good"]) + len(rec["bad"]) + len(rec["not_judged"])
                 else:
                     rec["count"] = 0
-                out.append(rec)
+                out.append(prepared.attach(rec))
     out.sort(key=lambda x: (x.get("updated") or "", x.get("site") or "", x.get("path") or ""), reverse=True)
     return out[:120]
 
@@ -2321,6 +2328,10 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
                     "drafts": {r["id"]: growth.fingerprint(r) for s in cfg.sites for r in refresh.load(s.domain) if r.get("id")},
                     "panels": {s.domain: fp for s in cfg.sites if (fp := growth.panel_fingerprint(s))},
                     "rollbacks": {r["id"]: r["site"] for r in payload.get("content_edits", []) if r.get("undo")}}
+        from . import prepared
+        manifest["prepared"] = {pid: entry[0].domain for pid, entry in prepared.catalog(cfg.sites).items()}
+        manifest["prepared_reverts"] = {r["id"]: s.domain for s in cfg.sites for r in prepared.receipts(s.domain)
+                                        if r["status"] in prepared.REVERTIBLE}
         manifest["receipts"] = growth.receipts(manifest["sites"])
         batch = growth.batch_preview(cfg, date.fromisoformat(payload["today"]))
         (folder / "growth-batch.json").write_text(dump({"generated": payload["generated"], **batch}), encoding="utf-8")

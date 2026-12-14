@@ -3705,6 +3705,16 @@
           h("button", { type: "button", class: "btn small", onclick: () => openHelperPanel(hs) }, "Inspect details"),
           copyBtn(`python -m aeo helper inspect --site ${hs.domain}`, "Copy inspect command"))))));
   }
+  function preparedApproval(p, item) {
+    if (!p.approval_id) return null;
+    const pending = pendingMap().get("prepared|" + p.approval_id);
+    if (pending) return sentBadge(pending);
+    return h("button", {type:"button",class:"btn small primary",onclick:()=>decide({
+      kind:"prepared",target:p.approval_id,decision:"approve",
+      title:"Approve "+item.kind+" for "+pagePath(p.url),cta:"Approve repair",
+      what:"Apply this exact proposal only after fresh validation, enforced shared locks and a backup. A changed proposal is refused."
+    })},"Approve repair");
+  }
   function openPreparedPanel(item) {
     if (!item) return;
     const body = [
@@ -3739,7 +3749,16 @@
         h("div", { class: "meta" },
           badge(p.noindex_served === true ? "noindex served" : p.noindex_served === false ? "not served" : "not judged", p.noindex_served ? "warn" : "muted"),
           badge(`field: ${p.seo_plugin_field || "?"}`, "muted")),
-        h("div", { class: "note flush" }, `Set by: ${p.set_by || "unknown"} · Proposal: ${p.proposal || "—"}`)))));
+        h("div", { class: "note flush" }, `Set by: ${p.set_by || "unknown"} · Proposal: ${p.proposal || "—"}`), preparedApproval(p,item)))));
+    } else if (item.kind === "recovery-redirect" || item.kind === "repair-receipts") {
+      body.push(h("div",{class:"stack"},(item.items||[]).map(p=>h("div",{class:"card"},
+        link(p.url,pagePath(p.url),"url"),p.to?h("div",null,"Target: ",link(p.to,pagePath(p.to),"url")):null,
+        h("p",{class:"note"},p.status ? p.status+": "+p.detail : "Confirmed missing URL only; target rechecked before apply."),
+        item.kind==="recovery-redirect"?preparedApproval(p,item):
+          ["verified","unverified"].includes(p.status)?h("button",{type:"button",class:"btn small",onclick:()=>decide({
+            kind:"prepared",target:p.id,decision:"revert",title:"Revert repair for "+pagePath(p.url),cta:"Revert repair",
+            what:"Restore the backed-up value only if it still matches this repair."
+          })},"Revert repair"):null))));
     } else if (item.kind === "cannibalization") {
       if (item.verdict) body.push(h("div", { class: "callout" }, item.verdict));
       if ((item.redirect_map || []).length) {
@@ -3755,7 +3774,7 @@
     } else if (Array.isArray(item.items) && item.items.length) {
       body.push(h("ul", { class: "gap-list" }, item.items.slice(0, 15).map((p) => h("li", null,
         h("div", { class: "gap-text" }, p.url ? link(p.url, pagePath(p.url), "url") : "Item"),
-        h("div", { class: "note flush" }, p.why || p.proposed_og_image || (p.demote ? `${p.demote.length} extra H1(s) to demote` : p.jsonld ? "Article JSON-LD prepared" : "—"))))));
+        h("div", { class: "note flush" }, p.why || p.proposed_og_image || (p.demote ? `${p.demote.length} extra H1(s) to demote` : p.jsonld ? "Article JSON-LD prepared" : "—")), preparedApproval(p,item)))));
     } else if (Array.isArray(item.good) || Array.isArray(item.bad)) {
       body.push(h("div", { class: "pill-list" },
         badge(`${(item.good || []).length} verified`, "good"),
@@ -4197,7 +4216,7 @@
       DATA.privacy && DATA.privacy.note ? h("div", { class: "note" }, String(DATA.privacy.note)) : null, repo() ? link(`https://github.com/${repo()}`, "Repository") : null);
     BOOTED = true;
     route();
-    need("more");   // right after the first paint, so no view or button waits for it later
+    // Deferred evidence is requested by the existing guarded reads, not by opening Today.
   }).catch((err) => {
     main.replaceChildren(empty("Could not load data.json (" + err.message + "). Build it with", "python -m aeo site"));
     document.getElementById("updated").textContent = "No data";

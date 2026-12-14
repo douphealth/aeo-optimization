@@ -149,8 +149,11 @@ URLs; never a URL saved since its last check, `recent_saves`), `priority.freshne
   keeps the post drafted and the redirect. Never auto-undo a post the owner published again (`owner_restored`).
 - The only writes to live sites are the fixes named in `auto_fix` (consolidate and prune_noindex included), on sites whose
   `WP_AUTH_<DOMAIN>` secret is set, with a backup and a live re-check, plus owner `seo_meta` decisions (text the owner
-  typed), plus the helper install (`aeo helper`,
-  dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
+  typed), plus owner-approved prepared repairs (`aeo/prepared.py`, C34: one decision per URL bound to the proposal's
+  fingerprint, at most 7 days old: an in-content H1 demotion, a noindex lift, a recovery redirect for a confirmed 404;
+  backup, receipt, journal and shared lock first, the owner's limits respected, the H1 demotion waiting out update
+  holds, a live re-check that undoes the write at once when it definitively fails, an owner revert with expect checks),
+  plus the helper install (`aeo helper`, dispatched by the owner, never scheduled; one site first, switched off again if the site stops answering).
   Switching Code Snippets on starts every snippet stored there as active: the installer switches those off at once
   and lists them in `data/helper/` (`aeo helper reactivate=ID,…` restores them). Never re-enable them unasked.
 

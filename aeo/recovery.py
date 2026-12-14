@@ -315,7 +315,7 @@ def build(site: Site, day: date, index_doc: dict | None = None, commercial: set[
                                                  ("affiliate_clicks_90d", AFFILIATE_WEIGHT)))
         rank += COMMERCIAL_WEIGHT if value["commercial"] else 0.0
         i = insp.get(exact_key(url)) or {}
-        indexed = i.get("verdict") == "PASS" or r.get("indexed") == "yes"
+        indexed = i.get("verdict") == "PASS" if i.get("verdict") else r.get("indexed") == "yes"
         status = r.get("http_status") or ""
         # v21 review: a Bing last-crawl code (or an inspection's) is not the current state (CLAUDE.md): it never
         # skips a URL as a redirect, never counts as a 404 and never earns a 301 proposal, only a re-check
@@ -464,66 +464,109 @@ def _state(r: dict | None) -> str | None:
     return "indexed" if r.get("verdict") == "PASS" else str(r.get("coverage") or r.get("verdict") or "") or None
 
 
-def _op_id(domain: str, post_id, day: str) -> str:
-    from . import journal
-    for line in journal.entries(domain):
-        if (line.get("phase") == "done" and str(line.get("post_id")) == str(post_id)
-                and str(line.get("at") or "")[:10] == day[:10] and line.get("op_id")):
-            return str(line["op_id"])
-    return ""
+def _repair_identity(f: dict, target: str) -> dict:
+    """Never infer a request from a post and day. Legacy records retain explicitly unverified attribution."""
+    if f.get("request_id") and f.get("op_id"):
+        return {"request_id": f["request_id"], "op_id": f["op_id"], "attribution": "exact_request"}
+    at = str(f.get("at") or f.get("date") or "")
+    return {"op_id": f"fix:{f.get('fix') or 'unknown'}:{norm_url(f.get('url') or '')}>{target}@{at}",
+            "attribution": "legacy_fix_record"}
+
+
+def _measure(start: date, rows: list[dict], day: date) -> tuple[dict, dict, list[dict]]:
+    # Date-only inspection evidence on the intervention day has ambiguous ordering.
+    before = [r for r in rows if str(r["inspected"])[:10] < str(start)]
+    after = [r for r in rows if str(start) < str(r["inspected"])[:10] <= str(day)]
+    prior = before[-1] if before else None
+    baseline = {"state": _state(prior), "inspected": prior["inspected"] if prior else None}
+    checks = {}
+    for n in CHECKPOINTS:
+        at = start + timedelta(days=n)
+        if day < at:
+            checks[str(n)] = {"due": str(at), "state": None}
+            continue
+        seen = [r for r in after if str(at) <= str(r["inspected"])[:10] <= str(at + timedelta(days=REINSPECT_GRACE))]
+        observed = seen[-1] if seen else None
+        st, base = _state(observed), baseline["state"]
+        direction = ("unknown" if st is None or base is None else "unchanged" if st == base
+                     else "improved" if st == "indexed" else "regressed" if base == "indexed" else "changed")
+        checks[str(n)] = {"due": str(at), "state": st, "inspected": observed["inspected"] if observed else None,
+                          "changed": None if st is None or base is None else st != base, "direction": direction}
+    return baseline, checks, after
+
+
+# Only actual verified fixes are admitted; proposed, saved-only and unverified operations are not outcomes.
+RECOVERY_FIXES = frozenset({"internal_links", "internal_404", "internal_redirect", "unlink", "refresh",
+                            "content_tier_a", "answer_box", "faq_schema", "seo_title", "seo_description",
+                            "seo_meta", "meta_trim"})
 
 
 def track(site: Site, day: date, persist: bool = True) -> dict:
-    """Record, per cohort URL, each engine repair that went live (the fixer's internal_links record with this URL as
-    target and result "live": the link is on a live page, so the repair is live) with its operation id (the write
-    journal's op_id, else the fix record's own key), whether a fresh URL Inspection after it is still to come, and
-    the index state at 7, 14 and 28 days against the last inspection before it. A missing inspection is None,
-    never "not indexed"; a change is judged only when both states are known. Writes data/recovery/<domain>.json
-    `tracking`. Reads stored files only."""
+    """Track verified interventions on recovery URLs, each with its own operation receipt and inspection windows.
+    Distinguish public verification from WordPress/crawl evidence. Observed transitions are not causal lift.
+    Reads stored records only; redirect/canonical/sitemap proposals are not treated as implemented repairs."""
     doc = cohort_doc(site, day)
-    if doc is None:
-        return {"tracked": 0}
-    cohort = {norm_url(r["url"]): r for r in doc.get("rows") or []}
     stored = load(site.domain)
     tracking = dict(stored.get("tracking") or {}) if isinstance(stored.get("tracking"), dict) else {}
+    if doc is None and not tracking:
+        return {"tracked": 0}
+    cohort = {norm_url(r["url"]): r for r in (doc or {}).get("rows") or []}
     fixes = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     for f in fixes if isinstance(fixes, list) else []:
-        if f.get("fix") != "internal_links" or f.get("result") != "live" or not f.get("target"):
+        if not isinstance(f, dict) or f.get("fix") not in RECOVERY_FIXES or f.get("result") != "live":
             continue
-        k = norm_url(f["target"])
+        kind = f["fix"]
+        target = f.get("target") if kind == "internal_links" else f.get("url")
+        if not target or not site.owns(target):
+            continue
+        k = norm_url(target)
         if k not in cohort and k not in tracking:
             continue
-        e = tracking.setdefault(k, {"url": cohort.get(k, {}).get("url") or f["target"], "repairs": []})
         at = str(f.get("at") or f.get("date") or "")
-        rid = _op_id(site.domain, f.get("post_id"), at) or f"fix:{norm_url(f.get('url') or '')}>{k}@{at[:10]}"
-        if not any(x.get("op_id") == rid for x in e["repairs"]):
-            e["repairs"].append({"kind": "internal_links", "from": f.get("url"), "live_at": at, "op_id": rid,
+        try:
+            if date.fromisoformat(at[:10]) > day:
+                continue
+        except ValueError:
+            continue
+        e = tracking.setdefault(k, {"url": cohort.get(k, {}).get("url") or target, "repairs": []})
+        identity = _repair_identity(f, k)
+        key = identity.get("request_id") or identity["op_id"]
+        if not any(x.get("kind") == kind and ((x.get("request_id") or x.get("op_id")) == key
+                   or (not identity.get("request_id") and not x.get("request_id")
+                       and x.get("from") == f.get("url") and x.get("live_at") == at))
+                   for x in e["repairs"]):
+            e["repairs"].append({"kind": kind, "from": f.get("url"), "live_at": at, **identity,
+                                 "verified_at": str(f.get("rechecked") or f.get("at") or f.get("date") or ""),
+                                 "verification_source": f.get("verified_by") or "live_fix_record",
                                  "cause": (cohort.get(k, {}).get("cause") or {}).get("class")})
     insp = _inspections(site.domain)
     due = 0
     for k, e in tracking.items():
-        lives = sorted(str(x.get("live_at") or "")[:10] for x in e.get("repairs") or [] if x.get("live_at"))
+        lives = []
+        for x in e.get("repairs") or []:
+            try:
+                dt = date.fromisoformat(str(x.get("live_at") or "")[:10])
+                if dt <= day:
+                    lives.append(dt)
+            except ValueError:
+                continue
         if not lives:
             continue
-        start = date.fromisoformat(lives[0])
+        start = min(lives)
         rows = insp.get(k, [])
-        before = [r for r in rows if str(r["inspected"])[:10] <= str(start)]
-        after = [r for r in rows if str(r["inspected"])[:10] > str(start)]
         e["first_live"] = str(start)
-        e["baseline"] = {"state": _state(before[-1] if before else None), "inspected": before[-1]["inspected"] if before else None}
-        checks = {}
-        for n in CHECKPOINTS:
-            at = start + timedelta(days=n)
-            if day < at:
-                checks[str(n)] = {"due": str(at), "state": None}
-                continue
-            seen = [r for r in after if str(r["inspected"])[:10] <= str(at + timedelta(days=REINSPECT_GRACE))]
-            st = _state(seen[-1]) if seen else None
-            base = e["baseline"]["state"]
-            checks[str(n)] = {"due": str(at), "state": st, "inspected": seen[-1]["inspected"] if seen else None,
-                              "changed": None if st is None or base is None else st != base}
-        e["checks"] = checks
+        e["baseline"], e["checks"], after = _measure(start, rows, day)
         e["inspect_queued"] = reinspect(e, day, after)
+        # Each later intervention gets its own baseline and due windows, not the first repair's.
+        for repair in e.get("repairs") or []:
+            if not repair.get("attribution"):
+                repair["attribution"] = "legacy_unverified"
+            try:
+                live = date.fromisoformat(str(repair.get("live_at") or "")[:10])
+            except ValueError:
+                continue
+            repair["baseline"], repair["checks"], observed = _measure(live, rows, day)
+            e["inspect_queued"] = e["inspect_queued"] or reinspect({"first_live": str(live)}, day, observed)
         due += bool(e["inspect_queued"])
     if persist:
         with store.LOCK:
@@ -540,6 +583,7 @@ def reinspect(e: dict, day: date, after: list[dict]) -> bool:
         return False
     start = date.fromisoformat(e["first_live"])
     if not after:
+        # A first verification remains useful even if a checkpoint was missed.
         return day > start
     last = str(after[-1]["inspected"])[:10]
     for n in CHECKPOINTS:

@@ -188,14 +188,27 @@ def test_a_helper_write_that_was_refused_is_never_done(code, phase):
     except requests.HTTPError:
         assert code >= 500
     assert phases("seo_meta") == ["sent", phase]
+    if phase == "unknown":
+        # A gateway timeout may still land; the same post cannot accept another mutation
+        # during this run. Test each helper's failure independently below.
+        with pytest.raises(wpmod.JournalPending):
+            prune._write_meta(c, "posts", 5, prune.ROBOTS_KEYS["yoast"], "1", url=URL)
+        assert phases("robots") == ["held"]
+        journal.owner_settle(journal.pending(D, 5, other_runs=False)[0]["req"])
     try:
         assert prune._write_meta(c, "posts", 5, prune.ROBOTS_KEYS["yoast"], "1", url=URL) == {"error": f"HTTP {code}"}
     except requests.HTTPError:
         assert code >= 500
-    assert phases("robots") == ["sent", phase]
+    assert phases("robots") == (["held"] if phase == "unknown" else []) + ["sent", phase]
+    if phase == "unknown":
+        journal.owner_settle(journal.pending(D, 5, other_runs=False)[0]["req"])
     red = consolidate.Redirects(c)
-    assert red.add("/weak/", 5) == red.remove("/weak/") == f"HTTP {code} nope"
-    assert phases("redirect_add") == phases("redirect_remove") == ["sent", phase]
+    assert red.add("/weak/", 5) == f"HTTP {code} nope"
+    if phase == "unknown":
+        journal.owner_settle(journal.pending(D, 5, other_runs=False)[0]["req"])
+    assert red.remove("/weak/") == f"HTTP {code} nope"
+    assert phases("redirect_add") == (["sent", phase, "superseded"] if phase == "unknown" else ["sent", phase])
+    assert phases("redirect_remove") == ["sent", phase]
 
 
 def test_a_gateway_answer_whose_write_landed_is_done():

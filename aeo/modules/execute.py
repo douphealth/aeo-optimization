@@ -296,17 +296,28 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         live, _ = facts(u)
         pub = _public_post(site, u, "id,status,yoast_head_json")
         yo = ((pub or {}).get("yoast_head_json") or {}).get("robots") if isinstance((pub or {}).get("yoast_head_json"), dict) else None
-        plugin = (str(yo.get("index") or "") if isinstance(yo, dict) else "")
+        plugin = (str(yo.get("index") or "").lower() if isinstance(yo, dict) else "")
+        plugin = plugin if plugin in ("index", "noindex") else ""
         plugin_name = "Yoast" if plugin else ""
         if not plugin and wp is not None and wp_has_robots and isinstance(pub, dict) and pub.get("id"):
             try:
-                rob = wp.get_robots(str(pub.get("_kind") or "posts"), int(pub["id"]))
-                if rob is True:
-                    plugin = "noindex"
-                    plugin_name = wp.seo_plugin() or "SEO plugin"
-                elif rob is False:
-                    plugin = "index"
-                    plugin_name = wp.seo_plugin() or "SEO plugin"
+                from . import prune
+                plug, _ = prune._robots_helper(wp)
+                state = prune._read_state(wp, str(pub.get("_kind") or "posts"), int(pub["id"])) or {}
+                key = prune.ROBOTS_KEYS.get(plug)
+                meta = state.get("meta")
+                # An absent, malformed or unsupported field is unknown, not "index".
+                # The read-only probe must use the same actual REST contract as the
+                # approved repair, rather than a removed get_robots() interface.
+                raw = meta.get(key) if isinstance(meta, dict) and key else None
+                if plug == "yoast" and isinstance(raw, (str, int)) and not isinstance(raw, bool) and str(raw) in ("", "0", "1", "2"):
+                    plugin = "noindex" if str(raw) == "1" else "index"
+                    plugin_name = plug
+                elif plug == "rankmath" and isinstance(raw, list) and all(isinstance(d, str) for d in raw):
+                    directives = set(raw)
+                    if directives <= prune.RANKMATH_KNOWN and not {"index", "noindex"} <= directives:
+                        plugin = "noindex" if "noindex" in directives else "index"
+                        plugin_name = plug
             except Exception:
                 pass
         served = None if live is None else ("noindex" in str(live.get("robots") or ""))
@@ -314,8 +325,10 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             who = f"the engine (prune, {pruned[norm_url(u)].get('date') or pruned[norm_url(u)].get('day') or 'date not recorded'})"
         elif plugin == "noindex":
             who = f"the SEO plugin's field ({plugin_name or 'Yoast'}); not the engine (no prune record)"
-        elif served:
+        elif served and plugin == "index":
             who = "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting"
+        elif served:
+            who = "not the engine (no prune record); SEO plugin field unreadable, origin unknown"
         else:
             who = "not the engine (no prune record)"
         if served is None:
@@ -739,7 +752,11 @@ def run(ctx, site: Site) -> dict:
     want = plan_rows(site, ctx.day)
     out = {"handlers": {}, "closed": 0, "failed": 0}
     start = time.monotonic()
-    for name, rows in sorted(want.items()):
+    from .. import priority
+    # The existing portfolio priority contract, not alphabetic handler names, drives the budget.
+    ordered = sorted(want.items(), key=lambda item: (min(priority.sort_key(r) for r in item[1]), item[0]))
+    for name, rows in ordered:
+        rows = sorted(rows, key=priority.sort_key)
         h = reg.get(name)
         if h is None or h.mode == "execute":
             continue

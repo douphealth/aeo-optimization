@@ -297,7 +297,13 @@ def active_keepers(domain: str, recs: list | None = None) -> set[str]:
     out = {norm_url((r.get("keeper") or {}).get("url") or "") for r in (records(domain) if recs is None else recs)
            if isinstance(r, dict) and r.get("result") in HOLDS_SECTIONS and (r.get("keeper") or {}).get("url")}
     from .. import journal
-    ids = {str(r.get("post_id")) for r in journal.entries(domain) if r.get("op") == "redirect_add"
+    try:
+        rows = journal.entries(domain)
+    except (journal.JournalError, OSError):
+        # v23 review: a damaged journal cannot say which keepers its redirects hold: prune.protection blocks the site
+        # (and the write gate holds every new write), so the records' keepers are all this can give
+        rows = []
+    ids = {str(r.get("post_id")) for r in rows if r.get("op") == "redirect_add"
            and r.get("phase") in ("sent", "done") and r.get("post_id")}
     if ids:
         audit = store.read_json(store.data("audit", f"{domain}.json"), {}) or {}
@@ -1174,17 +1180,24 @@ class Redirects:
             return None
         return {str(x.get("path")): int(x.get("post_id") or 0) for x in data["redirects"] if isinstance(x, dict)}
 
-    def add(self, path: str, post_id: int) -> str:
+    def add(self, path: str, post_id: int, absent: bool = False) -> str:
         """"" when the map now holds path -> post_id, else why not."""
         key = redirect_key(path)
 
         def reconcile():      # the answer was lost: does the map hold the entry now?
             held = self.listing() or {}
             return ("done", {"path": key, "post_id": post_id}) if held.get(key) == int(post_id) else ("unknown", None)
+        def pre():
+            from ..wp import WriteConflict
+            got = self.listing()
+            if got is None or key in got:
+                raise WriteConflict("Existing or unreadable redirect map")
+            return None
         try:
             data = mutate(self.wp, "redirect_add", "posts", int(post_id), REDIRECT,
                           lambda: answered(self.wp.session.post(self.url, json={"path": path, "post_id": int(post_id)},
                                                                 timeout=60)).json(),
+                          **({"pre": pre} if absent else {}),
                           url=self._page(path), path=path, reconcile=reconcile,
                           check={"settle_by": "redirect", "path_key": key, "expect_keys": ["path", "post_id"],
                                  "expect": journal.expect_hash({"path": key, "post_id": int(post_id)})})
@@ -1194,11 +1207,18 @@ class Redirects:
             return "the helper did not confirm the entry"
         return ""
 
-    def remove(self, path: str) -> str:
+    def remove(self, path: str, expect_post: int | None = None) -> str:
         """"" when the map no longer holds the path (removed, or not there), else why not."""
+        def pre():
+            from ..wp import WriteConflict
+            got = self.listing()
+            if got is None or got.get(redirect_key(path)) != expect_post:
+                raise WriteConflict("Redirect changed since approval")
+            return None
         try:
-            mutate(self.wp, "redirect_remove", "posts", 0, REDIRECT,
+            mutate(self.wp, "redirect_remove", "posts", expect_post or 0, REDIRECT,
                    lambda: answered(self.wp.session.delete(self.url, params={"path": path}, timeout=60)),
+                   **({"pre": pre} if expect_post is not None else {}),
                    url=self._page(path), path=path)
         except Exception as exc:
             return _why(exc)

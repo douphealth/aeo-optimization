@@ -38,7 +38,7 @@ from .config import Config
 
 KINDS = {"policy": {"set"}, "portfolio": {"pause", "resume"}, "refresh": {"approve", "reject"}, "action": {"done", "dismiss"}, "panel": {"approve"}, "weekly": {"approve"},
          "site": {"pause", "resume"}, "fix": {"enable", "disable"}, "seo_meta": {"set", "revert"},
-         "journal": {"settle"}}   # v22 review (C32.B): the owner settles a lost write answer (journal.owner_settle)
+         "journal": {"settle"}, "prepared": {"approve", "revert"}}   # v22 review (C32.B): the owner settles a lost write answer (journal.owner_settle)
 REQ_ID = re.compile(r"^[0-9a-f]{12}$")   # one write's request id (wp.py: secrets.token_hex(6))
 FIXES = ("faq_schema", "answer_box", "internal_links", "affiliate_rel", "meta_trim", "internal_redirect", "internal_404",
          "duplicate_draft", "refresh", "prune_noindex",
@@ -241,6 +241,8 @@ def validate(kind: str, target: str, decision: str) -> str | None:
         return f"fix target is site:fix, fix one of {', '.join(FIXES)}"
     if kind == "seo_meta" and not URL.match(str(target)):
         return "seo_meta target is the page's full URL"
+    if kind == "prepared" and not re.fullmatch(r"p-[0-9a-f]{40}", str(target)):
+        return "prepared target must name an exact proposal or receipt"
     if kind == "journal" and not REQ_ID.match(str(target)):
         return "journal target is the request id the dead-letter row names"
     return None
@@ -356,7 +358,7 @@ def matches_refresh(target, digest):
     return bool(hit and fingerprint(hit[2]) == digest)
 
 
-def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
+def apply(ctx, cfg: Config, log=print, publishes: bool = True, writes: bool = True) -> list[dict]:
     """Apply every pending decision once, recording each as soon as it is applied (a crash never re-applies one).
     A weekly approval waits for a run that delivers posts; with publishes=False (no refresh step follows in this
     run), a refresh approval waits for a run that publishes it. Returns [{id, kind, target, decision, result}]."""
@@ -432,6 +434,15 @@ def apply(ctx, cfg: Config, log=print, publishes: bool = True) -> list[dict]:
                     else:
                         rec = seo_meta.revert(ctx, site, target, by=d.get("by", "owner"))
                     result = f"{rec['result']}: {rec['detail']}"
+            elif kind == "prepared":
+                if not writes:
+                    continue
+                from . import prepared
+                res = prepared.apply(ctx, cfg, target, d.get("at"), decision)
+                if res["status"] == "waiting":
+                    log(f"decision {d['id']}: waits: {res['detail']}")
+                    continue
+                result = f"{res['status']}: {res['detail']}"
             elif kind == "journal":
                 from . import journal
                 n = journal.owner_settle(target, by=str(d.get("by") or "owner"))

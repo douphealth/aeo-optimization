@@ -42,3 +42,11 @@ test("the Worker has a cron handler and no public fetch handler", async () => {
     globalThis.fetch = realFetch;
   }
 });
+
+test("accepts the current GitHub 200 workflow-dispatch response", async () => {
+  const status = await mod.wake(env, async (_, init) => {
+    assert.equal(init.headers["X-GitHub-Api-Version"],"2026-03-10");
+    return {status:200};
+  });
+  assert.equal(status,200);
+});

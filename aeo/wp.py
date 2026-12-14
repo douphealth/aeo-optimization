@@ -58,6 +58,7 @@ def usable_link(link: str) -> bool:
 
 
 GATEWAY_STATUS = {502, 504, 520, 524}
+_LOCAL_INIT = threading.Lock()     # v23 review: one per-thread state object per client, even when made lazily
 
 
 NEVER_SENT = (requests.ConnectTimeout, requests.exceptions.InvalidURL, requests.exceptions.MissingSchema,
@@ -274,6 +275,11 @@ class WordPress:
         v22 review (C32.B): a field write passes `check` ({"settle_by": status | meta | redirect, "expect": the hash
         of what it sets (journal.expect_hash), "expect_keys", ...}), stored on its "sent" line only, so a later run can
         settle a lost answer from the field itself (journal.settle_field), not only content saves from rev_after."""
+        # A receipt is scoped to this thread and this attempted write, never a previous save. `sent` turns True only
+        # right before the request goes out: a refusal before it (lock, journal gate, owner limits, copy check, the
+        # "sent" line not stored) leaves it False, so a caller can tell "nothing was sent" from "outcome unknown".
+        tls = self._tls()
+        tls.write_receipt, tls.sent = None, False
         url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
         try:
@@ -305,6 +311,7 @@ class WordPress:
                     limits.reserve(op, dom, restoring=undo, **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra, **(check or {}))
+                    tls.write_receipt = {"request_id": req, "op_id": oid, "op": op, "post_id": post_id}
                 except journal.JournalError as exc:
                     # v21 review: a restore of the engine's own change (or an owner undo) goes ahead without its line:
                     # leaving the engine's change live is worse than an unjournaled undo. Never a new write.
@@ -315,6 +322,7 @@ class WordPress:
                 if own is not None and url:
                     self._wrote_map().setdefault(own, url)
                 try:
+                    tls.sent = True
                     out = send()
                 except Exception as exc:
                     why = f"{type(exc).__name__}: {str(exc)[:160]}"
@@ -340,6 +348,33 @@ class WordPress:
             journal.record(op, dom, "refused", **base, why=str(exc)[:200])
             raise LockRefused(str(exc)) from None
 
+    def _tls(self) -> threading.local:
+        """This client's per-thread state (receipts, sessions), made once under a lock when a client was built without
+        it: two threads must never each make one and lose the other's receipt (v23 review)."""
+        tls = getattr(self, "_local", None)
+        if tls is None:
+            with _LOCAL_INIT:
+                tls = getattr(self, "_local", None)
+                if tls is None:
+                    tls = self._local = threading.local()
+        return tls
+
+    @property
+    def last_write_receipt(self) -> dict | None:
+        """Exact identity of this thread's most recent journaled send, not proof it landed."""
+        return getattr(getattr(self, "_local", None), "write_receipt", None)
+
+    @property
+    def last_write_sent(self) -> bool | None:
+        """Whether this thread's most recent write reached its request (True: may have landed; False: refused or
+        skipped before anything was sent); None before any write in this thread."""
+        return getattr(getattr(self, "_local", None), "sent", None)
+
+    def forget_last_write(self) -> None:
+        """Clear this thread's receipt before a write whose outcome the caller will read (aeo/prepared.py)."""
+        tls = self._tls()
+        tls.write_receipt, tls.sent = None, None
+
     def _journal_gate(self, op: str, dom: str, post_id, base: dict) -> None:
         """v22 (C32.B): before any new write to a post, every earlier run's write to it whose outcome is open ("sent"
         with no outcome: a lost answer, "unknown") is settled from the live post (journal.settle_from: done, failed or
@@ -347,12 +382,12 @@ class WordPress:
         is deferred (JournalPending); after journal.DEAD_LETTER_RUNS runs it is one owner row (doctor). An unreadable
         journal is no evidence that nothing is open: deferred too. A rollback (restoring) never waits here."""
         try:
-            rows = journal.entries(dom, journal.KEEP_DAYS)
+            rows = journal.entries(dom, None)
         except Exception as exc:  # noqa: BLE001 - fail closed
             why = f"the write journal could not be read ({type(exc).__name__}): nothing new is sent to {post_id}"
             journal.record(op, dom, "held", **base, why=why)
             raise JournalPending(why) from None
-        open_ = journal.pending(dom, post_id, rows=rows)
+        open_ = journal.pending(dom, post_id, rows=rows, other_runs=False)
         if not open_:
             return
         try:
@@ -362,6 +397,12 @@ class WordPress:
         copies: dict = {}
         left = []
         for line in open_:
+            # Even a successful immediate read can race a request still in flight. A same-run
+            # unknown must be held until a later run can reconcile it, not bypassed as a follow-up.
+            if line.get("run") == journal.run_id():
+                journal.note_unresolved(line, "same-run send may still be in flight", rows)
+                left.append(line)
+                continue
             k = str(line.get("kind") or "posts")
             if str(line.get("req") or "") in by_owner:
                 phase, why = "superseded", "settled by the owner (the dead-letter row was closed): nothing sent again"
@@ -434,13 +475,13 @@ class WordPress:
         s = self.session
         if threading.get_ident() == self._owner or type(s) is not requests.Session or {"get", "post"} & set(vars(s)):
             return s
-        own = getattr(self._local, "session", None)
+        own = getattr(self._tls(), "session", None)
         if own is None:
             own = requests.Session()
             own.headers.update(s.headers)
             own.auth = s.auth
             own.cookies.update(s.cookies)
-            self._local.session = own
+            self._tls().session = own
         return own
 
     def _listing(self, kind: str, params: dict, timeout: int):

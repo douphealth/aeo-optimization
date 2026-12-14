@@ -19,13 +19,13 @@ export async function wake(env, fetcher = fetch) {
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
       Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
+      "X-GitHub-Api-Version": "2026-03-10",
       "User-Agent": "aeo-autopilot-wake",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ ref: "main", inputs: { command: "autopilot", slot: "auto", wake: "true" } }),
   });
-  if (r.status !== 204) {
+  if (r.status !== 200 && r.status !== 204) {
     // the status only: GitHub's error body never carries the token, but there is no need to log it either
     throw new Error(`workflow dispatch refused: HTTP ${r.status}`);
   }

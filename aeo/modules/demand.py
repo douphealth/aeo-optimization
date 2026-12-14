@@ -912,7 +912,10 @@ def draft_one(ctx: Ctx, site: Site, briefs: list[dict], state: dict, wp_factory=
     # v20 (C29.D): a draft the write journal holds counts even when this file lost it with a failed push: WordPress
     # holds it ("done") or may hold it (a "sent" with no answer), so no second draft is made. A request WordPress
     # answered with an error made nothing (v20 review) and does not hold the week.
-    rows = [r for r in journal.entries(site.domain) if r.get("op") == "create_draft"]
+    try:
+        rows = [r for r in journal.entries(site.domain) if r.get("op") == "create_draft"]
+    except (journal.JournalError, OSError) as exc:      # v23 review: no evidence that no draft was made: none now
+        return {"skipped": f"write journal unreadable ({exc}): no draft until it reads"}
     answered = {r.get("req") for r in rows if r.get("phase") == "failed" and r.get("http") and r.get("req")}
     sent = [r for r in rows if r.get("phase") in ("sent", "done") and not (r.get("req") and r.get("req") in answered)]
     if any(str(r.get("at", ""))[:10] > str(ctx.day - timedelta(days=DRAFT_EVERY_DAYS)) for r in sent):

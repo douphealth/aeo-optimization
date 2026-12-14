@@ -10,24 +10,39 @@ const SNAPSHOT_MS = 48 * 3600000;
 const DOMAIN = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 const sql = (env, q, ...values) => env.AEO_OPS.prepare(q).bind(...values);
 const read = (env, id) => sql(env, "SELECT * FROM operations WHERE id=?", id).first();
-// the title aeo-autopilot.yml (run-name) gives a dispatched run: the only link back when the dispatch answer was lost
-const runTitle = row => "AEO autopilot: " + (row.decision ? "control" : row.command) + (row.site ? " " + row.site : "");
+// A unique operation id is included in each API dispatch and its workflow run-name.
+const runTitle = row => "AEO autopilot: " + (row.decision ? "control" : row.command) + (row.site ? " " + row.site : "") + " [op:" + row.id + "]";
 
-// The run a lost dispatch answer started, or null: same title, created within two minutes of the request, the only
-// such run, and not already another operation's. undefined when GitHub's run list could not be read (v22, C32.A):
-// an unread list is no evidence that no run started, so the operation stays unknown and never expires on it.
+// Never infer a run from a command name or approximate timestamp. A complete, successful listing
+// with no exact correlation returns null; unreadable, incomplete or ambiguous evidence returns undefined.
 async function findRun(row, env, gh) {
   const at = Date.parse(row.created);
-  const response = await gh(env, "/actions/workflows/aeo-autopilot.yml/runs?event=workflow_dispatch&per_page=100&created=" +
-    encodeURIComponent(">=" + new Date(at - 5000).toISOString().slice(0, 19) + "Z"));
-  if (!response?.ok) return undefined;
-  const hits = [];
-  for (const run of (await response.json()).workflow_runs || []) {
-    const started = Date.parse(run.created_at);
-    if (run.display_title !== runTitle(row) || !(started >= at - 5000 && started <= at + PENDING_MS)) continue;
-    if (!(await sql(env, "SELECT id FROM operations WHERE run_id=?", run.id).first())) hits.push(run);
+  if (!Number.isFinite(at)) return undefined;
+  const query = "/actions/workflows/aeo-autopilot.yml/runs?event=workflow_dispatch&per_page=100&created=" +
+    encodeURIComponent(">=" + new Date(at - 5000).toISOString().slice(0, 19) + "Z");
+  const hits = new Map(), seen = new Set();
+  for (let page = 1; page <= 10; page++) {
+    const response = await gh(env, query + "&page=" + page).catch(() => null);
+    if (!response?.ok) return undefined;
+    const doc = await response.json().catch(() => null);
+    if (!Array.isArray(doc?.workflow_runs)) return undefined;
+    for (const run of doc.workflow_runs) {
+      if (!Number.isSafeInteger(run?.id) || run.id <= 0) return undefined;
+      seen.add(run.id);
+      if (run.display_title === runTitle(row) && Date.parse(run.created_at) >= at - 5000) {
+        const owner = await sql(env, "SELECT id FROM operations WHERE run_id=?", run.id).first();
+        if (owner && owner.id !== row.id) return undefined;
+        hits.set(run.id, run);
+      }
+    }
+    if (hits.size > 1) return undefined;
+    if (doc.workflow_runs.length < 100 || (Number.isSafeInteger(doc.total_count) && seen.size >= doc.total_count)) {
+      if (Number.isSafeInteger(doc.total_count) && seen.size < doc.total_count) return undefined;
+      return hits.size ? hits.values().next().value : null;
+    }
   }
-  return hits.length === 1 ? hits[0] : null;
+  // GitHub bounds filtered search results; absence from an incomplete result is not proof.
+  return undefined;
 }
 
 // Nothing here sends a request again: an operation only learns what happened to it.
@@ -36,16 +51,16 @@ async function reconcile(row, env, gh) {
   const age = Date.now() - Date.parse(row.created);
   let state = row.state, conclusion = null, runId = row.run_id, recorded = row.recorded, run = null;
   if (runId) {
-    const response = await gh(env, "/actions/runs/" + runId);
-    if (!response.ok) return row;
-    run = await response.json();
-    if (run.id !== runId) return row;
+    const response = await gh(env, "/actions/runs/" + runId).catch(() => null);
+    if (!response?.ok) return row;
+    run = await response.json().catch(() => null);
+    if (run?.id !== runId) return row;
   } else if (age > PENDING_MS || state === "unknown") {
     state = "unknown";
     if (row.decision && !recorded && age > PENDING_MS) {       // was the decision file written?
-      const file = await gh(env, "/contents/control/decisions/d-" + row.id.slice(0, 32) + ".json");
-      if (file.ok) recorded = 1;
-      else if (file.status === 404) [state, conclusion] = ["failed", "decision not recorded"];
+      const file = await gh(env, "/contents/control/decisions/d-" + row.id.slice(0, 32) + ".json").catch(() => null);
+      if (file?.ok) recorded = 1;
+      else if (file?.status === 404) [state, conclusion] = ["failed", "decision not recorded"];
     }
     if (state === "unknown") run = await findRun(row, env, gh);
     if (run) runId = run.id;
@@ -58,8 +73,8 @@ async function reconcile(row, env, gh) {
       : run.status === "in_progress" ? "running" : "queued";
   }
   if (state !== row.state || runId !== row.run_id || recorded !== row.recorded) {
-    await sql(env, "UPDATE operations SET state=?, conclusion=?, run_id=?, recorded=? WHERE id=? AND state=?",
-      state, conclusion, runId, recorded, row.id, row.state).run();
+    await sql(env, "UPDATE operations SET state=?, conclusion=?, run_id=?, recorded=? WHERE id=? AND state=? AND recorded=? AND run_id IS ?",
+      state, conclusion, runId, recorded, row.id, row.state, row.recorded, row.run_id).run();
     return read(env, row.id);
   }
   return row;
@@ -67,11 +82,20 @@ async function reconcile(row, env, gh) {
 
 export async function listOperations(env, gh, id) {
   if (id && !/^[0-9a-f]{64}$/.test(id)) return [];
-  const rows = id ? [await read(env, id)].filter(Boolean)
-    : (await env.AEO_OPS.prepare("SELECT * FROM operations ORDER BY created DESC LIMIT 50").all()).results;
-  for (const row of rows.filter(r => active.includes(r.state)).slice(0, 5))
-    Object.assign(row, await reconcile(row, env, gh));
-  return rows;
+  if (id) {
+    const row = await read(env, id);
+    return row ? [await reconcile(row, env, gh)] : [];
+  }
+  const rows = (await env.AEO_OPS.prepare("SELECT * FROM operations ORDER BY created DESC LIMIT 50").all()).results;
+  // Reconcile active operations independently of the visible history; rotate bounded batches so an
+  // old unresolved operation cannot starve behind newer completed or permanently unknown entries.
+  const predicate = "state IN ('requested','queued','running','unknown')";
+  const count = (await env.AEO_OPS.prepare("SELECT COUNT(*) AS n FROM operations WHERE " + predicate).first()).n;
+  const offset = count ? (Math.floor(Date.now() / 60000) % Math.ceil(count / 5)) * 5 : 0;
+  const due = count ? (await sql(env, "SELECT * FROM operations WHERE " + predicate + " ORDER BY created,id LIMIT 5 OFFSET ?", offset).all()).results : [];
+  const byId = new Map(rows.map(row => [row.id, row]));
+  for (const row of due) byId.set(row.id, await reconcile(row, env, gh));
+  return [...byId.values()].sort((a,b) => b.created.localeCompare(a.created));
 }
 
 // Why the snapshot the owner acted on does not support this request, or null. Main may have moved on since the build
@@ -90,6 +114,10 @@ async function refusal(env, request, gh, m, revision, {command, site, target, re
       (command === "portfolio" && target !== "*")) return ["Unknown scope", 400];
   if (command === "revert-content" && (!site || !/^ta-[a-z0-9-]+$/.test(target) || m.rollbacks?.[target] !== site))
     return ["Missing or obsolete rollback record", 409];
+  if (rec && command === "prepared") {
+    const allowed = rec.decision === "revert" ? m.prepared_reverts : m.prepared;
+    if (!Object.hasOwn(allowed || {}, target) || !m.sites.includes(allowed[target])) return ["Prepared proposal or rollback no longer available",409];
+  }
   if (rec && ["refresh", "panel"].includes(command)) {
     const shown = command === "refresh" ? m.drafts : m.panels, key = command === "refresh" ? target : target.split(":")[0];
     if (!Object.hasOwn(shown || {}, key)) return [command === "refresh" ? "Draft no longer available" : "Proposal no longer available", 409];
@@ -129,7 +157,7 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
   }
   const reply = (operation, replay = false) => {
     const recorded = !!operation.recorded;
-    const error = ["unknown", "failed", "expired"].includes(operation.state) ? "Operation " + operation.state + ". Check the ledger before retrying." : "";
+    const error = ["unknown", "failed", "expired", "cancelled"].includes(operation.state) ? "Operation " + operation.state + ". Check the ledger before retrying." : "";
     if ((rec && !recorded) || (error && !recorded)) return json({error:error || "Decision still pending", operation}, 409);
     return json({ok:true, operation, replay, ...(rec ? {decision:{...rec, id:"d-"+operation.id.slice(0,32)}, run:error ? {error} : {requested:true}} : {})}, 202);
   };
@@ -171,7 +199,7 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
     const same = await read(env,id);
     return same ? reply(same,true) : json({error:"An operation on this target is unresolved"},409);
   }
-  const update = (state, run = null) => sql(env, "UPDATE operations SET state=?,run_id=? WHERE id=?",state,run,id).run();
+  const update = (state, run = null) => sql(env, "UPDATE operations SET state=?,run_id=? WHERE id=? AND state IN ('requested','unknown') AND run_id IS NULL",state,run,id).run();
   try {
     if (rec) {
       rec.id = "d-" + id.slice(0,32);
@@ -184,11 +212,11 @@ export async function submit(env, request, gh, write, json, revision, inputs, re
       await sql(env,"UPDATE operations SET recorded=1 WHERE id=?",id).run();
     }
     const result = await gh(env, "/actions/workflows/aeo-autopilot.yml/dispatches", {
-      method:"POST", headers:{"x-github-api-version":"2026-03-10"}, body:JSON.stringify({ref:"main",inputs})
+      method:"POST", headers:{"x-github-api-version":"2026-03-10"}, body:JSON.stringify({ref:"main",inputs:{...inputs,operation_id:id}})
     });
-    const run = result.ok ? (await result.json()).workflow_run_id : null;
+    const run = result.ok ? (await result.json().catch(() => null))?.workflow_run_id : null;
     if (Number.isSafeInteger(run) && run > 0) await update("queued",run);
-    else await update(!result.ok && result.status < 500 ? "failed" : "unknown");
+    else await update(!result.ok && [400,401,403,404,422].includes(result.status) ? "failed" : "unknown");
   } catch {
     await update("unknown");
   }

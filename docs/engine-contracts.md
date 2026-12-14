@@ -2263,3 +2263,91 @@ gaps were built. No AI call, no new dependency, no write to a live site or third
 - Same data (scratch AEO_HOME), data.json plus the lazy files the dashboard harness saw each view fetch: today
   1,980,627 -> 1,252,172 bytes; site/gearuptofit.com 1,980,627 -> 1,469,797; a portfolio view 1,980,627 -> 1,990,322
   (+0.5%: the row indexes).
+
+## C34 Engine v23: owner-approved prepared repairs (`aeo/prepared.py`, control kind `prepared`) (2026-12-14)
+
+A new class of live write: one repair on one URL that the owner approved by its exact id, from a prepared report the
+engine wrote read-only. Never bulk, never scheduled on its own: only `control.apply` runs it, for a pending decision
+`prepared <p-id> approve|revert` (dashboard, or `aeo decide prepared <p-id> approve|revert`).
+
+### C34.A Kinds and what each may change
+- `one-h1` (`data/prepared/<domain>/one-h1-<n>.json`): demotes the extra H1s inside the post content to H2, changing only
+  those tags' names (every other byte kept). Refused when the content holds comments (block markup), script, pre, code,
+  textarea or template, when the live page's H1s are not exactly `[keep, *demote]` (no theme H1 is ever touched), or
+  when the page serves noindex. Saved with keep_modified. Waits while a Google update hold lasts
+  (`updates.evaluation_hold`).
+- `noindex-lift` (`data/prepared/<domain>/noindex-lift.json`, from `execute.research_noindex`): sets the Yoast or Rank
+  Math robots field to index through the helper's robots field. Only for a URL still in triage's lift cohort, serving
+  noindex from that field (never a header-set noindex), with no engine prune record (those use `aeo unprune`), and no
+  Rank Math directive the helper would drop.
+- `recovery-redirect` (`data/recovery/<domain>.json` proposals): adds one entry to the helper's redirect map, only for
+  a source address that answers a confirmed 404 (never retires a live page) to a self-canonical, indexable published
+  post; an existing entry is never overwritten (`absent=True`).
+
+### C34.B Identity, freshness, preconditions
+- The id is `p-` + 40 hex of sha256 over `[domain, kind, report path, item]`. A noindex lift binds only to its identity
+  and the evidence that decides the write (`url`, `noindex_served`, `seo_plugin_field`): research rewrites demand,
+  inlinks and set_by daily, and an approval must not go stale on them. A changed proposal is a new id: the old
+  approval is "Proposal changed".
+- The proposal's `updated` and the approval are at most 7 days old. The site is not paused, `WP_AUTH_<DOMAIN>` is set,
+  shared write locks are configured and enforcing; else the decision waits (stays pending).
+- A condition that may clear by itself waits, it never consumes the decision: a live page or source the runner could
+  not judge (no answer, bot wall, 401/403/429, 5xx), the helper not answering, an unreadable redirect map, a read
+  before the write that raised (a 5xx, a dropped connection; no receipt written yet). The 7-day approval freshness
+  bounds the waiting.
+- An id whose receipt is terminal with nothing of the repair live (`failed`, `reverted`, `rolled_back`) starts a new
+  attempt for an approval dated after the receipt's last change: the old receipt and backup move to
+  `data/prepared-applied/<domain>/archive/` and `data/backups/<domain>/archive/` (`<p-id>-<n>.json`), where
+  `lift_held` still reads them. Never for `superseded`, `unverified`, `verified`, `revert_failed` or an open outcome
+  (the change may be live), and never for an approval older than the receipt.
+
+### C34.C The write
+- Backup `data/backups/<domain>/<p-id>.json` (before, after, post id and kind) and receipt
+  `data/prepared-applied/<domain>/<p-id>.json` with status `sending` are written before the request. Every request goes
+  through `WordPress._write`: the page's shared lock, the journal gate, the owner's daily limits, the copy check, the
+  journal "sent" line.
+- A refusal before the request (lock held, an earlier send unsettled, the daily limit, the copy check, the "sent" line
+  not stored, a redirect refusal string) sent nothing (`WordPress.last_write_sent` is False): the receipt is
+  `not_sent`, the decision waits, and a later run applies it again. `begin` replaces a backup only when the receipt is
+  `not_sent` or absent (a crash between the backup and the receipt: the receipt is written before any request); an
+  unreadable receipt blocks it.
+- A request whose answer was lost is `unknown`; a crash leaves `sending`. Before anything else on that id,
+  `prepared.settle` reads the stored request id against the write journal and the field, post or map now: WordPress
+  holds the repair -> `unverified`; the request is still open -> waits, never sent again blind; the journal says
+  WordPress refused it -> `failed`; anything else -> `superseded`. A `sending` receipt has no request id (a run stopped
+  between the request and finish()): every journal "sent" line to the post at or after the receipt's `begun_at` may be
+  that request, so the receipt becomes `not_sent` only when there is no such line and no unsettled send to the post;
+  one that closed in any way, with the earlier value back, is `superseded` (an owner's restore is never overwritten). Rollback states (`rollback_sending`, `rollback_unknown`, `rollback_unverified`) settle the same way
+  (`rolled_back`, back to the prior status, or `superseded`).
+
+### C34.D Live re-check and immediate undo
+- After the write a cache-bypassing Googlebot fetch re-checks the page (one-h1: the kept H1 alone at its own
+  canonical, no noindex; lift: no noindex at its own canonical, the field holding the value; redirect: the old
+  address answers 301 to the target, `prepared.redirect_live`). Passed: `verified`. Could not judge: `unverified`
+  (never undone on no evidence). Every re-check fetch uses live()'s rule (`prepared.unjudged`): no answer, 401/403/429,
+  a challenge page or a 5xx cannot be judged; only a readable answer that is not the repair undoes it. A lift whose
+  field read-back failed is not undone on that alone: the live check decides, and it stays `unverified` when that
+  cannot judge either.
+- Definitively failed: undone at once as a restore of the engine's own change (`sharedlocks.restoring`), with the
+  same expect checks (the post, field or map must still hold the repair's own value; never over another edit):
+  `reverted`, else `revert_failed` and one owner row (key `prepared revert_failed <p-id>`). A field write WordPress
+  refused (HTTP 4xx) or that did not take is `failed`.
+
+### C34.E Owner revert
+- `prepared <p-id> revert` on a `verified`, `unverified` or `revert_failed` receipt runs as an owner undo
+  (`sharedlocks.restoring`, like `cli.UNDO_COMMANDS`: past the owner's limits and the journal gate), with the expect
+  checks: content, field or map changed since -> blocked, nothing sent. A refusal before the request restores the
+  receipt's status and waits, so a held lock never leaves an ambiguous receipt. A revert decision waits at most 7 days
+  like an approval; past that it ends `expired` ("ask again") and the receipt keeps its status.
+
+### C34.F Around it
+- Prune never noindexes a URL with a `noindex-lift` receipt in any status but `not_sent` (`prepared.lift_held`, in
+  `prune.protection` and `prune.noindex_one`), archived receipts included. A receipt that cannot be read is listed as
+  `unreadable` (dashboard), blocks prune and merges on its site, and is one owner row naming the file (doctor,
+  `prepared.unreadable_rows`, key `prepared receipt unreadable <p-id>`, closed once it reads or is gone); it never breaks
+  the dashboard build or another decision.
+- A damaged journal line (`journal.damage`, "data/journal/<file>:<line>") keeps the write gate closed for every new
+  write; reporters (doctor, locks-check, consolidate keepers, seo_auto candidates, demand drafts, prune protection) carry
+  on, hold their own writes, and doctor raises one owner row naming the file and line (key `journal damaged …`), filed
+  under the site whose writes the file holds when that is one site, else portfolio-wide (no site), closed once every
+  retained file reads.

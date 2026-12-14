@@ -21,6 +21,7 @@ Secrets are only ever checked for presence, never read out.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from collections import Counter
@@ -290,22 +291,69 @@ def control_api_setup() -> dict:
     return out
 
 
-def journal_dead_letters(today: date | None = None) -> int:
+JOURNAL_DAMAGE_KEY = "journal damaged"
+
+
+def _damaged_site(where: str) -> str:
+    """The one site whose writes the damaged run file holds (its readable lines), else "" (portfolio-wide)."""
+    from .. import journal
+    name = where.removeprefix("unreadable journal ").removeprefix("data/journal/").rsplit(":", 1)[0]
+    try:
+        text = (journal._dir() / name).read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return ""
+    sites = set()
+    for line in text.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("domain"):
+            sites.add(str(row["domain"]))
+    return sites.pop() if len(sites) == 1 else ""
+
+
+def journal_damage(today: date | None = None, site: str = "") -> str:
+    """v23 review: a journal line that does not parse (a run stopped mid-append) is one owner row naming file:line,
+    raised again while it stays and closed once every file reads. The write gate holds every new write meanwhile
+    (fails closed); reporters carry on. Returns the damage ("" when none)."""
+    from .. import journal
+    where = journal.damage()
+    for r in store.actions():
+        if (r.get("status") != "done" and r.get("source") == "journal"
+                and str(r.get("key") or "").startswith(JOURNAL_DAMAGE_KEY) and r.get("key") != f"{JOURNAL_DAMAGE_KEY} {where}"):
+            store.close_action(r["id"], today, "journal: every retained file reads again" if not where else f"now: {where}")
+    if where:
+        # filed under the site whose writes the file holds when that is one site, else portfolio-wide (no site)
+        store.add_action(
+            site or _damaged_site(where), f"Repair the write journal: {where.removeprefix('unreadable journal ')} does not parse (a run stopped "
+            "mid-append?). New engine writes are held until it reads; check whether that line's request landed, then fix "
+            "or remove the line in the repository", "journal", owner="owner", evidence=where, when=today,
+            key=f"{JOURNAL_DAMAGE_KEY} {where}")
+    return where
+
+
+def journal_dead_letters(today: date | None = None, site: str = "") -> int:
     """v22 (C32.B): every write whose outcome stayed unresolved over journal.DEAD_LETTER_RUNS runs (the live post could
     not settle it, so new writes to that post are held) is one owner row with the evidence; never sent again. Returns
-    the number of dead letters."""
+    the number of dead letters. A damaged journal (v23 review) is one owner row instead (journal_damage); the
+    dead-letter rows then stay as they are, since nothing can be settled from an unreadable journal."""
     from .. import journal
-    dead = journal.dead_letters()
-    # a dead-letter row whose line is settled (by a later run or the owner) or aged out of the journal closes
-    # keyed by the request id (one send), never the op id (v22 review 2: stable across runs for the same change)
-    open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, journal.KEEP_DAYS)}
+    if journal_damage(today, site):
+        return 0
+    try:
+        dead = journal.dead_letters()
+        # a dead-letter row closes only after the send has a terminal outcome; unresolved sends never age out
+        # keyed by the request id (one send), never the op id (v22 review 2: stable across runs for the same change)
+        open_reqs = {str(r.get("req") or "") for r in journal.unfinished(None, None)}
+    except (journal.JournalError, OSError):     # damaged between the two reads: next run
+        return 0
     for r in store.actions():
         key = str(r.get("key") or "")
         if r.get("status") != "done" and r.get("source") == "journal" and key.startswith("journal dead-letter "):
             req = key.rsplit(" ", 1)[-1]
             if req not in open_reqs:
-                store.close_action(r["id"], today, f"journal: request {req} settled or aged out of the journal "
-                                                   f"({journal.KEEP_DAYS} days); nothing sent again")
+                store.close_action(r["id"], today, f"journal: request {req} no longer unresolved; nothing sent again")
     for d in dead:
         line = d["line"]
         op, req = str(line.get("op_id") or ""), str(line.get("req") or "")
@@ -387,10 +435,22 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     auto = autopilot(today)
     from .. import journal, sharedlocks      # v21 (C30.C): enforce readiness, a report only (never flips the mode)
     url, token = sharedlocks.settings()
-    ready = sharedlocks.readiness(journal.entries(days=sharedlocks.READY_DAYS), url, token)
+    try:
+        jrows, damaged = journal.entries(days=sharedlocks.READY_DAYS), ""
+    except (journal.JournalError, OSError) as exc:      # v23 review: reported below, never a failed doctor
+        jrows, damaged = [], str(exc)
+    ready = sharedlocks.readiness(jrows, url, token)
+    if damaged:
+        ready["ready"] = False
+        ready["gaps"] = list(ready.get("gaps") or []) + [f"write journal damaged ({damaged})"]
+        problems.append({"kind": "journal_damaged", "sites": [], "text": f"{damaged}: new engine writes are held until it reads"})
     report["shared_locks"] = ready
     log("doctor: " + sharedlocks.readiness_line(ready))
     dead = journal_dead_letters(today)          # v22 (C32.B)
+    from .. import prepared
+    if prepared.unreadable_rows(today, [s for s in cfg.sites if getattr(s, "wordpress", True)]):   # v23 review 2
+        problems.append({"kind": "prepared_receipt_unreadable", "sites": [],
+                         "text": "a prepared repair receipt does not parse: prune and merges on its site are held"})
     # v22 review: locks-check's report (aeo/lockscheck.py) is its own; doctor rebuilds the file and keeps it
     if isinstance(old.get("locks_check"), dict):
         report["locks_check"] = old["locks_check"]

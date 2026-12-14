@@ -1490,7 +1490,12 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
                 c["rec"].update(result="error", detail=f"save failed: {type(exc).__name__}: {str(exc)[:160]}")
             return recs
     at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    receipt = getattr(wp, "last_write_receipt", None)
+    if not isinstance(receipt, dict) or receipt.get("op") != "save" or str(receipt.get("post_id")) != str(post["id"]):
+        receipt = {}
+    identity = {k: receipt[k] for k in ("request_id", "op_id") if receipt.get(k)}
     for c in applied:
+        c["rec"].update(identity)
         c["rec"].update(result="saved", detail=c["rec"].get("done", c["rec"].get("detail", "")) + _date_note(keep, kept),
                         kept_modified=kept, at=at)
         c["rec"].pop("done", None)

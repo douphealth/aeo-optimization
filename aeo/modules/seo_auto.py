@@ -837,7 +837,13 @@ def candidates(site: Site, day: date, kinds: list[str], allowed: dict | None = N
     # v20 (C29.D): a field write the write journal holds counts too, so a record lost with a failed push never lets a
     # page be rewritten inside REEDIT_DAYS
     from .. import journal
-    for r in journal.entries(site.domain, REEDIT_DAYS):
+    try:
+        jrows = journal.entries(site.domain, REEDIT_DAYS)
+    except (journal.JournalError, OSError) as exc:
+        # v23 review: which pages the engine wrote lately is not known: no candidate (fail closed), never a crash of
+        # the step or of routing (which reads the same candidates)
+        return [], {"held": f"write journal unreadable ({exc}): no engine field writes until it reads"}
+    for r in jrows:
         if r.get("op") == "seo_meta" and r.get("phase") in ("sent", "done") and r.get("url") and str(r.get("at", ""))[:10] >= since:
             fields = str(r.get("fields") or "")
             if "title" in fields:

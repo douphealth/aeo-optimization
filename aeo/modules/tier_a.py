@@ -1680,6 +1680,9 @@ def write(ctx: Ctx, site: Site, wp, post: dict, rec: dict, new: str, keep: bool 
         return rec
     except Exception as exc:
         rec["save_error"], lost = f"{type(exc).__name__}: {str(exc)[:160]}", ambiguous(exc)
+    receipt = getattr(wp, "last_write_receipt", None)
+    if isinstance(receipt, dict) and receipt.get("op") == "save" and str(receipt.get("post_id")) == str(post["id"]):
+        rec.update({k: receipt[k] for k in ("request_id", "op_id") if receipt.get(k)})
     if saved is None:                     # the save raised: read the post to know what is there now
         try:
             now = wp.get(post["kind"], post["id"])

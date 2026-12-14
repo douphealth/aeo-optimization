@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["aeo/**", "functions/**", "tests/**", "package.json", "requirements.txt", "sites.yaml", ".github/workflows/tests.yml"]
+    paths: ["aeo/**", "functions/**", "tests/**", "infra/**", "contracts/**", "package.json", "requirements.txt", "pyproject.toml", "sites.yaml", ".github/workflows/**"]
   pull_request:
 
 permissions:
@@ -17,6 +17,12 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+      - name: Syntax preflight
+        run: |
+          python -m compileall -q aeo tests
+          node --check aeo/dashboard/app.js
+          node --check 'functions/api/[[path]].js'
+          node --check functions/lib/operations.js
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q
       # v20 (C29.A): the shared write lock against amazon-optimization's own ace/locks.py (the owner's lock
@@ -34,4 +40,4 @@ jobs:
       - name: Build dashboard
         run: python -m aeo site --site-out dist
       - name: Control API (Cloudflare Pages Functions)
-        run: node --test tests/functions_api.test.mjs tests/functions_detail.test.mjs tests/wake_worker.test.mjs
+        run: node --test tests/*.test.mjs
