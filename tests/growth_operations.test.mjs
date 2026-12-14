@@ -215,7 +215,9 @@ test("the workflow titles a dispatched run the way the ledger looks for it", () 
   const wf = readFileSync(".github/workflows/aeo-autopilot.yml", "utf8");
   assert.ok(wf.includes("format('AEO autopilot: {0}{1}{2}{3}', inputs.command"));
   assert.ok(wf.includes("format(' [op:{0}]', inputs.operation_id)"));
-  assert.match(wf, /queue: max/);
+  // the run job's block exactly; `queue` (single | max) is documented on docs.github.com (workflow syntax, concurrency):
+  // tests/test_v23_workflows.py checks every block uses documented keys only
+  assert.match(wf, /\n    concurrency:\n      group: aeo-engine\n      queue: max\n      cancel-in-progress: false\n/);
   assert.ok(wf.includes("github.ref == 'refs/heads/main'"));
 });
 
