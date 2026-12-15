@@ -1,26 +1,22 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "picked": [],
  "skipped": [
   {
    "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-11 (box_updated); tried again on a later run"
-  },
-  {
-   "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 2,
+ "candidates": 1,
  "ymyl_pages": 1,
  "counts": {},
  "timing": {
   "select": 0.0,
   "reads": 0.8,
-  "plan": 0.1,
+  "plan": 0.0,
   "writes": 0.0,
   "posts_read": 1,
-  "seconds": 2.2
+  "seconds": 1.6
  }
 }

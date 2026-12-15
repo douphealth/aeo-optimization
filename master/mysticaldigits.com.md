@@ -1,13 +1,13 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-14 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 124 articles
+- AEO page score: 87/100 over 118 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 128 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 122 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 16
 - Google index: 41/128 sitemap URLs indexed (32%) · 41 crawled-not-indexed · 29 discovered · 16 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 534 impressions · position 51.3 · 0 findings (period-over-period (api))
@@ -18,7 +18,7 @@ _Generated 2026-12-14 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 158 | Stop bulk date changes: 55 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
-| 286 | put the URLs back in the sitemap on 6 page(s), e.g. https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology | crawler monitor | owner | open | 2026-12-08 |  |
+| 286 | put the URLs back in the sitemap on 6 page(s), e.g. https://mysticaldigits.com/advanced-techniques-in-business-numerology | crawler monitor | owner | open | 2026-12-08 |  |
 | 322 | restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/ | crawler monitor | owner | open | 2026-12-11 |  |
 | 49 | shorten the title on 50 new/updated page(s), e.g. /understanding-the-essence-decoding-numerology-6/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | grouped | open | 2026-12-14 |  |
@@ -98,6 +98,13 @@ Non-overlapping estimate: **+828 organic clicks a month** across 23 pages after 
 
 ## Crawler change history
 
+- 2026-12-15 · 6 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/advanced-techniques-in-business-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/love-compatibility-life-path-one-and-seven ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/marriage-compatibility-life-path-number-seven ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-stress-management ·  · dropped from the sitemap
 - 2026-12-14 · 7 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · GPTBot · 710,000 → 220,000 bytes
   - REGRESSION https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology ·  · dropped from the sitemap
@@ -151,14 +158,7 @@ Non-overlapping estimate: **+828 organic clicks a month** across 23 pages after 
   - REGRESSION https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7 ·  · dropped from the sitemap
 - 2026-12-09 · 25 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/about-alexios-papaioannou ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/ancestor-attributes-calculator ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/astrology-and-chakras-alignment ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/astrology-and-self-discovery ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/astrology-who-will-i-marry ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/cracking-the-code-unveiling-insights-into-numerology-number-28 ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/demystifying-the-science-of-numerology ·  · dropped from the sitemap
-  - REGRESSION https://mysticaldigits.com/dive-into-the-enigma-of-21-numerology ·  · dropped from the sitemap
-_… 43 older lines in data/sections/mysticaldigits.com/_
+_… 50 older lines in data/sections/mysticaldigits.com/_
 
 ## Changelog
 
@@ -265,6 +265,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -284,7 +285,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-14_
+_Week to 2026-12-15_
 
 ## Docs answerability
 

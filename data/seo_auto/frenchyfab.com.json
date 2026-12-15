@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -8,10 +8,11 @@
  "skipped": [
   {
    "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-   "reason": "held: this engine saved this post on 2026-12-11 (seo_description); one edit per post in 3 days unless the last one failed its live check"
+   "kind": "seo_title",
+   "reason": "the composed title fails the no-new-facts check: the question 'Are French Bulldogs Hypoallergenic?' is not asked on the page"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
  "candidates": 1,
  "stats": {
   "seo_description_not_seen_by_google": 2,

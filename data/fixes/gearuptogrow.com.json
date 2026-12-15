@@ -1399,5 +1399,26 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (101 posts searched, 0 read again); Related line: 1 post(s) at relevance 0.30+ (links it already or is full 1); best relevance 0.32",
   "anchors_sig": "737fe5af64"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+  "target": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"feel urgent\" → https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "83977ccc98",
+  "anchor": "feel urgent",
+  "how": "pair",
+  "post_id": 6256,
+  "backup": "backups/gearuptogrow.com/6256-2026-12-15-internal_links.html.gz",
+  "request_id": "9ead93024d17",
+  "op_id": "fd203f1071cadef6",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:09Z",
+  "live_status": 200,
+  "intervention_id": "09bc470093512f98c21eea4dfeb3cf48",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
  }
 ]

@@ -1,6 +1,6 @@
 {
  "domain": "frenchyfab.com",
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,7 +36,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 54 internal-link suggestions for the owner (autopilot.json of 2026-12-14)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 49 internal-link suggestions for the owner (autopilot.json of 2026-12-15)",
    "updated": ""
   }
  },
@@ -93,7 +93,7 @@
    "submitted_by_both": {
     "we_duplicated_them": 3,
     "they_duplicated_us": 10,
-    "same_day": 0
+    "same_day": 1
    },
    "inspected_by_both_7d": {
     "we_duplicated_them": 5,

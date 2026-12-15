@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-12-14 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -26,7 +26,7 @@ _Generated 2026-12-14 from data/ by the AEO engine. Do not edit by hand: change 
 | 139 | add internal links to 6 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
 | 92 | 10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 67 | Consolidate "outdoor cooling solutions" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
-| 337 | Consolidate "outdoor cooling" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-12-14 |  |
+| 337 | Consolidate "outdoor cooling" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-12-14 |  |
 | 94 | drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
 | 279 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 113 | remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02) | index:sitemap_stale | watch | open | 2026-11-30 |  |
@@ -100,6 +100,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-10 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -119,7 +120,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-14_
+_Week to 2026-12-15_
 
 ## Docs answerability
 

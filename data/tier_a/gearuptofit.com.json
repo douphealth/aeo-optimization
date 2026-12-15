@@ -1,7 +1,11 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "picked": [],
  "skipped": [
+  {
+   "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
+   "reason": "held: this engine saved this post on 2026-12-15 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
   {
    "url": "https://gearuptofit.com/fitness/leading-a-healthy-life-in-lockdown/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
@@ -15,6 +19,10 @@
    "reason": "held: this engine saved this post on 2026-12-13 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
+   "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+   "reason": "held: this engine saved this post on 2026-12-15 (internal_links); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
    "url": "https://gearuptofit.com/health/cardio-health/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
@@ -23,12 +31,12 @@
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
+   "reason": "held: this engine saved this post on 2026-12-15 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
@@ -43,68 +51,88 @@
    "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://gearuptofit.com/review/airpods-pro-3/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://gearuptofit.com/review/amazfit-gtr-4-review/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
    "reason": "held: this engine saved this post on 2026-12-12 (meta_trim); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-racquetball-glove/",
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://gearuptofit.com/review/best-shoes-for-rowing/",
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
+   "reason": "held: this engine saved this post on 2026-12-12 (meta_trim); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-pro/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-265/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-2-plus-review/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-clifton-10/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-pegasus-premium/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-vaporfly-4/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-13 (box_updated); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptofit.com/review/pixel-watch-5/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 67,
- "claims_remembered": 60,
- "ymyl_pages": 19,
+ "candidates": 59,
+ "claims_remembered": 58,
+ "ymyl_pages": 20,
  "counts": {
-  "tier_a_claims_remembered": 60,
-  "tier_a_quick_answer_tried": 2
+  "tier_a_claims_remembered": 58,
+  "tier_a_quick_answer_tried": 1
  },
  "timing": {
-  "select": 0.3,
-  "reads": 10.1,
+  "select": 0.4,
+  "reads": 9.4,
   "plan": 1.1,
   "writes": 0.0,
-  "posts_read": 13,
-  "seconds": 20.4
+  "posts_read": 12,
+  "seconds": 20.2
  }
 }

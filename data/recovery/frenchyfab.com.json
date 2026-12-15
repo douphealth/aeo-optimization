@@ -7227,7 +7227,29 @@
      "from": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
      "live_at": "2026-12-03T15:24:11Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery>frenchyfab.com/best-pet-insurance-for-french-bulldogs@2026-12-03",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-10",
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-13",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "28": {
+       "due": "2026-12-31",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-03",
@@ -7240,7 +7262,8 @@
      "due": "2026-12-10",
      "state": "Discovered - currently not indexed",
      "inspected": "2026-12-13",
-     "changed": null
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-17",
@@ -7261,29 +7284,88 @@
      "from": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
      "live_at": "2026-12-09T03:32:25Z",
      "op_id": "fix:frenchyfab.com/common-french-bulldog-breathing-issues>frenchyfab.com/french-bulldog-sleeping-habits@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-sleeping-habits>frenchyfab.com/french-bulldog-sleeping-habits@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-09",
+   "first_live": "2026-11-30",
    "baseline": {
     "state": null,
     "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-16",
-     "state": null
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-23",
-     "state": null
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-06",
+     "due": "2026-12-28",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/probiotics-french-bulldogs-guide": {
    "url": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
@@ -7293,7 +7375,26 @@
      "from": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
      "live_at": "2026-12-09T03:32:28Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-dietary-supplements-guide>frenchyfab.com/probiotics-french-bulldogs-guide@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-09",
@@ -7325,14 +7426,52 @@
      "from": "https://frenchyfab.com/french-bulldog-training-essentials/",
      "live_at": "2026-12-09T03:32:31Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-training-essentials>frenchyfab.com/french-bulldog-boundary-training@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
      "live_at": "2026-12-10T03:44:41Z",
      "op_id": "fix:frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs>frenchyfab.com/french-bulldog-boundary-training@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-09",
@@ -7364,29 +7503,88 @@
      "from": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
      "live_at": "2026-12-09T03:32:34Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-diet-for-seniors>frenchyfab.com/french-bulldog-hydration-tips@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-hydration-tips>frenchyfab.com/french-bulldog-hydration-tips@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-09",
+   "first_live": "2026-11-30",
    "baseline": {
     "state": null,
     "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-16",
-     "state": null
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-23",
-     "state": null
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-06",
+     "due": "2026-12-28",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-diet-for-seniors": {
    "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
@@ -7396,29 +7594,88 @@
      "from": "https://frenchyfab.com/french-bulldog-hydration-tips/",
      "live_at": "2026-12-09T03:32:37Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-hydration-tips>frenchyfab.com/french-bulldog-diet-for-seniors@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-diet-for-seniors>frenchyfab.com/french-bulldog-diet-for-seniors@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-09",
+   "first_live": "2026-11-30",
    "baseline": {
     "state": null,
     "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-16",
-     "state": null
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-23",
-     "state": null
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-06",
+     "due": "2026-12-28",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog": {
    "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
@@ -7428,25 +7685,84 @@
      "from": "https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/",
      "live_at": "2026-12-09T03:32:40Z",
      "op_id": "fix:frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet>frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-08"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog>frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-08",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-09",
+   "first_live": "2026-12-01",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-08"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-16",
-     "state": null
+     "due": "2026-12-08",
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-08",
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-23",
-     "state": null
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-06",
+     "due": "2026-12-29",
      "state": null
     }
    },
@@ -7460,36 +7776,114 @@
      "from": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
      "live_at": "2026-12-09T03:32:43Z",
      "op_id": "fix:frenchyfab.com/legal-considerations-for-french-bulldog-ownership>frenchyfab.com/how-long-can-french-bulldogs-be-left-alone@2026-12-09",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
      "live_at": "2026-12-10T03:44:45Z",
      "op_id": "fix:frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog>frenchyfab.com/how-long-can-french-bulldogs-be-left-alone@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/how-long-can-french-bulldogs-be-left-alone>frenchyfab.com/how-long-can-french-bulldogs-be-left-alone@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-09",
+   "first_live": "2026-11-30",
    "baseline": {
     "state": null,
     "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-16",
-     "state": null
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-23",
-     "state": null
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-06",
+     "due": "2026-12-28",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/why-french-bulldogs-fart-so-much": {
    "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
@@ -7499,7 +7893,26 @@
      "from": "https://frenchyfab.com/french-bulldog-digestive-problems/",
      "live_at": "2026-12-10T03:44:48Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-digestive-problems>frenchyfab.com/why-french-bulldogs-fart-so-much@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -7531,36 +7944,114 @@
      "from": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
      "live_at": "2026-12-10T03:44:51Z",
      "op_id": "fix:frenchyfab.com/omega-3-supplements-french-bulldogs>frenchyfab.com/french-bulldog-dietary-supplements-guide@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
      "live_at": "2026-12-11T03:32:29Z",
      "op_id": "fix:frenchyfab.com/probiotics-french-bulldogs-guide>frenchyfab.com/french-bulldog-dietary-supplements-guide@2026-12-11",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-18",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-25",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-08",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-dietary-supplements-guide>frenchyfab.com/french-bulldog-dietary-supplements-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-10",
+   "first_live": "2026-11-30",
    "baseline": {
     "state": null,
     "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-17",
-     "state": null
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-24",
-     "state": null
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-07",
+     "due": "2026-12-28",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-social-interaction-training": {
    "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
@@ -7570,7 +8061,54 @@
      "from": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
      "live_at": "2026-12-10T03:44:54Z",
      "op_id": "fix:frenchyfab.com/best-brushes-for-french-bulldogs>frenchyfab.com/french-bulldog-social-interaction-training@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+     "live_at": "2026-12-14T03:18:51Z",
+     "op_id": "fix:internal_links:frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs>frenchyfab.com/french-bulldog-social-interaction-training@2026-12-14T03:18:51Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-14T03:18:51Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-21",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-28",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-11",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -7592,7 +8130,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/understanding-skin-allergies-in-french-bulldogs": {
    "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
@@ -7602,14 +8140,52 @@
      "from": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
      "live_at": "2026-12-10T03:44:57Z",
      "op_id": "fix:frenchyfab.com/fluffy-french-bulldog-guide>frenchyfab.com/understanding-skin-allergies-in-french-bulldogs@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
      "live_at": "2026-12-11T03:32:32Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-licking-paws-at-night>frenchyfab.com/understanding-skin-allergies-in-french-bulldogs@2026-12-11",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-18",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-25",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-08",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -7641,14 +8217,52 @@
      "from": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
      "live_at": "2026-12-10T03:45:00Z",
      "op_id": "fix:frenchyfab.com/best-wipes-for-french-bulldog-skin-folds>frenchyfab.com/french-bulldog-tail-pocket-infections-guide@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
      "live_at": "2026-12-11T03:32:35Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-skin-fold-yeast-infection>frenchyfab.com/french-bulldog-tail-pocket-infections-guide@2026-12-11",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-18",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-25",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-08",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -7670,7 +8284,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/training-against-french-bulldog-guarding": {
    "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
@@ -7680,14 +8294,52 @@
      "from": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
      "live_at": "2026-12-10T03:45:04Z",
      "op_id": "fix:frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies>frenchyfab.com/training-against-french-bulldog-guarding@2026-12-10",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
     },
     {
      "kind": "internal_links",
      "from": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
      "live_at": "2026-12-11T03:32:38Z",
      "op_id": "fix:frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison>frenchyfab.com/training-against-french-bulldog-guarding@2026-12-11",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-18",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-25",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-08",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -7719,29 +8371,2503 @@
      "from": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
      "live_at": "2026-12-13T03:52:27Z",
      "op_id": "1597f71cd221e513",
-     "cause": "not_discovered"
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-20",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-27",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-10",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/raw-food-diet-for-french-bulldogs>frenchyfab.com/raw-food-diet-for-french-bulldogs@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-digestive-problems/",
+     "live_at": "2026-12-14T03:18:54Z",
+     "op_id": "fix:internal_links:frenchyfab.com/french-bulldog-digestive-problems>frenchyfab.com/raw-food-diet-for-french-bulldogs@2026-12-14T03:18:54Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-14T03:18:54Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-21",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-28",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-11",
+       "state": null
+      }
+     }
     }
    ],
-   "first_live": "2026-12-13",
+   "first_live": "2026-12-01",
    "baseline": {
-    "state": "Discovered - currently not indexed",
-    "inspected": "2026-12-13"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
-     "due": "2026-12-20",
-     "state": null
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
-     "due": "2026-12-27",
-     "state": null
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
-     "due": "2027-01-10",
+     "due": "2026-12-29",
      "state": null
     }
    },
    "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-drooling-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-drooling-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-drooling-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-drooling-guide>frenchyfab.com/french-bulldog-drooling-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-heat-cycle-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-heat-cycle-guide>frenchyfab.com/french-bulldog-heat-cycle-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs": {
+   "url": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs>frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-weight-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-weight-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-weight-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-weight-guide>frenchyfab.com/french-bulldog-weight-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-labor-whelping-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-labor-whelping-guide>frenchyfab.com/french-bulldog-labor-whelping-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/bite-prevention-in-french-bulldogs": {
+   "url": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/bite-prevention-in-french-bulldogs>frenchyfab.com/bite-prevention-in-french-bulldogs@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-winter-care-bible": {
+   "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-winter-care-bible>frenchyfab.com/french-bulldog-winter-care-bible@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/what-do-french-bulldogs-usually-die-from": {
+   "url": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/what-do-french-bulldogs-usually-die-from>frenchyfab.com/what-do-french-bulldogs-usually-die-from@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners": {
+   "url": "https://frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners>frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-vs-pug": {
+   "url": "https://frenchyfab.com/french-bulldog-vs-pug/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-vs-pug/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-vs-pug>frenchyfab.com/french-bulldog-vs-pug@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/breeding-french-bulldogs-guide": {
+   "url": "https://frenchyfab.com/breeding-french-bulldogs-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/breeding-french-bulldogs-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/breeding-french-bulldogs-guide>frenchyfab.com/breeding-french-bulldogs-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-vet-check-ups-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-vet-check-ups-guide>frenchyfab.com/french-bulldog-vet-check-ups-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-body-language-and-communication-style": {
+   "url": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-body-language-and-communication-style>frenchyfab.com/french-bulldog-body-language-and-communication-style@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-chewing-solutions": {
+   "url": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-chewing-solutions>frenchyfab.com/french-bulldog-chewing-solutions@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-vaccination-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-vaccination-guide>frenchyfab.com/french-bulldog-vaccination-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-tantrum-management": {
+   "url": "https://frenchyfab.com/french-bulldog-tantrum-management/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-tantrum-management/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-tantrum-management>frenchyfab.com/french-bulldog-tantrum-management@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/territorial-french-bulldog-fix": {
+   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/territorial-french-bulldog-fix>frenchyfab.com/territorial-french-bulldog-fix@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/senior-french-bulldog-care-guide": {
+   "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+     "live_at": "2026-11-30",
+     "op_id": "fix:faq_schema:frenchyfab.com/senior-french-bulldog-care-guide>frenchyfab.com/senior-french-bulldog-care-guide@2026-11-30",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-11-30",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-07",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-14",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-28",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-11-30",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-07",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-14",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-28",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/leash-training-french-bulldogs": {
+   "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/leash-training-french-bulldogs/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/leash-training-french-bulldogs>frenchyfab.com/leash-training-french-bulldogs@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-11",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-11",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/cost-of-owning-a-french-bulldog": {
+   "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/cost-of-owning-a-french-bulldog>frenchyfab.com/cost-of-owning-a-french-bulldog@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-01",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/omega-3-supplements-french-bulldogs": {
+   "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/omega-3-supplements-french-bulldogs>frenchyfab.com/omega-3-supplements-french-bulldogs@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs": {
+   "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs>frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/managing-french-bulldog-hyperactivity": {
+   "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/managing-french-bulldog-hyperactivity>frenchyfab.com/managing-french-bulldog-hyperactivity@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-exercise-requirements-and-tips": {
+   "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-exercise-requirements-and-tips>frenchyfab.com/french-bulldog-exercise-requirements-and-tips@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-size-and-appearance-characteristics": {
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-size-and-appearance-characteristics>frenchyfab.com/french-bulldog-size-and-appearance-characteristics@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery": {
+   "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery>frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-eye-care-protocol": {
+   "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-eye-care-protocol>frenchyfab.com/french-bulldog-eye-care-protocol@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/are-french-bulldogs-good-with-kids": {
+   "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/are-french-bulldogs-good-with-kids>frenchyfab.com/are-french-bulldogs-good-with-kids@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/why-do-french-bulldogs-sleep-so-much": {
+   "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/why-do-french-bulldogs-sleep-so-much>frenchyfab.com/why-do-french-bulldogs-sleep-so-much@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-11",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": "Discovered - currently not indexed",
+     "inspected": "2026-12-11",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits": {
+   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits>frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-healthy-treats-guide": {
+   "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-healthy-treats-guide>frenchyfab.com/french-bulldog-healthy-treats-guide@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/what-can-french-bulldogs-not-eat": {
+   "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/what-can-french-bulldogs-not-eat>frenchyfab.com/what-can-french-bulldogs-not-eat@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-08",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-08",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/choosing-the-right-french-bulldog-breeder": {
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/choosing-the-right-french-bulldog-breeder>frenchyfab.com/choosing-the-right-french-bulldog-breeder@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-celebrities": {
+   "url": "https://frenchyfab.com/french-bulldog-celebrities/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://frenchyfab.com/french-bulldog-celebrities/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:frenchyfab.com/french-bulldog-celebrities>frenchyfab.com/french-bulldog-celebrities@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-apartment-living": {
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "repairs": [
+    {
+     "kind": "meta_trim",
+     "from": "https://frenchyfab.com/french-bulldog-apartment-living/",
+     "live_at": "2026-12-05T03:54:26Z",
+     "op_id": "fix:meta_trim:frenchyfab.com/french-bulldog-apartment-living>frenchyfab.com/french-bulldog-apartment-living@2026-12-05T03:54:26Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05T03:54:26Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-12",
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-13",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-19",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-02",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-05",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-12",
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-13",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-19",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-02",
+     "state": null
+    }
+   },
+   "inspect_queued": false
+  },
+  "frenchyfab.com/frenchie-asmr": {
+   "url": "https://frenchyfab.com/frenchie-asmr/",
+   "repairs": [
+    {
+     "kind": "meta_trim",
+     "from": "https://frenchyfab.com/frenchie-asmr/",
+     "live_at": "2026-12-05T03:54:32Z",
+     "op_id": "fix:meta_trim:frenchyfab.com/frenchie-asmr>frenchyfab.com/frenchie-asmr@2026-12-05T03:54:32Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05T03:54:32Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-12",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-19",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-02",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-05",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-12",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-19",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-02",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/french-bulldog-rescue-and-adoption": {
+   "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "repairs": [
+    {
+     "kind": "internal_redirect",
+     "from": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+     "live_at": "2026-12-05T03:54:39Z",
+     "op_id": "fix:internal_redirect:frenchyfab.com/french-bulldog-rescue-and-adoption>frenchyfab.com/french-bulldog-rescue-and-adoption@2026-12-05T03:54:39Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05T03:54:39Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-12",
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-12",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-19",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-02",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-05",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-12",
+     "state": "Discovered - currently not indexed",
+     "inspected": "2026-12-12",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-19",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-02",
+     "state": null
+    }
+   },
+   "inspect_queued": false
   }
  }
 }

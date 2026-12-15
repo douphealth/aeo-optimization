@@ -42,5 +42,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-21"
+ },
+ "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/": {
+  "day": "2026-12-15",
+  "operation_id": "4c115a8dba9baed8c7d0d125027c4da2",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-22"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/": {
+  "day": "2026-12-15",
+  "operation_id": "1ba6a4a848dffe0e3ba42696268ce226",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-22"
  }
 }

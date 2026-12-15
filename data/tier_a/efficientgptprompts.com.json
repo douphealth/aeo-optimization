@@ -1,86 +1,25 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "picked": [],
  "skipped": [
   {
    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
    "reason": "held: this engine saved this post on 2026-12-12 (internal_404); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-influence-of-music-on-culture/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-ottoman-empire-crossroads-of-cultures/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-power-of-imagination-prompts-to-unleash-your-creativity/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-psychology-of-social-media/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-regency-era-romance-and-manners/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-role-of-activism-in-society/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-role-of-art-in-society/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-world-of-cryptocurrencies/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/time-dilation-and-space-travel-consequences/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/understanding-different-political-systems/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/world-literature-comparative-essay-prompts/",
-   "reason": "summary: the title asks no question (not read)"
   }
  ],
  "owner": [],
- "candidates": 16,
+ "candidates": 1,
  "claims_remembered": 2,
- "ymyl_pages": 2,
+ "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 2,
-  "tier_a_quick_answer_tried": 2
+  "tier_a_claims_remembered": 2
  },
  "timing": {
   "select": 0.0,
-  "reads": 8.7,
-  "plan": 0.1,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 6,
-  "seconds": 17.0
+  "posts_read": 0,
+  "seconds": 1.2
  }
 }

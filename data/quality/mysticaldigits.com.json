@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,75 +9,69 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-01",
-    "modified": 6,
-    "share": 0.055,
-    "engine": 0
-   },
-   {
     "date": "2026-12-02",
     "modified": 8,
-    "share": 0.073,
+    "share": 0.077,
     "engine": 0
    },
    {
     "date": "2026-12-03",
     "modified": 1,
-    "share": 0.009,
+    "share": 0.01,
     "engine": 0
    },
    {
     "date": "2026-12-04",
     "modified": 2,
-    "share": 0.018,
+    "share": 0.019,
     "engine": 0
    },
    {
     "date": "2026-12-05",
     "modified": 1,
-    "share": 0.009,
+    "share": 0.01,
     "engine": 0
    },
    {
     "date": "2026-12-08",
     "modified": 2,
-    "share": 0.018,
+    "share": 0.019,
     "engine": 0
    },
    {
     "date": "2026-12-09",
     "modified": 133,
-    "share": 1.209,
+    "share": 1.279,
     "engine": 0
    },
    {
     "date": "2026-12-10",
     "modified": 54,
-    "share": 0.491,
+    "share": 0.519,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 55,
-    "share": 0.5,
+    "share": 0.529,
     "engine": 0
    },
    {
     "date": "2026-12-13",
     "modified": 1,
-    "share": 0.009,
+    "share": 0.01,
     "engine": 0
    }
   ],
-  "max_share": 1.209,
+  "max_share": 1.279,
   "alert": true,
-  "posts": 110,
+  "posts": 104,
   "bulk": {
    "date": "2026-12-11",
    "owner_modified": 55,
    "engine": 0,
-   "posts": 110,
-   "visible": 54,
+   "posts": 104,
+   "visible": 48,
    "clicks_28d": 0,
    "urls": [
     "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
@@ -99,7 +93,6 @@
     "https://mysticaldigits.com/angel-number-1221-meaning/",
     "https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/",
     "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
-    "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
     "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
     "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
     "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
@@ -111,25 +104,24 @@
     "https://mysticaldigits.com/numerology-name-change-after-divorce/",
     "https://mysticaldigits.com/numerology-dream-interpretation/",
     "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
-    "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
-    "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
     "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
     "https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/",
     "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
     "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
-    "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
     "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
     "https://mysticaldigits.com/numerology-shadow-work/",
     "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
     "https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/",
     "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
     "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
-    "https://mysticaldigits.com/numerology-stress-management/",
     "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
     "https://mysticaldigits.com/soul-urge-personal-profiles/",
     "https://mysticaldigits.com/angel-number-1111-meaning/",
     "https://mysticaldigits.com/angel-number-1212-meaning/",
-    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/"
+    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/",
+    "https://mysticaldigits.com/moon-sign-compatibility/",
+    "https://mysticaldigits.com/numerology-house-number-1-meaning/",
+    "https://mysticaldigits.com/the-power-of-life-path-number-1-2/"
    ]
   }
  },
@@ -148,9 +140,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-14",
+  "day": "2026-12-15",
   "year": 2026,
-  "audited": 128,
+  "audited": 122,
   "wordpress_day": "2026-12-09",
   "wordpress_posts": 560,
   "wordpress_complete": true,

@@ -1,3 +1,10 @@
+- 2026-12-15 · 6 regressions · 0 fixes
+  - REGRESSION https://mysticaldigits.com/advanced-techniques-in-business-numerology ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19 ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/love-compatibility-life-path-one-and-seven ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/marriage-compatibility-life-path-number-seven ·  · dropped from the sitemap
+  - REGRESSION https://mysticaldigits.com/numerology-stress-management ·  · dropped from the sitemap
 - 2026-12-14 · 7 regressions · 0 fixes
   - REGRESSION https://mysticaldigits.com/astrological-birth-chart/ · GPTBot · 710,000 → 220,000 bytes
   - REGRESSION https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology ·  · dropped from the sitemap

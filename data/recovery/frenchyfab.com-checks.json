@@ -42,5 +42,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-21"
+ },
+ "https://frenchyfab.com/bite-prevention-in-french-bulldogs/": {
+  "day": "2026-12-15",
+  "operation_id": "4f73c65934bb0e0e34cf3034d0b46ef2",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-22"
+ },
+ "https://frenchyfab.com/french-bulldog-hydration-tips/": {
+  "day": "2026-12-15",
+  "operation_id": "76790dc4eced066e5db8e175f1edc2ff",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-22"
  }
 }

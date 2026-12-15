@@ -1,5 +1,5 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-01",
-    "modified": 24,
-    "share": 0.055,
-    "engine": 2
-   },
    {
     "date": "2026-12-02",
     "modified": 15,
@@ -84,6 +78,12 @@
     "date": "2026-12-13",
     "modified": 2,
     "share": 0.005,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-14",
+    "modified": 4,
+    "share": 0.009,
     "engine": 0
    }
   ],
@@ -800,6 +800,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
+   "title": "Best Running Shoes 2026: Fit-First Picks by Runner Type and Budget | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 12,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/garmin-venu-4/",
    "title": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery | GearUpToFit",
    "intent": "review",
@@ -999,6 +1009,19 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/puma-deviate-elite-4/",
+   "title": "Puma Deviate Elite 4 Review — Carbon-Plated Race Shoe for Fast Racing | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
    "title": "Adidas Ultra Boost Uncaged Review: Hidden Features You Need to Know | GearUpToFit",
    "intent": "review",
@@ -1017,17 +1040,6 @@
     "first_hand",
     "methodology",
     "own_photos"
-   ],
-   "affiliate_links": 9,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-running-shoes/",
-   "title": "Best Running Shoes 2026: Fit-First Picks by Runner Type and Budget | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology"
    ],
    "affiliate_links": 9,
    "clicks_28d": 0
@@ -1135,19 +1147,6 @@
    "intent": "review",
    "missing": [
     "methodology",
-    "citations"
-   ],
-   "affiliate_links": 8,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/puma-deviate-elite-4/",
-   "title": "Puma Deviate Elite 4 Review — Carbon-Plated Race Shoe for Fast Racing | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos",
     "citations"
    ],
    "affiliate_links": 8,
@@ -1380,6 +1379,16 @@
    "intent": "review",
    "missing": [
     "methodology"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "title": "Best Budget Smartwatches for Fitness Tracking: 6 Picks | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -2479,7 +2488,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-14",
+  "day": "2026-12-15",
   "year": 2026,
   "audited": 468,
   "wordpress_day": "2026-12-09",

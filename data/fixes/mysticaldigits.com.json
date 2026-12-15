@@ -196,10 +196,10 @@
   "url": "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
   "fix": "faq_schema",
   "result": "saved",
-  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
+  "detail": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-15 (change not on the page)",
   "post_id": 2347,
-  "rechecked": "2026-12-14",
-  "rechecks": 5
+  "rechecked": "2026-12-15",
+  "rechecks": 6
  },
  {
   "date": "2026-12-01",
@@ -2038,7 +2038,7 @@
   "target": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Gift Number Calculator: Discover Your 2026 Numerology Talents\" → https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/calculate-destiny-number-by-name/: the saved post is not the page served there)",
+  "detail": "\"Related: Gift Number Calculator: Discover Your 2026 Numerology Talents\" → https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/calculate-destiny-number-by-name/: the saved post is not the page served there)",
   "anchors_sig": "ae1f9e4ac1",
   "anchor": "Gift Number Calculator: Discover Your 2026 Numerology Talents",
   "how": "related",
@@ -2047,8 +2047,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:38:14Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5,
+  "rechecked": "2026-12-15",
+  "rechecks": 6,
   "served_elsewhere": "https://mysticaldigits.com/calculate-destiny-number-by-name/"
  },
  {
@@ -2057,7 +2057,7 @@
   "target": "https://mysticaldigits.com/how-to-learn-numerology-free/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Learn Numerology Free: 7-Step Life Path Guide\" → https://mysticaldigits.com/how-to-learn-numerology-free/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/numerology/: the saved post is not the page served there)",
+  "detail": "\"Related: Learn Numerology Free: 7-Step Life Path Guide\" → https://mysticaldigits.com/how-to-learn-numerology-free/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/numerology/: the saved post is not the page served there)",
   "anchors_sig": "90ba3bc032",
   "anchor": "Learn Numerology Free: 7-Step Life Path Guide",
   "how": "related",
@@ -2066,8 +2066,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:38:25Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5,
+  "rechecked": "2026-12-15",
+  "rechecks": 6,
   "served_elsewhere": "https://mysticaldigits.com/numerology/"
  },
  {
@@ -2121,7 +2121,7 @@
   "target": "https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: How To Use Numerology To Make Better Decisions: 2026\" → https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
+  "detail": "\"Related: How To Use Numerology To Make Better Decisions: 2026\" → https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (change not on the page)",
   "anchors_sig": "8390d30b76",
   "anchor": "How To Use Numerology To Make Better Decisions: 2026",
   "how": "related",
@@ -2130,8 +2130,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:38:55Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5
+  "rechecked": "2026-12-15",
+  "rechecks": 6
  },
  {
   "date": "2026-12-09",
@@ -2139,7 +2139,7 @@
   "target": "https://mysticaldigits.com/what-are-my-astrology-houses/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: What Are My Astrology Houses? | Mystical Digits\" → https://mysticaldigits.com/what-are-my-astrology-houses/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there)",
+  "detail": "\"Related: What Are My Astrology Houses? | Mystical Digits\" → https://mysticaldigits.com/what-are-my-astrology-houses/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there)",
   "anchors_sig": "6fa8967faf",
   "anchor": "What Are My Astrology Houses? | Mystical Digits",
   "how": "related",
@@ -2148,8 +2148,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:39:05Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5,
+  "rechecked": "2026-12-15",
+  "rechecks": 6,
   "served_elsewhere": "https://mysticaldigits.com/what-are-my-astrology-houses/"
  },
  {
@@ -2208,7 +2208,7 @@
   "target": "https://mysticaldigits.com/zodiac-12-september-sign/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits\" → https://mysticaldigits.com/zodiac-12-september-sign/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/: the saved post is not the page served there)",
+  "detail": "\"Related: Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits\" → https://mysticaldigits.com/zodiac-12-september-sign/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/: the saved post is not the page served there)",
   "anchors_sig": "d0452713ab",
   "anchor": "Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits",
   "how": "related",
@@ -2217,8 +2217,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:39:47Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5,
+  "rechecked": "2026-12-15",
+  "rechecks": 6,
   "served_elsewhere": "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/"
  },
  {
@@ -2252,7 +2252,7 @@
   "target": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
+  "detail": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (change not on the page)",
   "anchors_sig": "0da0745f27",
   "anchor": "Crystal Numerology Manifestation: 2026 Guide | Mystical Digits",
   "how": "related",
@@ -2261,8 +2261,8 @@
   "kept_modified": true,
   "at": "2026-12-09T03:40:08Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 5
+  "rechecked": "2026-12-15",
+  "rechecks": 6
  },
  {
   "date": "2026-12-09",
@@ -2755,7 +2755,7 @@
   "target": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
+  "detail": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manifest-our-goals/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (change not on the page)",
   "anchors_sig": "0da0745f27",
   "anchor": "Crystal Numerology Manifestation: 2026 Guide | Mystical Digits",
   "how": "related",
@@ -2764,8 +2764,8 @@
   "kept_modified": true,
   "at": "2026-12-10T03:48:25Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 4
+  "rechecked": "2026-12-15",
+  "rechecks": 5
  },
  {
   "date": "2026-12-10",
@@ -2791,7 +2791,7 @@
   "target": "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Soul Number Calculator: Discover Your True Path in 2026\" → https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/: the saved post is not the page served there)",
+  "detail": "\"Related: Soul Number Calculator: Discover Your True Path in 2026\" → https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/: the saved post is not the page served there)",
   "anchors_sig": "cc4e75c2bd",
   "anchor": "Soul Number Calculator: Discover Your True Path in 2026",
   "how": "related",
@@ -2800,8 +2800,8 @@
   "kept_modified": true,
   "at": "2026-12-10T03:48:45Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 4,
+  "rechecked": "2026-12-15",
+  "rechecks": 5,
   "served_elsewhere": "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/"
  },
  {
@@ -3032,7 +3032,7 @@
   "url": "https://mysticaldigits.com/compatibility-revealed-life-path-number-10/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/master-number-11-vs-10/": "https://mysticaldigits.com/life-path-numbers/",
    "https://mysticaldigits.com/how-to-figure-out-numerology-number/": "https://mysticaldigits.com/life-path-number-calculator/"
@@ -3051,8 +3051,8 @@
   "kept_modified": true,
   "at": "2026-12-11T03:34:03Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 3,
+  "rechecked": "2026-12-15",
+  "rechecks": 4,
   "served_elsewhere": "https://mysticaldigits.com/the-power-of-life-path-number-1-2/"
  },
  {
@@ -3085,7 +3085,7 @@
   "url": "https://mysticaldigits.com/discover-your-life-path-with-mobile-numerology-calculator/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/calculate-your-destiny-number-with-our-powerful-calculator/": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
    "https://mysticaldigits.com/numerology-compatibility-assessment/": "https://mysticaldigits.com/compatibility/"
@@ -3104,8 +3104,8 @@
   "kept_modified": true,
   "at": "2026-12-11T03:34:24Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 3,
+  "rechecked": "2026-12-15",
+  "rechecks": 4,
   "served_elsewhere": "https://mysticaldigits.com/life-path-number-calculator/"
  },
  {
@@ -3240,7 +3240,7 @@
   "target": "https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"interpretive tradition\" → https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/calculate-destiny-number-by-name/: the saved post is not the page served there)",
+  "detail": "\"interpretive tradition\" → https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/calculate-destiny-number-by-name/: the saved post is not the page served there)",
   "anchors_sig": "b890b367a2",
   "anchor": "interpretive tradition",
   "how": "pair",
@@ -3249,8 +3249,8 @@
   "kept_modified": true,
   "at": "2026-12-11T03:35:26Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 3,
+  "rechecked": "2026-12-15",
+  "rechecks": 4,
   "served_elsewhere": "https://mysticaldigits.com/calculate-destiny-number-by-name/"
  },
  {
@@ -3259,7 +3259,7 @@
   "target": "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits\" → https://mysticaldigits.com/astrology-and-master-numbers-meaning/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/: the saved post is not the page served there)",
+  "detail": "\"Related: Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits\" → https://mysticaldigits.com/astrology-and-master-numbers-meaning/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/: the saved post is not the page served there)",
   "anchors_sig": "4d97e0990c",
   "anchor": "Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits",
   "how": "related",
@@ -3268,8 +3268,8 @@
   "kept_modified": true,
   "at": "2026-12-11T03:35:36Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 3,
+  "rechecked": "2026-12-15",
+  "rechecks": 4,
   "served_elsewhere": "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/"
  },
  {
@@ -3303,7 +3303,7 @@
   "target": "https://mysticaldigits.com/dive-into-your-inner-dream-number/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"inner guide\" → https://mysticaldigits.com/dive-into-your-inner-dream-number/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there)",
+  "detail": "\"inner guide\" → https://mysticaldigits.com/dive-into-your-inner-dream-number/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there)",
   "anchors_sig": "8423d3942e",
   "anchor": "inner guide",
   "how": "pair",
@@ -3312,8 +3312,8 @@
   "kept_modified": true,
   "at": "2026-12-11T03:35:57Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 3,
+  "rechecked": "2026-12-15",
+  "rechecks": 4,
   "served_elsewhere": "https://mysticaldigits.com/angel-number-1212-meaning/"
  },
  {
@@ -3533,7 +3533,7 @@
   "url": "https://mysticaldigits.com/essence-of-number-five-exploration/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/life-path-number-5/": "https://mysticaldigits.com/life-path-numbers/",
    "https://mysticaldigits.com/love-compatibility-life-path-five-and-six/": "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/"
@@ -3553,8 +3553,8 @@
   "at": "2026-12-12T03:43:02Z",
   "live_status": 200,
   "served_elsewhere": "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
-  "rechecked": "2026-12-14",
-  "rechecks": 2
+  "rechecked": "2026-12-15",
+  "rechecks": 3
  },
  {
   "date": "2026-12-12",
@@ -3585,7 +3585,7 @@
   "url": "https://mysticaldigits.com/karmic-lessons-profiles/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/numerological-compatibility-guide/": "https://mysticaldigits.com/compatibility/",
    "https://mysticaldigits.com/karmic-debt-calculator/": "https://mysticaldigits.com/numerology-calculators/"
@@ -3605,8 +3605,8 @@
   "at": "2026-12-12T03:43:23Z",
   "live_status": 200,
   "served_elsewhere": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-  "rechecked": "2026-12-14",
-  "rechecks": 2
+  "rechecked": "2026-12-15",
+  "rechecks": 3
  },
  {
   "date": "2026-12-12",
@@ -3819,7 +3819,7 @@
   "target": "https://mysticaldigits.com/astrology-and-master-numbers-meaning/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits\" → https://mysticaldigits.com/astrology-and-master-numbers-meaning/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-14 (change not on the page)",
+  "detail": "\"Related: Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits\" → https://mysticaldigits.com/astrology-and-master-numbers-meaning/ (no anchor phrase in any post); not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-15 (change not on the page)",
   "anchors_sig": "4d97e0990c",
   "anchor": "Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits",
   "how": "related",
@@ -3828,8 +3828,8 @@
   "kept_modified": true,
   "at": "2026-12-12T03:44:59Z",
   "live_status": 200,
-  "rechecked": "2026-12-14",
-  "rechecks": 2
+  "rechecked": "2026-12-15",
+  "rechecks": 3
  },
  {
   "date": "2026-12-12",
@@ -3861,7 +3861,7 @@
   "url": "https://mysticaldigits.com/exploring-the-mysterious-energy-of-666-numerology/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/angel-number-666-meaning/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/angel-number-666-meaning/: the saved post is not the page served there)",
+  "detail": "3 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/angel-number-666-meaning/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/angel-number-666-meaning/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/how-do-i-calculate-my-name-in-numerology/": "https://mysticaldigits.com/numerology-calculators/",
    "https://mysticaldigits.com/esoteric-numerology-and-spiritual-pathways/": "https://mysticaldigits.com/numerology/",
@@ -3886,15 +3886,15 @@
   "intervention_id": "dcc41e4ad18dcffae8b2c1557e15dbf1",
   "actor": "fixer",
   "workflow_run": "49062864559",
-  "rechecked": "2026-12-14",
-  "rechecks": 1
+  "rechecked": "2026-12-15",
+  "rechecks": 2
  },
  {
   "date": "2026-12-13",
   "url": "https://mysticaldigits.com/how-to-read-astrology-houses/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/what-are-my-astrology-houses/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/numerology-for-name-change/": "https://mysticaldigits.com/numerology/",
    "https://mysticaldigits.com/daily-numerology-practices/": "https://mysticaldigits.com/numerology/"
@@ -3916,15 +3916,15 @@
   "intervention_id": "d99ca7bf3c1141d01f1f26c9e1bc70a2",
   "actor": "fixer",
   "workflow_run": "49062864559",
-  "rechecked": "2026-12-14",
-  "rechecks": 1
+  "rechecked": "2026-12-15",
+  "rechecks": 2
  },
  {
   "date": "2026-12-13",
   "url": "https://mysticaldigits.com/numerology-for-handling-relationship-conflicts/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/personal-year-calculator/": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
    "https://mysticaldigits.com/how-do-i-calculate-my-name-in-numerology/": "https://mysticaldigits.com/numerology-calculators/"
@@ -3947,8 +3947,8 @@
   "intervention_id": "49dc0586ffbe7133ecae07dad4b68dc3",
   "actor": "fixer",
   "workflow_run": "49062864559",
-  "rechecked": "2026-12-14",
-  "rechecks": 1
+  "rechecked": "2026-12-15",
+  "rechecks": 2
  },
  {
   "date": "2026-12-13",
@@ -4065,7 +4065,7 @@
   "url": "https://mysticaldigits.com/revealing-birth-number-6-personality/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/life-path-number-3-marriage/": "https://mysticaldigits.com/compatibility/",
    "https://mysticaldigits.com/numerology-compatibility-assessment/": "https://mysticaldigits.com/compatibility/"
@@ -4087,8 +4087,8 @@
   "intervention_id": "089d79acf055d9163df4684422b327b0",
   "actor": "fixer",
   "workflow_run": "49062864559",
-  "rechecked": "2026-12-14",
-  "rechecks": 1
+  "rechecked": "2026-12-15",
+  "rechecks": 2
  },
  {
   "date": "2026-12-13",
@@ -4122,7 +4122,7 @@
   "url": "https://mysticaldigits.com/star-signs-numerology-impact-guide/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/star-signs-impact-numerology-true-impact/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-14 (the address redirects to https://mysticaldigits.com/star-signs-impact-numerology-true-impact/: the saved post is not the page served there)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/star-signs-impact-numerology-true-impact/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/star-signs-impact-numerology-true-impact/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/love-compatibility-life-path-five-and-six": "https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/",
    "https://mysticaldigits.com/karmic-lessons-profiles": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/"
@@ -4145,8 +4145,8 @@
   "intervention_id": "93defc297c5952335832654fb4258696",
   "actor": "fixer",
   "workflow_run": "49062864559",
-  "rechecked": "2026-12-14",
-  "rechecks": 1
+  "rechecked": "2026-12-15",
+  "rechecks": 2
  },
  {
   "date": "2026-12-13",
@@ -4365,7 +4365,7 @@
   "url": "https://mysticaldigits.com/unlocking-karma-the-secrets-behind-karmic-number-sixteen/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/revealing-insights-into-16-numerology/: the saved post is not the page served there",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/revealing-insights-into-16-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/revealing-insights-into-16-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/karmic-debt-numbers-and-their-meanings/": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
    "https://mysticaldigits.com/how-to-calculate-your-destiny-number-and-what-it-means/": "https://mysticaldigits.com/calculate-destiny-number-by-name/"
@@ -4387,14 +4387,16 @@
   "served_elsewhere": "https://mysticaldigits.com/revealing-insights-into-16-numerology/",
   "intervention_id": "40d42aed286299e0cdde1f0e1fb67c24",
   "actor": "fixer",
-  "workflow_run": "49203918248"
+  "workflow_run": "49203918248",
+  "rechecked": "2026-12-15",
+  "rechecks": 1
  },
  {
   "date": "2026-12-14",
   "url": "https://mysticaldigits.com/unlocking-the-hidden-meanings-behind-number-two/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/: the saved post is not the page served there",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-15 (the address redirects to https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/love-compatibility-profiles/": "https://mysticaldigits.com/compatibility/",
    "https://mysticaldigits.com/wealth-attraction-numbers/": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/"
@@ -4416,7 +4418,9 @@
   "served_elsewhere": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
   "intervention_id": "6f08968e8988d156a35a83f35b461431",
   "actor": "fixer",
-  "workflow_run": "49203918248"
+  "workflow_run": "49203918248",
+  "rechecked": "2026-12-15",
+  "rechecks": 1
  },
  {
   "date": "2026-12-14",
@@ -4500,5 +4504,701 @@
   "intervention_id": "206139a40fd62b8c00723dae8994edb9",
   "actor": "fixer",
   "workflow_run": "49203918248"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/2-22-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/how-to-find-your-numerology-number-calculator/": "https://mysticaldigits.com/life-path-number-calculator/"
+  },
+  "links": 2,
+  "hrefs": {
+   "https://mysticaldigits.com/life-path-number-calculator/": 2
+  },
+  "changed": [
+   "https://mysticaldigits.com/how-to-find-your-numerology-number-calculator/"
+  ],
+  "post_id": 2478,
+  "backup": "backups/mysticaldigits.com/2478-2026-12-15-internal_redirect.html.gz",
+  "request_id": "42ff001c0d1c",
+  "op_id": "4dd12ba0833ede86",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:00Z",
+  "live_status": 200,
+  "intervention_id": "cb159ca664d62b11881624fa1f80b22f",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/angel-number-1111-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/angel-number-222-meaning/"
+  ],
+  "post_id": 16353,
+  "backup": "backups/mysticaldigits.com/16353-2026-12-15-internal_redirect.html.gz",
+  "request_id": "430a68a30a37",
+  "op_id": "6ddb3c69dd4c027b",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:11Z",
+  "live_status": 200,
+  "intervention_id": "b54cd94b5f4bcd2473159f20e624c805",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/angel-number-1212-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/angel-number-222-meaning/"
+  ],
+  "post_id": 16360,
+  "backup": "backups/mysticaldigits.com/16360-2026-12-15-internal_redirect.html.gz",
+  "request_id": "40a4847f3649",
+  "op_id": "102158c82d83f827",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:21Z",
+  "live_status": 200,
+  "intervention_id": "a35aa1e482739a014ef732bc1b3f2f48",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/angel-number-1221-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/angel-number-222-meaning/"
+  ],
+  "post_id": 16387,
+  "backup": "backups/mysticaldigits.com/16387-2026-12-15-internal_redirect.html.gz",
+  "request_id": "979c0cd95769",
+  "op_id": "ee01d8ca980c3620",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:32Z",
+  "live_status": 200,
+  "intervention_id": "f3b2c9cc1b166284c6e4e7269fbfd9fa",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/angel-number-707-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/angel-number-222-meaning/"
+  ],
+  "post_id": 16385,
+  "backup": "backups/mysticaldigits.com/16385-2026-12-15-internal_redirect.html.gz",
+  "request_id": "4fa3d7bb200c",
+  "op_id": "79e9e5ed4f8ec922",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:43Z",
+  "live_status": 200,
+  "intervention_id": "5df99811e35806fdb57a0d067f8ae7cf",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/angel-number-919-meaning/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/angel-number-222-meaning/": "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/angel-number-222-meaning/"
+  ],
+  "post_id": 16383,
+  "backup": "backups/mysticaldigits.com/16383-2026-12-15-internal_redirect.html.gz",
+  "request_id": "b761db7e5b60",
+  "op_id": "20b33ead33bb00d6",
+  "kept_modified": true,
+  "at": "2026-12-15T03:30:53Z",
+  "live_status": 200,
+  "intervention_id": "fa6acc4a21118dcc5618df9a1b24bc66",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/aries-horoscope-tomorrow-love/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/calculate-your-personal-year-with-numerology/": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/calculate-your-personal-year-with-numerology/"
+  ],
+  "post_id": 6493,
+  "backup": "backups/mysticaldigits.com/6493-2026-12-15-internal_redirect.html.gz",
+  "request_id": "fb7b3c6fb247",
+  "op_id": "c1a6705c17bb4a14",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:04Z",
+  "live_status": 200,
+  "intervention_id": "ed5b272d4460e4eed4d9b8f540fa010d",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/numerology-for-name-change/": "https://mysticaldigits.com/numerology/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/numerology/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/numerology-for-name-change/"
+  ],
+  "post_id": 305,
+  "backup": "backups/mysticaldigits.com/305-2026-12-15-internal_redirect.html.gz",
+  "request_id": "1a1b984dd936",
+  "op_id": "62cab59f64b0c76b",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:15Z",
+  "live_status": 200,
+  "intervention_id": "eafcf2e4ef0f61b2315ed396c3715b23",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/astrology-and-aromatherapy/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/astrology-and-herbal-remedies/": "https://mysticaldigits.com/astrology/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/astrology/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/astrology-and-herbal-remedies/"
+  ],
+  "post_id": 5718,
+  "backup": "backups/mysticaldigits.com/5718-2026-12-15-internal_redirect.html.gz",
+  "request_id": "da8a2b68b6aa",
+  "op_id": "5f72f79355f9ca57",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:26Z",
+  "live_status": 200,
+  "intervention_id": "529deb3782f294cd8b6a1175141a049a",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/astrology-and-health-insights/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://mysticaldigits.com/the-zodiac-signs-and-their-health/": "https://mysticaldigits.com/astrology/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/astrology/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/the-zodiac-signs-and-their-health/"
+  ],
+  "post_id": 5989,
+  "backup": "backups/mysticaldigits.com/5989-2026-12-15-internal_redirect.html.gz",
+  "request_id": "054af32b0668",
+  "op_id": "f78772bf4d38f1bc",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:37Z",
+  "live_status": 200,
+  "intervention_id": "fc7fe5104df3a1f4a1b73fb85d6ace78",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/embrace-your-life-number-exploring-number-nine/",
+  "target": "https://mysticaldigits.com/numerology-stress-management/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"stress management\" → https://mysticaldigits.com/numerology-stress-management/; the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there",
+  "anchors_sig": "850fc432f6",
+  "anchor": "stress management",
+  "how": "exact",
+  "post_id": 294,
+  "backup": "backups/mysticaldigits.com/294-2026-12-15-internal_links.html.gz",
+  "request_id": "e7b1f734e238",
+  "op_id": "c72ea3e5cecb136e",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:48Z",
+  "live_status": 200,
+  "served_elsewhere": "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/",
+  "intervention_id": "a248b484fba5c870521d52a7344803b4",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+  "target": "https://mysticaldigits.com/numerology-shadow-work/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"shadow work\" → https://mysticaldigits.com/numerology-shadow-work/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "4283d95ee0",
+  "anchor": "shadow work",
+  "how": "exact",
+  "post_id": 2459,
+  "backup": "backups/mysticaldigits.com/2459-2026-12-15-internal_links.html.gz",
+  "request_id": "30d6c9e8e496",
+  "op_id": "697a8a3235c33085",
+  "kept_modified": true,
+  "at": "2026-12-15T03:31:59Z",
+  "live_status": 200,
+  "intervention_id": "0345196af729d4653755eaee692a0687",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+  "target": "https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-connect-us-with-our-higher-self/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: Crystal Numerology: How People Pair Crystals with Numbers\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-connect-us-with-our-higher-self/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "78dba6368b",
+  "anchor": "Crystal Numerology: How People Pair Crystals with Numbers",
+  "how": "related",
+  "post_id": 245,
+  "backup": "backups/mysticaldigits.com/245-2026-12-15-internal_links.html.gz",
+  "request_id": "3ef0e4e1408e",
+  "op_id": "7f5227b4196a8907",
+  "kept_modified": true,
+  "at": "2026-12-15T03:32:09Z",
+  "live_status": 200,
+  "intervention_id": "5e8fc62c937e5e5b36c0f7878c51d455",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/advanced-numerological-forecasting/",
+  "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Vedic Numerology\" → https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "705e0b8f1c",
+  "anchor": "Vedic Numerology",
+  "how": "pair",
+  "post_id": 8356,
+  "backup": "backups/mysticaldigits.com/8356-2026-12-15-internal_links.html.gz",
+  "request_id": "342cd9484ca5",
+  "op_id": "24acf0040e013fd8",
+  "kept_modified": true,
+  "at": "2026-12-15T03:32:19Z",
+  "live_status": 200,
+  "intervention_id": "9f43473b354d9479b7b2d191227bde6d",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+  "target": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"personal profile\" → https://mysticaldigits.com/soul-urge-personal-profiles/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "3a203bec97",
+  "anchor": "personal profile",
+  "how": "pair",
+  "post_id": 1184,
+  "backup": "backups/mysticaldigits.com/1184-2026-12-15-internal_links.html.gz",
+  "request_id": "9aa29de45785",
+  "op_id": "fd94080d795c8246",
+  "kept_modified": true,
+  "at": "2026-12-15T03:32:30Z",
+  "live_status": 200,
+  "intervention_id": "c0979e325e19221dc9113a21fd6500f6",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+  "target": "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"wedding date\" → https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "a79b434a93",
+  "anchor": "wedding date",
+  "how": "pair",
+  "post_id": 4608,
+  "backup": "backups/mysticaldigits.com/4608-2026-12-15-internal_links.html.gz",
+  "request_id": "7d7cb5f27ff3",
+  "op_id": "55c3ed3957feb72b",
+  "kept_modified": true,
+  "at": "2026-12-15T03:32:41Z",
+  "live_status": 200,
+  "intervention_id": "71e44b4f0b419cfcd5ece7a77ab4cce2",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "",
+  "target": "https://mysticaldigits.com/angel-number-666-meaning/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (574 posts searched, 2 read again); /numerology-personal-sovereignty/: no paragraph with an anchor phrase; /numerology-spiritual-healing/: no paragraph with an anchor phrase; Related line: 0 post(s) at relevance 0.30+; best relevance 0.28",
+  "anchors_sig": "3299ef6d85",
+  "related_verdict": {
+   "best": 0.28,
+   "near": {
+    "mysticaldigits.com/why-do-i-keep-seeing-1111": "cdc8811897",
+    "mysticaldigits.com/bible-meaning-of-888-angel-number": "598b0d45f2",
+    "mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean": "fc224d0bec",
+    "mysticaldigits.com/numerology-spiritual-ascension": "2836bf351c",
+    "mysticaldigits.com/angel-number-888-meaning-money-career-manifestation": "fd3dca7f3c",
+    "mysticaldigits.com/angel-number-1111-meaning": "6f4927c20f",
+    "mysticaldigits.com/angel-number-555-meaning-love-career-money": "027376226d",
+    "mysticaldigits.com/the-intriguing-secrets-behind-1212-numerology": "aea1c9efbf",
+    "mysticaldigits.com/angel-number-919-meaning": "b70a1dabdc",
+    "mysticaldigits.com/angel-number-1212-meaning": "42851536c4"
+   },
+   "posts": "f609b3b5d6"
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/the-numerology-of-your-dreams-what-do-your-dreams-mean/",
+  "target": "https://mysticaldigits.com/numerology-dream-interpretation/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"dream interpretation\" → https://mysticaldigits.com/numerology-dream-interpretation/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "ceb90ad6e0",
+  "anchor": "dream interpretation",
+  "how": "exact",
+  "post_id": 6550,
+  "backup": "backups/mysticaldigits.com/6550-2026-12-15-internal_links.html.gz",
+  "request_id": "40a47e87a7b3",
+  "op_id": "8fa2592f4049b551",
+  "kept_modified": true,
+  "at": "2026-12-15T03:32:51Z",
+  "live_status": 200,
+  "intervention_id": "44831076d37796b6c27abc4389eec20d",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/revealing-the-power-behind-birth-number-13-in-numerology/",
+  "target": "https://mysticaldigits.com/challenge-numbers-overcome/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"overcoming obstacles\" → https://mysticaldigits.com/challenge-numbers-overcome/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "1bfe7db0e7",
+  "anchor": "overcoming obstacles",
+  "how": "pair",
+  "post_id": 2362,
+  "backup": "backups/mysticaldigits.com/2362-2026-12-15-internal_links.html.gz",
+  "request_id": "43f60ba38e60",
+  "op_id": "cbc890347a73a00e",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:01Z",
+  "live_status": 200,
+  "intervention_id": "b2c0b6f56e41bbf5dec611e3d99368d3",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/numerology-predictions-how-to-use-numerology-to-forecast-your-future/",
+  "target": "https://mysticaldigits.com/life-path-number-compatibility/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Compatibility Chart\" → https://mysticaldigits.com/life-path-number-compatibility/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "c1273ddae1",
+  "anchor": "Compatibility Chart",
+  "how": "exact",
+  "post_id": 3129,
+  "backup": "backups/mysticaldigits.com/3129-2026-12-15-internal_links.html.gz",
+  "request_id": "5c21e24ee599",
+  "op_id": "80ccffd34dc4aa2c",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:12Z",
+  "live_status": 200,
+  "intervention_id": "985ec048492b5ca1dbc7cc1251252aff",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
+  "target": "https://mysticaldigits.com/astrological-birth-chart/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"astrological birth chart\" → https://mysticaldigits.com/astrological-birth-chart/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "b84639d516",
+  "anchor": "astrological birth chart",
+  "how": "exact",
+  "post_id": 5761,
+  "backup": "backups/mysticaldigits.com/5761-2026-12-15-internal_links.html.gz",
+  "request_id": "6d9a43dd0c73",
+  "op_id": "185d9e0cbb188576",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:22Z",
+  "live_status": 200,
+  "intervention_id": "c94a0ea996c9f830597d60b4b0ce5ee9",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/uncover-the-hidden-messages-in-todays-date/",
+  "target": "https://mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Historical events\" → https://mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "cca4199dbf",
+  "anchor": "Historical events",
+  "how": "exact",
+  "post_id": 2466,
+  "backup": "backups/mysticaldigits.com/2466-2026-12-15-internal_links.html.gz",
+  "request_id": "87afec207a51",
+  "op_id": "fd1a5ed09b94c642",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:33Z",
+  "live_status": 200,
+  "intervention_id": "88dd72d0198f65be0cb5677cd15d3602",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+  "target": "https://mysticaldigits.com/numerology-name-correction-for-success/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"name correction\" → https://mysticaldigits.com/numerology-name-correction-for-success/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "130284d3ec",
+  "anchor": "name correction",
+  "how": "exact",
+  "post_id": 8330,
+  "backup": "backups/mysticaldigits.com/8330-2026-12-15-internal_links.html.gz",
+  "request_id": "5239baa7fb75",
+  "op_id": "45b48d3e4c016b00",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:43Z",
+  "live_status": 200,
+  "intervention_id": "c0ae4c82ea3ddd1455a4780ea8625dd1",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
+  "target": "https://mysticaldigits.com/love-and-harmony-numerology-number-9-marriage/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"long-term partnership\" → https://mysticaldigits.com/love-and-harmony-numerology-number-9-marriage/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "4346c8a611",
+  "anchor": "long-term partnership",
+  "how": "pair",
+  "post_id": 240,
+  "backup": "backups/mysticaldigits.com/240-2026-12-15-internal_links.html.gz",
+  "request_id": "cbfb0f5e50ef",
+  "op_id": "03487022fca0566e",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:54Z",
+  "live_status": 200,
+  "intervention_id": "fe36cfdcb4545741d6bb6fac91bbe09c",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/mastering-the-basics-of-natal-astrology-a-comprehensive-guide/",
+  "target": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"star signs\" → https://mysticaldigits.com/star-signs-impact-numerology-true-impact/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "93bafd7f1a",
+  "anchor": "star signs",
+  "how": "exact",
+  "post_id": 5722,
+  "backup": "backups/mysticaldigits.com/5722-2026-12-15-internal_links.html.gz",
+  "request_id": "70eb2006199d",
+  "op_id": "4635cb53c1801341",
+  "kept_modified": true,
+  "at": "2026-12-15T03:34:05Z",
+  "live_status": 200,
+  "intervention_id": "b6fa2cb68844a84aa9894e6f7748c29c",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/life-path-number-4-compatibility/",
+  "target": "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"talking through\" → https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "d796094502",
+  "anchor": "talking through",
+  "how": "pair",
+  "post_id": 1467,
+  "backup": "backups/mysticaldigits.com/1467-2026-12-15-internal_links.html.gz",
+  "request_id": "3a4b7b33df26",
+  "op_id": "c6457accc5eb49f5",
+  "kept_modified": true,
+  "at": "2026-12-15T03:34:20Z",
+  "live_status": 200,
+  "intervention_id": "153208f2bcb261ca0c27530b077e204b",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
+  "target": "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: Pythagorean Numerology Chart & Calculator Guide: Name Numbers With Worked Example\" → https://mysticaldigits.com/pythagorean-numerology-calculator-guide/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "035f0db610",
+  "anchor": "Pythagorean Numerology Chart & Calculator Guide: Name Numbers With Worked Example",
+  "how": "related",
+  "post_id": 257,
+  "backup": "backups/mysticaldigits.com/257-2026-12-15-internal_links.html.gz",
+  "request_id": "36f577057519",
+  "op_id": "e8cbc3ee750de0ad",
+  "kept_modified": true,
+  "at": "2026-12-15T03:34:30Z",
+  "live_status": 200,
+  "intervention_id": "6d52d89b877227accb407cb5caecfc2e",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
+  "target": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: Karmic Debt Number Calculator: 13, 14, 16, 19 Meaning and How to Calculate\" → https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "1535158b2d",
+  "anchor": "Karmic Debt Number Calculator: 13, 14, 16, 19 Meaning and How to Calculate",
+  "how": "related",
+  "post_id": 9298,
+  "backup": "backups/mysticaldigits.com/9298-2026-12-15-internal_links.html.gz",
+  "request_id": "8533f5319c96",
+  "op_id": "109080a963f954ad",
+  "kept_modified": true,
+  "at": "2026-12-15T03:34:41Z",
+  "live_status": 200,
+  "intervention_id": "9f00aec2e28f1a0add7c15fb70f5cbca",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/the-intriguing-secrets-behind-1212-numerology/",
+  "target": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"Related: Personal Year Number Calculator: How to Find Yours\" → https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/ (no anchor phrase in any post); the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there",
+  "anchors_sig": "64f23b8a5f",
+  "anchor": "Personal Year Number Calculator: How to Find Yours",
+  "how": "related",
+  "post_id": 293,
+  "backup": "backups/mysticaldigits.com/293-2026-12-15-internal_links.html.gz",
+  "request_id": "bcc423182096",
+  "op_id": "eb71c8b1d9fa5f5e",
+  "kept_modified": true,
+  "at": "2026-12-15T03:34:52Z",
+  "live_status": 200,
+  "served_elsewhere": "https://mysticaldigits.com/angel-number-1212-meaning/",
+  "intervention_id": "6daa9e3920b929f3e8eeb8cba0cd26c4",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://mysticaldigits.com/discover-your-spiritual-number/",
+  "target": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Related: Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships\" → https://mysticaldigits.com/the-role-of-birthdays-in-relationships/ (no anchor phrase in any post); confirmed on a cache-bypassing fetch",
+  "anchors_sig": "1cabd3150c",
+  "anchor": "Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships",
+  "how": "related",
+  "post_id": 2442,
+  "backup": "backups/mysticaldigits.com/2442-2026-12-15-internal_links.html.gz",
+  "request_id": "958caa4e6f6c",
+  "op_id": "9acc7707ccb7ea58",
+  "kept_modified": true,
+  "at": "2026-12-15T03:35:03Z",
+  "live_status": 200,
+  "intervention_id": "a423730301c05ae84cfbb9bce1e66518",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
  }
 ]

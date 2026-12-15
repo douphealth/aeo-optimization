@@ -1826,5 +1826,27 @@
   "http_status": 200,
   "verified": true,
   "detail": "every change confirmed on the live page (read as a browser)"
+ },
+ {
+  "date": "2026-12-15",
+  "url": "https://plantastichaven.com/philodendron-light-requirements/",
+  "target": "https://plantastichaven.com/monstera-care-guide/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Monstera deliciosa\" → https://plantastichaven.com/monstera-care-guide/; live page answered a bot challenge (HTTP 403), not checked; confirmed in WordPress's rendered content of the post (authenticated REST)",
+  "anchors_sig": "5a8e9c2d85",
+  "anchor": "Monstera deliciosa",
+  "how": "exact",
+  "post_id": 3426,
+  "backup": "backups/plantastichaven.com/3426-2026-12-15-internal_links.html.gz",
+  "request_id": "be024c753411",
+  "op_id": "84fae6c5717f7841",
+  "kept_modified": true,
+  "at": "2026-12-15T03:33:24Z",
+  "live_status": 403,
+  "verified_by": "rest_rendered",
+  "intervention_id": "09d51efe274f7794d0c805d88fedcf1f",
+  "actor": "fixer",
+  "workflow_run": "49454827135"
  }
 ]

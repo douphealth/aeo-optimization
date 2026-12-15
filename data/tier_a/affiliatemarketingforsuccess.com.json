@@ -1,41 +1,33 @@
 {
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "picked": [],
  "skipped": [
   {
-   "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/",
+   "reason": "held: this engine saved this post on 2026-12-15 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/ai/chat-gpt-vs-gemini/",
-   "reason": "held: this engine saved this post on 2026-12-11 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/blogging/overcoming-blog-stagnation/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
    "reason": "held: this engine saved this post on 2026-12-13 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 5,
- "claims_remembered": 46,
+ "candidates": 3,
+ "claims_remembered": 47,
  "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 46
+  "tier_a_claims_remembered": 47
  },
  "timing": {
   "select": 0.1,
-  "reads": 22.2,
+  "reads": 13.3,
   "plan": 0.5,
   "writes": 0.0,
-  "posts_read": 3,
-  "seconds": 30.7
+  "posts_read": 1,
+  "seconds": 16.4
  }
 }

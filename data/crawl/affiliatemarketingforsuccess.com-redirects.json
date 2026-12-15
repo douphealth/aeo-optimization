@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -27,6 +27,14 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
    "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",

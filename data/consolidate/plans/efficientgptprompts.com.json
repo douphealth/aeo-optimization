@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "share": 0.288,
  "blockers": [],
  "clusters": [
@@ -17,11 +17,11 @@
     "published": "2024-06-09",
     "title": "Alien Encounter Horror Prompts",
     "windows": {
-     "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-15..2026-12-11",
+     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-16..2026-12-12",
      "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
+     "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
@@ -45,11 +45,11 @@
       "published": "2024-05-04",
       "title": "Alien Encounter YA Story Prompts",
       "windows": {
-       "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-15..2026-12-11",
+       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-16..2026-12-12",
        "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-       "ga4": "2026-09-09..2026-12-07 (546666742)",
+       "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
@@ -61,6 +61,69 @@
       "title": 1.0,
       "queries": null,
       "relaxed": true
+     },
+     "query_share": null,
+     "why": "owner edit: edited 2026-12-11 and no engine save explains it"
+    }
+   ]
+  },
+  {
+   "keeper": "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
+   "keeper_evidence": {
+    "google_clicks_16m": 0,
+    "google_impressions": 4,
+    "bing_clicks": 0,
+    "ga4_visits_90d": 0,
+    "ai_referrals": 0,
+    "indexed": false,
+    "internal_inlinks": 3,
+    "words": 448,
+    "published": "2024-07-31",
+    "title": "Legends Reimagined: Mythology Prompts",
+    "windows": {
+     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-16..2026-12-12",
+     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+     "ga4": "2026-09-16..2026-12-14 (546666742)",
+     "ai": "since 2026-10-03"
+    },
+    "inbound_links": 0,
+    "backlinks": "0 (Bing inbound links, 2026-12-09)"
+   },
+   "keeper_ok": false,
+   "keeper_why": "owner edit: edited 2026-12-11 and no engine save explains it",
+   "weak": [
+    {
+     "url": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+     "merge": false,
+     "evidence": {
+      "google_clicks_16m": 0,
+      "google_impressions": 0,
+      "bing_clicks": 0,
+      "ga4_visits_90d": 0,
+      "ai_referrals": 0,
+      "indexed": false,
+      "internal_inlinks": 3,
+      "words": 729,
+      "published": "2024-08-01",
+      "title": "YA Mythology and Legend Prompts",
+      "windows": {
+       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-16..2026-12-12",
+       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+       "ga4": "2026-09-16..2026-12-14 (546666742)",
+       "ai": "since 2026-10-03"
+      },
+      "inbound_links": 0,
+      "backlinks": "0 (Bing inbound links, 2026-12-09)"
+     },
+     "similarity": {
+      "cosine": 0.595,
+      "prose": 0.553,
+      "title": 0.6,
+      "queries": null
      },
      "query_share": null,
      "why": "owner edit: edited 2026-12-11 and no engine save explains it"
@@ -81,11 +144,11 @@
     "published": "2024-05-25",
     "title": "Exploring the implications of contact with an alien civilization",
     "windows": {
-     "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-15..2026-12-11",
+     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-16..2026-12-12",
      "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (546666742)",
+     "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
@@ -109,11 +172,11 @@
       "published": "2024-06-11",
       "title": "Alien Civilizations and First Contact",
       "windows": {
-       "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-15..2026-12-11",
+       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-16..2026-12-12",
        "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-       "ga4": "2026-09-09..2026-12-07 (546666742)",
+       "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
@@ -133,7 +196,7 @@
  ],
  "merges": [],
  "skipped": {
-  "owner edit: edited 2026-12-11 and no engine save explains it": 2
+  "owner edit: edited 2026-12-11 and no engine save explains it": 3
  },
  "engine_edits": {
   "not_read": [
@@ -145,11 +208,13 @@
   "in_corpus": 0,
   "paired": 0
  },
- "pairs": 2,
+ "pairs": 3,
  "edit_review": [
   "https://efficientgptprompts.com/alien-encounter-horror-prompts/",
+  "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
   "https://efficientgptprompts.com/exploring-the-implications-of-contact-with-an-alien-civilization/",
   "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
+  "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
   "https://efficientgptprompts.com/alien-civilizations-and-first-contact/"
  ]
 }

@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T03:15:47Z",
+ "fetched": "2026-12-15T03:26:26Z",
  "updates": [
   {
    "id": "heo3hA3QQ3rnMjqxFW5z",
@@ -113,6 +113,13 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-11",
+   "title": "Updated UGC Fresh Data Program eligibility criteria for forum and Q&A platforms",
+   "url": "https://developers.google.com/search/docs/appearance/ugc-fresh-data-program",
+   "source": "docs",
+   "first_seen": "2026-12-15"
+  },
   {
    "date": "2026-12-09",
    "title": "Updated guidance on allowing Googlebot to fetch explicit video files",
@@ -525,13 +532,6 @@
    "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers#gemini-notebook",
    "source": "crawling",
    "first_seen": "2026-07-16"
-  },
-  {
-   "date": "2026-07-14",
-   "title": "Updated the package tracking documentation",
-   "url": "https://developers.google.com/search/docs/appearance/package-tracking",
-   "source": "docs",
-   "first_seen": "2026-07-14"
   }
  ]
 }

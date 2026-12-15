@@ -1,71 +1,8 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "share": 0.002,
  "blockers": [],
  "clusters": [
-  {
-   "keeper": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
-   "keeper_evidence": {
-    "google_clicks_16m": 0,
-    "google_impressions": 622,
-    "bing_clicks": 61,
-    "ga4_visits_90d": 255,
-    "ai_referrals": 0,
-    "indexed": false,
-    "internal_inlinks": 159,
-    "words": 3531,
-    "published": "2024-03-06",
-    "title": "Best Budget Smartwatches for Fitness Tracking (2026 Guide)",
-    "windows": {
-     "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-15..2026-12-11",
-     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (250003756)",
-     "ai": "since 2026-10-03"
-    },
-    "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)"
-   },
-   "keeper_ok": true,
-   "keeper_why": "",
-   "weak": [
-    {
-     "url": "https://gearuptofit.com/review/the-best-fitness-tracking-watches/",
-     "merge": false,
-     "evidence": {
-      "google_clicks_16m": 0,
-      "google_impressions": 0,
-      "bing_clicks": 0,
-      "ga4_visits_90d": 42,
-      "ai_referrals": 0,
-      "indexed": false,
-      "internal_inlinks": 277,
-      "words": 2631,
-      "published": "",
-      "title": "Best Fitness Tracking Watches 2026: Expert Reviews & Guide",
-      "windows": {
-       "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-15..2026-12-11",
-       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-       "ga4": "2026-09-09..2026-12-07 (250003756)",
-       "ai": "since 2026-10-03"
-      },
-      "inbound_links": 0,
-      "backlinks": "0 (Bing inbound links, 2026-12-09)"
-     },
-     "similarity": {
-      "cosine": 0.881,
-      "prose": 0.895,
-      "title": 0.54,
-      "queries": null
-     },
-     "query_share": null,
-     "why": "affiliate links not known (crawl)"
-    }
-   ]
-  },
   {
    "keeper": "https://gearuptofit.com/nutrition/healthy-ground-turkey-recipes-for-weight-loss/",
    "keeper_evidence": {
@@ -80,11 +17,11 @@
     "published": "",
     "title": "7 Healthy Ground Turkey Recipes for Weight Loss (2026)",
     "windows": {
-     "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-15..2026-12-11",
+     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-16..2026-12-12",
      "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-     "ga4": "2026-09-09..2026-12-07 (250003756)",
+     "ga4": "2026-09-16..2026-12-14 (250003756)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
@@ -108,11 +45,11 @@
       "published": "",
       "title": "10 Healthy Ground Turkey Recipes for Weight Loss (2026)",
       "windows": {
-       "google": "2025-08-04..2026-12-11 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-15..2026-12-11",
+       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-16..2026-12-12",
        "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
-       "ga4": "2026-09-09..2026-12-07 (250003756)",
+       "ga4": "2026-09-16..2026-12-14 (250003756)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
@@ -133,7 +70,7 @@
  ],
  "merges": [],
  "skipped": {
-  "affiliate links not known (crawl)": 2
+  "affiliate links not known (crawl)": 1
  },
  "engine_edits": {
   "not_read": [
@@ -145,7 +82,7 @@
   "in_corpus": 24,
   "paired": 0
  },
- "pairs": 2,
+ "pairs": 1,
  "edit_review": [
   "https://gearuptofit.com/nutrition/healthy-ground-turkey-recipes-for-weight-loss/"
  ]

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -1970,6 +1970,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
+   "href": "https://gearuptofit.com/nutrition/ranking-the-best-paleo-protein-powders-of-2024/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/fitness/personalized-workout-plan/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3682,6 +3690,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+   "href": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods-of-2022/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/nutrition/stop-eating-refined-carbs/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3758,6 +3774,14 @@
    "href": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips",
    "status": 301,
    "location": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/nutrition-plan-how-to-choose-the-right-foods-for-you",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/nutrition-plan-how-to-choose-the-right-foods-for-you/",
    "final_status": 200,
    "final_canonical_self": null
   },

@@ -1,6 +1,6 @@
 {
  "domain": "plantastichaven.com",
- "day": "2026-12-14",
+ "day": "2026-12-15",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,20 +36,20 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 36 internal-link suggestions for the owner (autopilot.json of 2026-12-14)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 41 internal-link suggestions for the owner (autopilot.json of 2026-12-15)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 161,
-  "inspected_by_both_7d": 72,
+  "inspected_by_both_7d": 80,
   "posts_edited_by_both": 68,
   "posts_edited_by_both_3d": 41,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 161,
-    "inspected_by_both_7d": 72,
+    "inspected_by_both_7d": 80,
     "posts_edited_by_both": 68,
     "posts_edited_by_both_3d": 41,
     "direction": {
@@ -59,9 +59,9 @@
       "same_day": 0
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 0,
+      "we_duplicated_them": 9,
       "they_duplicated_us": 0,
-      "same_day": 72
+      "same_day": 71
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 40,
@@ -78,9 +78,9 @@
     "same_day": 0
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 0,
+    "we_duplicated_them": 9,
     "they_duplicated_us": 0,
-    "same_day": 72
+    "same_day": 71
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 40,
@@ -96,9 +96,9 @@
     "same_day": 0
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 0,
+    "we_duplicated_them": 9,
     "they_duplicated_us": 0,
-    "same_day": 71
+    "same_day": 70
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,

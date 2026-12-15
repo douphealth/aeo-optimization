@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "version": 1,
  "site": "efficientgptprompts.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-14",
-   "end": "2026-12-11",
+   "start": "2026-11-15",
+   "end": "2026-12-12",
    "age_days": 3,
-   "queries": 167,
+   "queries": 172,
    "pages": 69,
    "stale": false
   },
@@ -17,25 +17,25 @@
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 219,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-09",
-   "end": "2026-12-13",
+   "start": "2026-11-10",
+   "end": "2026-12-14",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 490,
-   "important": 24,
+   "important": 25,
    "checked_oldest": "2026-12-13",
-   "checked_newest": "2026-12-14",
-   "age_days": 1,
+   "checked_newest": "2026-12-15",
+   "age_days": 2,
    "v2_rows": 490,
    "full_text": false,
    "stale": false
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 13,
+   "age_days": 14,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-14"
+   "updated": "2026-12-15"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-09",
-   "end": "2026-12-13"
+   "start": "2026-11-10",
+   "end": "2026-12-14"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -112,12 +112,17 @@
     {
      "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
      "clicks": 2,
-     "impressions": 222
+     "impressions": 228
     },
     {
      "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
      "clicks": 2,
      "impressions": 119
+    },
+    {
+     "url": "https://promptgrade.efficientgptprompts.com/",
+     "clicks": 1,
+     "impressions": 128
     },
     {
      "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
@@ -132,17 +137,12 @@
     {
      "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
      "clicks": 2,
-     "impressions": 48
-    },
-    {
-     "url": "https://promptgrade.efficientgptprompts.com/",
-     "clicks": 0,
-     "impressions": 127
+     "impressions": 53
     },
     {
      "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
      "clicks": 2,
-     "impressions": 42
+     "impressions": 50
     },
     {
      "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
@@ -171,7 +171,7 @@
   "pages": [
    {
     "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-    "impressions": 222,
+    "impressions": 228,
     "clicks": 2,
     "queries": 15,
     "intents": {
@@ -218,13 +218,13 @@
    },
    {
     "url": "https://promptgrade.efficientgptprompts.com/",
-    "impressions": 127,
-    "clicks": 0,
+    "impressions": 128,
+    "clicks": 1,
     "queries": 5,
     "intents": {
      "core": {
       "queries": 5,
-      "impressions": 82
+      "impressions": 79
      }
     },
     "coverage": "unknown",
@@ -319,7 +319,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/",
-    "impressions": 62,
+    "impressions": 64,
     "clicks": 0,
     "queries": 8,
     "intents": {
@@ -355,7 +355,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
-    "impressions": 48,
+    "impressions": 53,
     "clicks": 2,
     "queries": 8,
     "intents": {
@@ -390,22 +390,22 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
-    "impressions": 45,
-    "clicks": 3,
-    "queries": 10,
+    "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+    "impressions": 50,
+    "clicks": 2,
+    "queries": 6,
     "intents": {
-     "core": {
-      "queries": 5,
-      "impressions": 7
-     },
      "examples": {
-      "queries": 3,
+      "queries": 2,
       "impressions": 4
      },
-     "for_audience": {
+     "core": {
+      "queries": 2,
+      "impressions": 3
+     },
+     "best": {
       "queries": 1,
-      "impressions": 2
+      "impressions": 1
      },
      "what": {
       "queries": 1,
@@ -414,96 +414,45 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 1,
+    "seen": 2,
     "not_seen": [
      {
-      "q": "titles for stories about coming of age freestyle",
-      "intent": "for_audience",
-      "impressions": 2,
-      "position": 5.0,
-      "seen": false
-     },
-     {
-      "q": "coming of age projects ideas",
+      "q": "mentor ideas for a fantisy quest to find a crystal",
       "intent": "examples",
       "impressions": 1,
       "position": 7.0,
       "seen": false
      },
      {
-      "q": "fictional narrative ideas for teenagers coming of age topics",
-      "intent": "examples",
-      "impressions": 1,
-      "position": 5.0,
-      "seen": false
-     },
-     {
-      "q": "what are some subtopics for coming of age",
+      "q": "what can you go on a quest for? plot ideas",
       "intent": "what",
       "impressions": 1,
-      "position": 8.0,
+      "position": 10.0,
       "seen": false
      }
     ],
-    "not_seen_total": 4,
-    "not_seen_impressions": 5,
+    "not_seen_total": 2,
+    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
-    "url": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
-    "impressions": 43,
+    "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+    "impressions": 46,
     "clicks": 0,
-    "queries": 7,
+    "queries": 2,
     "intents": {
      "core": {
-      "queries": 3,
-      "impressions": 16
-     },
-     "for_audience": {
-      "queries": 3,
-      "impressions": 5
-     },
-     "what": {
-      "queries": 1,
+      "queries": 2,
       "impressions": 2
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
     "seen": 0,
-    "not_seen": [
-     {
-      "q": "ai prompts for customer acquisition",
-      "intent": "for_audience",
-      "impressions": 3,
-      "position": 2.3,
-      "seen": false
-     },
-     {
-      "q": "what types of prompts are most likely to surface my brand in ai responses?",
-      "intent": "what",
-      "impressions": 2,
-      "position": 3.5,
-      "seen": false
-     },
-     {
-      "q": "ai prompts for conversion optimization",
-      "intent": "for_audience",
-      "impressions": 1,
-      "position": 99.0,
-      "seen": false
-     },
-     {
-      "q": "prompts for business long form",
-      "intent": "for_audience",
-      "impressions": 1,
-      "position": 20.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 4,
-    "not_seen_impressions": 7,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -612,7 +561,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -626,11 +575,11 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 24,
-  "listed": 17,
+  "checked": 25,
+  "listed": 18,
   "unknown_rows": 0,
-  "known": 24,
-  "listed_known": 17,
+  "known": 25,
+  "listed_known": 18,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -698,7 +647,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 48,
+    "impressions": 53,
     "missing": [
      "first_hand",
      "own_images",
@@ -713,7 +662,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 42,
+    "impressions": 50,
     "missing": [
      "first_hand",
      "own_images",
@@ -787,7 +736,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 1,
-    "impressions": 30,
+    "impressions": 32,
     "missing": [
      "first_hand",
      "own_images",
@@ -813,13 +762,13 @@
     "in_quality_exposed": false
    }
   ],
-  "pages_more": 5
+  "pages_more": 6
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 24,
+  "checked": 25,
   "lead": {
-   "yes": 20,
+   "yes": 21,
    "partly": 3,
    "no": 1,
    "unknown": 0
@@ -905,24 +854,24 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 24,
-  "ok": 24,
+  "checked": 25,
+  "ok": 25,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-14",
+  "crawled": "2026-12-15",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-16",
-   "end": "2026-12-13"
+   "start": "2026-11-17",
+   "end": "2026-12-14"
   },
   "prior": {
-   "start": "2026-10-19",
-   "end": "2026-11-15"
+   "start": "2026-10-20",
+   "end": "2026-11-16"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -948,10 +897,10 @@
    }
   ],
   "eligible": {
-   "checked": 24,
-   "eligible": 8,
-   "index_and_crawl": 10,
-   "answer_first": 19
+   "checked": 25,
+   "eligible": 9,
+   "index_and_crawl": 11,
+   "answer_first": 20
   },
   "bing_ai": {
    "status": "missing",
@@ -962,8 +911,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)",
-  "updated": "2026-12-14"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
+  "updated": "2026-12-15"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1044,14 +993,46 @@
    "page": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 48 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 53 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 48,
-   "est": "est. 48 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 53,
+   "est": "est. 53 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 3
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/fantasy-adventure-quests",
+   "kind": "original_evidence",
+   "action": "on /fantasy-adventure-quests/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 50 impressions, 2 clicks",
+   "metric": "impressions",
+   "value": 50,
+   "est": "est. 50 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/dialogue-driven-scenes",
+   "kind": "original_evidence",
+   "action": "on /dialogue-driven-scenes/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 46 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 46,
+   "est": "est. 46 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/coming-of-age-story-inspirations",
@@ -1067,23 +1048,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/fantasy-adventure-quests",
-   "kind": "original_evidence",
-   "action": "on /fantasy-adventure-quests/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 42 impressions, 2 clicks",
-   "metric": "impressions",
-   "value": 42,
-   "est": "est. 42 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
+   "rank": 6
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/star-crossed-lovers",
@@ -1092,14 +1057,14 @@
    "page": "https://efficientgptprompts.com/star-crossed-lovers/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 30 impressions, 1 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 32 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 30,
-   "est": "est. 30 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 32,
+   "est": "est. 32 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 6
+   "rank": 7
   },
   {
    "key": "geo:answer_extraction:efficientgptprompts.com/heros-journey-narrative-prompts",
@@ -1115,7 +1080,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 7
+   "rank": 8
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/heros-journey-narrative-prompts",
@@ -1131,7 +1096,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 8
+   "rank": 9
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/pirate-adventure-writing-prompts",
@@ -1147,25 +1112,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/current-events-journaling-prompts",
-   "kind": "original_evidence",
-   "action": "on /current-events-journaling-prompts/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/current-events-journaling-prompts/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 24 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 24,
-   "est": "est. 24 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 19,
- "actions_new": 19
+ "actions_total": 20,
+ "actions_new": 20
 }
