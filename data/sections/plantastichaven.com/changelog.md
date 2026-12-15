@@ -1,3 +1,8 @@
+- 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-air-conditioning/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-office-spaces/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/philodendron-birkin/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/rare-philodendron-varieties/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/split-leaf-philodendron-care/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/are-spider-plants-toxic-to-cats/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/bonnie-spider-plant/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/houseplants-for-bathrooms/: indexed

@@ -137,8 +137,8 @@
   "rate": 0.295,
   "by_execution": {
    "HUMAN_APPROVAL_REQUIRED": 133,
-   "AUTO_EXECUTE": 26,
-   "MONITOR": 33,
+   "AUTO_EXECUTE": 25,
+   "MONITOR": 34,
    "AUTO_PREPARE": 1
   },
   "closed_7d": {

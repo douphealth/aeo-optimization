@@ -1,3 +1,8 @@
+- 2026-12-15 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 GSC inspection of https://gearuptogrow.com/productivity/80-20-rule/: Discovered - currently not indexed
 - 2026-12-14 GSC inspection of https://gearuptogrow.com/personal-development/build-confidence/: Crawled - currently not indexed
 - 2026-12-13 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-15

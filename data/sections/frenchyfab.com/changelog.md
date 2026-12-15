@@ -1,3 +1,7 @@
+- 2026-12-15 published https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 GSC inspection of https://frenchyfab.com/french-bulldog-potty-training/: Discovered - currently not indexed
+- 2026-12-15 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars)
+- 2026-12-15 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars)
 - 2026-12-13 published https://frenchyfab.com/french-bulldog-potty-training/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 GSC inspection of https://frenchyfab.com/owning-a-french-bulldog-guide/: URL is unknown to Google
 - 2026-12-13 GSC inspection of https://frenchyfab.com/food-aggression-in-french-bulldogs/: Crawled - currently not indexed

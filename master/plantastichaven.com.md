@@ -109,6 +109,11 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 
 ## Changelog
 
+- 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-air-conditioning/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-office-spaces/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/philodendron-birkin/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/rare-philodendron-varieties/: indexed
+- 2026-12-15 GSC inspection of https://plantastichaven.com/split-leaf-philodendron-care/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/are-spider-plants-toxic-to-cats/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/bonnie-spider-plant/: indexed
 - 2026-12-14 GSC inspection of https://plantastichaven.com/houseplants-for-bathrooms/: indexed
@@ -184,12 +189,7 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 - 2026-12-08 published https://plantastichaven.com/houseplant-vs-fish-tank/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-08 published https://plantastichaven.com/hydrangeas-where-to-plant-them/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
 - 2026-12-08 published https://plantastichaven.com/how-to-start-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-08 published https://plantastichaven.com/how-cold-can-philodendron-tolerate/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-08 GSC inspection of https://plantastichaven.com/bonnie-spider-plant/: indexed
-- 2026-12-07 published https://plantastichaven.com/houseplant-styling-tips/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-07 published https://plantastichaven.com/how-often-to-water-pothos/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-07 published https://plantastichaven.com/pet-friendly-houseplants/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 166 older lines in data/sections/plantastichaven.com/_
+_… 171 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

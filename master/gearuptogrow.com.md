@@ -135,6 +135,11 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Changelog
 
+- 2026-12-15 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 GSC inspection of https://gearuptogrow.com/productivity/80-20-rule/: Discovered - currently not indexed
 - 2026-12-14 GSC inspection of https://gearuptogrow.com/personal-development/build-confidence/: Crawled - currently not indexed
 - 2026-12-13 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-15
@@ -210,12 +215,7 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 - 2026-11-28 published https://gearuptogrow.com/health/sleep-productivity/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/personal-development/mini-habits/; indexing: IndexNow report-only, GSC not inspected
 - 2026-11-28 published https://gearuptogrow.com/mental-wellness/gratitude-power/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/positive-affirmations/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/quick-workouts/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/free-time-blocking-template/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/time-management/; indexing: IndexNow report-only, GSC not inspected
-_… 24 older lines in data/sections/gearuptogrow.com/_
+_… 29 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

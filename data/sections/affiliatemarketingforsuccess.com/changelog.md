@@ -1,3 +1,17 @@
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-15 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; re-check of an open row; fixes: shorten the title (68 chars)
 - 2026-12-14 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-16
 - 2026-12-13 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (92 chars)

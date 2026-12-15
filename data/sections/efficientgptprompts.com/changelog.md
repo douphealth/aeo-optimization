@@ -1,3 +1,110 @@
+- 2026-12-15 published https://efficientgptprompts.com/environmental-conservation-efforts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/satirical-comedy-concepts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/travel-reflection-journal-prompts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/ya-sci-fi-writing-prompts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/the-corporate-espionage-game/; indexing: GSC inspection queued for 2026-12-13; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/lovecraftian-horror-prompts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/magical-realism-in-love-stories/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/the-wilderness-within/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/art-and-inspiration-journal-prompts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/silent-film-script-ideas/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/; indexing: GSC indexed; fixes: shorten the title (67 chars); fix og:image (404)
+- 2026-12-15 published https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/creative-nonfiction-blending-fact-and-imagination/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/the-impact-of-globalization-on-cultures/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/environmental-ya-story-themes/; indexing: GSC not inspected; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/love-beyond-time-time-travel-romance/; indexing: GSC inspection queued for 2026-12-13; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/undercover-in-a-criminal-syndicate/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/alien-civilizations-and-first-contact/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/alien-encounter-horror-prompts/; indexing: GSC not inspected; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/the-silk-road-trade-and-adventure/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/building-vocabulary-story-prompts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/; indexing: GSC inspection queued for 2026-12-13; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/dragons-and-mythical-beasts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/crafting-compelling-characters-creating-depth-and-relatability/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/cosmic-encounters-alien-prompts/; indexing: GSC not inspected; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/the-disappearance-on-the-orient-express/; indexing: GSC inspection queued for 2026-12-13; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/; indexing: GSC not inspected; fixes: fix og:image (403)
+- 2026-12-15 published https://efficientgptprompts.com/body-horror-writing-ideas/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/science-fiction-writing-prompts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/social-issue-exploration/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/nonfiction-crafting-informative-and-captivating-narratives/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/coming-of-age-ya-story-prompts/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/echoes-of-the-ancestors/; indexing: GSC not inspected
+- 2026-12-15 published https://efficientgptprompts.com/overcoming-fear-journal-prompts/; indexing: GSC inspection queued for 2026-12-13
+- 2026-12-15 published https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/; indexing: GSC not inspected; fixes: fix og:image (403)
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/fantasy-kingdom-story-ideas/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/fantasy-quests-for-young-adventurers/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/feudal-japan-samurai-and-shoguns/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/first-love-rediscovered/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/first-love-ya-writing-prompts/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/flash-fiction-horror-prompts/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/friends-to-lovers-transition/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/future-visualization-journal-prompts/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/futuristic-and-sci-fi-stories-for-kids/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/futuristic-tech-scenarios/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/futuristic-technology-and-innovations/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/futuristic-utopia-ya-ideas/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/galactic-empires-and-political-intrigue/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/gothic-horror-inspiration/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/gratitude-journal-prompts/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/haunted-house-horror-prompts/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/health-and-wellness-journal-prompts/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/heartstrings-emotional-drama-prompts/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/heroes-and-villains-in-fantasy/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/heros-journey-narrative-prompts/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/high-school-drama-ya-prompts/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/high-school-sweethearts-reunion/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-drama-inspirations/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-fiction-exploring-different-eras-and-historical-events/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-figure-biography-prompts/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-horror-writing-ideas/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-romance-in-different-eras/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/historical-stories-for-young-readers/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/holiday-romance-adventures/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/holiday-themed-horror-prompts/: URL is unknown to Google
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/horror-writing-prompts-for-beginners/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/humorous-prompts-that-encourage-wordplay-and-clever-storytelling/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/humorous-writing-finding-the-funny-in-everyday-life/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/imagining-the-consequences-of-a-major-scientific-discovery/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/inner-reflections-and-self-discovery/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/interstellar-exploration-prompts/: Discovered - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/into-the-abyss-horror-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/fantasy-romance-ya-writing-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/folklore-and-myth-horror-prompts/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/high-school-reflective-essay-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/high-stakes-plot-twists/: Excluded by ‘noindex’ tag
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/holiday-themed-story-prompts/: indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/introspection-and-inner-dialogue-prompts/: Crawled - currently not indexed
+- 2026-12-15 GSC inspection of https://efficientgptprompts.com/inventor-and-innovation-story-prompts/: Excluded by ‘noindex’ tag
+- 2026-12-15 rechecked https://efficientgptprompts.com/technology-and-society-essay-prompts/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-art-of-letting-go/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-cryptic-code-in-the-painting/; re-check of an open row; fixes: fix og:image (400)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-human-impact-on-oceans/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/; re-check of an open row; fixes: fix og:image (410)
+- 2026-12-15 rechecked https://efficientgptprompts.com/the-secret-society-conspiracy/; re-check of an open row; fixes: fix og:image (400)
+- 2026-12-15 rechecked https://efficientgptprompts.com/unconventional-love-stories/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/whispers-of-the-past/; re-check of an open row; fixes: fix og:image (400)
+- 2026-12-15 rechecked https://efficientgptprompts.com/ai-prompts-for-founder-bios-and-agency-case-studies/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-15 rechecked https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-15 rechecked https://efficientgptprompts.com/cultural-and-folk-tales-for-children/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/gothic-horror-inspiration/; re-check of an open row; fixes: fix og:image (403)
+- 2026-12-15 rechecked https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-15 rechecked https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-15 rechecked https://efficientgptprompts.com/mythical-creatures-and-legends/; re-check of an open row; fixes: fix og:image (ReadTimeout)
+- 2026-12-15 rechecked https://efficientgptprompts.com/supernatural-abilities-and-powers/; re-check of an open row; fixes: fix og:image (404)
 - 2026-12-14 published https://efficientgptprompts.com/colonial-america-settlement-and-resistance/; indexing: GSC not inspected; fixes: fix og:image (403)
 - 2026-12-14 published https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/; indexing: GSC inspection queued for 2026-12-15
 - 2026-12-14 published https://efficientgptprompts.com/realistic-fiction-ya-prompts/; indexing: GSC inspection queued for 2026-12-13
