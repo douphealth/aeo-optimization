@@ -2784,6 +2784,13 @@ def window_ended(history: list, day) -> int:
     return n
 
 
+def _write_budget_refusal(site: Site, url: str) -> str:
+    """aeo.limits.refusal for one request to `url` ("" when it may go): the site's rolling write budget, the owner's
+    rules. The save itself checks again inside its reservation (limits.reserve); this only spares the reads."""
+    from .. import limits
+    return limits.refusal(site.domain, [url])
+
+
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
                    until: float | None = None, now: datetime | None = None, wp=None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
@@ -3205,18 +3212,25 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                         for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
     budget_note = (f"time budget: this site's fix step has used {FIX_BUDGET - RECHECK_RESERVE:.0f} of its {FIX_BUDGET:.0f} s "
                    "(the rest is kept for the live check of today's saves); tried again next run")
-    late = 0
+    late = budget_held = 0
     t_plan = time.monotonic()
     for j in body:       # a crawler or audit job names only an address: the corpus knows its post (the served copy)
         if not j.get("post") and corpus is not None and (e := corpus.get(norm_url(j["url"]))):
             j["post"] = e["post"]
-    pre = [j["post"] for j in body if j.get("post") and not b.hold(j["url"], j["post"].get("id"))]
+    pre = [j["post"] for j in body if j.get("post") and not b.hold(j["url"], j["post"].get("id"))
+           and not (apply and _write_budget_refusal(site, j["url"]))]     # v24: a job past the write budget is not read
     b.prefetch(pre[:room] if room is not None else pre, link_workers(site), until=save_cutoff)
     for job in body + link_jobs:
         fix = job["fix"]
         if apply and time.monotonic() >= save_cutoff:     # no save could start: the job is not even read
             log.append(deferred(job, budget_note))
             late += 1
+            continue
+        # v24: the site's WordPress write budget (aeo.limits: 3 requests a rolling 24 h, 8 a week, owner rules) is spent:
+        # the job waits without reading its post or writing a backup (each held job cost two GETs and a backup file)
+        if apply and (why := _write_budget_refusal(site, job["url"])):
+            log.append(deferred(job, f"not saved: {why}"))
+            budget_held += 1
             continue
         try:
             if fix == "internal_links":
@@ -3472,6 +3486,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")
+    if budget_held:
+        out["write_budget_held"] = budget_held
+        ctx.log(f"[{site.domain}] WordPress write budget: {budget_held} jobs wait for the next run (nothing read or sent)")
     if info:
         out["info"] = info
     if no_save:
