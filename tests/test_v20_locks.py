@@ -68,7 +68,7 @@ class FakeWP:
 @pytest.fixture
 def store_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("AEO_LOCKS_URL", tmp_path.as_uri())
-    monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
     sl._locker[:] = [None, None]
     return tmp_path
 
@@ -176,19 +176,24 @@ def test_enforce_refuses_a_page_another_engine_holds(store_dir, monkeypatch):
     assert [r["phase"] for r in journal.entries("gearuptofit.com")][:2] == ["refused", "refused"]
 
 
-def test_observe_logs_but_never_blocks(store_dir, capsys):
+def test_observe_remains_a_diagnostic_but_blocks_actual_sends(store_dir, capsys, monkeypatch):
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
     ace_holds(store_dir)
     fake = FakeWP(store_dir)
     c = client(fake)
     c.get("posts", 5)
-    c.save("posts", 5, "new")
-    assert fake.raw == "new"
+    with sl.guard(URL, sl.CONTENT):
+        pass
     assert "enforce would not save" in capsys.readouterr().out
     assert sl.EVENTS and sl.EVENTS[-1]["kind"] == "observe"
+    with pytest.raises(wpmod.LockRefused, match="analysis only"):
+        c.save("posts", 5, "new")
+    assert fake.posts == [] and fake.raw == "old"
 
 
 def test_enforce_fails_closed_without_a_store_or_when_it_is_down(tmp_path, monkeypatch):
     monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
+    monkeypatch.delenv("AEO_LOCKS_URL")
     fake = FakeWP(None)
     c = client(fake)
     c.get("posts", 5)
@@ -217,12 +222,15 @@ def test_enforce_refuses_when_the_token_is_gone_right_before_the_save(store_dir,
     assert fake.posts == []
 
 
-def test_no_store_and_observe_changes_nothing(tmp_path):
+def test_no_store_and_observe_cannot_save(monkeypatch):
+    monkeypatch.delenv("AEO_LOCKS_URL")
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
     fake = FakeWP(None)
     c = client(fake)
     c.get("posts", 5)
-    c.save("posts", 5, "new")
-    assert fake.raw == "new" and not any(tmp_path.iterdir())
+    with pytest.raises(wpmod.LockRefused):
+        c.save("posts", 5, "new")
+    assert not fake.posts and fake.raw == "old"
 
 
 # ---------------- the copy check at the write boundary ----------------

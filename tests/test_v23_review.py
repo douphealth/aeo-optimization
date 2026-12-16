@@ -423,15 +423,15 @@ def test_wordpress_state_is_made_once_across_threads(monkeypatch):
 def test_write_reports_whether_the_request_was_sent(monkeypatch, tmp_path):
     from unittest.mock import MagicMock
     monkeypatch.setattr(store, "ROOT", tmp_path)
-    monkeypatch.setattr(sharedlocks, "mode", lambda: "off")
     wp = wpmod.WordPress(S.domain, session=MagicMock())
+    wp._seen_map()[("posts", 5)] = (sharedlocks.revision("old body"), U)
 
     def refuse():
         raise wpmod.WriteConflict("changed since")
     with pytest.raises(wpmod.WriteConflict):
         wp._write("save", "posts", 5, sharedlocks.CONTENT, lambda: "x", url=U, pre=refuse)
     assert wp.last_write_sent is False and wp.last_write_receipt is None
-    assert wp._write("save", "posts", 5, sharedlocks.CONTENT, lambda: "x", url=U) == "x"
+    assert wp._write("save", "posts", 5, sharedlocks.CONTENT, lambda: "x", url=U, pre=lambda: None) == "x"
     assert wp.last_write_sent is True and wp.last_write_receipt["request_id"]
 
 

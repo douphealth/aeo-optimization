@@ -405,12 +405,14 @@ def trends(domain: str, day: date) -> dict:
 
 
 def site(domain: str, rows: list[dict], day: date) -> dict:
+    from . import limits
     mine = [r for r in rows if r.get("site") == domain]
     return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
             "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
             "funnel_28d": funnel(mine, day - timedelta(days=27)),
             "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day),
-            "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27))}
+            "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27)),
+            "write_safety": limits.report(domain)}
 
 
 def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:

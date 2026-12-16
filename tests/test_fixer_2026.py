@@ -51,7 +51,15 @@ class Session:
 
     def get(self, url, params=None, timeout=None):
         self.gets.append(url)
-        return self.ping if url.endswith("/aeo/v1/ping") else Resp(404, {"code": "rest_no_route"})
+        if url.endswith("/aeo/v1/ping"):
+            return self.ping
+        tail = url.rsplit("/", 1)[-1]
+        if not tail.isdigit():
+            return Resp(404, {"code": "rest_no_route"})
+        origin = url.split("/wp-json/", 1)[0]
+        return Resp(200, {"id": int(tail), "status": "publish", "link": origin + "/sample-" + tail + "/",
+                          "modified": self.modified, "title": {"raw": "Sample"}, "content": {"raw": "<p>before</p>"},
+                          "meta": {}})
 
     def post(self, url, params=None, json=None, timeout=None):
         self.posts.append((url, json))
@@ -81,13 +89,13 @@ def test_helper_features_are_read_once_and_empty_without_the_helper():
 def test_save_sends_keep_modified_only_when_the_helper_offers_it():
     with_helper = Session(helper())
     wp = WordPress("example.com", session=with_helper)
-    assert wp.save("posts", 7, "<p>x</p>", keep_modified=True) == "<p>x</p>"
+    assert wp.save("posts", 7, "<p>x</p>", keep_modified=True, expect="<p>before</p>") == "<p>x</p>"
     assert with_helper.posts[-1][1] == {"content": "<p>x</p>", "aeo_keep_modified": True}
     assert wp.last_modified == "2026-07-01T10:00:00"
-    wp.save("posts", 7, "<p>y</p>")                       # a content change: the date moves
+    wp.save("posts", 8, "<p>y</p>", expect="<p>before</p>")  # a different post, and its date may move
     assert "aeo_keep_modified" not in with_helper.posts[-1][1]
     without = Session(Resp(404, {"code": "rest_no_route"}))
-    WordPress("example.com", session=without).save("posts", 7, "<p>x</p>", keep_modified=True)
+    WordPress("example.com", session=without).save("posts", 9, "<p>x</p>", keep_modified=True, expect="<p>before</p>")
     assert without.posts[-1][1] == {"content": "<p>x</p>"}
 
 

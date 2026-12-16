@@ -1,6 +1,8 @@
 """v21 (C30.C): enforce readiness from what observe mode saw (a report, never a switch), and one URL identity for
 coordination, ownership and the shared lock."""
 import os
+
+import pytest
 from datetime import date
 
 from aeo import config, journal, ownership, sharedlocks as sl, store, wp as wpmod
@@ -13,14 +15,14 @@ def _sent():
     return [r for r in journal.entries("gearuptofit.com") if r["phase"] == "sent"]
 
 
-def test_observe_journals_what_enforce_would_have_refused(store_dir):
+def test_a_peer_hold_is_not_a_lock_infrastructure_failure(store_dir):
     theirs = sl.Locker(sl.FileCAS(store_dir), engine="index-engine", sleep=lambda s: None)
     assert theirs.acquire(URL, list(sl.CONTENT)).ok
     c = wpmod.WordPress("gearuptofit.com", session=FakeWP(store_dir))
     c.get("posts", 5)
-    c.save("posts", 5, "new body")                                   # observe: saved anyway
-    notes = _sent()[-1]["lock_notes"]
-    assert notes[0]["kind"] == "observe" and notes[0]["why"].startswith("locked by index-engine")
+    with pytest.raises(wpmod.LockRefused, match="locked by index-engine"):
+        c.save("posts", 5, "new body")
+    assert not _sent()
     r = sl.readiness(journal.entries(), store_dir.as_uri(), "")
     assert r["conflicts"] == 1 and r["would_block"] == 0, "another engine's page is what enforce is for"
 
@@ -31,9 +33,11 @@ def test_a_store_that_cannot_be_reached_counts_against_readiness(store_dir, monk
     monkeypatch.setattr(sl.FileCAS, "read", down)
     c = wpmod.WordPress("gearuptofit.com", session=FakeWP(None))
     c.get("posts", 5)
-    c.save("posts", 5, "new body")
+    with pytest.raises(wpmod.LockRefused, match="lock store unreachable"):
+        c.save("posts", 5, "new body")
+    assert not _sent()
     r = sl.readiness(journal.entries(), store_dir.as_uri(), "")
-    assert r["would_block"] == 1 and not r["ready"] and "would have refused" in sl.readiness_line(r)
+    assert r["would_block"] == 1 and not r["ready"] and "1 refusals" in sl.readiness_line(r)
 
 
 def test_ready_needs_the_store_configured_enough_locked_writes_and_no_blocking_refusal():

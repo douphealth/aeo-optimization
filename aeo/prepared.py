@@ -428,8 +428,11 @@ def apply(ctx, cfg, pid, approved_at, decision="approve"):
         return result("waiting", "Site paused")
     if not auth_for(site.domain):
         return result("waiting", "WordPress login missing")
-    if sharedlocks.mode() != "enforce" or not sharedlocks.settings()[0]:
-        return result("waiting", "Shared write locks must be configured and enforcing")
+    if why := sharedlocks.authority_problem():
+        return result("waiting", why)
+    from . import limits
+    if why := limits.refusal(site.domain, [item.get("url")]):
+        return result("waiting", why)
     if kind == "one-h1":
         hold, why = updates.evaluation_hold(ctx.day, site.domain)
         if hold:
@@ -775,8 +778,8 @@ def revert(ctx, site, rec, approved_at=None):
         return result("blocked", f"Nothing to roll back ({rec['status']}): " + rec["detail"])
     if site.domain in control.settings()["paused"] or not auth_for(site.domain):
         return wait("Site paused or login missing")
-    if sharedlocks.mode() != "enforce" or not sharedlocks.settings()[0]:
-        return wait("Shared write locks must be enforcing")
+    if why := sharedlocks.authority_problem():
+        return wait(why)
     b = _backup(site, rec)
     if b is None:
         return result("blocked", "Backup missing or inconsistent")

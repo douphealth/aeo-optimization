@@ -3813,6 +3813,7 @@
         b28: (st.bing_clicks || {})["28"],
         ix28: (st.indexed || {})["28"],
         ai28: (st.ai_referrals || {})["28"],
+        safety: s.write_safety,
       };
     });
     const prepRows = (DATA.prepared_items || []).filter((p) => domains.includes(p.site));
@@ -3831,6 +3832,13 @@
       { key: "rate", label: "Fixes seen live", num: true, sort: (r) => (r.rate === null || r.rate === undefined ? -1 : r.rate),
         render: (r) => r.writes ? [badge(`${pctText(r.rate)}`, (r.rate || 0) >= 0.8 ? "good" : "warn"), h("div", { class: "cell-sub" }, `${num(r.live)} / ${num(r.writes)} writes`)] : h("span", { class: "muted-text" }, "no writes") },
       { key: "failed", label: "Failed / Rolled back", num: true, render: (r) => `${num(r.failed)} / ${num(r.rolled_back)}` },
+      { key: "safety", label: "7d write safety", render: (r) => {
+        if (r.safety?.coverage !== "available") return h("span", { class: "muted-text" },
+          r.safety?.coverage === "unavailable" ? "Journal unavailable" : "Unmeasured");
+        const holds = Object.entries(r.safety.holds_7d || {});
+        return [h("div", {}, num(r.safety.attempts_7d) + " sent / " + num(holds.reduce((n, [, v]) => n + v, 0)) + " held"),
+          ...(holds.length ? [h("div", { class: "cell-sub" }, holds.map(([why, n]) => why.replaceAll("_", " ") + ": " + num(n)).join(" · "))] : [])];
+      } },
       { key: "auto_rate", label: "28d Closures", num: true, sort: (r) => (r.auto_rate === null || r.auto_rate === undefined ? -1 : r.auto_rate),
         render: (r) => `${num(r.eng28)} eng · ${num(r.own28)} own (${pctText(r.auto_rate)})` },
       { key: "g28", label: "Google clicks (28d)", nosort: true, render: (r) => h("span", { class: "cell-sub" }, windowText(r.g28)) },

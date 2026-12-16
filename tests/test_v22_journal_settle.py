@@ -30,7 +30,7 @@ def test_a_lost_save_that_landed_is_settled_done_on_the_next_run_and_not_resent(
         real_post(*a, **k)
         raise requests.ConnectionError("reset")
     monkeypatch.setattr(fake, "post", landed_then_lost)
-    monkeypatch.setattr(c, "_raw_now", lambda kind, pid: None)     # this run's re-read fails
+    monkeypatch.setattr(c, "_raw_now", lambda kind, pid: None if fake.posts else real_raw(kind, pid))
     with pytest.raises(requests.ConnectionError):
         c.save("posts", 5, "new body")
     assert len(journal.unfinished("gearuptofit.com")) == 1
@@ -39,12 +39,13 @@ def test_a_lost_save_that_landed_is_settled_done_on_the_next_run_and_not_resent(
     _next_run(monkeypatch, 2)
     monkeypatch.setattr(fake, "post", real_post)
     c2 = _client(fake)
-    c2.save("posts", 5, "newer body")
+    with pytest.raises(wpmod.SafetyHold, match="last 24 hours"):
+        c2.save("posts", 5, "newer body")
     rows = journal.entries("gearuptofit.com")
     settled = [r for r in rows if r.get("settled")]
     assert [r["phase"] for r in settled] == ["done"] and settled[0]["settles_run"] == "run-1"
     assert journal.unfinished("gearuptofit.com") == []
-    assert len(fake.posts) == sent_before + 1, "the old change is never sent again; only the new write"
+    assert len(fake.posts) == sent_before, "settlement does not bypass the post cooldown"
 
 
 def test_a_lost_save_that_did_not_land_is_settled_failed(monkeypatch):
@@ -60,7 +61,9 @@ def test_a_lost_save_that_did_not_land_is_settled_failed(monkeypatch):
     fake2 = FakeWP(None)
     fake2.raw = fake.raw
     c2 = _client(fake2)
-    c2.save("posts", 5, "other body")
+    with pytest.raises(wpmod.SafetyHold, match="last 24 hours"):
+        c2.save("posts", 5, "other body")
+    assert not fake2.posts
     phases = [r["phase"] for r in journal.entries("gearuptofit.com") if r.get("settled")]
     assert phases == ["failed"]
 

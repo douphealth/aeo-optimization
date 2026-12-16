@@ -76,8 +76,11 @@ class DraftWP:
 
     def get(self, url, params=None, timeout=None):
         from test_v20_locks import Resp
-        return Resp(200, {"id": 5, "status": self.status, "slug": "keto-guide",
-                          "link": f"https://{D}/?p=5" if self.status == "draft" else f"https://{D}/keto-guide/",
+        pid = int(url.rsplit("/", 1)[-1]) if url.rsplit("/", 1)[-1].isdigit() else 5
+        slug = "keto-guide" if pid == 5 else f"post-{pid}"
+        return Resp(200, {"id": pid, "status": self.status, "slug": slug,
+                          "link": f"https://{D}/?p={pid}" if self.status == "draft" else f"https://{D}/{slug}/",
+                          "permalink_template": f"https://{D}/%postname%/",
                           "modified": "2026-12-01T00:00:00", "meta": self.meta})
 
     def post(self, url, params=None, json=None, timeout=None):
@@ -92,7 +95,7 @@ class DraftWP:
 
 def test_restoring_a_drafted_post_locks_the_posts_address_not_the_home_page(tmp_path, monkeypatch):
     monkeypatch.setenv("AEO_LOCKS_URL", tmp_path.as_uri())
-    monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
     sl._locker[:] = [None, None]
     fake = DraftWP(tmp_path)
     c = wpmod.WordPress(D, session=fake)
@@ -102,7 +105,7 @@ def test_restoring_a_drafted_post_locks_the_posts_address_not_the_home_page(tmp_
     assert sl.key_for(f"https://{D}/") not in held, f"the lock record is the home page's ({held})"
 
 
-def test_enforce_still_lets_the_engine_roll_back_its_own_write_when_the_store_drops(tmp_path, monkeypatch):
+def test_enforce_holds_rollback_when_the_store_drops(tmp_path, monkeypatch):
     """prune: noindex written under a lock, the live check fails, the lock store stops answering: the revert of the
     engine's own write is refused and the page stays noindexed (CLAUDE.md: revert on failure)."""
     from aeo.modules import prune
@@ -120,7 +123,8 @@ def test_enforce_still_lets_the_engine_roll_back_its_own_write_when_the_store_dr
         raise OSError("lock store unreachable")
     monkeypatch.setattr(sl.FileCAS, "read", down)
     got = prune._revert(c, "yoast", "posts", 5, prune.YOAST_KEY, "")
-    assert got == "restored", f"the engine's own rollback was refused: {got}"
+    assert got == "failed: LockRefused" and fake.meta[prune.YOAST_KEY] == "1"
+    assert any(e["kind"] == "restore_blocked" for e in sl.EVENTS)
 
 
 # ---------------- review fixes beyond the repro tests ----------------
@@ -209,7 +213,7 @@ def test_a_restore_never_overwrites_another_engines_lock_silently(tmp_path, monk
     assert any(r.get("phase") == "refused" and r.get("restore") for r in journal.entries(D))
 
 
-def test_an_owner_undo_goes_ahead_when_the_lock_store_is_down(tmp_path, monkeypatch):
+def test_an_owner_undo_requires_a_live_lock_store(tmp_path, monkeypatch):
     monkeypatch.setenv("AEO_LOCKS_URL", tmp_path.as_uri())
     monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
     sl._locker[:] = [None, None]
@@ -225,7 +229,9 @@ def test_an_owner_undo_goes_ahead_when_the_lock_store_is_down(tmp_path, monkeypa
     @sl.undo
     def owner_undo():
         return c.set_status("posts", 5, "draft", url=f"https://{D}/keto-guide/")
-    assert owner_undo() == "draft"
+    with pytest.raises(wpmod.LockRefused, match="restore not made"):
+        owner_undo()
+    assert fake.status == "publish"
     from aeo.modules import consolidate, fixer, prune, seo_meta, tier_a
     for fn in (fixer.unlink, tier_a.revert, prune.revert_page, consolidate.unmerge, seo_meta.revert):
         assert getattr(fn, "__wrapped__", None) is not None, f"{fn.__module__}.{fn.__name__} is not an undo"
@@ -274,10 +280,11 @@ def test_enforce_defers_past_the_runs_locked_write_cap_and_restores_are_never_ca
     c.set_status("posts", 5, "draft", url=f"https://{D}/keto-guide/")
     with pytest.raises(wpmod.LockDeferred):
         c.set_status("posts", 6, "draft", url=f"https://{D}/other/")
-    assert c.set_status("posts", 5, "publish", url=f"https://{D}/keto-guide/") == "publish", "the restore is not capped"
+    with sl.restoring():
+        assert c.set_status("posts", 5, "publish", url=f"https://{D}/keto-guide/") == "publish"
     monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
-    sl._count["writes"] = 1
-    assert c.set_status("posts", 7, "draft", url=f"https://{D}/third/") == "draft", "observe never blocks"
+    with pytest.raises(wpmod.LockRefused, match="analysis only"):
+        c.set_status("posts", 7, "draft", url=f"https://{D}/third/")
     monkeypatch.delenv("AEO_LOCKS_MAX_WRITES")
     monkeypatch.setenv("AEO_LOCKS_URL", "github://o/r@ace-locks")
     assert sl.max_writes() == sl.GITHUB_MAX_WRITES

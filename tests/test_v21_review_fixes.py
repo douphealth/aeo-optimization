@@ -55,13 +55,13 @@ def test_a_restore_goes_ahead_without_its_journal_line_and_a_new_write_never_doe
     c.save("posts", 5, "engine change")                  # the engine's own write in this run
     _broken_journal(tmp_path, monkeypatch)
     with pytest.raises(journal.JournalError):             # a second new edit of the post is no restore (C31.D)
-        c.save("posts", 5, "another engine change")
+        c.set_seo_meta("posts", 5, description="Another engine change")
     with sharedlocks.restoring():
         assert c.save("posts", 5, "old") == "old", "the restore of the engine's own change is sent"
     other = wpmod.WordPress(D, session=FakeWP(None))
     other.get("posts", 5)
     with pytest.raises(journal.JournalError):
-        other.save("posts", 5, "a new change")
+        other.set_seo_meta("posts", 5, description="A new engine change")
     third = wpmod.WordPress(D, session=FakeWP(None))
     third.get("posts", 5)
     with sharedlocks.restoring():                         # an owner undo, or the engine's own merge undo

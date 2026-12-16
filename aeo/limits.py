@@ -1,5 +1,6 @@
 """Owner restrictions can narrow existing WP permissions, never expand them."""
 import json
+import re
 from threading import Lock
 from urllib.parse import urlsplit
 
@@ -39,39 +40,175 @@ def apply(domain, note, sites):
     store.write_json(path(), rules)
 
 
-def refusal(domain, urls, need=1):
-    """Why the owner's limits do not allow `need` more requests today that change these pages of `domain`, or "". Counts
-    every "sent" journal line of the UTC day, ambiguous sends included and rollbacks left out; unreadable rules refuse.
-    An edit of several requests (a merge) asks for all of them before its first one, so it never stops half way."""
+# Hard ceilings; the existing owner rules can only narrow these.
+SITE_REQUESTS_24H = 3
+SITE_REQUESTS_7D = 8
+BATCH_REQUESTS = 2
+
+
+def _now():
     from datetime import datetime, timezone
+    return datetime.now(timezone.utc)
+
+
+def _sent_rows():
+    from datetime import datetime, timezone
+    observed = _now()
+    out = []
+    for row in journal.entries(days=7):
+        if row.get("phase") != "sent" or row.get("restore"):
+            continue
+        at = datetime.fromisoformat(row.get("at", ""))
+        if at.tzinfo is None or at > observed:
+            raise ValueError("unverifiable request timestamp")
+        out.append((at.astimezone(timezone.utc), row))
+    return observed, out
+
+
+def _decision(domain, urls, need=1, *, op="", op_id="", kind="", post_id=None):
+    """The same admission policy is used by compound plans and the last request gate."""
+    from datetime import timedelta
     from urllib.parse import unquote
-    if not path().exists():
-        return ""
+    if type(need) is not int or not 1 <= need <= BATCH_REQUESTS:
+        return "batch", f"Bulk or multi-request batch held (maximum {BATCH_REQUESTS}); review one target at a time"
     try:
         rules = read()
-        today = datetime.now(timezone.utc).date().isoformat()
-        rows = [r for r in journal.entries(days=1) if r.get("phase") == "sent"
-                and str(r.get("at", "")).startswith(today) and not r.get("restore")]
+        now, all_rows = _sent_rows()
         for scope in ("*", domain):
             rule = rules.get(scope)
             if not rule:
                 continue
             for p in [unquote(urlsplit(u or "").path) for u in urls] if rule["exclude"] else []:
                 if not p.strip("/") or any(p.casefold().startswith(x.casefold()) for x in rule["exclude"]):
-                    return "Excluded or unresolved URL"
-            if rule["limit"] is not None and sum(1 for r in rows if scope == "*" or r.get("domain") == domain) + need > rule["limit"]:
-                return "Daily WP request limit reached"
-    except Exception:
-        return "Cannot verify owner limits"
-    return ""
+                    return "owner_policy", "Excluded or unresolved URL"
+            if rule["limit"] is not None and sum(1 for at, r in all_rows if at.date() == now.date()
+                                                  and (scope == "*" or r.get("domain") == domain)) + need > rule["limit"]:
+                return "owner_policy", "Daily WP request limit reached"
+        recent = [(at, row) for at, row in all_rows
+                  if row.get("domain") == domain and at > now - timedelta(days=7)]
+        daily = [row for at, row in recent if at > now - timedelta(hours=24)]
+        if op_id and any(r.get("op_id") == op_id for _, r in recent):
+            return "duplicate", "This exact change was already attempted within seven days; review the live state"
+        if op == "save" and post_id and any(r.get("op") == "save" and r.get("kind") == kind
+                                          and str(r.get("post_id")) == str(post_id) for r in daily):
+            return "post_cooldown", "Another content change was attempted on this post in the last 24 hours"
+        if len(daily) + need > SITE_REQUESTS_24H:
+            return "site_24h", f"Site safety budget reached ({SITE_REQUESTS_24H} requests per rolling 24 hours)"
+        if len(recent) + need > SITE_REQUESTS_7D:
+            return "site_7d", f"Site safety budget reached ({SITE_REQUESTS_7D} requests per rolling seven days)"
+    except (OSError, ValueError, TypeError, AttributeError, journal.JournalError):
+        return "budget_unknown", "Cannot verify the WordPress write budget or journal; nothing sent"
+    return "", ""
 
 
-def reserve(op, domain, url, restoring, **fields):
-    """Check both day budgets inside the journal reservation. Workflow concurrency serializes runs. Only an explicit
-    rollback (sharedlocks.restoring) bypasses the limits, never a second new edit of a post."""
-    from .wp import WriteConflict
+def refusal(domain, urls, need=1):
+    """Why a plan cannot start. Checks the complete batch before the first change."""
+    return _decision(domain, urls, need)[1]
+
+
+QUOTA_SCHEMA = "aeo-write-quota/1"
+
+
+def quota_path(domain):
+    """Separate from ACE/Index Engine's <host>/<URL hash>.json lease keys."""
+    host = domain.lower().removeprefix("www.")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9.-]{0,253}", host):
+        raise ValueError("unrecognized quota domain")
+    return f"aeo-write-quota/{host}.json"
+
+
+def reserve_shared(store, domain, req):
+    """Conservative atomic quota on the same store as the page fence, even across independent journals.
+
+    No automatic initialization: a missing record can mean loss or cleanup. Only an authorized, measured
+    bootstrap can install an empty record. Each reserved slot is spent even if the request later fails.
+    """
+    from datetime import datetime, timedelta
+    from time import sleep
+    from .wp import SafetyHold
+    from . import sharedlocks
+    try:
+        key = quota_path(domain)
+        now = _now()
+        if not re.fullmatch(r"[0-9a-f]{12}", req):
+            raise ValueError("invalid reservation identity")
+        for attempt in range(sharedlocks.CAS_TRIES):
+            doc, version = store.read(key)
+            if (not isinstance(doc, dict) or doc.get("schema") != QUOTA_SCHEMA
+                    or not isinstance(doc.get("reservations"), list) or version is None):
+                raise ValueError("uninitialized or unreadable shared site quota")
+            active = []
+            seen = set()
+            for item in doc["reservations"]:
+                at = datetime.fromisoformat(item["at"])
+                rid = item["id"]
+                if at.tzinfo is None or at > now or not re.fullmatch(r"[0-9a-f]{12}", rid) or rid in seen:
+                    raise ValueError("invalid shared quota reservation")
+                seen.add(rid)
+                if at > now - timedelta(days=7):
+                    active.append((at, item))
+            if req in seen:
+                raise ValueError("reservation identity already used")
+            if sum(at > now - timedelta(hours=24) for at, _ in active) >= SITE_REQUESTS_24H:
+                raise SafetyHold("site_24h", f"Shared site budget reached ({SITE_REQUESTS_24H} requests per rolling 24 hours)")
+            if len(active) >= SITE_REQUESTS_7D:
+                raise SafetyHold("site_7d", f"Shared site budget reached ({SITE_REQUESTS_7D} requests per rolling seven days)")
+            reservations = [item for _, item in active] + [{"id": req, "at": now.isoformat()}]
+            if store.write(key, {"schema": QUOTA_SCHEMA, "reservations": reservations}, version):
+                return
+            sleep(0.02 * (attempt + 1))
+        raise ValueError("shared quota compare-and-swap not confirmed")
+    except SafetyHold:
+        raise
+    except Exception as exc:
+        # Store transport failures, malformed and absent records, and unknown CAS outcomes all hold.
+        raise SafetyHold("shared_budget_unknown", "Cannot confirm the AEO shared site quota; nothing sent") from exc
+
+
+def reserve(op, domain, url, restoring, assert_fence=None, shared_store=None, **fields):
+    """Serialize safety checks and the durable send marker inside a runner.
+
+    GitHub's shared job queue serializes AEO runs. The ACE fence protects individual pages across
+    engines. Neither is represented as a global budget for other engines or independent ledgers.
+    """
+    from .wp import SafetyHold
     with _reservation:
-        why = "" if restoring else refusal(domain, [url])
-        if why:
-            raise WriteConflict(why)
+        if not restoring:
+            code, why = _decision(domain, [url], op=op, op_id=fields.get("op_id", ""),
+                                  kind=fields.get("kind", ""), post_id=fields.get("post_id"))
+            if why:
+                raise SafetyHold(code, why)
+        if assert_fence is not None:
+            assert_fence()
+        if not restoring and shared_store is not None:
+            reserve_shared(shared_store, domain, fields.get("req"))
+            # Recheck ownership after the remote quota reservation, just before the local send marker.
+            assert_fence()
         journal.record(op, domain, "sent", required=True, url=url, **fields)
+
+
+def report(domain):
+    """Separate holds and request attempts; a missing or damaged ledger never asserts zero."""
+    from collections import Counter
+    from datetime import datetime, timedelta
+    try:
+        now = _now()
+        rows = journal.entries(domain, days=7)
+        if not rows:
+            return {"coverage": "unmeasured", "attempts_7d": None, "holds_7d": None}
+        window = []
+        for r in rows:
+            at = datetime.fromisoformat(r.get("at", ""))
+            if at.tzinfo is None or at > now:
+                raise ValueError("unverifiable request timestamp")
+            if at > now - timedelta(days=7):
+                window.append(r)
+        if not window:
+            return {"coverage": "unmeasured", "attempts_7d": None, "holds_7d": None}
+    except (OSError, ValueError, TypeError, AttributeError, journal.JournalError):
+        return {"coverage": "unavailable", "attempts_7d": None, "holds_7d": None}
+    holds = Counter(str(r["hold"]) for r in window if r.get("hold")
+                    and r.get("phase") in ("conflict", "deferred", "refused"))
+    return {"coverage": "available", "attempts_7d": sum(r.get("phase") == "sent" and not r.get("restore", False)
+                                                        for r in window),
+            "holds_7d": dict(sorted(holds.items()))}

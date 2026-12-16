@@ -19,7 +19,6 @@ D, DAY = "gearuptofit.com", date(2026, 12, 12)
 @pytest.fixture(autouse=True)
 def home(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "ROOT", tmp_path)
-    monkeypatch.delenv("AEO_LOCKS_URL", raising=False)
 
 
 def cap(n, scope="*", exclude=()):
@@ -64,7 +63,7 @@ def test_a_redirect_after_the_keeper_save_counts_and_names_its_refusal():
     c = client(fake)
     cap(1)
     c.save("posts", 5, "keeper")
-    assert consolidate.Redirects(c).add("/weak/", 5) == "WriteConflict: Daily WP request limit reached"
+    assert consolidate.Redirects(c).add("/weak/", 5).endswith("Daily WP request limit reached")
     assert len(fake.posts) == 1
 
 
@@ -160,13 +159,13 @@ def test_every_owner_undo_command_is_a_rollback():
 # ---------------- a merge is done whole or not started ----------------
 
 def test_a_merge_that_would_pass_the_limit_half_way_is_not_started(tmp_path, monkeypatch):
-    site = tc._wsite(tmp_path, monkeypatch)
+    site = tc._wsite(tmp_path, monkeypatch, permit_three_for_fixture=False)
     cap(2)
     tc._run()
     assert site.calls == [] and site.posts[2]["status"] == "publish"
     cap(3)
     tc._run()
-    assert [c[0] for c in site.calls] == ["save", "redirect+", "status"] and tc._rec()["result"] == "merged"
+    assert not site.calls and site.posts[2]["status"] == "publish", "owner limits cannot raise the hard batch cap"
 
 
 def test_a_merge_of_an_excluded_page_is_not_started(tmp_path, monkeypatch):
@@ -179,7 +178,10 @@ def test_a_merge_of_an_excluded_page_is_not_started(tmp_path, monkeypatch):
 # ---------------- the journal's outcome is WordPress's answer ----------------
 
 @pytest.mark.parametrize("code,phase", [(403, "failed"), (500, "failed"), (502, "unknown"), (504, "unknown")])
-def test_a_helper_write_that_was_refused_is_never_done(code, phase):
+def test_a_helper_write_that_was_refused_is_never_done(code, phase, monkeypatch):
+    from aeo import limits
+    # Four operation types in one synthetic case, without changing production ceilings.
+    monkeypatch.setattr(limits, "SITE_REQUESTS_24H", 4)
     fake = FakeWP(None)
     c = client(fake)
     fake.post = fake.delete = lambda *a, **k: Answer(code, {"code": "nope"})
