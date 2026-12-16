@@ -9,6 +9,7 @@ from test_fixer_v6 import FakeWP, _post, _summary
 
 NOW = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)
 N = 140
+WEEK = 7                       # corpus.RECONCILE_DAYS
 
 
 def _posts():
@@ -33,7 +34,7 @@ def test_no_day_reads_the_whole_corpus_and_every_post_is_read_again_within_a_wee
         assert len(ids) <= N // 3, f"day {d}: {len(ids)} of {N} posts read"
         for i in ids:
             last_read[i] = d
-        assert all(d - r < wpcorpus.RECONCILE_DAYS for r in last_read.values()), f"day {d}: a post unread for a week"
+        assert all(d - r < WEEK for r in last_read.values()), f"day {d}: a post unread for a week"
         # a second run the same day reads nothing again
         wp.calls.clear()
         assert wpcorpus.sync(wp, "example.com", _summary, now=NOW + timedelta(days=d, hours=6)).stats["read"] == 0
@@ -49,9 +50,9 @@ def test_a_content_change_without_a_date_move_is_caught_within_a_week(tmp_path, 
         c = wpcorpus.sync(wp, "example.com", _summary, now=NOW + timedelta(days=d))
         if c.posts["posts:42"]["paras"] == ["A sibling's box, date kept."]:
             caught = d
-            assert c.stats["drifted"] == 1
+            assert c.stats.get("drifted") == 1
             break
-    assert caught is not None and caught <= wpcorpus.RECONCILE_DAYS
+    assert caught is not None and caught <= WEEK
 
 
 def test_a_cache_without_read_days_is_spread_and_old_formats_and_idle_caches_still_read_in_full(tmp_path, monkeypatch):
