@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -13,7 +13,8 @@
   },
   {
    "url": "https://efficientgptprompts.com/sales-email-prompt/",
-   "reason": "held: this engine saved this post on 2026-12-12 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+   "kind": "seo_title",
+   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
   },
   {
    "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
@@ -109,7 +110,7 @@
    "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
  "candidates": 21,
  "stats": {
   "seo_description_not_seen_by_google": 13,
@@ -121,8 +122,8 @@
   "pages": 21,
   "suffix": " | EfficientGPTPrompts",
   "site_clicks": 1,
-  "site_expected": 11.5,
-  "ratio": 0.667,
+  "site_expected": 12.3,
+  "ratio": 0.65,
   "ctr_suppressed": true
  },
  "counts": {

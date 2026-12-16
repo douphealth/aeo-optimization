@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-02",
-    "modified": 15,
-    "share": 0.034,
-    "engine": 0
-   },
    {
     "date": "2026-12-03",
     "modified": 12,
@@ -85,6 +79,12 @@
     "modified": 4,
     "share": 0.009,
     "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 6,
+    "share": 0.014,
+    "engine": 0
    }
   ],
   "max_share": 0.451,
@@ -95,7 +95,7 @@
    "owner_modified": 197,
    "engine": 1,
    "posts": 439,
-   "visible": 190,
+   "visible": 187,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
@@ -1271,6 +1271,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
+   "title": "Best Smartwatches for Runners 2026: Garmin, Apple, COROS and Suunto | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/brooks-ghost-18/",
    "title": "Brooks Ghost 18 Review 2026: Best Neutral Daily Trainer? | GearUpToFit",
    "intent": "review",
@@ -1596,6 +1607,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "title": "Best Daily Running Shoes 2026: Top Daily Trainers Ranked | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
    "title": "Top 5 Sports Watches for Interval Training in 2025 | GearUpToFit",
    "intent": "best",
@@ -1842,18 +1864,6 @@
     "methodology",
     "own_photos",
     "citations"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
-   "title": "Best Keto Protein Powder 2026: Low-Carb Whey and Collagen Compared | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -2108,6 +2118,17 @@
     "methodology"
    ],
    "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
+   "title": "Best Keto Protein Powder: 3 Low-Carb Options | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 3,
    "clicks_28d": 0
   },
   {
@@ -2488,15 +2509,15 @@
   }
  ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
   "audited": 468,
-  "wordpress_day": "2026-12-09",
+  "wordpress_day": "2026-12-16",
   "wordpress_posts": 1350,
   "wordpress_complete": true,
-  "stale_year_pages": 192,
-  "claim_pages": 66,
-  "refreshable_pages": 168,
+  "stale_year_pages": 187,
+  "claim_pages": 64,
+  "refreshable_pages": 163,
   "info_only_pages": 74,
   "pages": [
    {
@@ -2549,82 +2570,6 @@
      {
       "kind": "result",
       "text": "My deadlift increased by 50 lbs in 12 weeks using this method.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://gearuptofit.com/fitness/different-types-of-fitness/",
-    "title": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "4 Types of Fitness: 2025 Science-Backed Blueprint Guide",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "The Brutal Truth About Why Most Fitness Programs Fail in 2025",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "The 2025 Blueprint: Integrating All Four Types",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025 Technology: The Game Changer",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [
-     {
-      "kind": "money",
-      "text": "I wasted $2,347 on a fancy gym membership and still couldn't run a single mile without gasping for air.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "money",
-      "text": "Look, I spent 12 years and over $50,000 trying every fitness protocol imaginable.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://gearuptofit.com/fitness/how-long-does-it-take-for-hiit-results/",
-    "title": "How Long for HIIT Results? 8-Week Fat Loss Timeline",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "The 2025 HIIT Protocol That Actually Works",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025 HIIT Trends and Updates",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [
-     {
-      "kind": "result",
-      "text": "I had one guy quit at day 10 because he gained 2 pounds.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "result",
-      "text": "We cut him to 3 sessions weekly, added sleep, and he dropped 8 pounds in 3 weeks while getting stronger.",
       "source": "wordpress"
      }
     ],
@@ -4378,33 +4323,6 @@
     "refreshable": true
    },
    {
-    "url": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
-    "title": "Benefits of Fasted Training: Science-Backed Fat Loss Guide",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How Long Should You Fast Before a Workout to See Real Benefits? Timing Strategies for 2025",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Do Fasted Workouts Decrease Weight, Free Fat Mass, or Both? A 2025 Meta-Analysis Breakdown",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Learn How to Start Learning Fasted Training Safely: A Step-by-Step Guide for 2025",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
     "url": "https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female/",
     "title": "Best Protein Powder for Women's Weight Loss: 2026 Guide",
     "source": "wordpress",
@@ -4425,33 +4343,6 @@
       "where": "h2",
       "year": 2025,
       "text": "What Are the Most Budget Friendly Protein Powders for Female Weight Loss 2025?",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-that-gain-weight/",
-    "title": "10 Best Weight Gain Supplements 2026: Expert Rankings",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How to Gain Weight With Supplements Safely: 2025 Expert Guidelines",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "TrueMass 1200 Garden of Life 2025",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How Long Does It Take for Weight Gainers to Work? 2025 Evidence-Based Timeline",
       "source": "wordpress"
      }
     ],
@@ -5541,21 +5432,6 @@
       "where": "h2",
       "year": 2025,
       "text": "What Is the Real Difference Between Outdoor Running Vs Treadmill in 2025?",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://gearuptofit.com/running/running-vs-walking-calories/",
-    "title": "Running vs Walking Calories: Which Burns More? (2026)",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "What Are 2025 ACSM MET Values for Running Vs Walking?",
       "source": "wordpress"
      }
     ],

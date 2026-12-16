@@ -93,6 +93,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-16'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 16
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Why do french bulldogs die so early
+    monitor: buyer
+    from: why do french bulldogs die so early
+    source: search 9 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: Should frenchies have grain free food list pdf
+    monitor: buyer
+    from: should frenchies have grain free food list pdf
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Average cost for french bulldog
+    monitor: buyer
+    from: average cost for french bulldog
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What is a good body wipe for frenchies
+    monitor: buyer
+    from: what is a good body wipe for frenchies
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Best nutrition supplements for frenchie dog
+    monitor: buyer
+    from: best nutrition supplements for frenchie dog
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: What to expect after a french bulldog c section
+    monitor: buyer
+    from: what to expect after a french bulldog c section
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-11-28'
   status: awaiting owner
   quota:

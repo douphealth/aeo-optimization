@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "urls": {
   "mysticaldigits.com/about-us": {
    "url": "https://mysticaldigits.com/about-us/",
@@ -1729,6 +1729,36 @@
   "mysticaldigits.com/what-are-my-astrology-houses": {
    "url": "https://mysticaldigits.com/what-are-my-astrology-houses/",
    "left": "2026-12-15",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/advanced-techniques-in-business-numerology": {
+   "url": "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+   "left": "2026-12-16",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/discover-your-unique-personality-with-personality-number-22": {
+   "url": "https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22/",
+   "left": "2026-12-16",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19": {
+   "url": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
+   "left": "2026-12-16",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/love-compatibility-life-path-one-and-seven": {
+   "url": "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
+   "left": "2026-12-16",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/marriage-compatibility-life-path-number-seven": {
+   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "left": "2026-12-16",
+   "stale_since": ""
+  },
+  "mysticaldigits.com/numerology-stress-management": {
+   "url": "https://mysticaldigits.com/numerology-stress-management/",
+   "left": "2026-12-16",
    "stale_since": ""
   }
  }

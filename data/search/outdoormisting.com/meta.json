@@ -2,50 +2,50 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:outdoormisting.com",
-  "start": "2026-11-15",
-  "end": "2026-12-12",
-  "prior_start": "2026-10-18",
-  "prior_end": "2026-11-14",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "prior_start": "2026-10-19",
+  "prior_end": "2026-11-15",
   "pages_prior": true
  },
  "bing": {
   "source": "api",
   "site_url": "https://outdoormisting.com/",
-  "pulled": "2026-12-15",
+  "pulled": "2026-12-16",
   "weeks": 4,
   "start": "2026-11-13",
   "end": "2026-12-10",
   "pages_all_start": "2026-02-27",
   "pages_all_end": "2026-12-10",
   "pages_all_weeks": 41,
-  "daily_end": "2026-12-12",
-  "crawl_end": "2026-12-14",
+  "daily_end": "2026-12-13",
+  "crawl_end": "2026-12-15",
   "crawl_ok": true,
   "site_clicks_in_window": 1,
   "page_clicks_in_window": 1,
   "page_queries_pulled": "2026-12-12",
   "page_queries_complete": true,
-  "links_day": "2026-12-09",
+  "links_day": "2026-12-16",
   "links_complete": true,
   "links_pages": 1,
   "links_total_pages": 0
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-15"
+  "pulled": "2026-12-16"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-15",
-  "crawl_end": "2026-12-14"
+  "pulled": "2026-12-16",
+  "crawl_end": "2026-12-15"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:outdoormisting.com",
-  "start": "2026-08-15",
-  "end": "2026-12-12",
-  "pulled": "2026-12-15",
-  "settled_through": "2026-12-10",
+  "start": "2026-08-16",
+  "end": "2026-12-13",
+  "pulled": "2026-12-16",
+  "settled_through": "2026-12-11",
   "days_fetched": 3,
   "rows": 600
  },

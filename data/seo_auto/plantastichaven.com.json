@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -16,19 +16,17 @@
    "reason": "held: this engine saved this post on 2026-12-13 (content_tier_a); one edit per post in 3 days unless the last one failed its live check"
   }
  ],
- "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
+ "update_hold": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
  "candidates": 2,
  "stats": {
-  "seo_title_held_by_history": 5,
-  "seo_description_held_by_history": 4,
   "seo_description_candidates": 1,
   "seo_title_candidates": 1,
   "about_site_or_utility": 6,
   "pages": 2,
   "suffix": "",
   "site_clicks": 5,
-  "site_expected": 181.6,
-  "ratio": 0.124,
+  "site_expected": 190.9,
+  "ratio": 0.119,
   "ctr_suppressed": false
  },
  "counts": {

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "share": 0.288,
  "blockers": [],
  "clusters": [
@@ -17,15 +17,15 @@
     "published": "2024-06-09",
     "title": "Alien Encounter Horror Prompts",
     "windows": {
-     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-16..2026-12-12",
-     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+     "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-17..2026-12-13",
+     "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
      "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)"
+    "backlinks": "0 (Bing inbound links, 2026-12-16)"
    },
    "keeper_ok": false,
    "keeper_why": "owner edit: edited 2026-12-11 and no engine save explains it",
@@ -45,18 +45,18 @@
       "published": "2024-05-04",
       "title": "Alien Encounter YA Story Prompts",
       "windows": {
-       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-16..2026-12-12",
-       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+       "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-17..2026-12-13",
+       "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
        "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
-      "backlinks": "0 (Bing inbound links, 2026-12-09)"
+      "backlinks": "0 (Bing inbound links, 2026-12-16)"
      },
      "similarity": {
-      "cosine": 0.514,
+      "cosine": 0.515,
       "prose": 0.458,
       "title": 1.0,
       "queries": null,
@@ -81,15 +81,15 @@
     "published": "2024-07-31",
     "title": "Legends Reimagined: Mythology Prompts",
     "windows": {
-     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-16..2026-12-12",
-     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+     "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-17..2026-12-13",
+     "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
      "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)"
+    "backlinks": "0 (Bing inbound links, 2026-12-16)"
    },
    "keeper_ok": false,
    "keeper_why": "owner edit: edited 2026-12-11 and no engine save explains it",
@@ -109,19 +109,19 @@
       "published": "2024-08-01",
       "title": "YA Mythology and Legend Prompts",
       "windows": {
-       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-16..2026-12-12",
-       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+       "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-17..2026-12-13",
+       "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
        "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
-      "backlinks": "0 (Bing inbound links, 2026-12-09)"
+      "backlinks": "0 (Bing inbound links, 2026-12-16)"
      },
      "similarity": {
-      "cosine": 0.595,
-      "prose": 0.553,
+      "cosine": 0.596,
+      "prose": 0.554,
       "title": 0.6,
       "queries": null
      },
@@ -144,15 +144,15 @@
     "published": "2024-05-25",
     "title": "Exploring the implications of contact with an alien civilization",
     "windows": {
-     "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-16..2026-12-12",
-     "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+     "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-17..2026-12-13",
+     "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
      "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-09)"
+    "backlinks": "0 (Bing inbound links, 2026-12-16)"
    },
    "keeper_ok": false,
    "keeper_why": "owner edit: edited 2026-12-11 and no engine save explains it",
@@ -172,19 +172,19 @@
       "published": "2024-06-11",
       "title": "Alien Civilizations and First Contact",
       "windows": {
-       "google": "2025-08-04..2026-12-12 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-16..2026-12-12",
-       "bing": "2025-08-22..2026-12-10 (68 weekly buckets)",
-       "backlinks": "Bing inbound links 2026-12-09 (partial: only the links Bing found)",
+       "google": "2025-08-04..2026-12-13 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-17..2026-12-13",
+       "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
        "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
-      "backlinks": "0 (Bing inbound links, 2026-12-09)"
+      "backlinks": "0 (Bing inbound links, 2026-12-16)"
      },
      "similarity": {
-      "cosine": 0.595,
-      "prose": 0.564,
+      "cosine": 0.596,
+      "prose": 0.566,
       "title": 0.58,
       "queries": null
      },

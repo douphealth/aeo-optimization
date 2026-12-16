@@ -1,10 +1,10 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 155 articles
+- AEO page score: 88/100 over 156 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 162 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -198,6 +198,18 @@ _Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 Surfaces: https://plantastichaven.com/, https://plantastichaven.com/about/, https://plantastichaven.com/contact/, https://www.facebook.com/people/Plantastichavencom/100095472306721/
 Organization sameAs: https://www.facebook.com/people/Plantastichavencom/100095472306721/
 
+## Comparison gaps
+
+_AI answer tracking is not used (owner decision): which competitors AI answers name is not measured. Your comparison, alternatives and review pages:_
+
+| page | impressions | clicks | last changed | competitors named |
+|---|---|---|---|---|
+| https://plantastichaven.com/airplane-plant-vs-spider-plant/ | 108.0 | 0.0 | 2026-12-07 | — |
+| https://plantastichaven.com/spider-plant-vs-dracaena/ | 36.0 | 0.0 | 2026-11-30 | — |
+| https://plantastichaven.com/maranta-vs-calathea/ | 34.0 | 0.0 | 2026-11-30 | — |
+| https://plantastichaven.com/houseplant-vs-fish-tank/ | 26.0 | 0.0 | 2026-12-07 | — |
+| https://plantastichaven.com/review-methodology/ | 0 | 0 | 2026-10-02 | — |
+
 ## Weekly results
 
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 53.0, 'weekday': 39.0, 'nonbrand': None, 'impressions': 17183.0}
@@ -212,6 +224,7 @@ Organization sameAs: https://www.facebook.com/people/Plantastichavencom/10009547
 
 ## Reddit log
 
+- 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -232,7 +245,7 @@ Organization sameAs: https://www.facebook.com/people/Plantastichavencom/10009547
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-15_
+_Week to 2026-12-16_
 
 ## Docs answerability
 

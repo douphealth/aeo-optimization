@@ -1848,5 +1848,53 @@
   "intervention_id": "09d51efe274f7794d0c805d88fedcf1f",
   "actor": "fixer",
   "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://plantastichaven.com/pink": "https://plantastichaven.com/pink-spider-plant/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://plantastichaven.com/pink-spider-plant/": 2
+  },
+  "changed": [
+   "https://plantastichaven.com/pink"
+  ],
+  "post_id": 3333,
+  "backup": "backups/plantastichaven.com/3333-2026-12-16-internal_redirect.html.gz",
+  "request_id": "39adc0a4c347",
+  "op_id": "1d635436c7d12c78",
+  "kept_modified": true,
+  "at": "2026-12-16T03:47:42Z",
+  "live_status": 200,
+  "intervention_id": "5502d719a9222616911c90af31f5ceb2",
+  "actor": "fixer",
+  "workflow_run": "49711827757"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://plantastichaven.com/philodendron-billietiae-care/",
+  "target": "https://plantastichaven.com/monstera-care-guide/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Monstera Deliciosa\" → https://plantastichaven.com/monstera-care-guide/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "5a8e9c2d85",
+  "anchor": "Monstera Deliciosa",
+  "how": "exact",
+  "post_id": 3326,
+  "backup": "backups/plantastichaven.com/3326-2026-12-16-internal_links.html.gz",
+  "request_id": "bb4d320ea8fe",
+  "op_id": "c8fd3957ce4c642f",
+  "kept_modified": true,
+  "at": "2026-12-16T03:47:47Z",
+  "live_status": 200,
+  "intervention_id": "1eab84dca320571322952a6912434c89",
+  "actor": "fixer",
+  "workflow_run": "49711827757"
  }
 ]

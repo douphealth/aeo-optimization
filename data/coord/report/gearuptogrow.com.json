@@ -1,10 +1,10 @@
 {
  "domain": "gearuptogrow.com",
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 293,
+   "claims": 295,
    "covers": [
     "edit",
     "indexnow",
@@ -36,7 +36,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-15)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 3 internal-link suggestions for the owner (autopilot.json of 2026-12-16)",
    "updated": ""
   }
  },
@@ -59,9 +59,9 @@
       "same_day": 9
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 1,
+      "we_duplicated_them": 2,
       "they_duplicated_us": 6,
-      "same_day": 62
+      "same_day": 61
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 2,
@@ -78,9 +78,9 @@
     "same_day": 9
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 1,
+    "we_duplicated_them": 2,
     "they_duplicated_us": 6,
-    "same_day": 62
+    "same_day": 61
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 2,
@@ -96,9 +96,9 @@
     "same_day": 1
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 1,
+    "we_duplicated_them": 2,
     "they_duplicated_us": 6,
-    "same_day": 32
+    "same_day": 31
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -108,8 +108,10 @@
   }
  },
  "inspect_today": {
-  "left": 1850,
-  "used": {},
+  "left": 1845,
+  "used": {
+   "douphealth/aeo-optimization": 5
+  },
   "unknown": [
    "douphealth/index-engine"
   ],

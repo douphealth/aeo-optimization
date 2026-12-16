@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "start": "2026-11-15",
-  "end": "2026-12-12",
-  "prior_start": "2026-10-18",
-  "prior_end": "2026-11-14",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "prior_start": "2026-10-19",
+  "prior_end": "2026-11-15",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "407291494"
   ],
   "streams": "primary",
-  "start": "2026-11-10",
-  "end": "2026-12-14",
+  "start": "2026-11-11",
+  "end": "2026-12-15",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,43 +26,43 @@
  "bing": {
   "source": "api",
   "site_url": "https://frenchyfab.com/",
-  "pulled": "2026-12-15",
+  "pulled": "2026-12-16",
   "weeks": 4,
   "start": "2026-11-13",
   "end": "2026-12-10",
-  "pages_all_start": "2025-08-22",
+  "pages_all_start": "2025-08-29",
   "pages_all_end": "2026-12-10",
-  "pages_all_weeks": 68,
-  "daily_end": "2026-12-12",
-  "crawl_end": "2026-12-14",
+  "pages_all_weeks": 67,
+  "daily_end": "2026-12-13",
+  "crawl_end": "2026-12-15",
   "crawl_ok": true,
   "site_clicks_in_window": 99,
   "page_clicks_in_window": 86,
   "page_queries_pulled": "2026-12-12",
   "page_queries_complete": true,
-  "links_day": "2026-12-09",
+  "links_day": "2026-12-16",
   "links_complete": true,
   "links_pages": 1,
   "links_total_pages": 0
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-15"
+  "pulled": "2026-12-16"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-15",
-  "crawl_end": "2026-12-14"
+  "pulled": "2026-12-16",
+  "crawl_end": "2026-12-15"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "start": "2026-08-15",
-  "end": "2026-12-12",
-  "pulled": "2026-12-15",
-  "settled_through": "2026-12-10",
+  "start": "2026-08-16",
+  "end": "2026-12-13",
+  "pulled": "2026-12-16",
+  "settled_through": "2026-12-11",
   "days_fetched": 3,
-  "rows": 698
+  "rows": 697
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "407291494",
-  "start": "2026-11-17",
-  "end": "2026-12-14",
-  "pulled": "2026-12-15",
+  "start": "2026-11-18",
+  "end": "2026-12-15",
+  "pulled": "2026-12-16",
   "outbound_clicks": 8,
   "affiliate_clicks": 6
  },
  "ga4_revenue": {
   "source": "api",
   "property": "407291494",
-  "start": "2026-11-15",
-  "end": "2026-12-12",
-  "pulled": "2026-12-15",
+  "start": "2026-11-16",
+  "end": "2026-12-13",
+  "pulled": "2026-12-16",
   "currency": "EUR",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "407291494": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-14"
+    "end": "2026-12-15"
    },
    "fetched": {
-    "start": "2026-12-11",
-    "end": "2026-12-14"
+    "start": "2026-12-12",
+    "end": "2026-12-15"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "407291494"
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
  },
  "history_16m": {
   "source": "api",
@@ -132,12 +132,13 @@
   "start": "2026-09-16",
   "end": "2026-12-14",
   "pulled": "2026-12-15",
-  "complete": true
+  "complete": true,
+  "not_asked": []
  },
  "index": {
   "source": "api",
   "property": "sc-domain:frenchyfab.com",
-  "inspected": "2026-12-13",
+  "inspected": "2026-12-16",
   "count": 161
  }
 }

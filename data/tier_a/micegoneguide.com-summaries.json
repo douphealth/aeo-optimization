@@ -38,5 +38,20 @@
   "date": "2026-12-14",
   "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
   "problem": "the page's H1 sits inside a layout block: no safe place for a summary"
+ },
+ "micegoneguide.com/how-to-remove-mice-droppings-safely": {
+  "date": "2026-12-16",
+  "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+  "problem": "the page's H1 sits inside a html block: no safe place for a summary"
+ },
+ "micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through": {
+  "date": "2026-12-16",
+  "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+  "problem": "the page already opens with an answer"
+ },
+ "micegoneguide.com/where-to-place-mouse-traps": {
+  "date": "2026-12-16",
+  "url": "https://micegoneguide.com/where-to-place-mouse-traps/",
+  "problem": "the page already opens with an answer"
  }
 }

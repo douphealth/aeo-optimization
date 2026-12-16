@@ -1,17 +1,87 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page's H1 sits inside a html block: no safe place for a summary"
+  },
+  {
+   "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/where-to-place-mouse-traps/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  }
+ ],
  "owner": [],
- "candidates": 0,
+ "sections": [
+  {
+   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Implementation: bait, placement and cleanup"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Product verification and shopping limits"
+    }
+   ]
+  },
+  {
+   "url": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://micegoneguide.com/mice-allergy-risks/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://micegoneguide.com/diy-mouse-traps/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "candidates": 3,
  "ymyl_pages": 0,
- "counts": {},
+ "counts": {
+  "sections_flagged": 5
+ },
  "timing": {
-  "select": 0.0,
-  "reads": 0.0,
-  "plan": 0.0,
+  "select": 0.2,
+  "reads": 1.6,
+  "plan": 0.1,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 1.4
+  "posts_read": 3,
+  "seconds": 3.5
  }
 }

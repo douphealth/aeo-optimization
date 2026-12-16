@@ -1420,5 +1420,32 @@
   "intervention_id": "09bc470093512f98c21eea4dfeb3cf48",
   "actor": "fixer",
   "workflow_run": "49454827135"
+ },
+ {
+  "date": "2026-12-16",
+  "url": "https://gearuptogrow.com/guides/",
+  "fix": "internal_redirect",
+  "result": "live",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; modified date moved although the helper was asked to keep it; confirmed on a cache-bypassing fetch",
+  "redirects": {
+   "https://gearuptogrow.com/mental-wellness/mental-clarity/": "https://gearuptogrow.com/productivity/mental-clarity-guide/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://gearuptogrow.com/productivity/mental-clarity-guide/": 1
+  },
+  "changed": [
+   "https://gearuptogrow.com/mental-wellness/mental-clarity/"
+  ],
+  "post_id": 5973,
+  "backup": "backups/gearuptogrow.com/5973-2026-12-16-internal_redirect.html.gz",
+  "request_id": "85fcf104cf8a",
+  "op_id": "efa73b1822584645",
+  "kept_modified": false,
+  "at": "2026-12-16T03:48:40Z",
+  "live_status": 200,
+  "intervention_id": "fc2b46832f6c196ef0b28366a89eb042",
+  "actor": "fixer",
+  "workflow_run": "49711827757"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -19,22 +19,36 @@
     "modified": 3,
     "share": 0.103,
     "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 11,
+    "share": 0.379,
+    "engine": 0
    }
   ],
-  "max_share": 0.138,
+  "max_share": 0.379,
   "alert": true,
   "posts": 29,
   "bulk": {
-   "date": "2026-12-11",
-   "owner_modified": 3,
+   "date": "2026-12-15",
+   "owner_modified": 11,
    "engine": 0,
    "posts": 29,
-   "visible": 3,
+   "visible": 11,
    "clicks_28d": 1,
    "urls": [
     "https://micegoneguide.com/best-bait-for-mouse-traps/",
+    "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+    "https://micegoneguide.com/mouse-droppings/",
     "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/"
+    "https://micegoneguide.com/diseases-from-mice/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
+    "https://micegoneguide.com/foods-that-attract-mice/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/"
    ]
   }
  },
@@ -61,6 +75,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+   "title": "Steel Wool vs Copper Mesh for Mice: Rust, Durability & Use",
+   "intent": "vs",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
    "title": "Best Mouse Traps for Homes: Snap, Enclosed & Electronic",
    "intent": "best",
@@ -69,17 +93,6 @@
     "methodology"
    ],
    "affiliate_links": 5,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
-   "title": "Steel Wool vs Copper Mesh for Mice: Rust, Durability & Use",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 4,
    "clicks_28d": 0
   },
   {
@@ -105,10 +118,10 @@
   }
  ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
   "audited": 46,
-  "wordpress_day": "2026-12-09",
+  "wordpress_day": "2026-12-16",
   "wordpress_posts": 30,
   "wordpress_complete": true,
   "stale_year_pages": 0,

@@ -64,5 +64,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-22"
+ },
+ "https://frenchyfab.com/french-bulldog-vaccination-guide/": {
+  "day": "2026-12-16",
+  "operation_id": "e9e0c204b45ffa111386c90d133cc972",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
+ },
+ "https://frenchyfab.com/french-bulldog-sleeping-habits/": {
+  "day": "2026-12-16",
+  "operation_id": "6620ee25fc1fcee750948cecea7d1da4",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
  }
 }

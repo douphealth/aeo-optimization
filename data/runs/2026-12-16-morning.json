@@ -1,0 +1,3561 @@
+{
+ "day": "2026-12-16",
+ "slot": "morning",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "pull": {
+   "gearuptofit.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "plantastichaven.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization",
+   "micegoneguide.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "gearuptogrow.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "affiliatemarketingforsuccess.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "frenchyfab.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "mysticaldigits.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization, url-inspection",
+   "outdoormisting.com": "gsc-api, bing-api, repo:douphealth/amazon-optimization",
+   "efficientgptprompts.com": "gsc-api, ga4-api, bing-api, repo:douphealth/amazon-optimization"
+  },
+  "coord": {
+   "gearuptofit.com": {
+    "claims": 1605,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 489,
+     "inspected_by_both_7d": 951,
+     "posts_edited_by_both": 100,
+     "posts_edited_by_both_3d": 17,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 150,
+       "they_duplicated_us": 283,
+       "same_day": 56
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 32,
+       "they_duplicated_us": 30,
+       "same_day": 889
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 6,
+       "they_duplicated_us": 6,
+       "same_day": 5
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 34,
+       "they_duplicated_us": 79,
+       "same_day": 5
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 32,
+       "they_duplicated_us": 29,
+       "same_day": 249
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 1,
+       "same_day": 1
+      }
+     }
+    },
+    "inspect_left_today": 1843,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/gearuptofit.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.1
+   },
+   "plantastichaven.com": {
+    "claims": 319,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 161,
+     "inspected_by_both_7d": 84,
+     "posts_edited_by_both": 68,
+     "posts_edited_by_both_3d": 41,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 161,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 14,
+       "they_duplicated_us": 0,
+       "same_day": 70
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 40,
+       "they_duplicated_us": 0,
+       "same_day": 1
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 14,
+       "they_duplicated_us": 0,
+       "same_day": 69
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1850,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/plantastichaven.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "claims": 88,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 46,
+     "inspected_by_both_7d": 24,
+     "posts_edited_by_both": 13,
+     "posts_edited_by_both_3d": 10,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 3,
+       "they_duplicated_us": 43,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 1,
+       "same_day": 21
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 8,
+       "they_duplicated_us": 1,
+       "same_day": 1
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 1,
+       "they_duplicated_us": 4,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 0,
+       "same_day": 21
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1849,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/micegoneguide.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "claims": 206,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 109,
+     "inspected_by_both_7d": 69,
+     "posts_edited_by_both": 11,
+     "posts_edited_by_both_3d": 3,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 19,
+       "they_duplicated_us": 81,
+       "same_day": 9
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 6,
+       "same_day": 61
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 1,
+       "same_day": 0
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 7,
+       "they_duplicated_us": 0,
+       "same_day": 1
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 6,
+       "same_day": 31
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1845,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/gearuptogrow.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "claims": 295,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 120,
+     "inspected_by_both_7d": 70,
+     "posts_edited_by_both": 19,
+     "posts_edited_by_both_3d": 11,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 1,
+       "they_duplicated_us": 119,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 1,
+       "same_day": 69
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 5,
+       "they_duplicated_us": 2,
+       "same_day": 4
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 1,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 1,
+       "same_day": 44
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1838,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/affiliatemarketingforsuccess.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "claims": 331,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 161,
+     "inspected_by_both_7d": 94,
+     "posts_edited_by_both": 43,
+     "posts_edited_by_both_3d": 26,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 8,
+       "they_duplicated_us": 151,
+       "same_day": 2
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 6,
+       "they_duplicated_us": 2,
+       "same_day": 86
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 19,
+       "they_duplicated_us": 2,
+       "same_day": 5
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 3,
+       "they_duplicated_us": 10,
+       "same_day": 1
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 6,
+       "they_duplicated_us": 2,
+       "same_day": 75
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1847,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/frenchyfab.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "claims": 1015,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 426,
+     "inspected_by_both_7d": 423,
+     "posts_edited_by_both": 130,
+     "posts_edited_by_both_3d": 18,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 60,
+       "they_duplicated_us": 353,
+       "same_day": 13
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 26,
+       "they_duplicated_us": 1,
+       "same_day": 396
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 14,
+       "they_duplicated_us": 0,
+       "same_day": 4
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 1,
+       "they_duplicated_us": 99,
+       "same_day": 1
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 26,
+       "they_duplicated_us": 1,
+       "same_day": 346
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1846,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/mysticaldigits.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "claims": 29,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 21,
+     "inspected_by_both_7d": 8,
+     "posts_edited_by_both": 0,
+     "posts_edited_by_both_3d": 0,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 21,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 8
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 8
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1850,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/outdoormisting.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "claims": 819,
+    "overlaps": {
+     "window_days": 30,
+     "submitted_by_both": 488,
+     "inspected_by_both_7d": 244,
+     "posts_edited_by_both": 3,
+     "posts_edited_by_both_3d": 2,
+     "direction": {
+      "submitted_by_both": {
+       "we_duplicated_them": 191,
+       "they_duplicated_us": 186,
+       "same_day": 111
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 40,
+       "they_duplicated_us": 0,
+       "same_day": 204
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 2,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     },
+     "after_gates": {
+      "since": "2026-12-11",
+      "submitted_by_both": {
+       "we_duplicated_them": 182,
+       "they_duplicated_us": 113,
+       "same_day": 94
+      },
+      "inspected_by_both_7d": {
+       "we_duplicated_them": 40,
+       "they_duplicated_us": 0,
+       "same_day": 204
+      },
+      "posts_edited_by_both_3d": {
+       "we_duplicated_them": 0,
+       "they_duplicated_us": 0,
+       "same_day": 0
+      }
+     }
+    },
+    "inspect_left_today": 1850,
+    "unknown": [
+     "index-engine"
+    ],
+    "would_read": {
+     "douphealth/index-engine": "douphealth/index-engine data/coord/efficientgptprompts.com.json (schema portfolio-coord/1)"
+    },
+    "leases": 0,
+    "seconds": 0.0
+   }
+  },
+  "doctor": {
+   "problems": 1,
+   "stale_sources": 0,
+   "api": {
+    "GSC_SERVICE_ACCOUNT_JSON": true,
+    "BING_API_KEY": true
+   },
+   "ai": "not used (owner decision)"
+  },
+  "updates": {
+   "phase": "preannounced",
+   "update": "December 2026 core update",
+   "updates": 11,
+   "docs_new": 0,
+   "fetch_errors": [],
+   "impact": {
+    "gearuptofit.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "plantastichaven.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "micegoneguide.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "gearuptogrow.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "affiliatemarketingforsuccess.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "frenchyfab.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "mysticaldigits.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "outdoormisting.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    },
+    "efficientgptprompts.com": {
+     "heo3hA3QQ3rnMjqxFW5z": "waiting: 4 of 7 post-update days in Search Console data (through 2026-12-13)",
+     "WLxcJyC6jMWMfryxsKMc": "done"
+    }
+   },
+   "loss": {
+    "gearuptofit.com": [
+     "2026-05-11 -98%",
+     "2025-09-08 -67%"
+    ],
+    "plantastichaven.com": [
+     "2026-06-29 -97% (June 2026 spam update)"
+    ],
+    "micegoneguide.com": [
+     "2025-09-22 -81%",
+     "2025-12-08 -73% (December 2025 core update)",
+     "2026-09-14 -58%"
+    ],
+    "gearuptogrow.com": [
+     "2026-04-27 -98%",
+     "2025-09-15 -55%"
+    ],
+    "affiliatemarketingforsuccess.com": [
+     "2025-10-13 -52%"
+    ],
+    "frenchyfab.com": [
+     "2026-05-18 -97% (May 2026 core update)"
+    ],
+    "mysticaldigits.com": [
+     "2026-04-27 -97%"
+    ],
+    "outdoormisting.com": [
+     "2025-09-15 -54%"
+    ],
+    "efficientgptprompts.com": [
+     "2025-12-15 -69% (December 2025 core update)",
+     "2026-09-07 -68%",
+     "2025-09-15 -52%"
+    ]
+   }
+  },
+  "crawl": {
+   "gearuptofit.com": {
+    "checked": 228,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 343,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 47,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 1086,
+     "checked": 50,
+     "redirects": 61,
+     "dead": 54
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 228,
+    "llms_share": 96,
+    "blocked_ai": [],
+    "sitemap_urls": 468,
+    "quality": {
+     "exposed": 205,
+     "max_share": 0.451,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 468,
+     "checked": 468,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 468,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 118.4
+   },
+   "plantastichaven.com": {
+    "checked": 162,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 292,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 50,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 39,
+     "checked": 39,
+     "redirects": 31,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 162,
+    "llms_share": 89,
+    "blocked_ai": [],
+    "sitemap_urls": 162,
+    "quality": {
+     "exposed": 21,
+     "max_share": 0.119,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 162,
+     "checked": 162,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 162,
+     "oldest_check": "2026-12-16",
+     "oldest_days": 0
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 95.3
+   },
+   "micegoneguide.com": {
+    "checked": 29,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 142,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 29,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 11,
+     "checked": 11,
+     "redirects": 0,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 29,
+    "llms_share": 72,
+    "blocked_ai": [],
+    "sitemap_urls": 46,
+    "quality": {
+     "exposed": 6,
+     "max_share": 0.379,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 46,
+     "checked": 46,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 46,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 22.1
+   },
+   "gearuptogrow.com": {
+    "checked": 27,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 134,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 27,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 38,
+     "checked": 38,
+     "redirects": 1,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 27,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 79,
+    "quality": {
+     "exposed": 2,
+     "max_share": 0.228,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 79,
+     "checked": 79,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 79,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 48.2
+   },
+   "affiliatemarketingforsuccess.com": {
+    "checked": 28,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 68,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 28,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 223,
+     "checked": 50,
+     "redirects": 17,
+     "dead": 5
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 28,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 93,
+    "quality": {
+     "exposed": 2,
+     "max_share": 0.156,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 93,
+     "checked": 93,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 93,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 81.4
+   },
+   "frenchyfab.com": {
+    "checked": 56,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 181,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 49,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 20,
+     "checked": 20,
+     "redirects": 0,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 56,
+    "llms_share": 98,
+    "blocked_ai": [
+     "Google-Extended",
+     "Applebot-Extended"
+    ],
+    "sitemap_urls": 150,
+    "quality": {
+     "exposed": 11,
+     "max_share": 0.123,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 150,
+     "checked": 150,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 150,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {
+     "Google-Extended": 150,
+     "Applebot-Extended": 150
+    },
+    "regressions_closed": 0,
+    "seconds": 33.6
+   },
+   "mysticaldigits.com": {
+    "checked": 35,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 150,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 35,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 172,
+     "checked": 50,
+     "redirects": 0,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 35,
+    "llms_share": 14,
+    "blocked_ai": [],
+    "sitemap_urls": 122,
+    "quality": {
+     "exposed": 1,
+     "max_share": 1.279,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 122,
+     "checked": 122,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 122,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 73.4
+   },
+   "outdoormisting.com": {
+    "checked": 10,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 60,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 10,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 24,
+     "checked": 24,
+     "redirects": 24,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 9,
+    "llms_share": 0,
+    "blocked_ai": [],
+    "sitemap_urls": 21,
+    "quality": {
+     "exposed": 0,
+     "max_share": 0.0,
+     "alert": false,
+     "signals_missing": [
+      "about",
+      "editorial_policy",
+      "contact"
+     ]
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 21,
+     "checked": 21,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 21,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 54.9
+   },
+   "efficientgptprompts.com": {
+    "checked": 104,
+    "unverifiable": 0,
+    "google_verified": 0,
+    "fetches": 234,
+    "ai_note": "",
+    "oldest_crawl": null,
+    "gptbot_fetches": 50,
+    "gptbot_all": false,
+    "walled": [],
+    "internal_links": {
+     "offsite_hrefs": 28,
+     "checked": 28,
+     "redirects": 1,
+     "dead": 0
+    },
+    "regressions": 0,
+    "fixes": 0,
+    "first_run": false,
+    "audited": 104,
+    "llms_share": 100,
+    "blocked_ai": [],
+    "sitemap_urls": 490,
+    "quality": {
+     "exposed": 1,
+     "max_share": 0.806,
+     "alert": true,
+     "signals_missing": []
+    },
+    "sitemap_coverage": {
+     "sitemap_urls": 490,
+     "checked": 490,
+     "never_checked": 0,
+     "checked_share": 1.0,
+     "checked_7d": 490,
+     "oldest_check": "2026-12-14",
+     "oldest_days": 2
+    },
+    "robots_blocked": {},
+    "regressions_closed": 0,
+    "seconds": 86.3
+   }
+  },
+  "answers": {
+   "not_used": "owner decision"
+  },
+  "alert": {
+   "gearuptofit.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 55 in 28 days vs 61 the 28 before · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 6 in 28 days vs 0 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 1 in 28 days vs 2 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 1 in 28 days vs 3 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 10 in 28 days vs 8 the 28 before · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 1 in 28 days vs 0 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 0 in 28 days vs 6 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals n/a",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "flags": 0,
+    "ai_referrals": "AI referrals 1 in 28 days vs 0 the 28 before (under 10: too few to compare) · AI landing pages not judged: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+    "ai_losses": null,
+    "ai_raised": 0,
+    "cached_excluded": 0,
+    "skipped": "not used (owner decision)",
+    "seconds": 0.0
+   }
+  },
+  "answer-intel": {
+   "not_used": "owner decision"
+  },
+  "revenue": {
+   "gearuptofit.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 4,
+    "affiliate_clicks": 58,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 3,
+    "affiliate_clicks": 1,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 3,
+    "affiliate_clicks": 0,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 5,
+    "affiliate_clicks": 0,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 4,
+    "affiliate_clicks": 0,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "EUR",
+    "gaps": 4,
+    "affiliate_clicks": 6,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 4,
+    "affiliate_clicks": 0,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "status": "no_ga4",
+    "ga4_status": "no_ga4",
+    "revenue_per_organic_visit": null,
+    "currency": null,
+    "gaps": 2,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "status": "not_tracked",
+    "ga4_status": "not_tracked",
+    "revenue_per_organic_visit": null,
+    "currency": "USD",
+    "gaps": 4,
+    "affiliate_clicks": 0,
+    "setup_row": "open",
+    "seconds": 0.0
+   },
+   "portfolio": {
+    "updated": "2026-12-16",
+    "attribution": "GA4 session default channel group, property reporting attribution model",
+    "groups": [],
+    "affiliate_clicks": {
+     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)",
+     "sites": [
+      {
+       "site": "gearuptofit.com",
+       "clicks": 58,
+       "outbound_clicks": 60,
+       "period": "2026-11-18..2026-12-15",
+       "property": "250003756",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "plantastichaven.com",
+       "clicks": 1,
+       "outbound_clicks": 1,
+       "period": "2026-11-18..2026-12-15",
+       "property": "378647208",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "micegoneguide.com",
+       "clicks": 0,
+       "outbound_clicks": 1,
+       "period": "2026-11-18..2026-12-15",
+       "property": "546636374",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "gearuptogrow.com",
+       "clicks": 0,
+       "outbound_clicks": 0,
+       "period": "2026-11-18..2026-12-15",
+       "property": "300847192",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "affiliatemarketingforsuccess.com",
+       "clicks": 0,
+       "outbound_clicks": 1,
+       "period": "2026-11-18..2026-12-15",
+       "property": "260509481",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "frenchyfab.com",
+       "clicks": 6,
+       "outbound_clicks": 8,
+       "period": "2026-11-18..2026-12-15",
+       "property": "407291494",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "mysticaldigits.com",
+       "clicks": 0,
+       "outbound_clicks": 0,
+       "period": "2026-11-18..2026-12-15",
+       "property": "387055444",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      },
+      {
+       "site": "efficientgptprompts.com",
+       "clicks": 0,
+       "outbound_clicks": 0,
+       "period": "2026-11-18..2026-12-15",
+       "property": "546666742",
+       "kind": "proxy",
+       "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
+      }
+     ]
+    },
+    "currencies": [],
+    "currency_mismatch": false,
+    "currency_unknown": [],
+    "status": {
+     "measured": [],
+     "not_tracked": [
+      "gearuptofit.com",
+      "plantastichaven.com",
+      "micegoneguide.com",
+      "gearuptogrow.com",
+      "affiliatemarketingforsuccess.com",
+      "frenchyfab.com",
+      "mysticaldigits.com",
+      "efficientgptprompts.com"
+     ],
+     "owner_set": [],
+     "no_ga4": [
+      "outdoormisting.com"
+     ],
+     "missing": []
+    },
+    "owner_set": [],
+    "note": "Measured GA4 revenue only, grouped by currency and period; different currencies or periods are never added together. Sites whose GA4 property reports no currency are listed one by one in currency_unknown, never summed."
+   }
+  },
+  "geo": {
+   "gearuptofit.com": {
+    "ai_sessions": 66,
+    "ai_pages": 29,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "measured",
+     "sessions": 55,
+     "prior_sessions": 61,
+     "eligible": {
+      "checked": 39,
+      "eligible": 0,
+      "index_and_crawl": 1,
+      "answer_first": 19
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 2,
+    "evidence_pages": 13,
+    "entity_conflicts": 0,
+    "actions": 44,
+    "actions_new": 44,
+    "seconds": 0.2
+   },
+   "plantastichaven.com": {
+    "ai_sessions": 6,
+    "ai_pages": 4,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 6,
+     "prior_sessions": 0,
+     "eligible": {
+      "checked": 28,
+      "eligible": 20,
+      "index_and_crawl": 28,
+      "answer_first": 20
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 4,
+    "evidence_pages": 3,
+    "entity_conflicts": 0,
+    "actions": 11,
+    "actions_new": 11,
+    "seconds": 0.1
+   },
+   "micegoneguide.com": {
+    "ai_sessions": 2,
+    "ai_pages": 2,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 1,
+     "prior_sessions": 2,
+     "eligible": {
+      "checked": 23,
+      "eligible": 9,
+      "index_and_crawl": 15,
+      "answer_first": 15
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 5,
+    "evidence_pages": 0,
+    "entity_conflicts": 0,
+    "actions": 6,
+    "actions_new": 6,
+    "seconds": 0.1
+   },
+   "gearuptogrow.com": {
+    "ai_sessions": 1,
+    "ai_pages": 1,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 1,
+     "prior_sessions": 3,
+     "eligible": {
+      "checked": 23,
+      "eligible": 17,
+      "index_and_crawl": 20,
+      "answer_first": 19
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 1,
+    "evidence_pages": 5,
+    "entity_conflicts": 0,
+    "actions": 8,
+    "actions_new": 8,
+    "seconds": 0.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "ai_sessions": 12,
+    "ai_pages": 6,
+    "fanout_pages": 6,
+    "ai_visibility": {
+     "status": "measured",
+     "sessions": 10,
+     "prior_sessions": 8,
+     "eligible": {
+      "checked": 17,
+      "eligible": 1,
+      "index_and_crawl": 1,
+      "answer_first": 13
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 1,
+    "evidence_pages": 4,
+    "entity_conflicts": 0,
+    "actions": 11,
+    "actions_new": 11,
+    "seconds": 0.1
+   },
+   "frenchyfab.com": {
+    "ai_sessions": 1,
+    "ai_pages": 1,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 1,
+     "prior_sessions": 0,
+     "eligible": {
+      "checked": 24,
+      "eligible": 2,
+      "index_and_crawl": 3,
+      "answer_first": 16
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 0,
+    "evidence_pages": 14,
+    "entity_conflicts": 0,
+    "actions": 19,
+    "actions_new": 19,
+    "seconds": 0.1
+   },
+   "mysticaldigits.com": {
+    "ai_sessions": 2,
+    "ai_pages": 2,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 0,
+     "prior_sessions": 6,
+     "eligible": {
+      "checked": 22,
+      "eligible": 12,
+      "index_and_crawl": 15,
+      "answer_first": 17
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 0,
+    "evidence_pages": 3,
+    "entity_conflicts": 0,
+    "actions": 4,
+    "actions_new": 4,
+    "seconds": 0.1
+   },
+   "outdoormisting.com": {
+    "ai_sessions": null,
+    "ai_pages": 0,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "missing",
+     "sessions": null,
+     "prior_sessions": null,
+     "eligible": {
+      "checked": 16,
+      "eligible": 4,
+      "index_and_crawl": 8,
+      "answer_first": 8
+     },
+     "losses": 0,
+     "losses_status": "missing"
+    },
+    "lead_not_direct": 1,
+    "evidence_pages": 11,
+    "entity_conflicts": 0,
+    "actions": 12,
+    "actions_new": 12,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "ai_sessions": 1,
+    "ai_pages": 1,
+    "fanout_pages": 8,
+    "ai_visibility": {
+     "status": "too_few",
+     "sessions": 1,
+     "prior_sessions": 0,
+     "eligible": {
+      "checked": 25,
+      "eligible": 8,
+      "index_and_crawl": 11,
+      "answer_first": 19
+     },
+     "losses": 0,
+     "losses_status": "held"
+    },
+    "lead_not_direct": 0,
+    "evidence_pages": 17,
+    "entity_conflicts": 0,
+    "actions": 19,
+    "actions_new": 19,
+    "seconds": 0.2
+   }
+  },
+  "execute": {
+   "gearuptofit.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 48,
+     "inspect_due": 37,
+     "changed": 0
+    },
+    "seconds": 1.1
+   },
+   "plantastichaven.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 20,
+     "inspect_due": 7,
+     "changed": 0
+    },
+    "seconds": 1.7
+   },
+   "affiliatemarketingforsuccess.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 73,
+     "inspect_due": 46,
+     "changed": 0
+    },
+    "seconds": 1.0
+   },
+   "frenchyfab.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 63,
+     "inspect_due": 54,
+     "changed": 0
+    },
+    "seconds": 0.3
+   },
+   "mysticaldigits.com": {
+    "handlers": {
+     "prepare.og_image": 1
+    },
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 89,
+     "inspect_due": 56,
+     "changed": 0
+    },
+    "seconds": 2.1
+   },
+   "outdoormisting.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "seconds": 0.3
+   },
+   "efficientgptprompts.com": {
+    "handlers": {},
+    "closed": 0,
+    "failed": 0,
+    "recovery": {
+     "checked": 2,
+     "unknown": 0
+    },
+    "recovery_tracking": {
+     "tracked": 34,
+     "inspect_due": 30,
+     "changed": 0
+    },
+    "seconds": 0.4
+   }
+  },
+  "bing-submit": {
+   "gearuptofit.com": {
+    "submitted": 8,
+    "waiting": 0,
+    "seconds": 3.0
+   },
+   "plantastichaven.com": {
+    "submitted": 48,
+    "waiting": 0,
+    "seconds": 3.7
+   },
+   "micegoneguide.com": {
+    "submitted": 13,
+    "waiting": 0,
+    "seconds": 3.6
+   },
+   "gearuptogrow.com": {
+    "submitted": 15,
+    "waiting": 0,
+    "seconds": 3.6
+   },
+   "affiliatemarketingforsuccess.com": {
+    "submitted": 11,
+    "waiting": 0,
+    "seconds": 3.6
+   },
+   "frenchyfab.com": {
+    "submitted": 11,
+    "waiting": 0,
+    "seconds": 2.3
+   },
+   "mysticaldigits.com": {
+    "submitted": 10,
+    "waiting": 0,
+    "seconds": 3.6
+   },
+   "outdoormisting.com": {
+    "submitted": 0,
+    "reason": "nothing new or changed",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "submitted": 6,
+    "waiting": 0,
+    "seconds": 3.1
+   }
+  },
+  "fix": {
+   "gearuptofit.com": {
+    "planned": 46,
+    "applied": 0,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 1401,
+     "seconds": 192.7
+    },
+    "links_checked": {
+     "addresses": 684,
+     "resolved": 400,
+     "known": 140,
+     "left": 144,
+     "redirects": 189,
+     "finals_fetched": 112,
+     "finals_remembered": 26,
+     "fixable_redirects": 17,
+     "dead": 306,
+     "not_fixed": {
+      "https://gearuptofit.com/basal-metabolic-rate-calculation-tool/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/best-foam-rollers-for-muscle-recovery/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/blog/staying-active-4-health-tips-for-cycling-enthusiasts/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/blog/the-top-5-benefits-of-endurance-training/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/category/nutrition/": "no longer redirects",
+      "https://gearuptofit.com/category/running/": "no longer redirects",
+      "https://gearuptofit.com/category/weight-loss/": "no longer redirects",
+      "https://gearuptofit.com/fitness-and-health-calculators/finding-your-ideal-body-weight-science-and-myths": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/10-min-intense-full-upper-body-workout/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/10-tricks-to-speed-up-metabolism-to-the-fullest/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/balancing-cardio-and-strength-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/benefits-of-adding-an-upright-bike-to-your-workout": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/best-recovery-methods-for-powerlifting": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/best-recovery-methods-for-powerlifting/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/cold-thermogenesis-benefits": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/cross-training-for-runners/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/fun-ways-you-can-be-more-active-this-year": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/functional-fitness-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/high-intensity-interval-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/hiit-for-fat-burning-workout-success": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/hiit-workouts/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/hiking-nutrition-and-hydration-tips": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/holistic-wellness-optimization": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/hormetic-stress-workout": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/how-long-hiit-workout-to-lose-weight": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/how-much-hiit-cardio-for-fat-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/how-to-burn-fat-fast-with-high-intensity-resistance-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/how-to-get-fit-with-water-sports": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/injury-prevention-tips-for-weightlifting": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/intermittent-fasting-and-hiit-synergy": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/key-differences-between-indoor-and-outdoor-cycling": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/nutrigenomics-personalized-fitness": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/optimize-fitness-tracker-use": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/sports-nutrition-for-teen-athletes/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/take-full-responsibility-f-your-mental-and-physical-condition": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/the-benefits-of-adding-barbell-squats-to-your-set": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/the-best-ways-to-get-the-most-out-of-leg-day": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/the-quick-bodyweight-workout-routine": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/video-workout/secrets-to-eternal-youth/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/video-workout/the-ultimate-30-minute-bodyweight-blast-workout": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/walking-vs-running-easy-to-fit-into-your-busy-schedule": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/why-resistance-bands-are-an-effective-tool-for-working-out": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/fitness/winter-outdoor-fitness-tips": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/how-to-boost-your-metabolism-after-40/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/metabolism-and-mindful-eating": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/metabolism-slow-symptoms": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/ranking-the-best-iodine-supplements/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/sleep-and-weight-loss-surprising-link-you-need-to-know": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/supplements/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/health/supplements/ranking-the-best-protein-shakes/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/the-nutrients-of-the-body-and-what-they-do": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/health/try-training-your-brain-instead-of-your-body": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/lumen-improve-your-metabolic-flexibility/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/nutrition/10-pre-workout-meals-that-will-help-you-perform-like-a-beast": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/10-reasons-why-water-is-important": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/10-tricks-to-speed-up-metabolism/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/10-ways-to-boost-your-metabolism-and-burn-body-fat": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/12-life-changing-tips-for-healthy-transformation": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/7-top-foods-that-make-you-gain-weight": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/best-protein-for-crossfit/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/best-vitamin-k2-supplements/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/determine-your-metabolism-type": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/do-proteins-help-you-lose-weight/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/foods-to-boost-your-metabolism-for-a-flat-stomach": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/healthy-eating-for-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/healthy-weight-loss-foods": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/healthy-weight-management-strategies": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/high-protein-meal-prep-for-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/how-to-calculate-macros": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/meal-plan-for-weight-loss/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/mindful-eating-for-athletes/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/nutrition-plan-how-to-choose-the-right-foods-for-you": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/ranking-the-best-black-cohosh/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/stop-eating-refined-sugar": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/the-1600-calorie-meal-plan-lose-weight-feel-great": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/top-10-health-benefits-of-eating-eggs": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/weight-management-through-healthy-eating": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/nutrition/what-are-the-best-foods-for-weight-loss/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/asics-mens-gt-2000-8-running-shoes/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/best-running-shoes-for-wide-feet-in-2023/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/review/best-running-socks-for-blister-prevention": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/best-smartwatches-for-hiking/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/best-sports-watches-for-interval-training-in-2023/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/review/best-sports-watches-for-triathletes-in-2023/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/review/ranking-the-best-protein-powder-for-weight-loss-female/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/running-shoes/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/smartwatch/top-10-smartwatches/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/sports-watch/best-sports-watches-for-swimming/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/review/sports-watch/garmin-tactix-delta-solar": "the final page's canonical is not itself (https://gearuptofit.com/review/garmin-tactix-delta-solar/)",
+      "https://gearuptofit.com/review/treadmill/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/10k-training-and-race-preparation-tips": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/beginner-outdoor-running-plan": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/breathing-techniques-while-running/": "the address answered HTTP 404, not checked",
+      "https://gearuptofit.com/running/extreme-weather-running": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/hill-running-workouts": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/how-running-shoes-should-fit": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/is-running-30-minutes-a-day-enough": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/outdoor-speed-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/proper-running-form-technique-outdoor": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/runners-strength-exercises": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/running-clubs": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/running-mental-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/running-pace-training": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/start-trail-running": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/trail-running-terrains": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/running/walking-for-weight-loss-how-to-lose-weight-by-walking/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/best-breakfast-for-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/easy-diet-plan-for-successful-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/foods-for-maximum-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-a-week": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/how-to-lose-weight-naturally-with-a-pcos-diet-plan": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/how-to-maximize-workout-benefits-for-weight-loss": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/meal-plan-for-weight-loss-and-muscle-gain-for-males": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/running-for-weight-loss/": "the final page's canonical is not itself (none)",
+      "https://gearuptofit.com/weight-loss/why-most-diet-programs-fail-the-truth-about-your-diet": "the final page's canonical is not itself (none)"
+     },
+     "held_posts": 33,
+     "finals_left": 28,
+     "dead_untrusted": true
+    },
+    "timing": {
+     "corpus": 194.6,
+     "links": 164.1,
+     "plan": 0.6,
+     "saves": 0.0,
+     "recheck": 0.0,
+     "stored": 1.1,
+     "plan_reads": 0
+    },
+    "held": 1,
+    "outcomes": {
+     "deferred": 46
+    },
+    "reasons": {
+     "deferred": [
+      [
+       "time budget: this site's fix step has used 360 of its 480 s (the rest is kept for the live check of today's saves)",
+       45
+      ],
+      [
+       "held for sibling: amazon-optimization saved this post on <date> (box_updated)",
+       1
+      ]
+     ]
+    },
+    "budget_deferred": 45,
+    "broken_links": 61,
+    "rechecked": {
+     "rechecked": 4,
+     "live": 0
+    },
+    "seconds": 366.1
+   },
+   "plantastichaven.com": {
+    "planned": 2,
+    "applied": 2,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 163,
+     "seconds": 14.1
+    },
+    "links_checked": {
+     "addresses": 29,
+     "resolved": 29,
+     "known": 0,
+     "left": 0,
+     "redirects": 28,
+     "finals_fetched": 27,
+     "finals_remembered": 0,
+     "fixable_redirects": 1,
+     "dead": 0,
+     "not_fixed": {
+      "https://plantastichaven.com/african-house-plants": "no longer redirects",
+      "https://plantastichaven.com/blue-house-plants": "no longer redirects",
+      "https://plantastichaven.com/diy-macrame-plant-hangers": "no longer redirects",
+      "https://plantastichaven.com/dripping-water-in-philodendron-plants": "no longer redirects",
+      "https://plantastichaven.com/fuzzy-petiole-philodendron-care": "no longer redirects",
+      "https://plantastichaven.com/heart-shaped-leaves": "no longer redirects",
+      "https://plantastichaven.com/house-plants-with-orange-flowers": "no longer redirects",
+      "https://plantastichaven.com/house-plants-with-purple-leaves": "no longer redirects",
+      "https://plantastichaven.com/house-plants-with-variegated-leaves": "no longer redirects",
+      "https://plantastichaven.com/house-plants-with-white-flowers": "no longer redirects",
+      "https://plantastichaven.com/houseplants-for-mental-health": "no longer redirects",
+      "https://plantastichaven.com/how-to-repot-a-philodendron": "no longer redirects",
+      "https://plantastichaven.com/how-to-start-a-philodendron": "no longer redirects",
+      "https://plantastichaven.com/japanese-house-plants": "no longer redirects",
+      "https://plantastichaven.com/philodendron-cordatum-care": "no longer redirects",
+      "https://plantastichaven.com/philodendron-melanochrysum": "no longer redirects",
+      "https://plantastichaven.com/philodendron-micans-care": "no longer redirects",
+      "https://plantastichaven.com/philodendron-shangri-la": "no longer redirects",
+      "https://plantastichaven.com/philodendron-soil-mix": "no longer redirects",
+      "https://plantastichaven.com/philodendron-squamiferum": "no longer redirects",
+      "https://plantastichaven.com/prince-of-orange-philodendron": "no longer redirects",
+      "https://plantastichaven.com/purple-spider-plant": "no longer redirects",
+      "https://plantastichaven.com/spider-plant-leaves-bending": "no longer redirects",
+      "https://plantastichaven.com/split-leaf-philodendron-care": "no longer redirects",
+      "https://plantastichaven.com/why-is-philodendron-turning-yellow": "no longer redirects",
+      "https://plantastichaven.com/yellow-house-plants": "no longer redirects"
+     },
+     "held_posts": 1
+    },
+    "timing": {
+     "corpus": 14.7,
+     "links": 8.8,
+     "plan": 0.4,
+     "saves": 7.3,
+     "recheck": 2.3,
+     "stored": 0.0,
+     "plan_reads": 0
+    },
+    "seconds": 35.9
+   },
+   "micegoneguide.com": {
+    "planned": 0,
+    "applied": 0,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 50,
+     "seconds": 1.4
+    },
+    "links_checked": {
+     "addresses": 3,
+     "resolved": 0,
+     "known": 3,
+     "left": 0,
+     "redirects": 0,
+     "finals_fetched": 0,
+     "finals_remembered": 0,
+     "fixable_redirects": 0,
+     "dead": 0,
+     "not_fixed": {}
+    },
+    "timing": {
+     "corpus": 1.4,
+     "links": 0.0,
+     "plan": 0.0,
+     "saves": 0.0,
+     "recheck": 0.0,
+     "stored": 0.0,
+     "plan_reads": 0
+    },
+    "related_parked": 1,
+    "seconds": 2.5
+   },
+   "gearuptogrow.com": {
+    "planned": 1,
+    "applied": 1,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 111,
+     "seconds": 11.7
+    },
+    "links_checked": {
+     "addresses": 2,
+     "resolved": 0,
+     "known": 2,
+     "left": 0,
+     "redirects": 2,
+     "finals_fetched": 1,
+     "finals_remembered": 1,
+     "fixable_redirects": 1,
+     "dead": 0,
+     "not_fixed": {
+      "https://gearuptogrow.com/productivity/productivity-hacks/": "the final page's canonical is not itself (none)"
+     }
+    },
+    "timing": {
+     "corpus": 12.1,
+     "links": 1.8,
+     "plan": 0.1,
+     "saves": 33.9,
+     "recheck": 5.9,
+     "stored": 0.0,
+     "plan_reads": 0
+    },
+    "related_parked": 5,
+    "seconds": 56.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "planned": 16,
+    "applied": 13,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 337,
+     "seconds": 99.9
+    },
+    "links_checked": {
+     "addresses": 71,
+     "resolved": 0,
+     "known": 71,
+     "left": 0,
+     "redirects": 64,
+     "finals_fetched": 39,
+     "finals_remembered": 10,
+     "fixable_redirects": 0,
+     "dead": 0,
+     "not_fixed": {
+      "https://affiliatemarketingforsuccess.com/about-us/about-me/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-content-strategy-hub/": "the final address is not a published post or page",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/7-ways-to-enhance-your-affiliate-marketing-content/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-google/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-apps-for-editing-short-form-video-content/": "the final address is not a published post or page",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-business-scratch/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/digital-marketing-definition/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-big-with-amazon-affiliate-program-join-today/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-much-time-it-takes-to-earn-from-affiliate-marketing/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-build-an-affiliate-marketing-business/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-increase-your-affiliate-marketing-conversion-rate/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/short-form-video-content-supremacy/": "the final address is not a published post or page",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/top-10-affiliate-marketing-trends-in-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/affiliate-marketing/walmart-program/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/get-caught-with-chatgpt/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/gpt-4-bypass-detection/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/how-chat-gpt-was-built/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/how-chatgpt-has-changed-seo-forever/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/illegal-to-use-a-paraphrasing-tool-2/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/imagen-ai-google-discover-the-power-of-visual-intelligence/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-ai-art/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-course/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-examples/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-jobs/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/ai/prompt-engineering/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/rephraser-co/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/surfer-ai-review/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/ai/turnitin-detect-perplexity/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/blogging/build-business-scratch/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/blogging/testimonials-as-blog-content-in-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/how-to-quickly-generate-leads/": "the address answered HTTP 410, not checked",
+      "https://affiliatemarketingforsuccess.com/how-to-start/how-to-build-a-website-from-scratch/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/how-to-start/how-to-build-your-website/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/how-to-use-google-my-business-to-improve-your-blogs-local-seo/": "the address answered HTTP 410, not checked",
+      "https://affiliatemarketingforsuccess.com/make-money-online/": "the final address is not a published post or page",
+      "https://affiliatemarketingforsuccess.com/review-methodology/": "the address answered HTTP 410, not checked",
+      "https://affiliatemarketingforsuccess.com/review/getresponse-review-for-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/review/grammarly-premium-review-leveradge-your-writing/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/review/inkforall-review-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/review/neuronwriter/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/review/siteground-web-hosting-review-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/seo-guide/": "the address answered HTTP 410, not checked",
+      "https://affiliatemarketingforsuccess.com/seo/how-to-improve-your-content-marketing-strategy-in-2026/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/seo/seo-keyword-research-tool/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/seo/the-importance-of-keywords-research/": "the final page's canonical is not itself (none)",
+      "https://affiliatemarketingforsuccess.com/seo/the-importance-of-seo-for-your-blog/": "the address answered HTTP 404, not checked",
+      "https://affiliatemarketingforsuccess.com/why-is-affiliate-marketing-so-hard/": "the final page's canonical is not itself (none)"
+     },
+     "held_posts": 7
+    },
+    "timing": {
+     "corpus": 103.2,
+     "links": 55.9,
+     "plan": 6.9,
+     "saves": 150.2,
+     "recheck": 28.7,
+     "stored": 9.0,
+     "plan_reads": 0
+    },
+    "outcomes": {
+     "skipped": 2,
+     "deferred": 1
+    },
+    "reasons": {
+     "skipped": [
+      [
+       "no anchor phrase in any post; Related line: 2 post(s) at relevance 0.30+ (no top-level paragraph to follow 1, links it already or is full 1)",
+       1
+      ],
+      [
+       "no anchor phrase in any post; Related line: 0 post(s) at relevance 0.30+",
+       1
+      ]
+     ],
+     "deferred": [
+      [
+       "<url> held: this engine saved this post on <date> (internal_links)",
+       1
+      ]
+     ]
+    },
+    "related_parked": 5,
+    "broken_links": 5,
+    "rechecked": {
+     "rechecked": 7,
+     "live": 0
+    },
+    "seconds": 359.3
+   },
+   "frenchyfab.com": {
+    "planned": 20,
+    "applied": 9,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 165,
+     "seconds": 22.6
+    },
+    "links_checked": {
+     "addresses": 0,
+     "resolved": 0,
+     "known": 0,
+     "left": 0,
+     "redirects": 0,
+     "finals_fetched": 0,
+     "finals_remembered": 0,
+     "fixable_redirects": 0,
+     "dead": 0,
+     "not_fixed": {}
+    },
+    "timing": {
+     "corpus": 23.8,
+     "links": 0.0,
+     "plan": 3.2,
+     "saves": 30.8,
+     "recheck": 12.3,
+     "stored": 0.0,
+     "plan_reads": 0
+    },
+    "held": 1,
+    "outcomes": {
+     "deferred": 2,
+     "skipped": 9
+    },
+    "reasons": {
+     "deferred": [
+      [
+       "<url> held: this engine saved this post on <date> (internal_links)",
+       1
+      ],
+      [
+       "held: this engine saved this post on <date> (internal_links)",
+       1
+      ]
+     ],
+     "skipped": [
+      [
+       "no anchor phrase in any post; Related line: 0 post(s) at relevance 0.30+",
+       3
+      ],
+      [
+       "no anchor phrase in any post; Related line: 1 post(s) at relevance 0.30+ (taken this run 1)",
+       3
+      ],
+      [
+       "no anchor phrase in any post; Related line: 6 post(s) at relevance 0.30+ (no top-level paragraph to follow 5, links it already or is full 1)",
+       1
+      ]
+     ]
+    },
+    "related_parked": 3,
+    "seconds": 75.9
+   },
+   "mysticaldigits.com": {
+    "planned": 28,
+    "applied": 23,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 588,
+     "seconds": 39.8
+    },
+    "links_checked": {
+     "addresses": 112,
+     "resolved": 0,
+     "known": 112,
+     "left": 0,
+     "redirects": 112,
+     "finals_fetched": 62,
+     "finals_remembered": 12,
+     "fixable_redirects": 24,
+     "dead": 0,
+     "not_fixed": {
+      "https://mysticaldigits.com/astrology-love-compatibility-a-2024-guide/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/discover-your-true-self-with-birthday-numerological-calculations/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/discovering-my-inner-potential-with-life-path-number-8/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/embarking-on-a-journey-with-life-path-number-7/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/exploring-the-power-of-life-path-number-6/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/find-your-perfect-match-which-numerology-numbers-complement-each-other/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/heart-desire-fulfillment/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/hearts-desire-numbers-in-relationships/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-do-i-figure-out-my-numerology-chart": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-do-you-know-what-number-you-are-in-numerology": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-do-you-know-what-number-you-are-in-numerology/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-does-numerology-work-with-names/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-to-calculate-house-numerology-full-guide/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-to-calculate-house-numerology/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-to-calculate-numerology-number-for-name/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/how-to-get-numerology-number-from-name/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/karmic-debt-numbers-and-their-meanings/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/life-path-calculator/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/life-path-number-8/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/life-path-number-9/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/life-path-numbers-and-their-advanced-meanings/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/life-path-numerology-calculator-guide/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/life-path-numerology-calculator/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/location-compatibility-calculator": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/master-numbers-11-22-33-explained/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/master-numbers-in-numerology/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/number-synchronicities-significance/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/numerology-and-love-compatibility/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/numerology-and-spirituality/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/numerology-and-tarot-readings/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/numerology-business-name-calculator/": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/numerology-calculator-pythagorean/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/numerology-destiny-reading-calculator": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/numerology-in-business-choosing-successful-names": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/numerology-in-marriage-predictions/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/numerology-life-path-calculator-cracking-the-code/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/numerology-space-exploration": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/personal-day-calendar-calculator/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/personal-year-number-calculator/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/pinnacle-cycles-analysis": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/pinnacle-phases-profiles/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/planetary-transits-and-astrology": "the final page's canonical is not itself (none)",
+      "https://mysticaldigits.com/spiritual-awakening/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/the-symbolism-unraveled-decoding-angel-number-222/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/unlocking-success-numerology-8-life-path/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/unlocking-the-true-potential-my-life-path-number-is-9/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/unraveling-house-number-numerology-mysteries/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/unraveling-the-mysteries-of-house-numbers-in-numerology/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/unveiling-the-secrets-of-life-path-number-4/": "the address answered HTTP 404, not checked",
+      "https://mysticaldigits.com/zodiac-compatibility-ultimate-2024-guide/": "the address answered HTTP 404, not checked"
+     },
+     "held_posts": 18,
+     "finals_left": 35
+    },
+    "timing": {
+     "corpus": 42.6,
+     "links": 72.7,
+     "plan": 5.6,
+     "saves": 245.1,
+     "recheck": 9.7,
+     "stored": 10.3,
+     "plan_reads": 0
+    },
+    "outcomes": {
+     "skipped": 5
+    },
+    "reasons": {
+     "skipped": [
+      [
+       "no anchor phrase in any post; Related line: 0 post(s) at relevance 0.30+",
+       4
+      ],
+      [
+       "no anchor phrase in any post; Related line: 3 post(s) at relevance 0.30+ (links it already or is full 2, taken this run 1)",
+       1
+      ]
+     ]
+    },
+    "related_parked": 1,
+    "rechecked": {
+     "rechecked": 25,
+     "live": 0
+    },
+    "seconds": 388.6
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "planned": 20,
+    "applied": 6,
+    "keep_modified": true,
+    "corpus": {
+     "mode": "full",
+     "read": 493,
+     "seconds": 10.8
+    },
+    "links_checked": {
+     "addresses": 18,
+     "resolved": 5,
+     "known": 13,
+     "left": 0,
+     "redirects": 0,
+     "finals_fetched": 0,
+     "finals_remembered": 0,
+     "fixable_redirects": 0,
+     "dead": 0,
+     "not_fixed": {}
+    },
+    "timing": {
+     "corpus": 10.9,
+     "links": 0.1,
+     "plan": 0.6,
+     "saves": 39.7,
+     "recheck": 9.6,
+     "stored": 0.0,
+     "plan_reads": 0
+    },
+    "outcomes": {
+     "skipped": 12,
+     "deferred": 2
+    },
+    "reasons": {
+     "skipped": [
+      [
+       "no anchor phrase in any post; Related line: 0 post(s) at relevance 0.30+",
+       8
+      ],
+      [
+       "no anchor phrase in any post; Related line: 2 post(s) at relevance 0.30+ (links it already or is full 2)",
+       2
+      ],
+      [
+       "no anchor phrase in any post; Related line: 1 post(s) at relevance 0.30+ (taken this run 1)",
+       2
+      ]
+     ],
+     "deferred": [
+      [
+       "<url> held for sibling: amazon-optimization saved this post on <date> (box_updated)",
+       1
+      ],
+      [
+       "<url> held: this engine saved this post on <date> (internal_links)",
+       1
+      ]
+     ]
+    },
+    "seconds": 64.6
+   }
+  },
+  "standup": {
+   "gearuptofit.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 19,
+      "P4": 11,
+      "P2": 1
+     },
+     "executor": {
+      "owner": 21,
+      "auto": 3,
+      "info": 7
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 5,
+      "grouped": 34,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.5
+   },
+   "plantastichaven.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 19,
+      "P2": 3,
+      "P4": 3
+     },
+     "executor": {
+      "owner": 19,
+      "auto": 3,
+      "info": 3
+     },
+     "held": 5,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 5,
+      "grouped": 38,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.1
+   },
+   "micegoneguide.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P4": 6,
+      "P3": 10,
+      "P2": 1
+     },
+     "executor": {
+      "owner": 14,
+      "auto": 1,
+      "info": 2
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 4,
+      "grouped": 29,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.2
+   },
+   "gearuptogrow.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 16,
+      "P1": 1,
+      "P4": 7
+     },
+     "executor": {
+      "owner": 16,
+      "auto": 3,
+      "info": 5
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 5,
+      "grouped": 35,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 14,
+      "P4": 6,
+      "P1": 1
+     },
+     "executor": {
+      "owner": 12,
+      "auto": 4,
+      "info": 5
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 5,
+      "grouped": 31,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.2
+   },
+   "frenchyfab.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 9,
+      "P4": 7,
+      "P1": 1
+     },
+     "executor": {
+      "owner": 12,
+      "info": 2,
+      "auto": 3
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 4,
+      "grouped": 29,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.2
+   },
+   "mysticaldigits.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 11,
+      "P4": 11,
+      "P1": 1
+     },
+     "executor": {
+      "owner": 11,
+      "info": 7,
+      "auto": 5
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 4,
+      "grouped": 29,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.2
+   },
+   "outdoormisting.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 12,
+      "P4": 3,
+      "P1": 1
+     },
+     "executor": {
+      "owner": 14,
+      "info": 2
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 5,
+      "grouped": 31,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.1
+   },
+   "efficientgptprompts.com": {
+    "closed": 0,
+    "priority": {
+     "priority": {
+      "P3": 14,
+      "P1": 1,
+      "P4": 4
+     },
+     "executor": {
+      "owner": 14,
+      "auto": 4,
+      "info": 1
+     },
+     "held": 0,
+     "closed": 0,
+     "expired": 0,
+     "grouped": {
+      "groups": 4,
+      "grouped": 28,
+      "dissolved": 0
+     },
+     "execution": {
+      "by_execution": {
+       "HUMAN_APPROVAL_REQUIRED": 133,
+       "AUTO_EXECUTE": 25,
+       "MONITOR": 34,
+       "AUTO_PREPARE": 1
+      },
+      "owner_visible": 57,
+      "auto_rows": 26,
+      "auto_with_handler": 26,
+      "engine_prepared": 37
+     },
+     "groups": 0
+    },
+    "seconds": 0.3
+   }
+  },
+  "reddit": {
+   "gearuptofit.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "targets": 0,
+    "cited_threads": 0,
+    "skipped": "fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)",
+    "seconds": 0.0
+   }
+  },
+  "prune": {
+   "gearuptofit.com": {
+    "share": 0.002,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "edited within 90 days": 44,
+     "affiliate value (ACE evidence)": 390,
+     "affiliate links (commercial value)": 8,
+     "Bing clicks": 1,
+     "published within 180 days": 12,
+     "published date unknown": 7,
+     "trust or utility page": 5
+    },
+    "edit_review": 1,
+    "seconds": 0.4
+   },
+   "plantastichaven.com": {
+    "share": 0.988,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [
+     "index share 99% is 50% or more"
+    ],
+    "skipped": {},
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "share": 0.609,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [
+     "index share 61% is 50% or more"
+    ],
+    "skipped": {},
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "share": 0.494,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "GA4 visits in 90 days": 2,
+     "published within 180 days": 11,
+     "edited within 90 days": 21,
+     "affiliate links (commercial value)": 3,
+     "affiliate value (ACE evidence)": 36,
+     "trust or utility page": 4,
+     "20+ Google impressions": 1
+    },
+    "seconds": 0.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "share": 0.011,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "GA4 visits in 90 days": 18,
+     "affiliate value (ACE evidence)": 27,
+     "published within 180 days": 9,
+     "edited within 90 days": 23,
+     "Bing clicks": 6,
+     "affiliate links (commercial value)": 2,
+     "trust or utility page": 7
+    },
+    "seconds": 0.1
+   },
+   "frenchyfab.com": {
+    "share": 0.2,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "Bing clicks": 6,
+     "GA4 visits in 90 days": 1,
+     "published within 180 days": 4,
+     "edited within 90 days": 23,
+     "affiliate value (ACE evidence)": 109,
+     "20+ Google impressions": 2,
+     "trust or utility page": 4
+    },
+    "seconds": 0.1
+   },
+   "mysticaldigits.com": {
+    "share": 0.32,
+    "planned": 0,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "edited within 90 days": 18,
+     "affiliate value (ACE evidence)": 96,
+     "affiliate links (commercial value)": 1,
+     "GA4 visits in 90 days": 1,
+     "trust or utility page": 3,
+     "published within 180 days": 2
+    },
+    "seconds": 0.1
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "share": 0.288,
+    "planned": 2,
+    "utility": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "homepage": 1,
+     "edited within 90 days": 370,
+     "GA4 visits in 90 days": 6,
+     "affiliate value (ACE evidence)": 71,
+     "Google clicks in the stored history": 5,
+     "not thin": 8,
+     "affiliate links (commercial value)": 5,
+     "Bing clicks": 2,
+     "published within 180 days": 13,
+     "trust or utility page": 5,
+     "20+ Google impressions": 1,
+     "already noindex": 1
+    },
+    "edit_review": 36,
+    "reason": "prune_noindex is not switched on for this site (report only)",
+    "seconds": 0.3
+   }
+  },
+  "consolidate": {
+   "gearuptofit.com": {
+    "share": 0.002,
+    "clusters": 1,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "affiliate links not known (crawl)": 1
+    },
+    "triage_twins": {
+     "proposed": 25,
+     "in_corpus": 24,
+     "paired": 0
+    },
+    "seconds": 16.2
+   },
+   "plantastichaven.com": {
+    "share": 0.988,
+    "clusters": 0,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [
+     "index share 99% is 50% or more"
+    ],
+    "skipped": {},
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "share": 0.609,
+    "clusters": 0,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [
+     "index share 61% is 50% or more"
+    ],
+    "skipped": {},
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "share": 0.494,
+    "clusters": 0,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {},
+    "seconds": 0.3
+   },
+   "affiliatemarketingforsuccess.com": {
+    "share": 0.011,
+    "clusters": 0,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {},
+    "seconds": 1.9
+   },
+   "frenchyfab.com": {
+    "share": 0.2,
+    "clusters": 0,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {},
+    "seconds": 0.6
+   },
+   "mysticaldigits.com": {
+    "share": 0.32,
+    "clusters": 1,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "affiliate links not known (crawl)": 1
+    },
+    "triage_twins": {
+     "proposed": 4,
+     "in_corpus": 3,
+     "paired": 0
+    },
+    "seconds": 3.6
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "share": 0.288,
+    "clusters": 3,
+    "planned": 0,
+    "applied": 0,
+    "blockers": [],
+    "skipped": {
+     "owner edit: edited 2026-12-11 and no engine save explains it": 3
+    },
+    "seconds": 2.0
+   }
+  },
+  "seo-auto": {
+   "gearuptofit.com": {
+    "candidates": 0,
+    "written": 0,
+    "live": 0,
+    "seconds": 1.5
+   },
+   "plantastichaven.com": {
+    "candidates": 2,
+    "written": 0,
+    "live": 0,
+    "seconds": 3.1
+   },
+   "micegoneguide.com": {
+    "candidates": 1,
+    "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none) (never a date move for a title)",
+    "seconds": 1.1
+   },
+   "gearuptogrow.com": {
+    "candidates": 0,
+    "written": 0,
+    "live": 0,
+    "seconds": 1.1
+   },
+   "affiliatemarketingforsuccess.com": {
+    "candidates": 0,
+    "written": 0,
+    "live": 0,
+    "seconds": 3.3
+   },
+   "frenchyfab.com": {
+    "candidates": 1,
+    "written": 0,
+    "live": 0,
+    "seconds": 3.0
+   },
+   "mysticaldigits.com": {
+    "candidates": 0,
+    "written": 0,
+    "live": 0,
+    "seconds": 0.4
+   },
+   "outdoormisting.com": {
+    "planned": 0,
+    "reason": "not WordPress",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "candidates": 21,
+    "written": 0,
+    "live": 0,
+    "seconds": 63.6
+   }
+  },
+  "refresh": {
+   "gearuptofit.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 163,
+    "sections_flagged": 100,
+    "tier_a_claims_remembered": 55,
+    "tier_a_quick_answer_tried": 1,
+    "tier_a_timing": {
+     "select": 166.9,
+     "reads": 17.2,
+     "plan": 1.7,
+     "writes": 0.0,
+     "posts_read": 16,
+     "seconds": 197.5
+    },
+    "timing": {
+     "content_scan": 41.2,
+     "tier_a": 197.5
+    },
+    "seconds": 238.8
+   },
+   "plantastichaven.com": {
+    "previewed": 2,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "helper_seo_meta": true,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "tier_a_timing": {
+     "select": 0.1,
+     "reads": 6.0,
+     "plan": 1.4,
+     "writes": 0.0,
+     "posts_read": 8,
+     "seconds": 12.0
+    },
+    "timing": {
+     "tier_a": 12.0
+    },
+    "evidence_pending": 2,
+    "seconds": 14.4
+   },
+   "micegoneguide.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 0,
+    "sections_flagged": 5,
+    "tier_a_timing": {
+     "select": 0.2,
+     "reads": 1.6,
+     "plan": 0.1,
+     "writes": 0.0,
+     "posts_read": 3,
+     "seconds": 3.5
+    },
+    "timing": {
+     "content_scan": 1.8,
+     "tier_a": 3.5
+    },
+    "seconds": 5.3
+   },
+   "gearuptogrow.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 0,
+    "sections_flagged": 13,
+    "tier_a_timing": {
+     "select": 0.5,
+     "reads": 0.0,
+     "plan": 0.0,
+     "writes": 0.0,
+     "posts_read": 0,
+     "seconds": 1.4
+    },
+    "timing": {
+     "content_scan": 2.1,
+     "tier_a": 1.4
+    },
+    "seconds": 3.5
+   },
+   "affiliatemarketingforsuccess.com": {
+    "previewed": 2,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 53,
+    "sections_flagged": 64,
+    "tier_a_claims_remembered": 44,
+    "tier_a_timing": {
+     "select": 29.2,
+     "reads": 20.6,
+     "plan": 0.8,
+     "writes": 0.0,
+     "posts_read": 2,
+     "seconds": 55.0
+    },
+    "timing": {
+     "content_scan": 107.4,
+     "tier_a": 55.0
+    },
+    "seconds": 171.5
+   },
+   "frenchyfab.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 8,
+    "sections_flagged": 18,
+    "tier_a_timing": {
+     "select": 0.9,
+     "reads": 0.6,
+     "plan": 0.0,
+     "writes": 0.0,
+     "posts_read": 1,
+     "seconds": 2.5
+    },
+    "timing": {
+     "content_scan": 2.1,
+     "tier_a": 2.5
+    },
+    "seconds": 4.7
+   },
+   "mysticaldigits.com": {
+    "previewed": 3,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 106,
+    "sections_flagged": 62,
+    "tier_a_claims_remembered": 24,
+    "tier_a_live": 1,
+    "tier_a_quick_answer_tried": 1,
+    "tier_a_timing": {
+     "select": 5.3,
+     "reads": 3.9,
+     "plan": 0.6,
+     "writes": 5.8,
+     "posts_read": 6,
+     "seconds": 16.8
+    },
+    "timing": {
+     "content_scan": 23.0,
+     "tier_a": 16.8
+    },
+    "seconds": 44.6
+   },
+   "outdoormisting.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "previewed": 0,
+    "published": 0,
+    "drafted": 0,
+    "waiting": 0,
+    "errors": 0,
+    "held": "December 2026 spam update settling until 2026-12-19, when Search Console data reaches 2026-12-16",
+    "content_flagged": 3,
+    "sections_flagged": 100,
+    "tier_a_claims_remembered": 2,
+    "tier_a_quick_answer_tried": 1,
+    "tier_a_timing": {
+     "select": 1.1,
+     "reads": 4.4,
+     "plan": 0.1,
+     "writes": 0.0,
+     "posts_read": 3,
+     "seconds": 9.7
+    },
+    "timing": {
+     "content_scan": 8.9,
+     "tier_a": 9.7
+    },
+    "seconds": 18.6
+   }
+  },
+  "panel": {
+   "gearuptofit.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "plantastichaven.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   },
+   "micegoneguide.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "proposals": 6,
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "proposals": 6,
+    "seconds": 0.1
+   }
+  },
+  "compare": {
+   "gearuptofit.com": {
+    "competitors": 0,
+    "comparison_pages": 174,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "plantastichaven.com": {
+    "competitors": 0,
+    "comparison_pages": 5,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "micegoneguide.com": {
+    "competitors": 0,
+    "comparison_pages": 3,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "gearuptogrow.com": {
+    "competitors": 0,
+    "comparison_pages": 4,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "affiliatemarketingforsuccess.com": {
+    "competitors": 0,
+    "comparison_pages": 22,
+    "stale": 1,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "frenchyfab.com": {
+    "competitors": 0,
+    "comparison_pages": 3,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "mysticaldigits.com": {
+    "competitors": 0,
+    "comparison_pages": 1,
+    "stale": 1,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "outdoormisting.com": {
+    "competitors": 0,
+    "comparison_pages": 1,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   },
+   "efficientgptprompts.com": {
+    "competitors": 0,
+    "comparison_pages": 3,
+    "stale": 0,
+    "mode": "no_ai",
+    "seconds": 0.0
+   }
+  }
+ },
+ "attempt": 1,
+ "step_seconds": {
+  "control": 0.0,
+  "pull": 50.8,
+  "coord": 0.3,
+  "doctor": 0.1,
+  "updates": 0.6,
+  "crawl": 215.2,
+  "answers": 0.0,
+  "alert": 0.1,
+  "answer-intel": 0.0,
+  "revenue": 0.2,
+  "geo": 0.9,
+  "execute": 2.1,
+  "bing-submit": 26.4,
+  "fix": 388.6,
+  "standup": 1.9,
+  "reddit": 0.2,
+  "prune": 1.1,
+  "consolidate": 24.6,
+  "seo-auto": 63.6,
+  "refresh": 257.3,
+  "panel": 0.5,
+  "compare": 0.1
+ },
+ "step_requests": {
+  "control": {
+   "total": 0,
+   "by_host": {}
+  },
+  "pull": {
+   "total": 285,
+   "by_host": {
+    "googleapis.com": 85,
+    "raw.githubusercontent.com": 66,
+    "ssl.bing.com": 56,
+    "analyticsdata.googleapis.com": 40,
+    "searchconsole.googleapis.com": 32,
+    "oauth2.googleapis.com": 6
+   }
+  },
+  "coord": {
+   "total": 0,
+   "by_host": {}
+  },
+  "doctor": {
+   "total": 0,
+   "by_host": {}
+  },
+  "updates": {
+   "total": 4,
+   "by_host": {
+    "developers.google.com": 3,
+    "status.search.google.com": 1
+   }
+  },
+  "crawl": {
+   "total": 2809,
+   "by_host": {
+    "gearuptofit.com": 528,
+    "plantastichaven.com": 489,
+    "efficientgptprompts.com": 390,
+    "frenchyfab.com": 327,
+    "gearuptogrow.com": 299,
+    "affiliatemarketingforsuccess.com": 230,
+    "mysticaldigits.com": 225,
+    "micegoneguide.com": 189
+   }
+  },
+  "answers": {
+   "total": 0,
+   "by_host": {}
+  },
+  "alert": {
+   "total": 0,
+   "by_host": {}
+  },
+  "answer-intel": {
+   "total": 0,
+   "by_host": {}
+  },
+  "revenue": {
+   "total": 0,
+   "by_host": {}
+  },
+  "geo": {
+   "total": 0,
+   "by_host": {}
+  },
+  "execute": {
+   "total": 20,
+   "by_host": {
+    "mysticaldigits.com": 5,
+    "raw.githubusercontent.com": 3,
+    "affiliatemarketingforsuccess.com": 2,
+    "efficientgptprompts.com": 2,
+    "frenchyfab.com": 2,
+    "gearuptofit.com": 2,
+    "gearuptogrow.com": 2,
+    "outdoormisting.com": 2
+   }
+  },
+  "bing-submit": {
+   "total": 17,
+   "by_host": {
+    "ssl.bing.com": 17
+   }
+  },
+  "fix": {
+   "total": 1467,
+   "by_host": {
+    "gearuptofit.com": 941,
+    "mysticaldigits.com": 240,
+    "affiliatemarketingforsuccess.com": 115,
+    "plantastichaven.com": 69,
+    "frenchyfab.com": 40,
+    "efficientgptprompts.com": 36,
+    "raw.githubusercontent.com": 14,
+    "gearuptogrow.com": 9
+   }
+  },
+  "standup": {
+   "total": 0,
+   "by_host": {}
+  },
+  "reddit": {
+   "total": 0,
+   "by_host": {}
+  },
+  "prune": {
+   "total": 3,
+   "by_host": {
+    "affiliatemarketingforsuccess.com": 1,
+    "efficientgptprompts.com": 1,
+    "gearuptofit.com": 1
+   }
+  },
+  "consolidate": {
+   "total": 3,
+   "by_host": {
+    "efficientgptprompts.com": 1,
+    "gearuptofit.com": 1,
+    "mysticaldigits.com": 1
+   }
+  },
+  "seo-auto": {
+   "total": 94,
+   "by_host": {
+    "efficientgptprompts.com": 77,
+    "plantastichaven.com": 7,
+    "frenchyfab.com": 5,
+    "affiliatemarketingforsuccess.com": 1,
+    "gearuptofit.com": 1,
+    "gearuptogrow.com": 1,
+    "micegoneguide.com": 1,
+    "mysticaldigits.com": 1
+   }
+  },
+  "refresh": {
+   "total": 173,
+   "by_host": {
+    "gearuptofit.com": 65,
+    "plantastichaven.com": 30,
+    "mysticaldigits.com": 28,
+    "efficientgptprompts.com": 16,
+    "affiliatemarketingforsuccess.com": 13,
+    "micegoneguide.com": 12,
+    "frenchyfab.com": 7,
+    "gearuptogrow.com": 2
+   }
+  },
+  "panel": {
+   "total": 0,
+   "by_host": {}
+  },
+  "compare": {
+   "total": 0,
+   "by_host": {}
+  }
+ },
+ "errors": [],
+ "seconds": 1035,
+ "finished": "2026-12-16T03:57:11+00:00",
+ "swept": 0,
+ "routed": {
+  "priority": {
+   "P3": 124,
+   "P4": 58,
+   "P2": 5,
+   "P1": 6
+  },
+  "executor": {
+   "owner": 133,
+   "auto": 26,
+   "info": 34
+  },
+  "held": 5,
+  "closed": 0,
+  "expired": 0,
+  "grouped": {
+   "groups": 17,
+   "grouped": 84,
+   "dissolved": 0
+  },
+  "execution": {
+   "by_execution": {
+    "HUMAN_APPROVAL_REQUIRED": 133,
+    "AUTO_EXECUTE": 25,
+    "MONITOR": 34,
+    "AUTO_PREPARE": 1
+   },
+   "owner_visible": 57,
+   "auto_rows": 26,
+   "auto_with_handler": 26,
+   "engine_prepared": 37
+  },
+  "groups": 0,
+  "seconds": 1.1
+ },
+ "outcomes": {
+  "day": "2026-12-16",
+  "open": 193,
+  "owner": 57,
+  "unrouted": 0,
+  "rate": 0.295,
+  "by_execution": {
+   "HUMAN_APPROVAL_REQUIRED": 133,
+   "AUTO_EXECUTE": 25,
+   "MONITOR": 34,
+   "AUTO_PREPARE": 1
+  },
+  "closed_7d": {
+   "engine": 3,
+   "owner": 0,
+   "unknown": 37,
+   "housekeeping": 1,
+   "autonomous_rate": 1.0,
+   "autonomous_rate_label": "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it",
+   "attributed": 3,
+   "attribution_coverage": 0.075,
+   "attribution_label": "3 of 40 non-housekeeping closes say who did the work",
+   "recorded_closer": 17,
+   "unknown_by_module": {
+    "not recorded (before v20)": 21,
+    "monetization": 5,
+    "seo": 5,
+    "aeo.modules.indexation": 3,
+    "aeo.modules.publish_index": 1,
+    "gsc": 1,
+    "triage": 1
+   }
+  }
+ },
+ "drafts_issue": {
+  "issue": 36,
+  "drafts": 6,
+  "status": 200
+ },
+ "inbox": {
+  "issue": 7,
+  "status": 201
+ }
+}

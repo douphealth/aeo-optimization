@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-15",
-   "end": "2026-12-12",
+   "start": "2026-11-16",
+   "end": "2026-12-13",
    "age_days": 3,
    "queries": 234,
-   "pages": 54,
+   "pages": 53,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 47,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-10",
-   "end": "2026-12-14",
+   "start": "2026-11-11",
+   "end": "2026-12-15",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 122,
    "important": 22,
    "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-15",
-   "age_days": 1,
+   "checked_newest": "2026-12-16",
+   "age_days": 2,
    "v2_rows": 122,
    "full_text": false,
    "stale": false
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 14,
+   "age_days": 15,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-10",
-   "end": "2026-12-14"
+   "start": "2026-11-11",
+   "end": "2026-12-15"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 2,
@@ -119,7 +119,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 99,
+   "count": 98,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -139,7 +139,7 @@
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
      "clicks": 0,
-     "impressions": 93
+     "impressions": 92
     },
     {
      "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
@@ -154,12 +154,12 @@
     {
      "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
      "clicks": 0,
-     "impressions": 72
+     "impressions": 71
     },
     {
-     "url": "https://mysticaldigits.com/life-path-number-calculator/",
+     "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
      "clicks": 0,
-     "impressions": 56
+     "impressions": 55
     }
    ]
   },
@@ -334,7 +334,7 @@
    },
    {
     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 93,
+    "impressions": 92,
     "clicks": 0,
     "queries": 47,
     "intents": {
@@ -357,7 +357,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 24,
+    "seen": 21,
     "not_seen": [
      {
       "q": "fate number calculator",
@@ -367,21 +367,35 @@
       "seen": false
      },
      {
-      "q": "soul destiny number calculator",
+      "q": "life destiny number calculator",
+      "intent": "tool",
+      "impressions": 2,
+      "position": 71.0,
+      "seen": false
+     },
+     {
+      "q": "destiny number calculator by date of birth",
       "intent": "tool",
       "impressions": 1,
-      "position": 69.0,
+      "position": 80.0,
+      "seen": false
+     },
+     {
+      "q": "destiny path calculator",
+      "intent": "tool",
+      "impressions": 1,
+      "position": 66.0,
       "seen": false
      }
     ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 3,
+    "not_seen_total": 5,
+    "not_seen_impressions": 7,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "impressions": 72,
+    "impressions": 71,
     "clicks": 0,
     "queries": 24,
     "intents": {
@@ -396,7 +410,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 8,
+    "seen": 9,
     "not_seen": [
      {
       "q": "who should number 6 marry?",
@@ -404,23 +418,16 @@
       "impressions": 2,
       "position": 5.5,
       "seen": false
-     },
-     {
-      "q": "year 6 meaning",
-      "intent": "what",
-      "impressions": 1,
-      "position": 15.0,
-      "seen": false
      }
     ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 3,
+    "not_seen_total": 1,
+    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "impressions": 56,
+    "impressions": 55,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -471,20 +478,13 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 8,
+    "seen": 9,
     "not_seen": [
      {
       "q": "999 angel number: meaning love career money and more book",
       "intent": "what",
       "impressions": 2,
       "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "999 angel number meaning money",
-      "intent": "what",
-      "impressions": 1,
-      "position": 51.0,
       "seen": false
      },
      {
@@ -500,10 +500,17 @@
       "impressions": 1,
       "position": 31.0,
       "seen": false
+     },
+     {
+      "q": "angel number 999 what does it mean for somebody gu",
+      "intent": "for_audience",
+      "impressions": 1,
+      "position": 7.0,
+      "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 6,
+    "not_seen_total": 4,
+    "not_seen_impressions": 5,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -673,7 +680,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -688,10 +695,10 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 21,
-  "listed": 4,
+  "listed": 3,
   "unknown_rows": 0,
   "known": 21,
-  "listed_known": 4,
+  "listed_known": 3,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -736,20 +743,6 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 19,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
    }
   ],
   "pages_more": 0
@@ -758,8 +751,8 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 21,
   "lead": {
-   "yes": 18,
-   "partly": 2,
+   "yes": 17,
+   "partly": 3,
    "no": 1,
    "unknown": 0
   },
@@ -774,6 +767,19 @@
    "box_first": 0
   },
   "pages": [
+   {
+    "url": "https://mysticaldigits.com/life-path-number-calculator/",
+    "question": "life path number calculator",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 7,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
    {
     "url": "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
     "question": "Personality Number 33/6: Master Healer Traits",
@@ -808,7 +814,7 @@
     "why": "first 70 words cover 1/3 terms of \"site:mysticaldigits.com\"",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 2,
+    "faq_pairs": 7,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -824,47 +830,28 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-15",
+  "crawled": "2026-12-16",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-17",
-   "end": "2026-12-14"
+   "start": "2026-11-18",
+   "end": "2026-12-15"
   },
   "prior": {
-   "start": "2026-10-20",
-   "end": "2026-11-16"
+   "start": "2026-10-21",
+   "end": "2026-11-17"
   },
-  "sessions": 1,
+  "sessions": 0,
   "prior_sessions": 6,
-  "by_source": [
-   {
-    "source": "chatgpt.com",
-    "sessions": 1,
-    "prior": 4
-   }
-  ],
-  "pages": [
-   {
-    "url": "https://mysticaldigits.com/",
-    "sessions": 1,
-    "sources": [
-     "chatgpt.com"
-    ],
-    "google_index": "indexed",
-    "google_verdict": "Submitted and indexed",
-    "bing_ai_citations": null,
-    "answer_first": false,
-    "crawlers_ok": true
-   }
-  ],
+  "by_source": [],
+  "pages": [],
   "eligible": {
    "checked": 22,
-   "eligible": 13,
+   "eligible": 12,
    "index_and_crawl": 15,
-   "answer_first": 18
+   "answer_first": 17
   },
   "bing_ai": {
    "status": "missing",
@@ -875,8 +862,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
-  "updated": "2026-12-15"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+  "updated": "2026-12-16"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -981,24 +968,8 @@
    "status": "new",
    "existing_action": null,
    "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career",
-   "kind": "original_evidence",
-   "action": "on /angel-number-111-meaning-in-love-twin-flames-career/, add what you tested, measured or photographed yourself",
-   "page": "https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 19 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 19,
-   "est": "est. 19 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
   }
  ],
- "actions_total": 5,
- "actions_new": 5
+ "actions_total": 4,
+ "actions_new": 4
 }

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-02",
-    "modified": 3,
-    "share": 0.022,
-    "engine": 0
-   },
    {
     "date": "2026-12-07",
     "modified": 1,
@@ -48,6 +42,12 @@
     "date": "2026-12-13",
     "modified": 1,
     "share": 0.007,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 11,
+    "share": 0.08,
     "engine": 0
    }
   ],
@@ -203,15 +203,15 @@
   }
  ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
   "audited": 150,
-  "wordpress_day": "2026-12-09",
+  "wordpress_day": "2026-12-16",
   "wordpress_posts": 150,
   "wordpress_complete": true,
-  "stale_year_pages": 11,
+  "stale_year_pages": 10,
   "claim_pages": 0,
-  "refreshable_pages": 9,
+  "refreshable_pages": 8,
   "info_only_pages": 2,
   "pages": [
    {
@@ -256,27 +256,6 @@
       "where": "intro",
       "year": 2024,
       "text": "The Ultimate French Bulldog Coat Colors & Patterns Bible: Recognized, Rare & Cost-Breakers in 2024: start with a practical baseline, apply one change at a time, and monitor your French Bulldog's respo",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
-    "title": "French Bulldog Hydration Tips: Vet-Informed Guide",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Why Are French Bulldogs So Vulnerable To Dehydration And Overheating In 2025?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "What Common French Bulldog Hydration Myths In 2025 Should I Stop Believing?",
       "source": "wordpress"
      }
     ],

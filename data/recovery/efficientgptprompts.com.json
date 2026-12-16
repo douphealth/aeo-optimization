@@ -10946,7 +10946,10 @@
       },
       "14": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-30",
@@ -10999,14 +11002,17 @@
     },
     "14": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-30",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/cyberpunk-ya-writing-ideas": {
    "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
@@ -11025,7 +11031,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -11072,7 +11081,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -11083,7 +11095,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/fairy-tale-rewriting-ideas": {
    "url": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
@@ -11102,7 +11114,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -11123,7 +11138,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -11134,7 +11152,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts": {
    "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
@@ -11271,6 +11289,35 @@
       },
       "28": {
        "due": "2026-12-28",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/psychological-horror-writing-ideas/",
+     "live_at": "2026-12-15T03:32:53Z",
+     "request_id": "ab897cd58f87",
+     "op_id": "b9ce3c127e9408ad",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:53Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
        "state": null
       }
      }
@@ -12606,6 +12653,384 @@
     }
    },
    "inspect_queued": false
+  },
+  "efficientgptprompts.com/journey-through-time-prompts": {
+   "url": "https://efficientgptprompts.com/journey-through-time-prompts/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+     "live_at": "2026-12-15T03:30:54Z",
+     "request_id": "77445613a12b",
+     "op_id": "f52c4b7ec962ecd2",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:30:54Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/victorian-era-horror-writing-prompts": {
+   "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/the-victorian-age-society-and-change/",
+     "live_at": "2026-12-15T03:31:01Z",
+     "request_id": "6b72d839609e",
+     "op_id": "03d8986930378ba5",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:01Z",
+     "verification_source": "live_fix_record",
+     "cause": "noindex",
+     "baseline": {
+      "state": "Excluded by ‘noindex’ tag",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Excluded by ‘noindex’ tag",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/the-influence-of-celebrity-culture-on-society": {
+   "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/the-celebritys-last-night/",
+     "live_at": "2026-12-15T03:31:28Z",
+     "request_id": "7e8944e5be99",
+     "op_id": "116b0604290d7e1b",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:28Z",
+     "verification_source": "live_fix_record",
+     "cause": "noindex",
+     "baseline": {
+      "state": "Excluded by ‘noindex’ tag",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Excluded by ‘noindex’ tag",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings": {
+   "url": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/virtual-reality-ya-story-ideas/",
+     "live_at": "2026-12-15T03:31:35Z",
+     "request_id": "b306e54de7c9",
+     "op_id": "a365a2628127956d",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:35Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/middle-school-debate-topics": {
+   "url": "https://efficientgptprompts.com/middle-school-debate-topics/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
+     "live_at": "2026-12-15T03:31:41Z",
+     "request_id": "1a97e7c248af",
+     "op_id": "ae04322799ef9649",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:41Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/the-mystery-of-the-night-sky": {
+   "url": "https://efficientgptprompts.com/the-mystery-of-the-night-sky/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/cosmic-wonder-and-space-exploration/",
+     "live_at": "2026-12-15T03:31:48Z",
+     "request_id": "7483786720ab",
+     "op_id": "777f0abf6e3cbc90",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:48Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/pirate-adventure-writing-prompts": {
+   "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/the-golden-age-of-piracy-adventures-at-sea/",
+     "live_at": "2026-12-15T03:32:46Z",
+     "request_id": "ce953526bb79",
+     "op_id": "4bf1d24167dedfd3",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:46Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-16",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -3786,6 +3786,38 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/the-1600-calorie-meal-plan-lose-weight-feel-great",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/the-1600-calorie-meal-plan-lose-weight-feel-great/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3844,6 +3876,14 @@
   {
    "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
    "href": "/nutrition-plan-how-to-choose-the-right-foods-for-you/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
+   "href": "/ranking-the-best-creatine-for-men/",
    "status": 404,
    "location": null,
    "final_status": null,
@@ -3940,6 +3980,14 @@
   {
    "source": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
    "href": "https://gearuptofit.com/low-carb-diet-or-cutting-calories-is-the-most-effective-weight-loss-solution/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
+   "href": "https://gearuptofit.com/resting-metabolic-rate-rmr-calculation-tool/",
    "status": 404,
    "location": null,
    "final_status": null,
@@ -5090,6 +5138,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+   "href": "https://gearuptofit.com/nutrition/why-carbs-are-good-for-runners-fueling-your-runs/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5142,6 +5198,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-fitness-trackers/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -5210,6 +5274,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5442,6 +5514,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/best-running-shoes-for-women/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5462,6 +5542,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-running-shoes-for-women/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -5790,6 +5878,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-walking-shoes/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -6866,6 +6962,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/hoka-speedgoat-7/",
+   "href": "https://gearuptofit.com/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -7264,6 +7368,14 @@
    "location": "https://fitness-plan.gearuptofit.com/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/nike-vomero-18/",
+   "href": "https://gearuptofit.com/review-disclosure/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
   },
   {
    "source": "https://gearuptofit.com/review/nike-vomero-plus/",
@@ -7722,6 +7834,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -7766,6 +7886,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/smartwatch-awards/",
+   "href": "/review/",
+   "status": 301,
+   "location": "https://gearuptofit.com/reviews/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -8160,6 +8288,14 @@
    "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/running-nutrition-guide/",
+   "href": "https://gearuptofit.com/nutrition/why-carbs-are-good-for-runners-fueling-your-runs/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
   },
   {
    "source": "https://gearuptofit.com/running-shoe-decision-guide/",
@@ -9403,6 +9539,14 @@
   },
   {
    "source": "https://gearuptofit.com/terms-of-service/",
+   "href": "/privacy-policy-2/",
+   "status": 301,
+   "location": "https://gearuptofit.com/privacy-policy/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/terms-of-service/",
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
@@ -9794,6 +9938,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+   "href": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad",
+   "status": 301,
+   "location": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -9932,6 +10084,14 @@
   {
    "source": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
    "href": "https://gearuptofit.com/how-to-perform-long-fasts/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
+   "href": "https://gearuptofit.com/organifi-green-drink-review/",
    "status": 404,
    "location": null,
    "final_status": null,

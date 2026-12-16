@@ -1,9 +1,9 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
-  "author_pages": false,
+  "author_pages": true,
   "contact": true
  },
  "edit_velocity": {
@@ -61,6 +61,12 @@
     "modified": 5,
     "share": 0.037,
     "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 10,
+    "share": 0.074,
+    "engine": 0
    }
   ],
   "max_share": 0.119,
@@ -71,12 +77,11 @@
    "owner_modified": 16,
    "engine": 0,
    "posts": 135,
-   "visible": 16,
-   "clicks_28d": 1,
+   "visible": 15,
+   "clicks_28d": 0,
    "urls": [
     "https://plantastichaven.com/philodendron-cordatum-care/",
     "https://plantastichaven.com/heart-shaped-leaves/",
-    "https://plantastichaven.com/can-spider-plants-live-outside/",
     "https://plantastichaven.com/philodendron-red-emerald-care/",
     "https://plantastichaven.com/lemon-lime-philodendron-care/",
     "https://plantastichaven.com/how-to-propagate-philodendron-selloum/",
@@ -93,11 +98,250 @@
    ]
   }
  },
- "exposed": [],
+ "exposed": [
+  {
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "title": "Philodendron Dripping Water? Guttation vs. Overwatering",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 9
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
+   "title": "Best Houseplants for Air-Conditioned Rooms That Handle Dry Air",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 2
+  },
+  {
+   "url": "https://plantastichaven.com/houseplant-subscription-boxes/",
+   "title": "Best Plant Subscription Boxes for Beginners: How to Choose One",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 18,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/",
+   "title": "8 Proven Fertilizing Tips for Philodendron Growth in 2026",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+   "title": "Philodendron Propagation Methods: Water, Soil, and Air Layering",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/pothos-and-philodendron-differences/",
+   "title": "Pothos vs Philodendron: How to Tell the Difference and Pick the Right One",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 14,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-for-bathrooms/",
+   "title": "15 Best Houseplants for Bathrooms by Light and Humidity",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 13,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-for-office-spaces/",
+   "title": "17 Best Office Plants for Productivity & Air Quality",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 13,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/kitchen-houseplants/",
+   "title": "Best Kitchen Plants by Light, Space and Care Needs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 13,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-for-bedrooms/",
+   "title": "Bedroom Plants for Sleep: 9 Top Picks (2026)",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 12,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/air-purifying-houseplants/",
+   "title": "10 Air-Purifying Houseplants: Light, Care and Pet Safety",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "citations"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/best-indoor-plants/",
+   "title": "Best Indoor Plants by Light, Space & Pets | PlantasticHaven",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "author",
+    "methodology"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/diy-macrame-plant-hangers/",
+   "title": "10 DIY Macrame Plant Hangers: Step-by-Step Patterns for Beginners",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "title": "5 Easy Houseplants for Beginners: Light, Water & Pets",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "author",
+    "methodology"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+   "title": "Best Environment for Philodendrons: Light, Temperature, Humidity & Soil",
+   "intent": "best",
+   "missing": [
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
+   "title": "Best Pot for a Spider Plant: Size, Drainage & When to Repot",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-for-low-light/",
+   "title": "9 Best Low-Light Houseplants for Dim Rooms & North Windows",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-orange-flowers/",
+   "title": "7 House Plants With Orange Flowers - PlantasticHaven",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "author",
+    "citations"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-white-flowers/",
+   "title": "25 Best Houseplants with White Flowers (2026 Guide)",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/maranta-vs-calathea/",
+   "title": "Maranta vs Calathea: Differences, Care & Which Is Easier",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://plantastichaven.com/houseplants-with-colorful-foliage/",
+   "title": "17 Colorful Houseplants to Brighten Any Space [2026 Update]",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  }
+ ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
-  "audited": 161,
+  "audited": 162,
   "wordpress_day": "2026-12-11",
   "wordpress_posts": 136,
   "wordpress_complete": true,

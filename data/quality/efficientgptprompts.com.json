@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-02",
-    "modified": 11,
-    "share": 0.024,
-    "engine": 1
-   },
    {
     "date": "2026-12-03",
     "modified": 12,
@@ -73,6 +67,12 @@
     "modified": 1,
     "share": 0.002,
     "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 9,
+    "share": 0.019,
+    "engine": 0
    }
   ],
   "max_share": 0.806,
@@ -83,8 +83,8 @@
    "owner_modified": 375,
    "engine": 0,
    "posts": 465,
-   "visible": 374,
-   "clicks_28d": 3,
+   "visible": 368,
+   "clicks_28d": 1,
    "urls": [
     "https://efficientgptprompts.com/life-lessons-journal-prompts/",
     "https://efficientgptprompts.com/comedic-situations-and-setups/",
@@ -139,12 +139,25 @@
    ]
   }
  },
- "exposed": [],
+ "exposed": [
+  {
+   "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
+   "title": "Nature Journal Prompts: 40 Ideas and Nature Essay Topics",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 1,
+   "clicks_28d": 2
+  }
+ ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
   "audited": 490,
-  "wordpress_day": "2026-12-09",
+  "wordpress_day": "2026-12-16",
   "wordpress_posts": 465,
   "wordpress_complete": true,
   "stale_year_pages": 0,

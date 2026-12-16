@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-15",
-   "end": "2026-12-12",
+   "start": "2026-11-16",
+   "end": "2026-12-13",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 42,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-10",
-   "end": "2026-12-14",
+   "start": "2026-11-11",
+   "end": "2026-12-15",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 93,
    "important": 17,
    "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-15",
-   "age_days": 1,
+   "checked_newest": "2026-12-16",
+   "age_days": 2,
    "v2_rows": 93,
    "full_text": false,
    "stale": false
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 14,
+   "age_days": 15,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-10",
-   "end": "2026-12-14"
+   "start": "2026-11-11",
+   "end": "2026-12-15"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 12,
@@ -110,6 +110,18 @@
     "google_index": "URL is unknown to Google"
    },
    {
+    "url": "https://affiliatemarketingforsuccess.com/",
+    "sessions": 1,
+    "key_events": 0,
+    "assistant_channel": 1,
+    "first": "2026-12-15",
+    "last": "2026-12-15",
+    "sources": {
+     "chatgpt.com": 1
+    },
+    "google_index": "Submitted and indexed"
+   },
+   {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
     "sessions": 1,
     "key_events": 0,
@@ -134,18 +146,6 @@
     "google_index": "URL is unknown to Google"
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 0,
-    "first": "2026-11-10",
-    "last": "2026-11-10",
-    "sources": {
-     "perplexity": 1
-    },
-    "google_index": null
-   },
-   {
     "url": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
     "sessions": 1,
     "key_events": 0,
@@ -161,13 +161,13 @@
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 4,
+   "inspected": 5,
    "not_indexed": 4,
-   "not_inspected": 2
+   "not_inspected": 1
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 41,
+   "count": 40,
    "pages": [
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
@@ -178,11 +178,6 @@
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
      "clicks": 1,
      "impressions": 163
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/",
-     "clicks": 4,
-     "impressions": 26
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
@@ -208,6 +203,11 @@
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
      "clicks": 0,
      "impressions": 12
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
+     "clicks": 0,
+     "impressions": 8
     }
    ]
   },
@@ -246,10 +246,18 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 3,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
+    "seen": 2,
+    "not_seen": [
+     {
+      "q": "how pinterest affiliate marketing works",
+      "intent": "how",
+      "impressions": 4,
+      "position": 4.5,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 4,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -260,14 +268,18 @@
     "queries": 10,
     "intents": {
      "core": {
-      "queries": 5,
-      "impressions": 80
+      "queries": 4,
+      "impressions": 71
      },
      "how": {
       "queries": 2,
       "impressions": 23
      },
      "examples": {
+      "queries": 1,
+      "impressions": 9
+     },
+     "for_audience": {
       "queries": 1,
       "impressions": 9
      },
@@ -282,8 +294,15 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 2,
+    "seen": 0,
     "not_seen": [
+     {
+      "q": "instagram affiliate marketing guide",
+      "intent": "how",
+      "impressions": 17,
+      "position": 15.8,
+      "seen": false
+     },
      {
       "q": "affiliate marketing on instagram examples",
       "intent": "examples",
@@ -292,22 +311,22 @@
       "seen": false
      },
      {
-      "q": "top affiliate marketers on instagram",
-      "intent": "best",
-      "impressions": 4,
-      "position": 46.2,
+      "q": "instagram affiliate marketing for beginners",
+      "intent": "for_audience",
+      "impressions": 9,
+      "position": 17.1,
       "seen": false
      },
      {
-      "q": "instagram affiliate link template",
-      "intent": "tool",
-      "impressions": 3,
-      "position": 24.3,
+      "q": "how to use instagram affiliate",
+      "intent": "how",
+      "impressions": 6,
+      "position": 21.5,
       "seen": false
      }
     ],
-    "not_seen_total": 3,
-    "not_seen_impressions": 16,
+    "not_seen_total": 6,
+    "not_seen_impressions": 48,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -421,8 +440,8 @@
     "id": "q5",
     "q": "How to earn money on pinterest affiliate links",
     "monitor": "buyer",
-    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-    "lead": "partly"
+    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+    "lead": "no"
    },
    {
     "id": "q6",
@@ -436,7 +455,7 @@
     "q": "Top pinterest affiliate marketing tips",
     "monitor": "buyer",
     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-    "lead": "yes"
+    "lead": "partly"
    },
    {
     "id": "q8",
@@ -464,7 +483,7 @@
     "q": "When affiliate marketing throughn pinterest what photos or videos should i use",
     "monitor": "buyer",
     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-    "lead": "yes"
+    "lead": "partly"
    },
    {
     "id": "q12",
@@ -485,7 +504,7 @@
     "q": "Pinterest affilate marketing best links",
     "monitor": "buyer",
     "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-    "lead": "yes"
+    "lead": "no"
    },
    {
     "id": "q15",
@@ -520,7 +539,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 5,
   "conflicts": 0,
   "by_owner": {},
@@ -535,10 +554,10 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 16,
-  "listed": 3,
+  "listed": 4,
   "unknown_rows": 0,
   "known": 16,
-  "listed_known": 3,
+  "listed_known": 4,
   "first_hand_unknown": 0,
   "no_byline": 1,
   "pages": [
@@ -553,6 +572,20 @@
      "own_images",
      "author",
      "numbers_or_tables"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 5,
+    "impressions": 352,
+    "missing": [
+     "first_hand",
+     "own_images"
     ],
     "unknown": [],
     "no_first_hand": true,
@@ -580,8 +613,7 @@
     "impressions": 3,
     "missing": [
      "first_hand",
-     "own_images",
-     "methodology"
+     "own_images"
     ],
     "unknown": [],
     "no_first_hand": true,
@@ -600,8 +632,8 @@
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 4,
-   "partly": 0,
+   "yes": 3,
+   "partly": 1,
    "no": 0
   },
   "faq_weak_pages": 1,
@@ -637,9 +669,9 @@
     "draft": false
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-    "question": "YouTube Affiliate Marketing: How to Set Up Affiliate Links and Earn (2026)",
-    "question_source": "title",
+    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+    "question": "pinterest affiliate marketing",
+    "question_source": "query",
     "lead": "partly",
     "why": "first 70 words state no answer",
     "lead_issue": null,
@@ -664,15 +696,15 @@
    },
    {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
-    "question": "Amazon Affiliate Program (Amazon Associates): 2026 Rates, Rules and Approval Guide",
+    "question": "Amazon Associates Guide: Commission Rates, Approval & Rules",
     "question_source": "title",
     "lead": "yes",
     "why": "answers in the first 70 words",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 8,
+    "faq_pairs": 7,
     "faq_weak": [
-     "How much does the Amazon affiliate program pay?"
+     "Why are Amazon clicks not earning money?"
     ],
     "faq_weak_total": 1,
     "draft": false
@@ -688,25 +720,25 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-15",
+  "crawled": "2026-12-16",
   "problems_more": 0
  },
  "ai_visibility": {
-  "status": "too_few",
+  "status": "measured",
   "period": {
-   "start": "2026-11-17",
-   "end": "2026-12-14"
+   "start": "2026-11-18",
+   "end": "2026-12-15"
   },
   "prior": {
-   "start": "2026-10-20",
-   "end": "2026-11-16"
+   "start": "2026-10-21",
+   "end": "2026-11-17"
   },
-  "sessions": 9,
+  "sessions": 10,
   "prior_sessions": 8,
   "by_source": [
    {
     "source": "chatgpt.com",
-    "sessions": 4,
+    "sessions": 5,
     "prior": 5
    },
    {
@@ -744,6 +776,18 @@
     "bing_ai_citations": null,
     "answer_first": null,
     "crawlers_ok": null
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "indexed",
+    "google_verdict": "Submitted and indexed",
+    "bing_ai_citations": null,
+    "answer_first": true,
+    "crawlers_ok": true
    },
    {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
@@ -797,8 +841,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
-  "updated": "2026-12-15"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+  "updated": "2026-12-16"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -847,7 +891,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/impact-affiliate-network-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-17..2026-12-14: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-18..2026-12-15: 4 AI-assistant sessions (l.meta.ai); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 4,
    "est": "est. 4 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -855,6 +899,38 @@
    "status": "new",
    "existing_action": null,
    "rank": 1
+  },
+  {
+   "key": "geo:answer_extraction:affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest",
+   "kind": "answer_extraction",
+   "action": "answer \"pinterest affiliate marketing\" in the opening sentences of /affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 352 impressions, 5 clicks",
+   "metric": "impressions",
+   "value": 352,
+   "est": "est. 352 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 2
+  },
+  {
+   "key": "geo:original_evidence:affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest",
+   "kind": "original_evidence",
+   "action": "on /affiliate-marketing/affiliate-marketing-on-pinterest/, add what you tested, measured or photographed yourself",
+   "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 352 impressions, 5 clicks",
+   "metric": "impressions",
+   "value": 352,
+   "est": "est. 352 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 3
   },
   {
    "key": "geo:answer_extraction:affiliatemarketingforsuccess.com/tools/affiliate-link-generator",
@@ -870,7 +946,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 2
+   "rank": 4
   },
   {
    "key": "geo:original_evidence:affiliatemarketingforsuccess.com/tools/affiliate-link-generator",
@@ -886,7 +962,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 3
+   "rank": 5
   },
   {
    "key": "geo:answer_extraction:affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide",
@@ -895,14 +971,14 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: yes (answers in the first 70 words); 1 of 8 FAQ answers do not answer first; 4 impressions, 0 clicks",
+   "evidence": "lead: yes (answers in the first 70 words); 1 of 7 FAQ answers do not answer first; 4 impressions, 0 clicks",
    "metric": "impressions",
    "value": 4,
    "est": "est. 4 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 6
   },
   {
    "key": "geo:original_evidence:affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing",
@@ -911,14 +987,14 @@
    "page": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, methodology; 3 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 3 impressions, 0 clicks",
    "metric": "impressions",
    "value": 3,
    "est": "est. 3 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 7
   },
   {
    "key": "geo:ai_index:affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
@@ -927,39 +1003,7 @@
    "page": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-17..2026-12-14: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
-   "metric": "ai_sessions",
-   "value": 1,
-   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "medium",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
-  },
-  {
-   "key": "geo:ai_index:affiliatemarketingforsuccess.com/contact-us",
-   "kind": "ai_index",
-   "action": "find why Google does not index /contact-us (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
-   "page": "https://affiliatemarketingforsuccess.com/contact-us",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "GA4 2026-11-17..2026-12-14: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
-   "metric": "ai_sessions",
-   "value": 1,
-   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "medium",
-   "status": "new",
-   "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:ai_index:affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
-   "kind": "ai_index",
-   "action": "find why Google does not index /review/systeme-io-affiliate-program-review (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
-   "page": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "GA4 2026-11-17..2026-12-14: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-18..2026-12-15: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -969,22 +1013,38 @@
    "rank": 8
   },
   {
-   "key": "geo:original_evidence:affiliatemarketingforsuccess.com/contact-us",
-   "kind": "original_evidence",
-   "action": "on /contact-us/, add what you tested, measured or photographed yourself and show who wrote it (a byline linked to an author page)",
-   "page": "https://affiliatemarketingforsuccess.com/contact-us/",
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/contact-us",
+   "kind": "ai_index",
+   "action": "find why Google does not index /contact-us (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/contact-us",
    "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, author, numbers or tables; 1 AI-assistant session (GA4); no search data",
+   "effort": "S",
+   "evidence": "GA4 2026-11-18..2026-12-15: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
+   "confidence": "medium",
    "status": "new",
    "existing_action": null,
    "rank": 9
+  },
+  {
+   "key": "geo:ai_index:affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
+   "kind": "ai_index",
+   "action": "find why Google does not index /review/systeme-io-affiliate-program-review (\"URL is unknown to Google\"): link it from indexed pages, fix what URL Inspection names, then request indexing in Search Console",
+   "page": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
+   "owner": "owner",
+   "effort": "S",
+   "evidence": "GA4 2026-11-18..2026-12-15: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "metric": "ai_sessions",
+   "value": 1,
+   "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
+   "confidence": "medium",
+   "status": "new",
+   "existing_action": null,
+   "rank": 10
   }
  ],
- "actions_total": 9,
- "actions_new": 9
+ "actions_total": 11,
+ "actions_new": 11
 }

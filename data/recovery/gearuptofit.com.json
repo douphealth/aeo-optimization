@@ -16065,7 +16065,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -16112,7 +16115,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -16123,7 +16129,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/running/treadmill-weight-loss-workout": {
    "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
@@ -16142,7 +16148,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -16163,7 +16172,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -16174,7 +16186,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners": {
    "url": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
@@ -16193,7 +16205,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -16240,7 +16255,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -16251,7 +16269,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/running/heart-rate-training-for-runners": {
    "url": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
@@ -16270,7 +16288,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -16317,7 +16338,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -16328,7 +16352,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism": {
    "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
@@ -16426,15 +16450,15 @@
      "checks": {
       "7": {
        "due": "2026-12-07",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-09",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-14",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-16",
        "changed": null,
        "direction": "unknown"
       },
@@ -16453,15 +16477,15 @@
    "checks": {
     "7": {
      "due": "2026-12-07",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-09",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-14",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-16",
      "changed": null,
      "direction": "unknown"
     },
@@ -16470,7 +16494,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60": {
    "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
@@ -16570,6 +16594,35 @@
       },
       "28": {
        "due": "2026-12-28",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/fitness/crossfit-workouts-for-beginners/",
+     "live_at": "2026-12-15T03:34:43Z",
+     "request_id": "dcae5290e85a",
+     "op_id": "353bdd0287397a2b",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:43Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
        "state": null
       }
      }
@@ -17966,8 +18019,8 @@
      "verification_source": "live_fix_record",
      "cause": "crawled_not_indexed",
      "baseline": {
-      "state": "Crawled - currently not indexed",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -17987,8 +18040,8 @@
    ],
    "first_live": "2026-12-13",
    "baseline": {
-    "state": "Crawled - currently not indexed",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18004,7 +18057,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/puma-magmax-2": {
    "url": "https://gearuptofit.com/review/puma-magmax-2/",
@@ -18160,6 +18213,654 @@
     },
     "28": {
      "due": "2027-01-10",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/fitness/vo2-max-improving-running-performance": {
+   "url": "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
+   "repairs": [
+    {
+     "kind": "internal_redirect",
+     "from": "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
+     "live_at": "2026-12-15T03:33:11Z",
+     "request_id": "1a3cb086a167",
+     "op_id": "90f4620d236aad6e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:11Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/running/zone-2-running-calculator": {
+   "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
+     "live_at": "2026-12-15T03:33:47Z",
+     "request_id": "94514de45de3",
+     "op_id": "fb03869ad590c241",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:47Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-09"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-09"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/running/how-to-choose-the-right-running-shoes": {
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/shoe-finder/",
+     "live_at": "2026-12-15T03:33:51Z",
+     "request_id": "ff752a099360",
+     "op_id": "69b6f6f4deb78d4c",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:51Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/review/saucony-endorphin-speed-5": {
+   "url": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+     "live_at": "2026-12-15T03:33:55Z",
+     "request_id": "e6648201ed19",
+     "op_id": "307a26db266547dc",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:55Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-09"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-09"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/fitness/pistol-squats-exercise": {
+   "url": "https://gearuptofit.com/fitness/pistol-squats-exercise/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
+     "live_at": "2026-12-15T03:34:03Z",
+     "request_id": "5500f801c8ae",
+     "op_id": "ef7f86eb45dbbf73",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:03Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/review/hoka-clifton-pro": {
+   "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/review/nike-vomero-plus/",
+     "live_at": "2026-12-15T03:34:07Z",
+     "request_id": "5013d85a2eab",
+     "op_id": "70bd0e1d30260f75",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:07Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-09"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-09"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/running/running-stress-management": {
+   "url": "https://gearuptofit.com/running/running-stress-management/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/running/running-2-miles-a-day/",
+     "live_at": "2026-12-15T03:34:15Z",
+     "request_id": "38c0939965f3",
+     "op_id": "7f7a878d5b219db5",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:15Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator": {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+     "live_at": "2026-12-15T03:34:22Z",
+     "request_id": "541bc045519e",
+     "op_id": "c2d91cd152412d8a",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:22Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/fitness/how-to-set-fitness-goals": {
+   "url": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
+     "live_at": "2026-12-15T03:34:29Z",
+     "request_id": "ae45d264ef3f",
+     "op_id": "35220c70356c6f36",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:29Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/fitness/how-to-track-your-fitness-progress": {
+   "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
+     "live_at": "2026-12-15T03:34:39Z",
+     "request_id": "c6afb4faa8d0",
+     "op_id": "334051b3eede1a0c",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:39Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "gearuptofit.com/review/bowflex-selecttech-552": {
+   "url": "https://gearuptofit.com/review/bowflex-selecttech-552/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+     "live_at": "2026-12-15T03:34:46Z",
+     "request_id": "fae0dd0f9e3c",
+     "op_id": "e75ea6b4b1fe24ed",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:46Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": false
+  },
+  "gearuptofit.com/review/best-running-shoes-for-supination-high-arches": {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+     "live_at": "2026-12-15T03:34:54Z",
+     "request_id": "b47e9aaf6069",
+     "op_id": "cd55f349a63614c9",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:54Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
      "state": null
     }
    },

@@ -18236,7 +18236,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18362,7 +18365,10 @@
       },
       "14": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-30",
@@ -18384,7 +18390,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18412,14 +18421,17 @@
     },
     "14": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-30",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean": {
    "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/?utm_source=wp-content-optimizer&utm_medium=internal-link&utm_campaign=content-hub-automation",
@@ -18438,8 +18450,8 @@
      "checks": {
       "7": {
        "due": "2026-12-15",
-       "state": null,
-       "inspected": null,
+       "state": "indexed",
+       "inspected": "2026-12-16",
        "changed": null,
        "direction": "unknown"
       },
@@ -18467,7 +18479,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": "indexed",
+       "inspected": "2026-12-16",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18495,8 +18510,8 @@
      "checks": {
       "7": {
        "due": "2026-12-13",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-13",
+       "state": "indexed",
+       "inspected": "2026-12-16",
        "changed": null,
        "direction": "unknown"
       },
@@ -18526,8 +18541,8 @@
      "checks": {
       "7": {
        "due": "2026-12-14",
-       "state": null,
-       "inspected": null,
+       "state": "indexed",
+       "inspected": "2026-12-16",
        "changed": null,
        "direction": "unknown"
       },
@@ -18550,8 +18565,8 @@
    "checks": {
     "7": {
      "due": "2026-12-13",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-13",
+     "state": "indexed",
+     "inspected": "2026-12-16",
      "changed": null,
      "direction": "unknown"
     },
@@ -18564,7 +18579,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/numerology-name-change-after-divorce": {
    "url": "https://mysticaldigits.com/numerology-name-change-after-divorce/",
@@ -18583,7 +18598,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18719,13 +18737,16 @@
      "cause": "not_discovered",
      "attribution": "legacy_unverified",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-08"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-16",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18745,8 +18766,8 @@
      "cause": "not_discovered",
      "attribution": "legacy_unverified",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-08"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18766,13 +18787,16 @@
    ],
    "first_live": "2026-12-09",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-08"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-16",
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -18783,7 +18807,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/numerology-in-relationship-counseling": {
    "url": "https://mysticaldigits.com/numerology-in-relationship-counseling/",
@@ -18802,7 +18826,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18823,7 +18850,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -18834,7 +18864,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/astrology-and-self-discovery": {
    "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
@@ -18853,7 +18883,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -18970,7 +19003,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -19017,7 +19053,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -19028,7 +19067,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology": {
    "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
@@ -19994,7 +20033,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -20197,6 +20239,35 @@
       },
       "28": {
        "due": "2026-12-29",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_redirect",
+     "from": "https://mysticaldigits.com/angel-number-1221-meaning/",
+     "live_at": "2026-12-15T03:30:32Z",
+     "request_id": "979c0cd95769",
+     "op_id": "ee01d8ca980c3620",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:30:32Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
        "state": null
       }
      }
@@ -20886,6 +20957,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_redirect",
+     "from": "https://mysticaldigits.com/astro-seeks-insights-on-numerology/",
+     "live_at": "2026-12-15T03:31:15Z",
+     "request_id": "1a1b984dd936",
+     "op_id": "62cab59f64b0c76b",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:15Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-06",
@@ -21282,7 +21382,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21303,7 +21406,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21314,7 +21420,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/astrology-and-life-path-numbers": {
    "url": "https://mysticaldigits.com/astrology-and-life-path-numbers/",
@@ -21335,7 +21441,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21356,7 +21465,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21367,7 +21479,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/connection-between-the-bible-and-astrology": {
    "url": "https://mysticaldigits.com/connection-between-the-bible-and-astrology/",
@@ -21388,7 +21500,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21409,7 +21524,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21420,7 +21538,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35": {
    "url": "https://mysticaldigits.com/demystifying-numerology-delving-into-life-path-number-35/",
@@ -21441,7 +21559,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21462,7 +21583,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21473,7 +21597,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/revealing-the-mysteries-of-19-numerology": {
    "url": "https://mysticaldigits.com/revealing-the-mysteries-of-19-numerology/",
@@ -21494,7 +21618,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21515,7 +21642,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21526,7 +21656,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights": {
    "url": "https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/",
@@ -21547,7 +21677,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21568,7 +21701,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21579,7 +21715,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning": {
    "url": "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/",
@@ -21594,13 +21730,16 @@
      "verification_source": "live_fix_record",
      "cause": "crawled_not_indexed",
      "baseline": {
-      "state": "Crawled - currently not indexed",
-      "inspected": "2026-12-08"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-16",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21615,13 +21754,16 @@
    ],
    "first_live": "2026-12-09",
    "baseline": {
-    "state": "Crawled - currently not indexed",
-    "inspected": "2026-12-08"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-16",
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21632,7 +21774,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/numerology-spiritual-awakening": {
    "url": "https://mysticaldigits.com/numerology-spiritual-awakening/",
@@ -21653,7 +21795,10 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
@@ -21674,7 +21819,10 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
@@ -21685,7 +21833,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/astrology-and-politics-how-celestial-movements-impact-world-events": {
    "url": "https://mysticaldigits.com/astrology-and-politics-how-celestial-movements-impact-world-events/",
@@ -22035,6 +22183,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+     "live_at": "2026-12-15T03:32:09Z",
+     "request_id": "3ef0e4e1408e",
+     "op_id": "7f5227b4196a8907",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:09Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-10",
@@ -22056,7 +22233,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7": {
    "url": "https://mysticaldigits.com/unveiling-the-wisdom-of-numerology-year-7/",
@@ -22283,8 +22460,8 @@
      "verification_source": "live_fix_record",
      "cause": "crawled_not_indexed",
      "baseline": {
-      "state": "Crawled - currently not indexed",
-      "inspected": "2026-12-08"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -22304,8 +22481,8 @@
    ],
    "first_live": "2026-12-11",
    "baseline": {
-    "state": "Crawled - currently not indexed",
-    "inspected": "2026-12-08"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -22321,7 +22498,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six": {
    "url": "https://mysticaldigits.com/dive-into-meaning-and-symbolism-behind-numerology-number-six/",
@@ -22512,6 +22689,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/the-numerology-of-your-dreams-what-do-your-dreams-mean/",
+     "live_at": "2026-12-15T03:32:51Z",
+     "request_id": "40a47e87a7b3",
+     "op_id": "8fa2592f4049b551",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:51Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-11",
@@ -22533,7 +22739,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/how-to-interpret-astrology-signs": {
    "url": "https://mysticaldigits.com/how-to-interpret-astrology-signs/",
@@ -22954,6 +23160,924 @@
     },
     "28": {
      "due": "2027-01-11",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/2-22-numerology": {
+   "url": "https://mysticaldigits.com/2-22-numerology/",
+   "repairs": [
+    {
+     "kind": "internal_redirect",
+     "from": "https://mysticaldigits.com/2-22-numerology/",
+     "live_at": "2026-12-15T03:30:00Z",
+     "request_id": "42ff001c0d1c",
+     "op_id": "4dd12ba0833ede86",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:30:00Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/aries-horoscope-tomorrow-love": {
+   "url": "https://mysticaldigits.com/aries-horoscope-tomorrow-love/",
+   "repairs": [
+    {
+     "kind": "internal_redirect",
+     "from": "https://mysticaldigits.com/aries-horoscope-tomorrow-love/",
+     "live_at": "2026-12-15T03:31:04Z",
+     "request_id": "fb7b3c6fb247",
+     "op_id": "c1a6705c17bb4a14",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:04Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/numerology-shadow-work": {
+   "url": "https://mysticaldigits.com/numerology-shadow-work/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+     "live_at": "2026-12-15T03:31:59Z",
+     "request_id": "30d6c9e8e496",
+     "op_id": "697a8a3235c33085",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:31:59Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/how-to-learn-vedic-numerology-at-home": {
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/advanced-numerological-forecasting/",
+     "live_at": "2026-12-15T03:32:19Z",
+     "request_id": "342cd9484ca5",
+     "op_id": "24acf0040e013fd8",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:19Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/soul-urge-personal-profiles": {
+   "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+     "live_at": "2026-12-15T03:32:30Z",
+     "request_id": "9aa29de45785",
+     "op_id": "fd94080d795c8246",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:30Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology": {
+   "url": "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
+     "live_at": "2026-12-15T03:32:41Z",
+     "request_id": "7d7cb5f27ff3",
+     "op_id": "55c3ed3957feb72b",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:41Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/challenge-numbers-overcome": {
+   "url": "https://mysticaldigits.com/challenge-numbers-overcome/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/revealing-the-power-behind-birth-number-13-in-numerology/",
+     "live_at": "2026-12-15T03:33:01Z",
+     "request_id": "43f60ba38e60",
+     "op_id": "cbc890347a73a00e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:01Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/life-path-number-compatibility": {
+   "url": "https://mysticaldigits.com/life-path-number-compatibility/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/numerology-predictions-how-to-use-numerology-to-forecast-your-future/",
+     "live_at": "2026-12-15T03:33:12Z",
+     "request_id": "5c21e24ee599",
+     "op_id": "80ccffd34dc4aa2c",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:12Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/astrological-birth-chart": {
+   "url": "https://mysticaldigits.com/astrological-birth-chart/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
+     "live_at": "2026-12-15T03:33:22Z",
+     "request_id": "6d9a43dd0c73",
+     "op_id": "185d9e0cbb188576",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:22Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal": {
+   "url": "https://mysticaldigits.com/the-numerology-of-historical-events-what-do-the-numbers-reveal/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/uncover-the-hidden-messages-in-todays-date/",
+     "live_at": "2026-12-15T03:33:33Z",
+     "request_id": "87afec207a51",
+     "op_id": "fd1a5ed09b94c642",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:33Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/numerology-name-correction-for-success": {
+   "url": "https://mysticaldigits.com/numerology-name-correction-for-success/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
+     "live_at": "2026-12-15T03:33:43Z",
+     "request_id": "5239baa7fb75",
+     "op_id": "45b48d3e4c016b00",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:43Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/love-and-harmony-numerology-number-9-marriage": {
+   "url": "https://mysticaldigits.com/love-and-harmony-numerology-number-9-marriage/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/",
+     "live_at": "2026-12-15T03:33:54Z",
+     "request_id": "cbfb0f5e50ef",
+     "op_id": "03487022fca0566e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:33:54Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-12"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/star-signs-impact-numerology-true-impact": {
+   "url": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/mastering-the-basics-of-natal-astrology-a-comprehensive-guide/",
+     "live_at": "2026-12-15T03:34:05Z",
+     "request_id": "70eb2006199d",
+     "op_id": "4635cb53c1801341",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:05Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/overcoming-relationship-challenges-with-numerology": {
+   "url": "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/life-path-number-4-compatibility/",
+     "live_at": "2026-12-15T03:34:20Z",
+     "request_id": "3a4b7b33df26",
+     "op_id": "c6457accc5eb49f5",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:20Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/pythagorean-numerology-calculator-guide": {
+   "url": "https://mysticaldigits.com/pythagorean-numerology-calculator-guide/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
+     "live_at": "2026-12-15T03:34:30Z",
+     "request_id": "36f577057519",
+     "op_id": "e8cbc3ee750de0ad",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:30Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19": {
+   "url": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
+     "live_at": "2026-12-15T03:34:41Z",
+     "request_id": "8533f5319c96",
+     "op_id": "109080a963f954ad",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:34:41Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Discovered - currently not indexed",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "mysticaldigits.com/the-role-of-birthdays-in-relationships": {
+   "url": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://mysticaldigits.com/discover-your-spiritual-number/",
+     "live_at": "2026-12-15T03:35:03Z",
+     "request_id": "958caa4e6f6c",
+     "op_id": "9acc7707ccb7ea58",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:35:03Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-12",
      "state": null
     }
    },

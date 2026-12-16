@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 209 | Stop bulk date changes: 3 of 29 posts (10%) on micegoneguide.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-03 |  |
+| 209 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-12-15 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
@@ -188,6 +188,16 @@ _Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 Surfaces: https://micegoneguide.com/, https://micegoneguide.com/about-us/
 Organization sameAs: none
 
+## Comparison gaps
+
+_AI answer tracking is not used (owner decision): which competitors AI answers name is not measured. Your comparison, alternatives and review pages:_
+
+| page | impressions | clicks | last changed | competitors named |
+|---|---|---|---|---|
+| https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/ | 95.0 | 0.0 | 2026-12-15 | — |
+| https://micegoneguide.com/review-methodology/ | 2.0 | 0.0 | 2026-10-03 | — |
+| https://micegoneguide.com/rats-vs-mice-whats-the-difference/ | 0 | 0 | 2026-11-30 | — |
+
 ## Weekly results
 
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 2259.0}
@@ -202,6 +212,7 @@ Organization sameAs: none
 
 ## Reddit log
 
+- 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -222,7 +233,7 @@ Organization sameAs: none
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-15_
+_Week to 2026-12-16_
 
 ## Docs answerability
 

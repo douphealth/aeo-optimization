@@ -1,10 +1,10 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 74 articles
+- AEO page score: 88/100 over 74 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -17,7 +17,7 @@ _Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 154 | Stop bulk date changes: 7 of 57 posts (12%) on gearuptogrow.com changed their sitemap date on 2026-12-10 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
+| 154 | Stop bulk date changes: 13 of 57 posts (23%) on gearuptogrow.com changed their sitemap date on 2026-12-15 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
 | 283 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/mental-wellness/chronic-stress (noinde | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
@@ -224,6 +224,17 @@ _Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 Surfaces: https://gearuptogrow.com/, https://gearuptogrow.com/about/, https://gearuptogrow.com/contact/, https://facebook.com/gearuptogrow, https://pinterest.com/GearUpto_Grow/
 Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/GearUpto_Grow/
 
+## Comparison gaps
+
+_AI answer tracking is not used (owner decision): which competitors AI answers name is not measured. Your comparison, alternatives and review pages:_
+
+| page | impressions | clicks | last changed | competitors named |
+|---|---|---|---|---|
+| https://gearuptogrow.com/productivity/weekly-review-checklist/ | 384.0 | 1.0 | 2026-12-15 | — |
+| https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/ | 70.0 | 0.0 | 2026-12-15 | — |
+| https://gearuptogrow.com/mental-wellness/burnout-vs-stress/ | 23.0 | 0.0 | 2026-12-01 | — |
+| https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/ | 7.0 | 0.0 | 2026-12-09 | — |
+
 ## Weekly results
 
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 2905.0}
@@ -238,6 +249,7 @@ Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/Ge
 
 ## Reddit log
 
+- 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -258,7 +270,7 @@ Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/Ge
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-15_
+_Week to 2026-12-16_
 
 ## Docs answerability
 

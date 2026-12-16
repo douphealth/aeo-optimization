@@ -749,7 +749,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "ok": true,
     "against": "public rendered page",
     "applied": 1,
@@ -802,15 +802,10 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-15",
-    "ok": true,
+    "date": "2026-12-16",
+    "ok": false,
     "against": "public rendered page",
-    "applied": 1,
-    "skipped": [],
-    "words_before": 2222,
-    "words_after": 2251,
-    "added_headings": [],
-    "removed_headings": []
+    "error": "images would be lost: https://www.youtube-nocookie.com/embed/KpwI760DvLo?autoplay=1&rel=0, https://www.youtube-nocookie.com/embed/8OlyiyOzCm8?autoplay=1&rel=0"
    },
    "preview_file": "reports/2026-12-11/previews/r-plantastichaven-3335-20261211.html"
   }

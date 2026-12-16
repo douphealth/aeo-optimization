@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-15 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 155 | Stop bulk date changes: 48 of 102 posts (47%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-11-30, 25 of them engine saves. Change a pa | quality | grouped | open | 2026-12-01 |  |
+| 155 | Stop bulk date changes: 12 of 77 posts (16%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-15 without an engine save. Change a page' | quality | grouped | open | 2026-12-01 |  |
 | 285 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpres | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 16 new/updated page(s), e.g. /affiliate-marketing/affiliate-marketing-strategies/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 72 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
@@ -235,6 +235,35 @@ _Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
 Surfaces: https://affiliatemarketingforsuccess.com/, https://affiliatemarketingforsuccess.com/about-us/, https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/
 Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/
 
+## Comparison gaps
+
+_AI answer tracking is not used (owner decision): which competitors AI answers name is not measured. Your comparison, alternatives and review pages:_
+
+| page | impressions | clicks | last changed | competitors named |
+|---|---|---|---|---|
+| https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ | 5.0 | 0.0 | 2026-10-03 | — |
+| https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ | 1.0 | 0.0 | 2026-10-03 | — |
+| https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/ | 0 | 0 | 2026-09-08 · stale | — |
+| https://affiliatemarketingforsuccess.com/ai/agility-writer-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/ai/originality-ai-review/ | 0 | 0 | 2026-11-28 | — |
+| https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/ | 0 | 0 | 2026-12-02 | — |
+| https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/ | 0 | 0 | 2026-10-25 | — |
+| https://affiliatemarketingforsuccess.com/review/blogify-ai-review/ | 0 | 0 | 2026-11-28 | — |
+| https://affiliatemarketingforsuccess.com/review/bramework-review/ | 0 | 0 | 2026-11-28 | — |
+| https://affiliatemarketingforsuccess.com/review/clickfunnels/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/copy-ai-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/ | 0 | 0 | 2026-12-15 | — |
+| https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/ | 0 | 0 | 2026-10-03 | — |
+| https://affiliatemarketingforsuccess.com/review/marketmuse-review/ | 0 | 0 | 2026-12-02 | — |
+| https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/pictory-ai-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/quillbot-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/scalenut-review/ | 0 | 0 | 2026-12-02 | — |
+| https://affiliatemarketingforsuccess.com/review/spreadsimple-review/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/ | 0 | 0 | 2026-09-25 | — |
+
 ## Weekly results
 
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 25.0}
@@ -249,6 +278,7 @@ Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, http
 
 ## Reddit log
 
+- 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-11 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -269,7 +299,7 @@ Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, http
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-15_
+_Week to 2026-12-16_
 
 ## Docs answerability
 

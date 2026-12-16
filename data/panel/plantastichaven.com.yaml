@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-16'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 16
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: How to care for string of pearls
+    monitor: buyer
+    from: how to care for string of pearls
+    source: search 570 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: How to care for monstera
+    monitor: buyer
+    from: how to care for monstera
+    source: search 156 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: When to plant string of pearls
+    monitor: buyer
+    from: when to plant string of pearls
+    source: search 127 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: Best indoor plants for low light
+    monitor: buyer
+    from: best indoor plants for low light
+    source: search 23 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Best houseplant for dark room
+    monitor: buyer
+    from: best houseplant for dark room
+    source: search 20 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Best kitchen plants
+    monitor: buyer
+    from: best kitchen plants
+    source: search 16 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-11-28'
   status: awaiting owner
   quota:

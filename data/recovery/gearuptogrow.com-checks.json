@@ -64,5 +64,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-22"
+ },
+ "https://gearuptogrow.com/?pa_number-of-items=1&paged=2": {
+  "day": "2026-12-16",
+  "operation_id": "28bc0d3019f54ef80a9f91eb8bd387de",
+  "owner": null,
+  "before": 301,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
+ },
+ "https://gearuptogrow.com/?pa_product-group=mobile-applications&add_to_wishlist=1492": {
+  "day": "2026-12-16",
+  "operation_id": "682d07baed24eb5ef588b69a7c4e1be0",
+  "owner": null,
+  "before": 301,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
  }
 }

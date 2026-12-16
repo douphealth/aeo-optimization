@@ -64,5 +64,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-22"
+ },
+ "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/": {
+  "day": "2026-12-16",
+  "operation_id": "fd96bd008ec188140b41c040afebf6f1",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/": {
+  "day": "2026-12-16",
+  "operation_id": "75b4d0da04b2d7f6825f6822d46141ee",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
  }
 }

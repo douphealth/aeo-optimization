@@ -64,5 +64,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-22"
+ },
+ "https://efficientgptprompts.com/coming-of-age-story-inspirations/": {
+  "day": "2026-12-16",
+  "operation_id": "43fcf814487567ced56d82fa8ddd5352",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
+ },
+ "https://efficientgptprompts.com/magical-realism-writing-prompts/": {
+  "day": "2026-12-16",
+  "operation_id": "b086354bf11bfbfdc87b2791686e394e",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-23"
  }
 }

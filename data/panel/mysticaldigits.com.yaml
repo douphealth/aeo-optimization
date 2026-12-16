@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-16'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 16
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: What does numerology 5 mean
+    monitor: buyer
+    from: what does numerology 5 mean
+    source: search 7 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: How  many  countries still have the original zodiac
+    monitor: buyer
+    from: how  many  countries still have the original zodiac
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: How to calculate chaldean numerology
+    monitor: buyer
+    from: how to calculate chaldean numerology
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What does it mean when you always see 2222
+    monitor: buyer
+    from: what does it mean when you always see 2222
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Why do i keep seeing 1111
+    monitor: buyer
+    from: why do i keep seeing 1111
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: How to calculate chaldean numbers
+    monitor: buyer
+    from: how to calculate chaldean numbers
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-11-28'
   status: awaiting owner
   quota:

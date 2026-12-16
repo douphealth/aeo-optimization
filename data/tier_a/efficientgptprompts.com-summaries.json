@@ -378,5 +378,20 @@
   "date": "2026-12-14",
   "url": "https://efficientgptprompts.com/world-literature-comparative-essay-prompts/",
   "problem": "the title asks no question (the audit's title and H1)"
+ },
+ "efficientgptprompts.com/dialogue-driven-scenes": {
+  "date": "2026-12-16",
+  "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+  "problem": "the page already opens with an answer"
+ },
+ "efficientgptprompts.com/prompt-engineering-framework-for-llms": {
+  "date": "2026-12-16",
+  "url": "https://efficientgptprompts.com/prompt-engineering-framework-for-llms/",
+  "problem": "the title asks no question (the audit's title and H1)"
+ },
+ "efficientgptprompts.com/historical-events-report-prompts": {
+  "date": "2026-12-16",
+  "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
+  "problem": "no sentence of the page's own prose answers the title"
  }
 }

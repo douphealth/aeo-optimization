@@ -1,22 +1,237 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "picked": [],
  "skipped": [
   {
-   "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+   "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
    "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
+ "sections": [
+  {
+   "url": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Emergency Response for Choking"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick answer",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "How to review labels and claims carefully"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "4. French Bulldog vs. Cavalier King Charles Spaniel: Temperament Wars"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "premium insight",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/calm-whiny-french-bulldog/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Premium Insight"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Puppy Explosion (3-12 weeks)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Plateau (10-14 months)"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "critical warning",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "critical success factors",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip for 2026",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Q3. How soon can I expect results after starting the elimination diet?"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Creating a Stress Barometer"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Snuffle Mats vs. Puzzle Bowls"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Proofing Distractions at Home"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Creating \"Life Reward Bridges\""
+    },
+    {
+     "type": "empty_section",
+     "heading": "Primary Research & Veterinary Sources"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "key takeaways",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "your exact implementation sequence:",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 4
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "critical warning",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Management Summary: The One-Page Cheat Sheet"
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "The Three Reinforcement Traps"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "🚀 critical success factors",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://frenchyfab.com/stop-french-bulldog-barking/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 2
+    }
+   ]
+  }
+ ],
  "candidates": 1,
- "ymyl_pages": 1,
- "counts": {},
+ "ymyl_pages": 0,
+ "counts": {
+  "sections_flagged": 18
+ },
  "timing": {
-  "select": 0.0,
-  "reads": 0.8,
+  "select": 0.9,
+  "reads": 0.6,
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 1,
-  "seconds": 1.6
+  "seconds": 2.5
  }
 }

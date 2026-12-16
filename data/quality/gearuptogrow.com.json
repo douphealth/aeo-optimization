@@ -1,5 +1,5 @@
 {
- "day": "2026-12-15",
+ "day": "2026-12-16",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -43,25 +43,38 @@
     "modified": 2,
     "share": 0.035,
     "engine": 0
+   },
+   {
+    "date": "2026-12-15",
+    "modified": 13,
+    "share": 0.228,
+    "engine": 0
    }
   ],
-  "max_share": 0.123,
+  "max_share": 0.228,
   "alert": true,
   "posts": 57,
   "bulk": {
-   "date": "2026-12-10",
-   "owner_modified": 7,
+   "date": "2026-12-15",
+   "owner_modified": 13,
    "engine": 0,
    "posts": 57,
-   "visible": 6,
-   "clicks_28d": 0,
+   "visible": 13,
+   "clicks_28d": 1,
    "urls": [
-    "https://gearuptogrow.com/productivity/mental-clarity-guide/",
-    "https://gearuptogrow.com/productivity/stop-multitasking/",
-    "https://gearuptogrow.com/learning-development/chunking-method/",
-    "https://gearuptogrow.com/productivity/productivity-mindset/",
+    "https://gearuptogrow.com/blog/",
+    "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+    "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+    "https://gearuptogrow.com/productivity/80-20-rule/",
+    "https://gearuptogrow.com/productivity/task-priority/",
+    "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
+    "https://gearuptogrow.com/productivity/time-blocking-guide/",
+    "https://gearuptogrow.com/productivity/weekly-review-checklist/",
     "https://gearuptogrow.com/productivity/context-switching/",
-    "https://gearuptogrow.com/personal-development/morning-routine/"
+    "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
+    "https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/",
+    "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
+    "https://gearuptogrow.com/productivity/best-todo-list-apps/"
    ]
   }
  },
@@ -85,25 +98,14 @@
    ],
    "affiliate_links": 9,
    "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/",
-   "title": "Pomodoro vs Deep Work: Which Focus Method Should You Use?",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-15",
+  "day": "2026-12-16",
   "year": 2026,
   "audited": 79,
-  "wordpress_day": "2026-12-09",
-  "wordpress_posts": 94,
+  "wordpress_day": "2026-12-16",
+  "wordpress_posts": 85,
   "wordpress_complete": true,
   "stale_year_pages": 0,
   "claim_pages": 0,

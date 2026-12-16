@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-15",
-   "end": "2026-12-12",
+   "start": "2026-11-16",
+   "end": "2026-12-13",
    "age_days": 3,
    "queries": 18,
    "pages": 22,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 244,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-10",
-   "end": "2026-12-14",
+   "start": "2026-11-11",
+   "end": "2026-12-15",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 150,
    "important": 24,
    "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-15",
-   "age_days": 1,
+   "checked_newest": "2026-12-16",
+   "age_days": 2,
    "v2_rows": 150,
    "full_text": false,
    "stale": false
@@ -43,13 +43,13 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-10",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 14,
+   "age_days": 15,
    "drafts": 0,
    "stale": false
   },
@@ -65,7 +65,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "bing_ai": {
    "status": "missing",
@@ -77,8 +77,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-10",
-   "end": "2026-12-14"
+   "start": "2026-11-11",
+   "end": "2026-12-15"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -194,15 +194,8 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 2,
+    "seen": 3,
     "not_seen": [
-     {
-      "q": "french bulldog breathing issues",
-      "intent": "troubleshoot",
-      "impressions": 6,
-      "position": 4.0,
-      "seen": false
-     },
      {
       "q": "what does labored breathing sound like on a frenxh bulldog",
       "intent": "what",
@@ -211,8 +204,8 @@
       "seen": false
      }
     ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 8,
+    "not_seen_total": 1,
+    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -435,17 +428,17 @@
       "seen": false
      },
      {
+      "q": "when fo fluffy frenchies go into heat and how often",
+      "intent": "how",
+      "impressions": 2,
+      "position": 4.0,
+      "seen": false
+     },
+     {
       "q": "french bulldog heat cycle chart",
       "intent": "tool",
       "impressions": 1,
       "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "french bulldog season cycle",
-      "intent": "when",
-      "impressions": 1,
-      "position": 8.0,
       "seen": false
      },
      {
@@ -457,7 +450,7 @@
      }
     ],
     "not_seen_total": 5,
-    "not_seen_impressions": 6,
+    "not_seen_impressions": 7,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -637,7 +630,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-10",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 2,
   "conflicts": 0,
   "by_owner": {},
@@ -652,10 +645,10 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 24,
-  "listed": 7,
+  "listed": 14,
   "unknown_rows": 0,
   "known": 24,
-  "listed_known": 7,
+  "listed_known": 14,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -674,11 +667,95 @@
     "in_quality_exposed": false
    },
    {
+    "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 5,
+    "impressions": 203,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 6,
+    "impressions": 75,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 4,
+    "impressions": 141,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
     "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
     "impressions": 178,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 1,
+    "impressions": 216,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 5,
+    "impressions": 41,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://frenchyfab.com/french-bulldog-care-guide/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 3,
+    "impressions": 111,
     "missing": [
      "first_hand",
      "own_images"
@@ -716,6 +793,20 @@
     "in_quality_exposed": false
    },
    {
+    "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 144,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
     "url": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
     "intent": "",
     "ai_sessions": 0,
@@ -728,110 +819,54 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": false
-   },
-   {
-    "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
-    "intent": "best",
-    "ai_sessions": 0,
-    "clicks": 2,
-    "impressions": 22,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": true
-   },
-   {
-    "url": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 2,
-    "impressions": 16,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
    }
   ],
-  "pages_more": 0
+  "pages_more": 2
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 24,
   "lead": {
-   "yes": 21,
-   "partly": 3,
+   "yes": 20,
+   "partly": 4,
    "no": 0,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 4,
+   "yes": 5,
    "partly": 0,
    "no": 0
   },
-  "faq_weak_pages": 1,
+  "faq_weak_pages": 0,
   "lead_issues": {
    "internal_note": 0,
-   "box_first": 7
+   "box_first": 4
   },
   "pages": [
    {
     "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
-    "question": "French Bulldog Behavior Problems: Causes, Fixes, Vet Red Flags, and Training Plan",
+    "question": "French Bulldog Behavior Problems: Causes, Humane Training and a Practical Reset",
     "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
+    "lead": "partly",
+    "why": "first 70 words cover 4/9 terms of \"French Bulldog Behavior Problems: Causes, Humane Training and a Practical Reset\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
     "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
    },
    {
-    "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
-    "question": "French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 8,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
     "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-    "question": "French Bulldog Heat Cycle Guide: Signs, Timing, Breeding Risks, and Vet Questions",
+    "question": "French Bulldog Heat Cycle: Signs, Duration, Pregnancy Prevention and Pyometra",
     "question_source": "title",
     "lead": "partly",
-    "why": "first 70 words cover 3/10 terms of \"French Bulldog Heat Cycle Guide: Signs, Timing, Breeding Risks, and Vet Questions\"",
+    "why": "first 70 words cover 3/9 terms of \"French Bulldog Heat Cycle: Signs, Duration, Pregnancy Prevention and Pyometra\"",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 6,
+    "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
-    "question": "French Bulldog Hydration Tips: Vet-Informed Guide",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 8,
-    "faq_weak": [
-     "What should I do if my Frenchie refuses to drink water for 12–24 hours?"
-    ],
-    "faq_weak_total": 1,
     "draft": false
    },
    {
@@ -926,18 +961,18 @@
    "Google-Extended",
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-15",
+  "crawled": "2026-12-16",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-17",
-   "end": "2026-12-14"
+   "start": "2026-11-18",
+   "end": "2026-12-15"
   },
   "prior": {
-   "start": "2026-10-20",
-   "end": "2026-11-16"
+   "start": "2026-10-21",
+   "end": "2026-11-17"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -966,7 +1001,7 @@
    "checked": 24,
    "eligible": 2,
    "index_and_crawl": 3,
-   "answer_first": 14
+   "answer_first": 16
   },
   "bing_ai": {
    "status": "missing",
@@ -977,8 +1012,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-12 now)",
-  "updated": "2026-12-15"
+  "losses_reason": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-13 now)",
+  "updated": "2026-12-16"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1021,20 +1056,36 @@
  },
  "actions": [
   {
-   "key": "geo:answer_extraction:frenchyfab.com/french-bulldog-behavior-issues-guide",
-   "kind": "answer_extraction",
-   "action": "start /french-bulldog-behavior-issues-guide/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "key": "geo:original_evidence:frenchyfab.com/common-french-bulldog-breathing-issues",
+   "kind": "original_evidence",
+   "action": "on /common-french-bulldog-breathing-issues/, add what you tested, measured or photographed yourself",
+   "page": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 216 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 216,
+   "est": "est. 216 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 1
+  },
+  {
+   "key": "geo:original_evidence:frenchyfab.com/french-bulldog-behavior-issues-guide",
+   "kind": "original_evidence",
+   "action": "on /french-bulldog-behavior-issues-guide/, add what you tested, measured or photographed yourself",
    "page": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
    "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 203 impressions, 5 clicks",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 203 impressions, 5 clicks",
    "metric": "impressions",
    "value": 203,
    "est": "est. 203 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 1
+   "rank": 2
   },
   {
    "key": "geo:original_evidence:frenchyfab.com/grooming-your-french-bulldog-complete-guide",
@@ -1050,7 +1101,55 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 2
+   "rank": 3
+  },
+  {
+   "key": "geo:original_evidence:frenchyfab.com/french-bulldog-overheating-playbook",
+   "kind": "original_evidence",
+   "action": "on /french-bulldog-overheating-playbook/, add what you tested, measured or photographed yourself",
+   "page": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 144 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 144,
+   "est": "est. 144 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 4
+  },
+  {
+   "key": "geo:original_evidence:frenchyfab.com/french-bulldog-heat-cycle-guide",
+   "kind": "original_evidence",
+   "action": "on /french-bulldog-heat-cycle-guide/, add what you tested, measured or photographed yourself",
+   "page": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 141 impressions, 4 clicks",
+   "metric": "impressions",
+   "value": 141,
+   "est": "est. 141 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:frenchyfab.com/french-bulldog-care-guide",
+   "kind": "original_evidence",
+   "action": "on /french-bulldog-care-guide/, add what you tested, measured or photographed yourself",
+   "page": "https://frenchyfab.com/french-bulldog-care-guide/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 111 impressions, 3 clicks",
+   "metric": "impressions",
+   "value": 111,
+   "est": "est. 111 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
   },
   {
    "key": "geo:answer_extraction:frenchyfab.com/fluffy-french-bulldog-guide",
@@ -1066,7 +1165,7 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 3
+   "rank": 7
   },
   {
    "key": "geo:original_evidence:frenchyfab.com/french-bulldog-drooling-guide",
@@ -1082,23 +1181,23 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 8
   },
   {
-   "key": "geo:answer_extraction:frenchyfab.com/french-bulldog-tail-pocket-infections-guide",
-   "kind": "answer_extraction",
-   "action": "start /french-bulldog-tail-pocket-infections-guide/ with its answer; keep the disclosure clear and the product box after the first paragraph",
+   "key": "geo:original_evidence:frenchyfab.com/french-bulldog-tail-pocket-infections-guide",
+   "kind": "original_evidence",
+   "action": "on /french-bulldog-tail-pocket-infections-guide/, add what you tested, measured or photographed yourself",
    "page": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
    "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 75 impressions, 6 clicks",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 75 impressions, 6 clicks",
    "metric": "impressions",
    "value": 75,
    "est": "est. 75 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 5
+   "rank": 9
   },
   {
    "key": "geo:original_evidence:frenchyfab.com/french-bulldog-winter-care-bible",
@@ -1114,73 +1213,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 6
-  },
-  {
-   "key": "geo:answer_extraction:frenchyfab.com/bite-prevention-in-french-bulldogs",
-   "kind": "answer_extraction",
-   "action": "start /bite-prevention-in-french-bulldogs/ with its answer to \"How to Stop French Bulldog Biting: Puppy Mouthing, Triggers, and Training Tips\"; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 66 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 66,
-   "est": "est. 66 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:answer_extraction:frenchyfab.com/french-bulldog-hydration-tips",
-   "kind": "answer_extraction",
-   "action": "start /french-bulldog-hydration-tips/ with its answer; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://frenchyfab.com/french-bulldog-hydration-tips/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 41 impressions, 5 clicks",
-   "metric": "impressions",
-   "value": 41,
-   "est": "est. 41 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
-  },
-  {
-   "key": "geo:original_evidence:frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs",
-   "kind": "original_evidence",
-   "action": "on /homemade-dog-treat-recipes-french-bulldogs/, add what you tested, measured or photographed yourself",
-   "page": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 40 impressions, 4 clicks",
-   "metric": "impressions",
-   "value": 40,
-   "est": "est. 40 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:answer_extraction:frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know",
-   "kind": "answer_extraction",
-   "action": "start /supplements-for-french-bulldogs-what-you-need-to-know/ with its answer; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 22 impressions, 2 clicks",
-   "metric": "impressions",
-   "value": 22,
-   "est": "est. 22 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 15,
- "actions_new": 15
+ "actions_total": 19,
+ "actions_new": 19
 }
