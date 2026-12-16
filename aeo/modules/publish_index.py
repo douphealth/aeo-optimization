@@ -534,9 +534,11 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
     # v24: a queued page an open row is due to re-check takes its full check first (one check serves both); every
     # other queued page keeps its place, and the re-checks below skip the whole queue: on 2026-12-16 30 of 37
     # re-checks were of pages still queued, each fetched again for its full check a few days later
-    due = {norm_url(u) for u in recheck_due(site.domain, day)} if fresh else set()
+    # (v24 review: in both queues, the recovering one too; a due page that still does not fit this run is re-checked)
+    due = {norm_url(u) for u in recheck_due(site.domain, day)} if fresh or recovering else set()
     if due:
         fresh = [u for u in fresh if norm_url(u) in due] + [u for u in fresh if norm_url(u) not in due]
+        recovering = [u for u in recovering if norm_url(u) in due] + [u for u in recovering if norm_url(u) not in due]
     pending = fresh + recovering
     changed = fresh[:MAX_CHANGED_PER_RUN] + recovering[:RECOVER_PER_RUN]
     # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
@@ -605,7 +607,7 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
         return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed,
                 **({"rechecked": len(rechecked), **rows} if rechecked else {})}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
-    rechecked = recheck_pages(site, day, set(changed) | set(pending), sitemap)
+    rechecked = recheck_pages(site, day, set(changed) | {u for u in pending if norm_url(u) not in due}, sitemap)
     completed = {r["url"] for r in results}
     pending = [u for u in pending if u not in completed]
     recovering = [u for u in recovering if u not in completed]
