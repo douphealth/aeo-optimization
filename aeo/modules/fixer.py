@@ -115,6 +115,9 @@ FIX_BUDGET = 480.0        # the whole fix step of one site: after it, what is le
 RECHECK_RESERVE = 120.0   # ...of which the end is kept for the live check of the saves made: no save starts after,
                           # and that check always has this long from its start, even when a save ran late
 LINK_CHECK_BUDGET = 180.0  # the read-only link checks (resolution, final pages) of one site per run
+SAVE_WINDOW = 120.0        # ...which never run into the last this-many seconds before the save cutoff: a slow corpus
+                           # read plus the link checks took all 360 s on gearuptofit 2026-12-16 (0 of 46 saved); the
+                           # addresses not reached are asked first next run
 BACKUP_KEEP_DAYS = 90     # WordPress keeps revisions; older backups go unless a recent record names them
 # meta_trim: a description over DESC_MAX is cut at a sentence or clause end at DESC_CUT or less, keeping DESC_FLOOR
 DESC_MAX, DESC_CUT, DESC_FLOOR = 160, 155, 70
@@ -3135,7 +3138,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if corpus is not None and {"internal_redirect", "internal_404"} & set(allowed):
         t0 = time.monotonic()
         extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history, hold=holds,
-                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff))
+                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff - SAVE_WINDOW))
         lap("links", t0)
         out_extra["links_checked"] = stats
         ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
