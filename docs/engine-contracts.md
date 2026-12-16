@@ -2351,3 +2351,31 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   on, hold their own writes, and doctor raises one owner row naming the file and line (key `journal damaged …`), filed
   under the site whose writes the file holds when that is one site, else portfolio-wide (no site), closed once every
   retained file reads.
+
+## C35 Engine v24: throughput from the production run records (2026-12-16)
+
+### C35.A Writes in observe mode
+- `AEO_SHARED_LOCKS` observe (the default) and off never block a save on the shared lock: `sharedlocks.authority_problem`
+  asks for the ACE authority and token only under enforce. The journal's own ceilings (`limits._decision`: 3 requests
+  per site per rolling 24 h, 8 per 7 days, cooldown, duplicates, batch of 2) and the evidence holds (target proof from
+  WordPress's own link for the post id, before-copy check) apply in every mode; the shared CAS quota is enforce only.
+- The fixer asks `limits.refusal` before reading a job's post: a job past the budget is deferred (`write_budget_held`).
+
+### C35.B Corpus: rolling reconciliation (`aeo/corpus.py`)
+- Entries carry `read` (day). Each incremental sync reads again by id today's slot (`bucket(key)` ==
+  ordinal mod `RECONCILE_DAYS`, not read today) and every entry read `RECONCILE_DAYS` or more ago (an entry without
+  `read` counts the cache's `full_sync`). A full read only for a missing/unreadable cache, another VERSION, no listing,
+  or no sync of any kind for `MAX_AGE`. Stats: `reconciled`, `drifted` (content changed with no date move).
+
+### C35.C Link checks
+- A 404/410 confirmed past page caches is remembered `DEAD_DAYS` (3) for the resolution only; before an internal_404
+  job uses a remembered one it is resolved again (`fixer._reconfirm_dead`), and a link that no longer answers 404/410
+  is left out. Stats: `dead_remembered`, `dead_reconfirmed`, `dead_not_confirmed`.
+- The link pass stops `SAVE_WINDOW` (120 s) before the save cutoff.
+
+### C35.D Fewer repeats
+- Crawl: a sampled llms.txt link is answered from this run's own Googlebot fetch of the exact address, else from a
+  C32.D-fresh sitemap URL (`crawler.llms_known`); `llms_heads_spared`.
+- publish-index: a queued page an open row is due to re-check takes its full check first; re-checks skip the queue.
+- `fixer.recheck_stored`: one cache-bypassing GET per page for all its records.
+- Tier A `sentences()` searches abbreviations in a 16-character window; `section_findings` splits once per post.
