@@ -388,14 +388,19 @@ def job_facts(job: tuple[str, str], f: Fetched, rows: dict, walled: set[str]) ->
     return steady(rows.get(f"{job[0]}|{job[1]}"), quick_facts(f))
 
 
-def llms_known(links, facts: dict, fresh=frozenset(), sitemap=()) -> dict[str, int]:
-    """v24: {llms.txt link: status} the rotating llms.txt check need not ask again with a HEAD: this run's own Googlebot
-    fetch of the same exact address (a challenge or block is no answer), else a sitemap URL fresh under C32.D (a clean
-    200 within FRESH_DAYS, lastmod unchanged, no save since), counted as that 200. On 2026-12-16 245 of the 769 llms
-    HEADs asked an address the same run had just fetched (plantastichaven 110 of 120)."""
+def llms_known(links, facts: dict, fresh=frozenset(), sitemap=(), rows: dict | None = None) -> dict[str, int]:
+    """v24: {llms.txt link: status} the rotating llms.txt check need not ask again with a HEAD: the status of this run's
+    own Googlebot GET of the same exact address (a challenge or block is no answer), else, for a sitemap address with
+    no query string that is fresh under C32.D (a clean 200 within FRESH_DAYS, lastmod unchanged, no save since), a 200
+    when its own stored Googlebot row (`rows`, exact address) is a clean 200. `fresh` is keyed by norm_url, which drops
+    the query: a ?lang= copy is another page and is never answered from its base page (v24 review). On 2026-12-16 245
+    of the 769 llms HEADs asked an address the same run had just fetched (plantastichaven 110 of 120)."""
     today = {exact_key(k[:-len("|Googlebot")]): v.get("status") for k, v in facts.items()
              if k.endswith("|Googlebot") and v.get("status") and not blocked(v)}
-    fresh_exact = {exact_key(u) for u in sitemap if norm_url(u) in fresh}
+    clean = {exact_key(k[:-len("|Googlebot")]) for k, v in (rows or {}).items()
+             if k.endswith("|Googlebot") and v.get("status") == 200 and not blocked(v)}
+    fresh_exact = {exact_key(u) for u in sitemap if norm_url(u) in fresh and not urlsplit(u).query
+                   and exact_key(u) in clean}
     return {u: today[exact_key(u)] if exact_key(u) in today else 200
             for u in links if exact_key(u) in today or exact_key(u) in fresh_exact}
 
@@ -1237,7 +1242,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     if llms_links:
         start = (day.toordinal() * 120) % len(llms_links)
         sample = (llms_links + llms_links)[start:start + min(120, len(llms_links))]
-        known = llms_known(sample, facts, fresh, sitemap)
+        known = llms_known(sample, facts, fresh, sitemap, old_rows)
         heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), [u for u in sample if u not in known],
                      workers=site.concurrency)
         dead = [h.url for h in heads if h.status in (404, 410)] + [u for u, st in known.items() if st in (404, 410)]

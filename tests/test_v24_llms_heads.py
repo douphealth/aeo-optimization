@@ -27,6 +27,9 @@ def test_a_link_the_crawl_found_dead_is_judged_from_that_fetch():
     facts = {"https://example.com/a/|Googlebot": {"status": 404}, "https://example.com/b/|Googlebot": {"status": 200},
              "https://example.com/c/|Googlebot": {"status": 403, "challenge": True}}
     known = crawler.llms_known(["https://example.com/a/", "https://example.com/b/", "https://example.com/c/",
-                                "https://example.com/d/"], facts, fresh={"example.com/d"},
-                               sitemap=["https://example.com/d/"])
+                                "https://example.com/d/", "https://example.com/e/"], facts,
+                               fresh={"example.com/d", "example.com/e"},
+                               sitemap=["https://example.com/d/", "https://example.com/e/"],
+                               rows={"https://example.com/d/|Googlebot": {"status": 200}})
+    # e is fresh by norm_url but has no clean stored row of its own: asked
     assert known == {"https://example.com/a/": 404, "https://example.com/b/": 200, "https://example.com/d/": 200}
