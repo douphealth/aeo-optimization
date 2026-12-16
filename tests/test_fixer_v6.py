@@ -544,11 +544,8 @@ def test_resolution_rotates_by_last_check_and_remembers_every_answer(tmp_path, m
     fixer.link_pass(_ctx(()), SITE, corpus, cache, (), [])
     assert list(dict.fromkeys(c[0].split("?")[0] for c in calls)) == []      # nothing left: t2's redirect is remembered
     later = wpcorpus.Cache("example.com", cache.doc, NOW + timedelta(days=1))
-    # v24: a confirmed 404 spares the resolution for corpus.DEAD_DAYS (a job asks it again before using it)
-    assert later.known(exact_key(t[1])) == {"status": 404, "location": None}
-    assert later.known(exact_key(t[0])) == {"status": 200, "location": None}
-    gone = wpcorpus.Cache("example.com", cache.doc, NOW + timedelta(days=wpcorpus.DEAD_DAYS + 1))
-    assert gone.known(exact_key(t[1])) is None
+    # no internal_404 check ran, so the 404 is not trusted: kept the same day only (v24: a trusted one, DEAD_DAYS)
+    assert later.known(exact_key(t[1])) is None and later.known(exact_key(t[0])) == {"status": 200, "location": None}
     old = wpcorpus.Cache("example.com", {"resolved": {exact_key(t[0]): "2026-12-07"}}, NOW)    # the first cache format
     assert old.known(exact_key(t[0])) == {"status": 200, "location": None}
 

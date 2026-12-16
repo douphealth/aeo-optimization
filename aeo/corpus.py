@@ -36,7 +36,7 @@ MAX_AGE = timedelta(days=7)        # no sync of any kind for this long: read eve
 RECONCILE_DAYS = 7                 # every post's content is read again from WordPress at least this often (rolling)
 RESOLVED_DAYS = 7                  # a link target that answered 200 is not asked again for this long
 REDIRECT_DAYS = 3                  # ...a 301/308 for this long: the fixer re-checks the final page every run anyway
-DEAD_DAYS = 3                      # ...a 404/410 (already confirmed past page caches) for this long, for the resolution
+DEAD_DAYS = 3                      # ...a 404/410 (confirmed past page caches, in a run that trusted its 404s) for this long, for the resolution
                                    # only: a 404 unlinks a link, so the fixer asks it again (fresh) before any job uses
                                    # it (v24: gearuptofit re-confirmed some 300 dead addresses, 600 requests, every day)
 OTHER_DAYS = 0                     # ...any other answer (an error, a 5xx) only the same day (0: today's runs)
@@ -231,8 +231,8 @@ class Cache:
         if not isinstance(c, dict) or not c.get("day"):
             return None
         st = c.get("status")
-        days = RESOLVED_DAYS if st == 200 else REDIRECT_DAYS if st in (301, 308) else DEAD_DAYS if st in (404, 410) \
-            else OTHER_DAYS
+        days = RESOLVED_DAYS if st == 200 else REDIRECT_DAYS if st in (301, 308) \
+            else DEAD_DAYS if st in (404, 410) and not c.get("untrusted") else OTHER_DAYS
         if str(c["day"]) < str((self.now - timedelta(days=days)).date()):
             return None
         return {"status": c.get("status"), "location": c.get("location")}
@@ -268,10 +268,14 @@ class Cache:
             checked[exact] = {k: v for k, v in c.items() if k not in ("final_seen", "final_no")}
             self.doc["checked"] = checked
 
-    def remember(self, exact: str, result: dict) -> None:
+    def remember(self, exact: str, result: dict, trusted: bool = True) -> None:
+        """Note this run's answer. A 404/410 from a run whose 404s were not trusted (the fixer's mass-404 check, or no
+        such check) is `untrusted`: kept for the same day only, like any other answer (v24 review)."""
         checked = self._checked()
+        dead = result.get("status") in (404, 410)
         checked[exact] = {"day": str(self.now.date()), "status": result.get("status"),
-                          **({"location": result["location"]} if result.get("location") else {})}
+                          **({"location": result["location"]} if result.get("location") else {}),
+                          **({"untrusted": True} if dead and not trusted else {})}
         self.doc["checked"] = checked
         self.doc.pop("resolved", None)
 

@@ -2172,7 +2172,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
     fresh = resolve(needs_probe, workers=link_workers(site), until=until, stats=rstats) if needs_probe else {}
     if cache is not None:
         for k, r in fresh.items():
-            cache.remember(k, r)
+            if r["status"] not in DEAD:          # a 404 is noted after the mass-404 check below (v24 review)
+                cache.remember(k, r)
     results = {**known, **fresh}  # borrowed positives cannot dilute the site's mass-404 safety threshold
     redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
     dead = {k for k, r in results.items() if r["status"] in DEAD}
@@ -2218,6 +2219,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         stats["finals_left"] = unchecked
     rewrite404: dict[str, str] = {}
     unlink404: set[str] = set()
+    trusted404 = False
     if dead and "internal_404" in allowed:
         home = fetch_as(f"https://{site.domain}/", "Googlebot", head=True, timeout=15, tries=2)
         if home.status not in (200, 301, 308) or (len(dead) > 10 and len(dead) > 0.5 * max(len(results), 1)):
@@ -2225,6 +2227,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                     f"answered HTTP {home.status or home.error}: not trusted this run, nothing unlinked")
             stats["dead_untrusted"] = True
             dead = set()
+        else:
+            trusted404 = True
         if sitemap is ...:
             sitemap = sitemap_norms(site)
         slugs: dict[str, list[str]] = {}
@@ -2274,11 +2278,24 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         if (r4 or u4) and key not in waiting["internal_404"]:
             jobs.append({"url": p["link"], "fix": "internal_404", "row": {}, "mapping": r4, "unlink": u4, "post": p,
                          "dead": [hrefs[k]["href"] for k in [*r4, *u4]]})
+    if cache is not None:     # remembered for DEAD_DAYS only when this run trusted its 404s, else the same day only
+        for k, r in fresh.items():
+            if r["status"] in DEAD:
+                cache.remember(k, r, trusted=trusted404)
+    cap = site.max_fixes_per_run
     for fix in ("internal_redirect", "internal_404"):
         mine = sorted((j for j in jobs if j["fix"] == fix), key=lambda j: -len(j.get("redirects") or j.get("dead") or []))
-        drop = mine[site.max_fixes_per_run:]
-        jobs = [j for j in jobs if j not in drop]
-    jobs = _reconfirm_dead(site, jobs, fresh, addresses, cache, until, stats)
+        if fix == "internal_redirect":
+            keep = mine[:cap]
+        else:
+            # v24 review: remembered 404s are asked again before the cap, a wave at a time, so a job emptied by an
+            # address that answers again is replaced by the next one
+            keep, i = [], 0
+            while len(keep) < cap and i < len(mine):
+                wave = mine[i:i + cap - len(keep)]
+                i += len(wave)
+                keep += _reconfirm_dead(site, wave, fresh, addresses, cache, until, stats)
+        jobs = [j for j in jobs if j["fix"] != fix] + keep
     return jobs, info, stats
 
 
@@ -2295,9 +2312,9 @@ def _reconfirm_dead(site: Site, jobs: list[dict], fresh: dict, addresses: dict[s
         for k, r in again.items():
             cache.remember(k, r)
     ok = {k for k in stale if (again.get(k) or {}).get("status") in DEAD}
-    stats["dead_reconfirmed"] = len(stale)
+    stats["dead_reconfirmed"] = stats.get("dead_reconfirmed", 0) + len(stale)
     if len(ok) < len(stale):
-        stats["dead_not_confirmed"] = len(stale) - len(ok)
+        stats["dead_not_confirmed"] = stats.get("dead_not_confirmed", 0) + len(stale) - len(ok)
     out = []
     for j in jobs:
         if j["fix"] == "internal_404":

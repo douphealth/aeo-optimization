@@ -41,7 +41,34 @@ def _next(cache, now):
     return c
 
 
-def test_confirmed_dead_addresses_are_not_asked_again_the_next_day(tmp_path, monkeypatch):
+def _spread_posts(n_dead):
+    """n_dead posts with one dead link each, and one post with 20 links that answer."""
+    posts = [_post(i, f"s{i}", f'<p>See <a href="https://example.com/gone-{i}/">gone</a> now.</p>') for i in range(n_dead)]
+    ok = " ".join(f'See <a href="https://example.com/fine-{i}/">fine {i}</a> now.' for i in range(20))
+    return posts + [_post(99, "b", f"<p>{ok}</p>")]
+
+
+def test_trusted_dead_addresses_are_not_asked_again_the_next_day_except_for_the_jobs_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    site = Site(domain="example.com", name="Example", wordpress=True, concurrency=1, max_fixes_per_run=1)
+    wp = FakeWP(_spread_posts(6))          # 6 of 26 dead: trusted
+    corpus = fixer.site_posts(wp)
+    cache = wpcorpus.Cache("example.com", None, NOW)
+    cache.posts = {f"posts:{p['id']}": {"link": p["link"]} for p in wp.posts}
+    calls = []
+    monkeypatch.setattr(fixer, "fetch_as", _fetcher(calls))
+    run = lambda c: fixer.link_pass(_ctx(("internal_404",), site=site), site, corpus, c, ("internal_404",), [],
+                                    sitemap=None)
+    jobs, _, stats = run(cache)
+    assert stats["dead"] == 6 and not stats.get("dead_untrusted") and len(jobs) == 1
+    calls.clear()
+    jobs, _, stats = run(_next(cache, NOW + timedelta(days=1)))
+    assert stats["dead_remembered"] == 6 and len(jobs) == 1
+    assert sum(1 for u in calls if "/gone-" in u) == 2, calls     # only the kept job's address (HEAD + GET); origin: 12
+
+
+def test_untrusted_404s_are_kept_for_the_same_day_only(tmp_path, monkeypatch):
+    """v24 review: a 404 from a run whose 404s failed the mass-404 check is not remembered for DEAD_DAYS."""
     monkeypatch.setattr(store, "ROOT", tmp_path)
     wp = FakeWP(_site_posts(30))           # 30 of 50 addresses dead: more than half, not trusted (nothing unlinked)
     corpus = fixer.site_posts(wp)
@@ -50,15 +77,26 @@ def test_confirmed_dead_addresses_are_not_asked_again_the_next_day(tmp_path, mon
     calls = []
     jobs, _, stats = _run(monkeypatch, cache, corpus, calls)
     assert stats["dead"] == 30 and stats.get("dead_untrusted") and jobs == []
-    gone_first = sum(1 for u in calls if "/gone-" in u)
-    assert gone_first == 60                                          # HEAD + cache-bypassing GET each
     calls.clear()
-    jobs, _, stats = _run(monkeypatch, _next(cache, NOW + timedelta(days=1)), corpus, calls)
-    assert sum(1 for u in calls if "/gone-" in u) == 0, "remembered 404s asked again"   # origin/main: 60
-    assert stats["dead"] == 30 and stats["dead_remembered"] == 30 and stats.get("dead_untrusted") and jobs == []
-    calls.clear()
-    _run(monkeypatch, _next(cache, NOW + timedelta(days=wpcorpus.DEAD_DAYS + 1)), corpus, calls)
-    assert sum(1 for u in calls if "/gone-" in u) == 60              # past DEAD_DAYS: confirmed again
+    _, _, stats = _run(monkeypatch, _next(cache, NOW + timedelta(days=1)), corpus, calls)
+    assert sum(1 for u in calls if "/gone-" in u) == 60 and stats["dead_remembered"] == 0
+
+
+def test_an_emptied_job_is_replaced_by_the_next_one(tmp_path, monkeypatch):
+    """v24 review: remembered 404s are asked again before the max_fixes_per_run cut."""
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    site = Site(domain="example.com", name="Example", wordpress=True, concurrency=1, max_fixes_per_run=1)
+    wp = FakeWP(_spread_posts(4))
+    corpus = fixer.site_posts(wp)
+    cache = wpcorpus.Cache("example.com", None, NOW)
+    cache.posts = {f"posts:{p['id']}": {"link": p["link"]} for p in wp.posts}
+    run = lambda c, alive=frozenset(): (monkeypatch.setattr(fixer, "fetch_as", _fetcher([], alive)),
+                                        fixer.link_pass(_ctx(("internal_404",), site=site), site, corpus, c,
+                                                        ("internal_404",), [], sitemap=None))[1]
+    first, _, _ = run(cache)
+    back = first[0]["dead"][0]             # the first job's address answers again the next day
+    jobs, _, stats = run(_next(cache, NOW + timedelta(days=1)), {back})
+    assert len(jobs) == 1 and jobs[0]["dead"] != [back] and stats["dead_not_confirmed"] == 1
 
 
 def test_a_remembered_404_is_asked_again_before_a_job_unlinks_it(tmp_path, monkeypatch):
