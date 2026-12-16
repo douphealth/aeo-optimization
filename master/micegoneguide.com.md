@@ -20,8 +20,8 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 | 209 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-12-15 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 37 | shorten the title on 2 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 3 new/updated page(s), e.g. /steel-wool-vs-copper-mesh-for-mice/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 37 | shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
 | 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what food do mice like"; "what can mice not eat | seo:questions | grouped | open | 2026-12-07 |  |
@@ -99,6 +99,22 @@ Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after con
 
 ## Changelog
 
+- 2026-12-16 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/mouse-droppings/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: GSC inspection queued for 2026-12-17; fixes: shorten the title (77 chars)
+- 2026-12-16 published https://micegoneguide.com/diseases-from-mice/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/foods-that-attract-mice/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-16 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-16 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-14 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
 - 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
 - 2026-12-13 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
@@ -163,23 +179,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after con
 - 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
 - 2026-11-30 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: IndexNow skipped, GSC not inspected; fixes: shorten the title (67 chars); add FAQPage schema (2 Q&A visible)
 - 2026-11-30 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (3 Q&A visible); add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/foods-that-attract-mice/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (15 Q&A visible)
-- 2026-11-30 published https://micegoneguide.com/mice-allergy-risks/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/safely-remove-mice/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/humane-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (4 Q&A visible); add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/diy-mouse-traps/; indexing: IndexNow skipped, GSC not inspected; fixes: add FAQPage schema (10 Q&A visible)
-- 2026-11-30 published https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/; indexing: IndexNow report-only, GSC not inspected; fixes: add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/prevent-mice-in-kitchen/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-30 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; add FAQPage schema (7 Q&A visible); add to llms.txt
-- 2026-11-30 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: IndexNow report-only, GSC not inspected
-_… 70 older lines in data/sections/micegoneguide.com/_
+_… 86 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

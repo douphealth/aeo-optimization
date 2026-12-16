@@ -8,7 +8,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 162 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 9
+- Open actions: 11
 - Google index: 160/162 sitemap URLs indexed (99%) · 2 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 53 clicks · 17183 impressions · position 31.9 · 17 findings (period-over-period (api))
 - 90-day plan: +38 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -26,6 +26,8 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 | 64 | Consolidate "how to grow philodendron" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 125 | Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for "plant that looks like a spider plant but isn t | gsc:declining_page | grouped | open | 2026-11-30 |  |
 | 336 | Rewrite the title and meta description for "indoor plants low light" (ranks 4.27, CTR -7.5pp vs. benchmark). | gsc:ctr_opportunity | owner | open | 2026-12-14 |  |
+| 356 | fix og:image on 9 new/updated page(s), e.g. /transplanting-spider-plants/ | publish-to-index | agent | open | 2026-12-16 |  |
+| 357 | shorten the title on 7 new/updated page(s), e.g. /preventing-drooping-leaves-in-philodendrons/ | publish-to-index | agent | open | 2026-12-16 |  |
 | 310 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 14 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /california-house-plants/ | monetization | grouped | open | 2026-11-28 |  |
 | 340 | answer "fish tank vs houseplant" directly in the section that covers it (its first one or two sentences) on /house-plants-in-fish-tank/ | seo:striking | grouped | open | 2026-12-14 |  |
@@ -109,6 +111,26 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 
 ## Changelog
 
+- 2026-12-16 published https://plantastichaven.com/how-cold-can-philodendron-tolerate/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/how-to-start-a-philodendron/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/watering-needs-of-philodendrons/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/dripping-water-in-philodendron-plants/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/can-spider-plants-live-outside/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/; indexing: GSC inspection queued for 2026-12-17; fixes: fix og:image (404)
+- 2026-12-16 published https://plantastichaven.com/houseplants-for-low-light/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/philodendron-light-requirements/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://plantastichaven.com/cane-house-plants/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://plantastichaven.com/houseplant-subscription-boxes/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://plantastichaven.com/is-your-spider-plant-dying/; indexing: GSC inspection queued for 2026-12-18; fixes: fix og:image (404)
+- 2026-12-16 published https://plantastichaven.com/monstera-not-splitting/; indexing: GSC inspection queued for 2026-12-18; fixes: shorten the title (72 chars)
+- 2026-12-16 published https://plantastichaven.com/monstera-watering-guide/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://plantastichaven.com/monstera-yellow-leaves/; indexing: GSC inspection queued for 2026-12-18; fixes: shorten the title (66 chars)
+- 2026-12-16 published https://plantastichaven.com/overwatered-spider-plant/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; indexing: GSC inspection queued for 2026-12-18; fixes: shorten the title (66 chars); fix og:image (404)
+- 2026-12-16 published https://plantastichaven.com/transplanting-spider-plants/; indexing: GSC inspection queued for 2026-12-18; fixes: fix og:image (404)
+- 2026-12-16 published https://plantastichaven.com/how-to-repot-houseplants/; indexing: GSC inspection queued for 2026-12-18
 - 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-air-conditioning/: indexed
 - 2026-12-15 GSC inspection of https://plantastichaven.com/houseplants-for-office-spaces/: indexed
 - 2026-12-15 GSC inspection of https://plantastichaven.com/philodendron-birkin/: indexed
@@ -169,27 +191,7 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 - 2026-12-10 GSC inspection of https://plantastichaven.com/houseplants-for-mental-health/: indexed
 - 2026-12-10 GSC inspection of https://plantastichaven.com/how-cold-can-philodendron-tolerate/: indexed
 - 2026-12-10 GSC inspection of https://plantastichaven.com/how-to-start-a-philodendron/: indexed
-- 2026-12-10 GSC inspection of https://plantastichaven.com/hydrangeas-where-to-plant-them/: indexed
-- 2026-12-09 published https://plantastichaven.com/houseplants-for-mental-health/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/philodendron-cordatum-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/heart-shaped-leaves/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/can-spider-plants-live-outside/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/philodendron-red-emerald-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/lemon-lime-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/how-to-propagate-philodendron-selloum/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/houseplant-styling-tips/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 published https://plantastichaven.com/fuzzy-petiole-philodendron-care/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-09 GSC inspection of https://plantastichaven.com/airplane-plant-vs-spider-plant/: indexed
-- 2026-12-09 GSC inspection of https://plantastichaven.com/houseplant-vs-fish-tank/: indexed
-- 2026-12-09 GSC inspection of https://plantastichaven.com/how-often-to-water-pothos/: indexed
-- 2026-12-09 GSC inspection of https://plantastichaven.com/pet-friendly-houseplants/: indexed
-- 2026-12-09 GSC inspection of https://plantastichaven.com/plant-room-in-house/: indexed
-- 2026-12-09 GSC inspection of https://plantastichaven.com/transform-your-home-with-philodendrons/: indexed
-- 2026-12-08 published https://plantastichaven.com/airplane-plant-vs-spider-plant/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-08 published https://plantastichaven.com/houseplant-vs-fish-tank/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-08 published https://plantastichaven.com/hydrangeas-where-to-plant-them/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-- 2026-12-08 published https://plantastichaven.com/how-to-start-a-philodendron/; unverifiable from this runner: bot challenge (HTTP 403) to Googlebot's user agent from this runner
-_… 171 older lines in data/sections/plantastichaven.com/_
+_… 191 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

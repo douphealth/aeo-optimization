@@ -1,3 +1,28 @@
+- 2026-12-16 published https://frenchyfab.com/common-french-bulldog-breathing-issues/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-behavior-issues-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-care-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-hydration-tips/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-drooling-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-vaccination-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-ear-infection-blueprint/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-18; fixes: set an og:image from the page, not the site logo
+- 2026-12-16 published https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; indexing: GSC inspection queued for 2026-12-18; fixes: shorten the title (79 chars)
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-hiking/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-overheating-playbook/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://frenchyfab.com/french-bulldog-separation-anxiety/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 rechecked https://frenchyfab.com/are-french-bulldogs-hypoallergenic/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-16 rechecked https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-16 rechecked https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; re-check of an open row; fixes: shorten the title (71 chars)
+- 2026-12-16 rechecked https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-16 rechecked https://frenchyfab.com/french-bulldog-product-hub/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-16 rechecked https://frenchyfab.com/french-bulldog-winter-care-bible/; re-check of an open row; fixes: shorten the meta description (166 chars)
+- 2026-12-16 rechecked https://frenchyfab.com/what-can-french-bulldogs-not-eat/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (75 chars); serve GPTBot the full page (7332 chars); add to the sitemap
+- 2026-12-16 rechecked https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/; re-check of an open row; fixes: shorten the meta description (174 chars)
 - 2026-12-15 published https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-15 GSC inspection of https://frenchyfab.com/french-bulldog-potty-training/: Discovered - currently not indexed
 - 2026-12-15 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars)

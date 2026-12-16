@@ -8,7 +8,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 12
 - Google index: 39/79 sitemap URLs indexed (49%) · 13 crawled-not-indexed · 17 discovered · 9 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 2905 impressions · position 30.2 · 6 findings (period-over-period (api))
 - 90-day plan: +1198 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -22,6 +22,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
+| 358 | fix og:image on 1 new/updated page(s), e.g. /productivity/habit-stacking-executive-dysfunction/ | publish-to-index | agent | open | 2026-12-16 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | grouped | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | grouped | open | 2026-11-28 |  |
 | 248 | add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: "best habit tracker app"; "best to  | seo:questions | grouped | open | 2026-12-07 |  |
@@ -135,6 +136,23 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Changelog
 
+- 2026-12-16 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/task-priority/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/time-blocking-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/weekly-review-checklist/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/context-switching/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/best-habit-tracker-apps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/; indexing: GSC inspection queued for 2026-12-17; fixes: fix og:image (ReadTimeout)
+- 2026-12-16 published https://gearuptogrow.com/productivity/best-todo-list-apps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/learning/active-recall/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/learning/spaced-repetition/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-15 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-15 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-15 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-17
@@ -198,24 +216,7 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 - 2026-12-01 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
 - 2026-12-01 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-extensions/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://gearuptogrow.com/productivity/productivity-and-success/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://gearuptogrow.com/productivity/motivational-quotes/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://gearuptogrow.com/learning-development/self-expression/; indexing: IndexNow skipped, GSC Discovered - currently not indexed; fixes: use exactly one H1 (found 2)
-- 2026-12-01 published https://gearuptogrow.com/productivity/ditch-todo-lists/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://gearuptogrow.com/focus-habit-reset/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add Article/BlogPosting schema
-- 2026-11-28 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/growth-mindset/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/deep-work/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/mental-health-sleep/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/goal-setting/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/break-habits/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/health/sleep-productivity/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/personal-development/mini-habits/; indexing: IndexNow report-only, GSC not inspected
-- 2026-11-28 published https://gearuptogrow.com/mental-wellness/gratitude-power/; indexing: IndexNow report-only, GSC not inspected
-_… 29 older lines in data/sections/gearuptogrow.com/_
+_… 46 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

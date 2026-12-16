@@ -1,3 +1,20 @@
+- 2026-12-16 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/task-priority/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/time-blocking-guide/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/weekly-review-checklist/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/context-switching/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/best-habit-tracker-apps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/; indexing: GSC inspection queued for 2026-12-17; fixes: fix og:image (ReadTimeout)
+- 2026-12-16 published https://gearuptogrow.com/productivity/best-todo-list-apps/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-18
+- 2026-12-16 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/learning/active-recall/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 published https://gearuptogrow.com/learning/spaced-repetition/; indexing: GSC inspection queued for 2026-12-17
+- 2026-12-16 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-15 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-15 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-15 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-17

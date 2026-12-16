@@ -165,15 +165,15 @@
  },
  {
   "day": "2026-12-16",
-  "open": 193,
+  "open": 196,
   "owner": 57,
   "unrouted": 0,
-  "rate": 0.295,
+  "rate": 0.291,
   "by_execution": {
    "HUMAN_APPROVAL_REQUIRED": 133,
    "AUTO_EXECUTE": 25,
    "MONITOR": 34,
-   "AUTO_PREPARE": 1
+   "AUTO_PREPARE": 4
   },
   "closed_7d": {
    "engine": 3,
