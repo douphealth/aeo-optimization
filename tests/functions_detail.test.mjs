@@ -63,6 +63,9 @@ test("only the named files are read, whatever the encoding of the name", async (
   const first = await detail("?file=pages.json&file=../sites.yaml", t);
   assert.equal(first.status, 200);
   assert.deepEqual(asked, ["/private/pages.json"]);
+  const more = await detail("?file=more.json", t);
+  assert.equal(more.status, 200);
+  assert.deepEqual(asked, ["/private/more.json"]);
 });
 
 test("other methods and sub-paths of detail are not the detail", async () => {
@@ -109,9 +112,9 @@ test("private binding is an explicit owner-only immutable detail release", async
   const privateStore = { get: async (key) => {
     r2Reads.push(key);
     if (key.endsWith("manifest.json")) return {size: 512, text: async () => JSON.stringify({
-      schema: "aeo-private-publication/1", release, dashboard: {"data.json": {size: bytes.length, sha256: digest}}
+      schema: "aeo-private-publication/1", release, dashboard: {"data.json": {size: bytes.length, sha256: digest}, "more.json": {size: bytes.length, sha256: digest}}
     })};
-    if (key.endsWith("dashboard/data.json")) return {size: bytes.length, body: bytes, customMetadata: {sha256: digest}};
+    if (/dashboard\/(data|more)\.json$/.test(key)) return {size: bytes.length, body: bytes, customMetadata: {sha256: digest}};
     return null;
   } };
   const env = {...ENV, DASHBOARD_HOST:"aeo.pages.dev", CF_PAGES_BRANCH:"main", ALLOWED_EMAILS:"owner@example.com",
@@ -133,6 +136,13 @@ test("private binding is an explicit owner-only immutable detail release", async
   assert.deepEqual(await r.json(), {staged:true});
   assert.match(r.headers.get("cache-control"), /no-store/);
   assert.deepEqual(r2Reads, ["aeo-snapshots/"+release+"/manifest.json", "aeo-snapshots/"+release+"/dashboard/data.json"]);
+  assert.deepEqual(asked, []);
+
+  r2Reads.length = 0;
+  const more = await detail("?file=more.json", token, {env});
+  assert.equal(more.status, 200);
+  assert.deepEqual(await more.json(), {staged:true});
+  assert.deepEqual(r2Reads, ["aeo-snapshots/"+release+"/manifest.json", "aeo-snapshots/"+release+"/dashboard/more.json"]);
   assert.deepEqual(asked, []);
 
   // A missing binding or incompatible metadata never reads ASSETS or a public file.

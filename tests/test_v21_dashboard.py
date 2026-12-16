@@ -47,7 +47,7 @@ def test_a_view_that_needs_more_json_before_it_arrives_says_so_and_today_does_no
 
 
 def test_the_private_detail_serves_more_json_too():
-    api = (Path(__file__).resolve().parents[1] / "functions" / "api" / "[[path]].js").read_text(encoding="utf-8")
+    api = (Path(__file__).resolve().parents[1] / "functions" / "lib" / "private_publication.js").read_text(encoding="utf-8")
     assert '"more.json"' in api and "more.json" in site.DATA_FILES
 
 
