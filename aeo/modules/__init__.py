@@ -13,6 +13,7 @@ from typing import Callable
 from .. import notify, store
 from ..config import Config, Site
 from ..llm import Drafter
+from ..page_evidence import LinkEvidence
 
 
 @dataclass
@@ -23,6 +24,7 @@ class Ctx:
     log: Callable = print
     deliver: bool = True
     results: dict = field(default_factory=dict)
+    link_evidence: LinkEvidence = field(default_factory=LinkEvidence, repr=False)
 
     def __post_init__(self):
         # the portfolio's AI setting (sites.yaml ai.provider) holds for everything this run does: with "none" no

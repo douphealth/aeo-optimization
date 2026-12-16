@@ -2149,12 +2149,24 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
     known = {k: r for k in addresses if cache is not None and (r := cache.known(k))}
     order = sorted((k for k in addresses if k not in known), key=lambda k: (cache.last_checked(k) if cache is not None else "", k))
     todo = [addresses[k] for k in order[:MAX_RESOLVE]]
+    # A direct public 200 can only remove an address from repair triage this run. Redirect/dead
+    # candidates still use fresh probes, and borrowed evidence never extends the on-disk cache.
+    reused = set()
+    evidence = getattr(ctx, "link_evidence", None)
+    if evidence is not None and (until is None or time.monotonic() < until):
+        from ..http import _extra_headers
+        reused = {exact_key(h) for h in todo
+                  if evidence.positive(site.domain, h, "Googlebot", operation="repair_triage",
+                                       public_request=not _extra_headers(h))}
+    if reused:
+        ctx.log(f"[{site.domain}] link triage: skipped {len(reused)} repeated probes of freshly healthy URLs")
+    needs_probe = [h for h in todo if exact_key(h) not in reused]
     rstats: dict = {}
-    fresh = resolve(todo, workers=link_workers(site), until=until, stats=rstats) if todo else {}
+    fresh = resolve(needs_probe, workers=link_workers(site), until=until, stats=rstats) if needs_probe else {}
     if cache is not None:
         for k, r in fresh.items():
             cache.remember(k, r)
-    results = {**known, **fresh}
+    results = {**known, **fresh}  # borrowed positives cannot dilute the site's mass-404 safety threshold
     redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
     dead = {k for k, r in results.items() if r["status"] in DEAD}
     before = _changed_before(history)
@@ -2187,7 +2199,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                 elif f:
                     cache.forget_final(k)
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
-    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known),
+    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "crawl_reused": len(reused),
              "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
              "redirects": len(redirects), "finals_fetched": len(finals) - len(kept), "finals_remembered": len(kept),
              "fixable_redirects": len(mapping), "dead": len(dead),

@@ -917,7 +917,7 @@ class _Pace:
             time.sleep(at - now)
 
 
-def check_links(site: Site, hrefs: list[str], workers: int = 3) -> dict[str, dict]:
+def check_links(site: Site, hrefs: list[str], workers: int = 3, *, evidence=None) -> dict[str, dict]:
     """{exact_key: {"status", "location", "final_status", "final_canonical_self"}} for each href, fetched as Googlebot
     without following redirects, at most one request a second to the host. A redirect's Location (on the site only)
     is fetched once, following redirects, for its final status and whether its canonical is itself. A challenge or a
@@ -930,6 +930,8 @@ def check_links(site: Site, hrefs: list[str], workers: int = 3) -> dict[str, dic
 
     out: dict[str, dict] = {}
     for u, f in pmap(first, hrefs, workers=workers):
+        if evidence is not None:
+            evidence.remember(site.domain, u, "Googlebot", f)
         if not f.status or is_challenge(f.status, f.headers, f.text):
             continue
         loc = urljoin(u, f.headers.get("location", "")) if f.status in REDIRECT_CODES and f.headers.get("location") else None
@@ -975,7 +977,8 @@ def link_issues(row: dict, results: dict[str, dict]) -> list[dict]:
     return out
 
 
-def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[str, str], log=print) -> tuple[dict[str, str], dict]:
+def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[str, str], log=print, *,
+                   evidence=None) -> tuple[dict[str, str], dict]:
     """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check), write
     data/crawl/<domain>-redirects.json (contract C: every source page of every href whose last check answered a
     redirect or 404/410) and put the internal_404 / internal_redirect issues on the audit rows in `known`.
@@ -997,7 +1000,8 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
     for link in prev.get("links") or []:
         if isinstance(link, dict) and link.get("source") and link.get("href") and link.get("status"):
             results[exact_key(urljoin(link["source"], link["href"]))] = {f: link.get(f) for f in ("status", "location", "final_status", "final_canonical_self")}
-    fresh = check_links(site, [address[k] for k in picks], workers=min(3, site.concurrency)) if picks else {}
+    kwargs = {"evidence": evidence} if evidence is not None else {}
+    fresh = check_links(site, [address[k] for k in picks], workers=min(3, site.concurrency), **kwargs) if picks else {}
     for k in picks:
         if k in fresh:            # answered today: today's answer replaces the last one (a 200 is no finding)
             checked[k] = str(day)
@@ -1526,6 +1530,8 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
     if sitemap_norms:
         known = {k: v for k, v in known.items() if k in sitemap_norms or k == norm_url(site.home)}
     if links_state is not None:
-        links_state["checked"], links_state["stats"] = internal_links(site, ctx.day, known, sitemap, links_state.get("checked") or {}, ctx.log)
+        links_state["checked"], links_state["stats"] = internal_links(site, ctx.day, known, sitemap,
+                                                                      links_state.get("checked") or {}, ctx.log,
+                                                                      evidence=getattr(ctx, "link_evidence", None))
     store.write_rows(apath, known)
     return {norm_url(u): known.get(norm_url(u)) for u in parsed}

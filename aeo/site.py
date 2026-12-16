@@ -2275,7 +2275,8 @@ def _index_prior(site_rows: list[dict], indexation: dict, today: date) -> dict |
     return {"indexed": indexed, "total": total, "rate": _rate(indexed, total), "date": min(dates)} if total else None
 
 
-def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), today: date | None = None) -> Path:
+def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), today: date | None = None,
+          *, force_private: bool = False) -> Path:
     """Write the dashboard to `out` (and copies to each `mirror` directory). Returns `out`."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -2294,7 +2295,7 @@ def build(out: Path = Path("dist"), mirror: list[str] | tuple[str, ...] = (), to
         digest = hashlib.sha1((out / name).read_bytes()).hexdigest()[:10]
         index = re.sub(rf'(["\']){re.escape(name)}(\?v=[0-9a-f]*)?(["\'])', rf"\g<1>{name}?v={digest}\g<3>", index)
     (out / "index.html").write_text(index, encoding="utf-8")
-    private = split_public(_config()[5])
+    private = force_private or split_public(_config()[5])
     if not private:
         payload["privacy"] = {"split": False, "note": OPEN_NOTE}
     dump = lambda doc: json.dumps(doc, ensure_ascii=False, separators=(",", ":"), default=str)   # noqa: E731

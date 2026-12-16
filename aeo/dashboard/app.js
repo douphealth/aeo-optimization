@@ -3006,6 +3006,25 @@
           kv("Write conflicts for the owner", Object.keys(conf).map((k) => `${k}: ${conf[k].owner}`).join(", "))),
         (lc.why || []).length ? h("ul", { class: "plain" }, lc.why.map((w) => h("li", null, String(w)))) : null));
   }
+  function writerReadinessBlock() {
+    const report = (DATA.connections || {}).writer_readiness;
+    if (!report || typeof report !== "object") return null;
+    const counts = {};
+    for (const writers of Object.values(report.sites || {})) {
+      for (const [writer, value] of Object.entries(writers || {})) {
+        const c = counts[writer] || (counts[writer] = { staged: 0, monitor: 0 });
+        for (const scope of Object.values(value.scopes || {})) {
+          if (scope.status === "staged_coverage") c.staged++;
+          else c.monitor++;
+        }
+      }
+    }
+    return block({ title: "Portfolio writer readiness",
+      sub: "Staged fence checks are evidence only. Production enforcement remains unverified." },
+      h("section", { class: "card" }, h("dl", { class: "kv" },
+        kv("ACE coverage source", String(report.source || "unknown").replaceAll("_", " ")),
+        ...Object.entries(counts).map(([writer, c]) => kv(writer, num(c.staged) + " staged / " + num(c.monitor) + " monitor-only")))));
+  }
   function autopilotView() {
     const sc = DATA.schedule || {};
     const base = dailySteps();
@@ -3025,6 +3044,7 @@
         h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", null, `Last 7 days`)), activityTiles(),
           h("p", { class: "note" }, "Counts come from the fix history, Bing's submission log, refresh records and the action tracker."))),
       locksBlock(),
+      writerReadinessBlock(),
       block({ title: "Workflow runs", sub: "The last 10 runs of the autopilot workflow, live from GitHub through the control API." }, runsBox()),
       block({ title: "Next runs", sub: auto ? `Times in ${city()}: the first hourly wake-up from each slot's hour. The other wake-ups find nothing due and exit; a late or dropped one moves the run to the next hour.`
         : `Times in ${city()}. GitHub may start a scheduled run a few minutes late.` },

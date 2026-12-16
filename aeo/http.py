@@ -56,6 +56,7 @@ class Fetched:
     elapsed_ms: int = 0
     redirects: int = 0
     error: str = ""
+    public_request: bool = False  # authenticated, cookie-bearing or bypass requests cannot supply transferable evidence
 
     @property
     def ok(self) -> bool:
@@ -209,11 +210,14 @@ def _fetch(url: str, ua: str, timeout: float, tries: int, head: bool, headers: d
                 m = re.search(rb'<meta[^>]+charset=["\']?([\w-]+)', r.content[:4000], re.I)
                 r.encoding = m.group(1).decode() if m else "utf-8"
             body = "" if head or (not follow and 300 <= r.status_code < 400) else r.text
+            sent = getattr(getattr(r, "request", None), "headers", None)
+            public = bool(sent is not None and not head and not extra and not r.history and not any(
+                k.lower() in {"authorization", "cookie", "proxy-authorization", BYPASS_HEADER.lower()} for k in sent))
             return Fetched(
                 url=url, status=r.status_code, final_url=r.url, text=body,
                 headers={k.lower(): v for k, v in r.headers.items()},
                 bytes=len(r.content) if not head else int(r.headers.get("content-length", 0) or 0),
-                elapsed_ms=int((time.monotonic() - started) * 1000), redirects=len(r.history),
+                elapsed_ms=int((time.monotonic() - started) * 1000), redirects=len(r.history), public_request=public,
             )
         except requests.TooManyRedirects:
             return Fetched(url=url, error="too many redirects", elapsed_ms=int((time.monotonic() - started) * 1000))

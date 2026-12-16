@@ -446,6 +446,10 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
         problems.append({"kind": "journal_damaged", "sites": [], "text": f"{damaged}: new engine writes are held until it reads"})
     report["shared_locks"] = ready
     log("doctor: " + sharedlocks.readiness_line(ready))
+    from .. import coord, coord_readiness
+    report["writer_readiness"] = coord_readiness.check(
+        (s.domain for s in cfg.sites if getattr(s, "wordpress", True)), today=today, co=coord.active())
+    log("doctor: " + coord_readiness.line(report["writer_readiness"]))
     dead = journal_dead_letters(today)          # v22 (C32.B)
     from .. import prepared
     if prepared.unreadable_rows(today, [s for s in cfg.sites if getattr(s, "wordpress", True)]):   # v23 review 2

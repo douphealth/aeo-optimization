@@ -99,3 +99,58 @@ test("v22 (C32.F): a site's part of more.json is detail too, and nothing else un
     assert.deepEqual(asked, [], q);
   }
 });
+
+// private-bound mode must never fall back to a legacy static detail or GitHub mutation.
+test("private binding is an explicit owner-only immutable detail release", async () => {
+  const token = await jwt({});
+  const release = "a".repeat(32), digest = "b".repeat(64);
+  const bytes = new TextEncoder().encode(JSON.stringify({ staged: true }));
+  const r2Reads = [];
+  const privateStore = { get: async (key) => {
+    r2Reads.push(key);
+    if (key.endsWith("manifest.json")) return {size: 512, text: async () => JSON.stringify({
+      schema: "aeo-private-publication/1", release, dashboard: {"data.json": {size: bytes.length, sha256: digest}}
+    })};
+    if (key.endsWith("dashboard/data.json")) return {size: bytes.length, body: bytes, customMetadata: {sha256: digest}};
+    return null;
+  } };
+  const env = {...ENV, DASHBOARD_HOST:"aeo.pages.dev", CF_PAGES_BRANCH:"main", ALLOWED_EMAILS:"owner@example.com",
+    AEO_PUBLICATION_MODE:"private-bound", AEO_PRIVATE:privateStore, AEO_PRIVATE_RELEASE:release};
+  for (const [q, jwtToken, options] of [
+    ["?file=data.json", undefined, {env}],
+    ["?file=data.json", await jwt({email:"else@example.com"}), {env}],
+    ["?file=data.json", token, {env:{...env, ALLOWED_EMAILS:""}}],
+    ["?file=data.json", token, {env:{...env, CF_PAGES_BRANCH:"preview"}}]
+  ]) {
+    assert.equal((await detail(q, jwtToken, options)).status, 403);
+    assert.deepEqual(r2Reads, []);
+    assert.deepEqual(asked, []);
+  }
+  assert.equal((await detail("?file=operations.json", token, {env})).status, 404);
+  assert.deepEqual(r2Reads, []);
+  const r = await detail("?file=data.json", token, {env});
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), {staged:true});
+  assert.match(r.headers.get("cache-control"), /no-store/);
+  assert.deepEqual(r2Reads, ["aeo-snapshots/"+release+"/manifest.json", "aeo-snapshots/"+release+"/dashboard/data.json"]);
+  assert.deepEqual(asked, []);
+
+  // A missing binding or incompatible metadata never reads ASSETS or a public file.
+  assert.equal((await detail("?file=data.json", token, {env:{...env,AEO_PRIVATE:undefined}})).status, 503);
+  assert.deepEqual(asked, []);
+  const wrongObject = {get: async (key) => key.endsWith("manifest.json") ? privateStore.get(key)
+    : {size:bytes.length,body:bytes,customMetadata:{sha256:"c".repeat(64)}}};
+  assert.equal((await detail("?file=data.json", token, {env:{...env,AEO_PRIVATE:wrongObject}})).status, 503);
+  assert.deepEqual(asked, []);
+
+  for (const route of ["decide", "run"]) {
+    const req = new Request("https://aeo.pages.dev/api/" + route, {
+      method:"POST", headers:{"origin":"https://aeo.pages.dev","content-type":"application/json","cf-access-jwt-assertion":token},
+      body:JSON.stringify({kind:"portfolio",target:"portfolio",decision:"pause"})
+    });
+    const res = await onRequest({request:req,env,params:{path:[route]}});
+    assert.equal(res.status,403);
+    assert.match((await res.json()).error, /private operation ledger/);
+  }
+  assert.deepEqual(asked, []);
+});

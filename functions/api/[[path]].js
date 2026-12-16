@@ -16,9 +16,9 @@
 // are refused. The committed decision says "owner", never the login email: the repository is public.
 
 import { listOperations, submit } from "../lib/operations.js";
+import { detailAllowed, privatePublication, readPrivateDetail } from "../lib/private_publication.js";
 
 const WORKFLOW = "aeo-autopilot.yml";
-const DETAIL_FILES = ["data.json", "pages.json", "index.json", "more.json"];   // dist/private/ (aeo/site.py DATA_FILES)
 const KINDS = {
   policy: ["set"], portfolio: ["pause", "resume"], refresh: ["approve", "reject"], action: ["done", "dismiss"], panel: ["approve"], weekly: ["approve"],
   site: ["pause", "resume"], fix: ["enable", "disable"], seo_meta: ["set", "revert"],
@@ -106,11 +106,24 @@ function productionGate(request, env) {
   return "";
 }
 
+async function operationalReader(request, env) {
+  if (privatePublication(env)) {
+    const gate = productionGate(request, env);
+    if (gate) return { error: gate };
+    if (!String(env.ALLOWED_EMAILS || "").split(",").some(e => e.trim())) {
+      return { error: "Private publication requires an explicit owner allowlist" };
+    }
+  }
+  return accessUser(request, env);
+}
+
 async function session(request, env) {
   const gate = productionGate(request, env);
   if (gate) return { write: false, user: null, reason: gate };
-  const user = await accessUser(request, env);
+  const user = await operationalReader(request, env);
   if (user.error) return { write: false, user: null, reason: user.error };
+  if (privatePublication(env)) return { write: false, user: user.email,
+    reason: "Private publication is read-only until a private operation ledger is connected" };
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { write: false, user: user.email, reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" };
   if (!env.AEO_OPS || !env.ASSETS) return {write:false, user:user.email, reason:"Operation storage or assets are unavailable"};
   // v22 (C32.A): the allow list is required for writes; an Access login alone is not the owner. v22 review: the
@@ -199,7 +212,7 @@ export async function onRequest({ request, env, params }) {
       return json({operations:operations.map(o=>({...o,receipts:receipts[o.run_id] || null}))});
     }
     if (route === "runs" && request.method === "GET") {
-      const user = await accessUser(request, env);
+      const user = await operationalReader(request, env);
       if (user.error) return json({ runs: [], reason: user.error }, 403);
       if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return json({ runs: [], reason: "GITHUB_TOKEN and GITHUB_REPO are not set on the Pages project" });
       const r = await gh(env, `/actions/workflows/${WORKFLOW}/runs?per_page=10`);
@@ -211,16 +224,21 @@ export async function onRequest({ request, env, params }) {
     // v18 (C27.D): the dashboard's private detail (dist/private/*.json) for a verified Access login only; the static
     // copy is not served directly (functions/private/[[path]].js answers 404)
     if (route === "detail" && request.method === "GET") {
-      const user = await accessUser(request, env);
+      const user = await operationalReader(request, env);
       if (user.error) return json({ error: user.error }, 403);
       const file = new URL(request.url).searchParams.get("file") || "data.json";
-      // v22 (C32.F): a site's part of more.json, dist/private/sites/<domain>.json
-      if (!DETAIL_FILES.includes(file) && !/^growth-[a-z0-9.-]+\.json$/.test(file) && !/^sites\/[a-z0-9][a-z0-9.-]*\.json$/.test(file)) return json({ error: "not found" }, 404);
+      if (!detailAllowed(file)) return json({ error: "not found" }, 404);
+      const headers = { "content-type": "application/json; charset=utf-8",
+        "cache-control": "private, no-store", "x-robots-tag": "noindex", "x-content-type-options": "nosniff" };
+      if (privatePublication(env)) {
+        const d = await readPrivateDetail(env, file);
+        if (d.status !== 200) return json({ error: d.error }, d.status);
+        return new Response(d.body, { status: 200, headers });
+      }
       if (!env.ASSETS) return json({ error: "no static assets binding" }, 500);
-      const r = await env.ASSETS.fetch(new Request(new URL(`/private/${file}`, request.url)));
-      if (!r.ok) return json({ error: `detail not built (${r.status})` }, 404);
-      return new Response(r.body, { status: 200, headers: { "content-type": "application/json; charset=utf-8",
-        "cache-control": "private, no-store", "x-robots-tag": "noindex" } });
+      const asset = await env.ASSETS.fetch(new Request(new URL("/private/" + file, request.url)));
+      if (!asset.ok) return json({ error: "detail not built (" + asset.status + ")" }, 404);
+      return new Response(asset.body, { status: 200, headers });
     }
     if (request.method !== "POST" || !["decide", "run"].includes(route)) return json({ error: "not found" }, 404);
     if (!sameOrigin(request) || !(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad request" }, 400);

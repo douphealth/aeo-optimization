@@ -81,13 +81,20 @@ def configured_ga4(domain: str) -> list[str] | None:
     if _CONFIGURED.get("key") != key:
         try:
             from .config import load
-            sites = {s.domain: [str(x) for x in s.ga4_properties] for s in load(p).sites}
+            definitions = load(p).sites
+            sites = {s.domain: [str(x) for x in s.ga4_properties] for s in definitions}
+            modes = {s.domain: s.ga4_streams for s in definitions}
         except Exception:
-            sites = None
+            sites, modes = None, {}
         _CONFIGURED.clear()
-        _CONFIGURED.update(key=key, sites=sites)
+        _CONFIGURED.update(key=key, sites=sites, modes=modes)
     sites = _CONFIGURED.get("sites")
     return None if sites is None else sites.get(domain)
+
+
+def configured_ga4_mode(domain: str) -> str | None:
+    """The configured stream policy, not the policy of an older measurement."""
+    return (_CONFIGURED.get("modes") or {}).get(domain) if configured_ga4(domain) is not None else None
 
 
 def current_meta(domain: str, meta: dict, props: list[str] | None = None) -> dict:
@@ -628,19 +635,26 @@ def _ga4_report(sess, prop: str, body: dict) -> list[dict]:
 
 
 def _ga4_report_meta(sess, prop: str, body: dict) -> tuple[list[dict], dict]:
-    """_ga4_report plus the response's `metadata` (currencyCode, timeZone) from its first page."""
+    """Rows plus first-page context and completeness flags accumulated across every page."""
     url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
     rows, offset, meta = [], 0, None
     while True:
         r = sess.post(url, json={**body, "limit": GA4_PAGE, "offset": offset}, timeout=120)
         r.raise_for_status()
         data = r.json() or {}
+        page_meta = data.get("metadata") or {}
         if meta is None:
-            meta = data.get("metadata") or {}
+            meta = dict(page_meta)
+        for key in ("subjectToThresholding", "dataLossFromOtherRow", "samplingMetadatas", "dataTruncationReasons"):
+            if page_meta.get(key):
+                meta[key] = page_meta[key]
         batch = data.get("rows") or []
         rows += batch
         offset += len(batch)
-        if not batch or offset >= int(data.get("rowCount") or 0):
+        total = int(data.get("rowCount") or 0)
+        if not batch and offset < total:
+            meta["incompletePagination"] = True
+        if not batch or offset >= total:
             return rows, meta
 
 
@@ -705,13 +719,20 @@ def pull_ga4(site: Site, sess, today: date, log=print) -> bool:
         c_start, c_end = _day(cov.get("start")), _day(cov.get("end"))
         start = min(c_end - timedelta(days=REFETCH_DAYS - 1), end) if c_start and c_end else end - timedelta(days=AI_BOOTSTRAP_DAYS - 1)
         try:
-            got = _ga4_report(sess, prop, _ga4_ai_body(start, end))
+            got, response_meta = _ga4_report_meta(sess, prop, _ga4_ai_body(start, end))
         except Exception as exc:
             code = _http_status(exc)
             state = "no_access" if code in (401, 403) else "error"
             status[prop] = {**{k: v for k, v in before.items() if k == "history"}, "status": state, "http": code,
                             "error": f"{type(exc).__name__}: {str(exc)[:160]}", "checked": str(today)}
             log(f"[{site.domain}] GA4 {prop}: " + ("403, no access for the service account" if code == 403 else f"{exc}"))
+            continue
+        if any(response_meta.get(key) for key in ("subjectToThresholding", "dataLossFromOtherRow", "samplingMetadatas",
+                                                  "dataTruncationReasons", "incompletePagination")):
+            # GA4 explicitly reported information loss: preserve the last verified history unchanged.
+            status[prop] = {**({"history": cov} if cov else {}), "status": "incomplete", "http": 200,
+                            "checked": str(today)}
+            log(f"[{site.domain}] GA4 {prop}: incomplete AI referral report; verified coverage not extended")
             continue
         rows = []
         for row in got:

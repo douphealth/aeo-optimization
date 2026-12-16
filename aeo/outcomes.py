@@ -316,12 +316,13 @@ def _csv(p) -> list[dict]:
     try:
         with open(p, encoding="utf-8", newline="") as f:
             return list(csv.DictReader(f))
-    except OSError:
+    except (OSError, UnicodeError, csv.Error):
         return []
 
 
 def _series(domain: str) -> dict[str, dict]:
     """metric -> {"by_day": {date: value}, "start": date | None, "end": date | None} (covered days, both ends)."""
+    from .measurement import count
     from .searchdata import ai_stream, folder, is_ai_row
     f = folder(domain)
     out: dict[str, dict] = {}
@@ -329,22 +330,29 @@ def _series(domain: str) -> dict[str, dict]:
     for name in ("gsc_daily_16m.csv", "gsc_daily.csv"):         # the newer file wins a day both hold
         for r in _csv(f / name):
             if _d(r.get("date")):
-                g[str(r["date"])[:10]] = (_n(r.get("clicks")), _n(r.get("impressions")))
+                g[str(r["date"])[:10]] = (count(r.get("clicks")), count(r.get("impressions")))
     if g:
         days = sorted(g)
         for i, key in enumerate(("google_clicks", "google_impressions")):
-            out[key] = {"by_day": {d: v[i] for d, v in g.items()}, "start": _d(days[0]), "end": _d(days[-1])}
-    b = {str(r["date"])[:10]: _n(r.get("clicks")) for r in _csv(f / "bing_daily.csv") if _d(r.get("date"))}
+            out[key] = {"by_day": {d: v[i] for d, v in g.items() if v[i] is not None}, "start": _d(days[0]), "end": _d(days[-1])}
+    b = {str(r["date"])[:10]: n for r in _csv(f / "bing_daily.csv")
+         if _d(r.get("date")) and (n := count(r.get("clicks"))) is not None}
     if b:
         days = sorted(b)
         out["bing_clicks"] = {"by_day": b, "start": _d(days[0]), "end": _d(days[-1])}
     rows, cov = ai_stream(domain)
-    if cov.get("start") and cov.get("end"):
+    if cov.get("source"):
         a: Counter = Counter()
+        bounded = cov.get("basis") in ("the GA4 pulls' covered days", "the GA4 pull's window")
         for r in rows:
-            if is_ai_row(r) and _d(r.get("date")):
-                a[str(r["date"])[:10]] += _n(r.get("sessions"))
-        out["ai_referrals"] = {"by_day": dict(a), "start": _d(cov["start"]), "end": _d(cov["end"])}
+            if is_ai_row(r):
+                n = count(r.get("sessions"))
+                if not _d(r.get("date")) or n is None:
+                    bounded = False
+                else:
+                    a[str(r["date"])[:10]] += n
+        out["ai_referrals"] = {"by_day": dict(a), "start": _d(cov.get("start")), "end": _d(cov.get("end")),
+                               "bounded": bounded, "coverage": cov}
     return out
 
 
@@ -354,30 +362,48 @@ def _sum(s: dict, a: date, b: date) -> float:
 
 
 def _indexed(domain: str) -> list[tuple[date, int, int]]:
-    out = []
+    from .measurement import count
+    out = {}
     for h in _list(store.data("indexation", "history", f"{domain}.json")):
-        d = _d(h.get("inspected") or h.get("date"))
-        if d and isinstance(h.get("indexed"), (int, float)) and h.get("total"):
-            out.append((d, int(h["indexed"]), int(h["total"])))
-    return sorted(out)
+        d = _d(h.get("inspected"))
+        indexed, total = count(h.get("indexed")), count(h.get("total"))
+        if d and total and indexed is not None and indexed <= total:
+            out[d] = (d, indexed, total)
+    return sorted(out.values())
 
 
-def trends(domain: str, day: date) -> dict:
+def trends(domain: str, day: date, *, series=None, inspections=None) -> dict:
     """metric -> {str(window): {"last", "prior", "change", "span", "held" | "missing"}}."""
+    from .measurement import ga4_status
     from .modules import updates
-    series = _series(domain)
+    series = _series(domain) if series is None else series
+    ai_status, _ = ga4_status(domain, (series.get("ai_referrals") or {}).get("coverage") or {}, day)
     out: dict[str, dict] = {}
     for metric in ("google_clicks", "google_impressions", "bing_clicks", "ai_referrals"):
         s = series.get(metric)
         out[metric] = {}
         for n in WINDOWS:
-            if not s or not s["end"]:
+            if metric == "ai_referrals" and ai_status is not None:
+                out[metric][str(n)] = {"missing": "GA4 coverage is " + ai_status}
+                continue
+            if not s or not s["start"] or not s["end"]:
                 out[metric][str(n)] = {"missing": "no data file"}
                 continue
-            end = min(s["end"], day)
+            end = s["end"]
+            max_age = {"ai_referrals": 3, "bing_clicks": 3}.get(metric, 5)
+            if (day - end).days > max_age or end > day:
+                out[metric][str(n)] = {"missing": f"reporting period ending {end} is stale or not yet observed"}
+                continue
             a, pa = end - timedelta(days=n - 1), end - timedelta(days=2 * n - 1)
             if pa < s["start"]:
                 out[metric][str(n)] = {"missing": f"data starts {s['start']}: {2 * n} days needed to {end}"}
+                continue
+            if metric == "ai_referrals":
+                complete = s["bounded"]
+            else:
+                complete = all(str(pa + timedelta(days=i)) in s["by_day"] for i in range(2 * n))
+            if not complete:
+                out[metric][str(n)] = {"missing": "missing days or unverified reporting coverage"}
                 continue
             last, prior = _sum(s, a, end), _sum(s, pa, a - timedelta(days=1))
             rec = {"last": last, "prior": prior, "change": round((last - prior) / prior, 3) if prior else None,
@@ -386,17 +412,20 @@ def trends(domain: str, day: date) -> dict:
             if ov:
                 rec["held"] = "overlaps " + ", ".join(str(u.get("name") or u.get("id")) for u in ov[:2]) + ": not judged"
             out[metric][str(n)] = rec
-    ix = _indexed(domain)
+    ix = [r for r in (_indexed(domain) if inspections is None else inspections) if r[0] <= day]
     out["indexed"] = {}
     for n in WINDOWS:
         if not ix:
             out["indexed"][str(n)] = {"missing": "no indexation history"}
             continue
         newest = ix[-1]
+        if (day - newest[0]).days > 7:
+            out["indexed"][str(n)] = {"missing": f"inspection snapshot ending {newest[0]} is stale"}
+            continue
         cut = newest[0] - timedelta(days=n)
-        before = [e for e in ix if e[0] <= cut]
+        before = [e for e in ix if e[0] <= cut and abs(e[2] - newest[2]) / newest[2] <= 0.05]
         if not before:
-            out["indexed"][str(n)] = {"missing": f"indexation history starts {ix[0][0]}"}
+            out["indexed"][str(n)] = {"missing": "no earlier snapshot with comparable sitemap inventory"}
             continue
         old = before[-1]
         out["indexed"][str(n)] = {"last": newest[1], "prior": old[1], "total": newest[2],
@@ -405,11 +434,15 @@ def trends(domain: str, day: date) -> dict:
 
 
 def site(domain: str, rows: list[dict], day: date) -> dict:
+    from .measurement import coverage
     mine = [r for r in rows if r.get("site") == domain]
+    series, inspections = _series(domain), _indexed(domain)
+    comparisons = trends(domain, day, series=series, inspections=inspections)
     return {"verification": verification(domain), "verification_28d": verification(domain, day - timedelta(days=27)),
             "failures": failures(domain), "closures_28d": closures(mine, day - timedelta(days=27)),
             "funnel_28d": funnel(mine, day - timedelta(days=27)),
-            "closures_all": closures(mine), "intervention": intervention(mine), "trends": trends(domain, day),
+            "closures_all": closures(mine), "intervention": intervention(mine), "trends": comparisons,
+            "measurement_coverage": coverage(domain, day, series, inspections, comparisons),
             "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27))}
 
 
