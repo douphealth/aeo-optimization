@@ -531,6 +531,12 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
     recovering = [u for u in dict.fromkeys([*(state.get("recovering") or []), *recovered]) if live(u) and u not in fresh_now]
     held = set(recovering)
     fresh = list(dict.fromkeys([u for u in (state.get("pending") or []) if live(u) and u not in held] + newly_changed))
+    # v24: a queued page an open row is due to re-check takes its full check first (one check serves both); every
+    # other queued page keeps its place, and the re-checks below skip the whole queue: on 2026-12-16 30 of 37
+    # re-checks were of pages still queued, each fetched again for its full check a few days later
+    due = {norm_url(u) for u in recheck_due(site.domain, day)} if fresh else set()
+    if due:
+        fresh = [u for u in fresh if norm_url(u) in due] + [u for u in fresh if norm_url(u) not in due]
     pending = fresh + recovering
     changed = fresh[:MAX_CHANGED_PER_RUN] + recovering[:RECOVER_PER_RUN]
     # Google cannot have recrawled a page edited hours ago, and a changed page is "changed" on one run only: its
@@ -599,7 +605,7 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
         return {"urls": 0, "engine_saves_skipped": len(engine_only), "inspected": len(gsc), "indexed": indexed,
                 **({"rechecked": len(rechecked), **rows} if rechecked else {})}
     results = pmap(lambda u: check_url(site, u, True), changed, workers=min(site.concurrency, 3))
-    rechecked = recheck_pages(site, day, set(changed), sitemap)
+    rechecked = recheck_pages(site, day, set(changed) | set(pending), sitemap)
     completed = {r["url"] for r in results}
     pending = [u for u in pending if u not in completed]
     recovering = [u for u in recovering if u not in completed]
@@ -694,7 +700,8 @@ def run(ctx: Ctx, site: Site, submit: bool = True) -> dict:
 def recheck_pages(site: Site, day, skip: set[str], sitemap: dict) -> list[dict]:
     """Check again the pages of open rows that are due (recheck_due), except those checked this run; each check is a
     "rechecked" Changelog line (never counted as published). Returns the verifiable results."""
-    due = [u for u in recheck_due(site.domain, day) if u not in skip]
+    skip = {norm_url(u) for u in skip}
+    due = [u for u in recheck_due(site.domain, day) if norm_url(u) not in skip]
     if not due:
         return []
     done = pmap(lambda u: check_url(site, u, u in sitemap), due, workers=min(site.concurrency, 3))
