@@ -27,7 +27,7 @@ import gzip
 import hashlib
 import json
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import store
 
@@ -117,18 +117,31 @@ def bucket(key: str) -> int:
     return int(hashlib.sha1(key.encode("utf-8")).hexdigest()[:8], 16) % RECONCILE_DAYS
 
 
+def legacy_read(key: str, full_sync: str) -> str:
+    """v24 review: the read day counted for an entry written before entries carried one: the latest day on or before
+    the cache's last full read (`full_sync`) that falls on the entry's own slot. Never later than the real read (so
+    never more than RECONCILE_DAYS unverified), and spread over the slots: counting full_sync itself for every entry
+    made all those not visited since come due together on full_sync + RECONCILE_DAYS (deployed 6 days after the full
+    read: 6/7 of the site in one run). "" when unknown (due at once)."""
+    try:
+        f = date.fromisoformat(str(full_sync or "")[:10])
+    except ValueError:
+        return ""
+    return str(f - timedelta(days=(f.toordinal() - bucket(key)) % RECONCILE_DAYS))
+
+
 def reconcile_due(cached: dict, keys, today, fallback: str, skip=frozenset()) -> set[str]:
     """The cached posts (of `keys`, not in `skip`) whose content this run reads again although their date did not move:
     those of today's slot (bucket(key) == today's ordinal mod RECONCILE_DAYS) not read today, and every one read
     RECONCILE_DAYS or more ago (a skipped run never stretches the week). A second run the same day reads none again.
-    `fallback`: the read day of an entry written before entries carried one (the cache's last full read); "" makes
-    such an entry due at once."""
+    `fallback`: the cache's last full read, for an entry written before entries carried their read day (legacy_read);
+    "" makes such an entry due at once."""
     slot, day, limit = today.toordinal() % RECONCILE_DAYS, str(today), str(today - timedelta(days=RECONCILE_DAYS))
     out = set()
     for k in keys:
         if k not in cached or k in skip:
             continue
-        read = str(cached[k].get("read") or fallback or "")[:10]
+        read = str(cached[k].get("read") or legacy_read(k, fallback))[:10]
         if read <= limit or (read < day and bucket(k) == slot):
             out.add(k)
     return out
