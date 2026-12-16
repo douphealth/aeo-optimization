@@ -1440,6 +1440,10 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
     change its own record. A save that raised is looked at again: each change must be in the re-read copy for any
     of them to count as saved. Returns the records (a re-check of the live page follows in run)."""
     recs = [c["rec"] for c in b.changes]
+    if why := _write_budget_refusal(site, b.base):        # v24: the budget is spent: no re-read, no backup
+        for r in recs:
+            r.update(result="deferred", detail=f"not saved: {why}", held="write_budget")
+        return recs
     post = wp.get(b.post["kind"], b.post["id"]) if b.post.get("id") else None
     if not post or norm_url(post.get("link") or "") != norm_url(b.base):
         for r in recs:
@@ -2496,6 +2500,9 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
     if not apply:
         rec.update(result="planned", detail=f"would save post {post['id']}")
         return rec
+    if why := _write_budget_refusal(site, post.get("link") or job.get("url") or ""):
+        rec.update(result="deferred", detail=f"not saved: {why}", held="write_budget")
+        return rec
     rec["backup"] = write_backup(site, post["id"], ctx.day, [fix], raw)
     keep = keep and fix in NON_SUBSTANTIVE        # answer_box adds text: its date moves
     kept = _save(wp, post, new, keep)
@@ -2784,11 +2791,24 @@ def window_ended(history: list, day) -> int:
     return n
 
 
+_BUDGET_SPENT: dict[str, str] = {}     # domain -> the site-wide refusal met by the run under way ("" none yet); a
+                                       # domain is a key only while run() of that site is under way
+_SITE_WIDE = ("site_24h", "site_7d", "budget_unknown")
+
+
 def _write_budget_refusal(site: Site, url: str) -> str:
-    """aeo.limits.refusal for one request to `url` ("" when it may go): the site's rolling write budget, the owner's
-    rules. The save itself checks again inside its reservation (limits.reserve); this only spares the reads."""
+    """Why one more request to `url` may not go ("" when it may): aeo.limits (the site's rolling write budget, the
+    owner's rules), asked only for a save that is planned. Once a site-wide reason is met it stands for the rest of
+    the run (the budget only fills during a run), so the journal is not read again per job (v24 review). The save
+    itself checks again inside its reservation (limits.reserve); this only spares the pause, re-read and backup."""
+    memo = site.domain in _BUDGET_SPENT           # outside a run (apply_one, link_one) every call asks afresh
+    if memo and (why := _BUDGET_SPENT[site.domain]):
+        return why
     from .. import limits
-    return limits.refusal(site.domain, [url])
+    code, why = limits._decision(site.domain, [url])
+    if memo and code in _SITE_WIDE:
+        _BUDGET_SPENT[site.domain] = why
+    return why
 
 
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
@@ -3089,6 +3109,14 @@ def _recent_saves(site: Site, history: list[dict]):
 
 
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
+    _BUDGET_SPENT[site.domain] = ""                 # v24: this run asks the write budget afresh, then remembers a spent one
+    try:
+        return _run(ctx, site, apply)
+    finally:
+        _BUDGET_SPENT.pop(site.domain, None)
+
+
+def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     allowed = ctx.cfg.fixes_for(site)
     if not allowed or not site.wordpress:
         return {"planned": 0, "reason": "no auto_fix enabled" if site.wordpress else "not WordPress"}
@@ -3212,25 +3240,18 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                         for x in (norm_url(r.get("url") or ""), str(r.get("post_id") or "")) if x}}
     budget_note = (f"time budget: this site's fix step has used {FIX_BUDGET - RECHECK_RESERVE:.0f} of its {FIX_BUDGET:.0f} s "
                    "(the rest is kept for the live check of today's saves); tried again next run")
-    late = budget_held = 0
+    late = 0
     t_plan = time.monotonic()
     for j in body:       # a crawler or audit job names only an address: the corpus knows its post (the served copy)
         if not j.get("post") and corpus is not None and (e := corpus.get(norm_url(j["url"]))):
             j["post"] = e["post"]
-    pre = [j["post"] for j in body if j.get("post") and not b.hold(j["url"], j["post"].get("id"))
-           and not (apply and _write_budget_refusal(site, j["url"]))]     # v24: a job past the write budget is not read
+    pre = [j["post"] for j in body if j.get("post") and not b.hold(j["url"], j["post"].get("id"))]
     b.prefetch(pre[:room] if room is not None else pre, link_workers(site), until=save_cutoff)
     for job in body + link_jobs:
         fix = job["fix"]
         if apply and time.monotonic() >= save_cutoff:     # no save could start: the job is not even read
             log.append(deferred(job, budget_note))
             late += 1
-            continue
-        # v24: the site's WordPress write budget (aeo.limits: 3 requests a rolling 24 h, 8 a week, owner rules) is spent:
-        # the job waits without reading its post or writing a backup (each held job cost two GETs and a backup file)
-        if apply and (why := _write_budget_refusal(site, job["url"])):
-            log.append(deferred(job, f"not saved: {why}"))
-            budget_held += 1
             continue
         try:
             if fix == "internal_links":
@@ -3336,6 +3357,13 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 c["rec"].pop("done", None)
                 c["rec"].update(result="deferred", detail=budget_note)
             late += 1
+            continue
+        # v24: a save is planned and the site's WordPress write budget is spent: it waits, without the pause, the
+        # journal intent, the fresh re-read or a backup (a job with nothing to change never gets here, review B4)
+        if why := _write_budget_refusal(site, batch.base):
+            for c in batch.changes:
+                c["rec"].pop("done", None)
+                c["rec"].update(result="deferred", detail=f"not saved: {why}", held="write_budget")
             continue
         pace()
         journal_intent(site, ctx.day, tag, batch.base, batch.post.get("id"), dict.fromkeys(c["fix"] for c in batch.changes))
@@ -3486,9 +3514,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")
-    if budget_held:
+    if budget_held := sum(1 for r in log if isinstance(r, dict) and r.get("held") == "write_budget"):
         out["write_budget_held"] = budget_held
-        ctx.log(f"[{site.domain}] WordPress write budget: {budget_held} jobs wait for the next run (nothing read or sent)")
+        ctx.log(f"[{site.domain}] WordPress write budget: {budget_held} planned saves wait for the next run (nothing sent)")
     if info:
         out["info"] = info
     if no_save:
