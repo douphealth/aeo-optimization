@@ -370,6 +370,9 @@ class Coord:
         self._usage: dict[str, dict] = {}         # domain -> repo -> usage a sibling's coord file published
         self._seen: dict[str, dict] = {}          # domain -> repo -> {exact_key: [fingerprint, since, day], '#full_batch': day, ...}
         self._own: dict[str, dict] = {}
+        # Source list identity ties each index to the current ledger snapshot, not to the run's clock.
+        self._sibling_urls: dict[str, tuple[list[Claim], list[dict] | None, dict, dict]] = {}
+        self._own_urls: dict[str, tuple[list[dict], dict]] = {}
         self._dated: dict[str, set] = {}          # domain -> every dated action of this engine read or recorded this run
         self._lock = threading.RLock()
         self._started = time.monotonic()
@@ -597,6 +600,7 @@ class Coord:
 
     def _write_own(self, domain: str, doc: dict, today: date) -> None:
         since = str(today - timedelta(days=KEEP_DAYS))
+        self._own_urls.pop(domain, None)
         doc["claims"] = _merge(doc["claims"], today)
         counted = Counter((c["kind"], c["day"]) for c in doc["claims"])
         usage = {}
@@ -650,10 +654,14 @@ class Coord:
     def sibling_lease(self, domain: str, kinds, match) -> dict | None:
         """A sibling's unexpired lease on an address `match` accepts, for one of `kinds` (the latest to expire)."""
         self.siblings(domain)
+        return self._live_lease(self._leases.get(_dom(domain)) or (), kinds, match)
+
+    def _live_lease(self, leases, kinds, match=None) -> dict | None:
         now = self.clock()
-        live = [l for l in self._leases.get(_dom(domain)) or [] if l["kind"] in kinds and (t := _ts(l["expires"])) and t > now
-                and match(Claim(l["repo"], l["kind"], l["url"], str(self.today), True, l["post_id"]))]
-        return max(live, key=lambda l: l["expires"]) if live else None
+        return max((l for l in leases if l["kind"] in kinds and (t := _ts(l["expires"])) and t > now
+                    and (match is None or match(Claim(l["repo"], l["kind"], l["url"], str(self.today), True,
+                                                      l["post_id"])))),
+                   key=lambda l: l["expires"], default=None)
 
     def reserve(self, domain: str, kind: str, n: int, day: date | str | None = None) -> dict:
         """v20 (C29.B): count `n` calls of `kind` as spent today BEFORE they are made, in the published usage (siblings
@@ -734,17 +742,50 @@ class Coord:
 
     # ---- decisions ----
 
-    def _decide(self, domain: str, kinds: tuple, match, days: int, today, changed, include_self: bool) -> Decision:
+    def _exact_url_rows(self, domain: str, key: str, include_self: bool) -> tuple[tuple, tuple]:
+        """A narrow snapshot for quota checks; preserve sibling-before-own and within-ledger order."""
+        with self._lock:
+            rows = self.siblings(domain)
+            leases = self._leases.get(domain)
+            cached = self._sibling_urls.get(domain)
+            if cached is None or cached[0] is not rows or cached[1] is not leases:
+                by_url, leases_by_url = defaultdict(list), defaultdict(list)
+                for c in rows:
+                    if c.url:
+                        by_url[exact_key(c.url)].append(c)
+                for l in leases or ():
+                    if l["url"]:
+                        leases_by_url[exact_key(l["url"])].append(l)
+                cached = self._sibling_urls[domain] = (rows, leases, by_url, leases_by_url)
+            pool = tuple(cached[2].get(key, ()))
+            if include_self:
+                own = self._own_doc(domain)["claims"]
+                own_cached = self._own_urls.get(domain)
+                if own_cached is None or own_cached[0] is not own:
+                    by_url = defaultdict(list)
+                    for c in self.own(domain):
+                        if c.url:
+                            by_url[exact_key(c.url)].append(c)
+                    own_cached = self._own_urls[domain] = (own, by_url)
+                pool += tuple(own_cached[1].get(key, ()))
+            return pool, tuple(cached[3].get(key, ()))
+
+    def _decide(self, domain: str, kinds: tuple, match, days: int, today, changed, include_self: bool,
+                *, exact_url_key: str | None = None) -> Decision:
         today = today or self.today
         since, changed = str(today - timedelta(days=days)), _day(changed)
-        pool = self.siblings(domain) + (self.own(domain) if include_self else [])
-        lease = self.sibling_lease(domain, kinds, match)
+        if exact_url_key is None:
+            pool = self.siblings(domain) + (self.own(domain) if include_self else [])
+            lease = self.sibling_lease(domain, kinds, match)
+        else:
+            pool, leases = self._exact_url_rows(domain, exact_url_key, include_self)
+            lease = self._live_lease(leases, kinds)
         if lease:
             return Decision(False, f"{_short(lease['repo'])} holds a lease on it until {lease['expires']} ({lease['kind']}): "
                                    "it is acting on it now", lease["repo"], str(today), tuple(self.unknown(domain, kinds)))
         hold = None
         for c in pool:
-            if c.kind not in kinds or not match(c):
+            if c.kind not in kinds or (exact_url_key is None and not match(c)):
                 continue
             if c.exact:
                 if c.day < since or (changed and c.day < changed):
@@ -778,14 +819,14 @@ class Coord:
             raise ValueError(f"kind must be one of {BING_FAMILY}")
         k = exact_key(url)
         kinds = BING_FAMILY if kind == "bing" else ("indexnow",)
-        return self._decide(_dom(domain), kinds, lambda c: c.url and exact_key(c.url) == k, days, today, changed, include_self)
+        return self._decide(_dom(domain), kinds, None, days, today, changed, include_self, exact_url_key=k)
 
     def should_inspect(self, domain: str, url: str, days: int = 7, changed=None, today: date | None = None,
                        include_self: bool = True) -> Decision:
         """May this engine spend a URL Inspection call on `url`? Not when an engine inspected it within `days` (and
         after `changed`, when given)."""
         k = exact_key(url)
-        return self._decide(_dom(domain), ("inspect",), lambda c: c.url and exact_key(c.url) == k, days, today, changed, include_self)
+        return self._decide(_dom(domain), ("inspect",), None, days, today, changed, include_self, exact_url_key=k)
 
     def post_recently_edited(self, domain: str, url_or_post_id, days: int = 3, today: date | None = None,
                              include_self: bool = False) -> Decision:
