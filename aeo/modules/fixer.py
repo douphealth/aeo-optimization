@@ -2203,6 +2203,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                     cache.forget_final(k)
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
     stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "crawl_reused": len(reused),
+             "dead_remembered": sum(1 for r in known.values() if r.get("status") in DEAD),
              "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
              "redirects": len(redirects), "finals_fetched": len(finals) - len(kept), "finals_remembered": len(kept),
              "fixable_redirects": len(mapping), "dead": len(dead),
@@ -2273,7 +2274,38 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         mine = sorted((j for j in jobs if j["fix"] == fix), key=lambda j: -len(j.get("redirects") or j.get("dead") or []))
         drop = mine[site.max_fixes_per_run:]
         jobs = [j for j in jobs if j not in drop]
+    jobs = _reconfirm_dead(site, jobs, fresh, addresses, cache, until, stats)
     return jobs, info, stats
+
+
+def _reconfirm_dead(site: Site, jobs: list[dict], fresh: dict, addresses: dict[str, str], cache, until, stats: dict) -> list[dict]:
+    """v24: a 404/410 remembered from an earlier run (aeo.corpus DEAD_DAYS) only spares the resolution; before an
+    internal_404 job changes a link for it, the address is asked again now (resolve: HEAD, then a GET past page caches),
+    only for the jobs kept. A link whose address does not answer 404/410 again (or is not reached before `until`)
+    is left out of the job, and a job left with nothing is dropped."""
+    stale = sorted({k for j in jobs if j["fix"] == "internal_404" for k in [*j["mapping"], *j["unlink"]] if k not in fresh})
+    if not stale:
+        return jobs
+    again = resolve([addresses[k] for k in stale], workers=link_workers(site), until=until)
+    if cache is not None:
+        for k, r in again.items():
+            cache.remember(k, r)
+    ok = {k for k in stale if (again.get(k) or {}).get("status") in DEAD}
+    stats["dead_reconfirmed"] = len(stale)
+    if len(ok) < len(stale):
+        stats["dead_not_confirmed"] = len(stale) - len(ok)
+    out = []
+    for j in jobs:
+        if j["fix"] == "internal_404":
+            live = lambda k: k in fresh or k in ok
+            j = {**j, "mapping": {k: v for k, v in j["mapping"].items() if live(k)},
+                 "unlink": [k for k in j["unlink"] if live(k)]}
+            keep = set(j["mapping"]) | set(j["unlink"])
+            j["dead"] = [h for h in j["dead"] if exact_key(urljoin(j["url"], h)) in keep]
+            if not keep:
+                continue
+        out.append(j)
+    return out
 
 
 def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset()) -> tuple[str, int, dict[str, int], int, list[str]]:
