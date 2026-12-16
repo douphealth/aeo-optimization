@@ -501,6 +501,17 @@ class guard:
         self._n("restore", why)
         log(f"[locks] restore of the engine's own write (or an owner undo) goes ahead without the lock: {self.url}: {why}")
 
+    def _block_restore(self, why):
+        self._n("restore_blocked", why)
+        raise Refused(f"shared write lock: restore not made, {why}; nothing was saved (report it: the engine's "
+                      "own change may still be live)")
+
+    @property
+    def store_reachable(self) -> bool:
+        """The lock store answered this guard (a lock taken, or refused for a reason other than an unreachable store):
+        v24 review, the shared site quota is reserved then in observe too."""
+        return self.lk is not None and self.lock is not None and (self.lock.ok or not _unreachable(self.lock.detail))
+
     def _refuse(self, why):
         if self.restore and self.m == "enforce":
             self._n("restore_blocked", why)
@@ -553,6 +564,10 @@ class guard:
         if not self.lock.ok:
             if self.restore and not self.required and _unreachable(self.lock.detail):
                 self._proceed(self.lock.detail)
+            elif self.restore and not _unreachable(self.lock.detail):
+                # v24 review: in every mode (observe too) a restore never goes over a page another engine holds; only a
+                # store that cannot be reached (or none) lets it go ahead (module docstring, Restores)
+                self._block_restore(self.lock.detail)
             else:
                 self._refuse(self.lock.detail)
         return self
@@ -566,8 +581,11 @@ class guard:
 
     def check(self):
         if self.lk is not None and self.lock is not None and self.lock.ok and not self.lk.check(self.lock):
-            if self.restore and not self.required and not self._reachable():
+            reachable = self._reachable()
+            if self.restore and not self.required and not reachable:
                 self._proceed(f"lock store unreachable at the token check (token {self.lock.token})")
+            elif self.restore and reachable:
+                self._block_restore(f"token {self.lock.token} is no longer held")
             else:
                 self._refuse(f"token {self.lock.token} is no longer held")
 

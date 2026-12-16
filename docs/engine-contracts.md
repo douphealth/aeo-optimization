@@ -2355,10 +2355,15 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
 ## C35 Engine v24: throughput from the production run records (2026-12-16)
 
 ### C35.A Writes in observe mode
-- `AEO_SHARED_LOCKS` observe (the default) and off never block a save on the shared lock: `sharedlocks.authority_problem`
-  asks for the ACE authority and token only under enforce. The journal's own ceilings (`limits._decision`: 3 requests
-  per site per rolling 24 h, 8 per 7 days, cooldown, duplicates, batch of 2) and the evidence holds (target proof from
-  WordPress's own link for the post id, before-copy check) apply in every mode; the shared CAS quota is enforce only.
+- `sharedlocks.authority_problem` asks for the ACE authority and token only under enforce. Under observe (the default)
+  another engine's page lock never blocks a new change (logged); under off no lock takes part.
+- In every mode: the journal's ceilings (`limits._decision`: 3 requests per site per rolling 24 h, 8 per 7 days,
+  cooldown, duplicates, batch of 2) and the evidence holds (target proof from WordPress's own link for the post id,
+  before-copy check); a restore over a page another engine holds is refused (`restore_blocked`), and only an unset or
+  unreachable store lets a restore go ahead without the lock.
+- The shared CAS site quota (`limits.reserve_shared`) is reserved under enforce, and under observe whenever the store is
+  configured and answered the guard (`guard.store_reachable`; a missing record holds the write there too); with no store
+  or an unreachable one observe counts the journal's ceilings only.
 - The fixer asks `limits.refusal` before reading a job's post: a job past the budget is deferred (`write_budget_held`).
 
 ### C35.B Corpus: rolling reconciliation (`aeo/corpus.py`)

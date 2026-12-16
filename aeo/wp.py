@@ -344,9 +344,10 @@ class WordPress:
                         return skip
                 try:
                     from . import limits
-                    # the shared quota is part of enforce (fail closed); observe never blocks on the store and may run with
-                    # none (g.lk is None), so only the journal's local ceilings count there
-                    shared = g.lk.store if g.lk is not None and g.m == "enforce" else None
+                    # the shared cross-worker quota: always under enforce (fail closed); under observe whenever the store
+                    # is configured and answered this guard (v24 review); with no store (or one that cannot be reached)
+                    # observe counts the journal's local ceilings only
+                    shared = g.lk.store if g.lk is not None and (g.m == "enforce" or g.store_reachable) else None
                     limits.reserve(op, dom, restoring=undo, assert_fence=g.check, shared_store=shared,
                                    **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
