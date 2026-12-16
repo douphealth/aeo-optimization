@@ -244,9 +244,13 @@ ACE_AUTHORITY = "github://douphealth/amazon-optimization@ace-locks"
 
 
 def authority_problem() -> str:
-    """An unconfirmed store is never permission to write a live page."""
+    """Under enforce, an unconfirmed store is never permission to write a live page: anything but the ACE authority
+    with its token refuses. observe (the default) and off keep their documented meaning (module docstring, the
+    workflow's AEO_SHARED_LOCKS note): the lock is taken and logged where a store is set, a save is never blocked by
+    it; the journal's own ceilings and evidence holds (limits._decision, the copy check, target proof) still apply.
+    v24: observe refused every write here, so no fixer save, Tier A edit, field write, prune or rollback was sent."""
     if mode() != "enforce":
-        return "Shared write locks are not enforcing; analysis only"
+        return ""
     url, token = settings()
     if url != ACE_AUTHORITY or not token:
         return "The shared ACE lock branch and its access token are not confirmed; analysis only"

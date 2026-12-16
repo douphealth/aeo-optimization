@@ -176,7 +176,8 @@ def test_enforce_refuses_a_page_another_engine_holds(store_dir, monkeypatch):
     assert [r["phase"] for r in journal.entries("gearuptofit.com")][:2] == ["refused", "refused"]
 
 
-def test_observe_remains_a_diagnostic_but_blocks_actual_sends(store_dir, capsys, monkeypatch):
+def test_observe_logs_but_never_blocks(store_dir, capsys, monkeypatch):
+    """v24: observe (the default) is a diagnostic that never blocks a save, as documented; enforce refuses."""
     monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
     ace_holds(store_dir)
     fake = FakeWP(store_dir)
@@ -186,9 +187,8 @@ def test_observe_remains_a_diagnostic_but_blocks_actual_sends(store_dir, capsys,
         pass
     assert "enforce would not save" in capsys.readouterr().out
     assert sl.EVENTS and sl.EVENTS[-1]["kind"] == "observe"
-    with pytest.raises(wpmod.LockRefused, match="analysis only"):
-        c.save("posts", 5, "new")
-    assert fake.posts == [] and fake.raw == "old"
+    c.save("posts", 5, "new")
+    assert fake.raw == "new" and len(fake.posts) == 1
 
 
 def test_enforce_fails_closed_without_a_store_or_when_it_is_down(tmp_path, monkeypatch):
@@ -222,15 +222,15 @@ def test_enforce_refuses_when_the_token_is_gone_right_before_the_save(store_dir,
     assert fake.posts == []
 
 
-def test_no_store_and_observe_cannot_save(monkeypatch):
+def test_no_store_and_observe_saves(monkeypatch):
+    """v24: the production default (no lock secrets, observe) saves; the journal's ceilings still apply."""
     monkeypatch.delenv("AEO_LOCKS_URL")
     monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
     fake = FakeWP(None)
     c = client(fake)
     c.get("posts", 5)
-    with pytest.raises(wpmod.LockRefused):
-        c.save("posts", 5, "new")
-    assert not fake.posts and fake.raw == "old"
+    c.save("posts", 5, "new")
+    assert len(fake.posts) == 1 and fake.raw == "new"
 
 
 # ---------------- the copy check at the write boundary ----------------

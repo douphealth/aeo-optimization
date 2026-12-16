@@ -1,6 +1,6 @@
 # AEO WordPress write safety
 
-Scheduled and manually dispatched autopilot runs use the same engine and existing GitHub concurrency queue. Analysis, recommendations and measurement can continue with no write access. Public WordPress mutations are not dispatched unless AEO is enforcing the established ACE lock, it has a valid fence, and it can prove the target. For a content change it must have an authenticated before-copy and recheck the revision under the fence. A missing copy, an unreadable recheck, or a revision change is a hold, not permission to act. Known approved repairs still require their own dated approval and exact live evidence.
+Scheduled and manually dispatched autopilot runs use the same engine and existing GitHub concurrency queue. Analysis, recommendations and measurement can continue with no write access. Every public WordPress mutation must prove its target. Under `AEO_SHARED_LOCKS=enforce` it is not dispatched unless AEO holds a valid fence on the established ACE lock and has reserved the shared site quota. Under `observe` (the default) and `off`, the lock is a diagnostic: a store, if one is set, is locked and logged, but it never blocks a save, as the workflow and `aeo/sharedlocks.py` document. The journal's own ceilings and evidence holds below still apply. (v24: observe briefly refused every write, including rollbacks.) For a content change it must have an authenticated before-copy and recheck the revision under the fence. A missing copy, an unreadable recheck, or a revision change is a hold, not permission to act. Known approved repairs still require their own dated approval and exact live evidence.
 
 ## Operating limits
 
@@ -10,7 +10,7 @@ Scheduled and manually dispatched autopilot runs use the same engine and existin
 
 ## Enabling live changes
 
-Writes require AEO_SHARED_LOCKS=enforce and the established github://douphealth/amazon-optimization@ace-locks authority with its existing write-scoped token. The owner must confirm that ACE and Index Engine use the same authority and are enforcing their shared scopes; AEO cannot prove an outside writer participates merely by taking a fence. Do not copy tokens into Git.
+Enforced writes require AEO_SHARED_LOCKS=enforce and the established github://douphealth/amazon-optimization@ace-locks authority with its existing write-scoped token. The owner must confirm that ACE and Index Engine use the same authority and are enforcing their shared scopes; AEO cannot prove an outside writer participates merely by taking a fence. Do not copy tokens into Git.
 
 The namespace aeo-write-quota/<site-domain>.json is separate from the ACE and Index Engine per-URL lease keys, which are <host>/<hash>.json. A missing, malformed, inaccessible or conflicting quota record holds writes. It is not automatically recreated or cleared. Before a first activation, the owner verifies no prior AEO activity falls inside the rolling seven-day window (or carries the reservations forward) and initializes the reviewed site's record once with the following content:
 

@@ -93,20 +93,26 @@ def test_content_evidence_missing_or_changed_never_sends(tmp_path, monkeypatch, 
     assert len(rows) == 1 and rows[0]["hold"] == code and rows[0]["phase"] != "sent"
 
 
-def test_observe_off_and_wrong_authority_are_read_only(tmp_path, monkeypatch):
+def test_enforce_with_a_wrong_authority_is_read_only_and_observe_off_save(tmp_path, monkeypatch):
+    """v24: enforce without the ACE authority refuses; observe and off keep their documented meaning (never block)."""
     make(tmp_path, monkeypatch)
     monkeypatch.setattr(sl, "authority_problem", REAL_AUTHORITY)
     fake = FakeWP(None)
     c = wpmod.WordPress(DOMAIN, session=fake)
     c.get("posts", 5)
-    for mode in ("observe", "off", "enforce"):
-        monkeypatch.setenv("AEO_SHARED_LOCKS", mode)
-        monkeypatch.setenv("AEO_LOCKS_URL", "github://example/not-ace@locks")
-        monkeypatch.setenv("AEO_LOCKS_TOKEN", "test-token")
-        with pytest.raises(wpmod.LockRefused, match="analysis only"):
-            c.save("posts", 5, "never")
+    monkeypatch.setenv("AEO_LOCKS_URL", "github://example/not-ace@locks")
+    monkeypatch.setenv("AEO_LOCKS_TOKEN", "test-token")
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
+    with pytest.raises(wpmod.LockRefused, match="analysis only"):
+        c.save("posts", 5, "never")
     assert fake.posts == []
-    assert limits.report(DOMAIN)["holds_7d"] == {"authority": 3}
+    assert limits.report(DOMAIN)["holds_7d"] == {"authority": 1}
+    monkeypatch.delenv("AEO_LOCKS_URL")
+    monkeypatch.delenv("AEO_LOCKS_TOKEN")
+    for mode, text in (("observe", "first"), ("off", "second")):
+        monkeypatch.setenv("AEO_SHARED_LOCKS", mode)
+        assert c.set_seo_meta("posts", 5, description=f"The {text} page sentence.")
+    assert len(fake.posts) == 2
 
 
 def test_rolling_limits_are_not_reset_at_midnight_and_hold_bulk_and_duplicates(tmp_path, monkeypatch):
