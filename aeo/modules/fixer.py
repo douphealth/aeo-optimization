@@ -2823,14 +2823,18 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     todo = (urgent + fresh + rest)[:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
+    # v24: one cache-bypassing GET per page serves each of its records (32 records, 27 pages on 2026-12-16)
+    urls = list(dict.fromkeys(r["url"] for r in todo))
     if until is None:
-        pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers)
+        got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers)
     elif time.monotonic() >= until:
         return {"rechecked": 0, "live": 0}
     else:
         with retry_budget(until - time.monotonic()):
-            pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers, until=until,
-                         clock=time.monotonic)
+            got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers, until=until,
+                       clock=time.monotonic)
+    by_url = dict(zip(urls, got))
+    pages = [by_url[r["url"]] for r in todo]
     done = [(rec, live) for rec, live in zip(todo, pages) if live is not None]
     if not done:
         return {"rechecked": 0, "live": 0}
