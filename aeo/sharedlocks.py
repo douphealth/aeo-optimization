@@ -239,6 +239,20 @@ def mode() -> str:
     return m if m in MODES else "observe"
 
 
+# ACE and Index Engine use this Contents API branch as the cross-runner authority.
+ACE_AUTHORITY = "github://douphealth/amazon-optimization@ace-locks"
+
+
+def authority_problem() -> str:
+    """An unconfirmed store is never permission to write a live page."""
+    if mode() != "enforce":
+        return "Shared write locks are not enforcing; analysis only"
+    url, token = settings()
+    if url != ACE_AUTHORITY or not token:
+        return "The shared ACE lock branch and its access token are not confirmed; analysis only"
+    return ""
+
+
 def active() -> bool:
     """True when a save would take part in the lock (a store is set, or enforce asks for one)."""
     m = mode()
@@ -426,7 +440,8 @@ def readiness(rows: list[dict], url: str = "", token: str = "", current: str = "
     notes = [n for r in sent for n in (r.get("lock_notes") or []) if isinstance(n, dict)]
     observed = [n for n in notes if n.get("kind") == "observe"]
     # v21 review: under enforce a refusal raises before any "sent" line; its "refused" / "deferred" line counts too
-    stopped = [{"kind": r.get("phase"), "why": r.get("why")} for r in rows if r.get("phase") in ("refused", "deferred")]
+    stopped = [{"kind": r.get("phase"), "why": r.get("why")} for r in rows
+               if r.get("phase") in ("refused", "deferred") and r.get("hold") in (None, "authority", "shared_fence")]
     blocking = [n for n in observed + stopped if would_block(n.get("why"))]
     conflicts = [n for n in observed + stopped if not would_block(n.get("why"))]
     configured = bool(url) and (bool(token) or not url.startswith("github://"))
@@ -460,12 +475,13 @@ class guard:
     entry or check when the page is locked by another engine, the token is gone or the store cannot be reached; in
     observe mode only logs. Releases the lock on exit. Off, or no store and not enforce: does nothing."""
 
-    def __init__(self, url, scopes=CONTENT, expect=None, key="", restore=False):
+    def __init__(self, url, scopes=CONTENT, expect=None, key="", restore=False, required=False):
         self.url, self.scopes, self.expect, self.key = url or "", tuple(scopes), expect, key
         self.m = mode()
         self.lk = locker() if self.m != "off" else None
         self.lock = None
         self.restore = bool(restore or _restore.get())
+        self.required = required
         self.notes: list[dict] = []       # what this guard logged (v21, C30.C: journaled on the "sent" line)
 
     def _n(self, kind, why):
@@ -493,18 +509,22 @@ class guard:
         log(f"[locks] observe: enforce would not save {self.url}: {why}")
 
     def __enter__(self):
+        if self.required:
+            if why := authority_problem():
+                self._n("refused", why)
+                raise Refused(why)
         if self.m == "off":
             return self
         if self.lk is None:
             if self.m == "enforce":
                 why = "enforce is on but no lock store is configured" if not settings()[0] else "the lock store is not usable"
-                if self.restore:
+                if self.restore and not self.required:
                     self._proceed(why)
                 else:
                     self._refuse(why)
             return self
         if not self.url:
-            if self.restore:
+            if self.restore and not self.required:
                 self._proceed("the page's address is not known, so its lock cannot be taken")
             else:
                 self._refuse("the page's address is not known, so its lock cannot be taken")
@@ -527,7 +547,7 @@ class guard:
         self.lock = self.lk.acquire(self.url, list(self.scopes), revision=rev,
                                     key=self.key or f"{ENGINE}:{key_for(self.url)}:{'+'.join(self.scopes)}:{rev[:12]}")
         if not self.lock.ok:
-            if self.restore and _unreachable(self.lock.detail):
+            if self.restore and not self.required and _unreachable(self.lock.detail):
                 self._proceed(self.lock.detail)
             else:
                 self._refuse(self.lock.detail)
@@ -542,7 +562,7 @@ class guard:
 
     def check(self):
         if self.lk is not None and self.lock is not None and self.lock.ok and not self.lk.check(self.lock):
-            if self.restore and not self._reachable():
+            if self.restore and not self.required and not self._reachable():
                 self._proceed(f"lock store unreachable at the token check (token {self.lock.token})")
             else:
                 self._refuse(f"token {self.lock.token} is no longer held")

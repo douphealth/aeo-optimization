@@ -394,7 +394,11 @@ class FakeSite:
 WEAK_RAW_PLAIN = WEAK_RAW.replace(gb_p('Get the pot <a href="https://amzn.to/xyz">on Amazon</a> today.'), "")
 
 
-def _wsite(tmp_path, monkeypatch, version=4, weak_raw=WEAK_RAW_PLAIN):
+def _wsite(tmp_path, monkeypatch, version=4, weak_raw=WEAK_RAW_PLAIN, *, permit_three_for_fixture=True):
+    # Exercise the existing transaction/undo mechanics independently of the live hard batch cap.
+    if permit_three_for_fixture:
+        from aeo import limits
+        monkeypatch.setattr(limits, "BATCH_REQUESTS", 3)
     posts = [_post(1, "monstera-care", "Monstera care guide", ["Watering", "Light"]),
              _post(2, "monstera-care-tips", "Monstera care tips", ["Watering", "Repotting"])]
     _home(tmp_path, monkeypatch, posts, weekly=[_clicks("monstera-care", 60)])

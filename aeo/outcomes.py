@@ -434,6 +434,7 @@ def trends(domain: str, day: date, *, series=None, inspections=None) -> dict:
 
 
 def site(domain: str, rows: list[dict], day: date) -> dict:
+    from . import limits
     from .measurement import coverage
     mine = [r for r in rows if r.get("site") == domain]
     series, inspections = _series(domain), _indexed(domain)
@@ -443,7 +444,8 @@ def site(domain: str, rows: list[dict], day: date) -> dict:
             "funnel_28d": funnel(mine, day - timedelta(days=27)),
             "closures_all": closures(mine), "intervention": intervention(mine), "trends": comparisons,
             "measurement_coverage": coverage(domain, day, series, inspections, comparisons),
-            "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27))}
+            "measured": measured(domain), "rollbacks": rollbacks(domain, day - timedelta(days=27)),
+            "write_safety": limits.report(domain)}
 
 
 def portfolio(domains: list[str], rows: list[dict], day: date) -> dict:

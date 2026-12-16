@@ -85,11 +85,18 @@ def test_the_same_change_has_the_same_op_id_in_every_run(monkeypatch):
     for run in ("101", "102"):
         monkeypatch.setenv("GITHUB_RUN_ID", run)
         fake = FakeWP(None)
-        _client(fake).save("posts", 5, "new body")
+        if run == "101":
+            _client(fake).save("posts", 5, "new body")
+        else:
+            with pytest.raises(wpmod.SafetyHold, match="already attempted"):
+                _client(fake).save("posts", 5, "new body")
+            assert not fake.posts
         ids.append([r["op_id"] for r in journal.recent("gearuptofit.com", 5) if r["run"].startswith(run)])
     assert ids[0] and ids[0][0] == ids[1][0] and len(set(ids[0])) == 1
     other = FakeWP(None)
-    _client(other).save("posts", 5, "other body")
+    with pytest.raises(wpmod.SafetyHold, match="last 24 hours"):
+        _client(other).save("posts", 5, "other body")
+    assert not other.posts
     assert journal.recent("gearuptofit.com", 5)[-1]["op_id"] != ids[0][0]
 
 

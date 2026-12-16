@@ -68,7 +68,13 @@ def test_lost_status_answer_is_settled_from_the_post_status(monkeypatch):
     assert fake.status == "draft"
     monkeypatch.setattr(fake, "post", real_post)
     _run(monkeypatch, 2)
-    _client(fake).save("posts", 5, "new body")
+    c2 = _client(fake)
+    # The status answer can be settled, but a draft is not an authenticated published before-copy.
+    with pytest.raises(wpmod.SafetyHold, match="before-copy"):
+        c2.save("posts", 5, "new body")
+    settled = [r for r in journal.entries("gearuptofit.com") if r.get("settled")]
+    assert len(settled) == 1 and settled[0]["phase"] == "done"
+    assert len(fake.posts) == 1
 
 
 def test_closing_the_dead_letter_row_releases_the_hold(monkeypatch, tmp_path):

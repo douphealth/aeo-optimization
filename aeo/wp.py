@@ -42,6 +42,14 @@ class LockDeferred(LockRefused):
     """enforce mode past the run's locked-write cap (sharedlocks.max_writes): not saved, tried again next run."""
 
 
+class SafetyHold(WriteConflict):
+    """The operation had insufficient evidence or exceeded its safety budget; no request was sent."""
+
+    def __init__(self, code: str, reason: str):
+        super().__init__(reason)
+        self.code = code
+
+
 class JournalPending(LockDeferred):
     """v22 (C32.B): an earlier run's write to this post has an outcome nobody settled (a lost answer) and the live
     post cannot settle it: nothing new is sent to the post until it is settled. Tried again next run."""
@@ -204,25 +212,26 @@ class WordPress:
             return d
         return (urlsplit(getattr(self, "root", "") or "").hostname or "")
 
-    def _url_for(self, kind: str, post_id, url: str | None = None, slug: str | None = None) -> str:
+    def _url_for(self, kind: str, post_id, url: str | None = None, slug: str | None = None,
+                 *, verified: bool = False) -> str:
         """The page address a mutation locks: given, else the one this client locked for the post earlier in the run,
         else the one read for this post, else (only when the lock takes part) WordPress's own link for the post id.
         A link with a query or no path (a draft's home/?p=ID) never names the page: then the post's permalink
         template with its slug (WordPress's own), else the slug under the site's home."""
-        if url and usable_link(url):
+        if not verified and url and usable_link(url):
             return url
         try:
             pid = int(post_id)
         except (TypeError, ValueError):
             pid = None
         own = self._wrote_map().get((kind, pid)) if pid is not None else None
-        if own:
+        if own and not verified:
             return own
         seen = self._seen_map().get((kind, pid)) if pid is not None else None
         if seen and usable_link(seen[1]):
             return seen[1]
         if not sharedlocks.active() or not pid:
-            return url or ""
+            return "" if verified else url or ""
         try:
             resp = self.session.get(f"{self.base}/{kind}/{pid}", timeout=40, params={
                 "context": "edit", "_fields": "id,status,slug,link,permalink_template,generated_slug"})
@@ -230,6 +239,8 @@ class WordPress:
         except Exception:
             item = {}
         item = item if isinstance(item, dict) else {}
+        if verified and str(item.get("id")) != str(pid):
+            return ""
         link = str(item.get("link") or "")
         if usable_link(link) and not slug:
             return link
@@ -241,9 +252,9 @@ class WordPress:
                 return got
         if usable_link(link):
             return link
-        if name:
+        if name and not verified:
             return f"https://{self._domain()}/{name}/"
-        return url or ""
+        return "" if verified else url or ""
 
     def _wrote_map(self) -> dict:
         """(kind, id) -> page address of every post this client sent a write for in this run: for the shared lock a
@@ -280,35 +291,59 @@ class WordPress:
         # "sent" line not stored) leaves it False, so a caller can tell "nothing was sent" from "outcome unknown".
         tls = self._tls()
         tls.write_receipt, tls.sent = None, False
-        url = self._url_for(kind, post_id, url)
         req, dom = secrets.token_hex(6), self._domain()
+        if why := sharedlocks.authority_problem():
+            journal.record(op, dom, "refused", req=req, kind=kind, post_id=post_id,
+                           hold="authority", why=why)
+            raise LockRefused(why)
+        # A redirect mutates its *source* path, not its destination post. A post edit instead locks
+        # WordPress's own URL for that post ID, not a possibly outdated path supplied by a caller.
+        verified = bool(post_id and kind in ("posts", "pages") and not op.startswith("redirect_"))
+        url = self._url_for(kind, post_id, url, verified=verified)
+        try:
+            page = urlsplit(url)
+            owned = (usable_link(url) and page.scheme in ("https", "http") and not page.username
+                     and (page.hostname or "").lower().removeprefix("www.") == dom.lower().removeprefix("www."))
+        except ValueError:
+            owned = False
+        if not owned:
+            why = "Cannot prove the target is an owned WordPress page; nothing sent"
+            journal.record(op, dom, "refused", req=req, kind=kind, post_id=post_id,
+                           hold="target_evidence", why=why)
+            raise SafetyHold("target_evidence", why)
         try:
             own = (kind, int(post_id)) if post_id else None
         except (TypeError, ValueError):
             own = None
-        again = own is not None and own in self._wrote_map()      # for the lock only
         undo = sharedlocks.restoring_now()
         sets = extra.get("rev_after") or sorted((k, str(v)) for k, v in extra.items())
         oid = journal.op_id(op, dom, kind, post_id, sets if what is None else [sets, what])
         base = {"req": req, "op_id": oid, "kind": kind, "post_id": post_id, "url": url,
                 **({"restore": True} if undo else {})}
+        if op == "save" and pre is None:
+            why = "No authenticated before-copy check accompanies this save; nothing sent"
+            journal.record(op, dom, "refused", **base, hold="copy_missing", why=why)
+            raise SafetyHold("copy_missing", why)
         if not undo and post_id:
             self._journal_gate(op, dom, post_id, base)
         try:
-            with sharedlocks.guard(url, scopes, expect, restore=again or undo) as g:
+            # A request-specific key prevents two AEO runners with the same plan/body inheriting
+            # one fence token. The journal's separate op_id still identifies the same proposed change.
+            with sharedlocks.guard(url, scopes, expect, key=f"aeo:{req}", restore=undo, required=True) as g:
                 if pre is not None:
                     try:
                         skip = pre()
                     except WriteConflict as exc:
-                        journal.record(op, dom, "conflict", **base, why=str(exc)[:200])
+                        journal.record(op, dom, "conflict", **base,
+                                       hold=getattr(exc, "code", "revision_conflict"), why=str(exc)[:200])
                         raise
                     if skip is not None:
                         journal.record(op, dom, "skipped", **base, why="the live post already holds this change")
                         return skip
-                g.check()
                 try:
                     from . import limits
-                    limits.reserve(op, dom, restoring=undo, **base, token=g.token or None,
+                    limits.reserve(op, dom, restoring=undo, assert_fence=g.check, shared_store=g.lk.store,
+                                   **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra, **(check or {}))
                     tls.write_receipt = {"request_id": req, "op_id": oid, "op": op, "post_id": post_id}
@@ -341,11 +376,16 @@ class WordPress:
                     raise
                 journal.record(op, dom, "done", **base)
                 return out
+        except SafetyHold as exc:
+            # Evidence holds raised by pre() were already recorded there.
+            if exc.code not in ("copy_missing", "copy_unreadable"):
+                journal.record(op, dom, "deferred", **base, hold=exc.code, why=str(exc)[:200])
+            raise
         except sharedlocks.Deferred as exc:
-            journal.record(op, dom, "deferred", **base, why=str(exc)[:200])
+            journal.record(op, dom, "deferred", **base, hold="lock_run_budget", why=str(exc)[:200])
             raise LockDeferred(str(exc)) from None
         except sharedlocks.Refused as exc:
-            journal.record(op, dom, "refused", **base, why=str(exc)[:200])
+            journal.record(op, dom, "refused", **base, hold="shared_fence", why=str(exc)[:200])
             raise LockRefused(str(exc)) from None
 
     def _tls(self) -> threading.local:
@@ -764,10 +804,10 @@ class WordPress:
 
         def pre():
             if known is None:
-                return None
+                raise SafetyHold("copy_missing", "No authenticated before-copy for this content change; nothing sent")
             now = self._raw_now(kind, post_id)
             if now is None:
-                return None
+                raise SafetyHold("copy_unreadable", "Cannot re-read the WordPress revision; nothing sent")
             raw, modified = now
             if raw == content:
                 self.last_modified = modified or None

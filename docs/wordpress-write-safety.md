@@ -1,0 +1,25 @@
+# AEO WordPress write safety
+
+Scheduled and manually dispatched autopilot runs use the same engine and existing GitHub concurrency queue. Analysis, recommendations and measurement can continue with no write access. Public WordPress mutations are not dispatched unless AEO is enforcing the established ACE lock, it has a valid fence, and it can prove the target. For a content change it must have an authenticated before-copy and recheck the revision under the fence. A missing copy, an unreadable recheck, or a revision change is a hold, not permission to act. Known approved repairs still require their own dated approval and exact live evidence.
+
+## Operating limits
+
+- No more than 3 new requests per site per rolling 24 hours or 8 per rolling seven days. A planned batch of more than 2 requests does not start. Existing owner limits and exclusions can tighten this. An AEO content save cannot be repeated on the same post within 24 hours; an exact operation already attempted within seven days waits for review. These latter checks use the AEO journal.
+- The AEO quota is shared across separate AEO workers using the same ACE store, including different posts on one site. Every reservation uses compare-and-swap before a request can be sent. A preflight refusal does not consume quota; once a reservation is made the slot is retained even if the request later fails, has an uncertain outcome, or loses its fence before send. The ledger contains only UTC timestamps and random reservation IDs. ACE and Index Engine volume policies are not changed.
+- A rollback does not use a new-change budget slot, but still needs a current fence. If the lock service cannot confirm one, AEO reports the unresolved rollback instead of overwriting another engine's work.
+
+## Enabling live changes
+
+Writes require AEO_SHARED_LOCKS=enforce and the established github://douphealth/amazon-optimization@ace-locks authority with its existing write-scoped token. The owner must confirm that ACE and Index Engine use the same authority and are enforcing their shared scopes; AEO cannot prove an outside writer participates merely by taking a fence. Do not copy tokens into Git.
+
+The namespace aeo-write-quota/<site-domain>.json is separate from the ACE and Index Engine per-URL lease keys, which are <host>/<hash>.json. A missing, malformed, inaccessible or conflicting quota record holds writes. It is not automatically recreated or cleared. Before a first activation, the owner verifies no prior AEO activity falls inside the rolling seven-day window (or carries the reservations forward) and initializes the reviewed site's record once with the following content:
+
+    {"schema":"aeo-write-quota/1","reservations":[]}
+
+It must not be reset to recover capacity or reinitialized after a cleanup. If another tool manages the locks branch, exclude this namespace from deletion. No activation or branch cleanup is part of the safety change.
+
+## Interpreting results
+
+The Outcomes view separates sent requests from reasons held and shows a missing/unreadable journal as unmeasured or unavailable, not zero. A sent request is not a verified save. Search Console clicks and inspected indexation, AI referrals, and measured citations are different metrics; a hold, save or before/after comparison does not prove a ranking effect. No part of this policy promises a Google penalty cannot occur.
+
+The added before-copy check is in memory; the write journal records revision hashes rather than post bodies. This does not migrate or make private the older backup/data paths already used by the autopilot workflow.

@@ -94,6 +94,30 @@ def _no_shared_lock_store(monkeypatch, tmp_path_factory):
     for k in ("AEO_LOCKS_URL", "AEO_LOCKS_TOKEN", "ACE_LOCKS_URL", "ACE_LOCKS_TOKEN", "AEO_SHARED_LOCKS",
               "AEO_LOCKS_MAX_WRITES"):
         monkeypatch.delenv(k, raising=False)
+    # All integration/unit requests use a disposable in-process test authority, never the owner's GitHub branch.
+    production_authority = sharedlocks.authority_problem
+    fixture_store = tmp_path_factory.mktemp("locks")
+    monkeypatch.setenv("AEO_LOCKS_URL", fixture_store.as_uri())
+    monkeypatch.setenv("AEO_SHARED_LOCKS", "enforce")
+
+    def test_authority():
+        if sharedlocks.mode() == "enforce" and sharedlocks.settings()[0].startswith("file://"):
+            return ""
+        return production_authority()
+
+    monkeypatch.setattr(sharedlocks, "authority_problem", test_authority)
+    from aeo import limits
+    fixture_read = sharedlocks.FileCAS.read
+
+    def provisioned_fixture_read(self, key):
+        value, version = fixture_read(self, key)
+        if key.startswith("aeo-write-quota/") and value is None:
+            # Offline fixtures start with a registered schema. The production reader never auto-provisions.
+            self.write(key, {"schema": limits.QUOTA_SCHEMA, "reservations": []}, version)
+            return fixture_read(self, key)
+        return value, version
+
+    monkeypatch.setattr(sharedlocks.FileCAS, "read", provisioned_fixture_read)
     sharedlocks._locker[:] = [None, None]
     sharedlocks.EVENTS.clear()
     sharedlocks._count["writes"] = 0
