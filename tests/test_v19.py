@@ -315,8 +315,11 @@ def test_the_corpus_reads_only_changed_posts_and_rereads_when_unsure(home):
     wp.posts = [edited, undated] + same[2:]
     wp.calls.clear()
     c = wpcorpus.sync(wp, "example.com", _summary, now=now + timedelta(days=1))
-    assert c.stats["read"] == 2 and c.stats["changed"] == 2          # the edit, and the post whose date is unknown
-    assert wp.calls == ["post_index", ("by_ids", "posts", [1, 2])]
+    assert c.stats["changed"] == 2          # the edit, and the post whose date is unknown
+    # v24: plus today's rolling-reconciliation slot (about a seventh of the unchanged posts), nothing else
+    slot = [i for i in range(3, 31) if wpcorpus.bucket(f"posts:{i}") == (now + timedelta(days=1)).date().toordinal() % 7]
+    assert c.stats["read"] == 2 + len(slot) and c.stats["reconciled"] == len(slot) and len(slot) < 10
+    assert wp.calls == ["post_index", ("by_ids", "posts", sorted([1, 2] + slot))]
     assert len(c.posts) == 30 and c.raw["posts:1"] == "<p>Post 1 edited.</p>"
 
 
