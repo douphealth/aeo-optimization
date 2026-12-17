@@ -115,6 +115,9 @@ FIX_BUDGET = 480.0        # the whole fix step of one site: after it, what is le
 RECHECK_RESERVE = 120.0   # ...of which the end is kept for the live check of the saves made: no save starts after,
                           # and that check always has this long from its start, even when a save ran late
 LINK_CHECK_BUDGET = 180.0  # the read-only link checks (resolution, final pages) of one site per run
+SAVE_WINDOW = 120.0        # ...which never run into the last this-many seconds before the save cutoff: a slow corpus
+                           # read plus the link checks took all 360 s on gearuptofit 2026-12-16 (0 of 46 saved); the
+                           # addresses not reached are asked first next run
 BACKUP_KEEP_DAYS = 90     # WordPress keeps revisions; older backups go unless a recent record names them
 # meta_trim: a description over DESC_MAX is cut at a sentence or clause end at DESC_CUT or less, keeping DESC_FLOOR
 DESC_MAX, DESC_CUT, DESC_FLOOR = 160, 155, 70
@@ -1437,6 +1440,10 @@ def save_batch(ctx: Ctx, site: Site, wp, b: Batch, keep: bool, cache=None) -> li
     change its own record. A save that raised is looked at again: each change must be in the re-read copy for any
     of them to count as saved. Returns the records (a re-check of the live page follows in run)."""
     recs = [c["rec"] for c in b.changes]
+    if why := _write_budget_refusal(site, b.base):        # v24: the budget is spent: no re-read, no backup
+        for r in recs:
+            r.update(result="deferred", detail=f"not saved: {why}", held="write_budget")
+        return recs
     post = wp.get(b.post["kind"], b.post["id"]) if b.post.get("id") else None
     if not post or norm_url(post.get("link") or "") != norm_url(b.base):
         for r in recs:
@@ -2165,7 +2172,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
     fresh = resolve(needs_probe, workers=link_workers(site), until=until, stats=rstats) if needs_probe else {}
     if cache is not None:
         for k, r in fresh.items():
-            cache.remember(k, r)
+            if r["status"] not in DEAD:          # a 404 is noted after the mass-404 check below (v24 review)
+                cache.remember(k, r)
     results = {**known, **fresh}  # borrowed positives cannot dilute the site's mass-404 safety threshold
     redirects = {k: r for k, r in results.items() if r["status"] in REDIRECT_KEPT and r.get("location") and _own_host(site, r["location"])}
     dead = {k for k, r in results.items() if r["status"] in DEAD}
@@ -2200,6 +2208,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                     cache.forget_final(k)
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
     stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "crawl_reused": len(reused),
+             "dead_remembered": sum(1 for r in known.values() if r.get("status") in DEAD),
              "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
              "redirects": len(redirects), "finals_fetched": len(finals) - len(kept), "finals_remembered": len(kept),
              "fixable_redirects": len(mapping), "dead": len(dead),
@@ -2210,6 +2219,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         stats["finals_left"] = unchecked
     rewrite404: dict[str, str] = {}
     unlink404: set[str] = set()
+    trusted404 = False
     if dead and "internal_404" in allowed:
         home = fetch_as(f"https://{site.domain}/", "Googlebot", head=True, timeout=15, tries=2)
         if home.status not in (200, 301, 308) or (len(dead) > 10 and len(dead) > 0.5 * max(len(results), 1)):
@@ -2217,6 +2227,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                     f"answered HTTP {home.status or home.error}: not trusted this run, nothing unlinked")
             stats["dead_untrusted"] = True
             dead = set()
+        else:
+            trusted404 = True
         if sitemap is ...:
             sitemap = sitemap_norms(site)
         slugs: dict[str, list[str]] = {}
@@ -2266,11 +2278,55 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         if (r4 or u4) and key not in waiting["internal_404"]:
             jobs.append({"url": p["link"], "fix": "internal_404", "row": {}, "mapping": r4, "unlink": u4, "post": p,
                          "dead": [hrefs[k]["href"] for k in [*r4, *u4]]})
+    if cache is not None:     # remembered for DEAD_DAYS only when this run trusted its 404s, else the same day only
+        for k, r in fresh.items():
+            if r["status"] in DEAD:
+                cache.remember(k, r, trusted=trusted404)
+    cap = site.max_fixes_per_run
     for fix in ("internal_redirect", "internal_404"):
         mine = sorted((j for j in jobs if j["fix"] == fix), key=lambda j: -len(j.get("redirects") or j.get("dead") or []))
-        drop = mine[site.max_fixes_per_run:]
-        jobs = [j for j in jobs if j not in drop]
+        if fix == "internal_redirect":
+            keep = mine[:cap]
+        else:
+            # v24 review: remembered 404s are asked again before the cap, a wave at a time, so a job emptied by an
+            # address that answers again is replaced by the next one
+            keep, i = [], 0
+            while len(keep) < cap and i < len(mine):
+                wave = mine[i:i + cap - len(keep)]
+                i += len(wave)
+                keep += _reconfirm_dead(site, wave, fresh, addresses, cache, until, stats)
+        jobs = [j for j in jobs if j["fix"] != fix] + keep
     return jobs, info, stats
+
+
+def _reconfirm_dead(site: Site, jobs: list[dict], fresh: dict, addresses: dict[str, str], cache, until, stats: dict) -> list[dict]:
+    """v24: a 404/410 remembered from an earlier run (aeo.corpus DEAD_DAYS) only spares the resolution; before an
+    internal_404 job changes a link for it, the address is asked again now (resolve: HEAD, then a GET past page caches),
+    only for the jobs kept. A link whose address does not answer 404/410 again (or is not reached before `until`)
+    is left out of the job, and a job left with nothing is dropped."""
+    stale = sorted({k for j in jobs if j["fix"] == "internal_404" for k in [*j["mapping"], *j["unlink"]] if k not in fresh})
+    if not stale:
+        return jobs
+    again = resolve([addresses[k] for k in stale], workers=link_workers(site), until=until)
+    if cache is not None:
+        for k, r in again.items():
+            cache.remember(k, r)
+    ok = {k for k in stale if (again.get(k) or {}).get("status") in DEAD}
+    stats["dead_reconfirmed"] = stats.get("dead_reconfirmed", 0) + len(stale)
+    if len(ok) < len(stale):
+        stats["dead_not_confirmed"] = stats.get("dead_not_confirmed", 0) + len(stale) - len(ok)
+    out = []
+    for j in jobs:
+        if j["fix"] == "internal_404":
+            live = lambda k: k in fresh or k in ok
+            j = {**j, "mapping": {k: v for k, v in j["mapping"].items() if live(k)},
+                 "unlink": [k for k in j["unlink"] if live(k)]}
+            keep = set(j["mapping"]) | set(j["unlink"])
+            j["dead"] = [h for h in j["dead"] if exact_key(urljoin(j["url"], h)) in keep]
+            if not keep:
+                continue
+        out.append(j)
+    return out
 
 
 def rewrite_links(raw: str, base: str, mapping: dict[str, str], unlink=frozenset()) -> tuple[str, int, dict[str, int], int, list[str]]:
@@ -2460,6 +2516,9 @@ def apply_one(ctx: Ctx, site: Site, wp: WordPress, job: dict, apply: bool, keep:
         what = f"quick answer of {words} words added at the top"
     if not apply:
         rec.update(result="planned", detail=f"would save post {post['id']}")
+        return rec
+    if why := _write_budget_refusal(site, post.get("link") or job.get("url") or ""):
+        rec.update(result="deferred", detail=f"not saved: {why}", held="write_budget")
         return rec
     rec["backup"] = write_backup(site, post["id"], ctx.day, [fix], raw)
     keep = keep and fix in NON_SUBSTANTIVE        # answer_box adds text: its date moves
@@ -2749,6 +2808,26 @@ def window_ended(history: list, day) -> int:
     return n
 
 
+_BUDGET_SPENT: dict[str, str] = {}     # domain -> the site-wide refusal met by the run under way ("" none yet); a
+                                       # domain is a key only while run() of that site is under way
+_SITE_WIDE = ("site_24h", "site_7d", "budget_unknown")
+
+
+def _write_budget_refusal(site: Site, url: str) -> str:
+    """Why one more request to `url` may not go ("" when it may): aeo.limits (the site's rolling write budget, the
+    owner's rules), asked only for a save that is planned. Once a site-wide reason is met it stands for the rest of
+    the run (the budget only fills during a run), so the journal is not read again per job (v24 review). The save
+    itself checks again inside its reservation (limits.reserve); this only spares the pause, re-read and backup."""
+    memo = site.domain in _BUDGET_SPENT           # outside a run (apply_one, link_one) every call asks afresh
+    if memo and (why := _BUDGET_SPENT[site.domain]):
+        return why
+    from .. import limits
+    code, why = limits._decision(site.domain, [url])
+    if memo and code in _SITE_WIDE:
+        _BUDGET_SPENT[site.domain] = why
+    return why
+
+
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
                    until: float | None = None, now: datetime | None = None, wp=None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
@@ -2788,14 +2867,18 @@ def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = 
     todo = (urgent + fresh + rest)[:limit]
     if not todo:
         return {"rechecked": 0, "live": 0}
+    # v24: one cache-bypassing GET per page serves each of its records (32 records, 27 pages on 2026-12-16)
+    urls = list(dict.fromkeys(r["url"] for r in todo))
     if until is None:
-        pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers)
+        got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers)
     elif time.monotonic() >= until:
         return {"rechecked": 0, "live": 0}
     else:
         with retry_budget(until - time.monotonic()):
-            pages = pmap(lambda r: fetch_as(busted(r["url"]), "Googlebot"), todo, workers=workers, until=until,
-                         clock=time.monotonic)
+            got = pmap(lambda u: fetch_as(busted(u), "Googlebot"), urls, workers=workers, until=until,
+                       clock=time.monotonic)
+    by_url = dict(zip(urls, got))
+    pages = [by_url[r["url"]] for r in todo]
     done = [(rec, live) for rec, live in zip(todo, pages) if live is not None]
     if not done:
         return {"rechecked": 0, "live": 0}
@@ -3043,6 +3126,14 @@ def _recent_saves(site: Site, history: list[dict]):
 
 
 def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
+    _BUDGET_SPENT[site.domain] = ""                 # v24: this run asks the write budget afresh, then remembers a spent one
+    try:
+        return _run(ctx, site, apply)
+    finally:
+        _BUDGET_SPENT.pop(site.domain, None)
+
+
+def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     allowed = ctx.cfg.fixes_for(site)
     if not allowed or not site.wordpress:
         return {"planned": 0, "reason": "no auto_fix enabled" if site.wordpress else "not WordPress"}
@@ -3135,7 +3226,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if corpus is not None and {"internal_redirect", "internal_404"} & set(allowed):
         t0 = time.monotonic()
         extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history, hold=holds,
-                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff))
+                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff - SAVE_WINDOW))
         lap("links", t0)
         out_extra["links_checked"] = stats
         ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
@@ -3283,6 +3374,13 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 c["rec"].pop("done", None)
                 c["rec"].update(result="deferred", detail=budget_note)
             late += 1
+            continue
+        # v24: a save is planned and the site's WordPress write budget is spent: it waits, without the pause, the
+        # journal intent, the fresh re-read or a backup (a job with nothing to change never gets here, review B4)
+        if why := _write_budget_refusal(site, batch.base):
+            for c in batch.changes:
+                c["rec"].pop("done", None)
+                c["rec"].update(result="deferred", detail=f"not saved: {why}", held="write_budget")
             continue
         pace()
         journal_intent(site, ctx.day, tag, batch.base, batch.post.get("id"), dict.fromkeys(c["fix"] for c in batch.changes))
@@ -3433,6 +3531,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")
+    if budget_held := sum(1 for r in log if isinstance(r, dict) and r.get("held") == "write_budget"):
+        out["write_budget_held"] = budget_held
+        ctx.log(f"[{site.domain}] WordPress write budget: {budget_held} planned saves wait for the next run (nothing sent)")
     if info:
         out["info"] = info
     if no_save:

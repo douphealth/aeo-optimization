@@ -246,7 +246,9 @@ def sentences(text: str) -> list[tuple[int, int]]:
     while start < n and text[start] == " ":
         start += 1
     for m in SENTENCE_END.finditer(text):
-        if m.end() <= start or ABBREVIATION.search(text[:m.start()]):
+        # an abbreviation or initial is at most 6 characters long: search only the end of the text (the same match as
+        # on text[:m.start()]: \b and ^ still see the characters before pos), never the whole prefix per sentence
+        if m.end() <= start or ABBREVIATION.search(text, max(0, m.start() - 16), m.start()):
             continue
         out.append((start, m.end()))
         start = m.end()
@@ -1338,7 +1340,7 @@ def section_findings(html_: str) -> list[dict]:
         nxt = heads[i + 1] if i + 1 < len(heads) else None
         if nxt and nxt[0] <= lvl:
             between = html_[end:nxt[2]]
-            if not R.visible(between)[0].strip() and not re.search(r"<(img|table|ul|ol|iframe|figure|video)\b", between, re.I):
+            if not R.visible(between, first=True)[0].strip() and not re.search(r"<(img|table|ul|ol|iframe|figure|video)\b", between, re.I):
                 out.append({"type": "empty_section", "heading": text[:160]})
     seen: dict[tuple, int] = {}
     for lvl, text, _, _ in heads:
@@ -1352,8 +1354,9 @@ def section_findings(html_: str) -> list[dict]:
             specs.append((cells[0], m.group(1).replace(",", "."), m.group(2).lower()))
     if specs:
         text = " ".join(R.norm_text(re.sub(r"<[^>]+>", " ", p)) for p in re.findall(r"<p\b[^>]*>(.*?)</p\s*>", html_ or "", re.S | re.I))
+        spans = sentences(text)
         for label, value, unit in specs[:20]:
-            for a, z in sentences(text):
+            for a, z in spans:
                 sent = text[a:z]
                 if not re.search(rf"\b{re.escape(label)}\b", sent, re.I):
                     continue

@@ -283,8 +283,9 @@ def test_enforce_defers_past_the_runs_locked_write_cap_and_restores_are_never_ca
     with sl.restoring():
         assert c.set_status("posts", 5, "publish", url=f"https://{D}/keto-guide/") == "publish"
     monkeypatch.setenv("AEO_SHARED_LOCKS", "observe")
-    with pytest.raises(wpmod.LockRefused, match="analysis only"):
-        c.set_status("posts", 7, "draft", url=f"https://{D}/third/")
+    sl._count["writes"] = 1
+    # v24: observe never blocks (the documented default); the journal's own ceilings still count
+    assert c.set_status("posts", 7, "draft", url=f"https://{D}/third/") == "draft", "observe never blocks"
     monkeypatch.delenv("AEO_LOCKS_MAX_WRITES")
     monkeypatch.setenv("AEO_LOCKS_URL", "github://o/r@ace-locks")
     assert sl.max_writes() == sl.GITHUB_MAX_WRITES

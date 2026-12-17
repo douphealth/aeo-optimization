@@ -131,9 +131,12 @@ def norm_text(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def visible(raw: str, start: int = 0, end: int | None = None, masked: str | None = None) -> tuple[str, list[int]]:
+def visible(raw: str, start: int = 0, end: int | None = None, masked: str | None = None,
+            first: bool = False) -> tuple[str, list[int]]:
     """Normalized visible text of raw[start:end] and, per character, its position in raw.
-    Comments, scripts, styles and attribute values are skipped; block-level tags count as a space."""
+    Comments, scripts, styles and attribute values are skipped; block-level tags count as a space.
+    `first`: stop after the first visible character that is not a space (an emptiness test: the text is then a
+    prefix, empty after strip() exactly when the whole would be)."""
     m = masked if masked is not None else mask(raw)
     end = len(raw) if end is None else end
     out: list[str] = []
@@ -149,6 +152,8 @@ def visible(raw: str, start: int = 0, end: int | None = None, masked: str | None
         pos.append(at)
 
     while i < end:
+        if first and out and out[-1] != " ":
+            break
         c = m[i]
         if c == "<":
             j = m.find(">", i)

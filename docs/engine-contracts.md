@@ -2351,3 +2351,42 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   on, hold their own writes, and doctor raises one owner row naming the file and line (key `journal damaged …`), filed
   under the site whose writes the file holds when that is one site, else portfolio-wide (no site), closed once every
   retained file reads.
+
+## C35 Engine v24: throughput from the production run records (2026-12-16)
+
+### C35.A Writes in observe mode
+- `sharedlocks.authority_problem` asks for the ACE authority and token only under enforce. Under observe (the default)
+  another engine's page lock never blocks a new change (logged); under off no lock takes part.
+- In every mode: the journal's ceilings (`limits._decision`: 3 requests per site per rolling 24 h, 8 per 7 days,
+  cooldown, duplicates, batch of 2) and the evidence holds (target proof from WordPress's own link for the post id,
+  before-copy check); a restore over a page another engine holds is refused (`restore_blocked`), and only an unset or
+  unreachable store lets a restore go ahead without the lock.
+- The shared CAS site quota (`limits.reserve_shared`) is reserved under enforce, and under observe whenever the store is
+  configured and answered the guard (`guard.store_reachable`; a missing record holds the write there too); with no store
+  or an unreachable one observe counts the journal's ceilings only.
+- The fixer asks the budget (`limits._decision`) only for a planned save, before the pause, the journal intent, the
+  fresh re-read and the backup: such a save is deferred (`write_budget_held`); a job with nothing to change still gets
+  its verdict. A site-wide refusal (24 h, 7 d, unknown) is remembered for the rest of that run only.
+
+### C35.B Corpus: rolling reconciliation (`aeo/corpus.py`)
+- Entries carry `read` (day). Each incremental sync reads again by id today's slot (`bucket(key)` ==
+  ordinal mod `RECONCILE_DAYS`, not read today) and every entry read `RECONCILE_DAYS` or more ago (an entry without
+  `read` counts the latest day on or before the cache's `full_sync` on its own slot, `legacy_read`, so legacy entries
+  stay spread). A full read only for a missing/unreadable cache, another VERSION, no listing,
+  or no sync of any kind for `MAX_AGE`. Stats: `reconciled`, `drifted` (content changed with no date move).
+
+### C35.C Link checks
+- A 404/410 confirmed past page caches, in a run whose 404s passed the mass-404 check, is remembered `DEAD_DAYS` (3)
+  for the resolution only (any other 404 is `untrusted`: the same day only); before an internal_404 job uses a
+  remembered one it is resolved again (`fixer._reconfirm_dead`, a wave at a time before the job cap, so an emptied job
+  is replaced), and a link that no longer answers 404/410 is left out. Stats: `dead_remembered`, `dead_reconfirmed`, `dead_not_confirmed`.
+- The link pass stops `SAVE_WINDOW` (120 s) before the save cutoff.
+
+### C35.D Fewer repeats
+- Crawl: a sampled llms.txt link is answered from this run's own Googlebot fetch of the exact address, else from a
+  C32.D-fresh sitemap URL with no query whose own stored Googlebot row is a clean 200 (`crawler.llms_known`);
+  `llms_heads_spared`.
+- publish-index: a page an open row is due to re-check goes to the front of both queues and takes its full check
+  first; re-checks skip only queued pages that are not due.
+- `fixer.recheck_stored`: one cache-bypassing GET per page for all its records.
+- Tier A `sentences()` searches abbreviations in a 16-character window; `section_findings` splits once per post.

@@ -230,7 +230,9 @@ class WordPress:
         seen = self._seen_map().get((kind, pid)) if pid is not None else None
         if seen and usable_link(seen[1]):
             return seen[1]
-        if not sharedlocks.active() or not pid:
+        # a verified target is WordPress's own link for the id whether or not a lock store takes part (v24: observe
+        # with no store returned "" here, so every post the run had not read was held as an unproven target)
+        if not pid or (not verified and not sharedlocks.active()):
             return "" if verified else url or ""
         try:
             resp = self.session.get(f"{self.base}/{kind}/{pid}", timeout=40, params={
@@ -342,7 +344,11 @@ class WordPress:
                         return skip
                 try:
                     from . import limits
-                    limits.reserve(op, dom, restoring=undo, assert_fence=g.check, shared_store=g.lk.store,
+                    # the shared cross-worker quota: always under enforce (fail closed); under observe whenever the store
+                    # is configured and answered this guard (v24 review); with no store (or one that cannot be reached)
+                    # observe counts the journal's local ceilings only
+                    shared = g.lk.store if g.lk is not None and (g.m == "enforce" or g.store_reachable) else None
+                    limits.reserve(op, dom, restoring=undo, assert_fence=g.check, shared_store=shared,
                                    **base, token=g.token or None,
                                    lock_mode=sharedlocks.mode(), lock_notes=list(getattr(g, "notes", None) or []) or None,
                                    **extra, **(check or {}))

@@ -388,6 +388,23 @@ def job_facts(job: tuple[str, str], f: Fetched, rows: dict, walled: set[str]) ->
     return steady(rows.get(f"{job[0]}|{job[1]}"), quick_facts(f))
 
 
+def llms_known(links, facts: dict, fresh=frozenset(), sitemap=(), rows: dict | None = None) -> dict[str, int]:
+    """v24: {llms.txt link: status} the rotating llms.txt check need not ask again with a HEAD: the status of this run's
+    own Googlebot GET of the same exact address (a challenge or block is no answer), else, for a sitemap address with
+    no query string that is fresh under C32.D (a clean 200 within FRESH_DAYS, lastmod unchanged, no save since), a 200
+    when its own stored Googlebot row (`rows`, exact address) is a clean 200. `fresh` is keyed by norm_url, which drops
+    the query: a ?lang= copy is another page and is never answered from its base page (v24 review). On 2026-12-16 245
+    of the 769 llms HEADs asked an address the same run had just fetched (plantastichaven 110 of 120)."""
+    today = {exact_key(k[:-len("|Googlebot")]): v.get("status") for k, v in facts.items()
+             if k.endswith("|Googlebot") and v.get("status") and not blocked(v)}
+    clean = {exact_key(k[:-len("|Googlebot")]) for k, v in (rows or {}).items()
+             if k.endswith("|Googlebot") and v.get("status") == 200 and not blocked(v)}
+    fresh_exact = {exact_key(u) for u in sitemap if norm_url(u) in fresh and not urlsplit(u).query
+                   and exact_key(u) in clean}
+    return {u: today[exact_key(u)] if exact_key(u) in today else 200
+            for u in links if exact_key(u) in today or exact_key(u) in fresh_exact}
+
+
 def gpt_sample(urls: list[str], full_set: set[str], checked: dict[str, str], n: int = GPT_SAMPLE) -> list[str]:
     """The URLs fetched as GPTBot this run: the full crawler set, then `n` others whose GPTBot fetch is oldest
     (never first; the hash order breaks ties). 2,116 Googlebot/GPTBot pairs on 2026-12-03 showed no difference, so a
@@ -1221,11 +1238,15 @@ def run(ctx: Ctx, site: Site) -> dict:
             regs.append({"code": "llms_drop", "url": f"https://{site.domain}/llms.txt", "ua": "", "text": f"llms.txt now returns {llms_main.status if llms_main else 'nothing'}"})
     # llms.txt links that do not resolve (rotating sample of 120 a day)
     llms_links = sorted({u for l in llms if l.status == 200 for _, u in l.links if well_formed(u) and site.owns(u)})
+    llms_spared = 0
     if llms_links:
         start = (day.toordinal() * 120) % len(llms_links)
         sample = (llms_links + llms_links)[start:start + min(120, len(llms_links))]
-        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), sample, workers=site.concurrency)
-        dead = [h.url for h in heads if h.status in (404, 410)]
+        known = llms_known(sample, facts, fresh, sitemap, old_rows)
+        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), [u for u in sample if u not in known],
+                     workers=site.concurrency)
+        dead = [h.url for h in heads if h.status in (404, 410)] + [u for u, st in known.items() if st in (404, 410)]
+        llms_spared = len(known)
         prev_dead = set((base or {}).get("llms_dead", []))
         regs += [{"code": "llms_404", "url": u, "ua": "", "text": "llms.txt link returns 404"} for u in dead if u not in prev_dead]
         now_state["llms_dead"] = sorted(set(dead) | (prev_dead - set(sample)))
@@ -1281,7 +1302,7 @@ def run(ctx: Ctx, site: Site) -> dict:
     result = {"checked": len(urls) - len(unverifiable), "unverifiable": len(still), "google_verified": len(by_google),
               "fetches": sum(1 for f in fetched.values() if f.status or not f.error.startswith("skipped")),
               "ai_note": ai_note, "oldest_crawl": now_state["vantage"]["oldest_crawl"],
-              "gptbot_fetches": sum(1 for u, ua in fetched if ua == "GPTBot"), "gptbot_all": escalated, "walled": sorted(walled),
+              "gptbot_fetches": sum(1 for u, ua in fetched if ua == "GPTBot"), "llms_heads_spared": llms_spared, "gptbot_all": escalated, "walled": sorted(walled),
               "internal_links": links_state.get("stats"),
               "regressions": len(regs), "fixes": len(fixes), "first_run": first_run,
               "audited": len(audits), "llms_share": round(llms_share), "blocked_ai": now_state["blocked_ai"], "sitemap_urls": len(sitemap),
