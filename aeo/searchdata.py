@@ -552,12 +552,13 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
     todo = (todo + [u for u in leavers if norm_url(u) not in taken
                     and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])
-    # v25 (C36.C): a page this runner (or Google lately) saw noindexed, or whose address redirects, is not inspected:
-    # its verdict is known and changes nothing the engine may do (canaries stay: they watch the site, not the page)
+    # v25 (C36.C): a page this runner's own live look saw noindexed, or whose address redirects, is not inspected.
+    # Google's own verdict never skips one (an inspection is how it is refreshed); canaries and the recovery
+    # re-inspections (the verification of a repair, C32.C) always stay
     try:
         from . import pagestate
-        canary_keys = {norm_url(u) for u in first}
-        kept = [u for u in todo if norm_url(u) in canary_keys or not pagestate.blocked(site.domain, u, today)]
+        keep_keys = {norm_url(u) for u in first + after}
+        kept = [u for u in todo if norm_url(u) in keep_keys or not pagestate.blocked(site.domain, u, today, live_only=True)]
         if len(kept) < len(todo):
             log(f"[{site.domain}] URL Inspection: {len(todo) - len(kept)} noindexed or redirecting pages left out (C36.C)")
         todo = kept

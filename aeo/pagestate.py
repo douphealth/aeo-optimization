@@ -5,13 +5,16 @@ engine then linked to such pages, saved into them and spent URL Inspections on t
 the post's public address redirects (mysticaldigits 31): the redirect was seen only by the live check after the save.
 
 blocked(domain, url, day) says why a page is no place for a write, a new link or an inspection, from evidence the run
-already has (evidence(): newest first wins):
+already has (evidence(): newest first wins), keyed by the exact address (config.exact_key: a ?lang= copy is never the
+page it copies):
   - this module's own probes (data/pagestate/<domain>.json), PROBE_DAYS: one capped cache-bypassing GET, see probe()
-  - the crawler's rows of the page (data/crawl/<domain>-rows.json) from a crawl within PROBE_DAYS
+  - the crawler's Googlebot rows of the page (data/crawl/<domain>-rows.json) from a crawl within PROBE_DAYS: a
+    301/308 or a noindex; a 302/307 is temporary and an AI bot's row says nothing about Google, neither blocks
   - execute's sitemap-drop research (fresh, execution.RESULT_TTL_DAYS)
   - the fixer's own live checks: a save whose address answered another page (served_elsewhere) within PROBE_DAYS
   - Google's URL Inspection (gsc_index.csv: BLOCKED_BY_META_TAG / BLOCKED_BY_HTTP_HEADER) crawled within GOOGLE_DAYS,
-    labelled "verified by Google's fetch on <last_crawl>"; a newer live answer of this runner overrules it
+    labelled "verified by Google's fetch on <last_crawl>" (`google`): never live. It never blocks a URL Inspection
+    (blocked(live_only=True)), and before a save a probe decides (check_before_save)
   - the engine's own prune records (noindexed by the engine)
 A walled answer (a bot challenge, 401/403/429) is never judged: it is recorded as walled and blocks nothing.
 
@@ -33,9 +36,10 @@ GOOGLE_DAYS = 28         # Google's verdict counts while its crawl is this recen
 PROBE_CAP = 6            # probes per site per run by writers about to save (one GET each)
 TRUST_PROBE_CAP = 20     # trust pages probed per site per run (trust_pages)
 # pages about the site itself: noindexing them hides who stands behind the content (C36.D)
-TRUST_PAGE = re.compile(r"/(?:[a-z0-9-]*-)?(about|author|authors|contact|privacy|terms|polic(?:y|ies)|editorial|"
-                        r"methodology|corrections?|disclosure|disclaimer|safety|fact-?check(?:ing)?)(?:-[a-z0-9-]*)?(?:/|$)",
-                        re.I)
+# whole path segments only (an article slug such as /food-safety-tips/ is never one): prune.TRUST's pages plus these
+TRUST_EXTRA = re.compile(r"/(methodology|review-methodology|testing-methodology|how-we-test|corrections|corrections-policy|"
+                         r"editorial-policy|editorial-standards|safety-disclaimer|medical-disclaimer|disclosure|"
+                         r"affiliate-disclosure|privacy-notice|fact-checking|fact-checking-policy)(/|$)", re.I)
 _memo: dict[tuple[str, str, str], dict] = {}
 _probes: dict[str, int] = {}
 _lock = threading.Lock()
@@ -78,7 +82,14 @@ def classify(url: str, live, day) -> dict:
         return {"day": str(day), "state": "unknown", "why": (getattr(live, "error", "") or "no answer")[:80]}
     if walled(live):
         return {"day": str(day), "state": "walled", "status": live.status}
-    final = unbusted(live.final_url or url)
+    if live.status in (302, 303, 307):      # a temporary redirect never blocks a write (C36.C)
+        return {"day": str(day), "state": "temporary", "status": live.status}
+    if live.status in (301, 308):           # the first answer (probe asks without following): a permanent move
+        loc = next((v for k, v in (getattr(live, "headers", None) or {}).items() if str(k).lower() == "location"), "") or getattr(live, "final_url", "")
+        from urllib.parse import urljoin
+        return {"day": str(day), "state": "redirect", "status": live.status,
+                "final": unbusted(urljoin(url, loc)) if loc else "", "hop": "permanent"}
+    final = unbusted(getattr(live, "final_url", "") or url)
     if exact_key(final) != exact_key(url) and norm_url(final) != norm_url(url):
         return {"day": str(day), "state": "redirect", "status": live.status, "final": final}
     if live.status != 200:
@@ -92,6 +103,10 @@ def classify(url: str, live, day) -> dict:
 def _read(domain: str) -> dict:
     doc = store.read_json(path(domain), {}) or {}
     return doc if isinstance(doc, dict) and isinstance(doc.get("pages"), dict) else {"pages": {}}
+
+
+def _key(url: str) -> str:
+    return exact_key(str(url or ""))
 
 
 def record(domain: str, url: str, state: dict) -> None:
@@ -114,7 +129,7 @@ def probe(domain: str, url: str, day, cap: int = PROBE_CAP) -> dict | None:
             return None
         _probes[pk] = _probes.get(pk, 0) + 1
     try:
-        live = fixer.fetch_as(fixer.busted(url), "Googlebot", timeout=20, tries=1)
+        live = fixer.fetch_as(fixer.busted(url), "Googlebot", timeout=20, tries=1, follow=False)   # the first answer
     except Exception as exc:  # noqa: BLE001 - a failed probe is no verdict
         live = None
         state = {"day": str(day), "state": "unknown", "why": type(exc).__name__}
@@ -130,19 +145,22 @@ def _crawl_rows(domain: str, day) -> dict[str, dict]:
         return {}
     out: dict[str, dict] = {}
     for key, row in (store.read_json(store.data("crawl", f"{domain}-rows.json"), {}) or {}).items():
-        if not isinstance(row, dict) or row.get("challenge"):
+        url, _, ua = str(key).partition("|")
+        if not isinstance(row, dict) or row.get("challenge") or (ua and ua != "Googlebot"):
             continue
-        url = str(key).split("|", 1)[0]
         st = str(row.get("status") or "")
         final = str(row.get("final_url") or "")
-        if st in ("301", "302", "303", "307", "308") or (final and st == "200" and norm_url(final) != norm_url(url)):
-            out[norm_url(url)] = {"state": "redirect", "final": final, "day": str(state.get("updated"))[:10], "source": "crawl"}
+        day = str(state.get("updated"))[:10]
+        if st in ("301", "308"):
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "permanent"}
+        elif final and st == "200" and _key(final) != _key(url) and norm_url(final) != norm_url(url):
+            # followed: a 301 and a 302 look alike here; planning goes on and the look before the save decides
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "unknown"}
         elif st == "200" and "noindex" in str(row.get("robots") or "").lower():
-            out[norm_url(url)] = {"state": "noindex", "by": "meta or header", "day": str(state.get("updated"))[:10],
-                                  "source": "crawl"}
-        elif st == "200" and norm_url(url) not in out:
+            out[_key(url)] = {"state": "noindex", "by": "meta or header", "day": day, "source": "crawl"}
+        elif st == "200" and _key(url) not in out:
             # a crawl's plain 200 at its own address: evidence a save today needs no look of its own (check_before_save)
-            out[norm_url(url)] = {"state": "ok", "day": str(state.get("updated"))[:10], "source": "crawl"}
+            out[_key(url)] = {"state": "ok", "day": day, "source": "crawl"}
     return out
 
 
@@ -157,8 +175,8 @@ def _google(domain: str, day) -> dict[str, dict]:
             st = r.get("indexing_state") or ""
             crawl = str(r.get("last_crawl") or "")[:10]
             if st in ("BLOCKED_BY_META_TAG", "BLOCKED_BY_HTTP_HEADER") and crawl and _recent(crawl, day, GOOGLE_DAYS):
-                out[norm_url(r["url"])] = {"state": "noindex", "by": "header" if st.endswith("HEADER") else "meta",
-                                           "day": crawl, "source": f"verified by Google's fetch on {crawl}"}
+                out[_key(r["url"])] = {"state": "noindex", "by": "header" if st.endswith("HEADER") else "meta",
+                                       "day": crawl, "source": f"verified by Google's fetch on {crawl}", "google": True}
     return out
 
 
@@ -181,13 +199,9 @@ def evidence(domain: str, day) -> dict[str, dict]:
             put(k, st)
     except (OSError, ValueError, KeyError):
         pass
-    try:
-        from .modules.crawler import engine_dropped
-        for k, why in engine_dropped(domain).items():
-            if "noindexed" in why:
-                put(k, {"state": "noindex", "by": "this engine (prune)", "day": "0000-00-00", "source": "data/prune"})
-    except Exception:  # noqa: BLE001 - one source missing never stops the others
-        pass
+    for r in store.read_json(store.data("prune", f"{domain}.json"), []) or []:
+        if isinstance(r, dict) and r.get("url") and r.get("result") in ("noindexed", "already", "saving"):
+            put(_key(r["url"]), {"state": "noindex", "by": "this engine (prune)", "day": "0000-00-00", "source": "data/prune"})
     try:
         from .execution import RESULT_TTL_DAYS
         res = store.read_json(store.data("research", domain, "sitemap-drops.json"), {}) or {}
@@ -195,30 +209,34 @@ def evidence(domain: str, day) -> dict[str, dict]:
             if isinstance(x, dict) and x.get("url") and x.get("day") and _recent(x["day"], day, RESULT_TTL_DAYS) \
                     and not x.get("walled"):
                 if "noindex" in str(x.get("robots") or "").lower():
-                    put(norm_url(x["url"]), {"state": "noindex", "by": "meta or header", "day": str(x["day"]),
-                                             "source": "sitemap-drop research"})
-                elif x.get("final_url") and norm_url(x["final_url"]) != norm_url(x["url"]):
-                    put(norm_url(x["url"]), {"state": "redirect", "final": x["final_url"], "day": str(x["day"]),
-                                             "source": "sitemap-drop research"})
+                    put(_key(x["url"]), {"state": "noindex", "by": "meta or header", "day": str(x["day"]),
+                                         "source": "sitemap-drop research"})
+                elif x.get("final_url") and _key(x["final_url"]) != _key(x["url"]) and norm_url(x["final_url"]) != norm_url(x["url"]):
+                    put(_key(x["url"]), {"state": "redirect", "final": x["final_url"], "day": str(x["day"]),
+                                         "source": "sitemap-drop research", "hop": "unknown"})
     except Exception:  # noqa: BLE001
         pass
     for r in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
         if isinstance(r, dict) and r.get("served_elsewhere") and r.get("url") and _recent(r.get("rechecked") or r.get("date") or "", day, PROBE_DAYS):
-            put(norm_url(r["url"]), {"state": "redirect", "final": r["served_elsewhere"],
+            put(_key(r["url"]), {"state": "redirect", "final": r["served_elsewhere"],
                                      "day": str(r.get("rechecked") or r.get("date"))[:10], "source": "a save's live check"})
     for k, st in _crawl_rows(domain, day).items():
         put(k, st)
     for r in _read(domain)["pages"].values():
         if isinstance(r, dict) and r.get("url") and _recent(r.get("day") or "", day, PROBE_DAYS):
             if r.get("state") not in ("walled", "unknown"):     # a walled or failed look judges nothing
-                put(norm_url(r["url"]), {**r, "source": "probe"}, same_day_wins=True)
+                put(_key(r["url"]), {**r, "source": "probe"}, same_day_wins=True)
     with _lock:
         _memo[key] = found
     return found
 
 
-def reason(st: dict | None) -> str:
+def reason(st: dict | None, strict: bool = False) -> str:
+    """Why the page is no place for a write. A redirect seen only after following (a 301 and a 302 look alike) blocks
+    only when `strict` (the look before a save could not be taken); a temporary redirect never blocks."""
     if not st:
+        return ""
+    if st.get("state") == "redirect" and st.get("hop") == "unknown" and not strict:
         return ""
     if st.get("state") == "noindex":
         return (f"the page is noindexed ({st.get('by') or 'robots'}; {st.get('source')}, {st.get('day')}): "
@@ -229,27 +247,39 @@ def reason(st: dict | None) -> str:
     return ""
 
 
-def blocked(domain: str, url: str, day) -> str:
-    """Why `url` is no place for a write, a new link or an inspection ("" when nothing stored says so)."""
-    if not url:
+def state_of(domain: str, url: str, day) -> dict | None:
+    return evidence(domain, day).get(_key(url)) if url else None
+
+
+def blocked(domain: str, url: str, day, live_only: bool = False) -> str:
+    """Why `url` is no place for a write, a new link or an inspection ("" when nothing stored says so). `live_only`:
+    Google's own verdict does not count (a URL Inspection is how that verdict is refreshed)."""
+    st = state_of(domain, url, day)
+    if live_only and st and st.get("google"):
         return ""
-    return reason(evidence(domain, day).get(norm_url(url)))
+    return reason(st)
 
 
 def check_before_save(domain: str, url: str, day) -> str:
-    """blocked(), and when nothing stored is younger than a day, one capped cache-bypassing GET (probe): a save is the
-    one place where a fresh look is worth a request. A walled or failed probe judges nothing."""
-    if why := blocked(domain, url, day):
-        return why
-    st = evidence(domain, day).get(norm_url(url))
-    if st and str(st.get("day") or "") >= str(day):
-        return ""
+    """Before a save: stored evidence from today's own look decides. Anything else (nothing stored, Google's verdict,
+    which is never live, or a look older than today) gets one capped cache-bypassing GET (probe) that decides; a
+    walled or failed probe, or a spent cap, leaves the stored answer standing."""
+    st = state_of(domain, url, day)
+    if st and not st.get("google") and str(st.get("day") or "") >= str(day) and st.get("hop") != "unknown":
+        return reason(st)
     got = probe(domain, url, day)
-    return reason(got) if got else ""
+    if got and got.get("state") not in ("walled", "unknown"):
+        return reason(got)
+    # no look of today: Google's verdict is never live, so it never judges the page; the save waits for a look
+    if st and st.get("google") and reason(st):
+        return "no live look before the save could be taken this run (Google's last verdict alone never decides): deferred"
+    return reason(st, strict=True)       # a followed redirect fails closed
 
 
 def is_trust(url: str) -> bool:
-    return bool(TRUST_PAGE.search(urlsplit(url).path or "/"))
+    from .modules.prune import TRUST
+    path_ = urlsplit(url).path or "/"
+    return bool(TRUST.search(path_) or TRUST_EXTRA.search(path_))
 
 
 def reset_run() -> None:
@@ -295,33 +325,44 @@ def trust_candidates(domain: str) -> list[str]:
         except ValueError:
             continue
         if h == host and is_trust(u):
-            out.setdefault(norm_url(u), u)
+            out.setdefault(_key(u), u)
     return sorted(out.values())
+
+
+TRUST_CLOSE_MARK = "trust-check:"     # this check's own closes; any other close of the row is the owner's
+
+
+def _dismissed(domain: str, key: str) -> set[str]:
+    """Pages of trust rows the owner closed (done or dismissed): never raised again (C36.D)."""
+    out: set[str] = set()
+    for r in store.actions():
+        if (r.get("site") == domain and r.get("key") == key and r.get("status") == "done"
+                and TRUST_CLOSE_MARK not in str(r.get("evidence") or "")):
+            out |= {_key(u) for u in r.get("urls") or []}
+    return out
 
 
 def trust_check(ctx, site, cap: int = TRUST_PROBE_CAP) -> dict:
     """Probe the site's trust pages (one cache-bypassing GET each, at most `cap` a run, a page at most once per
-    PROBE_DAYS; read-only) and keep one P1 owner row per site listing those noindexed by anyone but this engine, with
-    the evidence (X-Robots-Tag header or meta robots). The row closes when every listed page was seen indexable again.
-    Never a write, never an unlink. Returns {"checked", "probed", "noindexed"}."""
+    PROBE_DAYS, a walled answer included; read-only) and keep one P1 owner row per site listing those noindexed by
+    anyone but this engine, with the evidence (X-Robots-Tag header or meta robots). Pages the owner already closed a row
+    for are never listed again. The row closes when no listed page still serves noindex: a page that now answers 404,
+    redirects or is walled drops out of the list with a note. Never a write, never an unlink. Returns {"checked",
+    "probed", "noindexed"}."""
     day = ctx.day
     cands = trust_candidates(site.domain)
+    looked = {_key(r["url"]) for r in _read(site.domain)["pages"].values()
+              if isinstance(r, dict) and r.get("url") and _recent(r.get("day") or "", day, PROBE_DAYS)}
+    due = [u for u in cands if _key(u) not in looked][:cap]
+    probed = sum(1 for u in due if probe(site.domain, u, day, cap=cap) is not None)
     ev = evidence(site.domain, day)
-    due = [u for u in cands if not ((ev.get(norm_url(u)) or {}).get("source") == "probe")][:cap]
-    probed = 0
-    for u in due:
-        if probe(site.domain, u, day, cap=cap) is not None:
-            probed += 1
-    ev = evidence(site.domain, day)
-    try:
-        from .modules.crawler import engine_dropped
-        mine = set(engine_dropped(site.domain))
-    except Exception:  # noqa: BLE001
-        mine = set()
-    bad = [(u, ev[norm_url(u)]) for u in cands if (ev.get(norm_url(u)) or {}).get("state") == "noindex"
-           and norm_url(u) not in mine]
-    seen_ok = [u for u in cands if (ev.get(norm_url(u)) or {}).get("state") == "ok"]
+    mine = {_key(r["url"]) for r in store.read_json(store.data("prune", f"{site.domain}.json"), []) or []
+            if isinstance(r, dict) and r.get("url")}
     key = f"trust-noindex-{site.domain}"
+    gone = _dismissed(site.domain, key)
+    bad = [(u, ev[_key(u)]) for u in cands if (ev.get(_key(u)) or {}).get("state") == "noindex"
+           and _key(u) not in mine and _key(u) not in gone]
+    row = next((r for r in store.open_actions(site.domain) if r.get("key") == key), None)
     if bad:
         def how(st: dict) -> str:
             by = st.get("by") or "robots"
@@ -329,17 +370,24 @@ def trust_check(ctx, site, cap: int = TRUST_PROBE_CAP) -> dict:
             if st.get("meta_index") and "header" in by:
                 txt += " (the meta robots tag says index: the header wins)"
             return f"{txt}, {st.get('source')} {st.get('day')}"
+        dropped = [u for u in (row or {}).get("urls") or [] if _key(u) not in {_key(b) for b, _ in bad}]
         paths = ", ".join(urlsplit(u).path for u, _ in bad[:6]) + (f" and {len(bad) - 6} more" if len(bad) > 6 else "")
+        note = "; ".join(f"{u}: {how(st)}" for u, st in bad)
+        if dropped:
+            note += "; no longer noindexed (deleted, redirected, walled or lifted): " + ", ".join(dropped)
         store.add_action(site.domain, f"Decide whether {len(bad)} trust page(s) on {site.domain} should be indexed: "
                          f"{paths} are noindexed by another writer; this engine does not change it",
-                         TRUST_SOURCE, getattr(ctx, "owner", "owner"), link=bad[0][0],
-                         evidence="; ".join(f"{u}: {how(st)}" for u, st in bad)[:1500], when=day, key=key,
-                         urls=[u for u, _ in bad])
-    else:
-        for r in store.open_actions(site.domain):
-            if r.get("key") == key and all(norm_url(u) in {norm_url(x) for x in seen_ok} for u in r.get("urls") or []):
-                store.close_action(r["id"], day, evidence=f"every listed trust page answered indexable on a "
-                                                          f"cache-bypassing fetch by {day}")
+                         TRUST_SOURCE, getattr(ctx, "owner", "owner"), link=bad[0][0], evidence=note[:1500], when=day,
+                         key=key, urls=[u for u, _ in bad])
+        if row is not None and row.get("urls") != [u for u, _ in bad]:     # the list follows the pages
+            rows = store.actions()
+            for r in rows:
+                if r.get("id") == row.get("id"):
+                    r["urls"] = [u for u, _ in bad]
+            store.save_actions(rows)
+    elif row is not None:
+        store.close_action(row["id"], day, evidence=f"{TRUST_CLOSE_MARK} no listed trust page serves noindex any more "
+                                                    f"(deleted, redirected, walled or lifted) by {day}")
     return {"checked": len(cands), "probed": probed, "noindexed": len(bad)}
 
 
@@ -353,8 +401,8 @@ def links_to_noindexed(domain: str, corpus: dict, day) -> dict:
     for key, e in corpus.items():
         for link in e.get("links") or []:
             href = str(link.get("href") or "")
-            if (ev.get(norm_url(href)) or {}).get("state") == "noindex":
-                pages[norm_url(href)] = pages.get(norm_url(href), 0) + 1
+            if (ev.get(_key(href)) or {}).get("state") == "noindex":
+                pages[_key(href)] = pages.get(_key(href), 0) + 1
                 sources.add(key)
     out = {"day": str(day), "links": sum(pages.values()), "pages": len(pages), "sources": len(sources),
            "top": sorted(pages.items(), key=lambda kv: -kv[1])[:10]}
