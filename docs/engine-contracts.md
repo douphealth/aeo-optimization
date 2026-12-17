@@ -2417,11 +2417,15 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
 - Once per site per day, at the fixer's start: bids from stored data only (fixer plan and the crawler's broken links,
   Tier A and seo-auto candidates, approved refreshes), each valued `searchdata.page_value(url)` x
   `priority.CONF_WEIGHT[KIND_CONFIDENCE[kind]]`. A bid is kept only if its writer would write it today:
-  `allocation.writable(domain, kind, url, day, reasons, claims, target)` is the one gate the bids, the writers' planning
-  and `routing` share (churn.defer, experiment.guard, pagestate.blocked of the page and a link's target). Tier A pages
+  `allocation.writable(domain, kind, url, day, reasons, claims, target)` is the one gate the bids, every writer's
+  planning (the fixer's jobs, the link pass's targets and sources, Tier A, seo-auto) and `routing` share
+  (churn.defer, experiment.guard, `pagestate.blocked(live_only=True)` of the page and a link's target: Google's
+  verdict never refuses here, `check_before_save` decides before the save). The fixer also skips a kind that
+  `churn.defer` holds for the whole site before planning (the same rule, asked once per kind). Tier A pages
   remembered as read with no claim to remove (`tier_a.no_claim_memory`) do not bid. Broken paths (`internal_404`) and
-  owner-approved refreshes rank first; when 404 fixes are on and the crawl found none, one slot is reserved for the
-  broken links the link pass finds (`RESERVE_404`; released unused when the fixer ends).
+  owner-approved refreshes rank first; when 404 fixes are on, the crawl found none and 2+ slots are free, one slot is
+  reserved for the broken links the link pass finds (`RESERVE_404`; released unused when the fixer ends). With one
+  free slot nothing is reserved: the fixer's other planned work keeps it.
   The free slots go down the ranking, one per page, as a quota per kind.
 - File: `{"day", "free", "code", "frees_on", "quota": {kind: n}, "used": {kind: n}, "done": [steps], "bids": [{"kind",
   "url", "value", "basis", "granted"}] (granted first, 40 others), "bids_total", "unbid"?: [writer (error)]}`.
@@ -2443,13 +2447,16 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   rows (7 days; AI-bot rows never count), a save's live check that found another page (`served_elsewhere`),
   execute's sitemap-drop research, Google's URL Inspection `BLOCKED_BY_META_TAG/HTTP_HEADER` crawled within 28 days
   ("verified by Google's fetch on <day>", `google: true`), the engine's own prune records. A walled or failed answer
-  (challenge, 401/403/429) judges nothing. A redirect seen only after following (a crawl row or research: a 301 and
-  a 302 look alike there, `hop: "unknown"`) does not stop planning; a temporary redirect (302/303/307) never blocks.
+  (challenge, 401/403/429) judges nothing. A redirect seen only after following (a crawl row, research, seo-auto's
+  look: a 301 and a 302 look alike there, `hop: "unknown"`) does not stop planning and is never recorded as a move by
+  a writer's own look; a temporary redirect (302/303/307) never blocks; a 301/308 whose target has the same
+  `norm_url` (trailing slash, http->https, www) is the same page (`state: "canonical"`), never a move. Every
+  stored answer names its `source` ("live look", "crawl", "seo-auto's live look", ...) for the block reason.
 - `check_before_save`: today's own look (probe, crawl or a save's live check, hop known) decides. Anything else
   (nothing stored, Google's verdict, which is never live, a look older than today, a followed redirect) gets one
   cache-bypassing GET as Googlebot without following redirects (`probe`, at most 6 per site per run), recorded
-  `{"url", "day", "state": ok|noindex|redirect|temporary|walled|error|unknown, "status", "by"?: header|meta|header+meta,
-  "meta_index"?, "final"?, "hop"?}`, and that answer decides. When no look can be taken (cap spent, walled, failed):
+  `{"url", "day", "state": ok|noindex|redirect|canonical|temporary|walled|error|unknown, "status", "source",
+  "by"?: header|meta|header+meta, "meta_index"?, "final"?, "hop"?}`, and that answer decides. When no look can be taken (cap spent, walled, failed):
   Google's verdict alone defers the save ("no live look"), never judges the page; a followed redirect fails closed.
 - Used by: `link_job` (no new link to such a target, no save into such a source), the fixer's planned and batch saves,
   Tier A, seo-auto, refresh publishes, merges (keeper), and `searchdata.refresh_index`: no URL Inspection of a page this
@@ -2492,7 +2499,9 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
 ### C36.F Measurability (`aeo/experiment.py`)
 - One kind per page: a page this engine wrote with kind X takes no other kind for 28 days, and no new link points at
   such a page; a link save counts as an `internal_links` write on its target (from the fix records' `target`) as well
-  as on its source; exempt: internal_404, affiliate_rel (compliance), content_refresh, seo_meta, duplicate_draft.
+  as on its source; exempt: internal_404, affiliate_rel (compliance), content_refresh, seo_meta, duplicate_draft,
+  and, as in the holdout, a Tier A claim removal and a missing title or description (`other_kind(reasons, claims)`).
+  When the gate refuses a Tier A page's answer-first summary, Tier A keeps only its claim removal (`summary: False`).
 - Baseline before every write: `allocation.spend/take(url=...)` stores `data/baselines/<domain>.json`
   `{norm url: [{"day", "kind", "google": {"week", "clicks", "impressions"} | null, "bing": {...} | null,
   "inspection": {"verdict", "coverage", "indexing_state", "last_crawl", "inspected"} | null}]}` (last 10 per page),
