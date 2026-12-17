@@ -55,7 +55,11 @@ row: fix kinds, watch rows, per-site group rows, stale closes; contract C24). En
 execution model on every open row, the handler registry; `executor` derives from `execution`),
 `aeo/modules/execute.py` (`python -m aeo execute`: read-only research, prepared patches in `data/prepared/`,
 re-fetch validation), `aeo/outcomes.py` (verification, failures, autonomous and owner rates, 7/28/90-day windows),
-`aeo/bloat.py` (index-bloat report, report only); contract C26. Engine v18 (C27): coord leases and fail-closed saves,
+`aeo/bloat.py` (index-bloat report, report only); contract C26. Engine v25 (C36): `aeo/allocation.py` (a site's free
+write slots, `limits.free_slots`, asked before any read for a write and given to the highest-value writes across
+steps), `aeo/pagestate.py` (never save into, link to or inspect a noindexed or redirecting page; trust pages noindexed
+by others are one P1 owner row), `aeo/churn.py` (other writers' re-dating; non-urgent edits wait over 20% in 7 days),
+`aeo/experiment.py` (one kind per page for 28 days, a baseline before every write, a seeded 20% holdout per kind). Engine v18 (C27): coord leases and fail-closed saves,
 `aeo/aimeasure.py` (sampled citation / referral / proxy), the private dashboard detail (`/api/detail`), stale-source
 write holds (`doctor.stale_for`), indexation-first routing, the low-value and revenue-tracking groups. Engine v19 (C28):
 redirect-aware re-checks, re-check slots for older saves, unlink as an undo, prepared reports that continue across runs,

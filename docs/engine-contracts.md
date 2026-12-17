@@ -2391,3 +2391,100 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   first; re-checks skip only queued pages that are not due.
 - `fixer.recheck_stored`: one cache-bypassing GET per page for all its records.
 - Tier A `sentences()` searches abbreviations in a 16-character window; `section_findings` splits once per post.
+
+## C36 Engine v25: budget first, value-ranked slots, page state, churn, measurability (2026-12-17)
+
+### C36.A Budget before planning (`limits.free_slots`)
+- `limits.free_slots(domain)` -> `{"free", "code", "frees_at", "frees_on"}`: the requests the site may still send under
+  every ceiling (3 per rolling 24 h, 8 per 7 days, the owner's daily limits for the site and `*`); `code` names the
+  binding ceiling when 0 is free and `frees_on` the day its oldest request leaves the window. An unreadable journal
+  or rule file is 0 (`budget_unknown`). It only reads: every request still asks `limits._decision` at the save.
+- The fixer asks it (with the allocation, C36.B) before the corpus sync and the link pass. With 0 slots for the fixer
+  it reads no corpus, checks no links and reads no post to plan; it still reads the post listing (the churn measure,
+  C36.E) and re-checks earlier saves (`recheck_stored`). The run result carries `write_budget_full`
+  `{"code", "frees_on", "frees_at", "planned"}` or, when the free slots are held for other steps, `write_slots_reserved`.
+- With N slots the fixer plans at most N posts (`Batcher` room), `link_pass(cap=N)` keeps at most N jobs per kind and
+  `_finals` fetches final pages for at most N posts.
+- Tier A, seo-auto, refresh publishes and prune ask `allocation.gate` before they read a post for a write (`write_wait`
+  in their result); consolidate asks `allocation.why_not` before a merge.
+
+### C36.B Value-ranked write slots (`aeo/allocation.py`, `data/budget/<domain>.json`)
+- Once per site per day, at the fixer's start: bids from stored data only (fixer plan and the crawler's broken links,
+  Tier A and seo-auto candidates, approved refreshes), each valued `searchdata.page_value(url)` x
+  `priority.CONF_WEIGHT[KIND_CONFIDENCE[kind]]`. Broken paths (`internal_404`) and owner-approved refreshes rank first.
+  The free slots go down the ranking, one per page, as a quota per kind.
+- File: `{"day", "free", "code", "frees_on", "quota": {kind: n}, "used": {kind: n}, "done": [steps], "bids": [{"kind",
+  "url", "value", "basis", "granted"}] (granted first, 40 others), "bids_total", "unbid"?: [writer (error)]}`.
+- A write of kind K may go when K has quota left, or when the free slots exceed what is still held for kinds of other
+  steps that have not finished (`held_for_others`). A step that ends releases its unused quota (`release`; the fixer at
+  its end, prune/consolidate/seo-auto/refresh in `cli.run_step`), so a later step can take a slot the fixer did not
+  need. No file for the day (a hand run): the ceilings alone decide, as before.
+- Inside the fixer posts are planned by their most valuable job (`allocation.score`), not by `BATCH_ORDER`, which stays
+  the order of changes inside one post. A batch save takes its slot as its most valuable change (`_lead_kind`).
+
+### C36.C Pages no write, link or inspection goes to (`aeo/pagestate.py`, `data/pagestate/<domain>.json`)
+- `blocked(domain, url, day)`: the newest stored evidence says the page is noindexed (meta robots or X-Robots-Tag, for
+  `*` or Googlebot, by anyone) or its public address redirects. Sources: this module's probes and the crawler's rows (7
+  days), a save's live check that found another page (`served_elsewhere`), execute's sitemap-drop research, Google's
+  URL Inspection `BLOCKED_BY_META_TAG/HTTP_HEADER` crawled within 28 days ("verified by Google's fetch on <day>"),
+  the engine's own prune records. A walled or failed answer (challenge, 401/403/429) judges nothing.
+- `check_before_save`: `blocked`, and when nothing stored is from today, one cache-bypassing GET as Googlebot
+  (`probe`, at most 6 per site per run), recorded `{"url", "day", "state": ok|noindex|redirect|walled|error|unknown,
+  "status", "by"?: header|meta|header+meta, "meta_index"?, "final"?}`.
+- Used by: `link_job` (no new link to such a target, no save into such a source), the fixer's planned and batch saves,
+  Tier A, seo-auto, refresh publishes, merges (keeper), and `searchdata.refresh_index` (no URL Inspection; canaries
+  stay). Existing links to such pages are a report: `links_to_noindexed` `{"day", "links", "pages", "sources", "top"}`
+  in the same file and in the dashboard's `writes`; never an automatic unlink.
+
+### C36.D Trust pages noindexed by anyone (source `pages:trust_noindex`)
+- The crawl probes the site's about/author/contact/privacy/terms/policy/editorial/methodology/corrections/disclosure/
+  safety/fact-check pages (`pagestate.TRUST_PAGE`, from stored lists only; 20 a run, each at most once in 7 days) and
+  keeps one owner row per site (`key` `trust-noindex-<domain>`, `urls`) listing those noindexed by another writer
+  with the evidence (header vs meta, and when a meta robots says index under a header noindex). Priority P1
+  (`priority.FIXED_PRIORITY`), routed `owner` (`routing.route`): "noindexed by another writer; this engine does not
+  change it". Read-only. The row closes when every listed page answered indexable.
+
+### C36.E Other writers' re-dating (`aeo/churn.py`, `data/churn/<domain>.json`)
+- From the WordPress listing (corpus sync, or the listing alone when no slot is free): posts whose modified date moved
+  in 7 days that no "sent" journal line of this engine explains (15 minutes) were re-dated by others.
+  `{"day", "source", "window_days", "total", "redated", "by_others", "share", "threshold": 0.2, "over", "examples"}`.
+  A journal that cannot be read gives `share: null` (missing, never 0).
+- `churn.defer(domain, day, kind)`: while `over` (measured within 2 days), Tier A, seo_title/seo_description,
+  internal_links, internal_redirect, faq_schema and meta_trim wait. During a Google update hold internal_links,
+  internal_redirect, faq_schema, meta_trim and seo_title wait too; Tier A and a missing description keep running
+  (owner decision 2026-12-09). Never deferred: internal_404, affiliate_rel, owner-approved refreshes, duplicate
+  drafts, prune and consolidate.
+- Shown as one line ("other writers re-dated X of Y posts in 7 days (Z%, day)") by the doctor (connections.json `writes.<d>`),
+  the standup (daily and Monday, inside the line caps) and the dashboard (`writes.<d>.churn_line`).
+- Dates: 21 of the 22 engine saves that moved a modified date (2026-12-01..10) were new internal links on sites without
+  the helper; without the helper `internal_links` now waits. The 22nd (gearuptogrow.com post 5973, 2026-12-16) changed
+  a Link Whisper keyword link, which the plugin re-added on save; such links (`wpil_keyword_link`) are never changed by
+  the link pass and are reported once (`info`).
+
+### C36.F Measurability (`aeo/experiment.py`)
+- One kind per page: a page this engine wrote with kind X takes no other kind for 28 days, and no new link points at
+  such a page; exempt: internal_404, affiliate_rel (compliance), content_refresh, seo_meta, duplicate_draft.
+- Baseline before every write: `allocation.spend/take(url=...)` stores `data/baselines/<domain>.json`
+  `{norm url: [{"day", "kind", "google": {"week", "clicks", "impressions"} | null, "bing": {...} | null,
+  "inspection": {"verdict", "coverage", "indexing_state", "last_crawl", "inspected"} | null}]}` (last 10 per page),
+  stored data only. `recovery.track` uses it (`"source": "pre-write snapshot"`) when no inspection in the log predates
+  the repair, only if that inspection itself does.
+- Holdout: `experiment.held_out(domain, kind, url)`, sha256 of `aeo-holdout-v1|domain|kind|norm url`, 20% of pages per
+  kind for internal_links, content_tier_a, seo_title, seo_description; never written by that kind (link targets,
+  Tier A and seo-auto candidates). `impact.what_works` uses the kind's holdout pages as matched controls when 5+
+  qualify (`holdout_controls`), else the whole pool.
+- Bing while Google is held: a unit whose span overlaps a Google update is still counted `confounded` but measured on
+  Bing's weekly page data (`bing_only`); during a hold `primary` is `bing_clicks` when 20+ units have it and the row
+  carries `bing_read` (the verdict stays `held`; no switch-off during a hold).
+
+### C36.G Who closed a swept row
+- `outcomes.attribute_sweeps` (after each `store.sweep`) adds to `closed_by` `{"attributed": engine|other_writer, "by"}`
+  from the stored saves between the row's `added` and the close: this engine with the row's own kind (an
+  internal_links row matches a fix record by its `target`), else another writer's save. No save: unchanged (unknown).
+  `outcomes.closures` counts `other_writer` as attributed.
+
+### C36.H Link pass reuses the crawl
+- Each link in `data/crawl/<domain>-redirects.json` carries `checked` (C11.C). `fixer.crawler_answers` takes those
+  asked today (exact_key) that answered 301/308 with a location or 404/410; the link pass uses them instead of a
+  resolution (a redirect still has its final page fetched; a 404 is asked again before a job changes the link). Never
+  stored in the multi-day cache. Stats: `crawl_reused` includes them.
