@@ -25,7 +25,7 @@ def test_classify_tells_a_header_noindex_from_a_meta_one_and_never_judges_a_wall
     assert pagestate.classify(url, other_bot, DAY)["state"] == "ok"
     moved = Fetched(url=url, status=200, final_url="https://example.com/about/", redirects=1)
     assert pagestate.classify(url, moved, DAY) == {"day": str(DAY), "state": "redirect", "status": 200,
-                                                   "final": "https://example.com/about/"}
+                                                   "final": "https://example.com/about/", "hop": "unknown"}
     wall = Fetched(url=url, status=403, final_url=url, text="Just a moment...")
     assert pagestate.classify(url, wall, DAY)["state"] == "walled"
 

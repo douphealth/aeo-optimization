@@ -87,11 +87,14 @@ def classify(url: str, live, day) -> dict:
     if live.status in (301, 308):           # the first answer (probe asks without following): a permanent move
         loc = next((v for k, v in (getattr(live, "headers", None) or {}).items() if str(k).lower() == "location"), "") or getattr(live, "final_url", "")
         from urllib.parse import urljoin
-        return {"day": str(day), "state": "redirect", "status": live.status,
-                "final": unbusted(urljoin(url, loc)) if loc else "", "hop": "permanent"}
+        final = unbusted(urljoin(url, loc)) if loc else ""
+        if final and norm_url(final) == norm_url(url):    # slash, http->https or www only: the same page, not a move
+            return {"day": str(day), "state": "canonical", "status": live.status, "final": final}
+        return {"day": str(day), "state": "redirect", "status": live.status, "final": final, "hop": "permanent"}
     final = unbusted(getattr(live, "final_url", "") or url)
     if exact_key(final) != exact_key(url) and norm_url(final) != norm_url(url):
-        return {"day": str(day), "state": "redirect", "status": live.status, "final": final}
+        # a look that followed redirects (a 301 and a 302 look alike): never a verdict on its own (check_before_save)
+        return {"day": str(day), "state": "redirect", "status": live.status, "final": final, "hop": "unknown"}
     if live.status != 200:
         return {"day": str(day), "state": "error", "status": live.status}
     how, meta_index = noindex_from(live.headers, live.text if getattr(live, "text", "") else "")
@@ -135,6 +138,7 @@ def probe(domain: str, url: str, day, cap: int = PROBE_CAP) -> dict | None:
         state = {"day": str(day), "state": "unknown", "why": type(exc).__name__}
     else:
         state = classify(url, live, day)
+    state.setdefault("source", "live look")
     record(domain, url, state)
     return state
 
@@ -151,7 +155,7 @@ def _crawl_rows(domain: str, day) -> dict[str, dict]:
         st = str(row.get("status") or "")
         final = str(row.get("final_url") or "")
         day = str(state.get("updated"))[:10]
-        if st in ("301", "308"):
+        if st in ("301", "308") and not (final and norm_url(final) == norm_url(url)):   # a canonicalising hop is no move
             out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "permanent"}
         elif final and st == "200" and _key(final) != _key(url) and norm_url(final) != norm_url(url):
             # followed: a 301 and a 302 look alike here; planning goes on and the look before the save decides
@@ -225,7 +229,7 @@ def evidence(domain: str, day) -> dict[str, dict]:
     for r in _read(domain)["pages"].values():
         if isinstance(r, dict) and r.get("url") and _recent(r.get("day") or "", day, PROBE_DAYS):
             if r.get("state") not in ("walled", "unknown"):     # a walled or failed look judges nothing
-                put(_key(r["url"]), {**r, "source": "probe"}, same_day_wins=True)
+                put(_key(r["url"]), {**r, "source": r.get("source") or "live look"}, same_day_wins=True)
     with _lock:
         _memo[key] = found
     return found
@@ -269,7 +273,7 @@ def check_before_save(domain: str, url: str, day) -> str:
         return reason(st)
     got = probe(domain, url, day)
     if got and got.get("state") not in ("walled", "unknown"):
-        return reason(got)
+        return reason(got, strict=True)     # the look itself (a transport that followed anyway: still a move)
     # no look of today: Google's verdict is never live, so it never judges the page; the save waits for a look
     if st and st.get("google") and reason(st):
         return "no live look before the save could be taken this run (Google's last verdict alone never decides): deferred"
