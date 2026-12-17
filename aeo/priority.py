@@ -52,6 +52,8 @@ OWNER_LABELS = {"eng", "agent", "unassigned", "owner", "watch", "grouped"}
 HELD_SOURCES = ("gsc:declining_page", "gsc:site_drop")      # plus every "refresh" row
 # indexation asks that become watch items (info) once the owner's Search Console checks are on file (aeo/scchecks.py)
 WATCH_SOURCES = ("index:site_suppression", "index:crawl_dropped", "index:crawl_resumed")
+# rows whose priority is the owner's decision, not their value (v25, C36.D: trust pages noindexed by anyone, P1)
+FIXED_PRIORITY = {"pages:trust_noindex": "P1"}
 ARCHIVE_AFTER_DAYS = 30
 ARCHIVE_DIR = "actions-archive"
 # The owner queue (C17.C). The default view shows a row when it is P1/P2 or carries an estimated gain of at least
@@ -351,6 +353,9 @@ def crawler_code(r: dict) -> str:
 
 def value_of(r: dict, sx: SiteData) -> dict:
     src, text = str(r.get("source", "")), str(r.get("action", ""))
+    if src == "pages:trust_noindex":
+        _, n = row_urls(r, sx.site)
+        return _v(n, PAGES, f"{n} trust page(s) noindexed by another writer; not valued in clicks (P1: owner decision)", "high")
     if src == "gsc:declining_page" and MONITOR.search(text):
         return _v(0, CLICKS, "monitor only: lower demand at a held position; no on-page fix indicated", "medium")
     if src.startswith("crawler monitor"):
@@ -618,7 +623,8 @@ def apply(cfg: Config, day: date, sites: list[Site] | None = None, gaps: dict[st
         fields = execution.classify(r, sx, ex, why, docs[d], fixc.setdefault(d, {}))
         ex, why = fields.pop("executor"), (fields.pop("why", "") or why)
         execution.apply_row(r, fields)
-        r.update(f, executor=ex, priority=priority_of(f, ex, blocker), freshness=freshness(r, day))
+        r.update(f, executor=ex, priority=FIXED_PRIORITY.get(str(r.get("source") or "")) or priority_of(f, ex, blocker),
+                 freshness=freshness(r, day))
         if blocker:
             r["blocker"] = True
         else:

@@ -473,12 +473,17 @@ def _repair_identity(f: dict, target: str) -> dict:
             "attribution": "legacy_fix_record"}
 
 
-def _measure(start: date, rows: list[dict], day: date) -> tuple[dict, dict, list[dict]]:
+def _measure(start: date, rows: list[dict], day: date, snap: dict | None = None) -> tuple[dict, dict, list[dict]]:
     # Date-only inspection evidence on the intervention day has ambiguous ordering.
     before = [r for r in rows if str(r["inspected"])[:10] < str(start)]
     after = [r for r in rows if str(start) < str(r["inspected"])[:10] <= str(day)]
     prior = before[-1] if before else None
     baseline = {"state": _state(prior), "inspected": prior["inspected"] if prior else None}
+    # v25 (C36.F): no inspection before the repair in the log: the verdict stored when the write was decided
+    # (experiment.snapshot), only if that inspection itself predates the repair; else the baseline stays missing
+    ins = (snap or {}).get("inspection") or {}
+    if baseline["state"] is None and ins.get("inspected") and str(ins["inspected"])[:10] < str(start):
+        baseline = {"state": _state(ins), "inspected": ins["inspected"], "source": "pre-write snapshot"}
     checks = {}
     for n in CHECKPOINTS:
         at = start + timedelta(days=n)
@@ -555,7 +560,7 @@ def track(site: Site, day: date, persist: bool = True) -> dict:
         start = min(lives)
         rows = insp.get(k, [])
         e["first_live"] = str(start)
-        e["baseline"], e["checks"], after = _measure(start, rows, day)
+        e["baseline"], e["checks"], after = _measure(start, rows, day, _snap(site.domain, e.get("url") or k, start))
         e["inspect_queued"] = reinspect(e, day, after)
         # Each later intervention gets its own baseline and due windows, not the first repair's.
         for repair in e.get("repairs") or []:
@@ -565,7 +570,7 @@ def track(site: Site, day: date, persist: bool = True) -> dict:
                 live = date.fromisoformat(str(repair.get("live_at") or "")[:10])
             except ValueError:
                 continue
-            repair["baseline"], repair["checks"], observed = _measure(live, rows, day)
+            repair["baseline"], repair["checks"], observed = _measure(live, rows, day, _snap(site.domain, e.get("url") or k, live))
             e["inspect_queued"] = e["inspect_queued"] or reinspect({"first_live": str(live)}, day, observed)
         due += bool(e["inspect_queued"])
     if persist:
@@ -575,6 +580,14 @@ def track(site: Site, day: date, persist: bool = True) -> dict:
             store.write_json(store.data("recovery", f"{site.domain}.json"), cur)
     return {"tracked": len(tracking), "inspect_due": due,
             "changed": sum(1 for e in tracking.values() for c in (e.get("checks") or {}).values() if c.get("changed"))}
+
+
+def _snap(domain: str, url: str, start: date) -> dict | None:
+    try:
+        from .experiment import baseline_before
+        return baseline_before(domain, url, start)
+    except Exception:  # noqa: BLE001 - no snapshot: the baseline stays what the log says
+        return None
 
 
 def reinspect(e: dict, day: date, after: list[dict]) -> bool:

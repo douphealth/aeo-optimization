@@ -458,6 +458,12 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
+        if step in ("fix", "prune", "consolidate", "seo-auto", "refresh"):   # also after a failed step
+            try:   # v25 (C36.B): what this step was allotted and did not use is free for the steps after it
+                from . import allocation
+                allocation.release(site.domain, step, ctx.day)
+            except Exception as exc:  # noqa: BLE001 - a quota left held only orders writes, never allows one
+                ctx.log(f"[{site.domain}] write-slot release after {step}: {type(exc).__name__}")
         if stale and isinstance(res, dict):
             res["stale_hold"] = stale
         keys = (res or {}).get("current_keys") if isinstance(res, dict) else None
@@ -875,6 +881,12 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
     if current:
         # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
         summary["swept"] = store.sweep(current, day)
+        if summary["swept"]:
+            try:   # v25 (C36.G): who changed the swept rows' pages, from the stored saves
+                from . import outcomes
+                summary["swept_attributed"] = outcomes.attribute_sweeps(cfg, day)
+            except Exception as exc:  # noqa: BLE001 - attribution never fails a run
+                ctx.log(f"sweep attribution skipped: {type(exc).__name__}: {exc}")
     if summary["steps"] and sites:
         # v15 (C25.6): routing once more after every step, so a row a later step raised (entity, publish-index, gsc...)
         # has its executor, priority, value and group today, not at tomorrow's standup

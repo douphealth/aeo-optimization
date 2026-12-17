@@ -31,7 +31,7 @@ from statistics import median
 
 import re
 
-from .. import priority, store
+from .. import experiment, priority, store
 from ..config import Site, norm_url
 from ..searchdata import page_daily, windows_archived
 from . import Ctx, publish, updates
@@ -440,6 +440,7 @@ NOT_PER_PAGE = {
                     "before period to compare; counted, not judged",
 }
 METRICS = ("clicks", "impressions", "bing_clicks", "bing_impressions", "ai_referrals", "ai_citations")
+BING_METRICS = ("bing_clicks", "bing_impressions")
 # the verdict's metric, first with WORK_MIN_PAGES measured pages: Google clicks, then Bing clicks (on sites Google barely
 # indexes, Bing sends most clicks), then Google impressions. Bing clicks get the same rules as Google clicks.
 PRIMARY_ORDER = ("clicks", "bing_clicks")
@@ -936,23 +937,42 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
             row["index"] = index_verdicts(mine, log, touched, hold, ctx.day)
         effects: dict[str, list[float]] = {m: [] for m in sources}
         weeks: dict[str, list[date]] = {m: [] for m in sources}
+        # v25 (C36.F): the kind's holdout pages (never written by it) are the preferred controls
+        held = {m: [c for c in pool if experiment.held_out(site.domain, kind, c)] for m, pool in pools.items()} \
+            if kind in experiment.HOLDOUT_KINDS else {}
+        hold_bing: dict[str, list[float]] = {m: [] for m in BING_METRICS}
+        hold_weeks: dict[str, list[date]] = {m: [] for m in BING_METRICS}
         for u in mine:
             w = _windows(u["date"])
             span0, span1 = w["trend"][0], w["post"][-1] + timedelta(days=6)
             if any(span0 <= d <= span1 and k != kind for d, k in touched.get(u["key"], ())):
                 row["mixed"] += 1
                 continue
-            if updates.overlaps(span0, span1):
-                row["confounded"] += 1
-                continue
+            rollout = bool(updates.overlaps(span0, span1))
+            if rollout:
+                row["confounded"] += 1           # left out of every verdict (CLAUDE.md: impact leaves rollout edits out)
+                if not (hold and any(m in BING_METRICS for m in sources)):
+                    continue
             if span1 > ctx.day:
                 row["waiting"] += 1
                 continue
+            if rollout:              # v25 (C36.F): while the hold lasts, read on Bing for information only
+                row["bing_only"] = row.get("bing_only", 0) + 1
             for m, (s, wk, i) in sources.items():
-                e = unit_effect(u, s, wk, touched, i, pools[m])
+                if rollout and m not in BING_METRICS:
+                    continue
+                e = unit_effect(u, s, wk, touched, i, held[m]) if len(held.get(m) or ()) >= CONTROLS_PER_PAGE else "control"
                 if isinstance(e, float):
-                    effects[m].append(e)
-                    weeks[m].append(_monday(u["date"]))
+                    row["holdout_controls"] = row.get("holdout_controls", 0) + 1
+                else:
+                    e = unit_effect(u, s, wk, touched, i, pools[m])
+                if isinstance(e, float):
+                    if m in BING_METRICS and hold:
+                        hold_bing[m].append(e)
+                        hold_weeks[m].append(_monday(u["date"]))
+                    if not rollout:
+                        effects[m].append(e)
+                        weeks[m].append(_monday(u["date"]))
         for m in sources:
             row[m] = summarize(effects[m], weeks[m])
         for m in METRICS:
@@ -978,6 +998,15 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
             row["why"] = (f"{label(primary)} est. {p['effect_pct']:+.0%} vs matched unchanged pages "
                           f"(95% CI {p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']} pages in "
                           f"{p['clusters']} change weeks)")
+        if hold:                     # v25 (C36.F): Bing's read while Google is held, information only (never a verdict)
+            b = summarize(hold_bing["bing_clicks"], hold_weeks["bing_clicks"])
+            if b.get("n", 0) >= WORK_MIN_PAGES and b.get("ci95"):
+                lo, hi = b["ci95"]
+                row["bing_read"] = (f"Bing clicks est. {b['effect_pct']:+.0%} vs matched unchanged pages (95% CI "
+                                    f"{b['ci95_pct'][0]:+.0%} to {b['ci95_pct'][1]:+.0%}, n={b['n']} pages in "
+                                    f"{b['clusters']} change weeks, rollout edits included): "
+                                    + ("helps" if lo > 0 else "hurts" if hi < 0 else "no effect")
+                                    + " on Bing (information only: no verdict or switch-off during the hold)")
         if kind in HYGIENE:
             row["note"] = HYGIENE[kind]
         out[kind] = row

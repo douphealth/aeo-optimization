@@ -1997,6 +1997,28 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
             if reason:
                 plan["skipped"].append({"url": cand["url"], "reason": reason})
                 continue
+            # v25 (C36): no post is read for an edit that could not be sent (budget, slots, churn), nor for a page
+            # that is noindexed or whose address redirects
+            from .. import allocation, pagestate
+            if apply and (reason := allocation.gate(site.domain, KIND, ctx.day)):
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                out["write_wait"] = reason
+                break
+            # the gate the allocation's bids share (churn, holdout, one kind per page, page state), then before a
+            # write one capped live look: Google's verdict is never live (C36.C)
+            # the answer-first summary is an optional edit (holdout, churn, one kind per page): when the gate refuses
+            # it, only the claim removal (never held back) goes on
+            reason = (allocation.writable(site.domain, KIND, cand["url"], ctx.day, claims=False)
+                      if apply else pagestate.blocked(site.domain, cand["url"], ctx.day, live_only=True))
+            if apply and reason and cand.get("claims"):
+                cand = {**cand, "summary": False}
+                reason = allocation.writable(site.domain, KIND, cand["url"], ctx.day, claims=True)
+            if reason:
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                continue
+            if apply and (reason := pagestate.check_before_save(site.domain, cand["url"], ctx.day)):
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                continue
             t_read = time.monotonic()
             try:
                 post = wp.find(cand["url"])
@@ -2075,6 +2097,9 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
             if rec.get("result") == "skipped":
                 plan["skipped"].append({"url": cand["url"], "reason": rec.get("detail", "")})
                 continue
+            if wp.last_write_sent() if hasattr(wp, "last_write_sent") else rec.get("result") not in ("error",):
+                from .. import allocation
+                allocation.spend(site.domain, KIND, ctx.day, url=cand["url"])
             used += 1
             if not rec.get("kept_modified") and rec.get("result") not in ("error", "skipped"):
                 date_room -= 1

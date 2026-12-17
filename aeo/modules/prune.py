@@ -1326,10 +1326,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         out["reason"] = "blocked by the action-plan safety check: " + "; ".join(check.get("errors", []))[:300]
         return out
     results = []
+    from .. import allocation
     for item in items:
         if left <= 0:
             break
         if site.domain in control.settings()["paused"]:
+            break
+        if wait := allocation.gate(site.domain, KIND, day):     # v25 (C36.A/B): budget and slots before the write
+            out["reason"] = wait
             break
         try:
             rec = noindex_one(ctx, site, wp, plugin, item, item["why"])
@@ -1339,6 +1343,7 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         results.append(rec)
         if rec.get("result") in WRITTEN or rec.get("result") == "failed":
             left -= 1
+            allocation.spend(site.domain, KIND, day, url=item["url"])
         if rec.get("date_moved"):
             ctx.log(f"[{site.domain}] prune: the save moved {item['url']}'s modified date; no more prune writes this run")
             break

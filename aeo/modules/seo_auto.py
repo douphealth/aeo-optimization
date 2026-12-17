@@ -793,7 +793,8 @@ def _history(domain: str) -> list[dict]:
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
-LEFT_WHY = {"not_in_audit": "not in the crawler's audit as a 200, indexable article",
+LEFT_WHY = {"engine_gate": "held back by the engine's own gate (holdout control, other writers' churn, one kind per page or a noindexed/moved page)",
+            "not_in_audit": "not in the crawler's audit as a 200, indexable article",
             "about_site_or_utility": "a page about the site or a utility page",
             "prune_or_consolidate": "being pruned or merged", "owner_set": "the owner set its SEO fields",
             "no_reason": "nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's)",
@@ -1398,10 +1399,40 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
         if reason:
             plan["skipped"].append({"url": cand["url"], "reason": reason})
             continue
+        # v25 (C36): nothing read for a write that could not be sent (budget, slots, churn), nor on a noindexed page or
+        # one whose address redirects
+        from .. import allocation, pagestate
+        if apply and wp is not None:
+            waits = {k: w for k in todo if (w := allocation.gate(site.domain, k, ctx.day))}
+            if len(waits) == len(todo):
+                plan["skipped"].append({"url": cand["url"], "reason": next(iter(waits.values()))})
+                out["write_wait"] = next(iter(waits.values()))
+                break
+            if waits:
+                cand = {**cand, "reasons": {k: v for k, v in todo.items() if k not in waits}}
+        # the gate the allocation's bids share (churn, holdout, one kind per page, page state; a missing field is never
+        # deferred or held out), per kind with its own reasons
+        held = {k: w for k in cand["reasons"] if (w := (allocation.writable(site.domain, k, cand["url"], ctx.day, cand["reasons"][k])
+                                                         if apply and wp is not None else
+                                                         pagestate.blocked(site.domain, cand["url"], ctx.day, live_only=True)))}
+        if len(held) == len(cand["reasons"]):
+            plan["skipped"].append({"url": cand["url"], "reason": next(iter(held.values()))})
+            continue
+        cand = {**cand, "reasons": {k: v for k, v in cand["reasons"].items() if k not in held}}
         live = _look(cand["url"])
         if not _ok(live):
             plan["skipped"].append({"url": cand["url"], "reason": f"the live page did not answer 200 (HTTP {live.status}): not touched"})
             continue
+        if apply and wp is not None:      # the look just made is today's live evidence (C36.C): noindexed, no write
+            st = pagestate.classify(cand["url"], live, ctx.day)
+            if st.get("state") == "redirect":     # it followed redirects (a 301 and a 302 look alike): never recorded;
+                reason = pagestate.check_before_save(site.domain, cand["url"], ctx.day)   # the unfollowed look decides
+            else:
+                pagestate.record(site.domain, cand["url"], {**st, "source": "seo-auto's live look"})
+                reason = pagestate.reason(st)
+            if reason:
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                continue
         try:
             post = wp.find(cand["url"]) if wp is not None else public_post(site, cand["url"], live.text)
         except NoAccess as exc:
@@ -1468,6 +1499,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
         for r in recs:
             used[r["fix"]] += 1
             out[f"{r['fix']}_{r['result']}"] = out.get(f"{r['fix']}_{r['result']}", 0) + 1
+        if any(r.get("result") not in ("error", "skipped", "planned") for r in recs):
+            allocation.spend(site.domain, recs[0]["fix"], ctx.day, url=cand["url"])    # one request: the fields go in one write
         entry["result"] = recs[0]["result"]
         plan["picked"].append(entry)
         ctx.log(f"[{site.domain}] seo_auto {rid}: {recs[0]['result']} {cand['url']}")

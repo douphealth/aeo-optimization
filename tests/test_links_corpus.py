@@ -71,8 +71,13 @@ def test_plan_keeps_a_target_no_source_shares_words_with():
 # ---------------- the fixer searches every post ----------------
 
 class FakeWP:
+    features = frozenset()       # the AEO helper's features (none: saves move modified dates)
+
     def __init__(self, posts):
         self.posts, self.saved = posts, []
+
+    def helper_features(self):
+        return self.features
 
     def all_posts(self):
         yield from self.posts
@@ -83,7 +88,7 @@ class FakeWP:
     def get(self, kind, post_id):
         return next((p for p in self.posts if p["id"] == post_id and p["kind"] == kind), None)
 
-    def save(self, kind, post_id, content):
+    def save(self, kind, post_id, content, **kw):
         self.saved.append((post_id, content))
         return content
 
@@ -145,6 +150,7 @@ def test_run_saves_into_the_found_post_with_a_backup(tmp_path, monkeypatch):
     monkeypatch.setattr(fixer, "validate_plan", lambda actions: {"status": "ready"})
     monkeypatch.setattr(fixer.time, "sleep", lambda s: None)
     wp = FakeWP([dict(p) for p in POSTS])
+    wp.features = frozenset({"keep_modified"})    # v25 (C36.E): without the helper a new link waits
     monkeypatch.setattr(fixer, "WordPress", lambda domain: wp)
     monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: Fetched(url=url, status=200, text=wp.saved[-1][1] if wp.saved else ""))
     store.write_json(store.data("links", "example.com.json"), {"suggestions": [

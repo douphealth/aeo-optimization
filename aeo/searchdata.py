@@ -551,7 +551,20 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     taken |= {norm_url(u) for u in todo}
     # sitemap leavers too wait for a sibling's inspection of the last 7 days (v17, C26.G)
     todo = (todo + [u for u in leavers if norm_url(u) not in taken
-                    and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])[:limit]
+                    and (co is None or co.should_inspect(site.domain, u, days=CANARY_SIBLING_DAYS, today=today, include_self=False).go)])
+    # v25 (C36.C): a page this runner's own live look saw noindexed, or whose address redirects, is not inspected.
+    # Google's own verdict never skips one (an inspection is how it is refreshed); canaries and the recovery
+    # re-inspections (the verification of a repair, C32.C) always stay
+    try:
+        from . import pagestate
+        keep_keys = {norm_url(u) for u in first + after}
+        kept = [u for u in todo if norm_url(u) in keep_keys or not pagestate.blocked(site.domain, u, today, live_only=True)]
+        if len(kept) < len(todo):
+            log(f"[{site.domain}] URL Inspection: {len(todo) - len(kept)} noindexed or redirecting pages left out (C36.C)")
+        todo = kept
+    except Exception as exc:  # noqa: BLE001 - unreadable evidence leaves the queue as it was
+        log(f"[{site.domain}] URL Inspection: page-state check skipped ({type(exc).__name__})")
+    todo = todo[:limit]
     res = None
     if co is not None and todo:
         co.lease(site.domain, "inspect", todo)              # v18 (C27.A): claimed before the calls

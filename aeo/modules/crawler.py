@@ -1025,7 +1025,9 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
             results.pop(k, None)
             if fresh[k]["status"] in REDIRECT_CODES + DEAD_CODES:
                 results[k] = fresh[k]
-    links = [{"source": src, "href": raw, **results[k]} for k in sorted(results) if k in sources for src, raw in sources[k]]
+    # v25 (C36.H): the day each href was last asked, so the fixer's link pass reuses only today's answers
+    links = [{"source": src, "href": raw, **results[k], **({"checked": checked[k]} if checked.get(k) else {})}
+             for k in sorted(results) if k in sources for src, raw in sources[k]]
     links.sort(key=lambda l: (l["source"], l["href"]))
     store.write_json(rpath, {"checked": str(day), "links": links[:2000]})
     for row in known.values():
@@ -1310,6 +1312,11 @@ def run(ctx: Ctx, site: Site) -> dict:
               "robots_blocked": {t: b["urls"] for t, b in (now_state["robots_blocked"] or {}).items()}}
     if robots_keys is not None:   # robots.txt read today: every current robots action, so the sweep closes lifted ones
         result["current_keys"] = {ROBOTS_SOURCE: robots_keys}
+    try:   # v25 (C36.D): trust pages noindexed by anyone: one owner row per site, read-only
+        from .. import pagestate
+        result["trust_pages"] = pagestate.trust_check(ctx, site)
+    except Exception as exc:  # noqa: BLE001 - a failed look never fails the crawl
+        log(f"[{site.domain}] trust-page check skipped: {type(exc).__name__}: {str(exc)[:120]}")
     if coverage["never_checked"] or (coverage["oldest_days"] or 0) > 7:
         log(f"[{site.domain}] sitemap coverage: {coverage['checked']} of {coverage['sitemap_urls']} URLs checked, "
             f"{coverage['never_checked']} never, oldest check {coverage['oldest_check']}")

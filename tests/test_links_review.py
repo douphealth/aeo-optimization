@@ -17,7 +17,7 @@ TARGET = "https://example.com/silver-sword/"
 class LiveWP(FakeWP):
     """A save changes what every later read returns, as on a real site."""
 
-    def save(self, kind, post_id, content):
+    def save(self, kind, post_id, content, **kw):
         super().save(kind, post_id, content)
         for p in self.posts:
             if p["id"] == post_id and p["kind"] == kind:
@@ -34,6 +34,7 @@ def test_a_link_never_writes_over_a_fix_saved_earlier_in_the_run(tmp_path, monke
     post = {"kind": "posts", "id": 3, "link": "https://example.com/rare-varieties/", "modified": "",
             "raw": "<p>The Philodendron Silver Sword turns silver.</p><h2>FAQ</h2><p>Q?</p>"}
     wp = LiveWP([post])
+    wp.features = frozenset({"keep_modified"})    # v25 (C36.E): without the helper a new link waits
     monkeypatch.setattr(fixer, "WordPress", lambda domain: wp)
     monkeypatch.setattr(fixer, "fetch_as", lambda url, ua: Fetched(url=url, status=200, text=wp.posts[0]["raw"]))
     store.write_json(store.data("audit", "example.com.json"), {norm_url(post["link"]): {

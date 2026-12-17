@@ -296,7 +296,8 @@ def test_off_sitemap_internal_links_are_checked_and_written_per_contract(tmp_pat
     assert doc["checked"] == "2026-12-04" and set(doc) == {"checked", "links"}
     by = {l["href"]: l for l in doc["links"]}
     assert set(by) == {"/p0", "http://example.com/p1/", "/old-post/"}
-    assert by["/p0"] == {"source": home, "href": "/p0", "status": 301, "location": _u("p0"), "final_status": 200, "final_canonical_self": True}
+    assert by["/p0"] == {"source": home, "href": "/p0", "status": 301, "location": _u("p0"), "final_status": 200, "final_canonical_self": True,
+                         "checked": "2026-12-04"}     # v25 (C11.C/C36.H): the day the href was asked
     assert by["/old-post/"]["status"] == 404 and by["/old-post/"]["location"] is None and by["/old-post/"]["final_status"] is None
     assert res["internal_links"] == {"offsite_hrefs": 3, "checked": 3, "redirects": 2, "dead": 1}
     no_follow = [u for u, _, follow in calls if follow is False]

@@ -244,6 +244,9 @@ def route(r: dict, sx) -> tuple[str, str]:
     domain = sx.site.domain
     if src in INFO_SOURCES:
         return "info", INFO_SOURCES[src]
+    if src == "pages:trust_noindex":     # v25 (C36.D)
+        return "owner", ("noindexed by another writer: whether about, author and policy pages are indexed is the "
+                         "owner's call; this engine never changes another writer's robots setting (read-only check)")
     if content_ask(r) and (why := index_first(domain)):
         return "info", why
     if src == "quality" and text.lower().startswith("stop bulk date changes"):
@@ -287,6 +290,11 @@ def route(r: dict, sx) -> tuple[str, str]:
         why = gate_watch(kind, sx.runs, domain)
         if why:
             return "info", why
+        if urls and kind in WRITABLE_CHECKED:     # v25: the writer's own gate refuses every page of the row today
+            from .allocation import writable
+            refused = [w for u in urls if (w := writable(domain, kind, u, sx.day, target=u if kind == "internal_links" else None))]
+            if len(refused) == len(urls):
+                return "info", f"auto_fix {kind} leaves this row: {refused[0][:220]}"
         ex, why = fixer_verdict(r, kind, domain, urls, sx.auto)
         return (ex, why) if ex else ("auto", f"auto_fix {kind} on this site")
     if kind in HELPER_KINDS and sx.site.wordpress and helper_on(sx.runs, domain) is False:
@@ -295,6 +303,7 @@ def route(r: dict, sx) -> tuple[str, str]:
 
 
 SEO_AUTO_KINDS = ("seo_title", "seo_description")
+WRITABLE_CHECKED = ("internal_links", "internal_redirect", "faq_schema", "meta_trim")     # kinds experiment/churn gate
 NOT_JUDGED = "not judged from this runner"
 
 
@@ -325,8 +334,18 @@ def seo_takes(sx, kind: str, explain: bool = False):
                 reasons = tuple(x for x in reasons if x in seo_auto.HOLD_SAFE)
             why: dict = {}
             cands, _ = seo_auto.candidates(sx.site, sx.day, [kind], {kind: reasons}, why=why) if reasons else ([], {})
-            cache[kind] = {norm_url(c["url"]) for c in cands if kind in (c.get("reasons") or {})}
             whys[kind] = {k: g for (kd, k), g in why.items() if kd == kind}
+            # v25 (C36.F/E/C): the writer's own gate (holdout, churn, one kind per page, page state) decides too, so no
+            # row is "auto" that seo_auto always refuses
+            from .allocation import writable
+            cache[kind] = set()
+            for c in cands:
+                if kind not in (c.get("reasons") or {}):
+                    continue
+                if writable(sx.site.domain, kind, c["url"], sx.day, c["reasons"][kind]):
+                    whys[kind][norm_url(c["url"])] = "engine_gate"
+                else:
+                    cache[kind].add(norm_url(c["url"]))
         except Exception:          # data missing or unreadable: nothing is known to be the engine's
             cache[kind], whys[kind] = set(), {}
     return whys.get(kind, {}) if explain else cache[kind]

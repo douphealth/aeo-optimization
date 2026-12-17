@@ -457,7 +457,7 @@
     more: { file: "more.json", state: "idle", err: "", then: null } };
   // the keys every build normalizes (arrays, objects); v21 (C30.F): those in more.json are normalized when it arrives
   const ARRAY_KEYS = ["sites", "pages", "actions", "queue", "alerts", "opportunities", "monetize_items", "targets", "reports", "runlog", "gsc_items", "index_pages", "plan_top", "impact_rows", "refreshes", "run_history", "engines", "unlock", "prepared_items"];
-  const OBJECT_KEYS = ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status"];
+  const OBJECT_KEYS = ["answers", "monetize", "comparison", "entity", "portfolio", "gsc", "indexation", "plans", "impact", "bing", "triage", "connections", "activity", "weekly", "schedule", "google", "quality", "issue_types", "lazy", "bloat", "links_hubs", "evidence_vault", "autonomy_stats", "outcomes", "helper_status", "writes"];
   let MORE_TOUCHED = false;   // a key from more.json was read before the file arrived (render shows its loading note)
   let RENDERING = false, BOOTED = false;
   // a read of data only more.json holds: in a render the view shows its loading line instead (never drawn from the
@@ -3676,6 +3676,17 @@
     const H = DATA.helper_status || {};
     return Object.values(H).filter((x) => x && (!only || x.domain === only));
   }
+  // v25 (C36): what the engine may write on the site now, as the doctor and the standup say it
+  function writesKv(w) {
+    if (!w) return [];
+    const b = w.budget || {};
+    const l = w.links_to_noindexed;
+    return [
+      ...kv("Write slots", b.free ? `${num(b.free)} free now` : `0 free until ${b.frees_on || "unknown"} (${b.code || "budget"})`),
+      ...kv("Other writers", w.churn_line || "—"),
+      ...kv("Links to noindexed pages", l ? `${num(l.links)} links to ${num(l.pages)} pages (report only, never unlinked)` : "—"),
+    ];
+  }
   function openHelperPanel(hs) {
     if (!hs) return;
     const cmd = `python -m aeo helper inspect --site ${hs.domain}`;
@@ -3688,7 +3699,8 @@
         ...kv("Ping status", hs.ping !== null && hs.ping !== undefined ? `HTTP ${hs.ping}` : "—"),
         ...kv("aeo/v1 namespace", hs.aeo_v1 || "—"),
         ...kv("Code Snippets", hs.snippets ? `${num(hs.snippets.active)} active of ${num(hs.snippets.total)} total` : "—"),
-        ...kv("Probe verdict", hs.probe ? `${hs.probe.result || "—"} (${fmtDay(hs.probe.day)})` : "—")),
+        ...kv("Probe verdict", hs.probe ? `${hs.probe.result || "—"} (${fmtDay(hs.probe.day)})` : "—"),
+        ...writesKv((DATA.writes || {})[hs.domain])),
       (hs.site_snippets_not_running || []).length ? [
         h("h3", null, "Site snippets confirmed not executing"),
         h("div", { class: "pill-list" }, hs.site_snippets_not_running.map((x) => badge(x, "warn"))),
