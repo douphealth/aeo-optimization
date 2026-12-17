@@ -80,6 +80,11 @@ repair and handler, 7/14/28-day index state after a live repair), `crawler.fresh
 URLs; never a URL saved since its last check, `recent_saves`), `priority.freshness`, `journal.settle_field` and
 `aeo decide journal settle <request id>` (field writes settle from the field), `execution.empty_prepare` (a prepare with
 0 items is no result), `site.split_sites`/`read_more` (more.json per site, dist/sites/<domain>.json, C32.G).
+Engine v25 (C36): `aeo/allocation.py` (a site's free write slots, `limits.free_slots`, read before any read for a write
+and given to the highest-value writes across steps; `allocation.writable` is the one gate bids, writers and routing
+share), `aeo/pagestate.py` (never save into, link to or inspect a noindexed or permanently moved page; trust pages
+noindexed by others are one P1 owner row), `aeo/churn.py` (other writers' re-dating), `aeo/experiment.py` (one kind
+per page for 28 days, a baseline before every write, a seeded 20% holdout).
 
 ## The owner queue (engine v14, C24)
 - An open row the owner must read is a failure of automation unless only a person can do it. Route new kinds of rows
@@ -235,6 +240,13 @@ URLs; never a URL saved since its last check, `recent_saves`), `priority.freshne
   is recorded and goes to the owner at once.
 - A slot is done only when its run record has no failed step; a retry re-runs only failed steps and sites (C23). Write
   steps stay idempotent across retries: record a save before or as it is sent, never only at the end of the step.
+- v25 (C36): a site with no free write slot plans nothing (the corpus sync and re-checks still run). Over 20% of posts
+  re-dated by other writers in 7 days, internal links, redirect hygiene, FAQ markup, meta trims, answer-first summaries
+  and SEO rewrites wait; claim removals, missing titles or descriptions and broken-path fixes never wait; an update hold
+  adds nothing to the hold split above. Without the helper, internal links wait. The holdout covers internal links,
+  answer-first summaries, seo_title and rewrites of an existing description only. Google's verdict never decides a save
+  or skips an inspection; a temporary redirect never blocks. Rollout units never feed an impact verdict (a Bing read is
+  information only, during the hold).
 - Control fails closed: when control or `control/settings.json` cannot be applied, no step in `cli.LIVE_WRITES` writes
   (those in `READ_ONLY_WHEN_FAILED` run with writes off); owner undo commands (`cli.UNDO_COMMANDS`) still run.
 - A save waits when a sibling's published save record cannot be read this run (C27.A, fail closed); a lease is taken
