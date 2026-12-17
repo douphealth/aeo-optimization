@@ -1843,6 +1843,27 @@ def _outcomes(sites: list[dict], actions: list[dict], today: date) -> dict:
         return {"error": f"{type(exc).__name__}: {exc}"[:200]}
 
 
+def _writes(sites: list[dict], today) -> dict:
+    """v25 (C36): per WordPress site, what the engine may write now: free write slots (limits.free_slots, the day the
+    first frees when none), the day's slot allocation (data/budget), other writers' re-dating (data/churn, a line the
+    app shows as written) and the internal links pointing at noindexed pages (a report, never an unlink)."""
+    from . import allocation, churn, limits
+    out: dict = {}
+    for s in sites:
+        d = s.get("domain")
+        if not d or s.get("wordpress") is False:
+            continue
+        try:
+            doc = churn.read(d)
+            ps = _json(store.data("pagestate", f"{d}.json"), {}) or {}
+            out[d] = {"budget": limits.free_slots(d), "allocation": allocation.summary(d, today),
+                      "churn": doc, "churn_line": churn.text(doc),
+                      "links_to_noindexed": ps.get("links_to_noindexed") if isinstance(ps, dict) else None}
+        except Exception as exc:  # noqa: BLE001 - one unreadable site never stops the build
+            out[d] = {"error": type(exc).__name__}
+    return out
+
+
 def _helper_status(sites: list[dict]) -> dict:
     """Read-only diagnostic status from data/helper/<domain>-status.json (names, counts, probe and root cause only)."""
     out = {}
@@ -2155,6 +2176,7 @@ def collect(today: date | None = None) -> dict:
         "autonomy_stats": _autonomy_stats(open_actions, sites),
         "outcomes": _outcomes(sites, actions, today),
         "helper_status": _helper_status(sites),
+        "writes": _writes(sites, today),
         "prepared_items": _prepared_items(sites),
     }, cfg)
 

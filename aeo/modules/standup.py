@@ -184,6 +184,21 @@ def _fit(room: int, shipped: list[str], docs: list[str]) -> tuple[list[str], lis
     return shipped[:keep], docs[:max(room - keep, 0)]
 
 
+def writes_line(site: Site) -> str:
+    """v25 (C36.A/E): one line on what the engine may write on the site: free WordPress write slots (the first day one
+    frees when none) and other writers' re-dating. "" for a site without WordPress or with nothing measured."""
+    if not getattr(site, "wordpress", True):
+        return ""
+    from .. import churn, limits
+    doc = churn.read(site.domain)
+    b = limits.free_slots(site.domain)
+    if doc is None and b.get("free"):
+        return ""
+    slots = (f"{b['free']} write slot(s) free" if b.get("free") else
+             f"0 write slots until {b.get('frees_on') or 'unknown'} ({b.get('code') or 'budget'})")
+    return f"• writes: {slots}; {churn.text(doc)}"
+
+
 def run(ctx: Ctx, site: Site) -> dict:
     day = ctx.day
     prio = priority.apply(ctx.cfg, day, [site])     # values, priorities, executors and holds for today
@@ -220,6 +235,8 @@ def run(ctx: Ctx, site: Site) -> dict:
                   f"• crawler regressions: {regs} caught / {fixes} fixed"]
         if scores:
             lines.append(f"• AEO page score: {sum(scores) / len(scores):.0f}/100 average over {len(scores)} articles")
+        if wl := writes_line(site):
+            lines.append(wl)
         stale = doctor.freshness_line(site.domain, day)
         tail = ([stale] if stale else []) + [f"Details → {details}"]
         weak = sorted(audit_rows.values(), key=lambda r: -(r.get("demand") or 0))
@@ -240,10 +257,11 @@ def run(ctx: Ctx, site: Site) -> dict:
     lines = [f"*AEO daily — {store.fmt_day(day)}* · {n_shipped} shipped yesterday · {len(store.countable(open_rows))} open actions ({mine} on {ctx.owner})", "*Do today*"]
     lines += [_action_line(i, r) for i, r in enumerate(actions, 1)] or ["Nothing open."]
     stale = doctor.freshness_line(site.domain, day)
+    wl = writes_line(site)
     google, docs = google_lines(day)
     lines += google
     # 12-line cap: header, "Do today", actions, "Yesterday" and the details link are fixed; the rest share what is left
-    room = 12 - len(lines) - 2 - (1 if stale else 0)
+    room = 12 - len(lines) - 2 - (1 if stale else 0) - (1 if wl else 0)
     shipped, docs = _fit(room, shipped or ["• nothing shipped or flagged yesterday"], docs)
-    lines += ["*Yesterday*"] + shipped + docs + ([stale] if stale else []) + [f"Details → {details}"]
+    lines += ["*Yesterday*"] + shipped + docs + ([stale] if stale else []) + ([wl] if wl else []) + [f"Details → {details}"]
     return {"closed": len(closed), "priority": prio, "post": publish(ctx, "standup", site, lines)}
