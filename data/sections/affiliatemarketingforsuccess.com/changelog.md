@@ -1,3 +1,24 @@
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the title (67 chars)
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the title (68 chars)
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/: URL is unknown to Google
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-18
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17

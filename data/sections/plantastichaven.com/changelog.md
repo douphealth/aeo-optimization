@@ -1,3 +1,21 @@
+- 2026-12-17 GSC inspection of https://plantastichaven.com/can-spider-plants-live-outside/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/dripping-water-in-philodendron-plants/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/houseplants-for-low-light/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/how-cold-can-philodendron-tolerate/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/how-to-start-a-philodendron/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/philodendron-light-requirements/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/plants-that-look-like-spider-plants/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/string-of-pearls-plant-care/: indexed
+- 2026-12-17 GSC inspection of https://plantastichaven.com/watering-needs-of-philodendrons/: indexed
+- 2026-12-17 rechecked https://plantastichaven.com/best-environment-for-philodendron-care/; re-check of an open row; fixes: shorten the title (71 chars); fix og:image (404)
+- 2026-12-17 rechecked https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-17 rechecked https://plantastichaven.com/house-plants-in-fish-tank/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-17 rechecked https://plantastichaven.com/house-plants-with-white-flowers/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-17 rechecked https://plantastichaven.com/kitchen-houseplants/; re-check of an open row; fixes: fix og:image (404)
+- 2026-12-17 rechecked https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-17 rechecked https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/; re-check of an open row; fixes: shorten the title (66 chars)
+- 2026-12-17 rechecked https://plantastichaven.com/white-princess-philodendron-care/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-16 published https://plantastichaven.com/how-cold-can-philodendron-tolerate/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://plantastichaven.com/how-to-start-a-philodendron/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: GSC inspection queued for 2026-12-17

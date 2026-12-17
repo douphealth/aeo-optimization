@@ -1,3 +1,16 @@
+- 2026-12-17 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/diseases-from-mice/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/foods-that-attract-mice/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-car/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/mouse-droppings/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/: indexed
+- 2026-12-17 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
 - 2026-12-16 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://micegoneguide.com/mouse-droppings/; indexing: GSC inspection queued for 2026-12-17

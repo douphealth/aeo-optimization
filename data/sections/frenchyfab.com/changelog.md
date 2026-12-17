@@ -1,3 +1,12 @@
+- 2026-12-17 GSC inspection of https://frenchyfab.com/common-french-bulldog-breathing-issues/: indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-care-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-drooling-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-ear-infection-blueprint/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-hydration-tips/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-vaccination-guide/: indexed
 - 2026-12-16 published https://frenchyfab.com/common-french-bulldog-breathing-issues/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://frenchyfab.com/french-bulldog-behavior-issues-guide/; indexing: GSC inspection queued for 2026-12-17

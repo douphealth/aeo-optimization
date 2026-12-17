@@ -98,6 +98,15 @@ Non-overlapping estimate: **+5287 organic clicks a month** across 29 pages after
 
 ## Changelog
 
+- 2026-12-17 GSC inspection of https://frenchyfab.com/common-french-bulldog-breathing-issues/: indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-care-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-drooling-guide/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-ear-infection-blueprint/: Crawled - currently not indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: indexed
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-hydration-tips/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-vaccination-guide/: indexed
 - 2026-12-16 published https://frenchyfab.com/common-french-bulldog-breathing-issues/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://frenchyfab.com/french-bulldog-heat-cycle-guide/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://frenchyfab.com/french-bulldog-behavior-issues-guide/; indexing: GSC inspection queued for 2026-12-17
@@ -169,16 +178,7 @@ Non-overlapping estimate: **+5287 organic clicks a month** across 29 pages after
 - 2026-12-11 published https://frenchyfab.com/food-aggression-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/; indexing: GSC inspection queued for 2026-12-13
 - 2026-12-11 published https://frenchyfab.com/; indexing: GSC inspection queued for 2026-12-12
-- 2026-12-11 GSC inspection of https://frenchyfab.com/addressing-french-bulldog-stubbornness/: Discovered - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/agility-training-for-active-french-bulldogs/: Discovered - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-diet-for-seniors/: URL is unknown to Google
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/: Discovered - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/: Crawled - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-healthy-treats-guide/: Crawled - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-instagram-stars/: Discovered - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-off-leash-training/: Discovered - currently not indexed
-- 2026-12-11 GSC inspection of https://frenchyfab.com/french-bulldog-training-essentials/: URL is unknown to Google
-_… 183 older lines in data/sections/frenchyfab.com/_
+_… 192 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 

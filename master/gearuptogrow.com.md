@@ -137,6 +137,21 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Changelog
 
+- 2026-12-17 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://gearuptogrow.com/productivity/deep-work-schedule-examples/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/learning/active-recall/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/learning/spaced-repetition/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/80-20-rule/: Discovered - currently not indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/best-habit-tracker-apps/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/best-todo-list-apps/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/context-switching/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/task-priority/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/time-blocking-guide/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/weekly-review-checklist/: indexed
 - 2026-12-16 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-18
 - 2026-12-16 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://gearuptogrow.com/productivity/task-priority/; indexing: GSC inspection queued for 2026-12-17
@@ -202,22 +217,7 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 - 2026-12-08 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-10; fixes: add Article/BlogPosting schema
 - 2026-12-08 published https://gearuptogrow.com/mental-wellness/journaling-benefits/; indexing: GSC inspection queued for 2026-12-10
 - 2026-12-08 published https://gearuptogrow.com/personal-development/journaling-self-improvement/; indexing: GSC inspection queued for 2026-12-10
-- 2026-12-07 GSC inspection of https://gearuptogrow.com/focus-habit-reset/: Crawled - currently not indexed
-- 2026-12-05 published https://gearuptogrow.com/focus-habit-reset/; indexing: GSC inspection queued for 2026-12-07; fixes: add Article/BlogPosting schema
-- 2026-12-03 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
-- 2026-12-03 published https://gearuptogrow.com/learning/active-recall/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-03 published https://gearuptogrow.com/learning/spaced-repetition/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-03 published https://gearuptogrow.com/mental-wellness/burnout-vs-stress/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-03 recovered https://gearuptogrow.com/productivity/task-priority/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://gearuptogrow.com/productivity/end-procrastination/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC not inspected
-- 2026-12-03 recovered https://gearuptogrow.com/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema
-- 2026-12-03 recovered https://gearuptogrow.com/health/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-03 recovered https://gearuptogrow.com/guides/; indexing: IndexNow skipped, GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-01 published https://gearuptogrow.com/blog/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema
-- 2026-12-01 published https://gearuptogrow.com/mental-wellness/stress-relief/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
-- 2026-12-01 published https://gearuptogrow.com/mental-wellness/burnout-symptoms/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
-- 2026-12-01 published https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-_… 46 older lines in data/sections/gearuptogrow.com/_
+_… 61 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

@@ -1,3 +1,18 @@
+- 2026-12-17 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 published https://gearuptogrow.com/productivity/deep-work-schedule-examples/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/learning/active-recall/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/learning/spaced-repetition/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/80-20-rule/: Discovered - currently not indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/best-habit-tracker-apps/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/best-todo-list-apps/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/context-switching/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/task-priority/: URL is unknown to Google
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/time-blocking-guide/: indexed
+- 2026-12-17 GSC inspection of https://gearuptogrow.com/productivity/weekly-review-checklist/: indexed
 - 2026-12-16 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-18
 - 2026-12-16 published https://gearuptogrow.com/productivity/80-20-rule/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://gearuptogrow.com/productivity/task-priority/; indexing: GSC inspection queued for 2026-12-17
