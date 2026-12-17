@@ -2274,6 +2274,20 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         hrefs = {exact_key(l["href"]): l for l in e.get("links") or [] if l.get("prose")}
         came_back = {k: l for k, l in hrefs.items() if k in before.get(pid, {})}
         usable = posts.get(key) or {}        # empty for a held post: it takes no job this run
+        # v25 (C36.E): a Link Whisper keyword link is set in the plugin: changing it in the post makes the plugin put
+        # it back on save and re-save the post, which moves the modified date the helper kept (gearuptogrow.com
+        # post 5973, 2026-12-16). Never changed here; reported once, like a link that came back
+        for k, l in hrefs.items():
+            if k in came_back or "wpil_keyword_link" not in (l.get("cls") or "") or (pid, k) in reported:
+                continue
+            if k in mapping or k in rewrite404 or k in unlink404:
+                info.append({"date": str(ctx.day), "url": p["link"], "fix": "internal_404" if k in dead else "internal_redirect",
+                             "result": "info", "post_id": p.get("id"), "href": l["href"],
+                             "detail": f"the link to {l['href']} is a Link Whisper keyword link"
+                                       + (f' (keyword "{l["title"]}")' if l.get("title") else "")
+                                       + ": change its address in the plugin's keyword settings; the engine never edits it "
+                                         "(the plugin re-adds it on save and moves the post's modified date)"})
+        plugin = {k for k, l in hrefs.items() if "wpil_keyword_link" in (l.get("cls") or "")}
         for k, l in came_back.items():
             if (pid, k) in reported:
                 continue
@@ -2284,14 +2298,14 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                          "detail": f"the link to {l['href']} is in the post again after this engine changed it on "
                                    f"{before[pid][k]}; it is {kw}: change its address where it is set (the plugin's "
                                    "keyword settings), the engine leaves this link alone"})
-        m = {k: mapping[k] for k in usable if k in mapping and k not in came_back
+        m = {k: mapping[k] for k in usable if k in mapping and k not in came_back and k not in plugin
              and exact_key(mapping[k]) != exact_key(p["link"])}       # never a link from a post to itself
-        whole = all(k in finals for k in usable if k in redirects and k not in came_back)   # every final page looked at
+        whole = all(k in finals for k in usable if k in redirects and k not in came_back and k not in plugin)   # every final page looked at
         if m and whole and "internal_redirect" in allowed and key not in waiting["internal_redirect"]:
             jobs.append({"url": p["link"], "fix": "internal_redirect", "row": {}, "mapping": m, "post": p,
                          "redirects": [hrefs[k]["href"] for k in m]})
-        r4 = {k: rewrite404[k] for k in usable if k in rewrite404 and k not in came_back}
-        u4 = sorted(k for k in usable if k in unlink404 and k not in came_back)
+        r4 = {k: rewrite404[k] for k in usable if k in rewrite404 and k not in came_back and k not in plugin}
+        u4 = sorted(k for k in usable if k in unlink404 and k not in came_back and k not in plugin)
         if (r4 or u4) and key not in waiting["internal_404"]:
             jobs.append({"url": p["link"], "fix": "internal_404", "row": {}, "mapping": r4, "unlink": u4, "post": p,
                          "dead": [hrefs[k]["href"] for k in [*r4, *u4]]})
@@ -3630,8 +3644,9 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                          f"{hidden[0]}", "fix", ctx.owner, link=hidden[0],
                          evidence=f"{len(hidden)} posts on {ctx.day}", key=f"hidden-faqpage-{site.domain}")
     if apply and info:
-        store.add_action(site.domain, f"{len(info)} link(s) the engine fixed came back in their posts (e.g. a Link Whisper keyword "
-                         f"link): {info[0]['detail'][:300]} ({info[0]['url']})", "fix", ctx.owner, link=info[0]["url"],
+        store.add_action(site.domain, f"{len(info)} link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword "
+                         f"link) or back in their posts after a fix: {info[0]['detail'][:300]} ({info[0]['url']})", "fix",
+                         ctx.owner, link=info[0]["url"],
                          evidence=f"{len(info)} on {ctx.day}; data/fixes/{site.domain}.json result info", when=ctx.day,
                          key=f"links-came-back-{site.domain}")
     stored = pruned = None
