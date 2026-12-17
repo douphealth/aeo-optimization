@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "surfaces": 2,
  "conflicts": [],
  "variants": {},
@@ -13,10 +13,10 @@
    "url": "https://micegoneguide.com/",
    "checked": true,
    "name": "Mice Gone Guide",
-   "description": "Evidence-led guides to confirm mouse signs, trap active routes safely, clean droppings wet, and seal entry gaps. Practical steps, no clearance promises.",
+   "description": "Independent homeowner resource for mouse removal, safe cleanup and prevention. Not a pest-control service.",
    "founder": "",
    "founding_year": "",
-   "logo": ""
+   "logo": "https://micegoneguide.com/wp-content/uploads/2026/06/micegoneguide-logo.webp"
   },
   {
    "surface": "about-us",

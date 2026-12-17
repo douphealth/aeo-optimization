@@ -1,5 +1,5 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-03",
-    "modified": 1,
-    "share": 0.01,
-    "engine": 0
-   },
    {
     "date": "2026-12-04",
     "modified": 2,
@@ -138,7 +132,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "year": 2026,
   "audited": 122,
   "wordpress_day": "2026-12-16",

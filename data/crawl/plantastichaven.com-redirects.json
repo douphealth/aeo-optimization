@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "links": [
   {
    "source": "https://plantastichaven.com/air-purifying-houseplants/",
@@ -446,14 +446,6 @@
    "href": "https://plantastichaven.com/author/alexios-legacy-author-11/",
    "status": 301,
    "location": "https://plantastichaven.com/author/alexios-papaioannou/",
-   "final_status": 200,
-   "final_canonical_self": true
-  },
-  {
-   "source": "https://plantastichaven.com/painted-lady-philodendron-care/",
-   "href": "https://plantastichaven.com/pink",
-   "status": 301,
-   "location": "https://plantastichaven.com/pink/",
    "final_status": 200,
    "final_canonical_self": true
   },

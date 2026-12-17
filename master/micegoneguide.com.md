@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 209 | Stop bulk date changes: 11 of 29 posts (38%) on micegoneguide.com changed their sitemap date on 2026-12-15 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
+| 209 | Stop bulk date changes: 10 of 29 posts (34%) on micegoneguide.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
@@ -183,7 +183,7 @@ _… 86 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 
-_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
+_Checked 2026-12-17. No entity block in sites.yaml: nothing compared._
 
 Surfaces: https://micegoneguide.com/, https://micegoneguide.com/about-us/
 Organization sameAs: none
@@ -212,6 +212,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -233,7 +234,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-16_
+_Week to 2026-12-17_
 
 ## Docs answerability
 

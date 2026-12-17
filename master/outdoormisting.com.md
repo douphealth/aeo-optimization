@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -81,7 +81,7 @@ Non-overlapping estimate: **+1547 organic clicks a month** across 11 pages after
 
 ## Entity audit
 
-_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
+_Checked 2026-12-17. No entity block in sites.yaml: nothing compared._
 
 Surfaces: https://outdoormisting.com/
 Organization sameAs: none
@@ -108,6 +108,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -129,7 +130,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-16_
+_Week to 2026-12-17_
 
 ## Docs answerability
 

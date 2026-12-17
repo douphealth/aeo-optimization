@@ -152,10 +152,10 @@
   "rules": 1
  },
  "affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize": {
-  "date": "2026-12-11",
+  "date": "2026-12-17",
   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize/",
-  "modified": "2026-09-13T19:06:49",
-  "hash": "452cd61ab9aed65c",
+  "modified": "2026-12-16T07:20:51",
+  "hash": "1c322d424591088b",
   "why": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
   "rules": 1
  },
@@ -396,6 +396,14 @@
   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
   "modified": "2026-12-15T20:19:44",
   "hash": "0d24e7e8f8283efb",
+  "why": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "rules": 1
+ },
+ "affiliatemarketingforsuccess.com/review/autoblogging-ai": {
+  "date": "2026-12-17",
+  "url": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
+  "modified": "2026-09-13T09:06:23",
+  "hash": "f51d16ac5c83c246",
   "why": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
   "rules": 1
  }

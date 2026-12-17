@@ -2529,5 +2529,48 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (481 posts searched, 0 read again); /psychological-horror-writing-ideas/: already links to it or has 3 engine links; Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.31",
   "anchors_sig": "8a3f9888f0"
+ },
+ {
+  "date": "2026-12-17",
+  "url": "",
+  "target": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (481 posts searched, 0 read again); /cultural-and-folk-tales-for-children/: no anchor phrase in its text; Related line: 1 post(s) at relevance 0.30+ (taken this run 1); best relevance 0.38",
+  "anchors_sig": "f7281e4636"
+ },
+ {
+  "date": "2026-12-17",
+  "url": "",
+  "target": "https://efficientgptprompts.com/holiday-romance-adventures/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (481 posts searched, 0 read again); /holiday-themed-story-prompts/: no anchor phrase in its text; Related line: 0 post(s) at relevance 0.30+; best relevance 0.29",
+  "anchors_sig": "230bcee885",
+  "related_verdict": {
+   "best": 0.29,
+   "near": {
+    "efficientgptprompts.com/holiday-themed-story-prompts": "c93d55448d",
+    "efficientgptprompts.com/holiday-themed-horror-prompts": "e882c520ee",
+    "efficientgptprompts.com/second-chance-at-romance": "3c980882fc",
+    "efficientgptprompts.com/ya-fantasy-adventure-ideas": "ef7363a6f6",
+    "efficientgptprompts.com/high-school-sweethearts-reunion": "ad8b8ae5f0",
+    "efficientgptprompts.com/summer-romance-and-seasonal-love": "3832c6c922",
+    "efficientgptprompts.com/love-beyond-time-time-travel-romance": "7e075c6806",
+    "efficientgptprompts.com/historical-romance-in-different-eras": "bff37023f9",
+    "efficientgptprompts.com/small-town-love-stories": "f1c9aa3886",
+    "efficientgptprompts.com/animal-adventure-story-prompts": "f507981b6d"
+   },
+   "posts": "3fb26f8289"
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "url": "",
+  "target": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (481 posts searched, 0 read again); /love-beyond-time-time-travel-romance/: no anchor phrase in its text; Related line: 2 post(s) at relevance 0.30+ (links it already or is full 2); best relevance 0.32",
+  "anchors_sig": "8193940fbe"
  }
 ]

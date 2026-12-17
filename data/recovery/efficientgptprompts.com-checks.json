@@ -86,5 +86,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-23"
+ },
+ "https://efficientgptprompts.com/small-town-secrets-rural-prompts/": {
+  "day": "2026-12-17",
+  "operation_id": "ca4f18ab1989b3edc1695f7a2fe12386",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
+ },
+ "https://efficientgptprompts.com/magical-realism-in-love-stories/": {
+  "day": "2026-12-17",
+  "operation_id": "0be9064737f80c6b832f2cba0825638b",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
  }
 }

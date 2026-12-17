@@ -6620,7 +6620,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -6641,7 +6644,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -6652,7 +6658,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/time-management": {
    "url": "https://gearuptogrow.com/productivity/time-management/",
@@ -6671,7 +6677,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -6763,7 +6772,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/health/mental-health-sleep": {
    "url": "https://gearuptogrow.com/health/mental-health-sleep/",
@@ -6782,7 +6791,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -6848,7 +6860,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/chronic-stress": {
    "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
@@ -6861,64 +6873,16 @@
      "cause": "not_discovered",
      "attribution": "legacy_unverified",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-09"
-     },
-     "checks": {
-      "7": {
-       "due": "2026-12-17",
-       "state": null
-      },
-      "14": {
-       "due": "2026-12-24",
-       "state": null
-      },
-      "28": {
-       "due": "2027-01-07",
-       "state": null
-      }
-     }
-    }
-   ],
-   "first_live": "2026-12-10",
-   "baseline": {
-    "state": "Discovered - currently not indexed",
-    "inspected": "2026-12-09"
-   },
-   "checks": {
-    "7": {
-     "due": "2026-12-17",
-     "state": null
-    },
-    "14": {
-     "due": "2026-12-24",
-     "state": null
-    },
-    "28": {
-     "due": "2027-01-07",
-     "state": null
-    }
-   },
-   "inspect_queued": true
-  },
-  "gearuptogrow.com/learning-development/chunking-method": {
-   "url": "https://gearuptogrow.com/learning-development/chunking-method/",
-   "repairs": [
-    {
-     "kind": "internal_links",
-     "from": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
-     "live_at": "2026-12-10T03:44:23Z",
-     "op_id": "fix:gearuptogrow.com/productivity/mental-clarity-guide>gearuptogrow.com/learning-development/chunking-method@2026-12-10",
-     "cause": "not_discovered",
-     "attribution": "legacy_unverified",
-     "baseline": {
       "state": null,
       "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-17",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -6939,7 +6903,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-17",
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -6951,6 +6918,63 @@
     }
    },
    "inspect_queued": false
+  },
+  "gearuptogrow.com/learning-development/chunking-method": {
+   "url": "https://gearuptogrow.com/learning-development/chunking-method/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+     "live_at": "2026-12-10T03:44:23Z",
+     "op_id": "fix:gearuptogrow.com/productivity/mental-clarity-guide>gearuptogrow.com/learning-development/chunking-method@2026-12-10",
+     "cause": "not_discovered",
+     "attribution": "legacy_unverified",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-10",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-17",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-24",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-07",
+     "state": null
+    }
+   },
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent": {
    "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
@@ -7284,7 +7308,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -7308,14 +7335,17 @@
     },
     "14": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-31",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/stress-creativity": {
    "url": "https://gearuptogrow.com/mental-wellness/stress-creativity/",

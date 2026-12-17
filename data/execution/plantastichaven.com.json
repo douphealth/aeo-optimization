@@ -14,5 +14,31 @@
   "summary": "found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate",
   "prepared": "data/prepared/plantastichaven.com/entity-facts.json",
   "closed": false
+ },
+ "356": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-17",
+  "status": "done",
+  "summary": "og:image proposed for 8 of 9 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/plantastichaven.com/og-image-356.json",
+  "closed": false,
+  "covered": 9,
+  "of": 9,
+  "prepared_items": 8,
+  "batch_seconds": 7.403237,
+  "batch_rows": 1
+ },
+ "357": {
+  "handler": "prepare.seo_title",
+  "day": "2026-12-17",
+  "status": "done",
+  "summary": "4 of 7 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "prepared": "data/prepared/plantastichaven.com/seo-title-357.json",
+  "closed": false,
+  "covered": 7,
+  "of": 7,
+  "prepared_items": 4,
+  "batch_seconds": 1.001238,
+  "batch_rows": 1
  }
 }

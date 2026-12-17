@@ -86,5 +86,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-23"
+ },
+ "https://gearuptofit.com/review/best-yoga-mats-for-beginners/": {
+  "day": "2026-12-17",
+  "operation_id": "c8ead70a0f368fed0ad6c99a8417c113",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
+ },
+ "https://gearuptofit.com/fitness/low-impact-workout/": {
+  "day": "2026-12-17",
+  "operation_id": "6f9068b83ea6f21c5d90d6a64b2bf9ed",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
  }
 }

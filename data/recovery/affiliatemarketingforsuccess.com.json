@@ -8551,7 +8551,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -8575,14 +8578,17 @@
     },
     "14": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-31",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
@@ -8608,7 +8614,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -8632,14 +8641,17 @@
     },
     "14": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-31",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
@@ -8665,7 +8677,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -8788,7 +8803,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -8961,7 +8979,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9195,7 +9216,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9315,7 +9339,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9562,7 +9589,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9634,7 +9664,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact": {
    "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
@@ -9653,7 +9683,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9674,7 +9707,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -9685,7 +9721,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
@@ -9704,7 +9740,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9751,7 +9790,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -9762,7 +9804,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success": {
    "url": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
@@ -9781,7 +9823,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9802,7 +9847,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -9813,7 +9861,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
@@ -9832,7 +9880,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -9898,7 +9949,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-tools": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
@@ -10096,7 +10147,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -10627,6 +10681,35 @@
       },
       "28": {
        "due": "2026-12-28",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/blogging/how-to-brand-storytelling/",
+     "live_at": "2026-12-16T03:49:16Z",
+     "request_id": "7e005cb2646c",
+     "op_id": "455a0e70f9e5436e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:49:16Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -12076,6 +12159,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/ai/ethics-for-bloggers/",
+     "live_at": "2026-12-16T03:49:49Z",
+     "request_id": "f431b525029b",
+     "op_id": "f2477ea5d235d7e0",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:49:49Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-01",
@@ -12169,6 +12281,35 @@
       },
       "28": {
        "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
+     "live_at": "2026-12-16T03:48:52Z",
+     "request_id": "7bd0acc00bb0",
+     "op_id": "d0762e917301a57b",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:48:52Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -12835,6 +12976,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/kit-vs-beehiiv-for-affiliate-newsletters/",
+     "live_at": "2026-12-16T03:48:31Z",
+     "request_id": "0a7e216f2034",
+     "op_id": "34b0568827717824",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:48:31Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-05",
@@ -12859,7 +13029,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/namehero-hosting-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
@@ -13436,14 +13606,14 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-08"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -13480,7 +13650,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/marketmuse-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
@@ -13539,7 +13709,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives": {
    "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
@@ -13571,6 +13741,35 @@
       },
       "28": {
        "due": "2027-01-03",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
+     "live_at": "2026-12-16T03:48:41Z",
+     "request_id": "e57871052245",
+     "op_id": "ff2cc9270cff50c2",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:48:41Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-12"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -13619,8 +13818,8 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -13643,8 +13842,8 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-17",
      "changed": null,
      "direction": "unknown"
     },
@@ -13657,7 +13856,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
@@ -13678,8 +13877,8 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -13702,8 +13901,8 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-17",
      "changed": null,
      "direction": "unknown"
     },
@@ -13716,7 +13915,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
@@ -13796,8 +13995,8 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -13820,8 +14019,8 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-17",
      "changed": null,
      "direction": "unknown"
     },
@@ -13834,7 +14033,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
@@ -13918,6 +14117,35 @@
       },
       "28": {
        "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/",
+     "live_at": "2026-12-16T03:47:56Z",
+     "request_id": "029fe6fb1a59",
+     "op_id": "4e4c9414164d6b6e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:47:56Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -14047,6 +14275,384 @@
     },
     "28": {
      "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/review/quillbot-review": {
+   "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/review/frase-io-vs-quillbot/",
+     "live_at": "2026-12-16T03:48:09Z",
+     "request_id": "78c2ef9e8128",
+     "op_id": "383e56062f0391a0",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:48:09Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/faq": {
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/voice-search-affiliate-content/",
+     "live_at": "2026-12-16T03:48:21Z",
+     "request_id": "3d77bb0b8e69",
+     "op_id": "f3f90e1771a67298",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:48:21Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/seo/generative-engine-optimization": {
+   "url": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist/",
+     "live_at": "2026-12-16T03:49:05Z",
+     "request_id": "5104e8b44334",
+     "op_id": "3d9a39d54604eaf0",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:49:05Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/seo/answer-engine-optimization": {
+   "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
+     "live_at": "2026-12-16T03:49:26Z",
+     "request_id": "0b6af3a5c4f7",
+     "op_id": "35e34357e6be9e63",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:49:26Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-11"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025": {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+     "live_at": "2026-12-16T03:49:37Z",
+     "request_id": "aa4dbed1adcd",
+     "op_id": "65f0ffc433e0df14",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:49:37Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers": {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
+     "live_at": "2026-12-16T03:50:00Z",
+     "request_id": "94fc1a8911a0",
+     "op_id": "ea384e3045bae655",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:50:00Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "affiliatemarketingforsuccess.com/review/neuronwriter-review": {
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer/",
+     "live_at": "2026-12-16T03:50:14Z",
+     "request_id": "4c27724ace18",
+     "op_id": "667a8e510952ddd6",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:50:14Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "Crawled - currently not indexed",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
      "state": null
     }
    },

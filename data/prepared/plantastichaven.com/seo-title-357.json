@@ -1,0 +1,90 @@
+{
+ "updated": "2026-12-17",
+ "row": 357,
+ "proposals": [
+  {
+   "url": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+   "current": "Preventing Drooping Leaves in Philodendrons: Real Causes and Fixes",
+   "title": "Preventing Drooping Leaves in Philodendrons",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+    "decision": "set",
+    "note": "{\"title\": \"Preventing Drooping Leaves in Philodendrons\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/ \"title=Preventing Drooping Leaves in Philodendrons\"",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/monstera-yellow-leaves/",
+   "current": "Why Are My Monstera Leaves Turning Yellow? Common Causes and Fixes",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/monstera-not-splitting/",
+   "current": "Why Your Monstera Is Not Splitting: Real Causes of Missing Fenestrations",
+   "title": "Why Your Monstera Is Not Splitting",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/monstera-not-splitting/",
+    "decision": "set",
+    "note": "{\"title\": \"Why Your Monstera Is Not Splitting\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/monstera-not-splitting/ \"title=Why Your Monstera Is Not Splitting\"",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/white-princess-philodendron-care/",
+   "current": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
+   "title": "White Princess Philodendron Care Guide (2026)",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/white-princess-philodendron-care/",
+    "decision": "set",
+    "note": "{\"title\": \"White Princess Philodendron Care Guide (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/white-princess-philodendron-care/ \"title=White Princess Philodendron Care Guide (2026)\"",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+   "current": "Is Snake Plant Toxic to Cats and Dogs? What Pet Owners Should Know",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
+   "current": "Is Pothos Toxic to Cats and Dogs? Pet-Safety Guide for Plant Owners",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+   "current": "Best Environment for Philodendrons: Light, Temperature, Humidity & Soil",
+   "title": "Best Environment for Philodendrons",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Environment for Philodendrons\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/best-environment-for-philodendron-care/ \"title=Best Environment for Philodendrons\"",
+   "checked": "2026-12-17"
+  }
+ ]
+}

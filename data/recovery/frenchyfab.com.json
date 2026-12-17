@@ -7243,7 +7243,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -7267,14 +7270,17 @@
     },
     "14": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2026-12-31",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-sleeping-habits": {
    "url": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
@@ -7473,7 +7479,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -7838,7 +7847,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -7929,7 +7941,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -7950,7 +7965,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -7961,7 +7979,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-dietary-supplements-guide": {
    "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
@@ -7980,7 +7998,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -8097,7 +8118,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -8146,7 +8170,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -8176,7 +8203,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -8223,7 +8253,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -8234,7 +8267,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-tail-pocket-infections-guide": {
    "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
@@ -8253,7 +8286,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -8300,7 +8336,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -8330,7 +8369,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -8377,7 +8419,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -8388,7 +8433,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/raw-food-diet-for-french-bulldogs": {
    "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
@@ -8798,6 +8843,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-feeding-guide/",
+     "live_at": "2026-12-16T03:46:39Z",
+     "request_id": "505809b3daa2",
+     "op_id": "c60e8ea128b703c6",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:39Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-11-30",
@@ -8954,6 +9028,35 @@
       },
       "28": {
        "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+     "live_at": "2026-12-16T03:46:54Z",
+     "request_id": "2932ea8d654d",
+     "op_id": "b8564e2595731cb5",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:54Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -10286,6 +10389,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
+     "live_at": "2026-12-16T03:46:36Z",
+     "request_id": "36917fae171c",
+     "op_id": "89aff34dab22b09e",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:36Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-01",
@@ -11097,6 +11229,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+     "live_at": "2026-12-16T03:46:32Z",
+     "request_id": "59e97df40f00",
+     "op_id": "2af8be1ff7cdbeb7",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:32Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-15",
@@ -11148,6 +11309,35 @@
       },
       "28": {
        "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-care-plan/",
+     "live_at": "2026-12-16T03:46:43Z",
+     "request_id": "46512b805227",
+     "op_id": "5d44b6872591df52",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:43Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -11367,6 +11557,35 @@
        "state": null
       }
      }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+     "live_at": "2026-12-16T03:46:46Z",
+     "request_id": "a520a79c155f",
+     "op_id": "0eaaae0b127fce8c",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:46Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
     }
    ],
    "first_live": "2026-12-15",
@@ -11418,6 +11637,35 @@
       },
       "28": {
        "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+     "live_at": "2026-12-16T03:46:50Z",
+     "request_id": "e3b5389e842b",
+     "op_id": "8505c77d0f56fcbc",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:50Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": "Crawled - currently not indexed",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }
@@ -11601,6 +11849,60 @@
     },
     "28": {
      "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
+  },
+  "frenchyfab.com/addressing-french-bulldog-stubbornness": {
+   "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+     "live_at": "2026-12-16T03:46:57Z",
+     "request_id": "4776de785989",
+     "op_id": "328afec87a16b1c2",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:46:57Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "URL is unknown to Google",
+      "inspected": "2026-12-13"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-16",
+   "baseline": {
+    "state": "URL is unknown to Google",
+    "inspected": "2026-12-13"
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-23",
+     "state": null
+    },
+    "14": {
+     "due": "2026-12-30",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-13",
      "state": null
     }
    },

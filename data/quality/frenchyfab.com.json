@@ -1,5 +1,5 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -48,6 +48,12 @@
     "date": "2026-12-15",
     "modified": 11,
     "share": 0.08,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-16",
+    "modified": 8,
+    "share": 0.058,
     "engine": 0
    }
   ],
@@ -115,17 +121,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
-   "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 10,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
    "title": "Best Slow Feeder Bowl for French Bulldogs: Shallow Designs",
    "intent": "best",
@@ -143,17 +138,6 @@
    "missing": [
     "first_hand",
     "methodology"
-   ],
-   "affiliate_links": 9,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
-   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
    ],
    "affiliate_links": 9,
    "clicks_28d": 0
@@ -200,10 +184,32 @@
    ],
    "affiliate_links": 8,
    "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "year": 2026,
   "audited": 150,
   "wordpress_day": "2026-12-16",

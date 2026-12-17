@@ -1,5 +1,5 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -49,6 +49,12 @@
     "modified": 13,
     "share": 0.228,
     "engine": 0
+   },
+   {
+    "date": "2026-12-16",
+    "modified": 3,
+    "share": 0.053,
+    "engine": 0
    }
   ],
   "max_share": 0.228,
@@ -59,12 +65,9 @@
    "owner_modified": 13,
    "engine": 0,
    "posts": 57,
-   "visible": 13,
+   "visible": 10,
    "clicks_28d": 1,
    "urls": [
-    "https://gearuptogrow.com/blog/",
-    "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
-    "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
     "https://gearuptogrow.com/productivity/80-20-rule/",
     "https://gearuptogrow.com/productivity/task-priority/",
     "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
@@ -101,7 +104,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "year": 2026,
   "audited": 79,
   "wordpress_day": "2026-12-16",

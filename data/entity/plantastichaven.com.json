@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "surfaces": 4,
  "conflicts": [],
  "variants": {},
@@ -16,31 +16,31 @@
    "surface": "homepage",
    "url": "https://plantastichaven.com/",
    "checked": true,
-   "name": "Plantastic Haven",
-   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "name": "PlantasticHaven",
+   "description": "PlantasticHaven publishes practical houseplant care guides, with in-depth coverage of spider plants and philodendrons, and free plant-care tools.",
    "founder": "",
    "founding_year": "",
-   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+   "logo": "https://plantastichaven.com/wp-content/uploads/2026/12/plantastichaven-logo-512-schema.jpg"
   },
   {
    "surface": "about",
    "url": "https://plantastichaven.com/about/",
    "checked": true,
-   "name": "Plantastic Haven",
-   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "name": "PlantasticHaven",
+   "description": "PlantasticHaven publishes practical houseplant care guides, with in-depth coverage of spider plants and philodendrons, and free plant-care tools.",
    "founder": "",
    "founding_year": "",
-   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+   "logo": "https://plantastichaven.com/wp-content/uploads/2026/12/plantastichaven-logo-512-schema.jpg"
   },
   {
    "surface": "contact",
    "url": "https://plantastichaven.com/contact/",
    "checked": true,
-   "name": "Plantastic Haven",
-   "description": "PlantasticHaven is an expert-driven online platform dedicated to houseplant enthusiasts, offering comprehensive resources, plant care guides, and quality plants along with accessories to support indoor gardening. It is designed for all experience levels, from beginners to seasoned plant parents, aiming to help users create and maintain thriving green spaces in their homes or offices",
+   "name": "PlantasticHaven",
+   "description": "PlantasticHaven publishes practical houseplant care guides, with in-depth coverage of spider plants and philodendrons, and free plant-care tools.",
    "founder": "",
    "founding_year": "",
-   "logo": "https://plantastichaven.com/wp-content/uploads/2025/09/Plantastic-Haven-logo-1000-×-1000px-1.png"
+   "logo": "https://plantastichaven.com/wp-content/uploads/2026/12/plantastichaven-logo-512-schema.jpg"
   },
   {
    "surface": "profile facebook.com",

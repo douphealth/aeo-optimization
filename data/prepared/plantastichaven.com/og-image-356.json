@@ -1,0 +1,69 @@
+{
+ "updated": "2026-12-17",
+ "row": 356,
+ "patches": [
+  {
+   "url": "https://plantastichaven.com/transplanting-spider-plants/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/transplanting-spider-plants-repotting-guide.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/transplanting-spider-plants-repotting-guide.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2025/02/Philodendron-Leaves-turning-Brown.avif",
+   "proposed_og_image": null,
+   "why": "no featured image readable: the owner picks one",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/is-your-spider-plant-dying/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/how-to-save-a-dying-spider-plant-troubleshooting.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/how-to-save-a-dying-spider-plant-troubleshooting.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-perfect-pot-spider-plant-drainage-size.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-perfect-pot-spider-plant-drainage-size.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/kitchen-houseplants/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-kitchen-houseplants-counter-window.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-kitchen-houseplants-counter-window.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-white-flowers/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/white-flowering-houseplants-blooming-indoors.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/white-flowering-houseplants-blooming-indoors.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplants-in-fish-tank-aquarium-roots.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplants-in-fish-tank-aquarium-roots.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/fertilizing-philodendron-plants-optimal-growth.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/fertilizing-philodendron-plants-optimal-growth.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-environment-for-philodendron-care-setup.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-environment-for-philodendron-care-setup.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-17"
+  }
+ ]
+}

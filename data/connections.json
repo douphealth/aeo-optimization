@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "secrets_in_this_run": {
   "GSC_SERVICE_ACCOUNT_JSON": true,
   "BING_API_KEY": true,
@@ -42,14 +42,14 @@
     "gearuptofit.com",
     "affiliatemarketingforsuccess.com"
    ],
-   "text": "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: gearuptofit.com 1 of 468 inspected sitemap URLs indexed (URL is unknown to Google 395, Crawled - currently not indexed 72, Submitted and indexed 1; inspected 2026-12-09 to 2026-12-16), Search Analytics sees 1 page(s); Google crawled 10 of 468 within 30 days (2.1%); affiliatemarketingforsuccess.com 1 of 93 inspected sitemap URLs indexed (URL is unknown to Google 72, Crawled - currently not indexed 20, Submitted and indexed 1; inspected 2026-12-11 to 2026-12-13), Search Analytics sees 1 page(s). gearuptofit.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality assessment, not proven (Search Console rules out only a manual action and security issues); watch, the remedy is the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest pages, so crawl and quality signals go to the best ones). affiliatemarketingforsuccess.com: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep the sitemap to indexable, canonical, 200 URLs"
+   "text": "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: gearuptofit.com 1 of 468 inspected sitemap URLs indexed (URL is unknown to Google 396, Crawled - currently not indexed 71, Submitted and indexed 1; inspected 2026-12-09 to 2026-12-17), Search Analytics sees 1 page(s); Google crawled 10 of 468 within 30 days (2.1%); affiliatemarketingforsuccess.com 1 of 93 inspected sitemap URLs indexed (URL is unknown to Google 72, Crawled - currently not indexed 20, Submitted and indexed 1; inspected 2026-12-11 to 2026-12-13), Search Analytics sees 1 page(s). gearuptofit.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality assessment, not proven (Search Console rules out only a manual action and security issues); watch, the remedy is the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest pages, so crawl and quality signals go to the best ones). affiliatemarketingforsuccess.com: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep the sitemap to indexable, canonical, 200 URLs"
   }
  ],
  "sites": {
   "gearuptofit.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 1,
@@ -64,17 +64,17 @@
      "not_indexed": 467,
      "indexed_unseen": 0,
      "states": {
-      "URL is unknown to Google": 395,
-      "Crawled - currently not indexed": 72,
+      "URL is unknown to Google": 396,
+      "Crawled - currently not indexed": 71,
       "Submitted and indexed": 1
      },
-     "date": "2026-12-16",
+     "date": "2026-12-17",
      "oldest": "2026-12-09"
     }
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "status": "ok",
     "urls": 1196,
@@ -82,17 +82,17 @@
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 171,
     "crawl_issue_urls": 642
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -100,7 +100,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -112,33 +112,33 @@
   "plantastichaven.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
-    "pages": 163,
-    "page_queries": 2640
+    "pages": 164,
+    "page_queries": 2754
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-14",
-    "age_days": 2,
+    "end": "2026-12-17",
+    "age_days": 0,
     "status": "ok",
     "urls": 163,
     "sitemap_urls": 162
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 49,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -146,7 +146,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -158,33 +158,33 @@
   "micegoneguide.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
-    "pages": 33,
-    "page_queries": 619
+    "pages": 32,
+    "page_queries": 594
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-16",
-    "age_days": 0,
+    "age_days": 1,
     "status": "ok",
     "urls": 48,
     "sitemap_urls": 46
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 29,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -192,7 +192,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -204,15 +204,15 @@
   "gearuptogrow.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
-    "pages": 44,
-    "page_queries": 271
+    "pages": 41,
+    "page_queries": 270
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "status": "ok",
     "urls": 109,
@@ -220,17 +220,17 @@
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 22,
     "crawl_issue_urls": 389
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -238,7 +238,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -250,7 +250,7 @@
   "affiliatemarketingforsuccess.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 1,
@@ -275,25 +275,25 @@
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "status": "ok",
-    "urls": 120,
+    "urls": 123,
     "sitemap_urls": 93
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 41,
     "crawl_issue_urls": 837
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -301,7 +301,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -313,7 +313,7 @@
   "frenchyfab.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 22,
@@ -322,24 +322,24 @@
    "url_inspection": {
     "source": "api",
     "end": "2026-12-16",
-    "age_days": 0,
+    "age_days": 1,
     "status": "ok",
     "urls": 161,
     "sitemap_urls": 150
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 97,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -347,7 +347,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -359,7 +359,7 @@
   "mysticaldigits.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 53,
@@ -367,7 +367,7 @@
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "status": "ok",
     "urls": 474,
@@ -375,17 +375,17 @@
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 56,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -393,7 +393,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -405,7 +405,7 @@
   "outdoormisting.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 9,
@@ -414,18 +414,18 @@
    "url_inspection": {
     "source": "api",
     "end": "2026-12-13",
-    "age_days": 3,
+    "age_days": 4,
     "status": "ok",
     "urls": 21,
     "sitemap_urls": 21
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 13,
     "crawl_issue_urls": 0
    }
@@ -433,33 +433,33 @@
   "efficientgptprompts.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "status": "ok",
     "pages": 69,
-    "page_queries": 179
+    "page_queries": 187
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-14",
-    "age_days": 2,
+    "age_days": 3,
     "status": "ok",
     "urls": 492,
     "sitemap_urls": 490
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-10",
-    "crawl_end": "2026-12-15",
+    "crawl_end": "2026-12-16",
     "pages": 94,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -467,7 +467,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-16"
+      "checked": "2026-12-17"
      }
     }
    },
@@ -491,7 +491,7 @@
  "shared_locks": {
   "mode": "observe",
   "configured": false,
-  "writes": 267,
+  "writes": 322,
   "locked_writes": 0,
   "would_block": 0,
   "conflicts": 0,
@@ -502,6 +502,1161 @@
    "0 of 20 writes took a lock token from the store in 14 days"
   ],
   "days": 14
+ },
+ "writer_readiness": {
+  "checked": "2026-12-17",
+  "source": "not_configured",
+  "authority": "github://douphealth/amazon-optimization@ace-locks",
+  "local_mode": "observe",
+  "staged_scopes": 0,
+  "monitor_only_scopes": 144,
+  "production_enforcement": "unverified",
+  "sites": {
+   "affiliatemarketingforsuccess.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "efficientgptprompts.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "frenchyfab.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "gearuptofit.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "gearuptogrow.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "micegoneguide.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "mysticaldigits.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   },
+   "plantastichaven.com": {
+    "aeo": {
+     "claim_feed": "not_checked",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "ace": {
+     "claim_feed": "undated_claims",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    },
+    "index-engine": {
+     "claim_feed": "not_published",
+     "scopes": {
+      "content": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "links": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "status": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "meta": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "indexing": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      },
+      "redirect": {
+       "status": "monitor_only",
+       "reason": "not_configured",
+       "checked_at": null,
+       "next": "Record a fresh, scope-specific staged fence and refusal for this writer/site.",
+       "production_enforcement": "unverified"
+      }
+     }
+    }
+   }
+  }
  },
  "freshness": {
   "cadence_days": {
@@ -514,40 +1669,40 @@
   "stale": [],
   "autopilot": {
    "status": "ok",
-   "end": "2026-12-15",
+   "end": "2026-12-16",
    "age_days": 1,
    "cadence_days": 1,
    "stale": false,
-   "last_morning": "2026-12-15",
-   "last_afternoon": "2026-12-15"
+   "last_morning": "2026-12-16",
+   "last_afternoon": "2026-12-16"
   },
   "affiliatemarketingforsuccess.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -555,31 +1710,31 @@
   },
   "efficientgptprompts.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-14",
-    "age_days": 2,
+    "age_days": 3,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -587,31 +1742,31 @@
   },
   "frenchyfab.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-16",
-    "age_days": 0,
+    "age_days": 1,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -619,31 +1774,31 @@
   },
   "gearuptofit.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -651,31 +1806,31 @@
   },
   "gearuptogrow.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -683,31 +1838,31 @@
   },
   "micegoneguide.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-16",
-    "age_days": 0,
+    "age_days": 1,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -715,31 +1870,31 @@
   },
   "mysticaldigits.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -747,25 +1902,25 @@
   },
   "outdoormisting.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-13",
-    "age_days": 3,
+    "age_days": 4,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -773,31 +1928,31 @@
   },
   "plantastichaven.com": {
    "publish_index": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-14",
-    "age_days": 2,
+    "end": "2026-12-17",
+    "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-13",
+    "end": "2026-12-14",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-15",
+    "end": "2026-12-16",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"

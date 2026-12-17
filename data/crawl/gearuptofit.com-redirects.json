@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16",
+ "checked": "2026-12-17",
  "links": [
   {
    "source": "https://gearuptofit.com/about-us/",
@@ -1251,6 +1251,14 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+   "href": "/review/best-running-socks-for-blister-prevention",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2338,6 +2346,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/fitness/use-treadmill-to-lose-belly-fat/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3206,6 +3222,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-women-in-2024/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-women/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -4210,6 +4234,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -4770,6 +4802,14 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+   "href": "https://gearuptofit.com/review/best-smartwatches-for-runners-in-2026/",
+   "status": 404,
+   "location": null,
+   "final_status": null,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/review/asics-gel-nimbus-27/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -4818,6 +4858,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/asics-novablast-4/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -4862,6 +4910,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/asics-novablast-5/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -5038,6 +5094,14 @@
    "href": "https://gearuptofit.com/free-fitness-plan/",
    "status": 301,
    "location": "https://gearuptofit.com/fitness-plan/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-compression-boots/",
+   "href": "https://gearuptofit.com/review/best-treadmill/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-treadmills-for-home/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -5354,6 +5418,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-2026/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5704,6 +5776,22 @@
    "location": "https://fitness-plan.gearuptofit.com/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+   "href": "https://gearuptofit.com/review/best-smartwatches-for-hiking-in-2024/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/the-best-smartwatches/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+   "href": "https://gearuptofit.com/review/best-sports-watches-for-women-in-2024/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/the-best-smartwatches/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
@@ -5746,6 +5834,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+   "href": "https://gearuptofit.com/review/best-smartwatches-for-hiking-in-2024/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/the-best-smartwatches/",
+   "final_status": 200,
+   "final_canonical_self": null
+  },
+  {
    "source": "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5768,6 +5864,14 @@
    "location": "https://fitness-plan.gearuptofit.com/",
    "final_status": 200,
    "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
+   "href": "https://gearuptofit.com/review/best-sports-watches-for-women-in-2024/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/the-best-smartwatches/",
+   "final_status": 200,
+   "final_canonical_self": null
   },
   {
    "source": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
@@ -5822,6 +5926,14 @@
    "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
    "status": 301,
    "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/best-treadmills-for-home/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-2026/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -5994,6 +6106,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/brooks-glycerin-flex/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/coros-apex-4/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -6014,6 +6134,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/coros-apex-4/",
+   "href": "https://gearuptofit.com/review/best-smartwatches-for-seniors",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -6062,6 +6190,22 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/coros-pace-4/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/coros-pace-4/",
+   "href": "https://gearuptofit.com/review/garmin-venu-sq-2",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/garmin-venu-sq-2/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -6378,6 +6522,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "href": "https://gearuptofit.com/review/best-treadmill/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-treadmills-for-home/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/garmin-forerunner-265/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -6470,6 +6622,14 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/garmin-forerunner-70/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -7042,6 +7202,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/new-balance-1080-v14/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -7102,6 +7270,22 @@
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/new-balance-1080v15/",
+   "href": "https://gearuptofit.com/review/best-comfortable-running-shoes/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/most-comfortable-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/review/new-balance-1080v15/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-different-distances/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-different-distances-in-2024/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -7266,6 +7450,14 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/nike-pegasus-trail-5/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -7376,6 +7568,14 @@
    "location": null,
    "final_status": null,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/review/nike-vomero-18/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://gearuptofit.com/review/nike-vomero-plus/",
@@ -8178,6 +8378,14 @@
    "final_canonical_self": null
   },
   {
+   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+   "href": "https://gearuptofit.com/review/garmin-venu-sq-2",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/garmin-venu-sq-2/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/review/suunto-vertical-titanium/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -8266,6 +8474,14 @@
    "final_canonical_self": true
   },
   {
+   "source": "https://gearuptofit.com/running-injury-prevention/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
    "source": "https://gearuptofit.com/running-nutrition-guide/",
    "href": "https://gearuptofit.com/cross-training-for-runners/",
    "status": 301,
@@ -8296,6 +8512,14 @@
    "location": null,
    "final_status": null,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/running-nutrition-guide/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://gearuptofit.com/running-shoe-decision-guide/",
@@ -8878,6 +9102,14 @@
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
+   "final_status": 200,
+   "final_canonical_self": true
+  },
+  {
+   "source": "https://gearuptofit.com/running/improve-your-running-technique/",
+   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
    "final_status": 200,
    "final_canonical_self": true
   },
@@ -9864,6 +10096,14 @@
    "location": "https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout/",
    "final_status": 200,
    "final_canonical_self": null
+  },
+  {
+   "source": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+   "href": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
+   "final_status": 200,
+   "final_canonical_self": true
   },
   {
    "source": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",

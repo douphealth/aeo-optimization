@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
+- Open actions: 13
 - Google index: 39/79 sitemap URLs indexed (49%) · 13 crawled-not-indexed · 17 discovered · 9 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 2905 impressions · position 30.2 · 6 findings (period-over-period (api))
 - 90-day plan: +1198 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -22,7 +22,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
-| 358 | fix og:image on 1 new/updated page(s), e.g. /productivity/habit-stacking-executive-dysfunction/ | publish-to-index | agent | open | 2026-12-16 |  |
+| 358 | fix og:image on 1 new/updated page(s), e.g. /productivity/habit-stacking-executive-dysfunction/ | publish-to-index | owner | open | 2026-12-16 |  |
 | 15 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-todo-list-apps/ | monetization | grouped | open | 2026-11-28 |  |
 | 16 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /productivity/best-habit-tracker-apps/ | monetization | grouped | open | 2026-11-28 |  |
 | 248 | add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: "best habit tracker app"; "best to  | seo:questions | grouped | open | 2026-12-07 |  |
@@ -42,6 +42,7 @@ _Generated 2026-12-16 from data/ by the AEO engine. Do not edit by hand: change 
 | 299 | Content that needs first-hand facts: 7 pages on gearuptogrow.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write ex | group:content | owner | open | 2026-12-10 |  |
 | 300 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on gearuptogrow.com | group:monetization | owner | open | 2026-12-10 |  |
 | 328 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
+| 359 | 1 link(s) the engine fixed came back in their posts (e.g. a Link Whisper keyword link): the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is  | fix | owner | open | 2026-12-17 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | done | 2026-11-30 | 2026-12-14 |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | done | 2026-12-01 | 2026-12-09 |
@@ -220,7 +221,7 @@ _… 46 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 
-_Checked 2026-12-10. No entity block in sites.yaml: nothing compared._
+_Checked 2026-12-17. No entity block in sites.yaml: nothing compared._
 
 Surfaces: https://gearuptogrow.com/, https://gearuptogrow.com/about/, https://gearuptogrow.com/contact/, https://facebook.com/gearuptogrow, https://pinterest.com/GearUpto_Grow/
 Organization sameAs: https://facebook.com/gearuptogrow, https://pinterest.com/GearUpto_Grow/
@@ -250,6 +251,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-14 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -271,7 +273,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-16_
+_Week to 2026-12-17_
 
 ## Docs answerability
 

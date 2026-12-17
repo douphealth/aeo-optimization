@@ -1,5 +1,5 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-03",
-    "modified": 4,
-    "share": 0.138,
-    "engine": 0
-   },
    {
     "date": "2026-12-11",
     "modified": 3,
@@ -25,28 +19,33 @@
     "modified": 11,
     "share": 0.379,
     "engine": 0
+   },
+   {
+    "date": "2026-12-16",
+    "modified": 10,
+    "share": 0.345,
+    "engine": 0
    }
   ],
   "max_share": 0.379,
   "alert": true,
   "posts": 29,
   "bulk": {
-   "date": "2026-12-15",
-   "owner_modified": 11,
+   "date": "2026-12-16",
+   "owner_modified": 10,
    "engine": 0,
    "posts": 29,
-   "visible": 11,
+   "visible": 10,
    "clicks_28d": 1,
    "urls": [
-    "https://micegoneguide.com/best-bait-for-mouse-traps/",
     "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
     "https://micegoneguide.com/mouse-droppings/",
     "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "https://micegoneguide.com/diseases-from-mice/",
+    "https://micegoneguide.com/signs-of-mice-infestation/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
+    "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
     "https://micegoneguide.com/foods-that-attract-mice/",
-    "https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/",
     "https://micegoneguide.com/how-to-get-rid-of-mice/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/"
    ]
@@ -118,7 +117,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "year": 2026,
   "audited": 46,
   "wordpress_day": "2026-12-16",

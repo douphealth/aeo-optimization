@@ -1,50 +1,17 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "picked": [],
- "skipped": [
-  {
-   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/snake-plant-yellow-leaves/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/diagnose/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/pothos-care-guide/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/air-purifying-houseplants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://plantastichaven.com/yellow-leaves-on-houseplants/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  }
- ],
+ "skipped": [],
  "owner": [],
- "candidates": 8,
- "ymyl_pages": 3,
+ "candidates": 0,
+ "ymyl_pages": 0,
  "counts": {},
  "timing": {
-  "select": 0.1,
-  "reads": 6.0,
-  "plan": 1.4,
+  "select": 0.0,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 8,
-  "seconds": 12.0
+  "posts_read": 0,
+  "seconds": 0.5
  }
 }

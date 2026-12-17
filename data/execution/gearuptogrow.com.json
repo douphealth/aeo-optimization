@@ -22,5 +22,18 @@
   "summary": "3 URL(s) out of the sitemap, 3 fetched this run; causes: 3 noindex. Most demand: /mental-wellness/chronic-stress (Google 0 clicks/1 impr. (16 mo), Bing 0 clicks, GA4 8 sessions (90 d)); /personal-development/self-improvement (Google 0 clicks/2 impr. (16 mo), Bing 0 clicks, GA4 5 sessions (90 d)); /mental-wellness/gratitude-power (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 5 sessions (90 d))",
   "prepared": "data/research/gearuptogrow.com/sitemap-drops.json",
   "closed": false
+ },
+ "358": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-17",
+  "status": "done",
+  "summary": "og:image proposed for 1 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/gearuptogrow.com/og-image-358.json",
+  "closed": false,
+  "covered": 1,
+  "of": 1,
+  "prepared_items": 1,
+  "batch_seconds": 3.717135,
+  "batch_rows": 1
  }
 }

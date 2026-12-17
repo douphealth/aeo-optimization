@@ -1,12 +1,16 @@
 {
- "updated": "2026-12-10",
- "surfaces": 2,
+ "updated": "2026-12-17",
+ "surfaces": 3,
  "conflicts": [],
  "variants": {},
- "unchecked": [],
+ "unchecked": [
+  "https://www.instagram.com/frenchyfab1/"
+ ],
  "canonical": {},
  "canonical_missing": true,
- "same_as": [],
+ "same_as": [
+  "https://www.instagram.com/frenchyfab1/"
+ ],
  "observed": [
   {
    "surface": "homepage",
@@ -27,6 +31,12 @@
    "founder": "",
    "founding_year": "",
    "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp"
+  },
+  {
+   "surface": "profile instagram.com",
+   "url": "https://www.instagram.com/frenchyfab1/",
+   "checked": false,
+   "status": 429
   }
  ],
  "profiles_linking_back": [],

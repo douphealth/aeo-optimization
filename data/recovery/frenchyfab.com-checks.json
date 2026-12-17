@@ -86,5 +86,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-23"
+ },
+ "https://frenchyfab.com/french-bulldog-c-section-guide/": {
+  "day": "2026-12-17",
+  "operation_id": "102b08f6f27b801f221fd09bdd36c192",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
+ },
+ "https://frenchyfab.com/french-bulldog-overheating-playbook/": {
+  "day": "2026-12-17",
+  "operation_id": "db9597b2ed99f9d9c029eb3db0c5cd5a",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
  }
 }

@@ -16094,7 +16094,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -16234,7 +16237,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -16317,7 +16323,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -16458,7 +16467,7 @@
       "14": {
        "due": "2026-12-14",
        "state": "URL is unknown to Google",
-       "inspected": "2026-12-16",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -16485,7 +16494,7 @@
     "14": {
      "due": "2026-12-14",
      "state": "URL is unknown to Google",
-     "inspected": "2026-12-16",
+     "inspected": "2026-12-17",
      "changed": null,
      "direction": "unknown"
     },
@@ -16739,15 +16748,15 @@
      "checks": {
       "7": {
        "due": "2026-12-07",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-09",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-14",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-17",
        "changed": null,
        "direction": "unknown"
       },
@@ -16766,15 +16775,15 @@
    "checks": {
     "7": {
      "due": "2026-12-07",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-09",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-14",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-17",
      "changed": null,
      "direction": "unknown"
     },
@@ -16783,7 +16792,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/nutrition/plant-based-pre-workout-foods": {
    "url": "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/",
@@ -17436,8 +17445,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -17457,8 +17466,8 @@
    ],
    "first_live": "2026-12-12",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -17474,7 +17483,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/coros-pace-4": {
    "url": "https://gearuptofit.com/review/coros-pace-4/",
@@ -17966,8 +17975,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -17987,8 +17996,8 @@
    ],
    "first_live": "2026-12-13",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18004,7 +18013,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/new-balance-fresh-foam-x-more-v6": {
    "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
@@ -18286,8 +18295,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18307,8 +18316,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18324,7 +18333,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/how-to-choose-the-right-running-shoes": {
    "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
@@ -18394,8 +18403,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18415,8 +18424,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18432,7 +18441,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/pistol-squats-exercise": {
    "url": "https://gearuptofit.com/fitness/pistol-squats-exercise/",
@@ -18502,8 +18511,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-09"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18523,8 +18532,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-09"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18540,7 +18549,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/running-stress-management": {
    "url": "https://gearuptofit.com/running/running-stress-management/",

@@ -10978,7 +10978,10 @@
       },
       "14": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2026-12-31",
@@ -11060,7 +11063,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -11171,7 +11177,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -11192,7 +11201,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -11203,7 +11215,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/underwater-horror-story-ideas": {
    "url": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
@@ -11222,7 +11234,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -11243,7 +11258,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -11254,7 +11272,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/dark-fantasy-and-horror-prompts": {
    "url": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
@@ -12539,7 +12557,10 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
@@ -12588,7 +12609,10 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
@@ -12599,7 +12623,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/magical-artifacts-and-their-powers": {
    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
@@ -12844,6 +12868,35 @@
       },
       "28": {
        "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
+     "live_at": "2026-12-16T03:45:26Z",
+     "request_id": "4e731789e974",
+     "op_id": "b42466b2e6e73b15",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:45:26Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": "Discovered - currently not indexed",
+      "inspected": "2026-12-11"
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": null
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
        "state": null
       }
      }

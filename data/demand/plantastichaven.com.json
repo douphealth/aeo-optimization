@@ -1,202 +1,203 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-13",
-  "end": "2026-12-07"
+  "start": "2026-10-20",
+  "end": "2026-12-14"
  },
  "stats": {
-  "queries": 2942,
-  "topics": 700,
-  "candidates": 75,
+  "queries": 3345,
+  "topics": 770,
+  "candidates": 81,
   "skipped": {
-   "top10": 18,
-   "covered": 54
+   "top10": 20,
+   "covered": 53
   },
-  "fetched": 2,
+  "fetched": 3,
   "respelled": 18,
-  "merged": 1,
+  "merged": 4,
   "ai_fanout": 0
  },
  "counts": {
-  "new": 0,
-  "expand": 2,
+  "new": 1,
+  "expand": 3,
   "asked": 0
  },
  "briefs": [
   {
    "key": "demand expand plantastichaven.com/houseplants-for-low-light",
    "type": "expand",
-   "head": "house plants for dark rooms",
-   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 54.8 (98% of its impressions); its headings hold 74% of the topic's key words",
+   "head": "low light house plants",
+   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 64.6 (100% of its impressions); its headings hold 71% of the topic's key words",
    "stems": [
-    "dark",
     "hous",
-    "plant",
-    "room"
+    "light",
+    "low",
+    "plant"
    ],
-   "impressions": 359,
+   "impressions": 738,
    "clicks": 0,
    "days": 56,
-   "best_position": 54.8,
+   "best_position": 56.3,
    "best_page": "https://plantastichaven.com/houseplants-for-low-light/",
    "ranking_page": "https://plantastichaven.com/houseplants-for-low-light/",
-   "ranking_position": 54.8,
+   "ranking_position": 64.6,
    "queries": [
     {
      "query": "low light house plants",
-     "impressions": 107,
+     "impressions": 131,
      "clicks": 0,
-     "position": 57.3
+     "position": 60.6
+    },
+    {
+     "query": "good houseplants for dark rooms",
+     "impressions": 24,
+     "clicks": 0,
+     "position": 53.4
+    },
+    {
+     "query": "houseplants dark rooms",
+     "impressions": 23,
+     "clicks": 0,
+     "position": 60.0
     },
     {
      "query": "house plants for dark rooms",
-     "impressions": 14,
+     "impressions": 22,
      "clicks": 0,
-     "position": 60.4
+     "position": 64.8
     },
     {
-     "query": "best indoor plants for dark rooms",
-     "impressions": 13,
+     "query": "best houseplant for dark room",
+     "impressions": 20,
      "clicks": 0,
-     "position": 47.3
+     "position": 55.4
     },
     {
      "query": "house plant for dark room",
-     "impressions": 13,
+     "impressions": 19,
      "clicks": 0,
-     "position": 60.1
+     "position": 60.5
     },
     {
-     "query": "indoor plants for dark rooms",
-     "impressions": 12,
+     "query": "indoor plants that grow in dark rooms",
+     "impressions": 19,
      "clicks": 0,
-     "position": 60.9
+     "position": 54.5
     },
     {
      "query": "indoor plants that like dark rooms",
-     "impressions": 12,
+     "impressions": 19,
      "clicks": 0,
-     "position": 59.2
+     "position": 60.6
     },
     {
      "query": "dark room plants",
-     "impressions": 11,
+     "impressions": 18,
      "clicks": 0,
-     "position": 55.8
+     "position": 54.2
     },
     {
      "query": "indoor plant for dark room",
-     "impressions": 11,
+     "impressions": 18,
      "clicks": 0,
-     "position": 56.7
+     "position": 58.2
     },
     {
-     "query": "house plants dark room",
-     "impressions": 10,
+     "query": "best houseplants for dark rooms",
+     "impressions": 18,
      "clicks": 0,
-     "position": 49.3
-    },
-    {
-     "query": "indoor plants dark room",
-     "impressions": 10,
-     "clicks": 0,
-     "position": 51.4
+     "position": 61.0
     },
     {
      "query": "house plant dark room",
-     "impressions": 9,
+     "impressions": 17,
      "clicks": 0,
-     "position": 47.0
+     "position": 52.5
     },
     {
-     "query": "house plants low light",
-     "impressions": 9,
+     "query": "indoor plants dark room",
+     "impressions": 16,
      "clicks": 0,
-     "position": 62.2
+     "position": 53.1
     },
     {
-     "query": "indoor plant dark room",
-     "impressions": 7,
+     "query": "best indoor plants for dark rooms",
+     "impressions": 15,
      "clicks": 0,
-     "position": 58.1
-    },
-    {
-     "query": "what is the best indoor plant for a dark room",
-     "impressions": 7,
-     "clicks": 0,
-     "position": 50.0
+     "position": 48.7
     },
     {
      "query": "house plants for low light areas",
-     "impressions": 7,
+     "impressions": 14,
      "clicks": 0,
-     "position": 72.1
+     "position": 66.1
     }
    ],
    "outline": [
     "Low light house plants",
-    "House plants for dark rooms",
-    "Best indoor plants for dark rooms"
+    "Good houseplants for dark rooms",
+    "House plants for dark rooms"
    ],
    "first_hand": [
     "Which of these you have used yourself, for how long, and what you measured or noticed",
     "Your own photos of each product in use (no manufacturer images)",
     "Why you would pick one over the other, from your own use",
-    "Your own experience with this topic in one or two sentences: what you did and what happened",
-    "At least one original photo",
-    "A source you trust for every fact you state; fact-check every sentence before publishing"
+    "Step-by-step photos of you doing it",
+    "What you did differently from the usual advice, and what happened",
+    "Mistakes you made the first time",
+    "Your own experience with this topic in one or two sentences: what you did and what happened"
    ],
-   "est_clicks": 3.2,
+   "est_clicks": 0,
    "target": "https://plantastichaven.com/houseplants-for-low-light/",
    "existing_h2": [
-    "Survival vs. sustained growth: understanding light compensation",
-    "Measure light at the actual plant position",
-    "The 5 proven low-light candidates",
-    "Light intensity × duration: calculating Daily Light Integral",
-    "How to choose and set up supplemental grow lights",
-    "Watering in low light: slow down, do not halve by rule",
-    "Is decorative rotation a workable solution?",
-    "Best Low-Light Houseplants by Category (Quick Picks)",
-    "Frequently asked questions",
-    "Authoritative sources and next steps"
+    "Find the right plant for your room",
+    "What counts as low light indoors?",
+    "Nine suitable low-light foliage plants",
+    "Best options by situation",
+    "How to make a dim-room plant thrive rather than merely survive",
+    "Plants to avoid in a genuinely dim location",
+    "Low-light plant picker",
+    "Watch the technique",
+    "Questions and answers",
+    "Sources and further reading"
    ],
    "h2_read": true,
    "section": "Low light house plants",
    "links_from": [
-    "https://plantastichaven.com/plant-room-in-house/",
-    "https://plantastichaven.com/yellow-house-plants/"
+    "https://plantastichaven.com/snake-plant-light-requirements/",
+    "https://plantastichaven.com/plant-room-in-house/"
    ],
    "links_to": [],
    "title": "",
-   "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
+   "status": "covered",
+   "covered_by": "#341 seo:questions"
   },
   {
    "key": "demand expand plantastichaven.com/mold-on-houseplant-soil",
    "type": "expand",
    "head": "soil mold in house plants",
-   "why": "Google shows https://plantastichaven.com/mold-on-houseplant-soil/ for it at 50.5 (100% of its impressions); its headings hold 62% of the topic's key words",
+   "why": "Google shows https://plantastichaven.com/mold-on-houseplant-soil/ for it at 52.6 (100% of its impressions); its headings hold 62% of the topic's key words",
    "stems": [
     "hous",
     "mold",
     "plant",
     "soil"
    ],
-   "impressions": 71,
+   "impressions": 64,
    "clicks": 0,
    "days": 56,
-   "best_position": 50.5,
+   "best_position": 52.6,
    "best_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
    "ranking_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
-   "ranking_position": 50.5,
+   "ranking_position": 52.6,
    "queries": [
     {
      "query": "soil mold in house plants",
-     "impressions": 19,
+     "impressions": 20,
      "clicks": 0,
-     "position": 43.5
+     "position": 44.0
     },
     {
      "query": "mold on plant soil",
@@ -206,15 +207,15 @@
     },
     {
      "query": "mold on plants soil",
-     "impressions": 8,
+     "impressions": 10,
      "clicks": 0,
-     "position": 54.6
+     "position": 56.8
     },
     {
-     "query": "indoor plant soil mold",
+     "query": "mold in my plant soil",
      "impressions": 4,
      "clicks": 0,
-     "position": 52.8
+     "position": 58.2
     },
     {
      "query": "house plant soil mold",
@@ -223,40 +224,16 @@
      "position": 54.7
     },
     {
-     "query": "mold on indoor plant soil",
-     "impressions": 3,
-     "clicks": 0,
-     "position": 55.0
-    },
-    {
-     "query": "indoor plant mold on soil",
-     "impressions": 2,
-     "clicks": 0,
-     "position": 42.5
-    },
-    {
-     "query": "indoor plant mold soil",
-     "impressions": 2,
-     "clicks": 0,
-     "position": 41.0
-    },
-    {
-     "query": "mold in indoor plant soil",
-     "impressions": 2,
-     "clicks": 0,
-     "position": 49.0
-    },
-    {
      "query": "mold in soil of plant",
      "impressions": 2,
      "clicks": 0,
      "position": 47.0
     },
     {
-     "query": "mold on soil indoor plant",
+     "query": "mold on my plant soil",
      "impressions": 2,
      "clicks": 0,
-     "position": 36.5
+     "position": 60.5
     },
     {
      "query": "mold on top of plant soil",
@@ -271,16 +248,40 @@
      "position": 60.0
     },
     {
-     "query": "mold in my plant soil",
+     "query": "house plants mold on soil",
      "impressions": 1,
      "clicks": 0,
-     "position": 59.0
+     "position": 56.0
+    },
+    {
+     "query": "mold in house plant soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 57.0
     },
     {
      "query": "mold in soil plant",
      "impressions": 1,
      "clicks": 0,
      "position": 59.0
+    },
+    {
+     "query": "mold on my plants soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 37.0
+    },
+    {
+     "query": "plant mold on soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 53.0
+    },
+    {
+     "query": "why does my plant have mold on the soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 68.0
     }
    ],
    "outline": [
@@ -314,13 +315,155 @@
    "h2_read": true,
    "section": "Soil mold in house plants",
    "links_from": [
-    "https://plantastichaven.com/plant-room-in-house/",
-    "https://plantastichaven.com/humidity-and-spider-plants/"
+    "https://plantastichaven.com/houseplants-for-air-conditioning/",
+    "https://plantastichaven.com/house-plants-in-fish-tank/"
    ],
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-07 now)"
+   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  },
+  {
+   "key": "demand expand plantastichaven.com/easy-indoor-plants-for-beginners",
+   "type": "expand",
+   "head": "indoor plant tips for beginners",
+   "why": "Google shows https://plantastichaven.com/easy-indoor-plants-for-beginners/ for it at 67.5 (60% of its impressions); its headings hold 61% of the topic's key words",
+   "stems": [
+    "beginner",
+    "indoor",
+    "plant",
+    "tip"
+   ],
+   "impressions": 57,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 67.5,
+   "best_page": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "ranking_page": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "ranking_position": 67.5,
+   "queries": [
+    {
+     "query": "indoor plant tips for beginners",
+     "impressions": 23,
+     "clicks": 0,
+     "position": 74.2
+    },
+    {
+     "query": "beginner indoor plants",
+     "impressions": 14,
+     "clicks": 0,
+     "position": 74.9
+    },
+    {
+     "query": "easy indoor plants for beginners",
+     "impressions": 9,
+     "clicks": 0,
+     "position": 61.7
+    },
+    {
+     "query": "indoor plants for beginners",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 56.6
+    },
+    {
+     "query": "easy beginner indoor plants",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 71.5
+    },
+    {
+     "query": "easy indoor plant for beginners",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 68.0
+    },
+    {
+     "query": "plants for beginners indoor",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 84.0
+    }
+   ],
+   "outline": [
+    "Indoor plant tips for beginners"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.5,
+   "target": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "existing_h2": [
+    "Choose your first plant in three practical steps",
+    "The 5 beginner houseplants compared",
+    "1. Spider plant: the safest starting point for pet households",
+    "2. Golden pothos: the gold standard for trailing vines",
+    "3. Snake plant: built for infrequent waterers",
+    "4. ZZ plant: glossy, durable, and low-demand",
+    "5. Peace lily: for attentive caregivers who love checking soil",
+    "Essential supplies to start—and what you can safely skip",
+    "Frequently asked questions",
+    "Authoritative sources and your next steps"
+   ],
+   "h2_read": true,
+   "section": "Indoor plant tips for beginners",
+   "links_from": [
+    "https://plantastichaven.com/air-purifying-houseplants/",
+    "https://plantastichaven.com/blue-house-plants/"
+   ],
+   "links_to": [],
+   "title": "",
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  },
+  {
+   "key": "demand new curio-rowleyanus",
+   "type": "new",
+   "head": "curio rowleyanus",
+   "why": "no page holds the topic (nearest https://plantastichaven.com/string-of-pearls-plant-care/, 0% of its key words)",
+   "stems": [
+    "curio",
+    "rowleyanus"
+   ],
+   "impressions": 53,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 12.9,
+   "best_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "ranking_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "ranking_position": 12.9,
+   "queries": [
+    {
+     "query": "curio rowleyanus",
+     "impressions": 52,
+     "clicks": 0,
+     "position": 11.9
+    },
+    {
+     "query": "curio rowleyanus care",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 62.0
+    }
+   ],
+   "outline": [
+    "Curio rowleyanus"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.5,
+   "target": "",
+   "nearest": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "title": "Curio rowleyanus",
+   "links_from": [],
+   "links_to": [],
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
   }
  ],
  "drafts": [],
@@ -328,6 +471,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "demand_draft is off or this run does not write"
+  "skipped": "no drafts during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
  }
 }

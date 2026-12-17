@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-17",
  "surfaces": 3,
  "conflicts": [],
  "variants": {},
@@ -19,21 +19,21 @@
    "logo": "https://efficientgptprompts.com/wp-content/uploads/2026/06/efficientgptprompts-logo.webp"
   },
   {
-   "surface": "contact",
-   "url": "https://efficientgptprompts.com/contact/",
-   "checked": true,
-   "name": "Efficientgptprompts",
-   "description": "Questions about prompt workflows, PromptGrade, the AI Revenue Operator Pack, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
-   "founder": "",
-   "founding_year": "",
-   "logo": ""
-  },
-  {
    "surface": "about",
    "url": "https://efficientgptprompts.com/about/",
    "checked": true,
    "name": "Efficientgptprompts",
    "description": "About Alexios Papaioannou and EfficientGPTPrompts: enterprise AI prompt engineering, revenue operations, and structured business workflows.",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
+  },
+  {
+   "surface": "contact",
+   "url": "https://efficientgptprompts.com/contact/",
+   "checked": true,
+   "name": "Efficientgptprompts",
+   "description": "Questions about prompt workflows, PromptGrade, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
    "founder": "",
    "founding_year": "",
    "logo": ""

@@ -86,5 +86,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-23"
+ },
+ "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/": {
+  "day": "2026-12-17",
+  "operation_id": "701fe0a7bbe6960bcf446455201c1788",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
+ },
+ "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/": {
+  "day": "2026-12-17",
+  "operation_id": "eb1acff31ba03edfb1d35add14dab18a",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
  }
 }

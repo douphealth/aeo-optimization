@@ -1447,5 +1447,14 @@
   "intervention_id": "fc2b46832f6c196ef0b28366a89eb042",
   "actor": "fixer",
   "workflow_run": "49711827757"
+ },
+ {
+  "date": "2026-12-17",
+  "url": "https://gearuptogrow.com/guides/",
+  "fix": "internal_redirect",
+  "result": "info",
+  "post_id": 5973,
+  "href": "https://gearuptogrow.com/mental-wellness/mental-clarity/",
+  "detail": "the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is in the post again after this engine changed it on 2026-12-16; it is a Link Whisper keyword link (keyword \"Mental Clarity\"): change its address where it is set (the plugin's keyword settings), the engine leaves this link alone"
  }
 ]

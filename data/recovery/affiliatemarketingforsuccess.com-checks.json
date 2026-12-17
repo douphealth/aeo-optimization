@@ -86,5 +86,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-23"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/": {
+  "day": "2026-12-17",
+  "operation_id": "ba53dbe88a0f44915e8091068a99f7a0",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/": {
+  "day": "2026-12-17",
+  "operation_id": "2dca70bc9546430ba571fefec589916a",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-24"
  }
 }
