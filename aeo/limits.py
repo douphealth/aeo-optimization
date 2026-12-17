@@ -126,9 +126,21 @@ def free_slots(domain) -> dict:
         for scope in ("*", domain):
             rule = rules.get(scope) or {}
             if rule.get("limit") is not None:
+                if int(rule["limit"]) <= 0:       # the owner's 0: nothing frees until the owner changes it
+                    limits_.append(("owner_limit_0", 0, None))
+                    continue
                 used = sum(1 for at, r in all_rows if at.date() == now.date() and (scope == "*" or r.get("domain") == domain))
                 nxt = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
                 limits_.append(("owner_policy", rule["limit"] - used, nxt if rule["limit"] - used <= 0 else None))
+        shared = _shared_rows(domain, now)
+        if shared == "unknown":
+            return {"free": 0, "code": "shared_budget_unknown", "frees_at": None, "frees_on": None}
+        if shared is not None:            # the cross-worker quota other AEO runners spend too (reserve_shared)
+            sday = [at for at in shared if at > now - timedelta(hours=24)]
+            limits_ += [("site_24h", SITE_REQUESTS_24H - len(sday),
+                         sday[len(sday) - SITE_REQUESTS_24H] + timedelta(hours=24) if len(sday) >= SITE_REQUESTS_24H else None),
+                        ("site_7d", SITE_REQUESTS_7D - len(shared),
+                         shared[len(shared) - SITE_REQUESTS_7D] + timedelta(days=7) if len(shared) >= SITE_REQUESTS_7D else None)]
     except (OSError, ValueError, TypeError, AttributeError, KeyError, journal.JournalError):
         return {"free": 0, "code": "budget_unknown", "frees_at": None, "frees_on": None}
     free = max(0, min(n for _, n, _ in limits_))
@@ -139,6 +151,36 @@ def free_slots(domain) -> dict:
     code = next(c for c, a in full if a == at) if at is not None else full[0][0]
     return {"free": 0, "code": code, "frees_at": at.isoformat(timespec="seconds") if at else None,
             "frees_on": str(at.date()) if at else None}
+
+
+_SHARED_MEMO: dict = {}
+SHARED_MEMO_SECONDS = 60
+
+
+def _shared_rows(domain, now):
+    """Sorted reservation times of the shared site quota in the last 7 days, read from the store the page fence uses,
+    when one is configured (sharedlocks.settings); None when none is configured, or under observe when it cannot be
+    read (the journal's ceilings then hold, as limits.reserve does); "unknown" under enforce when it cannot be read.
+    Memoized for SHARED_MEMO_SECONDS per site (free_slots is asked before every planned write)."""
+    import time
+    from datetime import datetime, timedelta
+    from . import sharedlocks
+    url, token = sharedlocks.settings()
+    if not url:
+        return None
+    hit = _SHARED_MEMO.get((url, domain))
+    if hit and time.monotonic() - hit[0] < SHARED_MEMO_SECONDS:
+        return hit[1]
+    try:
+        doc, _ = sharedlocks.store_from(url, token).read(quota_path(domain))
+        if not isinstance(doc, dict) or doc.get("schema") != QUOTA_SCHEMA:
+            raise ValueError("unreadable shared quota")
+        got = sorted(at for at in (datetime.fromisoformat(i["at"]) for i in doc.get("reservations") or [])
+                     if now - timedelta(days=7) < at <= now)
+    except Exception:  # noqa: BLE001 - transport, schema and parse failures alike
+        got = "unknown" if sharedlocks.mode() == "enforce" else None
+    _SHARED_MEMO[(url, domain)] = (time.monotonic(), got)
+    return got
 
 
 QUOTA_SCHEMA = "aeo-write-quota/1"

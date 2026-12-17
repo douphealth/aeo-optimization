@@ -194,8 +194,14 @@ def writes_line(site: Site) -> str:
     b = limits.free_slots(site.domain)
     if doc is None and b.get("free"):
         return ""
-    slots = (f"{b['free']} write slot(s) free" if b.get("free") else
-             f"0 write slots until {b.get('frees_on') or 'unknown'} ({b.get('code') or 'budget'})")
+    if b.get("free"):
+        slots = f"{b['free']} write slot(s) free"
+    elif b.get("code") in ("budget_unknown", "shared_budget_unknown"):
+        slots = "write budget unknown (journal or shared quota unreadable): nothing sent"      # never "full"
+    elif b.get("code") == "owner_limit_0":
+        slots = "owner's daily write limit is 0: nothing sent until the owner changes it"
+    else:
+        slots = f"0 write slots until {b.get('frees_on') or 'unknown'} ({b.get('code') or 'budget'})"
     return f"• writes: {slots}; {churn.text(doc)}"
 
 
@@ -235,10 +241,10 @@ def run(ctx: Ctx, site: Site) -> dict:
                   f"• crawler regressions: {regs} caught / {fixes} fixed"]
         if scores:
             lines.append(f"• AEO page score: {sum(scores) / len(scores):.0f}/100 average over {len(scores)} articles")
-        if wl := writes_line(site):
-            lines.append(wl)
         stale = doctor.freshness_line(site.domain, day)
         tail = ([stale] if stale else []) + [f"Details → {details}"]
+        if (wl := writes_line(site)) and len(lines) + 1 + len(tail) <= 20:   # v25: only where the 20-line cap has room
+            lines.append(wl)
         weak = sorted(audit_rows.values(), key=lambda r: -(r.get("demand") or 0))
         gaps = Counter(i["code"] for r in weak[:50] for i in r.get("issues", []))
         room = 20 - len(lines) - len(tail)   # the gaps give way so the details link always fits the 20-line cap

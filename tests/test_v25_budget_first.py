@@ -51,10 +51,10 @@ def test_a_site_with_no_free_slot_reads_nothing_for_writes_and_still_rechecks_ea
     clock = Clock()
     posts = [_post(i, f"p{i}", f'<p>Pick <a href="{AMZ}&amp;n={i}">this</a>.</p>') for i in (1, 2, 3)]
     wp = FakeWP(posts, features={"keep_modified"}, clock=clock)
-    listed = []
-    wp.post_index = lambda: listed.append(1) or iter([{**p, "raw": None} for p in posts])
     synced = []
-    monkeypatch.setattr(fixer.wpcorpus, "sync", lambda *a, **k: synced.append(1))
+    from types import SimpleNamespace
+    monkeypatch.setattr(fixer.wpcorpus, "sync", lambda *a, **k: synced.append(1) or SimpleNamespace(
+        posts={p["id"]: p for p in posts}, stats={"mode": "incremental", "read": 0}))
     _setup_run(tmp_path, monkeypatch, wp, clock, 3)
     earlier = {"date": "2026-12-08", "url": "https://example.com/p1/", "fix": "affiliate_rel", "result": "saved",
                "post_id": 1, "links": 1, "detail": "saved"}
@@ -63,11 +63,11 @@ def test_a_site_with_no_free_slot_reads_nothing_for_writes_and_still_rechecks_ea
         journal.record("save", "example.com", "sent", required=True, url=f"https://example.com/x{n}/", req=f"{n:012x}",
                        op_id=f"op{n}", kind="posts", post_id=100 + n)
     out = fixer.run(_ctx(("affiliate_rel", "internal_404")), SITE, apply=True)
-    assert synced == [] and wp.gets == [] and wp.saved == []        # no corpus read, no read to plan, no save
+    assert synced == [1] and wp.gets == [] and wp.saved == []       # the incremental sync only, no read to plan, no save
     assert out["write_budget_full"]["code"] == "site_24h" and out["write_budget_full"]["frees_on"]
-    assert "links_checked" not in out and "corpus" not in out          # the link pass never ran
+    assert "links_checked" not in out and out["corpus"]["mode"] == "incremental"   # the link pass never ran
     assert out["rechecked"]["rechecked"] == 1                          # the earlier save was looked at again
-    assert listed == [1] and out["churn"]["total"] == 3                # the cheap listing feeds the churn measure
+    assert out["churn"]["total"] == 3                                  # the synced listing feeds the churn measure
 
 
 def test_with_one_free_slot_only_one_post_is_planned_and_read(tmp_path, monkeypatch):

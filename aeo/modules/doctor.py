@@ -446,8 +446,9 @@ def run(cfg: Config, sites, today: date, log=print) -> dict:
     report["writes"] = {s.domain: writes_status(s.domain) for s in sites if getattr(s, "wordpress", True)}
     for d, w in sorted(report["writes"].items()):
         b = w.get("budget") or {}
-        log(f"doctor: [{d}] {w['churn_line']}; write slots free now: {b.get('free')}"
-            + (f" (first frees {b['frees_on']})" if not b.get("free") and b.get("frees_on") else ""))
+        from .. import allocation
+        log(f"doctor: [{d}] {w['churn_line']}; "
+            + (f"write slots free now: {b['free']}" if b.get("free") else allocation.budget_text(b)))
     auto = autopilot(today)
     from .. import journal, sharedlocks      # v21 (C30.C): enforce readiness, a report only (never flips the mode)
     url, token = sharedlocks.settings()

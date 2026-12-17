@@ -1443,7 +1443,8 @@ def merge_one(ctx: Ctx, site: Site, wp, red: Redirects, m: dict) -> dict:
     if why := limits.refusal(site.domain, [m["keeper"], m["weak"]], need=(content is not None) + 2):
         return {**rec, "result": "deferred", "detail": f"not started: {why}"}
     from .. import allocation, pagestate      # v25 (C36): slots held for higher-value writes; never into such a keeper
-    if why := (allocation.why_not(site.domain, KIND, day, need=(content is not None) + 2)
+    rec["slots"] = (content is not None) + 2          # what the merge asks for is what it spends (C36.B)
+    if why := (allocation.why_not(site.domain, KIND, day, need=rec["slots"])
                or pagestate.blocked(site.domain, m["keeper"], day)):
         return {**rec, "result": "deferred", "detail": f"not started: {why}"}
     path = path_of(m["weak"])
@@ -1873,7 +1874,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             left -= 1
             used.add(k)
             from .. import allocation
-            allocation.spend(site.domain, KIND, ctx.day, need=2, url=m.get("keeper") or "")      # the keeper's save and the redirect, at least
+            if rec.get("slots"):          # only a merge that got past its asks sent anything
+                allocation.spend(site.domain, KIND, ctx.day, need=rec["slots"], url=m.get("keeper") or "")
     merged = [r for r in results if r.get("result") == "merged"]
     if merged:
         forget_old(site, [r["url"] for r in merged])

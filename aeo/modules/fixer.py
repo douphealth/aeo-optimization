@@ -2896,9 +2896,10 @@ def _fix_slots(ctx: Ctx, site: Site) -> tuple[int, dict]:
     return allocation.step_room(site.domain, "fix", ctx.day, int(free.get("free") or 0)), free
 
 
-def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: float) -> dict:
-    """The run when no save can be sent (C36.A): the listing alone (other writers' re-dating, C36.E), the live
-    re-checks of earlier saves, the day's log; no corpus read, no link checks, no reads to plan."""
+def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: float, history: list[dict]) -> dict:
+    """The run when no save can be sent (C36.A): the incremental corpus sync (the listing is read anyway; it keeps
+    the cache current and measures other writers' re-dating, C36.E), the live re-checks of earlier saves, the day's
+    log; no link checks, no reads to plan."""
     out: dict = {"planned": len(jobs), "applied": 0, "log": []}
     if free.get("free"):
         held = allocation.summary(site.domain, ctx.day) or {}
@@ -2908,11 +2909,12 @@ def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: 
                 f"steps ({out['write_slots_reserved']}): nothing planned")
     else:
         out["write_budget_full"] = {"code": free.get("code"), "frees_on": free.get("frees_on"),
-                                    "frees_at": free.get("frees_at"), "planned": len(jobs)}
-        ctx.log(f"[{site.domain}] fixer: WordPress write budget full ({free.get('code')}); first slot frees "
-                f"{free.get('frees_on') or 'unknown'}: {len(jobs)} planned jobs wait, no corpus read or link checks")
+                                    "frees_at": free.get("frees_at"), "planned": len(jobs), "why": allocation.budget_text(free)}
+        ctx.log(f"[{site.domain}] fixer: {allocation.budget_text(free)}: {len(jobs)} planned jobs wait, no link checks")
     try:
-        out["churn"] = churn.observe(site.domain, wp.post_index(), source="listing", log=ctx.log)
+        cache = wpcorpus.sync(wp, site.domain, post_summary, also=_recent_saves(site, history), log=ctx.log)
+        out["corpus"] = dict(cache.stats)
+        out["churn"] = churn.observe(site.domain, cache.posts.values(), source="corpus", log=ctx.log)
     except NoAccess:
         raise
     except Exception as exc:
@@ -2924,6 +2926,21 @@ def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: 
     allocation.release(site.domain, "fix", ctx.day)
     write_fix_log(ctx.day, site.domain, [])
     return out
+
+
+def baselines(domain: str, day, recs: list[dict]) -> None:
+    """v25 (C36.F): the stored numbers of the page each change of a batched save is measured on (a link's target,
+    else the post), once per page and kind, in one write. Never stops a save that was already sent."""
+    from .. import experiment
+    items = list(dict.fromkeys((r.get("target") or r.get("url") or "", r.get("fix") or "") for r in recs))
+    items = [(u, k) for u, k in items if u]
+    if not items:
+        return
+    try:
+        experiment.snapshot_many(domain, items, day)
+        experiment.forget()
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def _job_worth(site: Site):
@@ -3300,8 +3317,8 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if apply:
         slots, budget = _fix_slots(ctx, site)
         if not slots:         # nothing could be sent: no corpus read, no link checks, no planning reads
-            return _no_slots(ctx, site, wp, jobs, budget, deadline)
-    # v25 (C36.E): non-urgent kinds wait while other writers churn the site (or, some, during a Google update hold)
+            return _no_slots(ctx, site, wp, jobs, budget, deadline, history)
+    # v25 (C36.E): non-urgent kinds wait while other writers churn the site (an update hold defers none of them)
     waits = {k: why for k in allowed if apply and (why := churn.defer(site.domain, ctx.day, k))}
     if apply and not keep:
         # v25 (C36.E): 21 of the 22 saves that moved a modified date (2026-12-01..10) were new internal links on
@@ -3544,7 +3561,8 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 c["rec"].update(result="skipped", detail=f"not saved: {why}")
             continue
         # v25 (C36.B): the slot goes to this kind only if no higher-value write of a later step holds it
-        if why := allocation.take(site.domain, _lead_kind(batch), ctx.day, url=batch.base):
+        # (one slot for the one request; each change's baseline is kept on the page it is measured on, after the save)
+        if why := allocation.take(site.domain, _lead_kind(batch), ctx.day):
             for c in batch.changes:
                 c["rec"].pop("done", None)
                 c["rec"].update(result="deferred", detail=f"not saved: {why}", held="write_slots")
@@ -3565,6 +3583,7 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             continue
         recs = [c["rec"] for c in batch.changes]
         journal(site, recs, tag)
+        baselines(site.domain, ctx.day, [r for r in recs if r.get("post_id") and r["result"] in COUNTED])
         if any(r.get("post_id") for r in recs if r["result"] in COUNTED):
             first_save = first_save or time.monotonic()
             pending += [r for r in recs if r["result"] == "saved"]
@@ -3637,7 +3656,7 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 rec["result"] in ("saved", "unconfirmed", "planned")
                 or fix in ALWAYS_CAPPED and (rec["result"] in COUNTED or bool(rec.get("after")))):
             moved += 1
-        if apply and rec.get("post_id"):          # a save was sent
+        if apply and rec.get("post_id") and rec["result"] in COUNTED + ("error",):   # a save was sent (or may have landed)
             allocation.spend(site.domain, fix, ctx.day, url=rec.get("target") or rec.get("url") or "")
             first_save = first_save or time.monotonic()
             if rec["result"] == "saved":

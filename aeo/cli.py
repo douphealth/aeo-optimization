@@ -458,7 +458,7 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
-        if step in ("prune", "consolidate", "seo-auto", "refresh"):
+        if step in ("fix", "prune", "consolidate", "seo-auto", "refresh"):   # also after a failed step
             try:   # v25 (C36.B): what this step was allotted and did not use is free for the steps after it
                 from . import allocation
                 allocation.release(site.domain, step, ctx.day)
