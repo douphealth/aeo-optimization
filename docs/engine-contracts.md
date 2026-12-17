@@ -2456,8 +2456,8 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   drafts, prune and consolidate.
 - Shown as one line ("other writers re-dated X of Y posts in 7 days (Z%, day)") by the doctor (connections.json `writes.<d>`),
   the standup (daily and Monday, inside the line caps) and the dashboard (`writes.<d>.churn_line`).
-- Dates: 21 of the 22 engine saves that moved a modified date (2026-12-01..10) were new internal links on sites without
-  the helper; without the helper `internal_links` now waits. The 22nd (gearuptogrow.com post 5973, 2026-12-16) changed
+- Dates: of the 23 engine saves on record that moved a modified date, 21 new internal links and 1 unlink (2026-12-01..10)
+  were on sites without the helper; without the helper `internal_links` now waits. The 23rd (gearuptogrow.com post 5973, 2026-12-16) changed
   a Link Whisper keyword link, which the plugin re-added on save; such links (`wpil_keyword_link`) are never changed by
   the link pass and are reported once (`info`).
 
