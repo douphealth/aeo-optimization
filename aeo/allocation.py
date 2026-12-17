@@ -62,8 +62,8 @@ def writable(domain: str, kind: str, url: str, day, reasons=(), claims: bool = F
     from . import churn, experiment, pagestate
     return (churn.defer(domain, day, kind, reasons, claims)
             or experiment.guard(domain, kind, url, day, target=target, reasons=reasons, claims=claims)
-            or pagestate.blocked(domain, url, day)
-            or (pagestate.blocked(domain, target, day) if target else ""))
+            or pagestate.blocked(domain, url, day, live_only=True)       # Google's verdict never refuses here:
+            or (pagestate.blocked(domain, target, day, live_only=True) if target else ""))   # check_before_save decides
 
 
 def path(domain: str):
@@ -102,7 +102,7 @@ def _bid(kind: str, url: str, sd, basis: str, **why) -> dict:
     return {"kind": kind, "url": url, "value": round(float(v), 2), "basis": basis, **why}
 
 
-def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
+def gather(ctx, site, log=print, free_n: int = 2) -> tuple[list[dict], list[str]]:
     """Bids from stored data only, per writer that is switched on for the site. Returns (bids, writers that could not
     bid: named in the file, never a reason to stop)."""
     from .searchdata import load as load_search
@@ -121,7 +121,7 @@ def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
             _, broken, _ = fixer.redirect_findings(site)
             for b in broken:
                 bids.append(_bid("internal_404", b["source"], sd, f"a link to an HTTP {b.get('status')} page"))
-            if not broken:
+            if not broken and free_n >= 2:      # never the only slot: the fixer's other planned work would starve
                 bids.append(dict(RESERVE_404))
     except Exception as exc:
         failed.append(f"fix ({type(exc).__name__})")
@@ -176,7 +176,7 @@ def plan(ctx, site, free: dict | None = None, log=print) -> dict:
         if isinstance(doc, dict) and doc.get("day") == day:
             return doc
     free = free if free is not None else limits.free_slots(site.domain)
-    bids, failed = gather(ctx, site, log) if free.get("free") else ([], [])
+    bids, failed = gather(ctx, site, log, int(free.get("free") or 0)) if free.get("free") else ([], [])
     ranked, quota = grant(bids, int(free.get("free") or 0))
     doc = {"day": day, "free": int(free.get("free") or 0), "code": free.get("code") or "",
            "frees_on": free.get("frees_on"), "quota": quota, "used": {}, "done": [],
