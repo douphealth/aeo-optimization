@@ -244,6 +244,9 @@ def route(r: dict, sx) -> tuple[str, str]:
     domain = sx.site.domain
     if src in INFO_SOURCES:
         return "info", INFO_SOURCES[src]
+    if src == "pages:trust_noindex":     # v25 (C36.D)
+        return "owner", ("noindexed by another writer: whether about, author and policy pages are indexed is the "
+                         "owner's call; this engine never changes another writer's robots setting (read-only check)")
     if content_ask(r) and (why := index_first(domain)):
         return "info", why
     if src == "quality" and text.lower().startswith("stop bulk date changes"):

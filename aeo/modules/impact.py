@@ -31,7 +31,7 @@ from statistics import median
 
 import re
 
-from .. import priority, store
+from .. import experiment, priority, store
 from ..config import Site, norm_url
 from ..searchdata import page_daily, windows_archived
 from . import Ctx, publish, updates
@@ -440,6 +440,7 @@ NOT_PER_PAGE = {
                     "before period to compare; counted, not judged",
 }
 METRICS = ("clicks", "impressions", "bing_clicks", "bing_impressions", "ai_referrals", "ai_citations")
+BING_METRICS = ("bing_clicks", "bing_impressions")
 # the verdict's metric, first with WORK_MIN_PAGES measured pages: Google clicks, then Bing clicks (on sites Google barely
 # indexes, Bing sends most clicks), then Google impressions. Bing clicks get the same rules as Google clicks.
 PRIMARY_ORDER = ("clicks", "bing_clicks")
@@ -936,20 +937,33 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
             row["index"] = index_verdicts(mine, log, touched, hold, ctx.day)
         effects: dict[str, list[float]] = {m: [] for m in sources}
         weeks: dict[str, list[date]] = {m: [] for m in sources}
+        # v25 (C36.F): the kind's holdout pages (never written by it) are the preferred controls
+        held = {m: [c for c in pool if experiment.held_out(site.domain, kind, c)] for m, pool in pools.items()} \
+            if kind in experiment.HOLDOUT_KINDS else {}
         for u in mine:
             w = _windows(u["date"])
             span0, span1 = w["trend"][0], w["post"][-1] + timedelta(days=6)
             if any(span0 <= d <= span1 and k != kind for d, k in touched.get(u["key"], ())):
                 row["mixed"] += 1
                 continue
-            if updates.overlaps(span0, span1):
+            google_ok = not updates.overlaps(span0, span1)
+            if not google_ok:
                 row["confounded"] += 1
-                continue
+                if not any(m in BING_METRICS for m in sources):
+                    continue
             if span1 > ctx.day:
                 row["waiting"] += 1
                 continue
+            if not google_ok:       # v25 (C36.F): a Google update does not move Bing: the unit is read on Bing
+                row["bing_only"] = row.get("bing_only", 0) + 1
             for m, (s, wk, i) in sources.items():
-                e = unit_effect(u, s, wk, touched, i, pools[m])
+                if not google_ok and m not in BING_METRICS:
+                    continue
+                e = unit_effect(u, s, wk, touched, i, held[m]) if len(held.get(m) or ()) >= CONTROLS_PER_PAGE else "control"
+                if isinstance(e, float):
+                    row["holdout_controls"] = row.get("holdout_controls", 0) + 1
+                else:
+                    e = unit_effect(u, s, wk, touched, i, pools[m])
                 if isinstance(e, float):
                     effects[m].append(e)
                     weeks[m].append(_monday(u["date"]))
@@ -958,6 +972,8 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
         for m in METRICS:
             row.setdefault(m, {"n": 0, "clusters": 0, "why": "no data source"})
         primary = pick_primary(row)
+        if hold and (row.get("bing_clicks") or {}).get("n", 0) >= WORK_MIN_PAGES:
+            primary = "bing_clicks"      # v25 (C36.F): while Google is held, Bing's weekly page data leads
         row["primary"] = primary
         p = row[primary]
         if primary in weeks:
@@ -972,6 +988,12 @@ def what_works(ctx: Ctx, site: Site, measured: list[dict], log: dict | None = No
                            f"{row['confounded']} overlap a Google update)")
         elif hold:
             row.update(verdict="held", why=f"not judged during a Google update: {why_hold}")
+            if primary in BING_METRICS:   # read, never a switch-off: the hold keeps the verdict
+                lo, hi = p["ci95"]
+                row["bing_read"] = (f"{label(primary)} est. {p['effect_pct']:+.0%} vs matched unchanged pages (95% CI "
+                                    f"{p['ci95_pct'][0]:+.0%} to {p['ci95_pct'][1]:+.0%}, n={p['n']} pages in "
+                                    f"{p['clusters']} change weeks): "
+                                    + ("helps" if lo > 0 else "hurts" if hi < 0 else "no effect") + " on Bing")
         else:
             lo, hi = p["ci95"]
             row["verdict"] = "helps" if lo > 0 else "hurts" if hi < 0 else "no effect"

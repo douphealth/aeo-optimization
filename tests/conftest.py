@@ -125,3 +125,14 @@ def _no_shared_lock_store(monkeypatch, tmp_path_factory):
     monkeypatch.setattr(journal, "_dir", lambda: jdir)
     yield
     sharedlocks._locker[:] = [None, None]
+
+
+@pytest.fixture(autouse=True)
+def _holdout_off(monkeypatch):
+    """v25 (C36.F): the seeded 20% holdout would make a fixture's link target or Tier A page unwritable at random;
+    tests run without it unless they switch it on (experiment.HOLDOUT_SHARE)."""
+    from aeo import experiment
+    monkeypatch.setattr(experiment, "HOLDOUT_SHARE", 0.0)
+    experiment.forget()
+    yield
+    experiment.forget()

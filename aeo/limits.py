@@ -106,6 +106,41 @@ def refusal(domain, urls, need=1):
     return _decision(domain, urls, need)[1]
 
 
+def free_slots(domain) -> dict:
+    """v25 (C36.A): how many more WordPress requests the site may send now under every ceiling (the rolling 24 h and
+    7 day budgets, the owner's daily limits for the site and for "*"), read before any planning so a site with none
+    reads nothing for writes. Returns {"free": n, "code": the binding ceiling ("" when n > 0), "frees_at": ISO time
+    the first slot frees (UTC; None when n > 0 or unknown), "frees_on": its day}. Reads only the journal and the owner's
+    rules; never widens a ceiling: the save still asks _decision inside its reservation. An unreadable journal or rule
+    file is 0 free ("budget_unknown"), as _decision holds then."""
+    from datetime import timedelta
+    try:
+        rules = read()
+        now, all_rows = _sent_rows()
+        recent = sorted(at for at, row in all_rows if row.get("domain") == domain and at > now - timedelta(days=7))
+        daily = [at for at in recent if at > now - timedelta(hours=24)]
+        limits_ = [("site_24h", SITE_REQUESTS_24H - len(daily),
+                    daily[len(daily) - SITE_REQUESTS_24H] + timedelta(hours=24) if len(daily) >= SITE_REQUESTS_24H else None),
+                   ("site_7d", SITE_REQUESTS_7D - len(recent),
+                    recent[len(recent) - SITE_REQUESTS_7D] + timedelta(days=7) if len(recent) >= SITE_REQUESTS_7D else None)]
+        for scope in ("*", domain):
+            rule = rules.get(scope) or {}
+            if rule.get("limit") is not None:
+                used = sum(1 for at, r in all_rows if at.date() == now.date() and (scope == "*" or r.get("domain") == domain))
+                nxt = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+                limits_.append(("owner_policy", rule["limit"] - used, nxt if rule["limit"] - used <= 0 else None))
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, journal.JournalError):
+        return {"free": 0, "code": "budget_unknown", "frees_at": None, "frees_on": None}
+    free = max(0, min(n for _, n, _ in limits_))
+    if free:
+        return {"free": free, "code": "", "frees_at": None, "frees_on": None}
+    full = [(code, at) for code, n, at in limits_ if n <= 0]
+    at = max((a for _, a in full if a is not None), default=None)
+    code = next(c for c, a in full if a == at) if at is not None else full[0][0]
+    return {"free": 0, "code": code, "frees_at": at.isoformat(timespec="seconds") if at else None,
+            "frees_on": str(at.date()) if at else None}
+
+
 QUOTA_SCHEMA = "aeo-write-quota/1"
 
 
