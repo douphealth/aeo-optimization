@@ -63,7 +63,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
-from .. import coord, store
+from .. import allocation, churn, coord, experiment, pagestate, store
 from ..sharedlocks import restoring, undo as _lock_undo
 from .. import corpus as wpcorpus
 from ..config import Site, exact_key, norm_url
@@ -1604,6 +1604,14 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     tk = norm_url(target)
     rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": "",
            "anchors_sig": anchors_sig(job["anchors"])}
+    if why := pagestate.blocked(site.domain, target, ctx.day):     # v25 (C36.C): never a new link to such a page
+        rec["detail"] = f"target not linked: {why}"
+        return rec
+    # v25 (C36.F): a holdout target is never linked by the engine; nor a target another kind wrote lately
+    if why := (experiment.holdout_reason(site.domain, "internal_links", target)
+               or experiment.other_kind(site.domain, target, "internal_links", ctx.day)):
+        rec["detail"] = f"target not linked: {why}"
+        return rec
     anchors = [a for a in job["anchors"] if a.strip()]
     phrases = [" ".join(a.lower().split()) for a in anchors]
     hinted = [norm_url(u) for u in job["sources"]]
@@ -1647,6 +1655,14 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 if hint:
                     why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
                 continue
+        if pagestate.blocked(site.domain, src, ctx.day):           # v25 (C36.C): never saved into
+            if hint:
+                why.append(f"{urlsplit(src).path}: noindexed or its address redirects")
+            continue
+        if experiment.other_kind(site.domain, src, "internal_links", ctx.day):   # v25 (C36.F): one kind per page
+            if hint:
+                why.append(f"{urlsplit(src).path}: written by another engine kind in the last {experiment.EXCLUSIVE_DAYS} days")
+            continue
         if key in b.closed or b.has(src, "internal_links", (entry or {}).get("post")):
             busy = True
             why.append(f"{urlsplit(src).path}: already takes an engine link this run")
@@ -2083,7 +2099,8 @@ FINAL_KEPT = ("redirects off the site", "the final address has a query string", 
 
 
 def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict[str, str], published: set[str],
-            until: float | None = None, known: dict[str, str] | None = None) -> tuple[dict[str, tuple[str | None, str]], int]:
+            until: float | None = None, known: dict[str, str] | None = None,
+            cap: int | None = None) -> tuple[dict[str, tuple[str | None, str]], int]:
     """check_final for the redirecting addresses of the posts that can take an internal_redirect job, only as far as
     the run can use them. `cands`: (corpus key, link, redirect keys), in corpus key order; `known`: exact key -> a
     remembered FINAL_KEPT answer (not fetched). Posts go by how many links they could fix at most (their redirect keys
@@ -2092,7 +2109,7 @@ def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict
     jobs kept are the ones fetching every address would keep; or at `until`. Returns (exact key -> (final, why),
     redirecting addresses left unchecked). Until engine v12 every redirect was fetched every run: 230 on
     mysticaldigits.com on 2026-12-09, for 10 jobs."""
-    cap = max(1, int(site.max_fixes_per_run or 1))
+    cap = max(1, min(int(site.max_fixes_per_run or 1), cap if cap is not None else 10 ** 6))   # v25: the run's slots
     workers = link_workers(site)
     known = known or {}
     finals: dict[str, tuple[str | None, str]] = {k: (None, why) for k, why in known.items()}
@@ -2197,7 +2214,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                  for key, hrefs in posts.items() if key not in waiting["internal_redirect"]]
         kept = {k: why for _, _, keys in cands for k in keys
                 if cache is not None and (why := cache.final_kept(k)) and why.startswith(FINAL_KEPT)}
-        finals, unchecked = _finals(site, [c for c in cands if c[2]], addresses, published, until, kept)
+        finals, unchecked = _finals(site, [c for c in cands if c[2]], addresses, published, until, kept, cap=cap)
         if cache is not None:
             for k, (f, why) in finals.items():
                 if k in kept:
@@ -2282,7 +2299,7 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         for k, r in fresh.items():
             if r["status"] in DEAD:
                 cache.remember(k, r, trusted=trusted404)
-    cap = site.max_fixes_per_run
+    cap = min(site.max_fixes_per_run, cap) if cap is not None else site.max_fixes_per_run   # v25: no more than can be sent
     for fix in ("internal_redirect", "internal_404"):
         mine = sorted((j for j in jobs if j["fix"] == fix), key=lambda j: -len(j.get("redirects") or j.get("dead") or []))
         if fix == "internal_redirect":
@@ -2828,6 +2845,69 @@ def _write_budget_refusal(site: Site, url: str) -> str:
     return why
 
 
+def _fix_slots(ctx: Ctx, site: Site) -> tuple[int, dict]:
+    """v25 (C36.A/B): the saves this applying run may plan, asked before the corpus read and the link checks: the
+    site's free slots under every ceiling (limits.free_slots) less what the day's allocation holds for later steps'
+    higher-value writes (allocation.plan, made here once a day). Returns (slots, the free_slots answer)."""
+    from .. import limits
+    free = limits.free_slots(site.domain)
+    try:
+        allocation.plan(ctx, site, free, ctx.log)
+    except Exception as exc:          # no allocation: the ceilings alone order the writes, as before v25
+        ctx.log(f"[{site.domain}] write-slot allocation not made ({type(exc).__name__}: {str(exc)[:120]})")
+    return allocation.step_room(site.domain, "fix", ctx.day, int(free.get("free") or 0)), free
+
+
+def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: float) -> dict:
+    """The run when no save can be sent (C36.A): the listing alone (other writers' re-dating, C36.E), the live
+    re-checks of earlier saves, the day's log; no corpus read, no link checks, no reads to plan."""
+    out: dict = {"planned": len(jobs), "applied": 0, "log": []}
+    if free.get("free"):
+        held = allocation.summary(site.domain, ctx.day) or {}
+        out["write_slots_reserved"] = {k: n for k, n in (held.get("quota") or {}).items()
+                                       if allocation.STEP_OF.get(k) != "fix"}
+        ctx.log(f"[{site.domain}] fixer: the {free['free']} free write slot(s) are held for higher-value writes of later "
+                f"steps ({out['write_slots_reserved']}): nothing planned")
+    else:
+        out["write_budget_full"] = {"code": free.get("code"), "frees_on": free.get("frees_on"),
+                                    "frees_at": free.get("frees_at"), "planned": len(jobs)}
+        ctx.log(f"[{site.domain}] fixer: WordPress write budget full ({free.get('code')}); first slot frees "
+                f"{free.get('frees_on') or 'unknown'}: {len(jobs)} planned jobs wait, no corpus read or link checks")
+    try:
+        out["churn"] = churn.observe(site.domain, wp.post_index(), source="listing", log=ctx.log)
+    except NoAccess:
+        raise
+    except Exception as exc:
+        ctx.log(f"[{site.domain}] listing for churn not read ({type(exc).__name__})")
+    stored = recheck_stored(site, ctx.day, workers=link_workers(site), until=max(deadline, time.monotonic() + STORED_FLOOR), wp=wp)
+    if stored["rechecked"]:
+        out["rechecked"] = stored
+        ctx.log(f"[{site.domain}] earlier saves checked again past page caches: {stored['rechecked']}, {stored['live']} now live")
+    allocation.release(site.domain, "fix", ctx.day)
+    write_fix_log(ctx.day, site.domain, [])
+    return out
+
+
+def _job_worth(site: Site):
+    """Sort key of a fixer job across posts: the allocation's ranking (allocation.score) of the job's page."""
+    try:
+        from ..searchdata import load as load_search
+        sd = load_search(site.domain)
+    except Exception:
+        sd = None
+
+    def worth(j: dict) -> tuple:
+        url = j.get("target") or j.get("url") or ""
+        return allocation.score({"kind": j["fix"], "url": url, "value": sd.page_value(url) if sd is not None else 0.0})[:2]
+    return worth
+
+
+def _lead_kind(batch) -> str:
+    """The kind a batch's save is counted as: its most valuable change (a broken path before a redirect hop)."""
+    kinds = [c["fix"] for c in batch.changes]
+    return min(kinds, key=lambda k: allocation.score({"kind": k, "url": "", "value": 0})) if kinds else "internal_links"
+
+
 def recheck_stored(site: Site, day, limit: int = RECHECK_STORED, workers: int = RECHECK_WORKERS,
                    until: float | None = None, now: datetime | None = None, wp=None) -> dict:
     """Saves from earlier days left saved or unverified (the old re-check read a CDN copy), and today's earlier runs'
@@ -3178,8 +3258,27 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         ctx.log(f"[{site.domain}] no AEO helper: markup and link saves move modified dates; {max(0, cap - moved)} of {cap} left today")
     history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     history = history if isinstance(history, list) else []
+    slots = None              # v25 (C36.A): how many saves this run may plan (None: not an applying run, no limit)
+    if apply:
+        slots, budget = _fix_slots(ctx, site)
+        if not slots:         # nothing could be sent: no corpus read, no link checks, no planning reads
+            return _no_slots(ctx, site, wp, jobs, budget, deadline)
+    # v25 (C36.E): non-urgent kinds wait while other writers churn the site (or, some, during a Google update hold)
+    waits = {k: why for k in allowed if apply and (why := churn.defer(site.domain, ctx.day, k))}
+    if apply and not keep:
+        # v25 (C36.E): 21 of the 22 saves that moved a modified date (2026-12-01..10) were new internal links on
+        # sites without the AEO helper, spent from non_substantive_daily_cap. A new link fixes nothing broken: without
+        # the helper it waits instead of moving a date
+        waits.update({k: ("no AEO helper on the site: a new link would move the post's modified date; it waits for "
+                          "the helper (C36.E)") for k in allowed if k == "internal_links" and k not in waits})
+    if waits:
+        ctx.log(f"[{site.domain}] fixer: {', '.join(sorted(waits))} wait: {next(iter(waits.values()))}")
+        allowed = [k for k in allowed if k not in waits]
+    early = [{"date": str(ctx.day), "url": j["url"], "target": j.get("target"), "fix": j["fix"], "result": "deferred",
+              "detail": waits[j["fix"]], "held": "churn"} for j in jobs if j["fix"] in waits]
+    jobs = [j for j in jobs if j["fix"] not in waits]
     tag = f"{ctx.day}-{secrets.token_hex(4)}"     # marks this run's journal entries (journal)
-    log: list[dict] = []
+    log: list[dict] = list(early) if apply else []
     pending: list[dict] = []
     first_save = None
     corpus = rank = cache = None
@@ -3208,6 +3307,8 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             ctx.log(f"[{site.domain}] corpus: {len(cache.posts)} published posts and pages ({cache.stats.get('mode')}, "
                     f"{cache.stats.get('read', 0)} read, {cache.stats.get('seconds')} s); {len(corpus)} can carry links")
             out_extra["corpus"] = dict(cache.stats)
+            out_extra["churn"] = churn.observe(site.domain, cache.posts.values(), source="corpus", log=ctx.log)
+            out_extra["links_to_noindexed"] = pagestate.links_to_noindexed(site.domain, corpus, ctx.day)
             if apply:
                 duplicates_found(ctx, site, dupes)
             if dupes:
@@ -3223,10 +3324,12 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
 
     def holds(url, post_id=None):
         return _sibling_hold(site, url, ctx.day, post_id) or _own_hold(edits, url, post_id)
-    if corpus is not None and {"internal_redirect", "internal_404"} & set(allowed):
+    linkable = [k for k in ("internal_redirect", "internal_404") if k in allowed]
+    if corpus is not None and linkable:
         t0 = time.monotonic()
-        extra, info, stats = link_pass(ctx, site, corpus, cache, allowed, history, hold=holds,
-                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff - SAVE_WINDOW))
+        extra, info, stats = link_pass(ctx, site, corpus, cache, [k for k in allowed if k not in ("internal_redirect", "internal_404")
+                                                                  or k in linkable], history, hold=holds,
+                                       until=min(t0 + LINK_CHECK_BUDGET, save_cutoff - SAVE_WINDOW), cap=slots)
         lap("links", t0)
         out_extra["links_checked"] = stats
         ctx.log(f"[{site.domain}] links in running text: {stats['addresses']} addresses, {stats['resolved']} resolved "
@@ -3238,6 +3341,8 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         ctx.log(f"[{site.domain}] {len(broken)} links in posts point at a 404 (crawler; fixed from the corpus when it can be read): "
                 + "; ".join(f"{b['href']} in {b['source']}" for b in broken[:3]))
     room = None if keep else max(0, cap - moved)
+    if slots is not None:          # v25 (C36.A): no more posts are planned than the run may save
+        room = slots if room is None else min(room, slots)
     b = Batcher(ctx, site, wp, apply, keep, room, edits)
     singles: list[tuple[dict, dict | None]] = []
 
@@ -3247,7 +3352,14 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     cap_note = (f"{cap} saves that move a modified date already made on {site.domain} today (non_substantive_daily_cap)"
                 "; the AEO helper (infra/install_helper.py) lets these fixes keep dates")
     body = [j for j in jobs if j["fix"] in BATCH_ORDER and j["fix"] != "internal_links"]
-    body.sort(key=lambda j: BATCH_ORDER.index(j["fix"]))
+    # v25 (C36.B): across posts the most valuable job plans first (a broken path before a redirect hop); BATCH_ORDER
+    # stays the order of the changes inside one post (save_batch)
+    worth = _job_worth(site)
+    best: dict[str, tuple] = {}
+    for i, j in enumerate(body):        # a post's rank: its most valuable job, then where the planner put it
+        k = norm_url(j["url"])
+        best[k] = min(best.get(k, (9, 0, i)), (*worth(j), i))
+    body.sort(key=lambda j: (best[norm_url(j["url"])], BATCH_ORDER.index(j["fix"])))
     link_jobs = [j for j in jobs if j["fix"] == "internal_links"]
     rel = Relevance(corpus) if corpus is not None and link_jobs else None
     today_related = sum(1 for r in history if isinstance(r, dict) and r.get("date") == str(ctx.day) and r.get("how") == "related"
@@ -3284,6 +3396,11 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             p = job.get("post") or {}
             if held := b.hold(job["url"], p.get("id")):
                 log.append(deferred(job, held))
+                continue
+            if why := (pagestate.blocked(site.domain, job["url"], ctx.day)    # v25 (C36.C): not read, not saved
+                       or (apply and experiment.guard(site.domain, job["fix"], job["url"], ctx.day))):   # C36.F
+                rec["detail"] = why
+                log.append(rec)
                 continue
             post = b.read(job["url"], p.get("kind"), p.get("id"), copy=p)
             if not post:
@@ -3382,6 +3499,18 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 c["rec"].pop("done", None)
                 c["rec"].update(result="deferred", detail=f"not saved: {why}", held="write_budget")
             continue
+        # v25 (C36.C): one capped cache-bypassing look first: a noindexed page or an address that redirects takes no save
+        if why := pagestate.check_before_save(site.domain, batch.base, ctx.day):
+            for c in batch.changes:
+                c["rec"].pop("done", None)
+                c["rec"].update(result="skipped", detail=f"not saved: {why}")
+            continue
+        # v25 (C36.B): the slot goes to this kind only if no higher-value write of a later step holds it
+        if why := allocation.take(site.domain, _lead_kind(batch), ctx.day, url=batch.base):
+            for c in batch.changes:
+                c["rec"].pop("done", None)
+                c["rec"].update(result="deferred", detail=f"not saved: {why}", held="write_slots")
+            continue
         pace()
         journal_intent(site, ctx.day, tag, batch.base, batch.post.get("id"), dict.fromkeys(c["fix"] for c in batch.changes))
         try:
@@ -3424,6 +3553,10 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             elif apply and time.monotonic() >= save_cutoff:
                 rec = deferred(job, budget_note)
                 late += 1
+            elif apply and (why := allocation.why_not(site.domain, fix, ctx.day)):
+                rec = {**deferred(job, f"not saved: {why}"), "held": "write_slots"}
+            elif apply and fix != "duplicate_draft" and (why := pagestate.check_before_save(site.domain, job["url"], ctx.day)):
+                rec = {"date": str(ctx.day), "url": job["url"], "fix": fix, "result": "skipped", "detail": f"not saved: {why}"}
             elif fix == "meta_trim":
                 if apply:
                     pace()
@@ -3467,6 +3600,7 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
                 or fix in ALWAYS_CAPPED and (rec["result"] in COUNTED or bool(rec.get("after")))):
             moved += 1
         if apply and rec.get("post_id"):          # a save was sent
+            allocation.spend(site.domain, fix, ctx.day, url=rec.get("target") or rec.get("url") or "")
             first_save = first_save or time.monotonic()
             if rec["result"] == "saved":
                 pending.append(rec)
@@ -3531,6 +3665,10 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     if late:
         out["budget_deferred"] = late
         ctx.log(f"[{site.domain}] time budget of {FIX_BUDGET:.0f} s: {late} saves left for the next run")
+    if apply:
+        allocation.release(site.domain, "fix", ctx.day)     # what the fixer did not use is free for later steps
+    if slots_held := sum(1 for r in log if isinstance(r, dict) and r.get("held") == "write_slots"):
+        out["write_slots_held"] = slots_held
     if budget_held := sum(1 for r in log if isinstance(r, dict) and r.get("held") == "write_budget"):
         out["write_budget_held"] = budget_held
         ctx.log(f"[{site.domain}] WordPress write budget: {budget_held} planned saves wait for the next run (nothing sent)")

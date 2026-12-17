@@ -235,7 +235,8 @@ def test_one_pass_fixes_every_redirecting_and_dead_link_in_one_save_per_post(tmp
     # each address resolved once (a refused HEAD falls back to a GET), a 404 confirmed by a GET, one live check per post
     assert [c for c in calls if norm_url(c[0]) == norm_url(OLD)] == [(OLD, True, False), (OLD, False, False), (OLD, False, True)]
     assert [c for c in calls if c[0] == GONE] == [(GONE, True, False), (GONE, False, True)]
-    assert sum(1 for c in calls if c[0] == a["link"]) == 1 and sum(1 for c in calls if c[0] == b["link"]) == 1
+    # v25 (C36.C): one look before the save (noindexed? redirecting address?) and one live check after it, per post
+    assert sum(1 for c in calls if c[0] == a["link"]) == 2 and sum(1 for c in calls if c[0] == b["link"]) == 2
     assert out["links_checked"]["dead"] == 2 and out["links_checked"]["fixable_redirects"] == 1
     # the cache follows the saves: the next run finds nothing to change
     wp.saved.clear()

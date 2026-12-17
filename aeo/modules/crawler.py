@@ -1310,6 +1310,11 @@ def run(ctx: Ctx, site: Site) -> dict:
               "robots_blocked": {t: b["urls"] for t, b in (now_state["robots_blocked"] or {}).items()}}
     if robots_keys is not None:   # robots.txt read today: every current robots action, so the sweep closes lifted ones
         result["current_keys"] = {ROBOTS_SOURCE: robots_keys}
+    try:   # v25 (C36.D): trust pages noindexed by anyone: one owner row per site, read-only
+        from .. import pagestate
+        result["trust_pages"] = pagestate.trust_check(ctx, site)
+    except Exception as exc:  # noqa: BLE001 - a failed look never fails the crawl
+        log(f"[{site.domain}] trust-page check skipped: {type(exc).__name__}: {str(exc)[:120]}")
     if coverage["never_checked"] or (coverage["oldest_days"] or 0) > 7:
         log(f"[{site.domain}] sitemap coverage: {coverage['checked']} of {coverage['sitemap_urls']} URLs checked, "
             f"{coverage['never_checked']} never, oldest check {coverage['oldest_check']}")

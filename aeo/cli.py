@@ -458,6 +458,12 @@ def run_step(step: str, ctx: Ctx, sites, args, current: dict | None = None) -> d
             ctx.log(f"[{site.domain}] {step} FAILED: {type(exc).__name__}: {exc}")
             traceback.print_exc(file=sys.stderr)
             res = {"error": f"{type(exc).__name__}: {exc}", "failed": True}
+        if step in ("prune", "consolidate", "seo-auto", "refresh"):
+            try:   # v25 (C36.B): what this step was allotted and did not use is free for the steps after it
+                from . import allocation
+                allocation.release(site.domain, step, ctx.day)
+            except Exception as exc:  # noqa: BLE001 - a quota left held only orders writes, never allows one
+                ctx.log(f"[{site.domain}] write-slot release after {step}: {type(exc).__name__}")
         if stale and isinstance(res, dict):
             res["stale_hold"] = stale
         keys = (res or {}).get("current_keys") if isinstance(res, dict) else None

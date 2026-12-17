@@ -1398,6 +1398,27 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
         if reason:
             plan["skipped"].append({"url": cand["url"], "reason": reason})
             continue
+        # v25 (C36): nothing read for a write that could not be sent (budget, slots, churn), nor on a noindexed page or
+        # one whose address redirects
+        from .. import allocation, pagestate
+        if apply and wp is not None:
+            waits = {k: w for k in todo if (w := allocation.gate(site.domain, k, ctx.day))}
+            if len(waits) == len(todo):
+                plan["skipped"].append({"url": cand["url"], "reason": next(iter(waits.values()))})
+                out["write_wait"] = next(iter(waits.values()))
+                break
+            if waits:
+                cand = {**cand, "reasons": {k: v for k, v in todo.items() if k not in waits}}
+        if reason := pagestate.blocked(site.domain, cand["url"], ctx.day):
+            plan["skipped"].append({"url": cand["url"], "reason": reason})
+            continue
+        if apply and wp is not None:      # v25 (C36.F): the kind's holdout, one kind per page
+            from .. import experiment
+            held = {k: w for k in cand["reasons"] if (w := experiment.guard(site.domain, k, cand["url"], ctx.day))}
+            if len(held) == len(cand["reasons"]):
+                plan["skipped"].append({"url": cand["url"], "reason": next(iter(held.values()))})
+                continue
+            cand = {**cand, "reasons": {k: v for k, v in cand["reasons"].items() if k not in held}}
         live = _look(cand["url"])
         if not _ok(live):
             plan["skipped"].append({"url": cand["url"], "reason": f"the live page did not answer 200 (HTTP {live.status}): not touched"})
@@ -1468,6 +1489,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
         for r in recs:
             used[r["fix"]] += 1
             out[f"{r['fix']}_{r['result']}"] = out.get(f"{r['fix']}_{r['result']}", 0) + 1
+        if any(r.get("result") not in ("error", "skipped", "planned") for r in recs):
+            allocation.spend(site.domain, recs[0]["fix"], ctx.day, url=cand["url"])    # one request: the fields go in one write
         entry["result"] = recs[0]["result"]
         plan["picked"].append(entry)
         ctx.log(f"[{site.domain}] seo_auto {rid}: {recs[0]['result']} {cand['url']}")

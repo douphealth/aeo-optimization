@@ -173,8 +173,12 @@ def test_the_post_listing_is_skipped_when_the_daily_cap_leaves_no_save(tmp_path,
     out = fixer.run(_ctx(cap=1, auto_fix=("internal_links",)), SITE, apply=True)
     assert wp.listed == 0 and out["listing"] == "skipped: daily cap reached"
     assert [r["result"] for r in out["log"]] == ["deferred"] and wp.saved == []
-    out = fixer.run(_ctx(cap=2, auto_fix=("internal_links",)), SITE, apply=True)      # one save left: the listing runs
-    assert wp.listed == 1 and wp.saved == [(1, False)]
+    out = fixer.run(_ctx(cap=2, auto_fix=("internal_links",)), SITE, apply=True)
+    # v25 (C36.E): without the helper a new link would move a date: it waits, nothing is listed or saved
+    assert wp.listed == 0 and wp.saved == [] and "no AEO helper" in out["log"][0]["detail"]
+    wp.features = frozenset({"keep_modified"})
+    out = fixer.run(_ctx(cap=2, auto_fix=("internal_links",)), SITE, apply=True)      # with the helper: the listing runs
+    assert wp.listed == 1 and wp.saved == [(1, True)]
 
 
 # ---------------- 3. duplicate permalinks ----------------

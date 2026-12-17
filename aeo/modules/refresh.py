@@ -1972,6 +1972,9 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
                 save(site.domain, items)
                 continue
             wait = pace(items, ctx.day) if (apply and go and wp is not None) else ""
+            if apply and go and wp is not None and not wait:
+                from .. import allocation, pagestate     # v25 (C36): budget and slots first; never into such a page
+                wait = allocation.gate(site.domain, "content_refresh", ctx.day) or pagestate.blocked(site.domain, rec["url"], ctx.day)
             if apply and go and wp is not None and not wait and (co := coord.active()) is not None:
                 d = co.post_recently_edited(site.domain, rec.get("post_id") or rec["url"], today=ctx.day)
                 if d.go and rec.get("post_id"):
@@ -1984,6 +1987,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False, draft_new: bool = False, tier
             if apply and go and wp is not None and not wait:
                 try:
                     res = publish(ctx, site, rec, wp, allowed)
+                    if wp.last_write_sent() if hasattr(wp, "last_write_sent") else res.get("status") == "published":
+                        allocation.spend(site.domain, "content_refresh", ctx.day, url=rec["url"])
                 except NoAccess as exc:
                     res = {"status": "failed", "detail": f"WordPress refused: {exc}"}
                 except WriteConflict as exc:

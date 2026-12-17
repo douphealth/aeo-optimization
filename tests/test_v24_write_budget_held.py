@@ -19,9 +19,10 @@ def test_planned_saves_past_the_sites_write_budget_wait_without_reread_or_backup
     out = fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)
     assert wp.saved == [] and wp.gets == []          # no fresh re-read for the save; origin/main re-reads and saves
     assert not (tmp_path / "backups").exists()                 # no backup file for a save that was not sent
-    assert out["write_budget_held"] == 3
-    assert all(r["result"] == "deferred" and "Site safety budget" in r["detail"] for r in out["log"])
-    assert store.read_json(store.data("fixes", "example.com.json")) == []     # deferred: they come back next run
+    # v25 (C36.A): the budget is asked before planning: no job is even planned, the run says when a slot frees
+    assert out["write_budget_full"]["code"] == "site_24h" and out["write_budget_full"]["planned"] == 3
+    assert out["log"] == []
+    assert not store.data("fixes", "example.com.json").exists()      # nothing recorded: the jobs come back next run
 
 
 def test_a_spent_budget_is_remembered_only_inside_its_run(tmp_path, monkeypatch):
@@ -32,7 +33,7 @@ def test_a_spent_budget_is_remembered_only_inside_its_run(tmp_path, monkeypatch)
     for n in range(3):
         journal.record("save", "example.com", "sent", required=True, url=f"https://example.com/x{n}/", req=f"{n:012x}",
                        op_id=f"op{n}", kind="posts", post_id=100 + n)
-    assert fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)["write_budget_held"] == 1
+    assert fixer.run(_ctx(("affiliate_rel",)), SITE, apply=True)["write_budget_full"]["code"] == "site_24h"
     assert "example.com" not in fixer._BUDGET_SPENT
     monkeypatch.setattr(limits, "_decision", lambda domain, urls: ("", ""))   # the window has rolled: the budget is free
     assert fixer._write_budget_refusal(SITE, "https://example.com/p1/") == ""
