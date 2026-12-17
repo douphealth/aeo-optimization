@@ -99,10 +99,12 @@ def forget(sources: bool = False) -> None:
             _memo.pop(k, None)
 
 
-def other_kind(domain: str, url: str, kind: str, day) -> str:
+def other_kind(domain: str, url: str, kind: str, day, reasons=(), claims: bool = False) -> str:
     """Why a write of `kind` on `url` would mix two kinds in one measurement ("" when it would not): this engine wrote
-    the page with another kind within EXCLUSIVE_DAYS."""
-    if kind in EXEMPT or not url:
+    the page with another kind within EXCLUSIVE_DAYS. Never for the writes that never wait (a Tier A claim removal,
+    a missing title or description), as in the holdout."""
+    from .churn import fills_missing
+    if kind in EXEMPT or not url or (kind == "content_tier_a" and claims) or fills_missing(kind, reasons):
         return ""
     d = _day(day)
     if d is None:
@@ -123,9 +125,9 @@ def guard(domain: str, kind: str, url: str, day, target: str | None = None, reas
     measured = target or url
     if why := holdout_reason(domain, kind, measured, reasons, claims):
         return why
-    if why := other_kind(domain, url, kind, day):
+    if why := other_kind(domain, url, kind, day, reasons, claims):
         return why
-    if target and (why := other_kind(domain, target, kind, day)):
+    if target and (why := other_kind(domain, target, kind, day, reasons, claims)):
         return "the link's target: " + why
     return ""
 
