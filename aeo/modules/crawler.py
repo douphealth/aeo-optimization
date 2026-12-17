@@ -1025,7 +1025,9 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
             results.pop(k, None)
             if fresh[k]["status"] in REDIRECT_CODES + DEAD_CODES:
                 results[k] = fresh[k]
-    links = [{"source": src, "href": raw, **results[k]} for k in sorted(results) if k in sources for src, raw in sources[k]]
+    # v25 (C36.H): the day each href was last asked, so the fixer's link pass reuses only today's answers
+    links = [{"source": src, "href": raw, **results[k], **({"checked": checked[k]} if checked.get(k) else {})}
+             for k in sorted(results) if k in sources for src, raw in sources[k]]
     links.sort(key=lambda l: (l["source"], l["href"]))
     store.write_json(rpath, {"checked": str(day), "links": links[:2000]})
     for row in known.values():

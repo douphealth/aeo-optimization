@@ -310,9 +310,10 @@ Missing data is null or "missing", never 0. Sessions are never added to clicks o
 ```
 {"checked": "YYYY-MM-DD",
  "links": [{"source": url, "href": exact href as written, "status": 301|302|404|..., "location": url | null,
-            "final_status": int | null, "final_canonical_self": bool | null}]}
+            "final_status": int | null, "final_canonical_self": bool | null, "checked": "YYYY-MM-DD"}]}
 ```
-Capped at 50 unique hrefs checked per site per run.
+Capped at 50 unique hrefs checked per site per run. v25: `checked` per link is the day that href was last asked (absent
+on older files); the fixer's link pass reuses only links asked the same day (C36.H).
 
 ### C11.D Autopilot health (doctor, GEO stream)
 data/connections.json "freshness" gains the source "autopilot": {"status", "end" (last finished slot date),

@@ -2145,8 +2145,26 @@ def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict
     return finals, len(every - set(finals))
 
 
+def crawler_answers(site: Site, day) -> dict[str, dict]:
+    """exact key -> {"status", "location"} of the internal hrefs the crawler asked today (data/crawl/<domain>-
+    redirects.json, per-link `checked`) that answered a redirect (301/308) or 404/410 (C36.H). Other days: none."""
+    data = store.read_json(store.data("crawl", f"{site.domain}-redirects.json"), None)
+    if not isinstance(data, dict):
+        return {}
+    out: dict[str, dict] = {}
+    for link in data.get("links") or []:
+        if not isinstance(link, dict) or str(link.get("checked") or "") != str(day) or not link.get("href"):
+            continue
+        st = link.get("status")
+        if st in REDIRECT_KEPT and link.get("location") or st in DEAD:
+            href = urljoin(str(link.get("source") or ""), html.unescape(str(link["href"])).strip()).split("#")[0]
+            out[exact_key(href)] = {"status": st, "location": urljoin(href, str(link.get("location") or "")) or None}
+    return out
+
+
 def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, history: list[dict],
-              sitemap: set[str] | None = ..., hold=None, until: float | None = None) -> tuple[list[dict], list[dict], dict]:
+              sitemap: set[str] | None = ..., hold=None, until: float | None = None,
+              cap: int | None = None) -> tuple[list[dict], list[dict], dict]:
     """internal_redirect and internal_404 jobs for every post, from one resolution of every distinct internal address
     the corpus links to in running text. Returns (jobs, info records, stats).
 
@@ -2171,6 +2189,11 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
         {exact_key(e["post"]["link"]) for e in corpus.values()}
     addresses = link_addresses(site, corpus, published)
     known = {k: r for k in addresses if cache is not None and (r := cache.known(k))}
+    # v25 (C36.H): what the crawler asked today about the same address (exact_key) stands in for a resolution: a
+    # redirect still has its final page fetched (_finals) and a 404 is asked again before a job changes a link
+    # (_reconfirm_dead); never written into the multi-day cache
+    borrowed = {k: r for k, r in crawler_answers(site, ctx.day).items() if k in addresses and k not in known}
+    known.update(borrowed)
     order = sorted((k for k in addresses if k not in known), key=lambda k: (cache.last_checked(k) if cache is not None else "", k))
     todo = [addresses[k] for k in order[:MAX_RESOLVE]]
     # A direct public 200 can only remove an address from repair triage this run. Redirect/dead
@@ -2224,7 +2247,8 @@ def link_pass(ctx: Ctx, site: Site, corpus: dict[str, dict], cache, allowed, his
                 elif f:
                     cache.forget_final(k)
     mapping = {k: f for k, (f, _) in finals.items() if f and exact_key(f) != k}
-    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known), "crawl_reused": len(reused),
+    stats = {"addresses": len(addresses), "resolved": len(fresh), "known": len(known) - len(borrowed),
+             "crawl_reused": len(reused) + len(borrowed),
              "dead_remembered": sum(1 for r in known.values() if r.get("status") in DEAD),
              "left": max(0, len(addresses) - len(known) - len(todo)) + rstats.get("skipped", 0),
              "redirects": len(redirects), "finals_fetched": len(finals) - len(kept), "finals_remembered": len(kept),
