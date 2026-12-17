@@ -1604,12 +1604,9 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
     tk = norm_url(target)
     rec = {"date": str(ctx.day), "url": "", "target": target, "fix": "internal_links", "result": "skipped", "detail": "",
            "anchors_sig": anchors_sig(job["anchors"])}
-    if why := pagestate.blocked(site.domain, target, ctx.day):     # v25 (C36.C): never a new link to such a page
-        rec["detail"] = f"target not linked: {why}"
-        return rec
-    # v25 (C36.F): a holdout target is never linked by the engine; nor a target another kind wrote lately
-    if why := (experiment.holdout_reason(site.domain, "internal_links", target)
-               or experiment.other_kind(site.domain, target, "internal_links", ctx.day)):
+    # v25 (C36): the one write gate (allocation.writable): churn, the holdout (measured on the target), one kind per
+    # page, a noindexed or moved target
+    if why := allocation.writable(site.domain, "internal_links", target, ctx.day):
         rec["detail"] = f"target not linked: {why}"
         return rec
     anchors = [a for a in job["anchors"] if a.strip()]
@@ -1655,13 +1652,9 @@ def link_job(ctx: Ctx, site: Site, job: dict, corpus: dict | None, rank, b: Batc
                 if hint:
                     why.append(f"{urlsplit(src).path}: no anchor phrase in its text")
                 continue
-        if pagestate.blocked(site.domain, src, ctx.day):           # v25 (C36.C): never saved into
+        if gate := allocation.writable(site.domain, "internal_links", src, ctx.day, target=target):   # v25 (C36)
             if hint:
-                why.append(f"{urlsplit(src).path}: noindexed or its address redirects")
-            continue
-        if experiment.other_kind(site.domain, src, "internal_links", ctx.day):   # v25 (C36.F): one kind per page
-            if hint:
-                why.append(f"{urlsplit(src).path}: written by another engine kind in the last {experiment.EXCLUSIVE_DAYS} days")
+                why.append(f"{urlsplit(src).path}: {gate[:160]}")
             continue
         if key in b.closed or b.has(src, "internal_links", (entry or {}).get("post")):
             busy = True
@@ -3318,7 +3311,7 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         slots, budget = _fix_slots(ctx, site)
         if not slots:         # nothing could be sent: no corpus read, no link checks, no planning reads
             return _no_slots(ctx, site, wp, jobs, budget, deadline, history)
-    # v25 (C36.E): non-urgent kinds wait while other writers churn the site (an update hold defers none of them)
+    # v25 (C36.E): a kind-level shortcut of the same churn.defer the one gate (allocation.writable) asks per page
     waits = {k: why for k in allowed if apply and (why := churn.defer(site.domain, ctx.day, k))}
     if apply and not keep:
         # v25 (C36.E): 21 of the 22 saves that moved a modified date (2026-12-01..10) were new internal links on
@@ -3452,8 +3445,9 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
             if held := b.hold(job["url"], p.get("id")):
                 log.append(deferred(job, held))
                 continue
-            if why := (pagestate.blocked(site.domain, job["url"], ctx.day)    # v25 (C36.C): not read, not saved
-                       or (apply and experiment.guard(site.domain, job["fix"], job["url"], ctx.day))):   # C36.F
+            # v25 (C36): the one write gate; Google's verdict never refuses here (check_before_save decides)
+            if why := (allocation.writable(site.domain, job["fix"], job["url"], ctx.day, target=job.get("target"))
+                       if apply else pagestate.blocked(site.domain, job["url"], ctx.day, live_only=True)):
                 rec["detail"] = why
                 log.append(rec)
                 continue
