@@ -169,3 +169,23 @@ def test_a_failed_fix_step_releases_its_quota():
     from aeo import cli
     src = inspect.getsource(cli)
     assert 'if step in ("fix", "prune", "consolidate", "seo-auto", "refresh"):' in src
+
+
+# ---------------- C36.C: a block reason names where its evidence came from ----------------
+
+def test_a_probes_block_reason_names_its_source(tmp_path, monkeypatch):
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    pagestate.reset_run()
+    monkeypatch.setattr(fixer, "fetch_as", lambda url, ua, **kw: Fetched(
+        url=url, status=200, final_url=url, headers={"X-Robots-Tag": "noindex"}, text="<p>x</p>"))
+    why = pagestate.check_before_save(D, "https://example.com/post/", DAY)
+    assert "live look" in why and "None" not in why
+    pagestate.reset_run()
+    assert "live look" in pagestate.blocked(D, "https://example.com/post/", DAY)   # the stored probe, read back
+
+
+def test_the_fixer_asks_the_one_write_gate():
+    import inspect
+    src = inspect.getsource(fixer)
+    assert "experiment.guard(" not in src and "experiment.other_kind(" not in src and "experiment.holdout_reason(" not in src
+    assert src.count("allocation.writable(") >= 3
