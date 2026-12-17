@@ -2004,9 +2004,13 @@ def run(ctx: Ctx, site: Site, apply: bool, posts: list[dict] | None = None, rese
                 plan["skipped"].append({"url": cand["url"], "reason": reason})
                 out["write_wait"] = reason
                 break
-            from .. import experiment
-            if reason := (pagestate.blocked(site.domain, cand["url"], ctx.day)
-                          or (apply and experiment.guard(site.domain, KIND, cand["url"], ctx.day))):   # C36.F
+            # the gate the allocation's bids share (churn, holdout, one kind per page, page state), then before a
+            # write one capped live look: Google's verdict is never live (C36.C)
+            if reason := (allocation.writable(site.domain, KIND, cand["url"], ctx.day, claims=bool(cand.get("claims")))
+                          if apply else pagestate.blocked(site.domain, cand["url"], ctx.day, live_only=True)):
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                continue
+            if apply and (reason := pagestate.check_before_save(site.domain, cand["url"], ctx.day)):
                 plan["skipped"].append({"url": cand["url"], "reason": reason})
                 continue
             t_read = time.monotonic()

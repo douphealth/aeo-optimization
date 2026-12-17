@@ -10,9 +10,13 @@ before any read for a write. It asks limits.free_slots for the slots free now, g
 (no request): the fixer's planned jobs and the crawler's broken links, Tier A's and seo_auto's candidates, approved
 refreshes waiting to publish. Each bid is valued like an action row (aeo.priority): the page's demand
 (searchdata.page_value: clicks plus a share of impressions, Google and Bing) times the confidence weight of its kind
-(priority.CONF_WEIGHT[KIND_CONFIDENCE]). Two classes go first whatever their value: a fix of a broken user path
-(internal_404: readers follow those links today) and an owner-approved write (the owner decided it). Slots go down
-the ranking, one per page, and become a quota per kind, stored in data/budget/<domain>.json.
+(priority.CONF_WEIGHT[KIND_CONFIDENCE]). A bid the writer would refuse today is never placed: writable() is the one
+gate the bids, routing and the writers share (churn, the holdout and one kind per page, page state); Tier A pages
+remembered with no claim to remove bid nothing. Two classes go first whatever their value: a fix of a broken user path
+(internal_404: readers follow those links today) and an owner-approved write (the owner decided it). When the fixer
+may fix 404s, one slot is reserved for that work (RESERVE_404): the link pass finds most broken links only after the
+allocation, and a reserved slot it does not use is released when the fixer ends. Slots go down the ranking, one per
+page, and become a quota per kind, stored in data/budget/<domain>.json.
 
 take(domain, kind, step) is what a writer asks right before it reads a post for a save: yes when its kind has quota
 left, or when the slots free now exceed what is still held for the other kinds of steps that have not finished. A
@@ -48,6 +52,18 @@ KIND_CONFIDENCE = {
 BROKEN_PATH = ("internal_404",)          # a link a reader can follow today ends on an error page
 OWNER_DECIDED = ("content_refresh",)     # the owner approved the exact text
 KEEP_BIDS = 40                           # bids kept in the file for the dashboard (the ranking, granted first)
+RESERVE_404 = {"kind": "internal_404", "url": "", "value": 0.0, "basis": "reserved for broken links the link pass finds"}
+
+
+def writable(domain: str, kind: str, url: str, day, reasons=(), claims: bool = False, target: str | None = None) -> str:
+    """Why this engine will not write `kind` on `url` today ("" when it may): other writers' churn (churn.defer), the
+    kind's holdout and one kind per page (experiment.guard), a noindexed or redirecting page (pagestate.blocked; for a
+    link its target too). `reasons`: an SEO field's reasons; `claims`: a Tier A claim removal. Stored data only."""
+    from . import churn, experiment, pagestate
+    return (churn.defer(domain, day, kind, reasons, claims)
+            or experiment.guard(domain, kind, url, day, target=target, reasons=reasons, claims=claims)
+            or pagestate.blocked(domain, url, day)
+            or (pagestate.blocked(domain, target, day) if target else ""))
 
 
 def path(domain: str):
@@ -58,6 +74,8 @@ def score(bid: dict) -> tuple:
     """Sort key: broken paths and owner decisions first, then value x confidence, then the kind and the page."""
     from .priority import CONF_WEIGHT
     first = 0 if bid["kind"] in BROKEN_PATH or bid["kind"] in OWNER_DECIDED else 1
+    if bid.get("basis") == RESERVE_404["basis"]:
+        first = 0
     w = CONF_WEIGHT.get(KIND_CONFIDENCE.get(bid["kind"], "low"), CONF_WEIGHT["low"])
     return (first, -round(float(bid.get("value") or 0.0) * w, 3), bid["kind"], bid.get("url") or "")
 
@@ -70,17 +88,18 @@ def grant(bids: list[dict], free: int) -> tuple[list[dict], dict[str, int]]:
     quota: dict[str, int] = {}
     for b in ranked:
         k = norm_url(b.get("url") or "")
-        b["granted"] = bool(free > 0 and k not in pages)
+        b["granted"] = bool(free > 0 and (not k or k not in pages))
         if b["granted"]:
-            pages.add(k)
+            if k:
+                pages.add(k)
             quota[b["kind"]] = quota.get(b["kind"], 0) + 1
             free -= 1
     return ranked, quota
 
 
-def _bid(kind: str, url: str, sd, basis: str) -> dict:
+def _bid(kind: str, url: str, sd, basis: str, **why) -> dict:
     v = sd.page_value(url) if sd is not None and url else 0.0
-    return {"kind": kind, "url": url, "value": round(float(v), 2), "basis": basis}
+    return {"kind": kind, "url": url, "value": round(float(v), 2), "basis": basis, **why}
 
 
 def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
@@ -97,18 +116,24 @@ def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
     try:
         from .modules import fixer
         for j in fixer.plan(ctx, site, allowed):
-            bids.append(_bid(j["fix"], j.get("target") or j["url"], sd, "planned fix"))
+            bids.append(_bid(j["fix"], j["url"], sd, "planned fix", target=j.get("target")))
         if "internal_404" in allowed:
             _, broken, _ = fixer.redirect_findings(site)
             for b in broken:
                 bids.append(_bid("internal_404", b["source"], sd, f"a link to an HTTP {b.get('status')} page"))
+            if not broken:
+                bids.append(dict(RESERVE_404))
     except Exception as exc:
         failed.append(f"fix ({type(exc).__name__})")
     try:
         from .modules import tier_a
         if tier_a.enabled(ctx, site):
+            remembered = tier_a.no_claim_memory(site.domain, ctx.day)
             for c in tier_a.candidates(site, ctx.day):
-                bids.append(_bid(tier_a.KIND, c["url"], sd, "claims to remove" if c.get("claims") else "answer-first summary"))
+                if c.get("claims") and not c.get("summary") and norm_url(c["url"]) in remembered:
+                    continue          # read before with no claim to remove: tier_a reads it again only if it changed
+                bids.append(_bid(tier_a.KIND, c["url"], sd, "claims to remove" if c.get("claims") else "answer-first summary",
+                                 claims=bool(c.get("claims"))))
     except Exception as exc:
         failed.append(f"tier_a ({type(exc).__name__})")
     try:
@@ -118,7 +143,7 @@ def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
             cands, _ = seo_auto.candidates(site, ctx.day, kinds, {k: seo_auto.kind_reasons(ctx.cfg, k) for k in kinds})
             for c in cands:
                 for kind in [k for k in kinds if (c.get("reasons") or {}).get(k)] or kinds[:1]:
-                    bids.append(_bid(kind, c["url"], sd, "engine SEO field"))
+                    bids.append(_bid(kind, c["url"], sd, "engine SEO field", reasons=list((c.get("reasons") or {}).get(kind) or ())))
     except Exception as exc:
         failed.append(f"seo_auto ({type(exc).__name__})")
     try:
@@ -129,7 +154,16 @@ def gather(ctx, site, log=print) -> tuple[list[dict], list[str]]:
     except Exception as exc:
         failed.append(f"refresh ({type(exc).__name__})")
     on = set(allowed) | {"content_refresh"}
-    return [b for b in bids if b["kind"] in on and b["kind"] in STEP_OF], failed
+    out = []
+    for b in bids:
+        if b["kind"] not in on or b["kind"] not in STEP_OF:
+            continue
+        if b["url"] and b["kind"] != "content_refresh" and writable(site.domain, b["kind"], b["url"], ctx.day,
+                                                                    b.get("reasons") or (), bool(b.get("claims")),
+                                                                    b.get("target")):
+            continue          # the writer would refuse it today: it holds no slot
+        out.append(b)
+    return out, failed
 
 
 def plan(ctx, site, free: dict | None = None, log=print) -> dict:
@@ -165,8 +199,10 @@ def held_for_others(doc: dict, kind: str) -> dict[str, int]:
     done = set(doc.get("done") or [])
     used = doc.get("used") or {}
     mine = STEP_OF.get(kind)
+    # a broken-path quota is held from the fixer's other kinds too: a redirect hop never takes the 404 slot
     return {k: q - int(used.get(k, 0)) for k, q in (doc.get("quota") or {}).items()
-            if k != kind and STEP_OF.get(k) != mine and STEP_OF.get(k) not in done and q - int(used.get(k, 0)) > 0}
+            if k != kind and (STEP_OF.get(k) != mine or k in BROKEN_PATH) and STEP_OF.get(k) not in done
+            and q - int(used.get(k, 0)) > 0}
 
 
 def room(domain: str, kind: str, day, free_now: int) -> int:
@@ -255,16 +291,24 @@ def summary(domain: str, day: date | str) -> dict | None:
             "top": [{k: b.get(k) for k in ("kind", "url", "value")} for b in doc.get("bids") or [] if b.get("granted")]}
 
 
+def budget_text(free: dict) -> str:
+    """Why no slot is free, in words: an unreadable budget is unknown, never "full"; an owner limit of 0 frees nothing."""
+    code = free.get("code") or ""
+    if code in ("budget_unknown", "shared_budget_unknown"):
+        return "WordPress write budget unknown (the write journal or the shared quota could not be read): nothing sent (C36.A)"
+    if code == "owner_limit_0":
+        return "the owner's daily write limit for the site is 0: nothing is sent until the owner changes it (C36.A)"
+    return (f"WordPress write budget full ({code or 'no slot'}); the first slot frees "
+            f"{free.get('frees_on') or 'on an unknown day'} (C36.A)")
+
+
 def gate(domain: str, kind: str, day, need: int = 1) -> str:
-    """What a writer asks before it reads a post for a write of `kind` (C36.A/B/E): "" when the write could go, else
-    why it waits: other writers' churn (churn.defer), no free slot under the ceilings (limits.free_slots, with the day
-    the first one frees), or the free slots held for higher-value writes (why_not). Nothing is claimed: call spend()
-    once the write was sent."""
-    from . import churn, limits
-    if why := churn.defer(domain, day, kind):
-        return why
+    """What a writer asks before it reads a post for a write of `kind` (C36.A/B): "" when the write could go, else why
+    it waits: no free slot under the ceilings (limits.free_slots, with the day the first one frees) or the free slots
+    held for higher-value writes (why_not). Whether this page may take this edit is writable(). Nothing is claimed:
+    call spend() once the write was sent."""
+    from . import limits
     free = limits.free_slots(domain)
     if int(free.get("free") or 0) < need:
-        return (f"WordPress write budget full ({free.get('code') or 'no slot'}); the first slot frees "
-                f"{free.get('frees_on') or 'on an unknown day'} (C36.A)")
+        return budget_text(free)
     return why_not(domain, kind, day, need, free_now=int(free["free"]))

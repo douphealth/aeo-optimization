@@ -10,8 +10,10 @@ Three rules make the next writes readable:
 - a baseline before every write (snapshot): the page's latest complete Google week and Bing week, and its stored URL
   Inspection verdict, from stored data only; a missing source stays missing (null), never 0. recovery.track uses
   it when no inspection predates the repair.
-- a holdout (held_out): a seeded, stable HOLDOUT_SHARE of each site's pages per non-hygiene kind is never written
-  by that kind. impact.what_works prefers them as the matched controls of the kind's units.
+- a holdout (held_out): a seeded, stable HOLDOUT_SHARE of each site's pages per kind is never written by that kind's
+  optional edits: internal links, Tier A answer-first summaries, SEO title rewrites and rewrites of an existing
+  description. Never held out: Tier A claim removals, a missing title or description, compliance and broken-path fixes,
+  owner-approved writes. impact.what_works prefers held-out pages as the matched controls of the kind's units.
 """
 from __future__ import annotations
 
@@ -49,7 +51,12 @@ def held_out(domain: str, kind: str, url: str) -> bool:
     return int(h[:8], 16) % 100 < int(HOLDOUT_SHARE * 100)
 
 
-def holdout_reason(domain: str, kind: str, url: str) -> str:
+def holdout_reason(domain: str, kind: str, url: str, reasons=(), claims: bool = False) -> str:
+    """Why the edit is not written: the page is in the kind's holdout and the edit is an optional one (module
+    docstring). `reasons`: the SEO field's reasons; `claims`: a Tier A claim removal."""
+    from .churn import fills_missing
+    if (kind == "content_tier_a" and claims) or fills_missing(kind, reasons):
+        return ""
     if held_out(domain, kind, url):
         return (f"in the {kind} holdout ({HOLDOUT_SHARE:.0%} of pages, seeded): never written by this kind, it is the "
                 "control that makes the kind's effect measurable (C36.F)")
@@ -74,15 +81,22 @@ def _engine_writes(domain: str) -> dict[str, list[tuple[date, str]]]:
         for s in ss:
             if s.who == "this engine":
                 out.setdefault(k, []).append((s.day, str(s.what)))
+    # an engine link is measured on its target (impact.kind_units): the target counts as written by internal_links
+    for f in store.read_json(store.data("fixes", f"{domain}.json"), []) or []:
+        if (isinstance(f, dict) and f.get("fix") == "internal_links" and f.get("target")
+                and f.get("result") in ("live", "saved", "unverified", "unconfirmed") and (d := _day(f.get("date")))):
+            out.setdefault(norm_url(str(f["target"])), []).append((d, "internal_links"))
     with _lock:
         _memo[key] = out
     return out
 
 
-def forget() -> None:
-    """A write landed or a new run starts: read the records again."""
+def forget(sources: bool = False) -> None:
+    """A write landed: read this engine's write records again. The stored search data (snapshot sources) does not
+    change inside a run; `sources` forgets it too (a new run, a test)."""
     with _lock:
-        _memo.clear()
+        for k in [k for k in _memo if sources or not str(k[1]).startswith("sources:")]:
+            _memo.pop(k, None)
 
 
 def other_kind(domain: str, url: str, kind: str, day) -> str:
@@ -103,11 +117,11 @@ def other_kind(domain: str, url: str, kind: str, day) -> str:
             f"measurable (until {w + timedelta(days=EXCLUSIVE_DAYS + 1)}, C36.F)")
 
 
-def guard(domain: str, kind: str, url: str, day, target: str | None = None) -> str:
+def guard(domain: str, kind: str, url: str, day, target: str | None = None, reasons=(), claims: bool = False) -> str:
     """What a writer asks before it plans a write of `kind` on `url` (and, for a link, on its `target`): the holdout,
     then one kind per page. "" when the write may be planned."""
     measured = target or url
-    if why := holdout_reason(domain, kind, measured):
+    if why := holdout_reason(domain, kind, measured, reasons, claims):
         return why
     if why := other_kind(domain, url, kind, day):
         return why
@@ -163,21 +177,32 @@ def _sources(domain: str) -> dict:
 def snapshot(domain: str, url: str, kind: str, day) -> dict:
     """Record the page's stored numbers before a write of `kind` (called once the write is decided, before or as it
     is sent; stored data does not change inside the run). Missing sources stay null."""
+    return snapshot_many(domain, [(url, kind)], day)[0]
+
+
+def snapshot_many(domain: str, items, day) -> list[dict]:
+    """snapshot for several (url, kind) pairs in one read and one write of the baselines file (a batched save)."""
     src = _sources(domain)
-    k = norm_url(url)
-    snap = {"day": str(day), "kind": kind,
-            "google": _latest_week(*src["google"], k) if src.get("google") else None,
-            "bing": _latest_week(*src["bing"], k) if src.get("bing") else None,
-            "inspection": (src.get("inspection") or {}).get(k)}
+    snaps = []
+    for url, kind in items:
+        k = norm_url(url)
+        snaps.append((k, {"day": str(day), "kind": kind,
+                          "google": _latest_week(*src["google"], k) if src.get("google") else None,
+                          "bing": _latest_week(*src["bing"], k) if src.get("bing") else None,
+                          "inspection": (src.get("inspection") or {}).get(k)}))
     with store.LOCK:
         doc = store.read_json(path(domain), {}) or {}
         doc = doc if isinstance(doc, dict) else {}
-        rows = doc.setdefault(k, [])
-        if not any(r.get("day") == snap["day"] and r.get("kind") == kind for r in rows):
-            rows.append(snap)
-            doc[k] = rows[-KEEP_PER_PAGE:]
+        changed = False
+        for k, snap in snaps:
+            rows = doc.setdefault(k, [])
+            if not any(r.get("day") == snap["day"] and r.get("kind") == snap["kind"] for r in rows):
+                rows.append(snap)
+                doc[k] = rows[-KEEP_PER_PAGE:]
+                changed = True
+        if changed:
             store.write_json(path(domain), doc)
-    return snap
+    return [snap for _, snap in snaps]
 
 
 def baseline_before(domain: str, url: str, day) -> dict | None:

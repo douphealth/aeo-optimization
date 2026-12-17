@@ -793,7 +793,8 @@ def _history(domain: str) -> list[dict]:
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
-LEFT_WHY = {"not_in_audit": "not in the crawler's audit as a 200, indexable article",
+LEFT_WHY = {"engine_gate": "held back by the engine's own gate (holdout control, other writers' churn, one kind per page or a noindexed/moved page)",
+            "not_in_audit": "not in the crawler's audit as a 200, indexable article",
             "about_site_or_utility": "a page about the site or a utility page",
             "prune_or_consolidate": "being pruned or merged", "owner_set": "the owner set its SEO fields",
             "no_reason": "nothing missing or cut off only by a brand suffix (shortening it would reword the title: the owner's)",
@@ -1409,20 +1410,25 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
                 break
             if waits:
                 cand = {**cand, "reasons": {k: v for k, v in todo.items() if k not in waits}}
-        if reason := pagestate.blocked(site.domain, cand["url"], ctx.day):
-            plan["skipped"].append({"url": cand["url"], "reason": reason})
+        # the gate the allocation's bids share (churn, holdout, one kind per page, page state; a missing field is never
+        # deferred or held out), per kind with its own reasons
+        held = {k: w for k in cand["reasons"] if (w := (allocation.writable(site.domain, k, cand["url"], ctx.day, cand["reasons"][k])
+                                                         if apply and wp is not None else
+                                                         pagestate.blocked(site.domain, cand["url"], ctx.day, live_only=True)))}
+        if len(held) == len(cand["reasons"]):
+            plan["skipped"].append({"url": cand["url"], "reason": next(iter(held.values()))})
             continue
-        if apply and wp is not None:      # v25 (C36.F): the kind's holdout, one kind per page
-            from .. import experiment
-            held = {k: w for k in cand["reasons"] if (w := experiment.guard(site.domain, k, cand["url"], ctx.day))}
-            if len(held) == len(cand["reasons"]):
-                plan["skipped"].append({"url": cand["url"], "reason": next(iter(held.values()))})
-                continue
-            cand = {**cand, "reasons": {k: v for k, v in cand["reasons"].items() if k not in held}}
+        cand = {**cand, "reasons": {k: v for k, v in cand["reasons"].items() if k not in held}}
         live = _look(cand["url"])
         if not _ok(live):
             plan["skipped"].append({"url": cand["url"], "reason": f"the live page did not answer 200 (HTTP {live.status}): not touched"})
             continue
+        if apply and wp is not None:      # the look just made is today's live evidence (C36.C): noindexed or moved, no write
+            st = pagestate.classify(cand["url"], live, ctx.day)
+            pagestate.record(site.domain, cand["url"], st)
+            if reason := pagestate.reason(st):
+                plan["skipped"].append({"url": cand["url"], "reason": reason})
+                continue
         try:
             post = wp.find(cand["url"]) if wp is not None else public_post(site, cand["url"], live.text)
         except NoAccess as exc:

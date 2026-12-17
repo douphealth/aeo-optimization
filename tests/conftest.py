@@ -133,6 +133,6 @@ def _holdout_off(monkeypatch):
     tests run without it unless they switch it on (experiment.HOLDOUT_SHARE)."""
     from aeo import experiment
     monkeypatch.setattr(experiment, "HOLDOUT_SHARE", 0.0)
-    experiment.forget()
+    experiment.forget(sources=True)
     yield
-    experiment.forget()
+    experiment.forget(sources=True)

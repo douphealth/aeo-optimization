@@ -74,10 +74,10 @@ def test_check_before_save_looks_once_and_is_capped(tmp_path, monkeypatch):
 
 
 def test_trust_pages_are_recognised_by_their_path():
-    for p in ("/about-us/", "/author/alex/", "/corrections-policy/", "/review-methodology/", "/safety/",
+    for p in ("/about-us/", "/author/alex/", "/corrections-policy/", "/review-methodology/", "/safety-disclaimer/",
               "/editorial-guidelines/", "/privacy-policy/", "/terms/", "/affiliate-disclosure/", "/contact/"):
         assert pagestate.is_trust("https://example.com" + p), p
-    for p in ("/best-running-shoes/", "/angel-number-111/", "/"):
+    for p in ("/best-running-shoes/", "/angel-number-111/", "/", "/food-safety-tips/", "/about-angel-numbers/"):
         assert not pagestate.is_trust("https://example.com" + p), p
 
 
@@ -108,13 +108,14 @@ def test_churn_counts_posts_redated_by_other_writers_not_by_this_engine(tmp_path
     assert churn.text(None) == "other writers' re-dating: not measured yet"
 
 
-def test_an_update_hold_defers_links_but_not_tier_a_or_descriptions(tmp_path, monkeypatch):
+def test_an_update_hold_defers_no_edit_that_judges_no_traffic_change(tmp_path, monkeypatch):
+    """The owner's hold split (CLAUDE.md, 2026-12-09): only CTR titles, refresh drafts and switch-offs wait; links,
+    redirect hygiene, Tier A and missing descriptions run during a hold."""
     monkeypatch.setattr(store, "ROOT", tmp_path)
     from aeo.modules import updates
     monkeypatch.setattr(updates, "evaluation_hold", lambda day, domain=None, skip=None: (True, "December core update"))
-    assert "December core update" in churn.defer("example.com", DAY, "internal_links")
-    assert churn.defer("example.com", DAY, "content_tier_a") == ""      # owner decision 2026-12-09 (CLAUDE.md)
-    assert churn.defer("example.com", DAY, "seo_description") == ""
+    for kind in ("internal_links", "internal_redirect", "meta_trim", "content_tier_a", "seo_description"):
+        assert churn.defer("example.com", DAY, kind) == "", kind
 
 
 def test_trust_pages_noindexed_by_another_writer_raise_one_p1_owner_row_and_it_closes_when_lifted(tmp_path, monkeypatch):

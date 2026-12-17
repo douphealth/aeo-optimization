@@ -9,14 +9,15 @@ modified date moved within WINDOW_DAYS and that no save of this engine explains 
 MATCH_MINUTES of the date) was re-dated by another writer. Stored in data/churn/<domain>.json, shown by the doctor,
 the dashboard data and the standup ("other writers re-dated X of Y posts in 7 days").
 
-defer(domain, day, kind) is what a writer of a non-urgent kind (DEFERRABLE: Tier A, engine SEO fields, internal links,
-redirect hygiene, FAQ markup, description trims) asks before it plans a write: while the share is over THRESHOLD, the
-write waits. Fixes for a broken path (internal_404), affiliate rel compliance, owner-approved refreshes, duplicate
-drafts, prune and consolidate (their own gates) are never deferred here. A missing or stale measurement defers
-nothing and says so: it is reported as missing, never as 0.
+defer(domain, day, kind, reasons, claims) is what a writer of a non-urgent edit asks before it plans it: while the
+share is over THRESHOLD, the edit waits. Deferrable: internal links, redirect hygiene, FAQ markup, description trims,
+Tier A answer-first summaries and SEO title/description rewrites. Never deferred: Tier A claim removals, a missing
+title or description, fixes for a broken path (internal_404), affiliate rel compliance, owner-approved refreshes,
+duplicate drafts, prune and consolidate (their own gates). A missing or stale measurement defers nothing and says so:
+it is reported as missing, never as 0.
 
-During a Google update hold (updates.evaluation_hold) internal links and redirect hygiene wait too (HOLD_DEFERRABLE);
-Tier A and a description where none exists keep running then, by the owner's decision of 2026-12-09 (CLAUDE.md).
+A Google update hold defers nothing here: CLAUDE.md's hold split (only CTR titles, refresh drafts and switch-offs
+wait) is applied where those are written (seo_auto HOLD_SAFE, refresh, impact).
 """
 from __future__ import annotations
 
@@ -30,7 +31,12 @@ MATCH_MINUTES = 15          # a modified date this close to one of this engine's
 FRESH_DAYS = 2              # a measurement older than this defers nothing (reported as stale)
 DEFERRABLE = ("content_tier_a", "seo_title", "seo_description", "internal_links", "internal_redirect", "faq_schema",
               "meta_trim")
-HOLD_DEFERRABLE = ("internal_links", "internal_redirect", "faq_schema", "meta_trim", "seo_title")
+SEO_KINDS = ("seo_title", "seo_description")
+
+
+def fills_missing(kind: str, reasons=()) -> bool:
+    """A title or description written where the page has none: never deferred, never held out (C36.E/F)."""
+    return kind in SEO_KINDS and "missing" in tuple(reasons or ())
 
 
 def path(domain: str):
@@ -118,22 +124,14 @@ def text(doc: dict | None) -> str:
     return line
 
 
-def defer(domain: str, day, kind: str) -> str:
-    """Why a write of `kind` on the site waits today ("" when it may go): churn over THRESHOLD in a fresh measurement,
-    or a Google update hold for HOLD_DEFERRABLE kinds."""
-    if kind not in DEFERRABLE:
+def defer(domain: str, day, kind: str, reasons=(), claims: bool = False) -> str:
+    """Why a write of `kind` on the site waits today ("" when it may go): churn over THRESHOLD in a fresh measurement.
+    `reasons`: the SEO field's reasons ("missing" is never deferred); `claims`: a Tier A claim removal (never)."""
+    if kind not in DEFERRABLE or (kind == "content_tier_a" and claims) or fills_missing(kind, reasons):
         return ""
     doc = read(domain)
     if doc and doc.get("over") and str(doc.get("day") or "") >= str(day - timedelta(days=FRESH_DAYS)):
         return (f"other writers re-dated {doc['by_others']} of {doc['total']} posts on this site in "
                 f"{doc.get('window_days', WINDOW_DAYS)} days ({doc['share']:.0%} > {THRESHOLD:.0%}): this engine's "
                 "non-urgent edits wait until the site settles (C36.E)")
-    if kind in HOLD_DEFERRABLE:
-        try:
-            from .modules.updates import evaluation_hold
-            held, why = evaluation_hold(day, domain)
-        except Exception:
-            held, why = False, ""
-        if held:
-            return f"Google update hold ({why}): {kind} waits so its effect can be read (C36.E)"
     return ""

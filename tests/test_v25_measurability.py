@@ -37,7 +37,7 @@ def test_the_holdout_is_stable_about_a_fifth_and_independent_per_kind():
 
 def test_one_kind_per_page_for_28_days_except_broken_paths_and_owner_decisions(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "ROOT", tmp_path)
-    experiment.forget()
+    experiment.forget(sources=True)
     page = next(_u(i) for i in range(100) if not experiment.held_out(D, "content_tier_a", _u(i)))
     store.write_json(store.data("fixes", f"{D}.json"), [
         {"date": "2026-12-10", "at": "2026-12-10T03:00:00Z", "url": page, "fix": "internal_redirect", "result": "live",
@@ -61,7 +61,7 @@ def _gsc_index(folder, rows):
 
 def test_every_write_keeps_a_baseline_from_stored_data_and_missing_stays_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "ROOT", tmp_path)
-    experiment.forget()
+    experiment.forget(sources=True)
     folder = store.data("search", D)
     _gsc_index(folder, [{"url": _u(1), "verdict": "NEUTRAL", "coverage": "Crawled - currently not indexed",
                          "indexing_state": "INDEXING_ALLOWED", "last_crawl": "2026-12-01", "inspected": "2026-12-05"}])
@@ -107,8 +107,7 @@ def test_units_in_a_google_update_are_read_on_bing_against_holdout_controls(monk
     monkeypatch.setattr(impact.updates, "overlaps", lambda a, b: [{"name": "core"}])
     monkeypatch.setattr(impact.updates, "evaluation_hold", lambda day, domain=None, skip=None: (True, "December core update"))
     row = impact.what_works(SimpleNamespace(day=DAY), site, [])[kind]
-    # origin/main: every unit "confounded", nothing measured, Google clicks the metric
-    assert row["confounded"] == 24 and row["bing_only"] == 24
-    assert row["primary"] == "bing_clicks" and row["bing_clicks"]["n"] == 24
-    assert row["holdout_controls"] >= 24
-    assert row["verdict"] == "held" and row["bing_read"].endswith("helps on Bing")
+    # origin/main: every unit "confounded", nothing read. Now: read on Bing while the hold lasts, for information only
+    assert row["confounded"] == 24 and row["bing_only"] == 24 and row["holdout_controls"] >= 24
+    assert row["bing_clicks"]["n"] == 0 and row["verdict"] not in ("helps", "hurts")    # never a verdict input
+    assert "helps on Bing (information only" in row["bing_read"]
