@@ -28,8 +28,10 @@ import csv
 import re
 from collections import Counter
 from datetime import date, timedelta
+from types import SimpleNamespace
 
 from . import store
+from .config import norm_url
 
 WINDOWS = (7, 28, 90)
 WRITES = ("live", "saved", "unverified")
@@ -208,8 +210,12 @@ def _who(note: str) -> str:
 
 
 def closer(r: dict) -> str:
-    """engine | owner | housekeeping | unknown: who closed a done row, from its close note (store._close /
-    close_action). Engine only for closes from a known engine handler; expiry and dedupe are housekeeping."""
+    """engine | owner | housekeeping | other_writer | unknown: who closed a done row, from its close note (store._close
+    / close_action). Engine only for closes from a known engine handler; expiry and dedupe are housekeeping. v25
+    (C36.G): a sweep close carries `closed_by.attributed` when the stored saves show who changed the row's pages."""
+    att = str((r.get("closed_by") or {}).get("attributed") or "")
+    if att in ("engine", "other_writer"):
+        return att
     ev = str(r.get("evidence") or "")
     notes = re.findall(r"done: ([^·]*)", ev)
     if r.get("closed_with"):
@@ -230,15 +236,74 @@ def closures(rows: list[dict], since: date | None = None) -> dict:
     done = [r for r in rows if r.get("status") == "done" and (since is None or (_d(r.get("done")) or date.min) >= since)]
     c = Counter(closer(r) for r in done)
     decided = c["engine"] + c["owner"]
-    work = decided + c["unknown"]
+    work = decided + c["unknown"] + c["other_writer"]
     unknown_by = Counter(str((r.get("closed_by") or {}).get("module") or "not recorded (before v20)")
                          for r in done if closer(r) == "unknown")
+    known = decided + c["other_writer"]
     return {"engine": c["engine"], "owner": c["owner"], "unknown": c["unknown"], "housekeeping": c["housekeeping"],
+            "other_writer": c["other_writer"],
             "autonomous_rate": round(c["engine"] / decided, 3) if decided else None, "autonomous_rate_label": RATE_LABEL,
-            "attributed": decided, "attribution_coverage": round(decided / work, 3) if work else None,
-            "attribution_label": f"{decided} of {work} non-housekeeping closes say who did the work",
+            "attributed": known, "attribution_coverage": round(known / work, 3) if work else None,
+            "attribution_label": f"{known} of {work} non-housekeeping closes say who did the work",
             "recorded_closer": sum(1 for r in done if r.get("closed_by")),
             "unknown_by_module": dict(unknown_by.most_common())}
+
+
+def _fix_rows(domain: str) -> list[dict]:
+    """This engine's fix records whose save landed (live, saved or unverified)."""
+    rows = store.read_json(store.data("fixes", f"{domain}.json"), []) or []
+    return [f for f in rows if isinstance(f, dict) and f.get("result") in ("live", "saved", "unverified")]
+
+
+def attribute_sweeps(cfg, day: date) -> int:
+    """v25 (C36.G): who changed the pages of the rows the C6 sweep closed today. The sweep knows only that a module no
+    longer finds the row; the stored saves (prune.engine_saves: this engine's records in data/fixes, prune and
+    consolidate, and the sibling engines' published saves when the run's coordination is up) say who wrote to the
+    row's pages between the day it was raised and the close: this engine with the row's own kind (routing.kind_of)
+    is "engine", any other writer's save is "other_writer" (named), else the close stays unknown. Written onto
+    `closed_by` ("attributed", "by"); nothing else of the row changes. Returns how many were attributed."""
+    from .modules.prune import engine_saves, page_saves
+    from .priority import row_urls
+    from .routing import kind_of
+    rows = store.actions()
+    sites = {s.domain: s for s in getattr(cfg, "sites", [])}
+    saves: dict[str, dict] = {}
+    fixes: dict[str, list[dict]] = {}
+    n = 0
+    for r in rows:
+        cb = r.get("closed_by") or {}
+        if (r.get("status") != "done" or str(r.get("done") or "") != str(day) or cb.get("how") != "sweep"
+                or cb.get("attributed") or r.get("site") not in sites):
+            continue
+        site = sites[r["site"]]
+        if site.domain not in saves:
+            try:
+                saves[site.domain] = engine_saves(site.domain)[0]
+            except Exception:  # noqa: BLE001 - unreadable records attribute nothing
+                saves[site.domain] = {}
+        urls, _ = row_urls(r, site)
+        since = _d(r.get("added")) or date.min
+        hits = sorted({s for u in urls for s in page_saves(saves[site.domain], u) if since <= s.day <= day},
+                      key=lambda s: (s.day, s.who, s.what))
+        kind = kind_of(r)
+        mine = [s for s in hits if s.who == "this engine" and kind and s.what == kind]
+        if not mine and kind == "internal_links":   # a link's save is on its source post; the row names the target
+            keys = {norm_url(u) for u in urls}
+            mine = [SimpleNamespace(day=d) for f in fixes.setdefault(site.domain, _fix_rows(site.domain))
+                    if f.get("fix") == kind and norm_url(str(f.get("target") or "")) in keys
+                    and (d := _d(f.get("date"))) and since <= d <= day]
+        other = [s for s in hits if s.who != "this engine"]
+        if mine:
+            cb.update(attributed="engine", by=f"this engine's {kind} on {mine[-1].day}")
+        elif other:
+            cb.update(attributed="other_writer", by="; ".join(s.label() for s in other[-3:]))
+        else:
+            continue
+        r["closed_by"] = cb
+        n += 1
+    if n:
+        store.save_actions(rows)
+    return n
 
 
 def _retries(since: date | None) -> int:
