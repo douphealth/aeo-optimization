@@ -1423,10 +1423,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False, stale: str = "") -> dict:
         if not _ok(live):
             plan["skipped"].append({"url": cand["url"], "reason": f"the live page did not answer 200 (HTTP {live.status}): not touched"})
             continue
-        if apply and wp is not None:      # the look just made is today's live evidence (C36.C): noindexed or moved, no write
+        if apply and wp is not None:      # the look just made is today's live evidence (C36.C): noindexed, no write
             st = pagestate.classify(cand["url"], live, ctx.day)
-            pagestate.record(site.domain, cand["url"], st)
-            if reason := pagestate.reason(st):
+            if st.get("state") == "redirect":     # it followed redirects (a 301 and a 302 look alike): never recorded;
+                reason = pagestate.check_before_save(site.domain, cand["url"], ctx.day)   # the unfollowed look decides
+            else:
+                pagestate.record(site.domain, cand["url"], {**st, "source": "seo-auto's live look"})
+                reason = pagestate.reason(st)
+            if reason:
                 plan["skipped"].append({"url": cand["url"], "reason": reason})
                 continue
         try:
