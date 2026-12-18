@@ -116,8 +116,11 @@ def test_the_committed_settings_hold_deltas_that_give_plantastichaven_its_yaml_k
     for domain, entry in raw["fixes"].items():
         assert isinstance(entry, dict) and set(entry) <= {"enable", "disable"}, domain
     yaml_list = _real_yaml_list("plantastichaven.com")
-    eff = control.effective(yaml_list, control.deltas(raw["fixes"]["plantastichaven.com"], "plantastichaven.com", yaml_list))
-    assert set(eff) == set(yaml_list)
+    delta = control.deltas(raw["fixes"]["plantastichaven.com"], "plantastichaven.com", yaml_list)
+    eff = control.effective(yaml_list, delta)
+    # every sites.yaml kind the site lacks is an explicit owner disable (e.g. the 2026-12-14 Phase 0 edit freeze),
+    # never one lost by reading a pre-v15 list
+    assert set(yaml_list) - set(eff) == set(yaml_list) & set(delta["disable"])
 
 
 def test_an_owner_disable_wins_over_sites_yaml_and_switches_write_deltas(home):
