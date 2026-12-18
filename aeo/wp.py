@@ -646,9 +646,9 @@ class WordPress:
                 for item in self._pages_from(kind, params, per_page, max_pages, 2):
                     yield self._post(kind, item)
 
-    def _pages_from(self, kind: str, params: dict, per_page: int, max_pages: int, start: int):
+    def _pages_from(self, kind: str, params: dict, per_page: int, max_pages: int, start: int, timeout: int = 120):
         for page in range(start, max_pages + 1):
-            items, total = self._page(kind, params, per_page, page)
+            items, total = self._page(kind, params, per_page, page, timeout=timeout)
             yield from (i for i in items if i.get("status") == "publish")
             if len(items) < per_page or (total and page >= total):
                 break
@@ -680,7 +680,7 @@ class WordPress:
             if len(items) < per_page:
                 continue
             if total is None:            # no page count: the rest one page after another
-                for item in self._pages_from(kind, params, per_page, max_pages, 2):
+                for item in self._pages_from(kind, params, per_page, max_pages, 2, timeout=60):
                     yield row(kind, item)
                 continue
             pages = list(range(2, min(total, max_pages) + 1))

@@ -5,7 +5,7 @@ import json
 from datetime import date, timedelta
 from types import SimpleNamespace
 
-from aeo import journal, outcomes, store
+from aeo import corpus, journal, outcomes, store
 from aeo.config import Site
 
 TODAY = date.today()
@@ -22,6 +22,9 @@ def _row(i, source="monetization", how="sweep", done=CLOSED, note="not re-detect
 
 def _lastmod(when: date, url="example.com/life-path-numbers"):
     store.write_json(store.data("crawl", "example.com.json"), {"lastmod_checked": {url: f"{when}T10:00:00+00:00"}})
+    # the page's own modified date in the corpus cache (v27 review: only then is the lastmod the page's own)
+    corpus.save("example.com", {"version": corpus.VERSION, "domain": "example.com",
+                                "posts": {"posts:1": {"link": PAGE, "modified_gmt": f"{when}T10:00:00"}}})
 
 
 def _run(rows, day=TODAY):
@@ -60,6 +63,8 @@ def test_a_lastmod_outside_the_window_says_nothing(tmp_path, monkeypatch):
 
 def test_closer_closes_and_site_level_rows_from_verified_prune_records(tmp_path, monkeypatch):
     monkeypatch.setattr(store, "ROOT", tmp_path)
+    store.write_json(store.data("indexation", "history", "example.com.json"), [     # the write accounts for the rise
+        {"date": str(ADDED), "total": 109, "indexed": 38}, {"date": str(CLOSED), "total": 108, "indexed": 38}])
     store.write_json(store.data("prune", "example.com.json"), [
         {"date": str(ADDED + timedelta(days=2)), "url": "https://example.com/thin/", "why": "thin", "result": "noindexed"},
         {"date": str(ADDED + timedelta(days=2)), "url": "https://example.com/cart/", "why": "utility", "result": "reverted"}])

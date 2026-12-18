@@ -229,10 +229,23 @@ class GitHubCAS:
         r = self.session.put(self._url(key), json=payload, timeout=20)
         if r.status_code in (404, 422) and not version and self._missing_branch(r) and self._create_branch():
             r = self.session.put(self._url(key), json=payload, timeout=20)  # first lock ever: the branch now exists
-        if r.status_code in (409, 422):
-            return False
+        if r.status_code == 409 or (r.status_code == 422 and self._sha_mismatch(r)):
+            return False          # a lost race: the caller reads again and retries
+        if r.status_code == 422:  # v27 review: refused for another reason (branch protection, a bad path): no retry
+            raise RuntimeError(f"lock store refused the write (422): {self._message(r)[:120]}")
         r.raise_for_status()
         return True
+
+    @staticmethod
+    def _message(r) -> str:
+        try:
+            return str((r.json() or {}).get("message", ""))
+        except (ValueError, AttributeError):
+            return ""
+
+    def _sha_mismatch(self, r) -> bool:
+        """GitHub's 422 for a stale or missing sha: another writer changed the record (a lost compare-and-swap)."""
+        return "sha" in self._message(r).lower()
 
 
 def settings() -> tuple[str, str]:

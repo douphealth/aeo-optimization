@@ -256,9 +256,10 @@ def _fix_rows(domain: str) -> list[dict]:
 
 
 ATTRIBUTE_DAYS = 7     # v27 (C38.B): rows closed this many days back that still name no closer are looked at again
-# v27 (C38.B): site-level rows (no page named) whose work is any verified engine write of these kinds on the site:
-# index:concentrate asks to merge or noindex the weakest pages (prune or consolidate, under their own gates);
-# index:utility_in_sitemap is the ask whose utility pages prune noindexes (why "utility")
+# v27 (C38.B): site-level rows (no page named) whose work a verified engine write of these kinds on the site did:
+# index:utility_in_sitemap is the ask whose utility pages prune noindexes (why "utility"); index:concentrate asks to
+# merge or noindex the weakest pages, and is the engine's only when those writes account for the rate's rise
+# (_concentrate_explained: prune runs on exactly the sites under 50% indexed, so a write alone proves nothing)
 SITE_KINDS = {"index:concentrate": ("prune", "consolidate"), "index:utility_in_sitemap": ("prune_utility",)}
 
 
@@ -280,6 +281,34 @@ def _site_writes(domain: str, kinds: tuple[str, ...]) -> list[tuple[date, str]]:
     return sorted(out)
 
 
+def _index_counts(domain: str, on: date) -> tuple[int, int] | None:
+    """(indexed, total) of the newest indexation history row dated on or before `on`, else None."""
+    rows = [h for h in store.read_json(store.data("indexation", "history", f"{domain}.json"), []) or []
+            if isinstance(h, dict) and (_d(str(h.get("date") or "")) or date.max) <= on]
+    if not rows:
+        return None
+    h = max(rows, key=lambda x: str(x.get("date")))
+    try:
+        return int(h["indexed"]), int(h["total"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _concentrate_explained(r: dict, domain: str, since: date, closed: date, writes: int) -> bool:
+    """v27 review (C38.B): the index-ratio rise of an index:concentrate close is the engine's only when the indexable
+    denominator fell by at least the `writes` pages it noindexed or merged and removing them alone (none of them
+    indexed) gives at least the rate at the close. Counts at the raise: the row's own "N/M indexed" evidence, else the
+    history row on its raise day; at the close: the history row on or before the close day. Missing: False."""
+    m = re.search(r"(\d+)/(\d+) indexed", str(r.get("evidence") or ""))
+    before = (int(m.group(1)), int(m.group(2))) if m else _index_counts(domain, since)
+    after = _index_counts(domain, closed)
+    if not before or not after or not writes or before[1] - writes <= 0 or after[1] <= 0:
+        return False
+    if before[1] - after[1] < writes:
+        return False
+    return after[0] / after[1] <= before[0] / (before[1] - writes) + 1e-9
+
+
 def _engine_touches(domain: str) -> dict[str, list]:
     """norm URL -> (day, UTC time or None) of every save this engine may have made to the page: the fixer, refresh
     and merge records (coord._derived), prune's records, and every "sent" line of the write journal (it may have
@@ -298,23 +327,45 @@ def _engine_touches(domain: str) -> dict[str, list]:
     for r in prune.records(domain):
         if isinstance(r, dict):
             add(r.get("url"), _d(str(r.get("date") or "")[:10]))
-    for r in journal.entries(domain, journal.KEEP_DAYS):
+    for r in journal.entries(domain, None):     # every retained event: the window reaches back to the row's raise
         if r.get("phase") == "sent" and r.get("op") in SAVE_OPS:
             t = prune._utc(r.get("at"))
             add(r.get("url"), t.date() if t else None, t)
     return out
 
 
-def _lastmod_writer(site, urls: list[str], since: date, until: date, touches: dict) -> str:
+def _own_dates(domain: str) -> dict[str, object]:
+    """norm URL -> the UTC modified date of each post or page in the corpus cache (aeo/corpus.py), the front page
+    left out: only for these is a sitemap lastmod the page's own modified date. /blog, a posts-listing front page and
+    archives carry the newest post's date in Yoast and Rank Math sitemaps."""
+    from . import corpus
+    from .modules.prune import _utc
+    doc = corpus.load(domain) or {}
+    home = norm_url(f"https://{domain}/")
+    out = {}
+    for e in (doc.get("posts") or {}).values():
+        link = str((e or {}).get("link") or "") if isinstance(e, dict) else ""
+        t = _utc(e.get("modified_gmt")) if link else None
+        if t is not None and norm_url(link) != home:
+            out[norm_url(link)] = t
+    return out
+
+
+def _lastmod_writer(site, urls: list[str], since: date, until: date, touches: dict, own: dict | None = None) -> str:
     """v27 (C38.B): who else changed the row's pages, from stored evidence only: the sitemap lastmod the crawler
     recorded for the page (data/crawl lastmod_checked: WordPress's modified date when the page was last fetched).
     A lastmod strictly between the day the row was raised and the day it closed, with no save of this engine
-    within a day of it, is another writer's change. A later lastmod hides what happened in the window: nothing."""
+    within a day of it, is another writer's change. A later lastmod hides what happened in the window: nothing.
+    v27 review: only for a post or page whose own modified date in the corpus cache (`own`, _own_dates) is that
+    lastmod, to the second; the front page, the posts page and archives stay unknown."""
     from .modules.prune import _utc
     lastmods = (store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("lastmod_checked") or {}
+    own = _own_dates(site.domain) if own is None else own
     for u in urls:
         t = _utc(lastmods.get(norm_url(u)))
         if t is None or not since < t.date() < until:
+            continue
+        if own.get(norm_url(u)) is None or own[norm_url(u)].replace(microsecond=0) != t.replace(microsecond=0):
             continue
         if any(abs((d - t.date()).days) <= 1 for d, _ in touches.get(norm_url(u), ())):
             continue
@@ -333,6 +384,11 @@ def attribute_sweeps(cfg, day: date) -> int:
     closer() "unknown"), rows closed in the last ATTRIBUTE_DAYS days still unattributed (each judged up to its own
     close day), site-level rows from the engine's verified prune and merge records (SITE_KINDS), and another writer
     from the sitemap lastmod the crawler stored (_lastmod_writer). No request is made; nothing found stays unknown."""
+    with store.LOCK:        # v27 review: the actions file is read and saved without another thread's write between
+        return _attribute(cfg, day)
+
+
+def _attribute(cfg, day: date) -> int:
     from .modules.prune import engine_saves, page_saves
     from .priority import row_urls
     from .routing import kind_of
@@ -341,6 +397,7 @@ def attribute_sweeps(cfg, day: date) -> int:
     saves: dict[str, dict] = {}
     fixes: dict[str, list[dict]] = {}
     touches: dict[str, dict] = {}
+    own: dict[str, dict] = {}
     oldest = day - timedelta(days=ATTRIBUTE_DAYS)
     n = 0
     for r in rows:
@@ -374,7 +431,8 @@ def attribute_sweeps(cfg, day: date) -> int:
             cb.update(attributed="engine", by=f"this engine's {kind} on {mine[-1].day}")
         elif other:
             cb.update(attributed="other_writer", by="; ".join(s.label() for s in other[-3:]))
-        elif site_kinds and (done_ := [w for w in _site_writes(site.domain, site_kinds) if since <= w[0] <= closed]):
+        elif (site_kinds and (done_ := [w for w in _site_writes(site.domain, site_kinds) if since <= w[0] <= closed])
+              and (r.get("source") != "index:concentrate" or _concentrate_explained(r, site.domain, since, closed, len(done_)))):
             cb.update(attributed="engine", by=f"this engine's {done_[-1][1]} on {done_[-1][0]}")
         else:
             if site.domain not in touches:
@@ -382,7 +440,13 @@ def attribute_sweeps(cfg, day: date) -> int:
                     touches[site.domain] = _engine_touches(site.domain)
                 except Exception:  # noqa: BLE001 - without this engine's saves no change can be called another's
                     touches[site.domain] = None
-            who = _lastmod_writer(site, urls, since, closed, touches[site.domain]) if touches[site.domain] is not None else ""
+            if site.domain not in own:
+                try:
+                    own[site.domain] = _own_dates(site.domain)
+                except Exception:  # noqa: BLE001 - no corpus: no page's own date is known
+                    own[site.domain] = {}
+            who = (_lastmod_writer(site, urls, since, closed, touches[site.domain], own[site.domain])
+                   if touches[site.domain] is not None else "")
             if not who:
                 continue
             cb.update(attributed="other_writer", by=who)
