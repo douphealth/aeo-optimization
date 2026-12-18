@@ -42,3 +42,33 @@ def test_the_link_pass_reuses_a_crawler_redirect_answer_while_corpus_remembers_r
     assert later == {exact_key(old): {"status": 301, "location": new}}      # a 404 counts on its own day only
     assert fixer.crawler_answers(site, DAY + timedelta(days=4)) == {}
     assert fixer.crawler_answers(site, DAY - timedelta(days=1)) == {}       # a check after the day never counts
+
+
+def test_an_llms_link_that_answered_200_is_not_asked_again_for_llms_ok_days(tmp_path, monkeypatch):
+    from aeo.discover import LlmsTxt
+    from test_engine_v4_eng import DAY as D4, _ctx, _pages, _u, _wire
+    pages = _pages(2)
+    extra = ["https://example.com/wp-content/uploads/a.pdf", "https://example.com/wp-content/uploads/b.pdf"]
+    calls = []
+    links = [(u, u) for u in pages] + [(u, u) for u in extra]
+    fetch_as = _wire(monkeypatch, tmp_path, pages, calls=calls,
+                     llms={"now": [LlmsTxt(url="https://example.com/llms.txt", status=200, links=links)]})
+    from aeo.http import Fetched
+
+    def fetch(url, head=False, **kw):       # the uploads answer 200 (off the sitemap, never crawled)
+        if url in extra:
+            calls.append((url, "browser", True))
+            return Fetched(url=url, status=200, final_url=url, text="", headers={"content-type": "application/pdf"})
+        return fetch_as(url, "browser")
+    monkeypatch.setattr(crawler, "fetch", fetch)
+    site = Site(domain="example.com", name="Ex", brand_names=["Ex"])
+    heads = lambda: sorted(u for u, ua, _ in calls if ua == "browser" and "llms.txt" not in u)   # noqa: E731
+    crawler.run(_ctx(D4), site)
+    first = heads()
+    assert set(extra) <= set(first)
+    calls.clear()
+    crawler.run(_ctx(D4 + timedelta(days=1)), site)
+    assert not set(extra) & set(heads())                   # origin/main asks them again every day
+    calls.clear()
+    crawler.run(_ctx(D4 + timedelta(days=crawler.LLMS_OK_DAYS)), site)
+    assert set(extra) <= set(heads())

@@ -60,6 +60,7 @@ GPT_SAMPLE = 30         # URLs outside the full crawler set also fetched as GPTB
 LINK_CHECKS = 50        # off-sitemap internal hrefs checked per site per run (data/crawl/<domain>-redirects.json)
 LINK_INTERVAL = 1.0     # seconds between those requests to one host
 LINK_RECHECK_DAYS = 3   # v26 (C37.D): an href asked this many days ago or more is asked again (aeo.corpus REDIRECT_DAYS)
+LLMS_OK_DAYS = 7        # v26 (C37.D): an llms.txt link that answered 200 to a HEAD is not asked again for this long
 
 COMPARISON = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|best)([/-]|$)", re.I)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -1248,10 +1249,16 @@ def run(ctx: Ctx, site: Site) -> dict:
         start = (day.toordinal() * 120) % len(llms_links)
         sample = (llms_links + llms_links)[start:start + min(120, len(llms_links))]
         known = llms_known(sample, facts, fresh, sitemap, old_rows)
-        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), [u for u in sample if u not in known],
-                     workers=site.concurrency)
+        # v26 (C37.D): a link whose HEAD answered 200 within LLMS_OK_DAYS is not asked again (it was 1 in 2 days on
+        # gearuptogrow: 209 links, 120 a day)
+        cut = str(day - timedelta(days=LLMS_OK_DAYS))
+        ok_seen = {u: d for u, d in ((base or {}).get("llms_ok") or {}).items() if u in set(llms_links) and str(d) > cut}
+        ask = [u for u in sample if u not in known and u not in ok_seen]
+        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), ask, workers=site.concurrency)
+        ok_seen.update({u: str(day) for u, h in zip(ask, heads) if h.status == 200})
+        now_state["llms_ok"] = dict(sorted(ok_seen.items()))
         dead = [h.url for h in heads if h.status in (404, 410)] + [u for u, st in known.items() if st in (404, 410)]
-        llms_spared = len(known)
+        llms_spared = len(sample) - len(ask)
         prev_dead = set((base or {}).get("llms_dead", []))
         regs += [{"code": "llms_404", "url": u, "ua": "", "text": "llms.txt link returns 404"} for u in dead if u not in prev_dead]
         now_state["llms_dead"] = sorted(set(dead) | (prev_dead - set(sample)))
