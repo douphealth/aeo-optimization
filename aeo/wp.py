@@ -624,8 +624,8 @@ class WordPress:
         time (a full read of 337 posts took 119 s one page after another on 2026-12-09); the order is the same. A site
         that takes 2 requests at a time or fewer (a slow server) is read one page after another. Each page is asked
         once more after a timeout or a 5xx before the read fails."""
-        workers = max(1, int(self.read_workers or 1))
-        if workers <= 2:
+        workers = self._parallel()
+        if workers == 1:
             for kind in ("posts", "pages"):
                 for item in self._pages(kind, {"_fields": self.FIELDS}, per_page, max_pages):
                     yield self._post(kind, item)
@@ -653,14 +653,39 @@ class WordPress:
             if len(items) < per_page or (total and page >= total):
                 break
 
+    def _parallel(self) -> int:
+        """Requests at once for a read-only listing: read_workers, but a site that takes 2 at a time or fewer (a slow
+        server) is read one page after another (as all_posts)."""
+        workers = max(1, int(self.read_workers or 1))
+        return workers if workers > 2 else 1
+
     def post_index(self, per_page: int = 100, max_pages: int = 100):
         """The cheap listing: {"kind", "id", "link", "modified", "modified_gmt"} of every published post and page, no
         content (a few KB a page of 100). The corpus cache compares it with what it holds to find new, changed,
-        unpublished and deleted posts."""
+        unpublished and deleted posts. v27 (C38.D): with _parallel() > 1 the pages X-WP-TotalPages names after the
+        first are read that many at a time, in the same order (gearuptofit: 15 pages one after another)."""
+        def row(kind, item):
+            return {"kind": kind, "id": item["id"], "link": item["link"], "modified": item.get("modified") or "",
+                    "modified_gmt": item.get("modified_gmt") or ""}
+        params = {"_fields": self.INDEX_FIELDS}
+        workers = self._parallel()
         for kind in ("posts", "pages"):
-            for item in self._pages(kind, {"_fields": self.INDEX_FIELDS}, per_page, max_pages, timeout=60):
-                yield {"kind": kind, "id": item["id"], "link": item["link"], "modified": item.get("modified") or "",
-                       "modified_gmt": item.get("modified_gmt") or ""}
+            if workers == 1:
+                for item in self._pages(kind, params, per_page, max_pages, timeout=60):
+                    yield row(kind, item)
+                continue
+            from .http import pmap
+            items, total = self._page(kind, params, per_page, 1, timeout=60)
+            yield from (row(kind, i) for i in items if i.get("status") == "publish")
+            if len(items) < per_page:
+                continue
+            if total is None:            # no page count: the rest one page after another
+                for item in self._pages_from(kind, params, per_page, max_pages, 2):
+                    yield row(kind, item)
+                continue
+            pages = list(range(2, min(total, max_pages) + 1))
+            for chunk in pmap(lambda n: self._page(kind, params, per_page, n, timeout=60)[0], pages, workers=workers):
+                yield from (row(kind, i) for i in chunk if i.get("status") == "publish")
 
     def posts_modified_after(self, after: str, per_page: int = 100, max_pages: int = 50):
         """Published posts and pages whose modified date (the site's time, as WordPress compares it) is after `after`
@@ -673,9 +698,19 @@ class WordPress:
     def posts_by_ids(self, kind: str, ids, per_page: int = 100):
         """Published items of `kind` with these ids, with raw content, `per_page` ids per request."""
         ids = sorted({int(i) for i in ids})
-        for at in range(0, len(ids), per_page):
-            chunk = ids[at:at + per_page]
-            for item in self._pages(kind, {"_fields": self.FIELDS, "include": ",".join(map(str, chunk))}, per_page, 1):
+        chunks = [ids[at:at + per_page] for at in range(0, len(ids), per_page)]
+
+        def read(chunk):
+            return list(self._pages(kind, {"_fields": self.FIELDS, "include": ",".join(map(str, chunk))}, per_page, 1))
+        if self._parallel() > 1 and len(chunks) > 1:
+            # v27 (C38.D): read-only, _parallel() requests at once, same order (gearuptofit read 692 posts one request
+            # of 100 after another: the fix step's 112 s corpus sync on 2026-12-18)
+            from .http import pmap
+            for items in pmap(read, chunks, workers=self._parallel()):
+                yield from (self._post(kind, item) for item in items)
+            return
+        for chunk in chunks:
+            for item in read(chunk):
                 yield self._post(kind, item)
 
     def get(self, kind: str, post_id: int) -> dict | None:
