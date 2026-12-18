@@ -235,6 +235,25 @@ def noindex_handled(domain: str) -> str:
             f"{(g.get('gone_410') or {}).get('count', 0)} stay noindexed (no action): watched")
 
 
+def trust_listed(r: dict, sx) -> int | None:
+    """v27 (C38.E): the id of the open pages:trust_noindex row (C36.D) that lists this row's page, else None. That row
+    asks the owner whether the page is indexed; a triage review of the same noindexed page asks it a second time.
+    The site's open trust rows are read once per SiteData."""
+    from .priority import row_urls
+    cache = getattr(sx, "_trust_urls", None)
+    if cache is None:
+        cache = {}
+        for t in store.open_actions(sx.site.domain):
+            if t.get("source") == "pages:trust_noindex" and not t.get("grouped_into"):
+                cache.update({norm_url(str(u)): t["id"] for u in t.get("urls") or [] if u})
+        try:
+            sx._trust_urls = cache
+        except AttributeError:
+            pass
+    urls, _ = row_urls(r, sx.site)
+    return next((cache[norm_url(u)] for u in urls if norm_url(u) in cache), None)
+
+
 # ---------------- route ----------------
 
 def route(r: dict, sx) -> tuple[str, str]:
@@ -247,6 +266,9 @@ def route(r: dict, sx) -> tuple[str, str]:
     if src == "pages:trust_noindex":     # v25 (C36.D)
         return "owner", ("noindexed by another writer: whether about, author and policy pages are indexed is the "
                          "owner's call; this engine never changes another writer's robots setting (read-only check)")
+    if src == "triage:suppressed-historical" and (tid := trust_listed(r, sx)):
+        return "info", (f"the same decision is asked in #{tid} (pages:trust_noindex): whether this page about the site is "
+                        "indexed is the owner's call there; triage re-evaluates the page on its next run")
     if content_ask(r) and (why := index_first(domain)):
         return "info", why
     if src == "quality" and text.lower().startswith("stop bulk date changes"):

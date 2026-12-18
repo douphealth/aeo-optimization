@@ -49,6 +49,7 @@ import functools
 import hashlib
 import json
 import os
+import random
 import threading
 import time
 from dataclasses import dataclass, field
@@ -63,7 +64,9 @@ ROBOTS = ("indexing",)
 REDIRECT = ("redirect",)
 STATUS = ("content", "links", "status")
 TTL_MINUTES = 30
-CAS_TRIES = 5
+CAS_TRIES = 5                  # v27: the minimum attempts; CAS_BUDGET_SECONDS bounds the rest (cas_attempts)
+CAS_BUDGET_SECONDS = 3.0
+CAS_MAX_TRIES = 60
 MODES = ("off", "observe", "enforce")
 GITHUB_MAX_WRITES = 120        # locked writes per run against a github:// store (5 API calls, 2 commits each)
 EVENTS: list[dict] = []          # this process's lock events (observe refusals, enforce refusals), newest last
@@ -90,6 +93,26 @@ def _iso(t):
 
 def _parse(s):
     return datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+
+
+def cas_attempts(sleep=None, clock=None, rand=None, budget=None, base=0.02, cap=0.5):
+    """Attempt numbers for a compare-and-swap loop (v27, C38.A). At least CAS_TRIES attempts, then more while
+    CAS_BUDGET_SECONDS have not passed (at most CAS_MAX_TRIES), with jittered exponential back-off between them and
+    no sleep after the last. A FileCAS write returns False while another process holds the record's .guard file, so
+    five quick tries (~0.3 s) lost to a descheduled winner and held a slot as "budget unknown"; time-bounded
+    retries let contention resolve to the true answer. The caller still fails closed when every attempt is lost."""
+    sleep = sleep or time.sleep
+    clock = clock or time.monotonic
+    rand = rand or random.random
+    end = clock() + (CAS_BUDGET_SECONDS if budget is None else budget)
+    attempt = 0
+    while True:
+        yield attempt
+        attempt += 1
+        if attempt >= CAS_MAX_TRIES or (attempt >= CAS_TRIES and clock() >= end):
+            return
+        step = min(cap, base * 2 ** attempt)
+        sleep(step * (0.5 + rand() / 2))
 
 
 def norm_url(url: str) -> str:
@@ -206,10 +229,23 @@ class GitHubCAS:
         r = self.session.put(self._url(key), json=payload, timeout=20)
         if r.status_code in (404, 422) and not version and self._missing_branch(r) and self._create_branch():
             r = self.session.put(self._url(key), json=payload, timeout=20)  # first lock ever: the branch now exists
-        if r.status_code in (409, 422):
-            return False
+        if r.status_code == 409 or (r.status_code == 422 and self._sha_mismatch(r)):
+            return False          # a lost race: the caller reads again and retries
+        if r.status_code == 422:  # v27 review: refused for another reason (branch protection, a bad path): no retry
+            raise RuntimeError(f"lock store refused the write (422): {self._message(r)[:120]}")
         r.raise_for_status()
         return True
+
+    @staticmethod
+    def _message(r) -> str:
+        try:
+            return str((r.json() or {}).get("message", ""))
+        except (ValueError, AttributeError):
+            return ""
+
+    def _sha_mismatch(self, r) -> bool:
+        """GitHub's 422 for a stale or missing sha: another writer changed the record (a lost compare-and-swap)."""
+        return "sha" in self._message(r).lower()
 
 
 def settings() -> tuple[str, str]:
@@ -289,7 +325,7 @@ class Locker:
 
     def acquire(self, url, scopes, revision="", key=""):
         k = key_for(url)
-        for attempt in range(CAS_TRIES):
+        for _ in cas_attempts(self.sleep):
             try:
                 record, version = self.store.read(k)
             except Exception as exc:
@@ -313,7 +349,6 @@ class Locker:
                     return Lock(True, url, fence, sorted(scopes), key, revision)
             except Exception as exc:
                 return Lock(False, url, detail=f"lock store unreachable: {type(exc).__name__}")
-            self.sleep(0.2 * (attempt + 1))
         return Lock(False, url, detail="lost every compare-and-swap attempt")
 
     def check(self, lock):
@@ -328,7 +363,7 @@ class Locker:
         if not lock.ok:
             return False
         k = key_for(lock.url)
-        for attempt in range(CAS_TRIES):
+        for _ in cas_attempts(self.sleep):
             try:
                 record, version = self.store.read(k)
             except Exception:
@@ -342,7 +377,6 @@ class Locker:
                     return True
             except Exception:
                 return False
-            self.sleep(0.2 * (attempt + 1))
         return False
 
 

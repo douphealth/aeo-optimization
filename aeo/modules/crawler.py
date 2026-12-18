@@ -954,11 +954,14 @@ class _Pace:
             time.sleep(at - now)
 
 
-def check_links(site: Site, hrefs: list[str], workers: int = 3, *, evidence=None) -> dict[str, dict]:
+def check_links(site: Site, hrefs: list[str], workers: int = 3, *, evidence=None,
+                answered: dict[str, dict] | None = None) -> dict[str, dict]:
     """{exact_key: {"status", "location", "final_status", "final_canonical_self"}} for each href, fetched as Googlebot
     without following redirects, at most one request a second to the host. A redirect's Location (on the site only)
     is fetched once, following redirects, for its final status and whether its canonical is itself. A challenge or a
-    network failure leaves the href out (unknown, never reported)."""
+    network failure leaves the href out (unknown, never reported). v27 (C38.C): a Location in `answered` (exact_key ->
+    {"final_status", "final_canonical_self"}: this run's own Googlebot GET of that exact address, or a fresh sitemap
+    page's clean stored row, crawler.link_answers) is not asked again."""
     pace = _Pace(LINK_INTERVAL)
 
     def first(u):
@@ -974,12 +977,13 @@ def check_links(site: Site, hrefs: list[str], workers: int = 3, *, evidence=None
         loc = urljoin(u, f.headers.get("location", "")) if f.status in REDIRECT_CODES and f.headers.get("location") else None
         out[exact_key(u)] = {"status": f.status, "location": loc, "final_status": None, "final_canonical_self": None}
     locations = sorted({v["location"] for v in out.values() if v["location"] and site.owns(v["location"]) and well_formed(v["location"])})
+    finals = {u: dict(answered[exact_key(u)]) for u in locations if answered and exact_key(u) in answered}
+    locations = [u for u in locations if u not in finals]
 
     def final(u):
         pace.wait()
         return u, fetch_as(u, "Googlebot", timeout=15, tries=2)
 
-    finals = {}
     for u, g in pmap(final, locations, workers=workers):
         if not g.status or is_challenge(g.status, g.headers, g.text):
             continue
@@ -988,6 +992,35 @@ def check_links(site: Site, hrefs: list[str], workers: int = 3, *, evidence=None
                      "final_canonical_self": (exact_key(urljoin(g.final_url or u, canonical)) == exact_key(g.final_url or u)) if canonical else None}
     for v in out.values():
         v.update(finals.get(v["location"] or "", {}))
+    return out
+
+
+def _canonical_self(url: str, canonical: str):
+    return (exact_key(urljoin(url, canonical)) == exact_key(url)) if canonical else None
+
+
+def link_answers(urls, sitemap: dict, fetched: dict, facts: dict, rows: dict, fresh=frozenset(),
+                 unverifiable=frozenset()) -> dict[str, dict]:
+    """v27 (C38.C): exact_key -> {"final_status", "final_canonical_self"} that check_links need not ask for a
+    redirect's Location again: this run's own Googlebot GET of that exact address (a clean 200 served there with no
+    redirect, not walled or unverifiable), else a sitemap address without a query that is fresh under C32.D with a
+    clean stored Googlebot row (as llms_known). The same GET as Googlebot was asked again for 27 of the 73 Locations
+    of 2026-12-18 (replay of data/crawl/*-redirects.json)."""
+    out: dict[str, dict] = {}
+    for u in sitemap:
+        row = rows.get(f"{u}|Googlebot") or {}
+        if (norm_url(u) in fresh and not urlsplit(u).query and row.get("status") == 200 and not blocked(row)
+                and not row.get("redirects") and exact_key(row.get("final_url") or u) == exact_key(u)):
+            out[exact_key(u)] = {"final_status": 200, "final_canonical_self": _canonical_self(u, row.get("canonical") or "")}
+    for u in urls:
+        f, g = fetched.get((u, "Googlebot")), facts.get(f"{u}|Googlebot") or {}
+        if f is None:
+            continue
+        if (u in unverifiable or f.status != 200 or not f.is_html or f.redirects or g.get("status") != 200
+                or blocked(g) or exact_key(f.final_url or u) != exact_key(u)):
+            out.pop(exact_key(u), None)       # today's own answer was something else: asked again, never the stored one
+            continue
+        out[exact_key(u)] = {"final_status": 200, "final_canonical_self": _canonical_self(u, g.get("canonical") or "")}
     return out
 
 
@@ -1015,7 +1048,7 @@ def link_issues(row: dict, results: dict[str, dict]) -> list[dict]:
 
 
 def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[str, str], log=print, *,
-                   evidence=None) -> tuple[dict[str, str], dict]:
+                   evidence=None, answered: dict[str, dict] | None = None) -> tuple[dict[str, str], dict]:
     """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check; v26: only those
     asked LINK_RECHECK_DAYS ago or more, so a small site's few hrefs are not asked every day), write
     data/crawl/<domain>-redirects.json (contract C: every source page of every href whose last check answered a
@@ -1040,6 +1073,8 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
         if isinstance(link, dict) and link.get("source") and link.get("href") and link.get("status"):
             results[exact_key(urljoin(link["source"], link["href"]))] = {f: link.get(f) for f in ("status", "location", "final_status", "final_canonical_self")}
     kwargs = {"evidence": evidence} if evidence is not None else {}
+    if answered:
+        kwargs["answered"] = answered
     fresh = check_links(site, [address[k] for k in picks], workers=min(3, site.concurrency), **kwargs) if picks else {}
     for k in picks:
         if k in fresh:            # answered today: today's answer replaces the last one (a 200 is no finding)
@@ -1294,7 +1329,8 @@ def run(ctx: Ctx, site: Site) -> dict:
     auditable = [u for u in urls if u not in unverifiable or (all_facts.get(f"{u}|Googlebot") or {}).get("status") == 200
                  and not blocked(all_facts.get(f"{u}|Googlebot") or {})]
     site_links: set[str] = set()
-    links_state = {"checked": dict(now_state["links_checked"])}
+    links_state = {"checked": dict(now_state["links_checked"]),
+                   "answered": link_answers(urls, sitemap, fetched, facts, old_rows, fresh, unverifiable)}
     audits = _audit_pages(ctx, site, fetched, facts, auditable, sitemap, robots, sd, site_links, prev_rows=old_rows, links_state=links_state)
     if links_state["checked"] != now_state["links_checked"]:
         store.write_json(bpath, {**baseline, "links_checked": dict(sorted(links_state["checked"].items()))})
@@ -1587,6 +1623,7 @@ def _audit_pages(ctx: Ctx, site: Site, fetched: dict, facts: dict, urls: list[st
     if links_state is not None:
         links_state["checked"], links_state["stats"] = internal_links(site, ctx.day, known, sitemap,
                                                                       links_state.get("checked") or {}, ctx.log,
-                                                                      evidence=getattr(ctx, "link_evidence", None))
+                                                                      evidence=getattr(ctx, "link_evidence", None),
+                                                                      answered=links_state.get("answered"))
     store.write_rows(apath, known)
     return {norm_url(u): known.get(norm_url(u)) for u in parsed}
