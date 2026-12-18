@@ -373,12 +373,16 @@ def similar_pairs(posts: dict[str, dict], queries: dict[str, set], quiet=frozens
         cands = set().union(*(index[s] for s in top[a])) if top[a] else set()
         cands |= proposed.get(a, set())
         for b in sorted(c for c in cands if c > a):
+            # v26 (C37.C): no pair passes below this title overlap (line "t >= TITLE_MIN or (shared and ...)"), so the
+            # cheap title score goes first and the text cosines are computed only for pairs that could pass
+            t = title_overlap(titles[a], titles[b], weight)
+            if t < min(TITLE_MIN, TITLE_QUERY_MIN):
+                continue
             cos = TfIdf.cosine(tf.vectors[a], tf.vectors[b])
             if not same_subject(posts[a], posts[b]):
                 continue
             if cos < SIM_MIN:
                 continue
-            t = title_overlap(titles[a], titles[b], weight)
             qa, qb = queries.get(a) or set(), queries.get(b) or set()
             q = _overlap(qa, qb) if qa and qb else None
             if q is not None and q == 0 and min(len(qa), len(qb)) >= QUERY_VETO:
@@ -1785,9 +1789,14 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         wp = wp or WordPress(site.domain)
         restored = watch(ctx, site, wp)
     p = plan(site, day)
+    from .. import allocation
     # a report-only site (consolidate off) merges nothing, so its revisions are not read (gearuptofit's 3 posts took
-    # 26 s of the 2026-12-09 morning)
-    if enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
+    # 26 s of the 2026-12-09 morning); v26 (C37.C): nor on a day no write slot is free for a merge (fail closed)
+    review_wait = (allocation.gate(site.domain, KIND, day)
+                   if enabled and p.get("edit_review") and auth_for(site.domain) else "")
+    if review_wait:
+        p["revision_review_wait"] = review_wait
+    elif enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
         # read-only: the revisions of the posts the owner-edit rule leaves; a cleared one is planned again
         wp = wp or WordPress(site.domain)
         rv_out = prune.review_posts(site, wp, p["edit_review"], day, log=ctx.log)
@@ -1805,6 +1814,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         out["owner_restored"] = restored
     if p.get("revision_review"):
         out["revision_review"] = p["revision_review"]
+    if p.get("revision_review_wait"):
+        out["revision_review_wait"] = p["revision_review_wait"]
     recs = records(site.domain)
     done = {norm_url(r["url"]) for r in recs if r.get("result") in HOLDS_SECTIONS + ("unmerged",)}
     recent = {norm_url(r["url"]) for r in recs if r.get("result") in WRITTEN

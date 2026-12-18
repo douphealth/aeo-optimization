@@ -846,7 +846,8 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     """What prune would do on this site today, without writing: {"share", "blockers", "picks", "skipped", "utility",
     "engine_edits" ({"explained": {engine: pages whose recent modified date its save explained}, "not_read": [engines
     whose saves could not be read, so their edits counted as the owner's]}), "edit_review" (pages left only by the
-    edit rule, every other check passed but GA4, the navigation included: a revision review may clear them, review_posts),
+    edit rule, every other check passed, the navigation included, and GA4 too unless only GA4 data is missing (v26: a page
+    with GA4 visits could never be pruned, so its revisions are not read): a revision review may clear them, review_posts),
     and "waiting_for_ga4" (pages meeting every criterion but the GA4 one, when only GA4 data is missing)}."""
     share = index_share(site.domain)
     out = {"share": share, "blockers": [], "picks": [], "skipped": {}, "utility": utility_pages(site.domain)}
@@ -871,7 +872,8 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
     loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves,
                         explained=(explained := Counter()), rev=rev, protect=protect)
     out["engine_edits"]["explained"] = dict(explained)
-    unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=False, saves=saves, rev=rev, edit_rule=False, protect=protect)
+    unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=set(), ga4=not ga4_only, saves=saves, rev=rev,
+                        edit_rule=False, protect=protect)
     nav: set | None = set()
     if (loose or unruled) and (not blockers or ga4_only):
         nav = nav_urls(site, nav_html) if read_nav else None
@@ -880,7 +882,8 @@ def plan(site: Site, day: date, nav_html: str | None = None, read_nav: bool = Tr
             ga4_only = False
         else:
             loose, why = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, protect=protect)
-            unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=False, saves=saves, rev=rev, edit_rule=False, protect=protect)
+            unruled, _ = select(site, day, audit_rows, tri, ev, blocked, nav=nav, ga4=not ga4_only, saves=saves, rev=rev,
+                                edit_rule=False, protect=protect)
     # pages only the edit rule leaves, the navigation checked too: none when the navigation was not read or the site
     # is blocked for another reason than GA4 (nothing could be pruned there)
     have = {norm_url(p["url"]) for p in loose}
@@ -1260,9 +1263,15 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         else:
             settle["open"] = sum(1 for r in records(site.domain) if r.get("result") == "saving")
     p = plan(site, day, read_nav=True)
+    from .. import allocation
     # a report-only site (prune_noindex off) writes nothing, so its revisions are not read: two WordPress reads a page
-    # (efficientgptprompts' 12 pages took 64 s of the 2026-12-09 morning) would only refine a count
-    if enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
+    # (efficientgptprompts' 12 pages took 64 s of the 2026-12-09 morning) would only refine a count. v26 (C37.C): nor
+    # on a day no write slot is free for prune (C36.A): the pages stay left by the edit rule (fail closed)
+    review_wait = (allocation.gate(site.domain, KIND, day)
+                   if enabled and p.get("edit_review") and auth_for(site.domain) else "")
+    if review_wait:
+        p["revision_review_wait"] = review_wait
+    elif enabled and p.get("edit_review") and auth_for(site.domain) and site.domain not in control.settings()["paused"]:
         # read-only: the revisions of the pages only the edit rule leaves; a cleared one is planned again
         wp = wp or WordPress(site.domain)
         rv_out = review_posts(site, wp, p["edit_review"], day, log=ctx.log)
@@ -1280,6 +1289,8 @@ def run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         out["edit_review"] = len(p["edit_review"])
     if p.get("revision_review"):
         out["revision_review"] = p["revision_review"]
+    if p.get("revision_review_wait"):
+        out["revision_review_wait"] = p["revision_review_wait"]
     store.write_json(store.data("prune", "plans", f"{site.domain}.json"),
                      {"date": str(day), **{k: v for k, v in p.items() if k != "picks"}, "picks": picks})
     items = [dict(i, why="prune") for i in picks] + [{"url": u, "why": "utility", "evidence": {"utility_page": True}}
