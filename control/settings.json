@@ -2,10 +2,68 @@
  "paused": [],
  "fixes": {
   "plantastichaven.com": {
-   "enable": [
-    "internal_links"
-   ],
-   "disable": []
+   "enable": [],
+   "disable": [
+    "affiliate_rel",
+    "content_tier_a",
+    "demand_draft",
+    "duplicate_draft",
+    "internal_404",
+    "internal_links",
+    "internal_redirect",
+    "meta_trim",
+    "seo_description",
+    "seo_title"
+   ]
+  },
+  "gearuptofit.com": {
+   "enable": [],
+   "disable": [
+    "affiliate_rel",
+    "content_tier_a",
+    "demand_draft",
+    "duplicate_draft",
+    "internal_404",
+    "internal_links",
+    "internal_redirect",
+    "meta_trim",
+    "seo_description",
+    "seo_title"
+   ]
+  },
+  "affiliatemarketingforsuccess.com": {
+   "enable": [],
+   "disable": [
+    "affiliate_rel",
+    "consolidate",
+    "content_tier_a",
+    "demand_draft",
+    "duplicate_draft",
+    "internal_404",
+    "internal_links",
+    "internal_redirect",
+    "meta_trim",
+    "prune_noindex",
+    "seo_description",
+    "seo_title"
+   ]
+  },
+  "frenchyfab.com": {
+   "enable": [],
+   "disable": [
+    "affiliate_rel",
+    "consolidate",
+    "content_tier_a",
+    "demand_draft",
+    "duplicate_draft",
+    "internal_404",
+    "internal_links",
+    "internal_redirect",
+    "meta_trim",
+    "prune_noindex",
+    "seo_description",
+    "seo_title"
+   ]
   }
  }
 }
