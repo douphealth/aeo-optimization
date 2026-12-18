@@ -59,6 +59,7 @@ ROBOTS_SOURCE = "crawler monitor:robots"   # its own source: the robots actions 
 GPT_SAMPLE = 30         # URLs outside the full crawler set also fetched as GPTBot per run, least recently compared first
 LINK_CHECKS = 50        # off-sitemap internal hrefs checked per site per run (data/crawl/<domain>-redirects.json)
 LINK_INTERVAL = 1.0     # seconds between those requests to one host
+LINK_RECHECK_DAYS = 3   # v26 (C37.D): an href asked this many days ago or more is asked again (aeo.corpus REDIRECT_DAYS)
 
 COMPARISON = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|best)([/-]|$)", re.I)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -996,7 +997,8 @@ def link_issues(row: dict, results: dict[str, dict]) -> list[dict]:
 
 def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[str, str], log=print, *,
                    evidence=None) -> tuple[dict[str, str], dict]:
-    """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check), write
+    """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check; v26: only those
+    asked LINK_RECHECK_DAYS ago or more, so a small site's few hrefs are not asked every day), write
     data/crawl/<domain>-redirects.json (contract C: every source page of every href whose last check answered a
     redirect or 404/410) and put the internal_404 / internal_redirect issues on the audit rows in `known`.
     Returns (the hrefs' check days to keep, stats)."""
@@ -1010,7 +1012,8 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
             sources.setdefault(k, []).append((src, raw))
             address.setdefault(k, u)
     checked = {k: v for k, v in (checked or {}).items() if k in sources}
-    picks = sorted(sources, key=lambda k: (checked.get(k, ""), k))[:LINK_CHECKS]
+    again = str(date.fromisoformat(str(day)[:10]) - timedelta(days=LINK_RECHECK_DAYS))
+    picks = sorted((k for k in sources if checked.get(k, "") <= again), key=lambda k: (checked.get(k, ""), k))[:LINK_CHECKS]
     rpath = store.data("crawl", f"{site.domain}-redirects.json")
     prev = store.read_json(rpath, {}) or {}
     results: dict[str, dict] = {}

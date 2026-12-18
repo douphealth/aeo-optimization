@@ -147,6 +147,10 @@ def _crawl_rows(domain: str, day) -> dict[str, dict]:
     state = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
     if not _recent(state.get("updated") or "", day, PROBE_DAYS):
         return {}
+    # v26 (C37.E): a row is dated with the day its page was fetched (the crawler's last_checked), not the crawl's
+    # `updated`: a page fetched days ago is no look of today (check_before_save). Pages outside last_checked (critical
+    # pages off the sitemap, fetched every run) keep `updated`.
+    when = state.get("last_checked") if isinstance(state.get("last_checked"), dict) else {}
     out: dict[str, dict] = {}
     for key, row in (store.read_json(store.data("crawl", f"{domain}-rows.json"), {}) or {}).items():
         url, _, ua = str(key).partition("|")
@@ -154,17 +158,20 @@ def _crawl_rows(domain: str, day) -> dict[str, dict]:
             continue
         st = str(row.get("status") or "")
         final = str(row.get("final_url") or "")
-        day = str(state.get("updated"))[:10]
+        seen = str(when.get(norm_url(url)) or state.get("updated"))[:10]
+        if not _recent(seen, day, PROBE_DAYS):
+            continue
+        day_ = seen
         if st in ("301", "308") and not (final and norm_url(final) == norm_url(url)):   # a canonicalising hop is no move
-            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "permanent"}
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day_, "source": "crawl", "hop": "permanent"}
         elif final and st == "200" and _key(final) != _key(url) and norm_url(final) != norm_url(url):
             # followed: a 301 and a 302 look alike here; planning goes on and the look before the save decides
-            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "unknown"}
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day_, "source": "crawl", "hop": "unknown"}
         elif st == "200" and "noindex" in str(row.get("robots") or "").lower():
-            out[_key(url)] = {"state": "noindex", "by": "meta or header", "day": day, "source": "crawl"}
+            out[_key(url)] = {"state": "noindex", "by": "meta or header", "day": day_, "source": "crawl"}
         elif st == "200" and _key(url) not in out:
             # a crawl's plain 200 at its own address: evidence a save today needs no look of its own (check_before_save)
-            out[_key(url)] = {"state": "ok", "day": day, "source": "crawl"}
+            out[_key(url)] = {"state": "ok", "day": day_, "source": "crawl"}
     return out
 
 
@@ -281,9 +288,19 @@ def check_before_save(domain: str, url: str, day) -> str:
 
 
 def is_trust(url: str) -> bool:
+    """A page about the site itself: a whole path segment is a trust word (prune.TRUST, TRUST_EXTRA); v26 (C37.E) also
+    when the last segment is a trust word plus the site's own name (/editorial-policy-micegoneguide/)."""
     from .modules.prune import TRUST
-    path_ = urlsplit(url).path or "/"
-    return bool(TRUST.search(path_) or TRUST_EXTRA.search(path_))
+    parts = urlsplit(url)
+    path_ = parts.path or "/"
+    if TRUST.search(path_) or TRUST_EXTRA.search(path_):
+        return True
+    label = (parts.hostname or "").lower().removeprefix("www.").split(".")[0]
+    last = path_.rstrip("/").rsplit("/", 1)[-1].lower()
+    if label and last.endswith("-" + label) and len(last) > len(label) + 1:
+        bare = "/" + last[: -len(label) - 1] + "/"
+        return bool(TRUST.search(bare) or TRUST_EXTRA.search(bare))
+    return False
 
 
 def reset_run() -> None:
@@ -329,7 +346,9 @@ def trust_candidates(domain: str) -> list[str]:
         except ValueError:
             continue
         if h == host and is_trust(u):
-            out.setdefault(_key(u), u)
+            # v26 (C37.E): one page once: /about-us and /about-us/ are one page (norm_url); the first spelling found
+            # (WordPress's own link comes first) is the one probed
+            out.setdefault(norm_url(u), u)
     return sorted(out.values())
 
 
@@ -357,8 +376,14 @@ def trust_check(ctx, site, cap: int = TRUST_PROBE_CAP) -> dict:
     cands = trust_candidates(site.domain)
     looked = {_key(r["url"]) for r in _read(site.domain)["pages"].values()
               if isinstance(r, dict) and r.get("url") and _recent(r.get("day") or "", day, PROBE_DAYS)}
+    # v26 (C37.E): a clean 200 of the crawler's own Googlebot fetch within PROBE_DAYS (header and meta robots read, its
+    # own day) is a look too; the probes run in parallel (each is one GET, recorded under store.LOCK)
+    looked |= {k for k, st in _crawl_rows(site.domain, day).items() if st.get("state") == "ok"}
     due = [u for u in cands if _key(u) not in looked][:cap]
-    probed = sum(1 for u in due if probe(site.domain, u, day, cap=cap) is not None)
+    from .http import pmap
+    probed = sum(1 for got in pmap(lambda u: probe(site.domain, u, day, cap=cap), due,
+                                   workers=max(1, min(4, int(getattr(site, "concurrency", 4) or 4))))
+                 if got is not None)
     ev = evidence(site.domain, day)
     mine = {_key(r["url"]) for r in store.read_json(store.data("prune", f"{site.domain}.json"), []) or []
             if isinstance(r, dict) and r.get("url")}

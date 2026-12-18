@@ -1,7 +1,7 @@
 """v25 (C36.H): the link pass reuses the crawler's same-day redirect and dead answers. No network."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from types import SimpleNamespace
 
 from aeo import outcomes, pagestate, searchdata, store
@@ -22,7 +22,9 @@ def test_the_link_pass_reuses_the_crawlers_same_day_redirect_answer(tmp_path, mo
          "final_canonical_self": True, "checked": str(DAY)}]})
     got = fixer.crawler_answers(Site(domain="example.com", name="E"), DAY)
     assert got == {exact_key(OLD): {"status": 301, "location": NEW}}
-    assert fixer.crawler_answers(Site(domain="example.com", name="E"), date(2026, 12, 9)) == {}   # same day only
+    # v26 (C37.D): a 301/308 counts while aeo.corpus remembers redirects (REDIRECT_DAYS), never before its check
+    assert fixer.crawler_answers(Site(domain="example.com", name="E"), DAY + timedelta(days=4)) == {}
+    assert fixer.crawler_answers(Site(domain="example.com", name="E"), DAY - timedelta(days=1)) == {}
     out = fixer.run(_ctx(("internal_redirect",)), Site(domain="example.com", name="Example", wordpress=True), apply=True)
     assert out["links_checked"]["crawl_reused"] == 1
     assert (OLD, True, False) not in calls             # origin/main resolves the address again (a HEAD)

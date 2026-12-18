@@ -59,7 +59,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
@@ -2139,17 +2139,21 @@ def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict
 
 
 def crawler_answers(site: Site, day) -> dict[str, dict]:
-    """exact key -> {"status", "location"} of the internal hrefs the crawler asked today (data/crawl/<domain>-
-    redirects.json, per-link `checked`) that answered a redirect (301/308) or 404/410 (C36.H). Other days: none."""
+    """exact key -> {"status", "location"} of the internal hrefs the crawler asked (data/crawl/<domain>-redirects.json,
+    per-link `checked`) that answered a redirect (301/308) within aeo.corpus REDIRECT_DAYS (v26, C37.D: the crawler
+    asks an href again every LINK_RECHECK_DAYS) or 404/410 today (C36.H). A check dated after `day` never counts."""
+    from ..corpus import REDIRECT_DAYS
+    since = str(date.fromisoformat(str(day)[:10]) - timedelta(days=REDIRECT_DAYS))
     data = store.read_json(store.data("crawl", f"{site.domain}-redirects.json"), None)
     if not isinstance(data, dict):
         return {}
     out: dict[str, dict] = {}
     for link in data.get("links") or []:
-        if not isinstance(link, dict) or str(link.get("checked") or "") != str(day) or not link.get("href"):
+        seen = str(link.get("checked") or "")[:10] if isinstance(link, dict) else ""
+        if not isinstance(link, dict) or not seen or seen > str(day) or not link.get("href"):
             continue
         st = link.get("status")
-        if st in REDIRECT_KEPT and link.get("location") or st in DEAD:
+        if st in REDIRECT_KEPT and link.get("location") and seen >= since or st in DEAD and seen == str(day):
             href = urljoin(str(link.get("source") or ""), html.unescape(str(link["href"])).strip()).split("#")[0]
             out[exact_key(href)] = {"status": st, "location": urljoin(href, str(link.get("location") or "")) or None}
     return out
