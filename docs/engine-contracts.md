@@ -2685,10 +2685,10 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
 
 ### C38.D Fix step: corpus reads in parallel (`WordPress.posts_by_ids`, `post_index`)
 - The 117 s fix step was gearuptofit's corpus sync (112 s: 692 posts by id, 100 a request, and 15 listing pages, one
-  after another) while no save could be sent (write budget full on 7 sites). Both reads now take `read_workers` pages
+  after another) while no save could be sent (write budget full on 6 sites). Both reads now take `read_workers` pages
   at a time (the fixer sets `link_workers`: at most 4, never above the site's concurrency), same order; a site that
   takes 2 at a time or fewer (mysticaldigits) is read one after another, as `all_posts`. Read-only GETs: no backup,
-  live re-check, revert, lock or quota path changed. Est. gearuptofit's sync ~112 s -> ~35-45 s and the step to the
+  live re-check, revert, lock or quota path changed. Est. gearuptofit's sync ~112 s -> ~35-45 s and the fix step to about the
   next-slowest site (~60 s), not measured.
 - No fixed sleep was on the critical path: the run applied 0 saves (POLITE_PAUSE, RECHECK_AFTER and the unlink /
   duplicate-draft waits only run around saves).
