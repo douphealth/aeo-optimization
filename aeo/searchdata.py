@@ -451,12 +451,29 @@ def stable_days(domain: str, known: dict[str, dict], log: dict | None = None) ->
 
 
 def _written_lately(domain: str, today: date) -> set[str]:
-    """norm urls this engine wrote within STABLE_MAX_DAYS (the pre-write baselines, C36.F): their index state is
-    measured on the normal schedule."""
-    doc = store.read_json(store.data("baselines", f"{domain}.json"), {}) or {}
+    """norm urls this engine wrote within STABLE_MAX_DAYS: their index state is measured on the normal schedule.
+    Read from the pre-write baselines (C36.F), every fixer record (data/fixes: the saved post `url` and a link's
+    `target`; seo_meta, duplicate_draft and link saves included, whatever their result) and every merge record
+    (data/consolidate: keeper and weak post) and prune record dated in the window (v26 review)."""
     cut = str(today - timedelta(days=STABLE_MAX_DAYS))
-    return {norm_url(k) for k, v in (doc.items() if isinstance(doc, dict) else [])
-            if isinstance(v, list) and any(isinstance(e, dict) and str(e.get("day") or "") >= cut for e in v)}
+    doc = store.read_json(store.data("baselines", f"{domain}.json"), {}) or {}
+    out = {norm_url(k) for k, v in (doc.items() if isinstance(doc, dict) else [])
+           if isinstance(v, list) and any(isinstance(e, dict) and str(e.get("day") or "") >= cut for e in v)}
+
+    def days(r: dict) -> list[str]:
+        d = [str(r.get(k) or "")[:10] for k in ("date", "day")]
+        d += [str((e.get("day") if isinstance(e, dict) else e) or "")[:10] for e in r.get("keeper_saves") or []]
+        return d
+    for name in ("fixes", "consolidate", "prune"):
+        recs = store.read_json(store.data(name, f"{domain}.json"), []) or []
+        for r in recs if isinstance(recs, list) else []:
+            if not isinstance(r, dict) or not any(d >= cut for d in days(r)):
+                continue
+            for u in (r.get("url"), r.get("target"), (r.get("keeper") or {}).get("url") if isinstance(r.get("keeper"), dict) else "",
+                      (r.get("weak") or {}).get("url") if isinstance(r.get("weak"), dict) else ""):
+                if u and isinstance(u, str):
+                    out.add(norm_url(u))
+    return out
 
 
 def interval_for(domain: str, today: date, known: dict[str, dict] | None = None, log=print):
@@ -475,6 +492,7 @@ def interval_for(domain: str, today: date, known: dict[str, dict] | None = None,
         k = norm_url(u)
         base = inspect_due_days(u)
         return base if k in wrote else max(base, min(STABLE_MAX_DAYS, held.get(k, 0)))
+    days.wrote = wrote      # type: ignore[attr-defined] - rests() exempts canaries the engine wrote lately
     return days, held
 
 
@@ -576,11 +594,14 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     def due(u: str) -> bool:
         return (known.get(norm_url(u)) or {}).get("inspected", "") < str(today - timedelta(days=due_days(u)))
 
+    wrote = getattr(due_days, "wrote", set())
+
     def rests(u: str) -> bool:
-        """A canary unchanged for CANARY_STABLE_DAYS that was inspected yesterday waits a day (v26)."""
+        """A canary unchanged for CANARY_STABLE_DAYS that was inspected yesterday waits a day (v26), unless this engine
+        wrote it within STABLE_MAX_DAYS."""
         k = norm_url(u)
         return ((known.get(k) or {}).get("inspected", "") == str(today - timedelta(days=1))
-                and held.get(k, 0) >= CANARY_STABLE_DAYS)
+                and held.get(k, 0) >= CANARY_STABLE_DAYS and k not in wrote)
     co = coord.active()
     if co is not None:
         room = co.inspect_room(site.domain, today)
@@ -610,7 +631,14 @@ def refresh_index(site: Site, sess, today: date, limit: int = 300, log=print, de
     except Exception as exc:  # noqa: BLE001 - a missing queue only loses the extra slice
         after = []
         log(f"[{site.domain}] recovery re-inspections skipped: {type(exc).__name__}")
-    follow = (after + [u for u in pending if (checks.get(u) or {}).get("http") == 200 and u not in after])[:min(12, limit//4)]
+    # v26 review (C37.A): verified recovery pages keep the normal 6-12 day schedule, not the stretched one
+    def due_normal(u: str) -> bool:
+        if (known.get(norm_url(u)) or {}).get("inspected", "") >= str(today - timedelta(days=inspect_due_days(u))):
+            return False
+        return co is None or co.should_inspect(site.domain, u, days=inspect_due_days(u), today=today, include_self=False).go
+    verified = [u for u in sorted(wanted, key=rank) if (checks.get(u) or {}).get("http") == 200 and u not in after
+                and norm_url(u) not in taken and due_normal(u)]
+    follow = (after + verified)[:min(12, limit//4)]
     taken.update(norm_url(u) for u in follow)
     todo = first + follow + [u for u in pending if norm_url(u) not in taken]
     taken |= {norm_url(u) for u in todo}
