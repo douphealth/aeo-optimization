@@ -881,12 +881,12 @@ def _execute(cmd: str, steps: list[str], ctx: Ctx, sites, args, cfg, day, ap, re
     if current:
         # close what a module re-evaluated and no longer finds: only the (source, site) pairs it reported (C6)
         summary["swept"] = store.sweep(current, day)
-        if summary["swept"]:
-            try:   # v25 (C36.G): who changed the swept rows' pages, from the stored saves
-                from . import outcomes
-                summary["swept_attributed"] = outcomes.attribute_sweeps(cfg, day)
-            except Exception as exc:  # noqa: BLE001 - attribution never fails a run
-                ctx.log(f"sweep attribution skipped: {type(exc).__name__}: {exc}")
+    if summary["steps"] and sites:
+        try:   # v25 (C36.G): who changed the swept rows' pages, from the stored saves; v27 (C38.B): closer closes
+            from . import outcomes      # with no closer and the last ATTRIBUTE_DAYS days too, swept today or not
+            summary["swept_attributed"] = outcomes.attribute_sweeps(cfg, day)
+        except Exception as exc:  # noqa: BLE001 - attribution never fails a run
+            ctx.log(f"sweep attribution skipped: {type(exc).__name__}: {exc}")
     if summary["steps"] and sites:
         # v15 (C25.6): routing once more after every step, so a row a later step raised (entity, publish-index, gsc...)
         # has its executor, priority, value and group today, not at tomorrow's standup

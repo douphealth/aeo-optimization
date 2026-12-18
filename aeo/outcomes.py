@@ -255,13 +255,84 @@ def _fix_rows(domain: str) -> list[dict]:
     return [f for f in rows if isinstance(f, dict) and f.get("result") in ("live", "saved", "unverified")]
 
 
+ATTRIBUTE_DAYS = 7     # v27 (C38.B): rows closed this many days back that still name no closer are looked at again
+# v27 (C38.B): site-level rows (no page named) whose work is any verified engine write of these kinds on the site:
+# index:concentrate asks to merge or noindex the weakest pages (prune or consolidate, under their own gates);
+# index:utility_in_sitemap is the ask whose utility pages prune noindexes (why "utility")
+SITE_KINDS = {"index:concentrate": ("prune", "consolidate"), "index:utility_in_sitemap": ("prune_utility",)}
+
+
+def _site_writes(domain: str, kinds: tuple[str, ...]) -> list[tuple[date, str]]:
+    """(day, what) of this engine's verified site-level writes: prune noindexes the live re-check confirmed
+    ("noindexed"), merges that stayed live ("merged")."""
+    from .modules import consolidate, prune
+    out = []
+    if "prune" in kinds or "prune_utility" in kinds:
+        for r in prune.records(domain):
+            d = _d(str((r or {}).get("date") or "")[:10]) if isinstance(r, dict) else None
+            if d and r.get("result") == "noindexed" and ("prune" in kinds or r.get("why") == "utility"):
+                out.append((d, f"prune noindex of {r.get('url')}"))
+    if "consolidate" in kinds:
+        for r in consolidate.records(domain):
+            d = _d(str((r or {}).get("date") or "")[:10]) if isinstance(r, dict) else None
+            if d and r.get("result") == "merged":
+                out.append((d, f"merge into {(r.get('keeper') or {}).get('url')}"))
+    return sorted(out)
+
+
+def _engine_touches(domain: str) -> dict[str, list]:
+    """norm URL -> (day, UTC time or None) of every save this engine may have made to the page: the fixer, refresh
+    and merge records (coord._derived), prune's records, and every "sent" line of the write journal (it may have
+    landed). A page's modified date within a day of one of these is never another writer's (conservative)."""
+    from . import coord, journal
+    from .modules import prune
+    from .modules.crawler import SAVE_OPS
+    out: dict[str, list] = {}
+
+    def add(url, d, t=None):
+        if url and d:
+            out.setdefault(norm_url(str(url)), []).append((d, t))
+    for r in coord._derived(domain):
+        if r.get("kind") == "edit":
+            add(r.get("url"), _d(str(r.get("day") or "")[:10]))
+    for r in prune.records(domain):
+        if isinstance(r, dict):
+            add(r.get("url"), _d(str(r.get("date") or "")[:10]))
+    for r in journal.entries(domain, journal.KEEP_DAYS):
+        if r.get("phase") == "sent" and r.get("op") in SAVE_OPS:
+            t = prune._utc(r.get("at"))
+            add(r.get("url"), t.date() if t else None, t)
+    return out
+
+
+def _lastmod_writer(site, urls: list[str], since: date, until: date, touches: dict) -> str:
+    """v27 (C38.B): who else changed the row's pages, from stored evidence only: the sitemap lastmod the crawler
+    recorded for the page (data/crawl lastmod_checked: WordPress's modified date when the page was last fetched).
+    A lastmod strictly between the day the row was raised and the day it closed, with no save of this engine
+    within a day of it, is another writer's change. A later lastmod hides what happened in the window: nothing."""
+    from .modules.prune import _utc
+    lastmods = (store.read_json(store.data("crawl", f"{site.domain}.json"), {}) or {}).get("lastmod_checked") or {}
+    for u in urls:
+        t = _utc(lastmods.get(norm_url(u)))
+        if t is None or not since < t.date() < until:
+            continue
+        if any(abs((d - t.date()).days) <= 1 for d, _ in touches.get(norm_url(u), ())):
+            continue
+        return f"WordPress modified {t.isoformat(timespec='minutes')} (sitemap lastmod) on {u}; no save of this engine explains it"
+    return ""
+
+
 def attribute_sweeps(cfg, day: date) -> int:
     """v25 (C36.G): who changed the pages of the rows the C6 sweep closed today. The sweep knows only that a module no
     longer finds the row; the stored saves (prune.engine_saves: this engine's records in data/fixes, prune and
     consolidate, and the sibling engines' published saves when the run's coordination is up) say who wrote to the
     row's pages between the day it was raised and the close: this engine with the row's own kind (routing.kind_of)
     is "engine", any other writer's save is "other_writer" (named), else the close stays unknown. Written onto
-    `closed_by` ("attributed", "by"); nothing else of the row changes. Returns how many were attributed."""
+    `closed_by` ("attributed", "by"); nothing else of the row changes. Returns how many were attributed.
+    v27 (C38.B): also closes a closer module gave without saying who did the work (indexation, publish-index:
+    closer() "unknown"), rows closed in the last ATTRIBUTE_DAYS days still unattributed (each judged up to its own
+    close day), site-level rows from the engine's verified prune and merge records (SITE_KINDS), and another writer
+    from the sitemap lastmod the crawler stored (_lastmod_writer). No request is made; nothing found stays unknown."""
     from .modules.prune import engine_saves, page_saves
     from .priority import row_urls
     from .routing import kind_of
@@ -269,11 +340,16 @@ def attribute_sweeps(cfg, day: date) -> int:
     sites = {s.domain: s for s in getattr(cfg, "sites", [])}
     saves: dict[str, dict] = {}
     fixes: dict[str, list[dict]] = {}
+    touches: dict[str, dict] = {}
+    oldest = day - timedelta(days=ATTRIBUTE_DAYS)
     n = 0
     for r in rows:
         cb = r.get("closed_by") or {}
-        if (r.get("status") != "done" or str(r.get("done") or "") != str(day) or cb.get("how") != "sweep"
-                or cb.get("attributed") or r.get("site") not in sites):
+        closed = _d(str(r.get("done") or ""))
+        if (r.get("status") != "done" or closed is None or not oldest <= closed <= day or cb.get("attributed")
+                or r.get("site") not in sites or r.get("closed_with")):
+            continue
+        if cb.get("how") != "sweep" and not (cb.get("how") == "closer" and closer(r) == "unknown"):
             continue
         site = sites[r["site"]]
         if site.domain not in saves:
@@ -283,7 +359,7 @@ def attribute_sweeps(cfg, day: date) -> int:
                 saves[site.domain] = {}
         urls, _ = row_urls(r, site)
         since = _d(r.get("added")) or date.min
-        hits = sorted({s for u in urls for s in page_saves(saves[site.domain], u) if since <= s.day <= day},
+        hits = sorted({s for u in urls for s in page_saves(saves[site.domain], u) if since <= s.day <= closed},
                       key=lambda s: (s.day, s.who, s.what))
         kind = kind_of(r)
         mine = [s for s in hits if s.who == "this engine" and kind and s.what == kind]
@@ -291,14 +367,25 @@ def attribute_sweeps(cfg, day: date) -> int:
             keys = {norm_url(u) for u in urls}
             mine = [SimpleNamespace(day=d) for f in fixes.setdefault(site.domain, _fix_rows(site.domain))
                     if f.get("fix") == kind and norm_url(str(f.get("target") or "")) in keys
-                    and (d := _d(f.get("date"))) and since <= d <= day]
+                    and (d := _d(f.get("date"))) and since <= d <= closed]
         other = [s for s in hits if s.who != "this engine"]
+        site_kinds = SITE_KINDS.get(str(r.get("source") or "")) if not urls else None
         if mine:
             cb.update(attributed="engine", by=f"this engine's {kind} on {mine[-1].day}")
         elif other:
             cb.update(attributed="other_writer", by="; ".join(s.label() for s in other[-3:]))
+        elif site_kinds and (done_ := [w for w in _site_writes(site.domain, site_kinds) if since <= w[0] <= closed]):
+            cb.update(attributed="engine", by=f"this engine's {done_[-1][1]} on {done_[-1][0]}")
         else:
-            continue
+            if site.domain not in touches:
+                try:
+                    touches[site.domain] = _engine_touches(site.domain)
+                except Exception:  # noqa: BLE001 - without this engine's saves no change can be called another's
+                    touches[site.domain] = None
+            who = _lastmod_writer(site, urls, since, closed, touches[site.domain]) if touches[site.domain] is not None else ""
+            if not who:
+                continue
+            cb.update(attributed="other_writer", by=who)
         r["closed_by"] = cb
         n += 1
     if n:
