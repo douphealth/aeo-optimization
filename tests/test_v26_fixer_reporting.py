@@ -82,5 +82,33 @@ def test_no_seo_bid_while_seo_auto_waits_or_only_held_reasons_remain(tmp_path, m
     assert allocation.gather(ctx, SITE)[0] == []
     hold["on"], reasons["r"] = False, ("truncated",)
     store.write_json(store.data("seo_auto", f"{SITE.domain}.json"),
-                     {"waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none)"})
+                     {"day": "2026-12-18", "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none)"})
     assert allocation.gather(ctx, SITE)[0] == []            # origin/main: the seo_title bid takes a slot
+    # v26 review: a stored "waiting" older than WAITING_DAYS says nothing of today: the bid comes back
+    store.write_json(store.data("seo_auto", f"{SITE.domain}.json"),
+                     {"day": "2026-12-01", "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none)"})
+    assert [b["kind"] for b in allocation.gather(ctx, SITE)[0]] == ["seo_title"]
+
+
+def test_stale_search_console_data_holds_seo_bids_like_seo_auto(tmp_path, monkeypatch):
+    """v26 review: seo_auto.run gets doctor.stale_for(gsc) and then keeps only HOLD_SAFE reasons; allocation.gather bid
+    every reason, so a CTR-only title took a slot seo-auto would refuse."""
+    from datetime import date
+    from aeo import allocation, store
+    from aeo.config import Config
+    from aeo.modules import doctor, refresh, seo_auto, tier_a
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    ctx = SimpleNamespace(cfg=Config(sites=[SITE], auto_fix=["seo_title"]), day=date(2026, 12, 18), log=lambda *a: None)
+    monkeypatch.setattr(fixer, "plan", lambda *a, **k: [])
+    monkeypatch.setattr(tier_a, "enabled", lambda ctx, site: False)
+    monkeypatch.setattr(refresh, "load", lambda domain: [])
+    monkeypatch.setattr(refresh, "hold", lambda day, domain=None: (False, ""))
+    monkeypatch.setattr(allocation, "writable", lambda *a, **k: "")
+    monkeypatch.setattr(seo_auto, "enabled_kinds", lambda ctx, site: ["seo_title"])
+    monkeypatch.setattr(seo_auto, "kind_reasons", lambda cfg, k: ("ctr",))
+    monkeypatch.setattr(seo_auto, "candidates", lambda site, day, kinds, rs, *a, **k: (
+        [{"url": "https://example.com/a/", "reasons": {"seo_title": list(rs["seo_title"])}}], {}))
+    assert [b["kind"] for b in allocation.gather(ctx, SITE)[0]] == ["seo_title"]
+    store.write_json(store.data("connections.json"), {"freshness": {SITE.domain: {"gsc": {"end": "2026-12-01"}}}})
+    assert doctor.stale_for(SITE.domain, doctor.WRITE_SOURCES["seo-auto"], ctx.day)
+    assert allocation.gather(ctx, SITE)[0] == []
