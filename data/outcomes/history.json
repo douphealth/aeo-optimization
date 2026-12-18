@@ -231,33 +231,31 @@
  },
  {
   "day": "2026-12-18",
-  "open": 198,
-  "owner": 63,
+  "open": 199,
+  "owner": 75,
   "unrouted": 0,
-  "rate": 0.318,
+  "rate": 0.377,
   "by_execution": {
-   "HUMAN_APPROVAL_REQUIRED": 139,
-   "AUTO_EXECUTE": 24,
-   "MONITOR": 35
+   "HUMAN_APPROVAL_REQUIRED": 151,
+   "MONITOR": 38,
+   "AUTO_EXECUTE": 10
   },
   "closed_7d": {
    "engine": 1,
    "owner": 0,
-   "unknown": 16,
+   "unknown": 10,
    "housekeeping": 0,
-   "other_writer": 0,
+   "other_writer": 7,
    "autonomous_rate": 1.0,
    "autonomous_rate_label": "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it",
-   "attributed": 1,
-   "attribution_coverage": 0.059,
-   "attribution_label": "1 of 17 non-housekeeping closes say who did the work",
-   "recorded_closer": 17,
+   "attributed": 8,
+   "attribution_coverage": 0.444,
+   "attribution_label": "8 of 18 non-housekeeping closes say who did the work",
+   "recorded_closer": 18,
    "unknown_by_module": {
-    "monetization": 5,
-    "seo": 5,
+    "monetization": 3,
     "aeo.modules.indexation": 3,
-    "aeo.modules.publish_index": 1,
-    "gsc": 1,
+    "seo": 3,
     "triage": 1
    }
   }

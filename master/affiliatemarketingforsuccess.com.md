@@ -8,7 +8,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 93 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
+- Open actions: 13
 - Google index: 1/93 sitemap URLs indexed (1%) · 20 crawled-not-indexed · 0 discovered · 72 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 4 clicks · 25 impressions · position 2.6 · 0 findings (period-over-period (api))
 - 90-day plan: +4093 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -19,16 +19,17 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 9 of 77 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
 | 285 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpres | crawler monitor | owner | open | 2026-12-08 |  |
-| 59 | shorten the title on 15 new/updated page(s), e.g. /review/blogify-ai-review/ | publish-to-index | owner | open | 2026-11-29 |  |
-| 80 | 72 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
-| 81 | concentrate: Google indexes 1 of 93 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
+| 59 | shorten the title on 14 new/updated page(s), e.g. /review/blogify-ai-review/ | publish-to-index | owner | open | 2026-11-29 |  |
+| 80 | 72 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 81 | concentrate: Google indexes 1 of 93 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 289 | fix broken internal link on 2 new/updated page(s), e.g. /ai/agility-writer-review/ | publish-to-index | agent | open | 2026-12-09 |  |
+| 289 | fix broken internal link on 2 new/updated page(s), e.g. /ai/agility-writer-review/ | publish-to-index | owner | open | 2026-12-09 |  |
+| 361 | shorten the meta description on 5 new/updated page(s), e.g. /blogging/start-affiliate-marketing-blog/ | publish-to-index | owner | open | 2026-12-18 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | grouped | open | 2026-11-28 |  |
 | 351 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /ai/perplexity-ai-affiliate-marketing/ | monetization | grouped | open | 2026-12-14 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | grouped | open | 2026-12-07 |  |
 | 238 | check /affiliate-marketing/the-ultimate-guide-to-affiliate-marketing still answers the question AI assistants sent readers for (indexed, readable, last edit unk | lost-citation alert | agent | open | 2026-12-06 |  |
-| 107 | add internal links to 29 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 107 | add internal links to 29 pages that need them (plan: data/links/affiliatemarketingforsuccess.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-11-30 |  |
 | 82 | drop 5 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
 | 276 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 121 | Bing indexes 12,810 URLs but the sitemap lists 93: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
@@ -146,6 +147,9 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 
 ## Changelog
 
+- 2026-12-18 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-18 published https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the meta description (356 chars)
+- 2026-12-18 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; re-check of an open row
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-19
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: GSC inspection queued for 2026-12-19
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the title (67 chars)
@@ -223,10 +227,7 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (68 chars); serve GPTBot the full page (15730 chars); add to the sitemap
 - 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
-- 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; re-check of an open row; fixes: shorten the title (69 chars)
-- 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (21485 chars); add to the sitemap
-- 2026-12-13 rechecked https://affiliatemarketingforsuccess.com/review/writesonic-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (21193 chars); add to the sitemap
-_… 143 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 146 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

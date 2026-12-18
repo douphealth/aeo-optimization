@@ -8,7 +8,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 130 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 16
+- Open actions: 15
 - Google index: 41/128 sitemap URLs indexed (32%) · 41 crawled-not-indexed · 29 discovered · 16 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 534 impressions · position 51.3 · 0 findings (period-over-period (api))
 - 90-day plan: +828 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,12 +20,11 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | 158 | Stop bulk date changes: 55 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
 | 286 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/advanced-techniques-in-business-nume | crawler monitor | owner | open | 2026-12-08 |  |
 | 322 | restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/ | crawler monitor | owner | open | 2026-12-11 |  |
-| 49 | shorten the title on 43 new/updated page(s), e.g. /understanding-the-essence-decoding-numerology-6/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 49 | shorten the title on 41 new/updated page(s), e.g. /the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | grouped | open | 2026-12-14 |  |
-| 224 | shorten the meta description on 1 new/updated page(s), e.g. /numerology-house-number-1-meaning/ | publish-to-index | watch | open | 2026-12-03 |  |
 | 315 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 334 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /numerology-chart/ | publish-to-index | owner | open | 2026-12-13 |  |
-| 226 | fix broken internal link on 3 new/updated page(s), e.g. /zodiac-12-september-sign/ | publish-to-index | agent | open | 2026-12-03 |  |
+| 334 | add Article/BlogPosting schema on 3 new/updated page(s), e.g. /corrections-policy/ | publish-to-index | owner | open | 2026-12-13 |  |
+| 226 | fix broken internal link on 3 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | agent | open | 2026-12-03 |  |
 | 335 | fix og:image on 1 new/updated page(s), e.g. /angel-number-222-meaning-in-love-twin-flames-career/ | publish-to-index | owner | open | 2026-12-13 |  |
 | 354 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-zodiac-signs-in-other-cultures/ | monetization | grouped | open | 2026-12-14 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | grouped | open | 2026-11-28 |  |
@@ -40,6 +39,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | 269 | decide on 107 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
 | 304 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com | group:monetization | owner | open | 2026-12-10 |  |
 | 331 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
+| 224 | shorten the meta description on 1 new/updated page(s), e.g. /numerology-house-number-1-meaning/ | publish-to-index | watch | done | 2026-12-03 | 2026-12-18 |
 | 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | done | 2026-11-30 | 2026-12-14 |
 | 134 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /life-path-numbers/ | monetization | owner | done | 2026-11-30 | 2026-12-14 |
 | 50 | use exactly one H1 on 2 new/updated page(s), e.g. /the-numerology-of-tarot-cards-how-can-tarot-cards-reveal-our-future/ | publish-to-index | owner | done | 2026-11-28 | 2026-12-12 |
@@ -162,6 +162,62 @@ _… 50 older lines in data/sections/mysticaldigits.com/_
 
 ## Changelog
 
+- 2026-12-18 published https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-4444-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-777-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-919-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-3333-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-1111-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-808-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-707-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/number-synchronicities-significance-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/11-22-angel-number-unlocking-hidden-meanings/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/how-to-read-numerology-chart/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/life-path-number-4-compatibility/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/the-power-of-life-path-number-1-2/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/career-best-suited-for-life-path-5/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/angel-number-1212-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/revealing-insights-into-16-numerology/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/star-signs-impact-numerology-true-impact/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/esoteric-numerology-spiritual-pathways/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-dream-interpretation/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-shadow-work/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/moon-sign-compatibility/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/chaldean-numerology-calculator/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/life-path-number-compatibility/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/pythagorean-numerology-calculator-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/love-compatibility-life-path-five-and-six-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/the-vibrant-world-of-number-5-in-numerology/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/how-to-check-numerology-for-baby-names/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-house-number-1-meaning/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/numerology-name-change-after-divorce/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://mysticaldigits.com/corrections-policy/; indexing: GSC Excluded by ‘noindex’ tag; fixes: add Article/BlogPosting schema
+- 2026-12-18 GSC inspection of https://mysticaldigits.com/ai-assisted-content-policy/: Discovered - currently not indexed
+- 2026-12-18 GSC inspection of https://mysticaldigits.com/about-alexios-papaioannou/: URL is unknown to Google
+- 2026-12-18 GSC inspection of https://mysticaldigits.com/cookie-policy/: Crawled - currently not indexed
+- 2026-12-18 GSC inspection of https://mysticaldigits.com/terms-and-conditions/: Crawled - currently not indexed
+- 2026-12-18 rechecked https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (95 chars); serve GPTBot the full page (13487 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (78 chars); serve GPTBot the full page (24621 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/astrology-and-yoga-benefits/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (71 chars); serve GPTBot the full page (18094 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/decode-the-secrets-of-24-number-numerology/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (68 chars); serve GPTBot the full page (19695 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (89 chars); serve GPTBot the full page (7870 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (11337 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/how-effective-is-numerology-2025/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (11148 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/how-to-use-astrology-dice/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; serve GPTBot the full page (34364 chars); fix 1 broken internal link(s), e.g. https://mysticaldigits.com/astrology-dice-guide; add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/numerology-self-expression/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (78 chars); serve GPTBot the full page (11611 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/numerology-spiritual-guidance/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (68 chars); serve GPTBot the full page (12646 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/numerology-spiritual-practices/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (13829 chars); add to the sitemap
+- 2026-12-18 rechecked https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (93 chars); serve GPTBot the full page (10025 chars); add to the sitemap
 - 2026-12-17 GSC inspection of https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/: indexed
 - 2026-12-17 GSC inspection of https://mysticaldigits.com/angel-number-2222-meaning/: indexed
 - 2026-12-17 GSC inspection of https://mysticaldigits.com/angel-number-999-meaning/: indexed
@@ -186,63 +242,7 @@ _… 50 older lines in data/sections/mysticaldigits.com/_
 - 2026-12-17 rechecked https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (82 chars); serve GPTBot the full page (14004 chars); add to the sitemap
 - 2026-12-17 rechecked https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; serve GPTBot the full page (18765 chars); fix 1 broken internal link(s), e.g. https://mysticaldigits.com/astronomy-basics/; add to the sitemap
 - 2026-12-17 rechecked https://mysticaldigits.com/the-numerology-of-coincidences-how-can-we-understand-the-meaning-of-the-numbers-we-see-in-our-lives/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (75 chars); serve GPTBot the full page (15440 chars); add to the sitemap
-- 2026-12-17 rechecked https://mysticaldigits.com/the-numerology-of-world-religions/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (70 chars); serve GPTBot the full page (10939 chars); add to the sitemap
-- 2026-12-17 rechecked https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (13338 chars); add to the sitemap
-- 2026-12-17 rechecked https://mysticaldigits.com/zodiac-12-september-sign/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; serve GPTBot the full page (20864 chars); fix 1 broken internal link(s), e.g. https://mysticaldigits.com/birthstone-2026/; add to the sitemap
-- 2026-12-16 published https://mysticaldigits.com/calculate-destiny-number-by-name/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/life-path-number-calculator/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/house-numerology-calculator-guide/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/life-path-number-7/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/angel-number-999-meaning/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/angel-number-2222-meaning/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/numerology-career-guidance/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/best-numerology-calculator/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://mysticaldigits.com/angel-number-111-meaning-in-love-twin-flames-career/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 GSC inspection of https://mysticaldigits.com/: indexed
-- 2026-12-16 rechecked https://mysticaldigits.com/decoding-the-hidden-meanings-behind-shanvi-numerology/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (25085 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/demystifying-natal-astrology-understanding-your-birth-chart/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (13801 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/navigating-lifes-journey-with-number-6/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (81 chars); serve GPTBot the full page (11023 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-compatibility-how-to-determine-compatibility-using-numerology/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (71 chars); serve GPTBot the full page (12891 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-for-personal-transformation/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (90 chars); serve GPTBot the full page (12404 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-house-number-51-meaning/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (8664 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-year-2025/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (78 chars); serve GPTBot the full page (10327 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/angel-number-222-meaning-in-love-twin-flames-career/; re-check of an open row; fixes: fix og:image (404)
-- 2026-12-16 rechecked https://mysticaldigits.com/astrology-for-beginners-guide/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (95 chars); serve GPTBot the full page (32068 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/astrology/; re-check of an open row; fixes: add Article/BlogPosting schema
-- 2026-12-16 rechecked https://mysticaldigits.com/daily-numerology-insights/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (17914 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/journey-to-self-discovery-life-path-number-twelve/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (12432 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/karmic-relationships-and-numerology/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (11011 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (10214 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-and-mindfulness/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (11154 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-chart/; re-check of an open row; fixes: add Article/BlogPosting schema
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-in-architecture-and-design/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (13062 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/numerology-name-numbers-reading-calculator/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (71 chars); serve GPTBot the full page (13897 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (75 chars); serve GPTBot the full page (8457 chars); add to the sitemap
-- 2026-12-16 rechecked https://mysticaldigits.com/personal-year-numerology/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (71 chars); serve GPTBot the full page (12971 chars); add to the sitemap
-- 2026-12-15 published https://mysticaldigits.com/; indexing: GSC inspection queued for 2026-12-16
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/numerology-name-change-after-divorce/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/pythagorean-numerology-calculator-guide/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/soul-urge-personal-profiles/: URL is unknown to Google
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-influence-of-master-numbers-in-love/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-power-of-life-path-number-1-2/: indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-role-of-birthdays-in-relationships/: Crawled - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-secrets-of-life-path-number-11/: Excluded by ‘noindex’ tag
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-wisdom-of-chinese-numerology/: Crawled - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/: URL is unknown to Google
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/unlocking-compatibility-between-life-paths-1-and-11/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/numerology-shadow-work/: URL is unknown to Google
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/numerology-stress-management/: URL is unknown to Google
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/personality-number-33-6-in-numerology/: Discovered - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/: Crawled - currently not indexed
-- 2026-12-15 GSC inspection of https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/: Discovered - currently not indexed
-- 2026-12-15 rechecked https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (11072 chars); add to the sitemap
-- 2026-12-15 rechecked https://mysticaldigits.com/how-is-number-3-in-numerology/; re-check of an open row; fixes: add to the sitemap
-- 2026-12-15 rechecked https://mysticaldigits.com/how-to-use-astrology-dice/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; serve GPTBot the full page (34199 chars); fix 1 broken internal link(s), e.g. https://mysticaldigits.com/astrology-dice-guide; add to the sitemap
-- 2026-12-15 rechecked https://mysticaldigits.com/numerology-in-business-choosing-successful-names/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; serve GPTBot the full page (13100 chars); add to the sitemap
-- 2026-12-15 rechecked https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/; re-check of an open row; fixes: add to the sitemap
-_… 928 older lines in data/sections/mysticaldigits.com/_
+_… 984 older lines in data/sections/mysticaldigits.com/_
 
 ## Entity audit
 

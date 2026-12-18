@@ -1,3 +1,48 @@
+- 2026-12-18 published https://micegoneguide.com/can-mice-climb-walls/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/snap-traps-for-mice/; indexing: GSC URL is unknown to Google
+- 2026-12-18 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-droppings/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/best-mouse-traps-for-homes/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: GSC indexed; fixes: shorten the title (77 chars)
+- 2026-12-18 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/signs-of-mice-infestation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/natural-mouse-repellents/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/diseases-from-mice/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: GSC Crawled - currently not indexed; fixes: shorten the title (67 chars)
+- 2026-12-18 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/foods-that-attract-mice/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-18 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/mice-allergy-risks/; indexing: GSC Discovered - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/safely-remove-mice/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/humane-mouse-traps/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/diy-mouse-traps/; indexing: GSC URL is unknown to Google
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/prevent-mice-in-kitchen/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/affiliate-disclosure/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-proofing/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-traps-baits/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-removal/; indexing: GSC indexed; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-18 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC Crawled - currently not indexed; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 published https://micegoneguide.com/review-methodology/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/editorial-policy-micegoneguide/; indexing: GSC Excluded by ‘noindex’ tag; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 published https://micegoneguide.com/safety-disclaimer-micegoneguide/; indexing: GSC Excluded by ‘noindex’ tag; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 GSC inspection of https://micegoneguide.com/privacy-policy/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/contact-us/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/terms-and-conditions/: Crawled - currently not indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/about-us/: Discovered - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/diseases-from-mice/: Crawled - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/foods-that-attract-mice/: indexed

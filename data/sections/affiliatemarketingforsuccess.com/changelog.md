@@ -1,3 +1,6 @@
+- 2026-12-18 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-18 published https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the meta description (356 chars)
+- 2026-12-18 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/; re-check of an open row
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-19
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/review/bramework-review/; indexing: GSC inspection queued for 2026-12-19
 - 2026-12-17 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; indexing: GSC inspection queued for 2026-12-19; fixes: shorten the title (67 chars)

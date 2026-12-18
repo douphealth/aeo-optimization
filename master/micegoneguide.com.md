@@ -8,7 +8,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 12
 - Google index: 28/46 sitemap URLs indexed (61%) · 14 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 2259 impressions · position 42.9 · 1 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -21,17 +21,18 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 212 | set an og:image on 1 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 38 | add Article/BlogPosting schema on 4 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 212 | set an og:image on 3 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 362 | shorten the meta description on 1 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | watch | open | 2026-12-18 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
 | 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what food do mice like"; "what can mice not eat | seo:questions | grouped | open | 2026-12-07 |  |
 | 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | grouped | open | 2026-12-07 |  |
 | 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
-| 105 | add internal links to 2 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 105 | add internal links to 2 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
 | 119 | Bing indexes 1,004 URLs but the sitemap lists 46: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 298 | Content that needs first-hand facts: 4 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
 | 327 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 345 | review /review-methodology/ (suppressed-historical): review indexability conflict | triage:suppressed-historical | owner | open | 2026-12-14 |  |
+| 345 | review /review-methodology/ (suppressed-historical): review indexability conflict | triage:suppressed-historical | watch | open | 2026-12-14 |  |
 | 346 | review /safety-disclaimer-micegoneguide/ (suppressed-historical): review indexability conflict | triage:suppressed-historical | owner | open | 2026-12-14 |  |
 | 347 | review /editorial-policy-micegoneguide/ (suppressed-historical): review indexability conflict | triage:suppressed-historical | owner | open | 2026-12-14 |  |
 | 360 | Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; this engine does not ch | pages:trust_noindex | owner | open | 2026-12-18 |  |
@@ -100,6 +101,51 @@ Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after con
 
 ## Changelog
 
+- 2026-12-18 published https://micegoneguide.com/can-mice-climb-walls/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/snap-traps-for-mice/; indexing: GSC URL is unknown to Google
+- 2026-12-18 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-droppings/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/best-mouse-traps-for-homes/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: GSC indexed; fixes: shorten the title (77 chars)
+- 2026-12-18 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/signs-of-mice-infestation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/natural-mouse-repellents/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/diseases-from-mice/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: GSC Crawled - currently not indexed; fixes: shorten the title (67 chars)
+- 2026-12-18 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/foods-that-attract-mice/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-18 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/mice-allergy-risks/; indexing: GSC Discovered - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/safely-remove-mice/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/humane-mouse-traps/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-car/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/diy-mouse-traps/; indexing: GSC URL is unknown to Google
+- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/prevent-mice-in-kitchen/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/affiliate-disclosure/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-proofing/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-traps-baits/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://micegoneguide.com/mouse-removal/; indexing: GSC indexed; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-18 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC Crawled - currently not indexed; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 published https://micegoneguide.com/review-methodology/; indexing: GSC indexed
+- 2026-12-18 published https://micegoneguide.com/editorial-policy-micegoneguide/; indexing: GSC Excluded by ‘noindex’ tag; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 published https://micegoneguide.com/safety-disclaimer-micegoneguide/; indexing: GSC Excluded by ‘noindex’ tag; fixes: add Article/BlogPosting schema; set an og:image
+- 2026-12-18 GSC inspection of https://micegoneguide.com/privacy-policy/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/contact-us/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/terms-and-conditions/: Crawled - currently not indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/: indexed
+- 2026-12-18 GSC inspection of https://micegoneguide.com/about-us/: Discovered - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/diseases-from-mice/: Crawled - currently not indexed
 - 2026-12-17 GSC inspection of https://micegoneguide.com/foods-that-attract-mice/: indexed
@@ -135,52 +181,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 7 pages after con
 - 2026-12-13 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
 - 2026-12-13 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: Crawled - currently not indexed
 - 2026-12-13 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
-- 2026-12-13 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-13 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
-- 2026-12-13 rechecked https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; re-check of an open row; fixes: add Article/BlogPosting schema
-- 2026-12-13 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
-- 2026-12-11 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC inspection queued for 2026-12-13
-- 2026-12-11 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: GSC inspection queued for 2026-12-13; fixes: shorten the title (77 chars)
-- 2026-12-11 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC inspection queued for 2026-12-13
-- 2026-12-11 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: GSC inspection queued for 2026-12-13
-- 2026-12-11 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC inspection queued for 2026-12-13
-- 2026-12-10 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
-- 2026-12-10 rechecked https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; re-check of an open row; fixes: add Article/BlogPosting schema
-- 2026-12-10 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
-- 2026-12-10 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
-- 2026-12-10 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-05 GSC inspection of https://micegoneguide.com: indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/how-to-remove-mice-droppings-safely/: indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/rodent-infestation-cleanup-protocols/: Crawled - currently not indexed
-- 2026-12-05 GSC inspection of https://micegoneguide.com/where-to-place-mouse-traps/: indexed
-- 2026-12-04 GSC inspection of https://micegoneguide.com/mouse-traps-baits/: indexed
-- 2026-12-03 published https://micegoneguide.com; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
-- 2026-12-03 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
-- 2026-12-03 published https://micegoneguide.com/how-to-remove-mice-droppings-safely/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05; fixes: shorten the title (77 chars)
-- 2026-12-03 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
-- 2026-12-03 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
-- 2026-12-03 published https://micegoneguide.com/where-to-place-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
-- 2026-12-03 published https://micegoneguide.com/mouse-traps-baits/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-04
-- 2026-12-03 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC inspection queued for 2026-12-05
-- 2026-12-03 published https://micegoneguide.com/mouse-elimination-plan/; indexing: IndexNow skipped, GSC inspection queued for 2026-12-05; fixes: add Article/BlogPosting schema; set an og:image
-- 2026-12-01 published https://micegoneguide.com/mouse-droppings/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://micegoneguide.com/signs-of-mice-infestation/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed
-- 2026-12-01 published https://micegoneguide.com/natural-mouse-repellents/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
-- 2026-12-01 published https://micegoneguide.com/diseases-from-mice/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed
-- 2026-12-01 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed; fixes: shorten the title (67 chars)
-- 2026-12-01 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Crawled - currently not indexed; fixes: add to llms.txt
-- 2026-12-01 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: IndexNow skipped, GSC indexed; fixes: add FAQPage schema (15 Q&A visible)
-- 2026-12-01 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add FAQPage schema (6 Q&A visible); add to llms.txt
-- 2026-12-01 published https://micegoneguide.com/mice-allergy-risks/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC Discovered - currently not indexed
-- 2026-12-01 published https://micegoneguide.com/humane-mouse-traps/; indexing: IndexNow skipped: no INDEXNOW_KEY, GSC indexed; fixes: add to llms.txt
-- 2026-12-01 published https://micegoneguide.com/diy-mouse-traps/; indexing: IndexNow skipped, GSC Crawled - currently not indexed; fixes: add FAQPage schema (10 Q&A visible)
-- 2026-12-01 published https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/; indexing: IndexNow skipped, GSC indexed; fixes: add Article/BlogPosting schema; add to llms.txt
-- 2026-12-01 published https://micegoneguide.com/mouse-removal/; indexing: IndexNow skipped, GSC indexed; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
-_… 99 older lines in data/sections/micegoneguide.com/_
+_… 144 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

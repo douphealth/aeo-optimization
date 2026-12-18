@@ -1,3 +1,45 @@
+- 2026-12-18 published https://plantastichaven.com/spider-plant-family/; indexing: GSC inspection queued for 2026-12-19
+- 2026-12-18 published https://plantastichaven.com/is-your-spider-plant-dying/; indexing: GSC inspection queued for 2026-12-19; fixes: fix og:image (404)
+- 2026-12-18 published https://plantastichaven.com/best-environment-for-philodendron-care/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (404)
+- 2026-12-18 published https://plantastichaven.com/philodendron-pink-princess-care/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-white-knight-care/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/pothos-and-philodendron-differences/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/pothos-yellow-leaves/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/houseplant-vs-fish-tank/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/terrarium-building-for-beginners/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/diy-macrame-plant-hangers/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/houseplants-for-bathrooms/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-verrucosum/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-propagation-methods-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-undulata-cinderella/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-shangri-la/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/string-of-pearls-plant-care/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/are-spider-plants-toxic-to-cats/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/crochet-house-plants-patterns/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/philodendron-care/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/terracotta-pots-for-indoor-plants/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/succulent-soil-mix/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/snake-plant-soil-mix/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/maranta-vs-calathea/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/mold-on-houseplant-soil/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/brown-spots-on-houseplant-leaves/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/snake-plant-propagation/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (68 chars)
+- 2026-12-18 published https://plantastichaven.com/snake-plant-yellow-leaves/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (69 chars)
+- 2026-12-18 published https://plantastichaven.com/snake-plant-watering-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/snake-plant-care-guide/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (70 chars)
+- 2026-12-18 published https://plantastichaven.com/snake-plant-light-requirements/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (70 chars)
+- 2026-12-18 published https://plantastichaven.com/monstera-not-splitting/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (72 chars)
+- 2026-12-18 published https://plantastichaven.com/monstera-yellow-leaves/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (66 chars)
+- 2026-12-18 published https://plantastichaven.com/monstera-watering-guide/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/pothos-propagation/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 published https://plantastichaven.com/yellow-house-plants/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-18 GSC inspection of https://plantastichaven.com/how-to-repot-houseplants/: indexed
+- 2026-12-18 GSC inspection of https://plantastichaven.com/transplanting-spider-plants/: indexed
 - 2026-12-17 GSC inspection of https://plantastichaven.com/can-spider-plants-live-outside/: indexed
 - 2026-12-17 GSC inspection of https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/: indexed
 - 2026-12-17 GSC inspection of https://plantastichaven.com/dripping-water-in-philodendron-plants/: indexed

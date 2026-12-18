@@ -1,3 +1,17 @@
+- 2026-12-18 published https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/; indexing: GSC indexed
+- 2026-12-18 published https://frenchyfab.com/terms-and-conditions/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://frenchyfab.com/privacy-policy/; indexing: GSC Crawled - currently not indexed
+- 2026-12-18 published https://frenchyfab.com/cookie-policy/; indexing: GSC URL is unknown to Google
+- 2026-12-18 GSC inspection of https://frenchyfab.com/french-bulldog-overheating-playbook/: Crawled - currently not indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/: indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/: URL is unknown to Google
+- 2026-12-18 GSC inspection of https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/: Discovered - currently not indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/: Discovered - currently not indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/french-bulldog-hiking/: Crawled - currently not indexed
+- 2026-12-18 GSC inspection of https://frenchyfab.com/french-bulldog-separation-anxiety/: Discovered - currently not indexed
+- 2026-12-18 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars)
+- 2026-12-18 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars)
 - 2026-12-17 GSC inspection of https://frenchyfab.com/common-french-bulldog-breathing-issues/: indexed
 - 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Crawled - currently not indexed
 - 2026-12-17 GSC inspection of https://frenchyfab.com/french-bulldog-care-guide/: Crawled - currently not indexed
