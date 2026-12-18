@@ -2633,3 +2633,74 @@ write ceiling (`aeo/limits.py`), a prune or consolidate gate, an update hold or 
   lacks and is at most `WAITING_DAYS` (3) old; an older one says nothing of today. During a Google update hold, or
   while the doctor finds the Search Console data stale (`doctor.stale_for`, C27.E, as `seo_auto.run` gets it), it
   bids only `seo_auto.HOLD_SAFE` reasons, as `seo_auto.run` writes.
+
+## C38 Engine v27: shared-quota contention, close attribution, crawl and fix time, one owner-queue route (2026-12-18)
+
+Measured on the 2026-12-18 morning record (engine v25; v26 merged after it and is not yet measured in production) and
+main's stored data. Nothing here changes a write ceiling (`aeo/limits.py`: 3 requests a site in 24 hours, 8 in 7
+days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the C6 rule for `crawler monitor:robots`.
+
+### C38.A Shared quota and lock compare-and-swap (`sharedlocks.cas_attempts`, `limits.reserve_shared`)
+- A compare-and-swap loop makes at least `CAS_TRIES` (5) attempts, then more while `CAS_BUDGET_SECONDS` (3 s) have not
+  passed, at most `CAS_MAX_TRIES` (60), with jittered exponential back-off (0.02 s x 2^n, capped at 0.5 s, x 0.5-1.0)
+  and no sleep after the last. `reserve_shared`, `Locker.acquire` and `Locker.release` use it (each is the same
+  FileCAS `.guard` / GitHub 409 contention case).
+- `reserve_shared` reads the clock after each read of the record: a reservation another process stamped after this
+  call started is not "in the future".
+- Fail closed as before: a CAS never confirmed raises `shared_budget_unknown`; a missing or malformed record is never
+  bootstrapped. Cause of the red main CI: five tries in ~0.3 s lost to a descheduled winner holding the guard, and the
+  clock read before the loop, gave `held:shared_budget_unknown` instead of `held:site_24h` (a lost write slot when two
+  processes reserve on one site).
+
+### C38.B Close attribution (`outcomes.attribute_sweeps`)
+- Also judged: closer closes that name no closer (`closed_by.how` "closer", `closer()` unknown: indexation,
+  publish-index), and every unattributed close of the last `ATTRIBUTE_DAYS` (7) days, each up to its own close day.
+  The autopilot runs it after every run with steps, swept today or not.
+- "engine" for a site-level row (no page named) when this engine's verified record of the work exists in the row's
+  window (`SITE_KINDS`): `index:concentrate` a prune noindex with result `noindexed` or a merge with result `merged`;
+  `index:utility_in_sitemap` a prune noindex whose `why` is `utility`.
+- "other_writer" when the sitemap lastmod the crawler stored for one of the row's pages (`data/crawl/<domain>.json`
+  `lastmod_checked`, WordPress's modified date at the last fetch) falls strictly between the day the row was raised
+  and the day it closed, and no save of this engine (coord._derived records, prune records, write-journal "sent"
+  lines) is within a day of it. A later lastmod hides the window: nothing is said. No request is made; anything else
+  stays unknown, never guessed.
+- Replay on main's data (17 non-housekeeping closes in the 7 days to 2026-12-18, writes suppressed): attribution
+  coverage 1/17 (0.059) -> 6/17 (0.353): 5 other_writer (#50, #112, #134, #241, #270). The 11 left: no engine record of
+  the work, no lastmod in the window (later or none), and sibling saves are read only inside a run.
+
+### C38.C Crawl: a redirect's Location is not fetched twice (`crawler.link_answers`)
+- Profile of the 2,508 crawl requests of 2026-12-18 (from the run record and data/crawl, no fetch): page GETs 1,704
+  (Googlebot 764, GPTBot 340, OAI-SearchBot / ClaudeBot / PerplexityBot / Bingbot 150 each on the full-crawler set of
+  ~20 pages a site), internal-link checks 382 (309 first hops, 73 redirect Locations), trust probes 118, llms.txt HEADs
+  plus robots.txt, sitemaps and llms files 304 (est. ~240 HEADs).
+- `check_links` takes a Location's final answer from this run's own Googlebot GET of that exact address (a clean 200
+  served there with no redirect, not walled or unverifiable) or from a C32.D-fresh sitemap page's clean stored row (as
+  `llms_known`); a page whose fetch today failed is always asked again. Replay of `-redirects.json`: 27 of the 73
+  Locations were the same GET again (measured); with fresh rows up to 60 (upper bound, lastmod assumed unchanged).
+  Each saved request is also a second of the one-a-second link pacing.
+- Not changed (contract or detection): the full crawler set per UA (a WAF or CDN rule answers per User-Agent, which
+  no other UA's fetch shows), comparison/top-demand/critical/recent pages fetched daily even when fresh (C32.D keeps
+  them daily: on gearuptofit 93 "best/vs" URLs a day, est. up to ~90 GETs the owner could release), and the llms.txt
+  rotation (gearuptofit's 1,391 links rotate every ~12 days, beyond LLMS_OK_DAYS: no repeat to cut).
+
+### C38.D Fix step: corpus reads in parallel (`WordPress.posts_by_ids`, `post_index`)
+- The 117 s fix step was gearuptofit's corpus sync (112 s: 692 posts by id, 100 a request, and 15 listing pages, one
+  after another) while no save could be sent (write budget full on 7 sites). Both reads now take `read_workers` pages
+  at a time (the fixer sets `link_workers`: at most 4, never above the site's concurrency), same order; a site that
+  takes 2 at a time or fewer (mysticaldigits) is read one after another, as `all_posts`. Read-only GETs: no backup,
+  live re-check, revert, lock or quota path changed. Est. gearuptofit's sync ~112 s -> ~35-45 s and the step to the
+  next-slowest site (~60 s), not measured.
+- No fixed sleep was on the critical path: the run applied 0 saves (POLITE_PAUSE, RECHECK_AFTER and the unlink /
+  duplicate-draft waits only run around saves).
+
+### C38.E Owner queue (`routing.trust_listed`)
+- Owner-visible rows on 2026-12-18 (executor owner, not grouped): 63. By source: publish-to-index 21 (engine-prepared
+  proposals: one decision per URL, C26.A), group:monetization 8, crawler monitor 7 (6 sitemap-drop research rows: an
+  unpublish or noindex by another writer is no proof of intent; 1 bytes drop), gsc:cannibalization 4 (research found
+  different intents: content work), group:content 4, seo:template 3 (a plugin setting), triage:suppressed-historical 3,
+  group:noindex 2, one each for index:discovery, index:concentrate, links, crawler monitor:robots, triage:noindex,
+  monetization, group:entity-facts, group:revenue-tracking, gsc:ctr_opportunity, fix (a Link Whisper keyword link)
+  and pages:trust_noindex. All but one are the owner's by the existing contract.
+- A `triage:suppressed-historical` row whose page an open `pages:trust_noindex` row lists is info naming that row:
+  the same indexing decision is asked there. Replay: 63 -> 62 (#345). Est. 60 once v26's trust check lists the two
+  `-micegoneguide` policy pages (#346, #347) too.
