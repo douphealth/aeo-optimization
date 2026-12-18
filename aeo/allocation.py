@@ -139,8 +139,19 @@ def gather(ctx, site, log=print, free_n: int = 2) -> tuple[list[dict], list[str]
     try:
         from .modules import seo_auto
         kinds = seo_auto.enabled_kinds(ctx, site)
+        reasons = {k: tuple(seo_auto.kind_reasons(ctx.cfg, k)) for k in kinds}
+        # v26 (C37.F): bid only what seo_auto.run would write today: nothing while its last run waited for the helper
+        # or an SEO plugin (stored data/seo_auto, no request), and during a Google update hold only HOLD_SAFE reasons
+        last = store.read_json(store.data("seo_auto", f"{site.domain}.json"), {}) or {}
+        if kinds and isinstance(last, dict) and last.get("waiting"):
+            kinds = []
         if kinds:
-            cands, _ = seo_auto.candidates(site, ctx.day, kinds, {k: seo_auto.kind_reasons(ctx.cfg, k) for k in kinds})
+            from .modules import refresh as R
+            if R.hold(ctx.day, site.domain)[0]:
+                reasons = {k: tuple(r for r in v if r in seo_auto.HOLD_SAFE) for k, v in reasons.items()}
+                kinds = [k for k in kinds if reasons.get(k)]
+        if kinds:
+            cands, _ = seo_auto.candidates(site, ctx.day, kinds, {k: reasons[k] for k in kinds})
             for c in cands:
                 for kind in [k for k in kinds if (c.get("reasons") or {}).get(k)] or kinds[:1]:
                     bids.append(_bid(kind, c["url"], sd, "engine SEO field", reasons=list((c.get("reasons") or {}).get(kind) or ())))

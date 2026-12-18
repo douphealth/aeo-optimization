@@ -290,6 +290,12 @@ def route(r: dict, sx) -> tuple[str, str]:
         why = gate_watch(kind, sx.runs, domain)
         if why:
             return "info", why
+        if kind in WRITABLE_CHECKED:
+            # v26 (C37.F): the site-wide hold of the writer's gate (churn.defer) counts for a row naming no page too
+            # (the links-plan row): the fixer skips the whole kind while it holds
+            from . import churn
+            if wait := churn.defer(domain, sx.day, kind):
+                return "info", f"auto_fix {kind} leaves this row: {wait[:220]}"
         if urls and kind in WRITABLE_CHECKED:     # v25: the writer's own gate refuses every page of the row today
             from .allocation import writable
             refused = [w for u in urls if (w := writable(domain, kind, u, sx.day, target=u if kind == "internal_links" else None))]
