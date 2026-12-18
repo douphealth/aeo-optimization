@@ -1,0 +1,124 @@
+{
+ "pages": {
+  "https://mysticaldigits.com/about-us": {
+   "url": "https://mysticaldigits.com/about-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/about-us/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/about-us/": {
+   "url": "https://mysticaldigits.com/about-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/affiliate-disclosure": {
+   "url": "https://mysticaldigits.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/affiliate-disclosure/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/affiliate-disclosure/": {
+   "url": "https://mysticaldigits.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/contact-us": {
+   "url": "https://mysticaldigits.com/contact-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/contact-us/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/contact-us/": {
+   "url": "https://mysticaldigits.com/contact-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/cookie-policy": {
+   "url": "https://mysticaldigits.com/cookie-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/cookie-policy/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/cookie-policy/": {
+   "url": "https://mysticaldigits.com/cookie-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/corrections-policy": {
+   "url": "https://mysticaldigits.com/corrections-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/corrections-policy/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/corrections-policy/": {
+   "url": "https://mysticaldigits.com/corrections-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/privacy-policy": {
+   "url": "https://mysticaldigits.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/privacy-policy/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/privacy-policy/": {
+   "url": "https://mysticaldigits.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/review-methodology": {
+   "url": "https://mysticaldigits.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/review-methodology/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/review-methodology/": {
+   "url": "https://mysticaldigits.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/terms-and-conditions": {
+   "url": "https://mysticaldigits.com/terms-and-conditions",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://mysticaldigits.com/terms-and-conditions/",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/terms-and-conditions/": {
+   "url": "https://mysticaldigits.com/terms-and-conditions/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ }
+}

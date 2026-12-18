@@ -1,10 +1,15 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-23 (C36.A)"
+  }
+ ],
  "owner": [],
- "candidates": 0,
- "ymyl_pages": 0,
+ "candidates": 1,
+ "ymyl_pages": 1,
  "counts": {},
  "timing": {
   "select": 0.0,
@@ -12,6 +17,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.6
+  "seconds": 0.5
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 217,
  "patches": [
   {
@@ -13,6 +13,13 @@
    "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "why": "the post's featured image (REST read)"
+  },
+  {
+   "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-18"
   }
  ]
 }

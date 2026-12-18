@@ -173,5 +173,23 @@
   "linked_unknown": 8,
   "suppressed": false,
   "source": "inspection"
+ },
+ {
+  "date": "2026-12-18",
+  "inspected": "2026-12-18",
+  "total": 79,
+  "indexed": 39,
+  "counts": {
+   "indexed": 39,
+   "crawled": 13,
+   "discovered": 17,
+   "unknown": 9,
+   "technical": 1
+  },
+  "crawl_recency": 0.532,
+  "crawled_30d": 42,
+  "linked_unknown": 7,
+  "suppressed": false,
+  "source": "inspection"
  }
 ]

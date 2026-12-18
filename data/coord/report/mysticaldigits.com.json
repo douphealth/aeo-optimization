@@ -1,6 +1,6 @@
 {
  "domain": "mysticaldigits.com",
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,20 +36,20 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-16)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 28 internal-link suggestions for the owner (autopilot.json of 2026-12-18)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 426,
-  "inspected_by_both_7d": 421,
+  "inspected_by_both_7d": 423,
   "posts_edited_by_both": 145,
   "posts_edited_by_both_3d": 18,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 426,
-    "inspected_by_both_7d": 421,
+    "inspected_by_both_7d": 423,
     "posts_edited_by_both": 145,
     "posts_edited_by_both_3d": 18,
     "direction": {
@@ -59,9 +59,9 @@
       "same_day": 13
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 27,
+      "we_duplicated_them": 35,
       "they_duplicated_us": 1,
-      "same_day": 393
+      "same_day": 387
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 14,
@@ -78,9 +78,9 @@
     "same_day": 13
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 27,
+    "we_duplicated_them": 35,
     "they_duplicated_us": 1,
-    "same_day": 393
+    "same_day": 387
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 14,
@@ -96,9 +96,9 @@
     "same_day": 1
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 27,
+    "we_duplicated_them": 35,
     "they_duplicated_us": 1,
-    "same_day": 346
+    "same_day": 342
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -108,9 +108,9 @@
   }
  },
  "inspect_today": {
-  "left": 1848,
+  "left": 1830,
   "used": {
-   "douphealth/aeo-optimization": 2
+   "douphealth/aeo-optimization": 20
   },
   "unknown": [
    "douphealth/index-engine"

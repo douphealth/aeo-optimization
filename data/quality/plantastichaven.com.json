@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-04",
-    "modified": 1,
-    "share": 0.007,
-    "engine": 0
-   },
    {
     "date": "2026-12-05",
     "modified": 1,
@@ -67,6 +61,12 @@
     "modified": 9,
     "share": 0.067,
     "engine": 0
+   },
+   {
+    "date": "2026-12-17",
+    "modified": 3,
+    "share": 0.022,
+    "engine": 0
    }
   ],
   "max_share": 0.119,
@@ -103,7 +103,7 @@
     "methodology"
    ],
    "affiliate_links": 2,
-   "clicks_28d": 9
+   "clicks_28d": 8
   },
   {
    "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
@@ -334,10 +334,10 @@
   }
  ],
  "content": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "year": 2026,
   "audited": 162,
-  "wordpress_day": "2026-12-11",
+  "wordpress_day": "2026-12-18",
   "wordpress_posts": 136,
   "wordpress_complete": true,
   "stale_year_pages": 2,

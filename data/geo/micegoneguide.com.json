@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "version": 1,
  "site": "micegoneguide.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-17",
-   "end": "2026-12-14",
+   "start": "2026-11-18",
+   "end": "2026-12-15",
    "age_days": 3,
-   "queries": 594,
+   "queries": 601,
    "pages": 32,
    "stale": false
   },
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-13",
    "end": "2026-12-10",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 246,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-12",
-   "end": "2026-12-16",
+   "start": "2026-11-13",
+   "end": "2026-12-17",
    "age_days": 1,
    "stale": false
   },
@@ -34,29 +34,29 @@
    "pages": 46,
    "important": 23,
    "checked_oldest": "2026-12-17",
-   "checked_newest": "2026-12-17",
-   "age_days": 0,
+   "checked_newest": "2026-12-18",
+   "age_days": 1,
    "v2_rows": 46,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
-   "updated": "2026-12-10",
-   "age_days": 7,
+   "updated": "2026-12-17",
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 16,
+   "age_days": 17,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-17"
+   "updated": "2026-12-18"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-12",
-   "end": "2026-12-16"
+   "start": "2026-11-13",
+   "end": "2026-12-17"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 2,
@@ -127,27 +127,27 @@
     {
      "url": "https://micegoneguide.com/mouse-droppings/",
      "clicks": 30,
-     "impressions": 1836
+     "impressions": 1843
     },
     {
      "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
      "clicks": 17,
-     "impressions": 2153
+     "impressions": 2157
     },
     {
      "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
      "clicks": 20,
-     "impressions": 1474
+     "impressions": 1473
     },
     {
      "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
      "clicks": 22,
-     "impressions": 676
+     "impressions": 672
     },
     {
      "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
      "clicks": 16,
-     "impressions": 874
+     "impressions": 876
     },
     {
      "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
@@ -157,12 +157,12 @@
     {
      "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
      "clicks": 1,
-     "impressions": 814
+     "impressions": 837
     },
     {
      "url": "https://micegoneguide.com/can-mice-climb-walls/",
      "clicks": 6,
-     "impressions": 606
+     "impressions": 607
     }
    ]
   },
@@ -186,17 +186,17 @@
   "pages": [
    {
     "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-    "impressions": 2153,
+    "impressions": 2157,
     "clicks": 17,
-    "queries": 60,
+    "queries": 64,
     "intents": {
      "core": {
-      "queries": 34,
-      "impressions": 139
+      "queries": 36,
+      "impressions": 142
      },
      "how": {
-      "queries": 20,
-      "impressions": 87
+      "queries": 21,
+      "impressions": 88
      },
      "what": {
       "queries": 3,
@@ -205,11 +205,15 @@
      "yes_no": {
       "queries": 3,
       "impressions": 3
+     },
+     "best": {
+      "queries": 1,
+      "impressions": 1
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 9,
+    "seen": 10,
     "not_seen": [
      {
       "q": "how to clean mouse shit off of metal",
@@ -240,20 +244,20 @@
       "seen": false
      }
     ],
-    "not_seen_total": 17,
-    "not_seen_impressions": 23,
+    "not_seen_total": 18,
+    "not_seen_impressions": 24,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://micegoneguide.com/mouse-droppings/",
-    "impressions": 1836,
+    "impressions": 1843,
     "clicks": 30,
-    "queries": 36,
+    "queries": 37,
     "intents": {
      "core": {
-      "queries": 24,
-      "impressions": 268
+      "queries": 25,
+      "impressions": 275
      },
      "what": {
       "queries": 10,
@@ -308,13 +312,13 @@
    },
    {
     "url": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
-    "impressions": 1474,
+    "impressions": 1473,
     "clicks": 20,
-    "queries": 33,
+    "queries": 32,
     "intents": {
      "core": {
-      "queries": 21,
-      "impressions": 80
+      "queries": 20,
+      "impressions": 79
      },
      "how": {
       "queries": 10,
@@ -365,13 +369,13 @@
    },
    {
     "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-    "impressions": 874,
+    "impressions": 876,
     "clicks": 16,
     "queries": 44,
     "intents": {
      "core": {
       "queries": 24,
-      "impressions": 47
+      "impressions": 49
      },
      "yes_no": {
       "queries": 12,
@@ -426,40 +430,47 @@
    },
    {
     "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
-    "impressions": 814,
+    "impressions": 837,
     "clicks": 1,
-    "queries": 77,
+    "queries": 81,
     "intents": {
      "how": {
       "queries": 47,
-      "impressions": 164
+      "impressions": 173
      },
      "core": {
-      "queries": 24,
-      "impressions": 49
+      "queries": 26,
+      "impressions": 55
+     },
+     "yes_no": {
+      "queries": 3,
+      "impressions": 8
      },
      "what": {
-      "queries": 3,
-      "impressions": 4
+      "queries": 4,
+      "impressions": 6
      },
      "best": {
       "queries": 1,
-      "impressions": 3
-     },
-     "yes_no": {
-      "queries": 2,
       "impressions": 3
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 38,
+    "seen": 39,
     "not_seen": [
      {
       "q": "how to get rid of rodents in walls",
       "intent": "how",
       "impressions": 8,
       "position": 85.4,
+      "seen": false
+     },
+     {
+      "q": "can exterminators get rid of mice in walls",
+      "intent": "yes_no",
+      "impressions": 5,
+      "position": 9.4,
       "seen": false
      },
      {
@@ -475,17 +486,10 @@
       "impressions": 3,
       "position": 91.0,
       "seen": false
-     },
-     {
-      "q": "can mice chew through walls",
-      "intent": "yes_no",
-      "impressions": 2,
-      "position": 3.5,
-      "seen": false
      }
     ],
-    "not_seen_total": 15,
-    "not_seen_impressions": 31,
+    "not_seen_total": 16,
+    "not_seen_impressions": 36,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -548,17 +552,17 @@
    },
    {
     "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
-    "impressions": 676,
+    "impressions": 672,
     "clicks": 22,
     "queries": 33,
     "intents": {
      "how": {
-      "queries": 21,
-      "impressions": 74
+      "queries": 22,
+      "impressions": 73
      },
      "what": {
-      "queries": 8,
-      "impressions": 22
+      "queries": 7,
+      "impressions": 20
      },
      "core": {
       "queries": 3,
@@ -588,7 +592,7 @@
    },
    {
     "url": "https://micegoneguide.com/can-mice-climb-walls/",
-    "impressions": 606,
+    "impressions": 607,
     "clicks": 6,
     "queries": 10,
     "intents": {
@@ -742,7 +746,7 @@
     {
      "q": "copper mesh vs steel wool for mice",
      "page": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
-     "impressions": 3,
+     "impressions": 4,
      "position": 3.0
     },
     {
@@ -774,8 +778,8 @@
  },
  "entity_consistency": {
   "status": "measured",
-  "updated": "2026-12-10",
-  "age_days": 7,
+  "updated": "2026-12-17",
+  "age_days": 1,
   "surfaces": 2,
   "conflicts": 0,
   "by_owner": {},
@@ -921,21 +925,21 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-17",
+  "crawled": "2026-12-18",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-19",
-   "end": "2026-12-16"
+   "start": "2026-11-20",
+   "end": "2026-12-17"
   },
   "prior": {
-   "start": "2026-10-22",
-   "end": "2026-11-18"
+   "start": "2026-10-23",
+   "end": "2026-11-19"
   },
   "sessions": 1,
-  "prior_sessions": 2,
+  "prior_sessions": 1,
   "by_source": [
    {
     "source": "perplexity",
@@ -973,7 +977,7 @@
   "losses": [],
   "losses_status": "held",
   "losses_reason": "December 2026 core update rolling out: held until Search Console has 7 days of data after it ends",
-  "updated": "2026-12-17"
+  "updated": "2026-12-18"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1022,10 +1026,10 @@
    "page": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 2,153 impressions, 17 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 2,157 impressions, 17 clicks",
    "metric": "impressions",
-   "value": 2153,
-   "est": "est. 2,153 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 2157,
+   "est": "est. 2,157 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1038,10 +1042,10 @@
    "page": "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1,474 impressions, 20 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1,473 impressions, 20 clicks",
    "metric": "impressions",
-   "value": 1474,
-   "est": "est. 1,474 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 1473,
+   "est": "est. 1,473 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1054,10 +1058,10 @@
    "page": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 3/7 terms of \"How Small a Hole Can a Mouse Fit Through? Entry Gap Guide\"); 0 of 8 FAQ answers do not answer first; 676 impressions, 22 clicks",
+   "evidence": "lead: partly (first 70 words cover 3/7 terms of \"How Small a Hole Can a Mouse Fit Through? Entry Gap Guide\"); 0 of 8 FAQ answers do not answer first; 672 impressions, 22 clicks",
    "metric": "impressions",
-   "value": 676,
-   "est": "est. 676 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 672,
+   "est": "est. 672 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1070,10 +1074,10 @@
    "page": "https://micegoneguide.com/where-to-place-mouse-traps/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 424 impressions, 1 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 415 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 424,
-   "est": "est. 424 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 415,
+   "est": "est. 415 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1086,10 +1090,10 @@
    "page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 152 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 8 FAQ answers do not answer first; 156 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 152,
-   "est": "est. 152 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 156,
+   "est": "est. 156 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1102,7 +1106,7 @@
    "page": "https://micegoneguide.com/snap-traps-for-mice",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-19..2026-12-16: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-20..2026-12-17: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",

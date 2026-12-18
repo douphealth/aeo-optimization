@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -23,7 +23,7 @@
    {
     "date": "2026-12-09",
     "modified": 17,
-    "share": 0.123,
+    "share": 0.122,
     "engine": 0
    },
    {
@@ -35,7 +35,7 @@
    {
     "date": "2026-12-11",
     "modified": 11,
-    "share": 0.08,
+    "share": 0.079,
     "engine": 0
    },
    {
@@ -47,7 +47,7 @@
    {
     "date": "2026-12-15",
     "modified": 11,
-    "share": 0.08,
+    "share": 0.079,
     "engine": 0
    },
    {
@@ -57,14 +57,14 @@
     "engine": 0
    }
   ],
-  "max_share": 0.123,
+  "max_share": 0.122,
   "alert": true,
-  "posts": 138,
+  "posts": 139,
   "bulk": {
    "date": "2026-12-09",
    "owner_modified": 17,
    "engine": 0,
-   "posts": 138,
+   "posts": 139,
    "visible": 15,
    "clicks_28d": 0,
    "urls": [
@@ -95,7 +95,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 14,
+   "affiliate_links": 11,
    "clicks_28d": 0
   },
   {
@@ -106,7 +106,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 12,
+   "affiliate_links": 10,
    "clicks_28d": 0
   },
   {
@@ -117,7 +117,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 10,
+   "affiliate_links": 7,
    "clicks_28d": 0
   },
   {
@@ -128,7 +128,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 10,
+   "affiliate_links": 7,
    "clicks_28d": 0
   },
   {
@@ -139,7 +139,17 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 9,
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+   "title": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
+   "intent": "best",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
@@ -150,7 +160,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 9,
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
@@ -161,7 +171,7 @@
     "first_hand",
     "own_photos"
    ],
-   "affiliate_links": 9,
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
@@ -172,28 +182,7 @@
     "first_hand",
     "own_photos"
    ],
-   "affiliate_links": 9,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
-   "title": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
-   "intent": "best",
-   "missing": [
-    "first_hand"
-   ],
-   "affiliate_links": 8,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
-   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
-   ],
-   "affiliate_links": 7,
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
@@ -204,14 +193,25 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 6,
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 5,
    "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "year": 2026,
-  "audited": 150,
+  "audited": 154,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 150,
   "wordpress_complete": true,

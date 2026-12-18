@@ -602,7 +602,7 @@
   "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page)",
+  "detail": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the live page yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-11 (change not on the page); re-check window ended (14 days after the save, 2 look(s)); last seen 2026-12-11: change not on the page; never confirmed live",
   "anchors_sig": "8118599b70",
   "anchor": "Half Marathon Training",
   "post_id": 87992,
@@ -610,7 +610,9 @@
   "at": "2026-12-03T15:20:24Z",
   "live_status": 200,
   "rechecked": "2026-12-11",
-  "rechecks": 2
+  "rechecks": 2,
+  "final": "re-check window ended (14 days after the save, 2 look(s)); last seen 2026-12-11: change not on the page; never confirmed live",
+  "final_on": "2026-12-18"
  },
  {
   "date": "2026-12-03",
@@ -1186,7 +1188,7 @@
   "url": "https://gearuptofit.com/nutrition/high-calorie-healthy-foods/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-17 (change not on the page)",
+  "detail": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-18 (change not on the page)",
   "redirects": {
    "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now": "https://gearuptofit.com/fitness-and-health-calculators/calculate-bmi-bmr-and-whr-now/",
    "https://gearuptofit.com/nutrition/gearuptofit": "https://gearuptofit.com/about-us/"
@@ -1205,15 +1207,15 @@
   "kept_modified": true,
   "at": "2026-12-12T03:45:28Z",
   "live_status": 200,
-  "rechecked": "2026-12-17",
-  "rechecks": 5
+  "rechecked": "2026-12-18",
+  "rechecks": 6
  },
  {
   "date": "2026-12-12",
   "url": "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-17 (change not on the page)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-18 (change not on the page)",
   "redirects": {
    "https://gearuptofit.com/nutrition/how-to-achieve-metabolic-flexibility/gearuptofit": "https://gearuptofit.com/about-us/"
   },
@@ -1229,8 +1231,8 @@
   "kept_modified": true,
   "at": "2026-12-12T03:45:32Z",
   "live_status": 200,
-  "rechecked": "2026-12-17",
-  "rechecks": 5
+  "rechecked": "2026-12-18",
+  "rechecks": 6
  },
  {
   "date": "2026-12-12",
@@ -1699,7 +1701,7 @@
   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
   "fix": "meta_trim",
   "result": "saved",
-  "detail": "meta description cut from 172 to 72 characters at a sentence or clause end; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-17 (change not on the page)",
+  "detail": "meta description cut from 172 to 72 characters at a sentence or clause end; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a cache-bypassing fetch on 2026-12-18 (change not on the page)",
   "before": {
    "description": "Discover the best pills to reduce belly fat with our top picks for 2024. Uncover effective solutions and find the right products to help you achieve your weight loss goals."
   },
@@ -1712,8 +1714,8 @@
   "kept_modified": true,
   "at": "2026-12-12T03:47:03Z",
   "live_status": 200,
-  "rechecked": "2026-12-17",
-  "rechecks": 5
+  "rechecked": "2026-12-18",
+  "rechecks": 6
  },
  {
   "date": "2026-12-12",
@@ -4196,7 +4198,7 @@
   "target": "https://gearuptofit.com/review/brooks-ghost-18/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"DNA Loft\" → https://gearuptofit.com/review/brooks-ghost-18/; the address redirects to https://gearuptofit.com/review/best-running-shoes/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-17 (the address redirects to https://gearuptofit.com/review/best-running-shoes/: the saved post is not the page served there)",
+  "detail": "\"DNA Loft\" → https://gearuptofit.com/review/brooks-ghost-18/; the address redirects to https://gearuptofit.com/review/best-running-shoes/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-18 (the address redirects to https://gearuptofit.com/review/best-running-shoes/: the saved post is not the page served there)",
   "anchors_sig": "18dcf70ccd",
   "anchor": "DNA Loft",
   "how": "pair",
@@ -4211,8 +4213,8 @@
   "intervention_id": "21e2a425fabb51b51b96a1575fbac093",
   "actor": "fixer",
   "workflow_run": "49454827135",
-  "rechecked": "2026-12-17",
-  "rechecks": 2
+  "rechecked": "2026-12-18",
+  "rechecks": 3
  },
  {
   "date": "2026-12-15",

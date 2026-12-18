@@ -1,0 +1,3 @@
+date,site,url,target,fix,result,detail
+2026-12-18,gearuptogrow.com,,https://gearuptogrow.com/personal-development/life-management/,internal_links,skipped,"target not linked: in the internal_links holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)"
+2026-12-18,gearuptogrow.com,https://gearuptogrow.com/productivity/mental-clarity-guide/,,internal_redirect,info,"the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is a Link Whisper keyword link (keyword ""How to Improve Mental Clarity When Your Mind Feels Crowded""): change its address in the plugin's keyword settings; the engine never edits it (the plugin re-adds it on save and moves the post's modified date)"

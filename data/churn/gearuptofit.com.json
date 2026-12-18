@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-18",
+ "source": "corpus",
+ "window_days": 7,
+ "total": 1401,
+ "redated": 278,
+ "by_others": 278,
+ "share": 0.198,
+ "threshold": 0.2,
+ "over": false,
+ "examples": [
+  "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
+  "https://gearuptofit.com/review/nike-vaporfly-4/",
+  "https://gearuptofit.com/review/garmin-forerunner-570/",
+  "https://gearuptofit.com/review/garmin-forerunner-165/",
+  "https://gearuptofit.com/review/pixel-watch-5/"
+ ]
+}

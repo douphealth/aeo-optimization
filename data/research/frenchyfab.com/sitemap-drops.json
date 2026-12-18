@@ -1,49 +1,42 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "urls": [
   {
-   "url": "https://frenchyfab.com/cookie-policy",
-   "day": "2026-12-10",
-   "cause": "on purpose: a trust or utility page: out of the sitemap on purpose",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 100.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 0.0
-   }
-  },
-  {
    "url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection",
-   "day": "2026-12-10",
+   "day": "2026-12-18",
    "http": 200,
    "final_url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
    "robots": "noindex",
-   "canonical": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
+   "canonical": "",
    "walled": false,
-   "wp_status": "",
+   "wp_status": "publish",
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 1.0
+    "ga4_sessions": 3.0
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-names-2025-guide",
-   "day": "2026-12-10",
+   "day": "2026-12-18",
    "http": 200,
    "final_url": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
    "robots": "noindex",
-   "canonical": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
+   "canonical": "",
    "walled": false,
-   "wp_status": "",
+   "wp_status": "publish",
    "cause": "noindex",
-   "demand": {}
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
   }
  ],
  "causes": {
-  "on purpose: a trust or utility page: out of the sitemap on purpose": 1,
   "noindex": 2
  },
  "demand_sources": {

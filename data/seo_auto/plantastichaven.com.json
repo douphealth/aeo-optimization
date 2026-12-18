@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -8,13 +8,7 @@
  "skipped": [
   {
    "url": "https://plantastichaven.com/houseplants-for-mental-health/",
-   "kind": "seo_description",
-   "reason": "no answer-like sentence about the page's topic in its first paragraphs"
-  },
-  {
-   "url": "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
-   "kind": "seo_title",
-   "reason": "the composed title fails the no-new-facts check: the question 'Are Terracotta Pots Good for Indoor Plants?' is not asked on the page"
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-19 (C36.A)"
   }
  ],
  "update_hold": "December 2026 core update rolling out: held until Search Console has 7 days of data after it ends",
@@ -26,8 +20,8 @@
   "pages": 2,
   "suffix": "",
   "site_clicks": 6,
-  "site_expected": 217.8,
-  "ratio": 0.109,
+  "site_expected": 228.8,
+  "ratio": 0.105,
   "ctr_suppressed": false
  },
  "counts": {

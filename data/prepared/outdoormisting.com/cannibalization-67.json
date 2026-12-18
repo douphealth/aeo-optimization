@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 67,
  "pages": [
   {
@@ -55,63 +55,6 @@
     "gsc_clicks": 12.0,
     "gsc_impressions": 4325.0,
     "bing_clicks": 11.0,
-    "ga4_sessions": 0.0
-   }
-  },
-  {
-   "url": "https://outdoormisting.com/future-trends-outdoor-cooling-solutions/",
-   "title": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide [2024] - outdoormisting.com",
-   "h1": "7 Surprising Outdoor Cooling Solutions: Ultimate Guide [2024]",
-   "terms": [
-    "2024",
-    "2025",
-    "atmospheric",
-    "awaits",
-    "challenges",
-    "com",
-    "conclusion",
-    "considerations",
-    "cooler",
-    "coolers",
-    "cooling",
-    "eco",
-    "evaporative",
-    "friendly",
-    "future",
-    "generation",
-    "guide",
-    "heat",
-    "innovations",
-    "iot",
-    "island",
-    "level",
-    "mitigation",
-    "molecular",
-    "nanotechnology",
-    "outdoor",
-    "outdoormisting",
-    "personal",
-    "policy",
-    "quantum",
-    "regulation",
-    "resources",
-    "revolution",
-    "role",
-    "smart",
-    "solutions",
-    "surprising",
-    "sustainable",
-    "technologies",
-    "ultimate",
-    "urban",
-    "water",
-    "ways",
-    "work"
-   ],
-   "demand": {
-    "gsc_clicks": 17.0,
-    "gsc_impressions": 2219.0,
-    "bing_clicks": 1.0,
     "ga4_sessions": 0.0
    }
   },
@@ -172,8 +115,8 @@
    }
   }
  ],
- "overlap": 0.23,
- "verdict": "different intents (title/heading overlap 23%): no redirect; sharpen each page's angle",
+ "overlap": 0.32,
+ "verdict": "different intents (title/heading overlap 32%): no redirect; sharpen each page's angle",
  "redirect_map": [],
  "note": "proposal only: the engine redirects nothing; a merge goes through consolidate's gates or the owner"
 }

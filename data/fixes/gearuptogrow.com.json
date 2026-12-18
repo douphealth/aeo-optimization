@@ -1456,5 +1456,23 @@
   "post_id": 5973,
   "href": "https://gearuptogrow.com/mental-wellness/mental-clarity/",
   "detail": "the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is in the post again after this engine changed it on 2026-12-16; it is a Link Whisper keyword link (keyword \"Mental Clarity\"): change its address where it is set (the plugin's keyword settings), the engine leaves this link alone"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/life-management/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "target not linked: in the internal_links holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)",
+  "anchors_sig": "b5bf6cbd10"
+ },
+ {
+  "date": "2026-12-18",
+  "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+  "fix": "internal_redirect",
+  "result": "info",
+  "post_id": 4284,
+  "href": "https://gearuptogrow.com/mental-wellness/mental-clarity/",
+  "detail": "the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is a Link Whisper keyword link (keyword \"How to Improve Mental Clarity When Your Mind Feels Crowded\"): change its address in the plugin's keyword settings; the engine never edits it (the plugin re-adds it on save and moves the post's modified date)"
  }
 ]

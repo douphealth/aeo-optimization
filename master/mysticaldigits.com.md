@@ -1,13 +1,13 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 118 articles
+- AEO page score: 87/100 over 122 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 122 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 130 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 16
 - Google index: 41/128 sitemap URLs indexed (32%) · 41 crawled-not-indexed · 29 discovered · 16 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 534 impressions · position 51.3 · 0 findings (period-over-period (api))
@@ -18,7 +18,7 @@ _Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 158 | Stop bulk date changes: 55 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
-| 286 | put the URLs back in the sitemap on 6 page(s), e.g. https://mysticaldigits.com/advanced-techniques-in-business-numerology | crawler monitor | owner | open | 2026-12-08 |  |
+| 286 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/advanced-techniques-in-business-nume | crawler monitor | owner | open | 2026-12-08 |  |
 | 322 | restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/ | crawler monitor | owner | open | 2026-12-11 |  |
 | 49 | shorten the title on 43 new/updated page(s), e.g. /understanding-the-essence-decoding-numerology-6/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | grouped | open | 2026-12-14 |  |
@@ -273,6 +273,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -295,7 +296,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-17_
+_Week to 2026-12-18_
 
 ## Docs answerability
 

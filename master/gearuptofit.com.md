@@ -1,13 +1,13 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 79/100 over 454 articles
+- AEO page score: 79/100 over 455 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 468 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 469 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 19
 - Google index: 1/468 sitemap URLs indexed (0%) · 73 crawled-not-indexed · 0 discovered · 394 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 29 impressions · position 14.9 · 0 findings (period-over-period (api))
@@ -17,7 +17,7 @@ _Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 188 of 439 posts (43%) on gearuptofit.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
+| 151 | Stop bulk date changes: 188 of 440 posts (43%) on gearuptofit.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 381 new/updated page(s), e.g. /weight-loss/what-to-wear-in-a-sauna-to-lose-weight/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 375 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 291 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptofit.com/fitness/5-effective-ways-to-improve-you | crawler monitor | owner | open | 2026-12-10 |  |
@@ -316,6 +316,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -338,7 +339,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-17_
+_Week to 2026-12-18_
 
 ## Docs answerability
 

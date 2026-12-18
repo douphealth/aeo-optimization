@@ -1,13 +1,13 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 74 articles
+- AEO page score: 87/100 over 74 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 79 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 81 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 13
 - Google index: 39/79 sitemap URLs indexed (49%) · 13 crawled-not-indexed · 17 discovered · 9 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 2905 impressions · position 30.2 · 6 findings (period-over-period (api))
@@ -42,7 +42,7 @@ _Generated 2026-12-17 from data/ by the AEO engine. Do not edit by hand: change 
 | 299 | Content that needs first-hand facts: 7 pages on gearuptogrow.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write ex | group:content | owner | open | 2026-12-10 |  |
 | 300 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on gearuptogrow.com | group:monetization | owner | open | 2026-12-10 |  |
 | 328 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 359 | 1 link(s) the engine fixed came back in their posts (e.g. a Link Whisper keyword link): the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is  | fix | owner | open | 2026-12-17 |  |
+| 359 | 1 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://gearuptogrow.com/m | fix | owner | open | 2026-12-17 |  |
 | 76 | concentrate: Google indexes 38 of 109 URLs (35%). Merge or noindex the weakest 1 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | done | 2026-11-30 | 2026-12-14 |
 | 214 | set an og:image on 2 new/updated page(s), e.g. /health/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-10 |
 | 146 | use exactly one H1 on 1 new/updated page(s), e.g. /learning-development/self-expression/ | publish-to-index | owner | done | 2026-12-01 | 2026-12-09 |
@@ -251,6 +251,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-16 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-15 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-10 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -273,7 +274,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-17_
+_Week to 2026-12-18_
 
 ## Docs answerability
 

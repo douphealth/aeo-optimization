@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -14,8 +14,8 @@
   "pages": 1,
   "suffix": "",
   "site_clicks": 0,
-  "site_expected": 12.4,
-  "ratio": 0.618,
+  "site_expected": 13.1,
+  "ratio": 0.604,
   "ctr_suppressed": true
  },
  "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none) (never a date move for a title)"

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -8,122 +8,22 @@
  "skipped": [
   {
    "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/sales-email-prompt/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/ai-prompt-framework-youtube-script-retention-hooks/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/chatgpt-system-prompt-ecommerce-product-description-bulk-generation/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/ai-workflow-saas-churn-prediction-retention-emails/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/cta-copy-prompt/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
-   "kind": "seo_description",
-   "reason": "its first answer-like sentence is too long and has no clause end to cut at"
-  },
-  {
-   "url": "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/galactic-empires-and-political-intrigue/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
-   "reason": "held: this engine saved this post on 2026-12-15 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-elizabethan-era-intrigue-and-conquest/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
-   "reason": "held: this engine saved this post on 2026-12-15 (internal_links); one edit per post in 3 days unless the last one failed its live check"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
-   "kind": "seo_title",
-   "reason": "the brand suffix is the site's pattern: kept (the title is long in Search only by it)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/underwater-worlds-and-aquatic-civilizations/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
-  },
-  {
-   "url": "https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts/",
-   "kind": "seo_title",
-   "reason": "the SEO plugin's title differs from what the page serves (another plugin or the theme sets it): not changed"
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-22 (C36.A)"
   }
  ],
  "update_hold": "December 2026 core update rolling out: held until Search Console has 7 days of data after it ends",
  "candidates": 21,
  "stats": {
-  "seo_description_not_seen_by_google": 12,
-  "seo_title_not_seen_by_google": 23,
+  "seo_description_not_seen_by_google": 11,
+  "seo_title_not_seen_by_google": 21,
   "seo_title_candidates": 20,
-  "prune_or_consolidate": 1,
   "seo_description_candidates": 1,
   "about_site_or_utility": 2,
   "pages": 21,
   "suffix": " | EfficientGPTPrompts",
   "site_clicks": 1,
-  "site_expected": 12.3,
-  "ratio": 0.649,
+  "site_expected": 14.0,
+  "ratio": 0.617,
   "ctr_suppressed": true
  },
  "counts": {

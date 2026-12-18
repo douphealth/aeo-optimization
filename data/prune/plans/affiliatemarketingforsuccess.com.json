@@ -1,5 +1,5 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "share": 0.011,
  "blockers": [],
  "skipped": {
@@ -15,12 +15,20 @@
  "utility": [],
  "engine_edits": {
   "explained": {
-   "this engine": 14
+   "this engine": 12,
+   "revision check": 2
   },
   "not_read": [
    "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]
  },
  "edit_review": [],
+ "revision_review": {
+  "read": 2,
+  "cleared": 2,
+  "owner": 0,
+  "kept": 0,
+  "failed": 0
+ },
  "picks": []
 }

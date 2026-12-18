@@ -1,0 +1,124 @@
+{
+ "pages": {
+  "https://frenchyfab.com/about-us": {
+   "url": "https://frenchyfab.com/about-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/about-us/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/about-us/": {
+   "url": "https://frenchyfab.com/about-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/affiliate-disclosure": {
+   "url": "https://frenchyfab.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/affiliate-disclosure/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/affiliate-disclosure/": {
+   "url": "https://frenchyfab.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/contact-us": {
+   "url": "https://frenchyfab.com/contact-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/contact-us/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/contact-us/": {
+   "url": "https://frenchyfab.com/contact-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/cookie-policy": {
+   "url": "https://frenchyfab.com/cookie-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/cookie-policy/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/cookie-policy/": {
+   "url": "https://frenchyfab.com/cookie-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/editorial-policy": {
+   "url": "https://frenchyfab.com/editorial-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/editorial-policy/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/editorial-policy/": {
+   "url": "https://frenchyfab.com/editorial-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/privacy-policy": {
+   "url": "https://frenchyfab.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/privacy-policy/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/privacy-policy/": {
+   "url": "https://frenchyfab.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/review-methodology": {
+   "url": "https://frenchyfab.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/review-methodology/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/review-methodology/": {
+   "url": "https://frenchyfab.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://frenchyfab.com/terms-and-conditions": {
+   "url": "https://frenchyfab.com/terms-and-conditions",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://frenchyfab.com/terms-and-conditions/",
+   "source": "live look"
+  },
+  "https://frenchyfab.com/terms-and-conditions/": {
+   "url": "https://frenchyfab.com/terms-and-conditions/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ }
+}

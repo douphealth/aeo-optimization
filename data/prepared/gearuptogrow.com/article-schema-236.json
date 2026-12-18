@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 236,
  "patches": [
   {
@@ -15,9 +15,10 @@
     },
     "datePublished": "2026-09-21",
     "dateModified": "2026-12-05",
-    "image": "https://m.media-amazon.com/images/I/417nMGle9rL._SL160_.jpg"
+    "image": "https://gearuptogrow.com/wp-content/uploads/2026/09/gearuptogrow-com-focus-habit-reset.webp"
    },
-   "why": "built only from the page's own title, H1, dates, author and image"
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-18"
   }
  ]
 }

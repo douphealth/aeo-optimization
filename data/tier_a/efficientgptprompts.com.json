@@ -1,66 +1,29 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "picked": [],
  "skipped": [
   {
-   "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/lgbtq-ya-story-ideas/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/royal-love-affairs/",
+   "url": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
    "reason": "summary: the title asks no question (not read)"
   },
   {
-   "url": "https://efficientgptprompts.com/ancient-civilizations-myths-and-realities/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/disability-representation-prompts/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/holiday-romance-adventures/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/reflections-in-a-cup-of-coffee/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-changing-landscape-of-news-media/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-human-condition/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/urban-rhythms-and-cityscapes/",
+   "url": "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
    "reason": "summary: the title asks no question (not read)"
   }
  ],
  "owner": [],
- "candidates": 11,
- "claims_remembered": 2,
+ "candidates": 2,
+ "claims_remembered": 3,
  "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 2,
-  "tier_a_quick_answer_tried": 2
+  "tier_a_claims_remembered": 3
  },
  "timing": {
   "select": 0.0,
-  "reads": 4.5,
+  "reads": 0.0,
   "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 3,
-  "seconds": 8.8
+  "posts_read": 0,
+  "seconds": 1.2
  }
 }

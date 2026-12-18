@@ -108,5 +108,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-24"
+ },
+ "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/": {
+  "day": "2026-12-18",
+  "operation_id": "5e70ce7f23ca726d7814456a940a1c45",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
+ },
+ "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/": {
+  "day": "2026-12-18",
+  "operation_id": "b4bd3233c95142529d5092433d217006",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
  }
 }

@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-18",
+ "source": "corpus",
+ "window_days": 7,
+ "total": 50,
+ "redated": 16,
+ "by_others": 16,
+ "share": 0.32,
+ "threshold": 0.2,
+ "over": true,
+ "examples": [
+  "https://micegoneguide.com/best-bait-for-mouse-traps/",
+  "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+  "https://micegoneguide.com/mouse-droppings/",
+  "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+  "https://micegoneguide.com/signs-of-mice-infestation/"
+ ]
+}

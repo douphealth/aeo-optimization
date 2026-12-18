@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-18",
+ "source": "corpus",
+ "window_days": 7,
+ "total": 163,
+ "redated": 37,
+ "by_others": 37,
+ "share": 0.227,
+ "threshold": 0.2,
+ "over": true,
+ "examples": [
+  "https://plantastichaven.com/string-of-pearls-plant-care/",
+  "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
+  "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
+  "https://plantastichaven.com/monstera-not-splitting/",
+  "https://plantastichaven.com/monstera-yellow-leaves/"
+ ]
+}

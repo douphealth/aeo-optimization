@@ -1,0 +1,102 @@
+{
+ "pages": {
+  "https://plantastichaven.com/about": {
+   "url": "https://plantastichaven.com/about",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/about/": {
+   "url": "https://plantastichaven.com/about/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/affiliate-disclosure": {
+   "url": "https://plantastichaven.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/affiliate-disclosure/": {
+   "url": "https://plantastichaven.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/contact": {
+   "url": "https://plantastichaven.com/contact",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/contact/": {
+   "url": "https://plantastichaven.com/contact/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/editorial-policy": {
+   "url": "https://plantastichaven.com/editorial-policy",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/editorial-policy/": {
+   "url": "https://plantastichaven.com/editorial-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/privacy-policy": {
+   "url": "https://plantastichaven.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/privacy-policy/": {
+   "url": "https://plantastichaven.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/review-methodology": {
+   "url": "https://plantastichaven.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/review-methodology/": {
+   "url": "https://plantastichaven.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/terms-of-use": {
+   "url": "https://plantastichaven.com/terms-of-use",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://plantastichaven.com/terms-of-use/": {
+   "url": "https://plantastichaven.com/terms-of-use/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ }
+}

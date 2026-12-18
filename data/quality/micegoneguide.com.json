@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -25,6 +25,12 @@
     "modified": 10,
     "share": 0.345,
     "engine": 0
+   },
+   {
+    "date": "2026-12-17",
+    "modified": 1,
+    "share": 0.034,
+    "engine": 0
    }
   ],
   "max_share": 0.379,
@@ -35,7 +41,7 @@
    "owner_modified": 10,
    "engine": 0,
    "posts": 29,
-   "visible": 10,
+   "visible": 9,
    "clicks_28d": 1,
    "urls": [
     "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
@@ -46,7 +52,6 @@
     "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
     "https://micegoneguide.com/foods-that-attract-mice/",
-    "https://micegoneguide.com/how-to-get-rid-of-mice/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/"
    ]
   }
@@ -59,7 +64,7 @@
    "missing": [
     "first_hand"
    ],
-   "affiliate_links": 14,
+   "affiliate_links": 11,
    "clicks_28d": 0
   },
   {
@@ -70,7 +75,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 9,
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
@@ -117,7 +122,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "year": 2026,
   "audited": 46,
   "wordpress_day": "2026-12-16",

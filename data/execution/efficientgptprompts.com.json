@@ -9,43 +9,63 @@
  },
  "228": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
   "summary": "Article JSON-LD prepared for 7 of 7 page(s)",
   "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json",
-  "closed": false
+  "closed": false,
+  "covered": 7,
+  "of": 7,
+  "prepared_items": 7,
+  "batch_seconds": 1.193761,
+  "batch_rows": 1
  },
  "130": {
   "handler": "prepare.cannibalization",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
-  "summary": "different intents (title/heading overlap 3%): no redirect; sharpen each page's angle",
+  "summary": "different intents (title/heading overlap 12%): no redirect; sharpen each page's angle",
   "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json",
-  "closed": false
+  "closed": false,
+  "batch_seconds": 0.52259,
+  "batch_rows": 1
  },
  "317": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
-  "summary": "found on the site: description, sameAs; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate",
+  "summary": "found on the site: description; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate, sameAs",
   "prepared": "data/prepared/efficientgptprompts.com/entity-facts.json",
-  "closed": false
+  "closed": false,
+  "prepared_items": 2,
+  "batch_seconds": 0.616748,
+  "batch_rows": 1
  },
  "51": {
   "handler": "prepare.og_image",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
-  "summary": "og:image proposed for 20 of 20 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 40 of 40 page(s) from the featured image; set it in the SEO plugin's social image field; 40 of 69 page(s) covered so far, 29 next run",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
-  "closed": false
+  "closed": false,
+  "covered": 40,
+  "of": 69,
+  "prepared_items": 40,
+  "batch_seconds": 57.50417,
+  "batch_rows": 2
  },
  "229": {
   "handler": "prepare.og_image",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "partial",
   "summary": "og:image proposed for 0 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-229.json",
-  "closed": false
+  "closed": false,
+  "covered": 7,
+  "of": 7,
+  "prepared_items": 0,
+  "batch_seconds": 57.50417,
+  "batch_rows": 2
  },
  "52": {
   "handler": "prepare.seo_title",

@@ -1,0 +1,17 @@
+{
+ "day": "2026-12-18",
+ "free": 0,
+ "code": "site_7d",
+ "frees_on": "2026-12-22",
+ "quota": {},
+ "used": {},
+ "done": [
+  "fix",
+  "prune",
+  "consolidate",
+  "seo-auto",
+  "refresh"
+ ],
+ "bids": [],
+ "bids_total": 0
+}

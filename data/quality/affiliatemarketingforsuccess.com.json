@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-04",
-    "modified": 1,
-    "share": 0.013,
-    "engine": 0
-   },
    {
     "date": "2026-12-05",
     "modified": 2,
@@ -79,30 +73,34 @@
     "modified": 1,
     "share": 0.013,
     "engine": 0
+   },
+   {
+    "date": "2026-12-17",
+    "modified": 9,
+    "share": 0.117,
+    "engine": 0
    }
   ],
   "max_share": 0.156,
   "alert": true,
   "posts": 77,
   "bulk": {
-   "date": "2026-12-15",
-   "owner_modified": 12,
+   "date": "2026-12-17",
+   "owner_modified": 9,
    "engine": 0,
    "posts": 77,
-   "visible": 11,
+   "visible": 9,
    "clicks_28d": 0,
    "urls": [
-    "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
-    "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+    "https://affiliatemarketingforsuccess.com/blog/",
+    "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+    "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/"
+    "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
+    "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
+    "https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/"
    ]
   }
  },
@@ -129,16 +127,16 @@
   }
  ],
  "content": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "year": 2026,
   "audited": 93,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 314,
   "wordpress_complete": true,
-  "stale_year_pages": 55,
+  "stale_year_pages": 54,
   "claim_pages": 53,
   "refreshable_pages": 53,
-  "info_only_pages": 45,
+  "info_only_pages": 44,
   "pages": [
    {
     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
@@ -1359,50 +1357,6 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
-    "title": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-    "title": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
     "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
     "title": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
     "source": "audit+wordpress",
@@ -1887,15 +1841,31 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
-    "title": "Best Affiliate Marketing Tools for Beginners (2026)",
-    "source": "audit",
+    "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
+    "title": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
+    "source": "wordpress",
     "stale_years": [
      {
-      "where": "h1",
+      "where": "title",
       "year": 2025,
-      "text": "Best Affiliate Marketing Tools (2025): The Growth Stack",
-      "source": "audit"
+      "text": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+    "title": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
+      "source": "wordpress"
      }
     ],
     "claims": [],

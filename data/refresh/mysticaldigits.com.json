@@ -44,13 +44,13 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "ok": true,
     "against": "public rendered page",
     "applied": 1,
     "skipped": [],
-    "words_before": 5070,
-    "words_after": 5062,
+    "words_before": 5102,
+    "words_after": 5094,
     "added_headings": [],
     "removed_headings": []
    },
@@ -112,13 +112,13 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "ok": true,
     "against": "public rendered page",
     "applied": 2,
     "skipped": [],
-    "words_before": 3346,
-    "words_after": 3315,
+    "words_before": 3378,
+    "words_after": 3347,
     "added_headings": [],
     "removed_headings": []
    },
@@ -196,7 +196,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "ok": true,
     "against": "public rendered page",
     "applied": 3,

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 149,
  "proposals": [
   {
@@ -14,7 +14,8 @@
     "decision": "set",
     "note": "{\"title\": \"Foods French Bulldogs Cannot Eat\"}"
    },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/what-can-french-bulldogs-not-eat/ \"title=Foods French Bulldogs Cannot Eat\""
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/what-can-french-bulldogs-not-eat/ \"title=Foods French Bulldogs Cannot Eat\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
@@ -28,7 +29,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Harness for a French Bulldog That Pulls\"}"
    },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/ \"title=Best Harness for a French Bulldog That Pulls\""
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/ \"title=Best Harness for a French Bulldog That Pulls\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
@@ -42,7 +44,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Dog Food for French Bulldogs\"}"
    },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-dog-foods-for-french-bulldogs/ \"title=Best Dog Food for French Bulldogs\""
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-dog-foods-for-french-bulldogs/ \"title=Best Dog Food for French Bulldogs\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
@@ -56,7 +59,8 @@
     "decision": "set",
     "note": "{\"title\": \"Are French Bulldogs Hypoallergenic? The Honest Answer\"}"
    },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/are-french-bulldogs-hypoallergenic/ \"title=Are French Bulldogs Hypoallergenic? The Honest Answer\""
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/are-french-bulldogs-hypoallergenic/ \"title=Are French Bulldogs Hypoallergenic? The Honest Answer\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
@@ -70,7 +74,8 @@
     "decision": "set",
     "note": "{\"title\": \"French Bulldog Genetic Testing\"}"
    },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/ \"title=French Bulldog Genetic Testing\""
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/ \"title=French Bulldog Genetic Testing\"",
+   "checked": "2026-12-18"
   }
  ]
 }

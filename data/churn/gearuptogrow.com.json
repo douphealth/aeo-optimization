@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-18",
+ "source": "corpus",
+ "window_days": 7,
+ "total": 111,
+ "redated": 22,
+ "by_others": 21,
+ "share": 0.189,
+ "threshold": 0.2,
+ "over": false,
+ "examples": [
+  "https://gearuptogrow.com/productivity/best-todo-list-apps/",
+  "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
+  "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
+  "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
+  "https://gearuptogrow.com/productivity/deep-work-schedule-examples/"
+ ]
+}

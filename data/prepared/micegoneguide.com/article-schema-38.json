@@ -1,28 +1,7 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 38,
  "patches": [
-  {
-   "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
-   "jsonld": {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/#article",
-    "mainEntityOfPage": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
-    "headline": "Steel Wool vs Copper Mesh for Mice: Durability, Rust & Best Use",
-    "publisher": {
-     "@id": "https://micegoneguide.com/#organization"
-    },
-    "datePublished": "2026-06-12",
-    "dateModified": "2026-11-30",
-    "author": {
-     "@type": "Person",
-     "name": "Alexios Papaioannou"
-    },
-    "image": "https://micegoneguide.com/wp-content/uploads/2026/08/eco-friendly-mouse-proofing-materials.webp"
-   },
-   "why": "built only from the page's own title, H1, dates, author and image"
-  },
   {
    "url": "https://micegoneguide.com/mouse-removal/",
    "jsonld": {
@@ -42,7 +21,8 @@
     },
     "image": "https://micegoneguide.com/wp-content/uploads/2026/08/mouse-removal-hero.webp"
    },
-   "why": "built only from the page's own title, H1, dates, author and image"
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://micegoneguide.com/mouse-elimination-plan/",
@@ -62,7 +42,8 @@
      "name": "Alexios Papaioannou"
     }
    },
-   "why": "built only from the page's own title, H1, dates, author and image"
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-18"
   }
  ]
 }

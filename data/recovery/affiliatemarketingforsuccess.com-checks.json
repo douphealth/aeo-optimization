@@ -108,5 +108,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-24"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/": {
+  "day": "2026-12-18",
+  "operation_id": "f607b13d1aee14db96736a0434e927ff",
+  "owner": null,
+  "before": null,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
+ },
+ "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/": {
+  "day": "2026-12-18",
+  "operation_id": "0bd2e8edcea25b0f913064bdd9d77d6b",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
  }
 }

@@ -11431,7 +11431,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/magical-realism-in-love-stories": {
    "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
@@ -11496,7 +11496,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/flash-fiction-horror-prompts": {
    "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
@@ -11561,7 +11561,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/ancient-magic-and-forgotten-spells": {
    "url": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
@@ -11626,7 +11626,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/dystopian-world-ya-prompts": {
    "url": "https://efficientgptprompts.com/dystopian-world-ya-prompts/",
@@ -11691,7 +11691,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies": {
    "url": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
@@ -11756,7 +11756,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/magical-realism-writing-prompts": {
    "url": "https://efficientgptprompts.com/magical-realism-writing-prompts/",
@@ -11821,7 +11821,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/underwater-world-story-prompts": {
    "url": "https://efficientgptprompts.com/underwater-world-story-prompts/",
@@ -11886,7 +11886,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/second-chance-at-romance": {
    "url": "https://efficientgptprompts.com/second-chance-at-romance/",
@@ -11951,7 +11951,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/love-in-the-time-of-war": {
    "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
@@ -12016,7 +12016,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/heroes-and-villains-in-fantasy": {
    "url": "https://efficientgptprompts.com/heroes-and-villains-in-fantasy/",
@@ -12362,15 +12362,15 @@
      "checks": {
       "7": {
        "due": "2026-12-08",
-       "state": "Excluded by ‘noindex’ tag",
-       "inspected": "2026-12-11",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-15",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-18",
        "changed": null,
        "direction": "unknown"
       },
@@ -12389,15 +12389,15 @@
    "checks": {
     "7": {
      "due": "2026-12-08",
-     "state": "Excluded by ‘noindex’ tag",
-     "inspected": "2026-12-11",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-15",
-     "state": null,
-     "inspected": null,
+     "state": "Excluded by ‘noindex’ tag",
+     "inspected": "2026-12-18",
      "changed": null,
      "direction": "unknown"
     },
@@ -12406,7 +12406,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/dystopian-society-scenarios": {
    "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
@@ -12588,7 +12588,10 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-25",
@@ -12854,8 +12857,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-11"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -12883,8 +12886,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-11"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -12904,8 +12907,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "Discovered - currently not indexed",
-    "inspected": "2026-12-11"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -12921,7 +12924,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/middle-school-debate-topics": {
    "url": "https://efficientgptprompts.com/middle-school-debate-topics/",

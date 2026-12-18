@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "picked": [],
  "skipped": [
   {
@@ -11,16 +11,12 @@
    "reason": "held: this engine saved this post on 2026-12-16 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-brand-storytelling/",
    "reason": "held: this engine saved this post on 2026-12-16 (internal_links); one edit per post in 3 days unless the last one failed its live check"
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/autoblogging-ai/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)"
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-successfully-transition-into-copywriting/",
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-23 (C36.A)"
   }
  ],
  "owner": [],
@@ -31,11 +27,11 @@
   "tier_a_claims_remembered": 44
  },
  "timing": {
-  "select": 0.0,
-  "reads": 14.9,
-  "plan": 0.1,
+  "select": 0.1,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 2,
-  "seconds": 17.8
+  "posts_read": 0,
+  "seconds": 2.5
  }
 }

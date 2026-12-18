@@ -1,32 +1,168 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "urls": [
   {
-   "url": "https://mysticaldigits.com/astrology-and-numerology-compatibility",
-   "day": "2026-12-10",
+   "url": "https://mysticaldigits.com/what-are-my-astrology-houses",
+   "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://mysticaldigits.com/astrology-and-numerology-compatibility/",
+   "final_url": "https://mysticaldigits.com/what-are-my-astrology-houses/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
-   "wp_status": "",
+   "wp_status": "publish",
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/numerology-business-name-calculator-boost-your-success/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 9.0,
+    "bing_clicks": 0.0,
     "ga4_sessions": 6.0
    }
   },
   {
-   "url": "https://mysticaldigits.com/attitude-number-insights",
-   "day": "2026-12-10",
+   "url": "https://mysticaldigits.com/advanced-techniques-in-business-numerology",
+   "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://mysticaldigits.com/attitude-number-insights/",
+   "final_url": "https://mysticaldigits.com/advanced-techniques-in-business-numerology/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
-   "wp_status": "",
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 5.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/free-personal-numerology-reading-calculator",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/free-personal-numerology-reading-calculator/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 25.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
@@ -36,25 +172,25 @@
    }
   },
   {
-   "url": "https://mysticaldigits.com/astrology-and-life-purpose",
-   "day": "2026-12-10",
+   "url": "https://mysticaldigits.com/numerology-stress-management",
+   "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://mysticaldigits.com/astrology-and-life-purpose/",
+   "final_url": "https://mysticaldigits.com/numerology-stress-management/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
-   "wp_status": "",
+   "wp_status": "publish",
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
+    "gsc_impressions": 8.0,
     "bing_clicks": 0.0,
     "ga4_sessions": 3.0
    }
   }
  ],
  "causes": {
-  "noindex": 3
+  "noindex": 11
  },
  "demand_sources": {
   "gsc_16m": true,

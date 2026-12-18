@@ -1,0 +1,122 @@
+{
+ "pages": {
+  "https://micegoneguide.com/about-us": {
+   "url": "https://micegoneguide.com/about-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/about-us/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/about-us/": {
+   "url": "https://micegoneguide.com/about-us/",
+   "day": "2026-12-18",
+   "state": "noindex",
+   "status": 200,
+   "by": "header",
+   "meta_index": true,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/affiliate-disclosure": {
+   "url": "https://micegoneguide.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/affiliate-disclosure/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/affiliate-disclosure/": {
+   "url": "https://micegoneguide.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/contact-us": {
+   "url": "https://micegoneguide.com/contact-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/contact-us/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/contact-us/": {
+   "url": "https://micegoneguide.com/contact-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/privacy-policy": {
+   "url": "https://micegoneguide.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/privacy-policy/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/privacy-policy/": {
+   "url": "https://micegoneguide.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/review-methodology": {
+   "url": "https://micegoneguide.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/review-methodology/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/review-methodology/": {
+   "url": "https://micegoneguide.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "noindex",
+   "status": 200,
+   "by": "header",
+   "meta_index": true,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/terms-and-conditions": {
+   "url": "https://micegoneguide.com/terms-and-conditions",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://micegoneguide.com/terms-and-conditions/",
+   "source": "live look"
+  },
+  "https://micegoneguide.com/terms-and-conditions/": {
+   "url": "https://micegoneguide.com/terms-and-conditions/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ },
+ "links_to_noindexed": {
+  "day": "2026-12-18",
+  "links": 33,
+  "pages": 4,
+  "sources": 18,
+  "top": [
+   [
+    "https://micegoneguide.com/review-methodology/",
+    16
+   ],
+   [
+    "https://micegoneguide.com/editorial-policy-micegoneguide/",
+    14
+   ],
+   [
+    "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+    2
+   ],
+   [
+    "https://micegoneguide.com/about-us/",
+    1
+   ]
+  ]
+ }
+}

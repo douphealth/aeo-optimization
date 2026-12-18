@@ -108,5 +108,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-24"
+ },
+ "https://gearuptofit.com/nutrition/36-hour-fasting/": {
+  "day": "2026-12-18",
+  "operation_id": "8bcbd7d5d92609eacc013612c0f5a3f0",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
+ },
+ "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/": {
+  "day": "2026-12-18",
+  "operation_id": "083fb4ca1ddb81356644b7086107f0f3",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
  }
 }

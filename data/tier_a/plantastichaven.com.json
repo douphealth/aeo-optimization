@@ -1,17 +1,358 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "picked": [],
  "skipped": [],
  "owner": [],
+ "sections": [
+  {
+   "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "spider plant non-toxic ✓",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/crochet-house-plants-patterns/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Hook Recs (Amazon Associates Hidden Gem)"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Chapter 12 - Packaging & Shipping: Turn Every Package into Perpetual Marketing"
+    },
+    {
+     "type": "empty_section",
+     "heading": "Chapter 13 - Scale to Wholesale: One Facebook Live = 200 Units"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "materials",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/brown-spots-on-houseplant-leaves/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick comparison",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-propagation/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "The fastest, safest way to propagate snake plant"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Real-life scenarios"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-care-guide/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick comparison",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/pothos-yellow-leaves/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "quick comparison",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/houseplant-propagation-station/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "More real-world examples"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "pro tip",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/diy-macrame-plant-hangers/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/pet-friendly-houseplants/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "More real-world examples"
+    },
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-verrucosum/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "Light: The Key to a Happy Verrucosum"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "frequently asked questions",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-splendid/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/watering-needs-of-philodendrons/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "water now or wait?",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/where-to-buy-a-philodendron/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/humidity-and-spider-plants/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "tips to increase humidity for spider plants",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-undulata-cinderella/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "FAQs"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-melanochrysum/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "FAQs"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/prince-of-orange-philodendron/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "FAQs"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "FAQs"
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/split-leaf-philodendron-care/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-leaves-curling-and-yellow/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/brick-planter-in-front-of-house/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-billietiae-care/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-cordatum-care/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related posts",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
+   "findings": [
+    {
+     "type": "empty_section",
+     "heading": "More real-world examples"
+    }
+   ]
+  }
+ ],
  "candidates": 0,
  "ymyl_pages": 0,
- "counts": {},
+ "counts": {
+  "sections_flagged": 33
+ },
  "timing": {
-  "select": 0.0,
+  "select": 0.4,
   "reads": 0.0,
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.5
+  "seconds": 0.9
  }
 }

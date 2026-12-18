@@ -1,42 +1,62 @@
 {
  "314": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
   "summary": "found on the site: sameAs; About page https://frenchyfab.com/about/; still missing: description, founder, foundingDate",
   "prepared": "data/prepared/frenchyfab.com/entity-facts.json",
-  "closed": false
+  "closed": false,
+  "prepared_items": 2,
+  "batch_seconds": 0.805477,
+  "batch_rows": 1
  },
  "217": {
   "handler": "prepare.og_image",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
-  "summary": "og:image proposed for 2 of 2 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 3 of 3 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
-  "closed": false
+  "closed": false,
+  "covered": 3,
+  "of": 3,
+  "prepared_items": 3,
+  "batch_seconds": 1.877064,
+  "batch_rows": 2
  },
  "222": {
   "handler": "prepare.og_image",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "partial",
   "summary": "og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/frenchyfab.com/og-image-222.json",
-  "closed": false
+  "closed": false,
+  "covered": 1,
+  "of": 1,
+  "prepared_items": 0,
+  "batch_seconds": 1.877064,
+  "batch_rows": 2
  },
  "149": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
   "summary": "5 of 5 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/frenchyfab.com/seo-title-149.json",
-  "closed": false
+  "closed": false,
+  "covered": 5,
+  "of": 5,
+  "prepared_items": 5,
+  "batch_seconds": 1.013548,
+  "batch_rows": 1
  },
  "284": {
   "handler": "research.sitemap_drops",
-  "day": "2026-12-10",
+  "day": "2026-12-18",
   "status": "done",
-  "summary": "3 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex; 1 on purpose: a trust or utility page: out of the sitemap on purpose. Most demand: /cookie-policy (Google 0 clicks/100 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d)); /french-bulldog-skin-fold-yeast-infection (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 1 sessions (90 d))",
+  "summary": "2 URL(s) out of the sitemap, 2 fetched this run; causes: 2 noindex. Most demand: /french-bulldog-skin-fold-yeast-infection (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 3 sessions (90 d)); /french-bulldog-names-2025-guide (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 2 sessions (90 d))",
   "prepared": "data/research/frenchyfab.com/sitemap-drops.json",
-  "closed": false
+  "closed": false,
+  "batch_seconds": 3.094453,
+  "batch_rows": 1
  }
 }

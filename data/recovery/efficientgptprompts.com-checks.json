@@ -108,5 +108,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-24"
+ },
+ "https://efficientgptprompts.com/horror-comedy-writing-prompts/": {
+  "day": "2026-12-18",
+  "operation_id": "58b9b83185c588b0688db10917603d7b",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
+ },
+ "https://efficientgptprompts.com/heros-journey-story-prompts-for-kids/": {
+  "day": "2026-12-18",
+  "operation_id": "8007d204e1318fc4bbf82782d1f4e38d",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
  }
 }

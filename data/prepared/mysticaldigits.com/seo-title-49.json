@@ -1,63 +1,7 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 49,
  "proposals": [
-  {
-   "url": "https://mysticaldigits.com/why-do-i-keep-seeing-1111/",
-   "current": "Why Do I Keep Seeing 1111? 7 Reasons (Spiritual + Scientific) | Mystical Digits",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": false
-  },
-  {
-   "url": "https://mysticaldigits.com/understanding-the-influence-of-number-4-in-numerology/",
-   "current": "Numerology Number 4: 2026 Blueprint for Stability, Love & High-Profit…",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": true
-  },
-  {
-   "url": "https://mysticaldigits.com/twosday-meaning-numerology/",
-   "current": "Twosday Meaning Numerology: How 2-22-22 Crashed the Internet & What It…",
-   "title": "Twosday Meaning Numerology",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/twosday-meaning-numerology/",
-    "decision": "set",
-    "note": "{\"title\": \"Twosday Meaning Numerology\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/twosday-meaning-numerology/ \"title=Twosday Meaning Numerology\""
-  },
-  {
-   "url": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
-   "current": "Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships",
-   "title": "Birthday Number Compatibility",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
-    "decision": "set",
-    "note": "{\"title\": \"Birthday Number Compatibility\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-role-of-birthdays-in-relationships/ \"title=Birthday Number Compatibility\""
-  },
-  {
-   "url": "https://mysticaldigits.com/the-numerology-of-your-name-what-does-it-say-about-your-personality/",
-   "current": "Name Numerology: Expression, Soul Urge and Personality | Mystical Digits",
-   "title": "Name Numerology: Expression, Soul Urge and Personality",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/the-numerology-of-your-name-what-does-it-say-about-your-personality/",
-    "decision": "set",
-    "note": "{\"title\": \"Name Numerology: Expression, Soul Urge and Personality\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-numerology-of-your-name-what-does-it-say-about-your-personality/ \"title=Name Numerology: Expression, Soul Urge and Personality\""
-  },
   {
    "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
    "current": "Twin Flame Numerology: Reflective Patterns, Limits, and Relationship Safety | Mystical Digits",
@@ -71,34 +15,6 @@
     "note": "{\"title\": \"Twin Flame Numerology\"}"
    },
    "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/ \"title=Twin Flame Numerology\""
-  },
-  {
-   "url": "https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/",
-   "current": "Master Numbers 11, 22 and 33: Calculation, Meaning and Limits | Mystical Digits",
-   "title": "Master Numbers 11, 22 and 33",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/",
-    "decision": "set",
-    "note": "{\"title\": \"Master Numbers 11, 22 and 33\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/ \"title=Master Numbers 11, 22 and 33\""
-  },
-  {
-   "url": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
-   "current": "Star Signs and Numerology: How Astrology and Numerology Compare | Mystical Digits",
-   "title": "Star Signs and Numerology",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
-    "decision": "set",
-    "note": "{\"title\": \"Star Signs and Numerology\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/star-signs-impact-numerology-true-impact/ \"title=Star Signs and Numerology\""
   },
   {
    "url": "https://mysticaldigits.com/numerology-spiritual-practices/",
@@ -129,13 +45,6 @@
    "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-spiritual-guidance/ \"title=Numerology Spiritual Guidance\""
   },
   {
-   "url": "https://mysticaldigits.com/numerology-shadow-work/",
-   "current": "Shadow Numbers: My Step-by-Step Guide to Shadow Work in Numerology",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": false
-  },
-  {
    "url": "https://mysticaldigits.com/numerology-self-expression/",
    "current": "Expression / Destiny Number: Calculation, Meaning and Limits | Mystical Digits",
    "title": "Expression / Destiny Number: Calculation, Meaning and Limits",
@@ -150,97 +59,6 @@
    "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-self-expression/ \"title=Expression / Destiny Number: Calculation, Meaning and Limits\""
   },
   {
-   "url": "https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/",
-   "current": "Numerology Number 7 in 2026: The Complete Guide to Its Meaning, Meanings…",
-   "title": "Numerology Number 7 in 2026",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/",
-    "decision": "set",
-    "note": "{\"title\": \"Numerology Number 7 in 2026\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-revealed-the-secrets-of-number-7/ \"title=Numerology Number 7 in 2026\""
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/",
-   "current": "Parent-Child Numerology Compatibility: Understanding Differences Thoughtfully | Mystical Digits",
-   "title": "Parent-Child Numerology Compatibility",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/",
-    "decision": "set",
-    "note": "{\"title\": \"Parent-Child Numerology Compatibility\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-parent-child-relationships-compatibility-guide/ \"title=Parent-Child Numerology Compatibility\""
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/",
-   "current": "Numerology in Business (2026): Data-Backed Formulas for Choosing Winning…",
-   "title": "Numerology in Business (2026)",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/numerology-in-business-choosing-successful-names/",
-    "decision": "set",
-    "note": "{\"title\": \"Numerology in Business (2026)\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-in-business-choosing-successful-names/ \"title=Numerology in Business (2026)\""
-  },
-  {
-   "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-   "current": "Numerology 911: Meaning, Significance & Interpretation | Mystical Digits",
-   "title": "Numerology 911: Meaning, Significance & Interpretation",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "decision": "set",
-    "note": "{\"title\": \"Numerology 911: Meaning, Significance & Interpretation\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/ \"title=Numerology 911: Meaning, Significance & Interpretation\""
-  },
-  {
-   "url": "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
-   "current": "Life Path 1 & 7 Compatibility: Can Opposite Spirits Ignite Passion in 2026?",
-   "title": "Life Path 1 & 7 Compatibility",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/",
-    "decision": "set",
-    "note": "{\"title\": \"Life Path 1 & 7 Compatibility\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/love-compatibility-life-path-one-and-seven/ \"title=Life Path 1 & 7 Compatibility\""
-  },
-  {
-   "url": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-   "current": "Karmic Debt Number Calculator: 13, 14, 16, 19 Meaning and How to Calculate | Mystical Digits",
-   "title": "Karmic Debt Number Calculator",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
-    "decision": "set",
-    "note": "{\"title\": \"Karmic Debt Number Calculator\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/ \"title=Karmic Debt Number Calculator\""
-  },
-  {
-   "url": "https://mysticaldigits.com/how-is-number-3-in-numerology/",
-   "current": "Numerology Number 3: Complete 2026-26 Guide to Meaning, Love & Career…",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": false
-  },
-  {
    "url": "https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/",
    "current": "Free Numerology Report 2026: How to Get a Personalized, Accurate Reading…",
    "title": "Free Numerology Report 2026",
@@ -253,6 +71,278 @@
     "note": "{\"title\": \"Free Numerology Report 2026\"}"
    },
    "command": "python -m aeo decide seo_meta https://mysticaldigits.com/get-your-free-personalized-report-on-numerological-insights/ \"title=Free Numerology Report 2026\""
+  },
+  {
+   "url": "https://mysticaldigits.com/understanding-the-essence-decoding-numerology-6/",
+   "current": "Numerology Number 6: Ultimate 2026 Guide to Love, Wealth & Soulful…",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
+   "current": "2026 Zodiac Flowers Guide: Your Birth Flower by Month | Mystical Digits",
+   "title": "2026 Zodiac Flowers Guide: Your Birth Flower by Month",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/",
+    "decision": "set",
+    "note": "{\"title\": \"2026 Zodiac Flowers Guide: Your Birth Flower by Month\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-zodiac-signs-and-their-flowers/ \"title=2026 Zodiac Flowers Guide: Your Birth Flower by Month\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
+   "current": "Birthday Number Meaning: Reflection Prompts for Your Birth Date | Mystical Digits",
+   "title": "Birthday Number Meaning",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
+    "decision": "set",
+    "note": "{\"title\": \"Birthday Number Meaning\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/ \"title=Birthday Number Meaning\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-world-religions/",
+   "current": "Numerology in World Religions: 2026 Insights That Transform Spiritual…",
+   "title": "Numerology in World Religions",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-numerology-of-world-religions/",
+    "decision": "set",
+    "note": "{\"title\": \"Numerology in World Religions\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-numerology-of-world-religions/ \"title=Numerology in World Religions\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-numerology-of-coincidences-how-can-we-understand-the-meaning-of-the-numbers-we-see-in-our-lives/",
+   "current": "The Numerology of Coincidences: 2026 Guide to Reading Life's Hidden Numbers",
+   "title": "The Numerology of Coincidences",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-numerology-of-coincidences-how-can-we-understand-the-meaning-of-the-numbers-we-see-in-our-lives/",
+    "decision": "set",
+    "note": "{\"title\": \"The Numerology of Coincidences\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-numerology-of-coincidences-how-can-we-understand-the-meaning-of-the-numbers-we-see-in-our-lives/ \"title=The Numerology of Coincidences\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-mysteries-revealed-delving-into-life-path-number-3/",
+   "current": "Life Path 3 Meaning: Creativity, Expression, and Balanced Growth | Mystical Digits",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-magic-behind-28-numerology/",
+   "current": "Numerology Number 28: Meanings of Abundance & Balance | Mystical Digits",
+   "title": "Numerology Number 28: Meanings of Abundance & Balance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-magic-behind-28-numerology/",
+    "decision": "set",
+    "note": "{\"title\": \"Numerology Number 28: Meanings of Abundance & Balance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-magic-behind-28-numerology/ \"title=Numerology Number 28: Meanings of Abundance & Balance\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-essence-of-24-numerology/",
+   "current": "Number 24 Meaning in Numerology: Harmony, Service, and Responsibility | Mystical Digits",
+   "title": "Number 24 Meaning in Numerology",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-essence-of-24-numerology/",
+    "decision": "set",
+    "note": "{\"title\": \"Number 24 Meaning in Numerology\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-essence-of-24-numerology/ \"title=Number 24 Meaning in Numerology\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/the-art-of-electional-astrology/",
+   "current": "The Ultimate 2026 Guide to Electional Astrology: Choosing the Perfect…",
+   "title": "The Ultimate 2026 Guide to Electional Astrology",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/the-art-of-electional-astrology/",
+    "decision": "set",
+    "note": "{\"title\": \"The Ultimate 2026 Guide to Electional Astrology\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-art-of-electional-astrology/ \"title=The Ultimate 2026 Guide to Electional Astrology\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-spiritual-gifts/",
+   "current": "Numerology Spiritual Gifts: How People Interpret Intuition, Purpose, and…",
+   "title": "Numerology Spiritual Gifts",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/numerology-spiritual-gifts/",
+    "decision": "set",
+    "note": "{\"title\": \"Numerology Spiritual Gifts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-spiritual-gifts/ \"title=Numerology Spiritual Gifts\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/",
+   "current": "How to Find Your Zodiac Sign: Dates, Cusps, and Birth-Chart Basics | Mystical Digits",
+   "title": "How to Find Your Zodiac Sign",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Find Your Zodiac Sign\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/how-to-find-your-true-zodiac-sign/ \"title=How to Find Your Zodiac Sign\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/discover-your-spiritual-number/",
+   "current": "What Is My Spiritual Number? Simple Numerology Guide for Beginners",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/astrology-and-spiritual-growth/",
+   "current": "Astrology and Spiritual Growth: Reflection Practices, Limits, and Safety | Mystical Digits",
+   "title": "Astrology and Spiritual Growth",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/astrology-and-spiritual-growth/",
+    "decision": "set",
+    "note": "{\"title\": \"Astrology and Spiritual Growth\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/astrology-and-spiritual-growth/ \"title=Astrology and Spiritual Growth\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/astrology-and-life-purpose/",
+   "current": "2026 Astrological Life Purpose Guide: Decode Your Cosmic Blueprint",
+   "title": "2026 Astrological Life Purpose Guide",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/astrology-and-life-purpose/",
+    "decision": "set",
+    "note": "{\"title\": \"2026 Astrological Life Purpose Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/astrology-and-life-purpose/ \"title=2026 Astrological Life Purpose Guide\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/personal-year-numerology/",
+   "current": "Your Personal Year Numerology Guide for 2026: Energies, Timing & Action",
+   "title": "Your Personal Year Numerology Guide for 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/personal-year-numerology/",
+    "decision": "set",
+    "note": "{\"title\": \"Your Personal Year Numerology Guide for 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/personal-year-numerology/ \"title=Your Personal Year Numerology Guide for 2026\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/",
+   "current": "Personal Year Calculator: 2026 Numbers, Meanings & Timing | Mystical Digits",
+   "title": "Personal Year Calculator: 2026 Numbers, Meanings & Timing",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/",
+    "decision": "set",
+    "note": "{\"title\": \"Personal Year Calculator: 2026 Numbers, Meanings & Timing\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/personal-year-numbers-and-relationship-planning/ \"title=Personal Year Calculator: 2026 Numbers, Meanings & Timing\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-year-2025/",
+   "current": "Personal Year Numerology: A Reflective Timing Guide for 2026 | Mystical Digits",
+   "title": "Personal Year Numerology: A Reflective Timing Guide for 2026",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/numerology-year-2025/",
+    "decision": "set",
+    "note": "{\"title\": \"Personal Year Numerology: A Reflective Timing Guide for 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-year-2025/ \"title=Personal Year Numerology: A Reflective Timing Guide for 2026\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-name-numbers-reading-calculator/",
+   "current": "Get Your FREE Numerology Name Numbers Reading Calculator Tool (Updated…",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-in-architecture-and-design/",
+   "current": "Understanding Numerology in Architecture & Design: How Numbers Shape the…",
+   "title": "Understanding Numerology in Architecture & Design",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/numerology-in-architecture-and-design/",
+    "decision": "set",
+    "note": "{\"title\": \"Understanding Numerology in Architecture & Design\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-in-architecture-and-design/ \"title=Understanding Numerology in Architecture & Design\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-house-number-51-meaning/",
+   "current": "House Number 51 Meaning: 5+1=6 Numerology, Home Energy & Practical…",
+   "title": "House Number 51 Meaning",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://mysticaldigits.com/numerology-house-number-51-meaning/",
+    "decision": "set",
+    "note": "{\"title\": \"House Number 51 Meaning\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/numerology-house-number-51-meaning/ \"title=House Number 51 Meaning\"",
+   "checked": "2026-12-18"
   }
  ]
 }

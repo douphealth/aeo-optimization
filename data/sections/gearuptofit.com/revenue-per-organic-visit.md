@@ -1,12 +1,12 @@
-**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-17..2026-12-14
+**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-18..2026-12-15
 
-- Period 2026-11-17..2026-12-14 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
-- Organic Search: 1148 sessions · revenue missing (not tracked)
+- Period 2026-11-18..2026-12-15 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
+- Organic Search: 1153 sessions · revenue missing (not tracked)
 - Revenue per organic visit: missing · excludes ad revenue, affiliate commissions
-- 49 affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured), 2026-11-19..2026-12-16
+- 46 affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured), 2026-11-20..2026-12-17
 
 **Tracking gaps**
 - GA4 records no revenue: revenue per visit is missing, not zero: 0 revenue, purchases and ad revenue in every channel; 0 ad impressions → Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency
-- Ads are on the site but no ad revenue reaches GA4: 8 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-17..2026-12-14 → Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value
+- Ads are on the site but no ad revenue reaches GA4: 8 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-18..2026-12-15 → Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value
 - This property reports USD; other sites report EUR: 1 sites differ: frenchyfab.com → Totals are kept per currency; set one reporting currency across the GA4 properties to compare sites
 - Affiliate commissions are not in GA4 and no earnings source is connected: 320 pages carry affiliate links → Export network earnings (e.g. Associates reports) for the same period; until then revenue per visit excludes commissions

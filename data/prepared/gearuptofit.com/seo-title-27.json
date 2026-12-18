@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "row": 27,
  "proposals": [
   {
@@ -274,6 +274,299 @@
     "note": "{\"title\": \"Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide\"}"
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-dumbbells-for-home-workouts/ \"title=Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide\""
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
+   "current": "Secret Sauna Clothing Hacks to Maximize Weight Loss Fast | GearUpToFit",
+   "title": "Secret Sauna Clothing Hacks to Maximize Weight Loss Fast",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
+    "decision": "set",
+    "note": "{\"title\": \"Secret Sauna Clothing Hacks to Maximize Weight Loss Fast\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/ \"title=Secret Sauna Clothing Hacks to Maximize Weight Loss Fast\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
+   "current": "How to Fast Safely: Proven Fasting Schedule for Weight Loss | GearUpToFit",
+   "title": "How to Fast Safely: Proven Fasting Schedule for Weight Loss",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Fast Safely: Proven Fasting Schedule for Weight Loss\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/ \"title=How to Fast Safely: Proven Fasting Schedule for Weight Loss\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+   "current": "Breaking News: Effective Fast Meal Plans for Rapid Fat Loss! | GearUpToFit",
+   "title": "Breaking News: Effective Fast Meal Plans for Rapid Fat Loss!",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+    "decision": "set",
+    "note": "{\"title\": \"Breaking News: Effective Fast Meal Plans for Rapid Fat Loss!\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/24-hour-fast/ \"title=Breaking News: Effective Fast Meal Plans for Rapid Fat Loss!\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-5-peak-review/",
+   "current": "Suunto 5 Peak Adventure Watch with 80+ Sport Modes | Best Outdoor Tracker | GearUpToFit",
+   "title": "Suunto 5 Peak Adventure Watch with 80+ Sport Modes",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-5-peak-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Suunto 5 Peak Adventure Watch with 80+ Sport Modes\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-5-peak-review/ \"title=Suunto 5 Peak Adventure Watch with 80+ Sport Modes\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
+   "current": "Garmin Forerunner 55 Review: The Best GPS Running Watch for Beginners | GearUpToFit",
+   "title": "Garmin Forerunner 55 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 55 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/ \"title=Garmin Forerunner 55 Review\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/on-cloudsurfer-2/",
+   "current": "On Cloudsurfer 2 Review: Unveiling its Performance & Benefits | GearUpToFit",
+   "title": "On Cloudsurfer 2 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/on-cloudsurfer-2/",
+    "decision": "set",
+    "note": "{\"title\": \"On Cloudsurfer 2 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/on-cloudsurfer-2/ \"title=On Cloudsurfer 2 Review\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-4/",
+   "current": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery | GearUpToFit",
+   "title": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-venu-4/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Venu 4 Review: Features, ECG, Flashlight and Battery\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-venu-4/ \"title=Garmin Venu 4 Review: Features, ECG, Flashlight and Battery\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
+   "current": "Garmin Instinct 2X Review: Rugged GPS Smartwatch Durability & Features | GearUpToFit",
+   "title": "Garmin Instinct 2X Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Instinct 2X Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-instinct-2x-review/ \"title=Garmin Instinct 2X Review\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-970/",
+   "current": "Garmin Forerunner 970 Review: Worth It vs 570, 965 and Venu X1? | GearUpToFit",
+   "title": "Garmin Forerunner 970 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-forerunner-970/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 970 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-forerunner-970/ \"title=Garmin Forerunner 970 Review\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/fitbit-sense-2-review/",
+   "current": "Fitbit Sense 2 Review: Key Features & Health Tech Insights | GearUpToFit",
+   "title": "Fitbit Sense 2 Review: Key Features & Health Tech Insights",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/fitbit-sense-2-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Fitbit Sense 2 Review: Key Features & Health Tech Insights\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/fitbit-sense-2-review/ \"title=Fitbit Sense 2 Review: Key Features & Health Tech Insights\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-3-review/",
+   "current": "COROS PACE 3 Review: Top Features of This Fitness GPS Watch | GearUpToFit",
+   "title": "COROS PACE 3 Review: Top Features of This Fitness GPS Watch",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/coros-pace-3-review/",
+    "decision": "set",
+    "note": "{\"title\": \"COROS PACE 3 Review: Top Features of This Fitness GPS Watch\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/coros-pace-3-review/ \"title=COROS PACE 3 Review: Top Features of This Fitness GPS Watch\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/bowflex-selecttech-552/",
+   "current": "BowFlex SelectTech 552 Review: Recall, Specs & Alternatives | GearUpToFit",
+   "title": "BowFlex SelectTech 552 Review: Recall, Specs & Alternatives",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/bowflex-selecttech-552/",
+    "decision": "set",
+    "note": "{\"title\": \"BowFlex SelectTech 552 Review: Recall, Specs & Alternatives\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/bowflex-selecttech-552/ \"title=BowFlex SelectTech 552 Review: Recall, Specs & Alternatives\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-shoes-for-rowing/",
+   "current": "Shocking Top-Rated Indoor Rowing Shoes for Better Performance 2025 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-women/",
+   "current": "Best Running Shoes for Women 2026: Comfort, Speed, Support and Trail Picks | GearUpToFit",
+   "title": "Best Running Shoes for Women 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-women/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes for Women 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-women/ \"title=Best Running Shoes for Women 2026\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+   "current": "Best Running Shoes for Wide Feet 2026: Roomy Toe Boxes, 2E/4E Widths | GearUpToFit",
+   "title": "Best Running Shoes for Wide Feet 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes for Wide Feet 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-wide-feet/ \"title=Best Running Shoes for Wide Feet 2026\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "current": "Best Running Shoes for Overpronation: Stability Shoe Guide | GearUpToFit",
+   "title": "Best Running Shoes for Overpronation: Stability Shoe Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes for Overpronation: Stability Shoe Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-overpronation/ \"title=Best Running Shoes for Overpronation: Stability Shoe Guide\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+   "current": "Best Running Shoes for Heavy Runners 2026: Stable, Cushioned Picks | GearUpToFit",
+   "title": "Best Running Shoes for Heavy Runners 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes for Heavy Runners 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/ \"title=Best Running Shoes for Heavy Runners 2026\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+   "current": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) - Gear Up to Fit",
+   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/ \"title=7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
+   "current": "Best Protein Powders 2026: Whey, Isolate, Vegan & More | GearUpToFit",
+   "title": "Best Protein Powders 2026: Whey, Isolate, Vegan & More",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Protein Powders 2026: Whey, Isolate, Vegan & More\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-protein-powders-for-muscle-gain/ \"title=Best Protein Powders 2026: Whey, Isolate, Vegan & More\"",
+   "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-fitness-trackers/",
+   "current": "Best Fitness Trackers 2026: Top Bands, Watches & Rings | GearUpToFit",
+   "title": "Best Fitness Trackers 2026: Top Bands, Watches & Rings",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-fitness-trackers/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Fitness Trackers 2026: Top Bands, Watches & Rings\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-fitness-trackers/ \"title=Best Fitness Trackers 2026: Top Bands, Watches & Rings\"",
+   "checked": "2026-12-18"
   }
  ]
 }

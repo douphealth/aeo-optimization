@@ -1,0 +1,155 @@
+{
+ "pages": {
+  "https://gearuptofit.com/about-me/about-us-inspire-motivate-empower-healthy-lifestyle/": {
+   "url": "https://gearuptofit.com/about-me/about-us-inspire-motivate-empower-healthy-lifestyle/",
+   "day": "2026-12-18",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://gearuptofit.com/about-us/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/about-us": {
+   "url": "https://gearuptofit.com/about-us",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/about-us/": {
+   "url": "https://gearuptofit.com/about-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/about-us/alexios-papaioannou/": {
+   "url": "https://gearuptofit.com/about-us/alexios-papaioannou/",
+   "day": "2026-12-18",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://gearuptofit.com/about/alexios-papaioannou/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/affiliate-disclosure": {
+   "url": "https://gearuptofit.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/affiliate-disclosure/": {
+   "url": "https://gearuptofit.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/contact": {
+   "url": "https://gearuptofit.com/contact",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/contact/": {
+   "url": "https://gearuptofit.com/contact/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/corrections-policy": {
+   "url": "https://gearuptofit.com/corrections-policy",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/corrections-policy/": {
+   "url": "https://gearuptofit.com/corrections-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/disclaimer/": {
+   "url": "https://gearuptofit.com/disclaimer/",
+   "day": "2026-12-18",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://gearuptofit.com/medical-disclaimer/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/editorial-policy": {
+   "url": "https://gearuptofit.com/editorial-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptofit.com/editorial-policy/",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/editorial-policy/": {
+   "url": "https://gearuptofit.com/editorial-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/editorial-standards": {
+   "url": "https://gearuptofit.com/editorial-standards",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/editorial-standards/": {
+   "url": "https://gearuptofit.com/editorial-standards/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/medical-disclaimer": {
+   "url": "https://gearuptofit.com/medical-disclaimer",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptofit.com/medical-disclaimer/",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/medical-disclaimer/": {
+   "url": "https://gearuptofit.com/medical-disclaimer/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/privacy-policy/privacy-policy/": {
+   "url": "https://gearuptofit.com/privacy-policy/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://gearuptofit.com/privacy-policy/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/review-methodology": {
+   "url": "https://gearuptofit.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptofit.com/review-methodology/",
+   "source": "live look"
+  },
+  "https://gearuptofit.com/review-methodology/": {
+   "url": "https://gearuptofit.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ }
+}

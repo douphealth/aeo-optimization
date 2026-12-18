@@ -1,0 +1,116 @@
+{
+ "pages": {
+  "https://gearuptogrow.com/about": {
+   "url": "https://gearuptogrow.com/about",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/about/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/about/": {
+   "url": "https://gearuptogrow.com/about/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/affiliate-disclosure": {
+   "url": "https://gearuptogrow.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/affiliate-disclosure/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/affiliate-disclosure/": {
+   "url": "https://gearuptogrow.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/contact": {
+   "url": "https://gearuptogrow.com/contact",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/contact/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/contact/": {
+   "url": "https://gearuptogrow.com/contact/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/editorial-policy": {
+   "url": "https://gearuptogrow.com/editorial-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/editorial-policy/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/editorial-policy/": {
+   "url": "https://gearuptogrow.com/editorial-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/methodology": {
+   "url": "https://gearuptogrow.com/methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/methodology/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/methodology/": {
+   "url": "https://gearuptogrow.com/methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/privacy-policy": {
+   "url": "https://gearuptogrow.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/privacy-policy/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/privacy-policy/": {
+   "url": "https://gearuptogrow.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/review-methodology": {
+   "url": "https://gearuptogrow.com/review-methodology",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://gearuptogrow.com/review-methodology/",
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/review-methodology/": {
+   "url": "https://gearuptogrow.com/review-methodology/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ },
+ "links_to_noindexed": {
+  "day": "2026-12-18",
+  "links": 0,
+  "pages": 0,
+  "sources": 0,
+  "top": []
+ }
+}

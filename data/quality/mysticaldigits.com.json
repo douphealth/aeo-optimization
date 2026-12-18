@@ -1,5 +1,5 @@
 {
- "day": "2026-12-17",
+ "day": "2026-12-18",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,15 +9,9 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-04",
-    "modified": 2,
-    "share": 0.019,
-    "engine": 0
-   },
-   {
     "date": "2026-12-05",
     "modified": 1,
-    "share": 0.01,
+    "share": 0.009,
     "engine": 0
    },
    {
@@ -29,43 +23,43 @@
    {
     "date": "2026-12-09",
     "modified": 133,
-    "share": 1.279,
+    "share": 1.255,
     "engine": 0
    },
    {
     "date": "2026-12-10",
     "modified": 54,
-    "share": 0.519,
+    "share": 0.509,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 55,
-    "share": 0.529,
+    "share": 0.519,
     "engine": 0
    },
    {
     "date": "2026-12-13",
     "modified": 1,
-    "share": 0.01,
+    "share": 0.009,
     "engine": 0
    },
    {
     "date": "2026-12-15",
     "modified": 9,
-    "share": 0.087,
+    "share": 0.085,
     "engine": 0
    }
   ],
-  "max_share": 1.279,
+  "max_share": 1.255,
   "alert": true,
-  "posts": 104,
+  "posts": 106,
   "bulk": {
    "date": "2026-12-11",
    "owner_modified": 55,
    "engine": 0,
-   "posts": 104,
-   "visible": 46,
+   "posts": 106,
+   "visible": 47,
    "clicks_28d": 0,
    "urls": [
     "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
@@ -87,6 +81,7 @@
     "https://mysticaldigits.com/angel-number-1221-meaning/",
     "https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/",
     "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
+    "https://mysticaldigits.com/karmic-debt-number-calculator-13-14-16-19/",
     "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
     "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
     "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
@@ -132,9 +127,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "year": 2026,
-  "audited": 122,
+  "audited": 130,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 560,
   "wordpress_complete": true,

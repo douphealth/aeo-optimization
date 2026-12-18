@@ -108,5 +108,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-24"
+ },
+ "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/": {
+  "day": "2026-12-18",
+  "operation_id": "fec230dd3c05c6e56f1f0aeb61af0b4c",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-25"
  }
 }

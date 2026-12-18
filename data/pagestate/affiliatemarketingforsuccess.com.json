@@ -1,0 +1,109 @@
+{
+ "pages": {
+  "https://affiliatemarketingforsuccess.com/about-us": {
+   "url": "https://affiliatemarketingforsuccess.com/about-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/about-us/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/about-us/": {
+   "url": "https://affiliatemarketingforsuccess.com/about-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/affiliate-disclosure": {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-disclosure",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/affiliate-disclosure/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/affiliate-disclosure/": {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-disclosure/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/contact-us": {
+   "url": "https://affiliatemarketingforsuccess.com/contact-us",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/contact-us/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/contact-us/": {
+   "url": "https://affiliatemarketingforsuccess.com/contact-us/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/cookie-policy": {
+   "url": "https://affiliatemarketingforsuccess.com/cookie-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/cookie-policy/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/cookie-policy/": {
+   "url": "https://affiliatemarketingforsuccess.com/cookie-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/disclaimer": {
+   "url": "https://affiliatemarketingforsuccess.com/disclaimer",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/disclaimer/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/disclaimer/": {
+   "url": "https://affiliatemarketingforsuccess.com/disclaimer/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/editorial-policy": {
+   "url": "https://affiliatemarketingforsuccess.com/editorial-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/editorial-policy/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/editorial-policy/": {
+   "url": "https://affiliatemarketingforsuccess.com/editorial-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/privacy-policy": {
+   "url": "https://affiliatemarketingforsuccess.com/privacy-policy",
+   "day": "2026-12-18",
+   "state": "canonical",
+   "status": 301,
+   "final": "https://affiliatemarketingforsuccess.com/privacy-policy/",
+   "source": "live look"
+  },
+  "https://affiliatemarketingforsuccess.com/privacy-policy/": {
+   "url": "https://affiliatemarketingforsuccess.com/privacy-policy/",
+   "day": "2026-12-18",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  }
+ }
+}

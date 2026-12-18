@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-18",
+ "source": "corpus",
+ "window_days": 7,
+ "total": 165,
+ "redated": 25,
+ "by_others": 25,
+ "share": 0.152,
+ "threshold": 0.2,
+ "over": false,
+ "examples": [
+  "https://frenchyfab.com/french-bulldog-separation-anxiety/",
+  "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+  "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+  "https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/",
+  "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/"
+ ]
+}
