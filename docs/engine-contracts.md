@@ -2531,3 +2531,83 @@ engine wrote read-only. Never bulk, never scheduled on its own: only `control.ap
   asked today (exact_key) that answered 301/308 with a location or 404/410; the link pass uses them instead of a
   resolution (a redirect still has its final page fetched; a 404 is asked again before a job changes the link). Never
   stored in the multi-day cache. Stats: `crawl_reused` includes them.
+
+## C37 Engine v26: time and requests from the first v25 production run (2026-12-18)
+
+The 2026-12-18 morning took 776 s and about 3,700 requests (`step_requests`). The record showed what took the time:
+the 12-11 inspection cohort came due together, every execute result of 12-10 expired on the same day, small sites'
+hrefs were asked again every day, and revisions were read for pages that could not be pruned. Nothing here changes a
+write ceiling (`aeo/limits.py`), a prune or consolidate gate, an update hold or the C25.7 wall rule.
+
+### C37.A URL Inspection asks again only when it can tell something new (`searchdata.interval_for`)
+- A URL is due `interval(url)` days after its last inspection. The interval is `inspect_due_days(url)` (6-12), stretched
+  to as many days as the page's state has held, up to `STABLE_MAX_DAYS` (28). The state is the indexation bucket plus
+  `last_crawl`, read from impact's inspection log (`data/impact/inspections/<domain>.json`, first and last inspection
+  of each state) and the newest row in gsc_index.csv. A state the log has not seen yet holds 0 days.
+- These keep the 6-12 day schedule: pages this engine wrote within 28 days (`data/baselines`, C36.F) and pages
+  never inspected.
+- Repairs keep their re-inspection after going live and at 7/14/28 days (recovery slice, C32.C).
+- `growth`'s recovery view shows the same next-inspection day.
+- A canary (indexation.canary_urls) is skipped for the day when both hold: its state has been unchanged for
+  `CANARY_STABLE_DAYS` (14) or more, and it was inspected yesterday. It is then asked every other day.
+- Measured: the 12-18 plan on the pre-run data (`875bbe9`), replayed offline without sibling gating, falls from 364 to
+  160 URLs. Production had 263 inspections with sibling gating. Est. 80-150 fewer inspections a day once settled,
+  about 45-80 s of pull.
+
+### C37.B Research and prepare reuse recent looks (`modules/execute.py`)
+- `REUSE_DAYS` = 28. A live look a handler took within REUSE_DAYS answers again while its inputs are unchanged.
+  The handler still runs at the result's expiry (`RESULT_TTL_DAYS`) and records a result, but sends no request for
+  such pages.
+- research.sitemap_drops: per URL, the stored record with `http` and its own `day`.
+- research.noindex: per URL, a proposal (`checked`, legacy: the report's `updated`) is reused only while two inputs
+  are unchanged: triage's `noindex` flag, and whether the engine's own prune record names the page. The helper's
+  feature list is read only when a page is looked at.
+- prepare.* rows covered in full: only items older than REUSE_DAYS, or walled, are looked at again. An item keeps the
+  day it was looked at (legacy items: the report's `updated`), so a rewrite never refreshes it. New URLs come first,
+  as before (C28.D).
+- prepare.entity_facts reuses a report that found something. prepare.cannibalization reuses each page's title and
+  headings, and recomputes demand and the verdict from stored data.
+- A walled look (C25.7) is never reused.
+- Measured: replay of 12-18 on the pre-run data took 357 stub requests on origin/main and 156 on v26 (the rest are URLs
+  never looked at yet). Est. execute on an expiry day from 125.6 s to about 40 s. The research.noindex 103 s on
+  affiliatemarketingforsuccess goes to about 0.
+
+### C37.C Revisions only where a write could follow; titles before cosines
+- prune.plan's `edit_review` applies the GA4 gate (`ga4=not ga4_only`), so a page with GA4 visits is never reviewed.
+  While only GA4 data is missing, the list stays as before.
+- prune and consolidate ask `allocation.gate` before any revision read. With no slot: `revision_review_wait`, no
+  read. This fails closed: the pages stay left by the edit rule.
+- Measured: 42.1 s and about 17 requests on 12-18.
+- `consolidate.similar_pairs` scores the title overlap first and skips a pair below `min(TITLE_MIN, TITLE_QUERY_MIN)`,
+  which no pair can pass below. The result is the same.
+- Measured on a synthetic 468-post corpus: 21.9 s to 2.8 s. Est. gearuptofit from 19 s to about 3 s.
+
+### C37.D Crawl link checks
+- `crawler.internal_links` asks an off-sitemap href again only once `LINK_RECHECK_DAYS` (3, aeo.corpus
+  REDIRECT_DAYS) have passed. Never-checked hrefs come first, capped at 50 as before.
+- `fixer.crawler_answers` reuses a 301/308 checked within REDIRECT_DAYS and not after the day. A 404/410 counts on its
+  own day only, and is asked again before a job, as before.
+- An llms.txt link whose HEAD answered 200 is remembered in the crawl state (`llms_ok`) for `LLMS_OK_DAYS` (7). Any
+  other answer is asked again.
+- Est. about 215 paced link checks plus their redirect finals, and about 70 HEADs, saved a day: roughly 35-45 s of
+  crawl wall time.
+
+### C37.E Page-state evidence (`pagestate.py`)
+- A crawl row carries the day its page was fetched (the crawler's `last_checked`), not the crawl's `updated`. A row
+  older than PROBE_DAYS is no evidence. A page fetched days ago is therefore no look of today: `check_before_save`
+  probes it (PROBE_CAP).
+- Trust pages:
+  - A clean Googlebot crawl row of the last PROBE_DAYS counts as looked at, since it reads header and meta robots.
+  - One spelling of a page (norm_url) is probed once.
+  - The probes run in parallel, each recorded under store.LOCK.
+  - A last segment made of a trust word plus the site's first host label (`/editorial-policy-micegoneguide/`) is a
+    trust page. This is read-only reporting.
+
+### C37.F Reports and routing say what the writers will do
+- On a day with no free slot, `fix.planned` and `write_budget_full.planned` count only jobs a free slot would let go.
+  Kinds held by churn or by a missing helper go to `held: {"churn"|"no_helper": n}`.
+- `links_to_noindexed` is counted from the synced corpus on such days too (`fixer.link_sources`, no request).
+- `routing.route`: while `churn.defer` holds a WRITABLE_CHECKED kind site-wide, a row of that kind that names no page
+  (the links-plan row) is `info` with the reason.
+- `allocation.gather` bids no seo_title/seo_description while the stored seo-auto run `waiting` names what the site
+  lacks. During a Google update hold it bids only `seo_auto.HOLD_SAFE` reasons, as `seo_auto.run` writes.
