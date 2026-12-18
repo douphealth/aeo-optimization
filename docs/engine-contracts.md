@@ -2645,6 +2645,9 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
   passed, at most `CAS_MAX_TRIES` (60), with jittered exponential back-off (0.02 s x 2^n, capped at 0.5 s, x 0.5-1.0)
   and no sleep after the last. `reserve_shared`, `Locker.acquire` and `Locker.release` use it (each is the same
   FileCAS `.guard` / GitHub 409 contention case).
+- A GitHub 422 that is not a sha mismatch (branch protection, a bad path) is no lost race: `GitHubCAS.write` raises at
+  once, so the caller fails closed without retrying (`shared_budget_unknown`; a lock "store unreachable"). A 409 or a
+  422 naming the sha is a lost race and is retried.
 - `reserve_shared` reads the clock after each read of the record: a reservation another process stamped after this
   call started is not "in the future".
 - Fail closed as before: a CAS never confirmed raises `shared_budget_unknown`; a missing or malformed record is never
@@ -2655,18 +2658,26 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
 ### C38.B Close attribution (`outcomes.attribute_sweeps`)
 - Also judged: closer closes that name no closer (`closed_by.how` "closer", `closer()` unknown: indexation,
   publish-index), and every unattributed close of the last `ATTRIBUTE_DAYS` (7) days, each up to its own close day.
-  The autopilot runs it after every run with steps, swept today or not.
-- "engine" for a site-level row (no page named) when this engine's verified record of the work exists in the row's
-  window (`SITE_KINDS`): `index:concentrate` a prune noindex with result `noindexed` or a merge with result `merged`;
-  `index:utility_in_sitemap` a prune noindex whose `why` is `utility`.
+  The autopilot runs it after every run with steps, swept today or not; it reads and saves the actions file holding
+  `store.LOCK`.
+- "engine" for a site-level row (no page named): `index:utility_in_sitemap` when a prune noindex whose `why` is
+  `utility` has result `noindexed` in the row's window; `index:concentrate` only when its verified prune noindexes and
+  merges in the window account for the rate's rise (`_concentrate_explained`): the indexable total fell by at least
+  the n pages written, and removing them alone (none indexed) gives at least the rate at the close (counts at the
+  raise from the row's "N/M indexed" evidence or the indexation history, at the close from the history). Prune runs on
+  exactly the sites under 50% indexed, so a write in the window alone proves nothing. Missing counts: unknown.
 - "other_writer" when the sitemap lastmod the crawler stored for one of the row's pages (`data/crawl/<domain>.json`
-  `lastmod_checked`, WordPress's modified date at the last fetch) falls strictly between the day the row was raised
-  and the day it closed, and no save of this engine (coord._derived records, prune records, write-journal "sent"
-  lines) is within a day of it. A later lastmod hides the window: nothing is said. No request is made; anything else
+  `lastmod_checked`) falls strictly between the day the row was raised and the day it closed, the page is a post or
+  page in the corpus cache whose own `modified_gmt` is that lastmod to the second (the front page, the posts page and
+  archives carry the newest post's date in Yoast and Rank Math sitemaps: never judged), and no save of this engine
+  (coord._derived records, prune records, every retained write-journal "sent" line, not only the 30-day telemetry
+  window) is within a day of it. A later lastmod hides the window: nothing is said. No request is made; anything else
   stays unknown, never guessed.
 - Replay on main's data (17 non-housekeeping closes in the 7 days to 2026-12-18, writes suppressed): attribution
-  coverage 1/17 (0.059) -> 6/17 (0.353): 5 other_writer (#50, #112, #134, #241, #270). The 11 left: no engine record of
-  the work, no lastmod in the window (later or none), and sibling saves are read only inside a run.
+  coverage stays 1/17 (0.059). The corpus cache (`.cache/wp`, gitignored, kept on the runner by actions/cache) is not
+  in the repository, so no page's own modified date is known offline; 5 closes (#50, #112, #134, #241, #270) have a
+  lastmod in their window and become other_writer on the runner only if the cached date matches (not measured). The
+  review's first replay (6/17) counted lastmods that need not be the page's own.
 
 ### C38.C Crawl: a redirect's Location is not fetched twice (`crawler.link_answers`)
 - Profile of the 2,508 crawl requests of 2026-12-18 (from the run record and data/crawl, no fetch): page GETs 1,704
@@ -2678,6 +2689,9 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
   `llms_known`); a page whose fetch today failed is always asked again. Replay of `-redirects.json`: 27 of the 73
   Locations were the same GET again (measured); with fresh rows up to 60 (upper bound, lastmod assumed unchanged).
   Each saved request is also a second of the one-a-second link pacing.
+- Trade-off (as C32.D): a fresh stored row up to 7 days old can show a Location as a clean 200 although a redirect
+  was added there since without moving its lastmod; the link's own first hop is still asked, and a page whose fetch
+  failed today is always asked again.
 - Not changed (contract or detection): the full crawler set per UA (a WAF or CDN rule answers per User-Agent, which
   no other UA's fetch shows), comparison/top-demand/critical/recent pages fetched daily even when fresh (C32.D keeps
   them daily: on gearuptofit 93 "best/vs" URLs a day, est. up to ~90 GETs the owner could release), and the llms.txt
@@ -2687,7 +2701,8 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
 - The 117 s fix step was gearuptofit's corpus sync (112 s: 692 posts by id, 100 a request, and 15 listing pages, one
   after another) while no save could be sent (write budget full on 6 sites). Both reads now take `read_workers` pages
   at a time (the fixer sets `link_workers`: at most 4, never above the site's concurrency), same order; a site that
-  takes 2 at a time or fewer (mysticaldigits) is read one after another, as `all_posts`. Read-only GETs: no backup,
+  takes 2 at a time or fewer (mysticaldigits) is read one after another, as `all_posts`. The listing's fallback when
+  WordPress sends no page count keeps the listing's 60 s timeout. Read-only GETs: no backup,
   live re-check, revert, lock or quota path changed. Est. gearuptofit's sync ~112 s -> ~35-45 s and the fix step to about the
   next-slowest site (~60 s), not measured.
 - No fixed sleep was on the critical path: the run applied 0 saves (POLITE_PAUSE, RECHECK_AFTER and the unlink /
@@ -2702,5 +2717,6 @@ days), a prune or consolidate gate, an update hold, the C25.7 wall rule, or the 
   monetization, group:entity-facts, group:revenue-tracking, gsc:ctr_opportunity, fix (a Link Whisper keyword link)
   and pages:trust_noindex. All but one are the owner's by the existing contract.
 - A `triage:suppressed-historical` row whose page an open `pages:trust_noindex` row lists is info naming that row:
-  the same indexing decision is asked there. Replay: 63 -> 62 (#345). Est. 60 once v26's trust check lists the two
+  the same indexing decision is asked there. The site's open trust rows are read once per routing pass (SiteData): a
+  trust row raised or closed later in the same pass counts from the next pass. Replay: 63 -> 62 (#345). Est. 60 once v26's trust check lists the two
   `-micegoneguide` policy pages (#346, #347) too.
