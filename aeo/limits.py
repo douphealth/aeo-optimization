@@ -194,23 +194,24 @@ def quota_path(domain):
     return f"aeo-write-quota/{host}.json"
 
 
-def reserve_shared(store, domain, req):
+def reserve_shared(store, domain, req, sleep=None):
     """Conservative atomic quota on the same store as the page fence, even across independent journals.
 
     No automatic initialization: a missing record can mean loss or cleanup. Only an authorized, measured
     bootstrap can install an empty record. Each reserved slot is spent even if the request later fails.
     """
     from datetime import datetime, timedelta
-    from time import sleep
     from .wp import SafetyHold
     from . import sharedlocks
     try:
         key = quota_path(domain)
-        now = _now()
         if not re.fullmatch(r"[0-9a-f]{12}", req):
             raise ValueError("invalid reservation identity")
-        for attempt in range(sharedlocks.CAS_TRIES):
+        for _ in sharedlocks.cas_attempts(sleep):
             doc, version = store.read(key)
+            # v27: the clock is read after the record, every attempt: a reservation another process stamped between
+            # this call's start and its read is not "in the future" (it held as shared_budget_unknown before).
+            now = _now()
             if (not isinstance(doc, dict) or doc.get("schema") != QUOTA_SCHEMA
                     or not isinstance(doc.get("reservations"), list) or version is None):
                 raise ValueError("uninitialized or unreadable shared site quota")
@@ -233,7 +234,6 @@ def reserve_shared(store, domain, req):
             reservations = [item for _, item in active] + [{"id": req, "at": now.isoformat()}]
             if store.write(key, {"schema": QUOTA_SCHEMA, "reservations": reservations}, version):
                 return
-            sleep(0.02 * (attempt + 1))
         raise ValueError("shared quota compare-and-swap not confirmed")
     except SafetyHold:
         raise
