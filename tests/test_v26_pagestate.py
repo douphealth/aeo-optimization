@@ -21,7 +21,10 @@ D = "example.com"
 
 
 def _crawl(rows: dict, last_checked: dict, updated=DAY):
+    # the crawler sets verified_clean on the day its own Googlebot fetch saw a clean 200 (v26 review: the day a plain
+    # 200 row stands for)
     store.write_json(store.data("crawl", f"{D}.json"), {"updated": str(updated), "last_checked": last_checked,
+                                                       "verified_clean": last_checked,
                                                        "sitemap_urls": list(last_checked)})
     store.write_json(store.data("crawl", f"{D}-rows.json"), rows)
 
@@ -56,7 +59,8 @@ def test_trust_probes_skip_clean_crawl_rows_probe_one_spelling_once_and_overlap(
     pages = [f"https://{D}/about-us/", f"https://{D}/about-us", f"https://{D}/contact/", f"https://{D}/privacy-policy/",
              f"https://{D}/terms/"]
     store.write_json(store.data("audit", f"{D}.json"), {u: {"url": u, "issues": []} for u in pages})
-    _crawl({f"https://{D}/contact/|Googlebot": {"status": 200, "final_url": f"https://{D}/contact/", "robots": ""}},
+    _crawl({f"https://{D}/contact/|Googlebot": {"status": 200, "final_url": f"https://{D}/contact/", "robots": "",
+                                                "noindex_by": ""}},
            {f"{D}/contact": str(DAY - timedelta(days=2))})
     seen, active, peak = [], [0], [0]
     lock = threading.Lock()
@@ -82,3 +86,23 @@ def test_a_trust_slug_with_the_sites_name_is_a_trust_page_and_an_article_still_i
         assert pagestate.is_trust(host + p), p
     for p in ("/mice-micegoneguide/", "/food-safety-tips/", "/micegoneguide/", "/best-traps-micegoneguide-review/"):
         assert not pagestate.is_trust(host + p), p
+
+
+def test_a_plain_200_row_stands_in_only_with_its_verified_clean_day_and_never_for_a_lang_copy(tmp_path, monkeypatch):
+    """v26 review (C37.E): last_checked is set before the fetch and keyed without the query. A page whose fetch was
+    skipped or unverifiable today keeps an older row dated today, and a ?lang= copy took its base page's day; both
+    stood in for a look before a save."""
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    pagestate.reset_run()
+    url, lang = f"https://{D}/post/", f"https://{D}/post/?lang=fr"
+    row = {"status": 200, "final_url": url, "robots": "", "noindex_by": ""}
+    store.write_json(store.data("crawl", f"{D}.json"), {"updated": str(DAY), "last_checked": {f"{D}/post": str(DAY)},
+                                                       "verified_clean": {}, "sitemap_urls": [f"{D}/post"]})
+    store.write_json(store.data("crawl", f"{D}-rows.json"), {f"{url}|Googlebot": row,
+                                                             f"{lang}|Googlebot": {**row, "final_url": lang}})
+    assert pagestate._crawl_rows(D, DAY) == {}          # no verified clean fetch: no stand-in; the copy never
+    store.write_json(store.data("crawl", f"{D}.json"), {"updated": str(DAY), "last_checked": {f"{D}/post": str(DAY)},
+                                                       "verified_clean": {f"{D}/post": str(DAY)},
+                                                       "sitemap_urls": [f"{D}/post"]})
+    got = pagestate._crawl_rows(D, DAY)
+    assert list(got) == [pagestate._key(url)] and got[pagestate._key(url)]["state"] == "ok"

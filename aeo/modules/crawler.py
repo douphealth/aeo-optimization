@@ -96,6 +96,11 @@ def blocked(facts: dict) -> bool:
     return bool(facts.get("challenge")) or facts.get("status") in BLOCK_STATUS
 
 
+def _noindex_from(headers, html: str) -> str:
+    from ..pagestate import noindex_from
+    return noindex_from(dict(headers or {}), html)[0]
+
+
 def quick_facts(f) -> dict:
     """The per-fetch fields the baseline stores (cheap regex parse, same for every crawler)."""
     if f.error or not f.status:
@@ -124,6 +129,9 @@ def quick_facts(f) -> dict:
         "faq": "FAQPage" in types, "article": any(t in types for t in ("Article", "BlogPosting", "NewsArticle")),
         "org": "Organization" in types, "app": "SoftwareApplication" in types,
         "text": coarse(text), "shell": f.status == 200 and is_shell(text, html),
+        # v26 (C37.E): the trust probe's own robots reading (robots `none` included, Googlebot and every crawler only),
+        # so a clean row may stand in for a trust probe
+        "noindex_by": _noindex_from(f.headers, html),
     }
     if is_challenge(f.status, f.headers, f.text):
         facts["challenge"] = True
@@ -405,6 +413,16 @@ def llms_known(links, facts: dict, fresh=frozenset(), sitemap=(), rows: dict | N
                    and exact_key(u) in clean}
     return {u: today[exact_key(u)] if exact_key(u) in today else 200
             for u in links if exact_key(u) in today or exact_key(u) in fresh_exact}
+
+
+def llms_ok_kept(remembered: dict, links, facts: dict, day) -> dict[str, str]:
+    """v26 (C37.D): {llms.txt link: day} of the HEADs that answered 200 within LLMS_OK_DAYS, for links still in
+    llms.txt; a link this run's own Googlebot GET saw answer anything but 200 loses its remembered 200 (v26 review)."""
+    cut = str(day - timedelta(days=LLMS_OK_DAYS))
+    have = set(links)
+    ok = {u: str(d) for u, d in (remembered or {}).items() if u in have and str(d) > cut}
+    own = llms_known(list(ok), facts)      # this run's own Googlebot GETs only
+    return {u: d for u, d in ok.items() if own.get(u) in (None, 200)}
 
 
 def gpt_sample(urls: list[str], full_set: set[str], checked: dict[str, str], n: int = GPT_SAMPLE) -> list[str]:
@@ -1251,8 +1269,7 @@ def run(ctx: Ctx, site: Site) -> dict:
         known = llms_known(sample, facts, fresh, sitemap, old_rows)
         # v26 (C37.D): a link whose HEAD answered 200 within LLMS_OK_DAYS is not asked again (it was 1 in 2 days on
         # gearuptogrow: 209 links, 120 a day)
-        cut = str(day - timedelta(days=LLMS_OK_DAYS))
-        ok_seen = {u: d for u, d in ((base or {}).get("llms_ok") or {}).items() if u in set(llms_links) and str(d) > cut}
+        ok_seen = llms_ok_kept((base or {}).get("llms_ok") or {}, llms_links, facts, day)
         ask = [u for u in sample if u not in known and u not in ok_seen]
         heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), ask, workers=site.concurrency)
         ok_seen.update({u: str(day) for u, h in zip(ask, heads) if h.status == 200})
