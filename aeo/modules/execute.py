@@ -37,7 +37,7 @@ from datetime import date, timedelta
 from urllib.parse import urlsplit
 
 from .. import execution, store
-from ..config import Site, norm_url
+from ..config import Site, exact_key, norm_url
 from ..http import BROWSER, fetch, fetch_as, is_challenge
 
 MAX_FETCH = 40            # live fetches per handler per site per run
@@ -46,6 +46,7 @@ HELPER_INSPECT_DAYS = 7   # the read-only helper inspection runs at most weekly 
 WALL = "not judged from this runner (bot wall or no answer)"
 DROPS_KEEP_DAYS = 30
 SITE_BUDGET_S = 300      # wall seconds of handlers per site per run; the rest is deferred to the next run
+REUSE_DAYS = 28          # v26 (C37.B): a live look a handler took answers again this long while its inputs are unchanged
 
 
 # ---------------- shared reads ----------------
@@ -132,24 +133,44 @@ def page_facts(url: str):
     return parse(url, f.text, f.status, f.headers), f.text
 
 
+def _seen(item: dict | None, stamp: str = "") -> str:
+    """The day a stored look was taken: its own `checked` (or `day`), else the report's `updated` (`stamp`)."""
+    item = item or {}
+    return str(item.get("checked") or item.get("day") or stamp or "")[:10]
+
+
+def reusable(item: dict | None, day: date, stamp: str = "") -> bool:
+    """v26 (C37.B): a stored live look still answers: taken within REUSE_DAYS of `day`, not a wall (a walled look
+    judged nothing, C25.7, so it is asked again) and not a failed read (`failed`: a REST read that did not answer). The
+    caller checks that the look's inputs are unchanged."""
+    seen = _seen(item, stamp)
+    return bool(seen) and seen >= str(day - timedelta(days=REUSE_DAYS)) and not (item or {}).get("walled") \
+        and not (item or {}).get("failed") and (item or {}).get("why") != WALL
+
+
 def _wp(site: Site):
     from ..wp import WordPress, auth_for
     return WordPress(site.domain) if site.wordpress and auth_for(site.domain) else None
 
 
-def _public_post(site: Site, url: str, fields: str) -> dict | None:
+def _public_post(site: Site, url: str, fields: str, failed: list | None = None) -> dict | None:
     """The published post or page at `url` from the site's public REST API (no login), by slug; None when absent or
-    not readable."""
+    not readable. A listing that did not answer 200 with JSON is appended to `failed` (v26: such a look is not
+    reused)."""
     slug = _path(url).rstrip("/").rsplit("/", 1)[-1]
     if not slug or not site.wordpress:
         return None
     for kind in ("posts", "pages"):
         f = fetch(f"https://{site.domain}/wp-json/wp/v2/{kind}?slug={slug}&_fields={fields},link", BROWSER, timeout=20, tries=2)
         if f.status != 200:
+            if failed is not None:
+                failed.append(f"{kind} {f.status or 'no answer'}")
             continue
         try:
             items = json.loads(f.text or "[]")
         except ValueError:
+            if failed is not None:
+                failed.append(f"{kind} not JSON")
             continue
         for it in items if isinstance(items, list) else []:
             if isinstance(it, dict) and norm_url(str(it.get("link") or "")) == norm_url(url):
@@ -221,14 +242,18 @@ def research_sitemap_drops(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     urls.sort(key=lambda u: (-_score(dem.get(norm_url(u))), u))
     done = engine_dropped(site.domain)
     prev = store.read_json(store.data("research", site.domain, "sitemap-drops.json"), {}) or {}
-    old = {norm_url(x["url"]): x for x in prev.get("urls") or [] if isinstance(x, dict) and x.get("url")}
+    # keyed by the exact address: a ?lang= copy is never answered by its base page's look (C36.C)
+    old = {exact_key(x["url"]): x for x in prev.get("urls") or [] if isinstance(x, dict) and x.get("url")}
     wp = _wp(site)
     checked = []
-    fetched = 0
+    fetched = reused = 0
     for u in urls:
         desired = drop_desired(u, done)
-        rec = old.get(norm_url(u))
-        if not desired and fetched < MAX_FETCH:
+        rec = old.get(exact_key(u))
+        if not desired and rec is not None and "http" in rec and reusable(rec, ctx.day):
+            reused += 1                     # v26 (C37.B): looked at within REUSE_DAYS; its own `day` stays
+            rec = dict(rec)
+        elif not desired and fetched < MAX_FETCH:
             fetched += 1
             live, _ = facts(u)
             st = None
@@ -240,6 +265,7 @@ def research_sitemap_drops(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             rec = {"url": u, "day": str(ctx.day), "http": (live or {}).get("status"),
                    "final_url": (live or {}).get("final_url") or "", "robots": (live or {}).get("robots") or "",
                    "canonical": (live or {}).get("canonical") or "", "walled": live is None,
+                   "failed": bool((st or {}).get("error")),
                    "wp_status": (st or {}).get("status") or ("not found by slug" if wp is not None and st is None else ""),
                    "cause": drop_cause(u, live, st, "")}
         elif desired:
@@ -250,7 +276,8 @@ def research_sitemap_drops(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         checked.append(rec)
     causes = Counter(re.sub(r" to /.*| points to /.*", "", c["cause"]) for c in checked)
     top = [c for c in checked if _score(c.get("demand")) > 0][:3]
-    summary = (f"{len(urls)} URL(s) out of the sitemap, {fetched} fetched this run; causes: "
+    summary = (f"{len(urls)} URL(s) out of the sitemap, {fetched} fetched this run"
+               + (f", {reused} answered by a look of the last {REUSE_DAYS} days" if reused else "") + "; causes: "
                + "; ".join(f"{n} {k}" for k, n in causes.most_common(6))
                + (f". Most demand: " + "; ".join(f"{_path(c['url'])} ({_dem_text(c['demand'])})" for c in top) if top else ""))
     rel = _write(site.domain, "research", "sitemap-drops.json",
@@ -284,22 +311,43 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     hs = helper_status(site.domain)
     no_snippets = (hs.get("probe") or {}).get("result") == "no_snippets_run"
     wp = _wp(site)
-    wp_has_robots = False
-    if wp is not None:
-        try:
-            wp_has_robots = "robots" in wp.helper_features()
-        except Exception:
-            wp_has_robots = False
+    robots_field: list[bool] = []
+
+    def wp_has_robots() -> bool:     # asked once, and only when a page is looked at again (v26)
+        if not robots_field:
+            try:
+                robots_field.append(wp is not None and "robots" in wp.helper_features())
+            except Exception:
+                robots_field.append(False)
+        return robots_field[0]
+    prev = store.read_json(store.data("prepared", site.domain, "noindex-lift.json"), {}) or {}
+    stamp = str(prev.get("updated") or "") if isinstance(prev, dict) else ""
+    before = {exact_key(str(x["url"])): x for x in (prev.get("proposals") or [] if isinstance(prev, dict) else [])
+              if isinstance(x, dict) and x.get("url")}
     out = []
+    reused = 0
     for it in items[:MAX_FETCH]:
         u = str(it["url"])
+        was = before.get(exact_key(u))
+        # v26 (C37.B): a page looked at within REUSE_DAYS whose inputs are unchanged (triage's flag, the engine's own
+        # prune record, the helper's robots field) is not fetched again; a walled look (noindex_served None) is. A look
+        # that could not read the SEO plugin's field is taken again once the helper exposes it (one features read a run)
+        if (was is not None and was.get("noindex_served") is not None and reusable(was, ctx.day, stamp)
+                and was.get("triage_noindex") == it.get("noindex")
+                and str(was.get("set_by") or "").startswith("the engine") == (norm_url(u) in pruned)
+                and not (was.get("seo_plugin_field") == "not readable" and not was.get("robots_field")
+                         and wp is not None and wp_has_robots())):
+            reused += 1
+            out.append({**was, "checked": _seen(was, stamp), "inlinks": it.get("inlinks"),
+                        "demand": dem.get(norm_url(u)) or {}})
+            continue
         live, _ = facts(u)
         pub = _public_post(site, u, "id,status,yoast_head_json")
         yo = ((pub or {}).get("yoast_head_json") or {}).get("robots") if isinstance((pub or {}).get("yoast_head_json"), dict) else None
         plugin = (str(yo.get("index") or "").lower() if isinstance(yo, dict) else "")
         plugin = plugin if plugin in ("index", "noindex") else ""
         plugin_name = "Yoast" if plugin else ""
-        if not plugin and wp is not None and wp_has_robots and isinstance(pub, dict) and pub.get("id"):
+        if not plugin and wp is not None and isinstance(pub, dict) and pub.get("id") and wp_has_robots():
             try:
                 from . import prune
                 plug, _ = prune._robots_helper(wp)
@@ -339,7 +387,8 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             proposal = f"no noindex is served on {_path(u)}: list it in the sitemap only"
         out.append({"url": u, "noindex_served": served, "seo_plugin_field": plugin or "not readable", "set_by": who,
                     "triage_noindex": it.get("noindex"), "inlinks": it.get("inlinks"), "demand": dem.get(norm_url(u)) or {},
-                    "proposal": proposal, "decision": "one per URL (never bulk); the engine changes nothing"})
+                    "proposal": proposal, "decision": "one per URL (never bulk); the engine changes nothing",
+                    "checked": str(ctx.day), "robots_field": bool(robots_field and robots_field[0])})
     out.sort(key=lambda x: -_score(x["demand"]))
     confirmed = sum(1 for x in out if x["noindex_served"])
     note = ("Code Snippets runs no snippets on this site (data/helper): a noindex set by a site snippet is not served"
@@ -348,7 +397,9 @@ def research_noindex(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                  {"updated": str(ctx.day), "proposals": out, "note": note, "demand_sources": demand_sources(site)})
     summary = (f"{len(out)} post(s) checked: noindex served on {confirmed}, not on "
                f"{sum(1 for x in out if x['noindex_served'] is False)}, {sum(1 for x in out if x['noindex_served'] is None)} "
-               f"not judged; {len(out)} per-URL proposals" + (f"; {note}" if note else ""))
+               f"not judged; {len(out)} per-URL proposals"
+               + (f"; {reused} answered by a look of the last {REUSE_DAYS} days" if reused else "")
+               + (f"; {note}" if note else ""))
     return [(r["id"], "done", summary, rel, False) for r in rows]
 
 
@@ -371,21 +422,24 @@ def _all_row_urls(site: Site, r: dict) -> list[str]:
 def _batch(ctx, site: Site, r: dict, name: str, key: str) -> tuple[list[str], list[dict], int]:
     """v19 (C28.D): (the URLs to prepare this run, the items of the row's earlier report kept as they are, how many
     URLs the row lists). A row longer than MAX_PAGES_PER_ROW is prepared over several runs: the URLs its report does
-    not cover yet come first; once every URL is covered, the oldest-checked items are checked again. A URL the row no
-    longer lists leaves the report."""
+    not cover yet come first; once every URL is covered, the oldest-checked items are checked again, v26 (C37.B) only
+    those no longer `reusable` (older than REUSE_DAYS, or walled). A URL the row no longer lists leaves the report."""
     urls = _all_row_urls(site, r)
     doc = store.read_json(store.data("prepared", site.domain, name), {}) or {}
     items = doc.get(key) if isinstance(doc, dict) and isinstance(doc.get(key), list) else []
-    have = {norm_url(str(i["url"])): i for i in items if isinstance(i, dict) and i.get("url")}
-    want = {norm_url(u) for u in urls}
+    stamp = str(doc.get("updated") or "") if isinstance(doc, dict) else ""
+    # an item keeps the day it was looked at (legacy items: the report's own day), so a rewrite never refreshes it
+    have = {exact_key(str(i["url"])): {**i, "checked": _seen(i, stamp)} for i in items if isinstance(i, dict) and i.get("url")}
+    want = {exact_key(u) for u in urls}
     have = {k: i for k, i in have.items() if k in want}
-    new = [u for u in urls if norm_url(u) not in have]
+    new = [u for u in urls if exact_key(u) not in have]
     if new:
         todo = new[:MAX_PAGES_PER_ROW]
     else:
-        oldest = sorted(have, key=lambda k: (str(have[k].get("checked") or ""), urls.index(next(u for u in urls if norm_url(u) == k))))
+        due = [k for k in have if not reusable(have[k], ctx.day)]
+        oldest = sorted(due, key=lambda k: (str(have[k].get("checked") or ""), urls.index(next(u for u in urls if exact_key(u) == k))))
         todo = [str(have[k]["url"]) for k in oldest[:MAX_PAGES_PER_ROW]]
-    redo = {norm_url(u) for u in todo}
+    redo = {exact_key(u) for u in todo}
     kept = [i for k, i in have.items() if k not in redo]
     return todo, kept, len(urls)
 
@@ -408,7 +462,8 @@ def prepare_og_image(ctx, site: Site, rows: list[dict]) -> list[tuple]:
         todo, kept, total = _batch(ctx, site, r, name, "patches")
         for u in todo:
             pf, _ = page_facts(u)
-            pub = _public_post(site, u, "id,featured_media")
+            fails: list = []
+            pub = _public_post(site, u, "id,featured_media", failed=fails)
             media = int((pub or {}).get("featured_media") or 0)
             img = ""
             if media:
@@ -417,10 +472,16 @@ def prepare_og_image(ctx, site: Site, rows: list[dict]) -> list[tuple]:
                     img = str((json.loads(f.text or "{}") or {}).get("source_url") or "") if f.status == 200 else ""
                 except ValueError:
                     img = ""
+                if f.status != 200:
+                    fails.append(f"media {f.status or 'no answer'}")
+            # v26 (C37.B): a page that could not be read (walled, not 200, not HTML) or a REST read that failed is
+            # marked, so the look is taken again next run instead of standing for REUSE_DAYS
             patches.append({"url": u, "current_og_image": (pf.og_image if pf else None), "proposed_og_image": img or None,
                             "why": ("the post's featured image (REST read)" if img else
                                     "no featured image readable: the owner picks one" if pub else
-                                    "post not found in the public REST API")})
+                                    "post not found in the public REST API"),
+                            **({"walled": True} if pf is None else {}),
+                            **({"failed": "; ".join(fails)} if fails and not img else {})})
         patches, cov, more = _merged(ctx, kept, patches, total)
         n = sum(1 for p in patches if p.get("proposed_og_image"))
         rel = _write(site.domain, "prepared", name, {"updated": str(ctx.day), "row": r["id"], "patches": patches})
@@ -548,13 +609,21 @@ def prepare_cannibalization(ctx, site: Site, rows: list[dict]) -> list[tuple]:
     for r in rows:
         paths = [(p, int(s)) for p, s in CANNIBAL_PATHS.findall(str(r.get("evidence") or ""))]
         urls = list(dict.fromkeys(site.abs(p) for p, _ in paths)) or _row_urls(site, r)
+        prev = store.read_json(store.data("prepared", site.domain, f"cannibalization-{r['id']}.json"), {}) or {}
+        stamp = str(prev.get("updated") or "") if isinstance(prev, dict) else ""
+        looked = {exact_key(str(p["url"])): p for p in (prev.get("pages") or [] if isinstance(prev, dict) else [])
+                  if isinstance(p, dict) and p.get("url") and p.get("terms") is not None}
         pages = []
         for u in urls[:5]:
+            was = looked.get(exact_key(u))
+            if was is not None and reusable(was, ctx.day, stamp):     # v26 (C37.B): the page's own words, looked at lately
+                pages.append({**was, "url": u, "checked": _seen(was, stamp), "demand": dem.get(norm_url(u)) or {}})
+                continue
             pf, _ = page_facts(u)
             pages.append({"url": u, "title": pf.title if pf else None,
                           "h1": next((t for lvl, t in pf.headings if lvl == 1), "") if pf else None,
                           "terms": sorted(_terms(pf.title, *[t for lvl, t in pf.headings if lvl <= 2])) if pf else None,
-                          "demand": dem.get(norm_url(u)) or {}})
+                          "demand": dem.get(norm_url(u)) or {}, "checked": str(ctx.day)})
         readable = [p for p in pages if p["terms"] is not None]
         if len(readable) < 2:
             rel = _write(site.domain, "prepared", f"cannibalization-{r['id']}.json", {"updated": str(ctx.day), "row": r["id"], "pages": pages,
@@ -581,6 +650,11 @@ ABOUT_PATHS = ("/about/", "/about-us/", "/about-me/", "/our-story/")
 
 
 def prepare_entity_facts(ctx, site: Site, rows: list[dict]) -> list[tuple]:
+    prev = store.read_json(store.data("prepared", site.domain, "entity-facts.json"), {}) or {}
+    if (isinstance(prev, dict) and (prev.get("found_on_site") or prev.get("about_page"))
+            and reusable({"checked": prev.get("checked") or prev.get("updated")}, ctx.day)):
+        # v26 (C37.B): the facts the site published, read within REUSE_DAYS: the same report, nothing fetched
+        return _entity_result(site, rows, prev, reused=True)
     pf, _ = page_facts(site.home)
     found: dict = {}
     if pf is not None:
@@ -604,13 +678,23 @@ def prepare_entity_facts(ctx, site: Site, rows: list[dict]) -> list[tuple]:
             break
     block = {k: found[k] for k in ("description", "founder", "foundingDate", "sameAs") if k in found}
     missing = [k for k in ("description", "founder", "foundingDate", "sameAs") if k not in found]
-    rel = _write(site.domain, "prepared", "entity-facts.json",
-                 {"updated": str(ctx.day), "found_on_site": found, "about_page": about, "proposed_entity": block,
-                  "missing": missing, "note": "found on the site, quoted as published: the owner confirms each fact "
-                                              "before it goes into sites.yaml; nothing is invented"})
+    doc = {"updated": str(ctx.day), "checked": str(ctx.day), "found_on_site": found, "about_page": about,
+           "proposed_entity": block, "missing": missing,
+           "note": "found on the site, quoted as published: the owner confirms each fact before it goes into sites.yaml; "
+                   "nothing is invented"}
+    _write(site.domain, "prepared", "entity-facts.json", doc)
+    return _entity_result(site, rows, doc)
+
+
+def _entity_result(site: Site, rows: list[dict], doc: dict, reused: bool = False) -> list[tuple]:
+    block, about = doc.get("proposed_entity") or {}, doc.get("about_page") or {}
+    missing = doc.get("missing") or []
+    rel = f"data/prepared/{site.domain}/entity-facts.json"
+    seen = str(doc.get("checked") or doc.get("updated") or "")
     summary = (f"found on the site: {', '.join(sorted(block)) or 'no canonical fact'}"
-               + (f"; About page {about['url']}" if about else "; no About page readable")
-               + (f"; still missing: {', '.join(missing)}" if missing else ""))
+               + (f"; About page {about['url']}" if about.get("url") else "; no About page readable")
+               + (f"; still missing: {', '.join(missing)}" if missing else "")
+               + (f" (read {seen}, within {REUSE_DAYS} days)" if reused and seen else ""))
     status = "done" if block or about else "partial"
     items = len(block) + bool(about)
     return [(r["id"], status, summary, rel, False, {"prepared_items": items}) for r in rows]

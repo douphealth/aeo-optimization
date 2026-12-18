@@ -27,7 +27,7 @@ ceilings in aeo.limits still hold every request.
 """
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 from . import store
 from .config import norm_url
@@ -51,6 +51,7 @@ KIND_CONFIDENCE = {
 }
 BROKEN_PATH = ("internal_404",)          # a link a reader can follow today ends on an error page
 OWNER_DECIDED = ("content_refresh",)     # the owner approved the exact text
+WAITING_DAYS = 3                         # a stored seo_auto "waiting" this recent still holds its bids (v26 review)
 KEEP_BIDS = 40                           # bids kept in the file for the dashboard (the ranking, granted first)
 RESERVE_404 = {"kind": "internal_404", "url": "", "value": 0.0, "basis": "reserved for broken links the link pass finds"}
 
@@ -139,8 +140,23 @@ def gather(ctx, site, log=print, free_n: int = 2) -> tuple[list[dict], list[str]
     try:
         from .modules import seo_auto
         kinds = seo_auto.enabled_kinds(ctx, site)
+        reasons = {k: tuple(seo_auto.kind_reasons(ctx.cfg, k)) for k in kinds}
+        # v26 (C37.F): bid only what seo_auto.run would write today: nothing while its last run waited for the helper
+        # or an SEO plugin (stored data/seo_auto, no request), and during a Google update hold only HOLD_SAFE reasons
+        # (v26 review) A stored "waiting" counts only while it is recent (WAITING_DAYS): an older one says nothing of
+        # today. Stale Search Console data holds seo-auto like an update hold (doctor.stale_for, C27.E): mirrored here
+        last = store.read_json(store.data("seo_auto", f"{site.domain}.json"), {}) or {}
+        if (kinds and isinstance(last, dict) and last.get("waiting")
+                and str(last.get("day") or "")[:10] >= str(ctx.day - timedelta(days=WAITING_DAYS))):
+            kinds = []
         if kinds:
-            cands, _ = seo_auto.candidates(site, ctx.day, kinds, {k: seo_auto.kind_reasons(ctx.cfg, k) for k in kinds})
+            from .modules import doctor
+            from .modules import refresh as R
+            if R.hold(ctx.day, site.domain)[0] or doctor.stale_for(site.domain, doctor.WRITE_SOURCES["seo-auto"], ctx.day):
+                reasons = {k: tuple(r for r in v if r in seo_auto.HOLD_SAFE) for k, v in reasons.items()}
+                kinds = [k for k in kinds if reasons.get(k)]
+        if kinds:
+            cands, _ = seo_auto.candidates(site, ctx.day, kinds, {k: reasons[k] for k in kinds})
             for c in cands:
                 for kind in [k for k in kinds if (c.get("reasons") or {}).get(k)] or kinds[:1]:
                     bids.append(_bid(kind, c["url"], sd, "engine SEO field", reasons=list((c.get("reasons") or {}).get(kind) or ())))

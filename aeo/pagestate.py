@@ -147,24 +147,48 @@ def _crawl_rows(domain: str, day) -> dict[str, dict]:
     state = store.read_json(store.data("crawl", f"{domain}.json"), {}) or {}
     if not _recent(state.get("updated") or "", day, PROBE_DAYS):
         return {}
+    # v26 (C37.E): a row is dated with the day its page was fetched (the crawler's last_checked), not the crawl's
+    # `updated`: a page fetched days ago is no look of today (check_before_save). Pages outside last_checked (critical
+    # pages off the sitemap, fetched every run) keep `updated`.
+    # v26 review: the crawler keeps these dates per norm url (no query), so a ?lang= copy's row is never dated by its
+    # base page: it is no evidence here and the copy's own look decides (C36.C). A plain 200 stands in only with the
+    # day the runner's own Googlebot fetch verified it clean (`verified_clean`, set after a successful fetch): a page
+    # whose fetch was skipped, walled or unverifiable keeps an older row and is looked at again
+    when = state.get("last_checked") if isinstance(state.get("last_checked"), dict) else {}
+    clean = state.get("verified_clean") if isinstance(state.get("verified_clean"), dict) else {}
     out: dict[str, dict] = {}
     for key, row in (store.read_json(store.data("crawl", f"{domain}-rows.json"), {}) or {}).items():
         url, _, ua = str(key).partition("|")
         if not isinstance(row, dict) or row.get("challenge") or (ua and ua != "Googlebot"):
             continue
+        try:
+            if urlsplit(url).query:
+                continue
+        except ValueError:
+            continue
         st = str(row.get("status") or "")
         final = str(row.get("final_url") or "")
-        day = str(state.get("updated"))[:10]
+        n = norm_url(url)
+        seen = str(when.get(n) or state.get("updated"))[:10]
+        if n in when and st == "200" and "noindex" not in str(row.get("robots") or "").lower() \
+                and not row.get("noindex_by") and not (final and norm_url(final) != n):
+            seen = str(clean.get(n) or "")[:10]       # a plain 200 of a sitemap page: its last verified clean fetch
+        if not _recent(seen, day, PROBE_DAYS):
+            continue
+        day_ = seen
         if st in ("301", "308") and not (final and norm_url(final) == norm_url(url)):   # a canonicalising hop is no move
-            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "permanent"}
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day_, "source": "crawl", "hop": "permanent"}
         elif final and st == "200" and _key(final) != _key(url) and norm_url(final) != norm_url(url):
             # followed: a 301 and a 302 look alike here; planning goes on and the look before the save decides
-            out[_key(url)] = {"state": "redirect", "final": final, "day": day, "source": "crawl", "hop": "unknown"}
-        elif st == "200" and "noindex" in str(row.get("robots") or "").lower():
-            out[_key(url)] = {"state": "noindex", "by": "meta or header", "day": day, "source": "crawl"}
+            out[_key(url)] = {"state": "redirect", "final": final, "day": day_, "source": "crawl", "hop": "unknown"}
+        elif st == "200" and ("noindex" in str(row.get("robots") or "").lower() or row.get("noindex_by")):
+            out[_key(url)] = {"state": "noindex", "by": row.get("noindex_by") or "meta or header", "day": day_,
+                              "source": "crawl"}
         elif st == "200" and _key(url) not in out:
-            # a crawl's plain 200 at its own address: evidence a save today needs no look of its own (check_before_save)
-            out[_key(url)] = {"state": "ok", "day": day, "source": "crawl"}
+            # a crawl's plain 200 at its own address: evidence a save today needs no look of its own (check_before_save).
+            # `robots_read`: the row was read by noindex_from (robots `none` included), so it may stand in for a trust
+            # probe (C37.E); an older row may not
+            out[_key(url)] = {"state": "ok", "day": day_, "source": "crawl", "robots_read": "noindex_by" in row}
     return out
 
 
@@ -281,9 +305,19 @@ def check_before_save(domain: str, url: str, day) -> str:
 
 
 def is_trust(url: str) -> bool:
+    """A page about the site itself: a whole path segment is a trust word (prune.TRUST, TRUST_EXTRA); v26 (C37.E) also
+    when the last segment is a trust word plus the site's own name (/editorial-policy-micegoneguide/)."""
     from .modules.prune import TRUST
-    path_ = urlsplit(url).path or "/"
-    return bool(TRUST.search(path_) or TRUST_EXTRA.search(path_))
+    parts = urlsplit(url)
+    path_ = parts.path or "/"
+    if TRUST.search(path_) or TRUST_EXTRA.search(path_):
+        return True
+    label = (parts.hostname or "").lower().removeprefix("www.").split(".")[0]
+    last = path_.rstrip("/").rsplit("/", 1)[-1].lower()
+    if label and last.endswith("-" + label) and len(last) > len(label) + 1:
+        bare = "/" + last[: -len(label) - 1] + "/"
+        return bool(TRUST.search(bare) or TRUST_EXTRA.search(bare))
+    return False
 
 
 def reset_run() -> None:
@@ -329,7 +363,11 @@ def trust_candidates(domain: str) -> list[str]:
         except ValueError:
             continue
         if h == host and is_trust(u):
-            out.setdefault(_key(u), u)
+            # v26 (C37.E): one page once: /about-us, /about-us/, http:// and www. spellings are one page; a ?lang=
+            # copy is its own address (C36.C) and is probed and listed on its own. The first spelling found
+            # (WordPress's own link comes first) is the one probed
+            q = urlsplit(u).query
+            out.setdefault(norm_url(u) + (f"?{q}" if q else ""), u)
     return sorted(out.values())
 
 
@@ -357,8 +395,14 @@ def trust_check(ctx, site, cap: int = TRUST_PROBE_CAP) -> dict:
     cands = trust_candidates(site.domain)
     looked = {_key(r["url"]) for r in _read(site.domain)["pages"].values()
               if isinstance(r, dict) and r.get("url") and _recent(r.get("day") or "", day, PROBE_DAYS)}
+    # v26 (C37.E): a clean 200 of the crawler's own Googlebot fetch within PROBE_DAYS (header and meta robots read, its
+    # own day) is a look too; the probes run in parallel (each is one GET, recorded under store.LOCK)
+    looked |= {k for k, st in _crawl_rows(site.domain, day).items() if st.get("state") == "ok" and st.get("robots_read")}
     due = [u for u in cands if _key(u) not in looked][:cap]
-    probed = sum(1 for u in due if probe(site.domain, u, day, cap=cap) is not None)
+    from .http import pmap
+    probed = sum(1 for got in pmap(lambda u: probe(site.domain, u, day, cap=cap), due,
+                                   workers=max(1, min(4, int(getattr(site, "concurrency", 4) or 4))))
+                 if got is not None)
     ev = evidence(site.domain, day)
     mine = {_key(r["url"]) for r in store.read_json(store.data("prune", f"{site.domain}.json"), []) or []
             if isinstance(r, dict) and r.get("url")}

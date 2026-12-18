@@ -59,7 +59,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit
 
@@ -2139,17 +2139,21 @@ def _finals(site: Site, cands: list[tuple[str, str, list[str]]], addresses: dict
 
 
 def crawler_answers(site: Site, day) -> dict[str, dict]:
-    """exact key -> {"status", "location"} of the internal hrefs the crawler asked today (data/crawl/<domain>-
-    redirects.json, per-link `checked`) that answered a redirect (301/308) or 404/410 (C36.H). Other days: none."""
+    """exact key -> {"status", "location"} of the internal hrefs the crawler asked (data/crawl/<domain>-redirects.json,
+    per-link `checked`) that answered a redirect (301/308) within aeo.corpus REDIRECT_DAYS (v26, C37.D: the crawler
+    asks an href again every LINK_RECHECK_DAYS) or 404/410 today (C36.H). A check dated after `day` never counts."""
+    from ..corpus import REDIRECT_DAYS
+    since = str(date.fromisoformat(str(day)[:10]) - timedelta(days=REDIRECT_DAYS))
     data = store.read_json(store.data("crawl", f"{site.domain}-redirects.json"), None)
     if not isinstance(data, dict):
         return {}
     out: dict[str, dict] = {}
     for link in data.get("links") or []:
-        if not isinstance(link, dict) or str(link.get("checked") or "") != str(day) or not link.get("href"):
+        seen = str(link.get("checked") or "")[:10] if isinstance(link, dict) else ""
+        if not isinstance(link, dict) or not seen or seen > str(day) or not link.get("href"):
             continue
         st = link.get("status")
-        if st in REDIRECT_KEPT and link.get("location") or st in DEAD:
+        if st in REDIRECT_KEPT and link.get("location") and seen >= since or st in DEAD and seen == str(day):
             href = urljoin(str(link.get("source") or ""), html.unescape(str(link["href"])).strip()).split("#")[0]
             out[exact_key(href)] = {"status": st, "location": urljoin(href, str(link.get("location") or "")) or None}
     return out
@@ -2889,11 +2893,40 @@ def _fix_slots(ctx: Ctx, site: Site) -> tuple[int, dict]:
     return allocation.step_room(site.domain, "fix", ctx.day, int(free.get("free") or 0)), free
 
 
-def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: float, history: list[dict]) -> dict:
+def _rejected(domain: str) -> set[str]:
+    """norm urls Google rejected (indexation bucket "technical", stale rows apart): never a link source."""
+    from ..searchdata import load as load_search
+    from .indexation import bucket
+    sd = load_search(domain)
+    stale = {norm_url(p["url"]) for p in (store.read_json(store.data("indexation", f"{domain}.json"), {}) or {}).get("pages", [])
+             if p.get("bucket") == "stale"}
+    return {k for k, r in sd.index.items() if bucket(r) == "technical" and k not in stale}
+
+
+def link_sources(cache, exclude: set[str] = frozenset()) -> dict[str, dict]:
+    """v26 (C37.F): norm url -> {"links"} of the cached posts site_posts would take as link sources (not the
+    homepage, utility or about-the-site pages, nor `exclude`), from the corpus cache alone: no request (site_posts
+    resolves duplicate addresses through WordPress)."""
+    out: dict[str, dict] = {}
+    for e in cache.posts.values():
+        link = str(e.get("link") or "")
+        path = urlsplit(link).path
+        if link and path.strip("/") and not is_utility(link) and not NOT_A_LINK_SOURCE.search(path) \
+                and norm_url(link) not in exclude:
+            out[norm_url(link)] = {"links": e.get("links") or []}
+    return out
+
+
+def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: float, history: list[dict],
+              held: dict | None = None) -> dict:
     """The run when no save can be sent (C36.A): the incremental corpus sync (the listing is read anyway; it keeps
     the cache current and measures other writers' re-dating, C36.E), the live re-checks of earlier saves, the day's
-    log; no link checks, no reads to plan."""
+    log; no link checks, no reads to plan. v26 (C37.F): `jobs` are those a free slot would let go (kinds churn or a
+    missing helper hold are counted in `held`, never as planned), and the links to noindexed pages are reported from
+    the synced corpus (no request)."""
     out: dict = {"planned": len(jobs), "applied": 0, "log": []}
+    if held:
+        out["held"] = dict(held)
     if free.get("free"):
         held = allocation.summary(site.domain, ctx.day) or {}
         out["write_slots_reserved"] = {k: n for k, n in (held.get("quota") or {}).items()
@@ -2908,6 +2941,11 @@ def _no_slots(ctx: Ctx, site: Site, wp, jobs: list[dict], free: dict, deadline: 
         cache = wpcorpus.sync(wp, site.domain, post_summary, also=_recent_saves(site, history), log=ctx.log)
         out["corpus"] = dict(cache.stats)
         out["churn"] = churn.observe(site.domain, cache.posts.values(), source="corpus", log=ctx.log)
+        try:
+            out["links_to_noindexed"] = pagestate.links_to_noindexed(
+                site.domain, link_sources(cache, _rejected(site.domain)), ctx.day)
+        except Exception as exc:  # noqa: BLE001 - a report only
+            ctx.log(f"[{site.domain}] links to noindexed pages not counted ({type(exc).__name__})")
     except NoAccess:
         raise
     except Exception as exc:
@@ -3307,10 +3345,6 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
     history = store.read_json(store.data("fixes", f"{site.domain}.json"), []) or []
     history = history if isinstance(history, list) else []
     slots = None              # v25 (C36.A): how many saves this run may plan (None: not an applying run, no limit)
-    if apply:
-        slots, budget = _fix_slots(ctx, site)
-        if not slots:         # nothing could be sent: no corpus read, no link checks, no planning reads
-            return _no_slots(ctx, site, wp, jobs, budget, deadline, history)
     # v25 (C36.E): a kind-level shortcut of the same churn.defer the one gate (allocation.writable) asks per page
     waits = {k: why for k in allowed if apply and (why := churn.defer(site.domain, ctx.day, k))}
     if apply and not keep:
@@ -3319,6 +3353,14 @@ def _run(ctx: Ctx, site: Site, apply: bool = False) -> dict:
         # the helper it waits instead of moving a date
         waits.update({k: ("no AEO helper on the site: a new link would move the post's modified date; it waits for "
                           "the helper (C36.E)") for k in allowed if k == "internal_links" and k not in waits})
+    if apply:
+        slots, budget = _fix_slots(ctx, site)
+        if not slots:         # nothing could be sent: no corpus read, no link checks, no planning reads
+            # v26 (C37.F): what churn or a missing helper holds is no job waiting for the budget
+            held = Counter("no_helper" if waits[j["fix"]].startswith("no AEO helper") else "churn"
+                           for j in jobs if j["fix"] in waits)
+            return _no_slots(ctx, site, wp, [j for j in jobs if j["fix"] not in waits], budget, deadline, history,
+                             held=dict(held))
     if waits:
         ctx.log(f"[{site.domain}] fixer: {', '.join(sorted(waits))} wait: {next(iter(waits.values()))}")
         allowed = [k for k in allowed if k not in waits]

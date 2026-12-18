@@ -85,7 +85,7 @@ def cohort(site, day):
         return None
     from . import ownership, coord
     from .config import norm_url
-    from .searchdata import inspect_due_days
+    from .searchdata import interval_for
     # Rebuild from current inspections, not the weekly, top-300 export.
     co = coord.active()
     protected, why = ownership.ace_commercial(domain, co) if co else (None, "no live claims at build time")
@@ -94,6 +94,7 @@ def cohort(site, day):
     if not doc:
         return None
     checks = store.read_json(checks_path(domain), {}) or {}
+    due_days, _ = interval_for(domain, day, log=lambda *a: None)     # v26 (C37.A): the schedule refresh_index keeps
     for r in doc["rows"]:
         url, diag, p = r["url"], r["diagnosis"], r.get("proposal") or {}
         check = checks.get(url) or {}
@@ -101,7 +102,7 @@ def cohort(site, day):
         r["inspection_due"] = None
         if diag.get("in_sitemap") and diag.get("http_status") == 200:
             try:
-                due = date.fromisoformat(diag["inspected"][:10]) + timedelta(days=inspect_due_days(url)+1)
+                due = date.fromisoformat(diag["inspected"][:10]) + timedelta(days=due_days(url)+1)
             except (TypeError, ValueError):
                 due = day
             r["inspection_due"] = str(max(day, due))

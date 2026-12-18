@@ -59,6 +59,8 @@ ROBOTS_SOURCE = "crawler monitor:robots"   # its own source: the robots actions 
 GPT_SAMPLE = 30         # URLs outside the full crawler set also fetched as GPTBot per run, least recently compared first
 LINK_CHECKS = 50        # off-sitemap internal hrefs checked per site per run (data/crawl/<domain>-redirects.json)
 LINK_INTERVAL = 1.0     # seconds between those requests to one host
+LINK_RECHECK_DAYS = 3   # v26 (C37.D): an href asked this many days ago or more is asked again (aeo.corpus REDIRECT_DAYS)
+LLMS_OK_DAYS = 7        # v26 (C37.D): an llms.txt link that answered 200 to a HEAD is not asked again for this long
 
 COMPARISON = re.compile(r"(^|[/-])(vs|versus|alternatives?|compare|comparison|best)([/-]|$)", re.I)
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -94,6 +96,11 @@ def blocked(facts: dict) -> bool:
     return bool(facts.get("challenge")) or facts.get("status") in BLOCK_STATUS
 
 
+def _noindex_from(headers, html: str) -> str:
+    from ..pagestate import noindex_from
+    return noindex_from(dict(headers or {}), html)[0]
+
+
 def quick_facts(f) -> dict:
     """The per-fetch fields the baseline stores (cheap regex parse, same for every crawler)."""
     if f.error or not f.status:
@@ -122,6 +129,9 @@ def quick_facts(f) -> dict:
         "faq": "FAQPage" in types, "article": any(t in types for t in ("Article", "BlogPosting", "NewsArticle")),
         "org": "Organization" in types, "app": "SoftwareApplication" in types,
         "text": coarse(text), "shell": f.status == 200 and is_shell(text, html),
+        # v26 (C37.E): the trust probe's own robots reading (robots `none` included, Googlebot and every crawler only),
+        # so a clean row may stand in for a trust probe
+        "noindex_by": _noindex_from(f.headers, html),
     }
     if is_challenge(f.status, f.headers, f.text):
         facts["challenge"] = True
@@ -403,6 +413,16 @@ def llms_known(links, facts: dict, fresh=frozenset(), sitemap=(), rows: dict | N
                    and exact_key(u) in clean}
     return {u: today[exact_key(u)] if exact_key(u) in today else 200
             for u in links if exact_key(u) in today or exact_key(u) in fresh_exact}
+
+
+def llms_ok_kept(remembered: dict, links, facts: dict, day) -> dict[str, str]:
+    """v26 (C37.D): {llms.txt link: day} of the HEADs that answered 200 within LLMS_OK_DAYS, for links still in
+    llms.txt; a link this run's own Googlebot GET saw answer anything but 200 loses its remembered 200 (v26 review)."""
+    cut = str(day - timedelta(days=LLMS_OK_DAYS))
+    have = set(links)
+    ok = {u: str(d) for u, d in (remembered or {}).items() if u in have and str(d) > cut}
+    own = llms_known(list(ok), facts)      # this run's own Googlebot GETs only
+    return {u: d for u, d in ok.items() if own.get(u) in (None, 200)}
 
 
 def gpt_sample(urls: list[str], full_set: set[str], checked: dict[str, str], n: int = GPT_SAMPLE) -> list[str]:
@@ -996,7 +1016,8 @@ def link_issues(row: dict, results: dict[str, dict]) -> list[dict]:
 
 def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[str, str], log=print, *,
                    evidence=None) -> tuple[dict[str, str], dict]:
-    """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check), write
+    """Check up to LINK_CHECKS off-sitemap internal hrefs (never checked first, then the oldest check; v26: only those
+    asked LINK_RECHECK_DAYS ago or more, so a small site's few hrefs are not asked every day), write
     data/crawl/<domain>-redirects.json (contract C: every source page of every href whose last check answered a
     redirect or 404/410) and put the internal_404 / internal_redirect issues on the audit rows in `known`.
     Returns (the hrefs' check days to keep, stats)."""
@@ -1010,7 +1031,8 @@ def internal_links(site: Site, day, known: dict, sitemap: dict, checked: dict[st
             sources.setdefault(k, []).append((src, raw))
             address.setdefault(k, u)
     checked = {k: v for k, v in (checked or {}).items() if k in sources}
-    picks = sorted(sources, key=lambda k: (checked.get(k, ""), k))[:LINK_CHECKS]
+    again = str(date.fromisoformat(str(day)[:10]) - timedelta(days=LINK_RECHECK_DAYS))
+    picks = sorted((k for k in sources if checked.get(k, "") <= again), key=lambda k: (checked.get(k, ""), k))[:LINK_CHECKS]
     rpath = store.data("crawl", f"{site.domain}-redirects.json")
     prev = store.read_json(rpath, {}) or {}
     results: dict[str, dict] = {}
@@ -1245,10 +1267,15 @@ def run(ctx: Ctx, site: Site) -> dict:
         start = (day.toordinal() * 120) % len(llms_links)
         sample = (llms_links + llms_links)[start:start + min(120, len(llms_links))]
         known = llms_known(sample, facts, fresh, sitemap, old_rows)
-        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), [u for u in sample if u not in known],
-                     workers=site.concurrency)
+        # v26 (C37.D): a link whose HEAD answered 200 within LLMS_OK_DAYS is not asked again (it was 1 in 2 days on
+        # gearuptogrow: 209 links, 120 a day)
+        ok_seen = llms_ok_kept((base or {}).get("llms_ok") or {}, llms_links, facts, day)
+        ask = [u for u in sample if u not in known and u not in ok_seen]
+        heads = pmap(lambda u: fetch(u, head=True, tries=2, timeout=15), ask, workers=site.concurrency)
+        ok_seen.update({u: str(day) for u, h in zip(ask, heads) if h.status == 200})
+        now_state["llms_ok"] = dict(sorted(ok_seen.items()))
         dead = [h.url for h in heads if h.status in (404, 410)] + [u for u, st in known.items() if st in (404, 410)]
-        llms_spared = len(known)
+        llms_spared = len(sample) - len(ask)
         prev_dead = set((base or {}).get("llms_dead", []))
         regs += [{"code": "llms_404", "url": u, "ua": "", "text": "llms.txt link returns 404"} for u in dead if u not in prev_dead]
         now_state["llms_dead"] = sorted(set(dead) | (prev_dead - set(sample)))
