@@ -24,15 +24,15 @@
  },
  "27": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "status": "done",
-  "summary": "38 of 40 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 40 of 381 page(s) covered so far, 341 next run",
+  "summary": "57 of 60 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 60 of 381 page(s) covered so far, 321 next run",
   "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
   "closed": false,
-  "covered": 40,
+  "covered": 60,
   "of": 381,
-  "prepared_items": 38,
-  "batch_seconds": 6.513781,
+  "prepared_items": 57,
+  "batch_seconds": 5.395464,
   "batch_rows": 1
  },
  "255": {

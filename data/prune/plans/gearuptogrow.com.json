@@ -1,22 +1,19 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "share": 0.494,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "GA4 visits in 90 days": 5,
+  "GA4 visits in 90 days": 3,
   "published within 180 days": 11,
-  "edited within 90 days": 19,
+  "edited within 90 days": 22,
   "affiliate links (commercial value)": 3,
-  "affiliate value (ACE evidence)": 36,
-  "trust or utility page": 5,
-  "20+ Google impressions": 1
+  "affiliate value (ACE evidence)": 35,
+  "trust or utility page": 5
  },
  "utility": [],
  "engine_edits": {
-  "explained": {
-   "this engine": 1
-  },
+  "explained": {},
   "not_read": [
    "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]

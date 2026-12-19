@@ -130,5 +130,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-25"
+ },
+ "https://efficientgptprompts.com/magical-school-ya-story-prompts/": {
+  "day": "2026-12-19",
+  "operation_id": "285b49885ab8dedb4709d161d5e63a2a",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
+ },
+ "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/": {
+  "day": "2026-12-19",
+  "operation_id": "d57e281fe2599a6aca78262e7fb9fb65",
+  "owner": null,
+  "before": 200,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
  }
 }

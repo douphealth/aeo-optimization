@@ -93,25 +93,31 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://micegoneguide.com/safety-disclaimer-micegoneguide/": {
+   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/editorial-policy-micegoneguide/": {
+   "url": "https://micegoneguide.com/editorial-policy-micegoneguide/",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-18",
-  "links": 33,
-  "pages": 4,
-  "sources": 18,
+  "day": "2026-12-19",
+  "links": 26,
+  "pages": 2,
+  "sources": 26,
   "top": [
    [
     "https://micegoneguide.com/review-methodology/",
-    16
-   ],
-   [
-    "https://micegoneguide.com/editorial-policy-micegoneguide/",
-    14
-   ],
-   [
-    "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
-    2
+    25
    ],
    [
     "https://micegoneguide.com/about-us/",

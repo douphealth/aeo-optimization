@@ -1,5 +1,5 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "picked": [],
  "skipped": [
   {
@@ -9,21 +9,25 @@
   {
    "url": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
    "reason": "held: this engine saved this post on 2026-12-16 (internal_redirect); one edit per post in 3 days unless the last one failed its live check"
+  },
+  {
+   "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-23 (C36.A)"
   }
  ],
  "owner": [],
- "candidates": 2,
+ "candidates": 4,
  "claims_remembered": 31,
- "ymyl_pages": 0,
+ "ymyl_pages": 2,
  "counts": {
   "tier_a_claims_remembered": 31
  },
  "timing": {
-  "select": 0.1,
+  "select": 0.2,
   "reads": 0.0,
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.7
+  "seconds": 0.5
  }
 }

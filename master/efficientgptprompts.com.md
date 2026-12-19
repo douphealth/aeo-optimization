@@ -1,13 +1,13 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 481 articles
+- AEO page score: 86/100 over 462 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 490 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 471 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 13
 - Google index: 141/490 sitemap URLs indexed (29%) · 147 crawled-not-indexed · 58 discovered · 15 unknown (inspected 2026-12-14)
 - Search Console 2026-11-14..2026-12-11: 12 clicks · 2235 impressions · position 28.3 · 1 findings (period-over-period (api))
@@ -17,9 +17,9 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 323 | Stop bulk date changes: 371 of 465 posts (80%) on efficientgptprompts.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
+| 323 | Stop bulk date changes: 433 of 446 posts (97%) on efficientgptprompts.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 324 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://efficientgptprompts.com/ai-revenue-operator-pack (unpub | crawler monitor | owner | open | 2026-12-12 |  |
+| 324 | put the URLs back in the sitemap on 19 page(s), e.g. https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 52 new/updated page(s), e.g. /the-rhythm-of-the-rain/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 234 | shorten the meta description on 1 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ | publish-to-index | watch | open | 2026-12-04 |  |
@@ -103,6 +103,26 @@ Non-overlapping estimate: **+2396 organic clicks a month** across 197 pages afte
 
 ## Crawler change history
 
+- 2026-12-19 · 19 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/alien-civilizations-and-first-contact ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/character-development-story-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/dystopian-society-scenarios ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/exploring-different-cultures-and-traditions ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/journey-through-time-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/legends-reimagined-mythology-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/lost-in-nature-wilderness-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/mythical-creatures-and-legends ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/post-apocalyptic-horror-scenarios ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-age-of-discovery-new-worlds-and-conflicts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-detectives-forgotten-case ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-small-town-with-big-secrets ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/war-and-conflict-storylines ·  · dropped from the sitemap
 - 2026-12-12 · 2 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/ai-revenue-operator-pack ·  · dropped from the sitemap
   - REGRESSION https://efficientgptprompts.com/product/ai-revenue-operator-pack-product ·  · dropped from the sitemap

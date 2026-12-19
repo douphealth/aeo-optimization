@@ -150,6 +150,34 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://gearuptofit.com/watch-match/methodology": {
+   "url": "https://gearuptofit.com/watch-match/methodology",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/watch-match/about": {
+   "url": "https://gearuptofit.com/watch-match/about",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/watch-match/affiliate-disclosure": {
+   "url": "https://gearuptofit.com/watch-match/affiliate-disclosure",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptofit.com/terms-of-service/": {
+   "url": "https://gearuptofit.com/terms-of-service/",
+   "day": "2026-12-19",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  }
 }

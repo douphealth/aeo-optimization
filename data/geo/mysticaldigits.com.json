@@ -1,62 +1,62 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-18",
-   "end": "2026-12-15",
+   "start": "2026-11-19",
+   "end": "2026-12-16",
    "age_days": 3,
-   "queries": 234,
+   "queries": 235,
    "pages": 53,
    "stale": false
   },
   "bing": {
    "status": "ok",
-   "start": "2026-11-13",
-   "end": "2026-12-10",
-   "age_days": 8,
-   "page_queries": 47,
+   "start": "2026-11-20",
+   "end": "2026-12-17",
+   "age_days": 2,
+   "page_queries": 99,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-13",
-   "end": "2026-12-17",
+   "start": "2026-11-14",
+   "end": "2026-12-18",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 130,
-   "important": 22,
+   "pages": 133,
+   "important": 23,
    "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-18",
-   "age_days": 4,
-   "v2_rows": 130,
+   "checked_newest": "2026-12-19",
+   "age_days": 5,
+   "v2_rows": 133,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 17,
+   "age_days": 18,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-18"
+   "updated": "2026-12-19"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-13",
-   "end": "2026-12-17"
+   "start": "2026-11-14",
+   "end": "2026-12-18"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 2,
@@ -122,22 +122,22 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 98,
+   "count": 92,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
      "clicks": 0,
-     "impressions": 713
+     "impressions": 451
     },
     {
      "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
      "clicks": 4,
-     "impressions": 99
+     "impressions": 79
     },
     {
      "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
      "clicks": 0,
-     "impressions": 176
+     "impressions": 131
     },
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
@@ -186,55 +186,39 @@
   "pages": [
    {
     "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-    "impressions": 713,
+    "impressions": 451,
     "clicks": 0,
     "queries": 10,
     "intents": {
      "core": {
-      "queries": 9,
-      "impressions": 350
-     },
-     "what": {
-      "queries": 1,
-      "impressions": 2
+      "queries": 10,
+      "impressions": 307
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
     "seen": 0,
-    "not_seen": [
-     {
-      "q": "17,8,7 love trail meaning",
-      "intent": "what",
-      "impressions": 2,
-      "position": 2.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 2,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "impressions": 176,
+    "impressions": 131,
     "clicks": 0,
-    "queries": 10,
+    "queries": 8,
     "intents": {
      "what": {
-      "queries": 2,
-      "impressions": 37
+      "queries": 4,
+      "impressions": 57
      },
      "core": {
-      "queries": 4,
-      "impressions": 37
+      "queries": 3,
+      "impressions": 32
      },
      "yes_no": {
-      "queries": 3,
-      "impressions": 6
-     },
-     "why": {
       "queries": 1,
       "impressions": 1
      }
@@ -246,92 +230,20 @@
      {
       "q": "number 7 icon meaning",
       "intent": "what",
-      "impressions": 35,
-      "position": 3.6,
+      "impressions": 44,
+      "position": 3.3,
       "seen": false
      },
      {
-      "q": "does 7 mean good luck",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "why is 7 and 3 importan life numebers",
-      "intent": "why",
-      "impressions": 1,
-      "position": 10.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 3,
-    "not_seen_impressions": 37,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "impressions": 99,
-    "clicks": 4,
-    "queries": 10,
-    "intents": {
-     "how": {
-      "queries": 2,
-      "impressions": 5
-     },
-     "what": {
-      "queries": 2,
-      "impressions": 5
-     },
-     "core": {
-      "queries": 3,
-      "impressions": 5
-     },
-     "examples": {
-      "queries": 2,
-      "impressions": 2
-     },
-     "tool": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 1,
-    "not_seen": [
-     {
-      "q": "how many countries still have the original zodiac",
-      "intent": "how",
-      "impressions": 4,
-      "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "what cultures have a zodiac",
-      "intent": "what",
-      "impressions": 3,
-      "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "which zodiac signs determined based of different cultures are more close to science",
+      "q": "personality number 7 meaning",
       "intent": "what",
       "impressions": 2,
-      "position": 2.0,
-      "seen": false
-     },
-     {
-      "q": "birth chart equivalents in other countries",
-      "intent": "tool",
-      "impressions": 1,
-      "position": 2.0,
+      "position": 14.0,
       "seen": false
      }
     ],
-    "not_seen_total": 6,
-    "not_seen_impressions": 12,
+    "not_seen_total": 2,
+    "not_seen_impressions": 46,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -360,8 +272,15 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 21,
+    "seen": 12,
     "not_seen": [
+     {
+      "q": "how to calculate my destiny number",
+      "intent": "how",
+      "impressions": 3,
+      "position": 73.0,
+      "seen": false
+     },
      {
       "q": "fate number calculator",
       "intent": "tool",
@@ -370,29 +289,87 @@
       "seen": false
      },
      {
+      "q": "how to calculate destiny number",
+      "intent": "how",
+      "impressions": 2,
+      "position": 75.5,
+      "seen": false
+     },
+     {
       "q": "life destiny number calculator",
       "intent": "tool",
       "impressions": 2,
       "position": 71.0,
       "seen": false
+     }
+    ],
+    "not_seen_total": 14,
+    "not_seen_impressions": 21,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+    "impressions": 79,
+    "clicks": 4,
+    "queries": 10,
+    "intents": {
+     "examples": {
+      "queries": 1,
+      "impressions": 8
      },
+     "how": {
+      "queries": 4,
+      "impressions": 8
+     },
+     "core": {
+      "queries": 3,
+      "impressions": 7
+     },
+     "what": {
+      "queries": 1,
+      "impressions": 3
+     },
+     "tool": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 0,
+    "not_seen": [
      {
-      "q": "destiny number calculator by date of birth",
-      "intent": "tool",
-      "impressions": 1,
-      "position": 80.0,
+      "q": "list of astrological traditions",
+      "intent": "examples",
+      "impressions": 8,
+      "position": 13.5,
       "seen": false
      },
      {
-      "q": "destiny path calculator",
-      "intent": "tool",
-      "impressions": 1,
-      "position": 66.0,
+      "q": "how many countries still have the original zodiac",
+      "intent": "how",
+      "impressions": 4,
+      "position": 9.0,
+      "seen": false
+     },
+     {
+      "q": "what cultures have a zodiac",
+      "intent": "what",
+      "impressions": 3,
+      "position": 2.0,
+      "seen": false
+     },
+     {
+      "q": "how many cultures interprept capricornus",
+      "intent": "how",
+      "impressions": 2,
+      "position": 7.0,
       "seen": false
      }
     ],
-    "not_seen_total": 5,
-    "not_seen_impressions": 7,
+    "not_seen_total": 7,
+    "not_seen_impressions": 20,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -425,6 +402,45 @@
     ],
     "not_seen_total": 1,
     "not_seen_impressions": 2,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+    "impressions": 55,
+    "clicks": 0,
+    "queries": 7,
+    "intents": {
+     "tool": {
+      "queries": 5,
+      "impressions": 23
+     },
+     "how": {
+      "queries": 2,
+      "impressions": 14
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 5,
+    "not_seen": [
+     {
+      "q": "chaldean numerology calculator excel",
+      "intent": "tool",
+      "impressions": 8,
+      "position": 9.0,
+      "seen": false
+     },
+     {
+      "q": "chaldean calculator numerology toolbox",
+      "intent": "tool",
+      "impressions": 1,
+      "position": 11.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 2,
+    "not_seen_impressions": 9,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -462,21 +478,17 @@
    },
    {
     "url": "https://mysticaldigits.com/angel-number-999-meaning/",
-    "impressions": 38,
+    "impressions": 34,
     "clicks": 0,
-    "queries": 20,
+    "queries": 17,
     "intents": {
-     "what": {
-      "queries": 12,
-      "impressions": 17
-     },
      "core": {
       "queries": 7,
       "impressions": 16
      },
-     "for_audience": {
-      "queries": 1,
-      "impressions": 1
+     "what": {
+      "queries": 10,
+      "impressions": 14
      }
     },
     "coverage": "lead+faq",
@@ -484,97 +496,15 @@
     "seen": 9,
     "not_seen": [
      {
-      "q": "999 angel number: meaning love career money and more book",
-      "intent": "what",
-      "impressions": 2,
-      "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "999 angel number: meaning love career money and more quotes",
-      "intent": "what",
-      "impressions": 1,
-      "position": 7.0,
-      "seen": false
-     },
-     {
       "q": "999 meaning spiritual",
       "intent": "what",
       "impressions": 1,
       "position": 31.0,
       "seen": false
-     },
-     {
-      "q": "angel number 999 what does it mean for somebody gu",
-      "intent": "for_audience",
-      "impressions": 1,
-      "position": 7.0,
-      "seen": false
      }
     ],
-    "not_seen_total": 4,
-    "not_seen_impressions": 5,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
-    "impressions": 37,
-    "clicks": 0,
-    "queries": 11,
-    "intents": {
-     "what": {
-      "queries": 5,
-      "impressions": 7
-     },
-     "core": {
-      "queries": 4,
-      "impressions": 5
-     },
-     "yes_no": {
-      "queries": 1,
-      "impressions": 4
-     },
-     "for_audience": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 3,
-    "not_seen": [
-     {
-      "q": "is 8 the lucky money number?",
-      "intent": "yes_no",
-      "impressions": 4,
-      "position": 3.0,
-      "seen": false
-     },
-     {
-      "q": "what number represents money",
-      "intent": "what",
-      "impressions": 2,
-      "position": 10.0,
-      "seen": false
-     },
-     {
-      "q": "numerology numbers wealth prosperity 8 6 1 4 22 meaning",
-      "intent": "what",
-      "impressions": 1,
-      "position": 7.0,
-      "seen": false
-     },
-     {
-      "q": "which numbers attract money?",
-      "intent": "what",
-      "impressions": 1,
-      "position": 1.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 4,
-    "not_seen_impressions": 8,
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -648,7 +578,7 @@
     "q": "What does it mean if i keep seeing 911",
     "monitor": "buyer",
     "page": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "lead": "no"
+    "lead": "yes"
    },
    {
     "id": "q15",
@@ -683,7 +613,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -697,10 +627,10 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 21,
+  "checked": 22,
   "listed": 3,
   "unknown_rows": 0,
-  "known": 21,
+  "known": 22,
   "listed_known": 3,
   "first_hand_unknown": 0,
   "no_byline": 0,
@@ -710,7 +640,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 713,
+    "impressions": 451,
     "missing": [
      "first_hand",
      "own_images"
@@ -724,7 +654,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 176,
+    "impressions": 131,
     "missing": [
      "first_hand",
      "own_images"
@@ -752,9 +682,9 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 21,
+  "checked": 22,
   "lead": {
-   "yes": 17,
+   "yes": 18,
    "partly": 3,
    "no": 1,
    "unknown": 0
@@ -764,12 +694,27 @@
    "partly": 0,
    "no": 0
   },
-  "faq_weak_pages": 0,
+  "faq_weak_pages": 1,
   "lead_issues": {
    "internal_note": 0,
    "box_first": 0
   },
   "pages": [
+   {
+    "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+    "question": "numerology name calculator with date of birth chaldean",
+    "question_source": "title",
+    "lead": "yes",
+    "why": "answers in the first 70 words",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 8,
+    "faq_weak": [
+     "How do I calculate my Chaldean name number?"
+    ],
+    "faq_weak_total": 1,
+    "draft": false
+   },
    {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
     "question": "life path number calculator",
@@ -804,7 +749,7 @@
     "why": "first 70 words cover 0/1 terms of \"what does 9 and 11 mean\"",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 4,
+    "faq_pairs": 8,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -827,34 +772,34 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 22,
-  "ok": 22,
+  "checked": 23,
+  "ok": 23,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-18",
+  "crawled": "2026-12-19",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-20",
-   "end": "2026-12-17"
+   "start": "2026-11-21",
+   "end": "2026-12-18"
   },
   "prior": {
-   "start": "2026-10-23",
-   "end": "2026-11-19"
+   "start": "2026-10-24",
+   "end": "2026-11-20"
   },
   "sessions": 0,
   "prior_sessions": 6,
   "by_source": [],
   "pages": [],
   "eligible": {
-   "checked": 22,
-   "eligible": 12,
-   "index_and_crawl": 15,
-   "answer_first": 17
+   "checked": 23,
+   "eligible": 13,
+   "index_and_crawl": 16,
+   "answer_first": 18
   },
   "bing_ai": {
    "status": "missing",
@@ -865,8 +810,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update rolling out: held until Search Console has 7 days of data after it ends",
-  "updated": "2026-12-18"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-16 now)",
+  "updated": "2026-12-19"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -915,10 +860,10 @@
    "page": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 713 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 451 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 713,
-   "est": "est. 713 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 451,
+   "est": "est. 451 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -931,14 +876,30 @@
    "page": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 176 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 131 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 176,
-   "est": "est. 176 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 131,
+   "est": "est. 131 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 2
+  },
+  {
+   "key": "geo:answer_extraction:mysticaldigits.com/chaldean-numerology-calculator",
+   "kind": "answer_extraction",
+   "action": "make 1 visible FAQ answer start with the answer on /chaldean-numerology-calculator/",
+   "page": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: yes (answers in the first 70 words); 1 of 8 FAQ answers do not answer first; 55 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 55,
+   "est": "est. 55 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 3
   },
   {
    "key": "geo:query_fanout:mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology",
@@ -947,14 +908,14 @@
    "page": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
    "owner": "agent",
    "effort": "M",
-   "evidence": "number 7 icon meaning (35): impressions, not seen in the stored text",
+   "evidence": "number 7 icon meaning (44): impressions, not seen in the stored text",
    "metric": "impressions",
-   "value": 35,
-   "est": "est. 35 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 44,
+   "est": "est. 44 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 3
+   "rank": 4
   },
   {
    "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
@@ -970,9 +931,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 4
+   "rank": 5
   }
  ],
- "actions_total": 4,
- "actions_new": 4
+ "actions_total": 5,
+ "actions_new": 5
 }

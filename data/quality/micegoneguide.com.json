@@ -1,5 +1,5 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -11,52 +11,83 @@
    {
     "date": "2026-12-11",
     "modified": 3,
-    "share": 0.103,
+    "share": 0.1,
     "engine": 0
    },
    {
     "date": "2026-12-15",
     "modified": 11,
-    "share": 0.379,
+    "share": 0.367,
     "engine": 0
    },
    {
     "date": "2026-12-16",
     "modified": 10,
-    "share": 0.345,
+    "share": 0.333,
     "engine": 0
    },
    {
     "date": "2026-12-17",
     "modified": 1,
-    "share": 0.034,
+    "share": 0.033,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-18",
+    "modified": 24,
+    "share": 0.8,
     "engine": 0
    }
   ],
-  "max_share": 0.379,
+  "max_share": 0.8,
   "alert": true,
-  "posts": 29,
+  "posts": 30,
   "bulk": {
-   "date": "2026-12-16",
-   "owner_modified": 10,
+   "date": "2026-12-18",
+   "owner_modified": 24,
    "engine": 0,
-   "posts": 29,
-   "visible": 9,
-   "clicks_28d": 1,
+   "posts": 30,
+   "visible": 24,
+   "clicks_28d": 0,
    "urls": [
-    "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+    "https://micegoneguide.com/can-mice-climb-walls/",
+    "https://micegoneguide.com/snap-traps-for-mice/",
+    "https://micegoneguide.com/best-bait-for-mouse-traps/",
     "https://micegoneguide.com/mouse-droppings/",
-    "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
     "https://micegoneguide.com/signs-of-mice-infestation/",
+    "https://micegoneguide.com/natural-mouse-repellents/",
+    "https://micegoneguide.com/diseases-from-mice/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/",
+    "https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/",
     "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+    "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
     "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
     "https://micegoneguide.com/foods-that-attract-mice/",
-    "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/"
+    "https://micegoneguide.com/how-to-get-rid-of-mice/",
+    "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+    "https://micegoneguide.com/mice-allergy-risks/",
+    "https://micegoneguide.com/safely-remove-mice/",
+    "https://micegoneguide.com/peppermint-oil-for-mouse-repellent/",
+    "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+    "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-car/",
+    "https://micegoneguide.com/diy-mouse-traps/",
+    "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/"
    ]
   }
  },
  "exposed": [
+  {
+   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "title": "Best Bait for Mouse Traps: Peanut Butter, Setup & Mistakes",
+   "intent": "best",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
   {
    "url": "https://micegoneguide.com/diy-mouse-traps/",
    "title": "Homemade Mouse Traps: DIY Designs, Risks & Safer Alternatives",
@@ -64,16 +95,15 @@
    "missing": [
     "first_hand"
    ],
-   "affiliate_links": 11,
+   "affiliate_links": 6,
    "clicks_28d": 0
   },
   {
-   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
-   "title": "Best Bait for Mouse Traps: Peanut Butter, Setup & Mistakes",
-   "intent": "best",
+   "url": "https://micegoneguide.com/peppermint-oil-for-mouse-repellent/",
+   "title": "Does Peppermint Oil Repel Mice? What the Evidence Shows",
+   "intent": "alternatives",
    "missing": [
-    "first_hand",
-    "methodology"
+    "first_hand"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -100,31 +130,30 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "title": "Rats vs Mice: Key Differences in Signs, Size, and Behavior",
+   "intent": "vs",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
    "title": "Mouse Infestation Health Risks: Disease, Allergies & More",
    "intent": "list",
    "missing": [
     "first_hand"
    ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
-   "title": "Rats vs Mice: Key Differences in Signs, Size, and Behavior",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
    "affiliate_links": 2,
    "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "year": 2026,
-  "audited": 46,
+  "audited": 47,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 30,
   "wordpress_complete": true,

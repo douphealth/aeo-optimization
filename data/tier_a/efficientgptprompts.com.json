@@ -1,22 +1,18 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "picked": [],
  "skipped": [
   {
-   "url": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-american-frontier-pioneers-and-natives/",
-   "reason": "summary: the title asks no question (not read)"
+   "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
+   "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-22 (C36.A)"
   }
  ],
  "owner": [],
  "candidates": 2,
- "claims_remembered": 3,
+ "claims_remembered": 1,
  "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 3
+  "tier_a_claims_remembered": 1
  },
  "timing": {
   "select": 0.0,
@@ -24,6 +20,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 1.2
+  "seconds": 0.8
  }
 }

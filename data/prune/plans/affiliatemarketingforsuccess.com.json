@@ -1,21 +1,21 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "share": 0.011,
  "blockers": [],
  "skipped": {
   "homepage": 1,
   "GA4 visits in 90 days": 18,
-  "affiliate value (ACE evidence)": 27,
   "published within 180 days": 9,
-  "edited within 90 days": 23,
-  "Bing clicks": 6,
+  "edited within 90 days": 24,
+  "Bing clicks": 5,
+  "affiliate value (ACE evidence)": 26,
   "affiliate links (commercial value)": 2,
   "trust or utility page": 7
  },
  "utility": [],
  "engine_edits": {
   "explained": {
-   "this engine": 12,
+   "this engine": 11,
    "revision check": 2
   },
   "not_read": [
@@ -23,12 +23,5 @@
   ]
  },
  "edit_review": [],
- "revision_review": {
-  "read": 2,
-  "cleared": 2,
-  "owner": 0,
-  "kept": 0,
-  "failed": 0
- },
  "picks": []
 }

@@ -1,18 +1,18 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "source": "corpus",
  "window_days": 7,
  "total": 588,
- "redated": 71,
- "by_others": 71,
- "share": 0.121,
+ "redated": 112,
+ "by_others": 112,
+ "share": 0.19,
  "threshold": 0.2,
  "over": false,
  "examples": [
   "https://mysticaldigits.com/angel-number-666-meaning/",
+  "https://mysticaldigits.com/angel-number-4444-meaning/",
+  "https://mysticaldigits.com/angel-number-3333-meaning/",
   "https://mysticaldigits.com/angel-number-2222-meaning/",
-  "https://mysticaldigits.com/angel-number-1221-meaning/",
-  "https://mysticaldigits.com/angel-number-1212-meaning/",
-  "https://mysticaldigits.com/angel-number-999-meaning/"
+  "https://mysticaldigits.com/angel-number-1221-meaning/"
  ]
 }

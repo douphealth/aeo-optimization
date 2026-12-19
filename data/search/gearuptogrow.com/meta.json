@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "start": "2026-11-18",
-  "end": "2026-12-15",
-  "prior_start": "2026-10-21",
-  "prior_end": "2026-11-17",
+  "start": "2026-11-19",
+  "end": "2026-12-16",
+  "prior_start": "2026-10-22",
+  "prior_end": "2026-11-18",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "300847192"
   ],
   "streams": "primary",
-  "start": "2026-11-13",
-  "end": "2026-12-17",
+  "start": "2026-11-14",
+  "end": "2026-12-18",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,19 +26,19 @@
  "bing": {
   "source": "api",
   "site_url": "https://gearuptogrow.com/",
-  "pulled": "2026-12-18",
+  "pulled": "2026-12-19",
   "weeks": 4,
-  "start": "2026-11-13",
-  "end": "2026-12-10",
+  "start": "2026-11-20",
+  "end": "2026-12-17",
   "pages_all_start": "2025-08-29",
   "pages_all_end": "2026-12-10",
   "pages_all_weeks": 67,
-  "daily_end": "2026-12-15",
-  "crawl_end": "2026-12-17",
+  "daily_end": "2026-12-17",
+  "crawl_end": "2026-12-18",
   "crawl_ok": true,
-  "site_clicks_in_window": 6,
+  "site_clicks_in_window": 10,
   "page_clicks_in_window": 3,
-  "page_queries_pulled": "2026-12-12",
+  "page_queries_pulled": "2026-12-19",
   "page_queries_complete": true,
   "links_day": "2026-12-16",
   "links_complete": true,
@@ -47,22 +47,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-18"
+  "pulled": "2026-12-19"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-18",
-  "crawl_end": "2026-12-17"
+  "pulled": "2026-12-19",
+  "crawl_end": "2026-12-18"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "start": "2026-08-18",
-  "end": "2026-12-15",
-  "pulled": "2026-12-18",
-  "settled_through": "2026-12-13",
+  "start": "2026-08-19",
+  "end": "2026-12-16",
+  "pulled": "2026-12-19",
+  "settled_through": "2026-12-14",
   "days_fetched": 3,
-  "rows": 1225
+  "rows": 1229
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "300847192",
-  "start": "2026-11-20",
-  "end": "2026-12-17",
-  "pulled": "2026-12-18",
+  "start": "2026-11-21",
+  "end": "2026-12-18",
+  "pulled": "2026-12-19",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "300847192",
-  "start": "2026-11-18",
-  "end": "2026-12-15",
-  "pulled": "2026-12-18",
+  "start": "2026-11-19",
+  "end": "2026-12-16",
+  "pulled": "2026-12-19",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "300847192": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-18",
+   "checked": "2026-12-19",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-17"
+    "end": "2026-12-18"
    },
    "fetched": {
-    "start": "2026-12-14",
-    "end": "2026-12-17"
+    "start": "2026-12-15",
+    "end": "2026-12-18"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "300847192"
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
  },
  "history_16m": {
   "source": "api",
@@ -138,7 +138,7 @@
  "index": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "inspected": "2026-12-18",
+  "inspected": "2026-12-19",
   "count": 109
  }
 }

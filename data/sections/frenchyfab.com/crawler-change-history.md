@@ -1,3 +1,18 @@
+- 2026-12-19 · 14 regressions · 0 fixes
+  - REGRESSION https://frenchyfab.com/addressing-french-bulldog-stubbornness ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-dietary-supplements-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-exercise-needs-and-activities ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-feeding-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-health-101-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-health-and-wellness ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-off-leash-training ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-social-interaction-training ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-stress-signs-fixes ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-training-essentials ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/stopping-french-bulldog-destruction ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much ·  · dropped from the sitemap
 - 2026-12-08 · 11 regressions · 0 fixes
   - REGRESSION https://frenchyfab.com/cookie-policy ·  · dropped from the sitemap
   - REGRESSION https://frenchyfab.com/french-bulldog-names-2025-guide ·  · dropped from the sitemap

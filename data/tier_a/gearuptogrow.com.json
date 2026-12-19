@@ -1,9 +1,30 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://gearuptogrow.com/focus/",
+   "reason": "other writers re-dated 66 of 110 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://gearuptogrow.com/learning/",
+   "reason": "other writers re-dated 66 of 110 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-16 (box_updated); tried again on a later run"
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/productivity-mindset/",
+   "reason": "summary: the title asks no question (not read)"
+  }
+ ],
  "owner": [],
- "candidates": 0,
+ "candidates": 5,
  "ymyl_pages": 0,
  "counts": {},
  "timing": {
@@ -12,6 +33,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 1.4
+  "seconds": 0.6
  }
 }

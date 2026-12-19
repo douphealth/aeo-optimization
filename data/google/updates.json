@@ -1,13 +1,13 @@
 {
- "fetched": "2026-12-18T03:07:53Z",
+ "fetched": "2026-12-19T03:53:05Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
    "name": "December 2026 core update",
    "kind": "core",
-   "state": "rolling_out",
+   "state": "complete",
    "start": "2026-12-16",
-   "end": null,
+   "end": "2026-12-18",
    "announced": "2026-11-24",
    "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X"
   },

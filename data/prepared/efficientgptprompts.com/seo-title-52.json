@@ -1,27 +1,14 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-19",
  "row": 52,
  "proposals": [
-  {
-   "url": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
-   "current": "AI Workflow Prompts for Teams: 40 Automation and Remote Work Prompts",
-   "title": "AI Workflow Prompts for Teams",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
-    "decision": "set",
-    "note": "{\"title\": \"AI Workflow Prompts for Teams\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/ \"title=AI Workflow Prompts for Teams\""
-  },
   {
    "url": "https://efficientgptprompts.com/outreach-email-prompt/",
    "current": "Outreach Email Prompt Template for Specific, Useful Cold Emails | EfficientGPTPrompts",
    "title": null,
    "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": false
+   "ymyl_or_product": false,
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
@@ -35,7 +22,8 @@
     "decision": "set",
     "note": "{\"title\": \"Offer Positioning Prompt: B2B Messaging Workflow\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/offer-positioning-prompt/ \"title=Offer Positioning Prompt: B2B Messaging Workflow\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/offer-positioning-prompt/ \"title=Offer Positioning Prompt: B2B Messaging Workflow\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
@@ -49,7 +37,8 @@
     "decision": "set",
     "note": "{\"title\": \"Lead Magnet Prompt: Useful Business Asset Workflow\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lead-magnet-prompt/ \"title=Lead Magnet Prompt: Useful Business Asset Workflow\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lead-magnet-prompt/ \"title=Lead Magnet Prompt: Useful Business Asset Workflow\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
@@ -63,7 +52,8 @@
     "decision": "set",
     "note": "{\"title\": \"Landing Page Copy Prompt: Offer-to-Conversion Workflow\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/landing-page-copy-prompt/ \"title=Landing Page Copy Prompt: Offer-to-Conversion Workflow\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/landing-page-copy-prompt/ \"title=Landing Page Copy Prompt: Offer-to-Conversion Workflow\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
@@ -77,7 +67,8 @@
     "decision": "set",
     "note": "{\"title\": \"Healing and Love: Overcoming Personal Traumas\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/ \"title=Healing and Love: Overcoming Personal Traumas\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/ \"title=Healing and Love: Overcoming Personal Traumas\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
@@ -91,7 +82,8 @@
     "decision": "set",
     "note": "{\"title\": \"Epic Fantasy: Quests, Magic, and Ancient Prophecies\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/ \"title=Epic Fantasy: Quests, Magic, and Ancient Prophecies\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/ \"title=Epic Fantasy: Quests, Magic, and Ancient Prophecies\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
@@ -105,7 +97,8 @@
     "decision": "set",
     "note": "{\"title\": \"Claude Contract Review Prompt\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/ \"title=Claude Contract Review Prompt\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/ \"title=Claude Contract Review Prompt\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/",
@@ -119,7 +112,8 @@
     "decision": "set",
     "note": "{\"title\": \"Creative Writing Prompts & AI Prompt Library\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/ \"title=Creative Writing Prompts & AI Prompt Library\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/ \"title=Creative Writing Prompts & AI Prompt Library\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
@@ -133,7 +127,8 @@
     "decision": "set",
     "note": "{\"title\": \"Twist of Fate: Unexpected Plot Twist Prompts\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/ \"title=Twist of Fate: Unexpected Plot Twist Prompts\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/ \"title=Twist of Fate: Unexpected Plot Twist Prompts\"",
+   "checked": "2026-12-11"
   },
   {
    "url": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
@@ -147,7 +142,83 @@
     "decision": "set",
     "note": "{\"title\": \"Love and Sacrifice: Heart-Wrenching Decisions\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/ \"title=Love and Sacrifice: Heart-Wrenching Decisions\""
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/ \"title=Love and Sacrifice: Heart-Wrenching Decisions\"",
+   "checked": "2026-12-11"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
+   "current": "The Relationship Between Science and Religion | EfficientGPTPrompts",
+   "title": "The Relationship Between Science and Religion",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
+    "decision": "set",
+    "note": "{\"title\": \"The Relationship Between Science and Religion\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-relationship-between-science-and-religion/ \"title=The Relationship Between Science and Religion\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
+   "current": "The Role of Leadership in Organizational Success | EfficientGPTPrompts",
+   "title": "The Role of Leadership in Organizational Success",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
+    "decision": "set",
+    "note": "{\"title\": \"The Role of Leadership in Organizational Success\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/ \"title=The Role of Leadership in Organizational Success\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
+   "current": "The Art of Storytelling in Different Cultures | EfficientGPTPrompts",
+   "title": "The Art of Storytelling in Different Cultures",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
+    "decision": "set",
+    "note": "{\"title\": \"The Art of Storytelling in Different Cultures\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/ \"title=The Art of Storytelling in Different Cultures\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
+   "current": "Inner Demons: Psychological Thriller Prompts | EfficientGPTPrompts",
+   "title": "Inner Demons: Psychological Thriller Prompts",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
+    "decision": "set",
+    "note": "{\"title\": \"Inner Demons: Psychological Thriller Prompts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/ \"title=Inner Demons: Psychological Thriller Prompts\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
+   "current": "LGBTQ+ Love Stories: Diversity and Acceptance | EfficientGPTPrompts",
+   "title": "LGBTQ+ Love Stories: Diversity and Acceptance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
+    "decision": "set",
+    "note": "{\"title\": \"LGBTQ+ Love Stories: Diversity and Acceptance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/ \"title=LGBTQ+ Love Stories: Diversity and Acceptance\"",
+   "checked": "2026-12-19"
   }
  ]
 }

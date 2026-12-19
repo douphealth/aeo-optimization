@@ -1,10 +1,39 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "picked": [],
- "skipped": [],
+ "skipped": [
+  {
+   "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://micegoneguide.com/can-mice-climb-walls/",
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://micegoneguide.com/diy-mouse-traps/",
+   "reason": "summary: the title asks no question (not read)"
+  },
+  {
+   "url": "https://micegoneguide.com/diseases-from-mice/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-18 (box_updated); tried again on a later run"
+  },
+  {
+   "url": "https://micegoneguide.com/safely-remove-mice/",
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  }
+ ],
  "owner": [],
- "candidates": 0,
- "ymyl_pages": 0,
+ "candidates": 7,
+ "ymyl_pages": 1,
  "counts": {},
  "timing": {
   "select": 0.0,
@@ -12,6 +41,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 1.2
+  "seconds": 0.6
  }
 }

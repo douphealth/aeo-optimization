@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "row": 27,
  "proposals": [
   {
@@ -14,7 +14,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Time to Eat Flaxseed for Rapid Weight Loss Tips\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/ \"title=Best Time to Eat Flaxseed for Rapid Weight Loss Tips\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/ \"title=Best Time to Eat Flaxseed for Rapid Weight Loss Tips\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/",
@@ -28,7 +29,8 @@
     "decision": "set",
     "note": "{\"title\": \"How to Lose Weight Fast in 30 Days Without Crash Dieting\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/ \"title=How to Lose Weight Fast in 30 Days Without Crash Dieting\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free/ \"title=How to Lose Weight Fast in 30 Days Without Crash Dieting\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
@@ -42,7 +44,8 @@
     "decision": "set",
     "note": "{\"title\": \"Rapid Ketosis with Phytotherapeutics: Proven Strategies\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/ \"title=Rapid Ketosis with Phytotherapeutics: Proven Strategies\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/ \"title=Rapid Ketosis with Phytotherapeutics: Proven Strategies\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
@@ -56,7 +59,8 @@
     "decision": "set",
     "note": "{\"title\": \"Top Vitamins for Weight Loss in 2025\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/ \"title=Top Vitamins for Weight Loss in 2025\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/ \"title=Top Vitamins for Weight Loss in 2025\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/",
@@ -70,14 +74,16 @@
     "decision": "set",
     "note": "{\"title\": \"40-40-20 Diet: Macro Grams by Calories & Sample Meal Plan\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/ \"title=40-40-20 Diet: Macro Grams by Calories & Sample Meal Plan\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/ \"title=40-40-20 Diet: Macro Grams by Calories & Sample Meal Plan\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/running/outdoor-running-etiquette/",
    "current": "Trail Running Rules: Essential Etiquette for Safe, Respectful Trails | GearUpToFit",
    "title": null,
    "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": true
+   "ymyl_or_product": true,
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/",
@@ -91,7 +97,8 @@
     "decision": "set",
     "note": "{\"title\": \"How to Start Running from Scratch: 8-Week Beginner Plan 2026\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/ \"title=How to Start Running from Scratch: 8-Week Beginner Plan 2026\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide/ \"title=How to Start Running from Scratch: 8-Week Beginner Plan 2026\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
@@ -105,7 +112,8 @@
     "decision": "set",
     "note": "{\"title\": \"Aqua Jogging Benefits\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/ \"title=Aqua Jogging Benefits\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/ \"title=Aqua Jogging Benefits\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/",
@@ -119,7 +127,8 @@
     "decision": "set",
     "note": "{\"title\": \"Amazfit GTS 2 Mini Review: 7-Day Battery Life & Key Features\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/ \"title=Amazfit GTS 2 Mini Review: 7-Day Battery Life & Key Features\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/ \"title=Amazfit GTS 2 Mini Review: 7-Day Battery Life & Key Features\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/puma-magmax-2/",
@@ -133,7 +142,8 @@
     "decision": "set",
     "note": "{\"title\": \"Puma MagMax 2 Reviewed: Lighter, Bouncier High\\u2011Stack Trainer\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/puma-magmax-2/ \"title=Puma MagMax 2 Reviewed: Lighter, Bouncier High‑Stack Trainer\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/puma-magmax-2/ \"title=Puma MagMax 2 Reviewed: Lighter, Bouncier High‑Stack Trainer\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/",
@@ -147,7 +157,8 @@
     "decision": "set",
     "note": "{\"title\": \"Puma Deviate Nitro Elite 2 vs Elite 3: Racing Shoe Review\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/ \"title=Puma Deviate Nitro Elite 2 vs Elite 3: Racing Shoe Review\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/ \"title=Puma Deviate Nitro Elite 2 vs Elite 3: Racing Shoe Review\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/nike-pegasus-premium/",
@@ -161,7 +172,8 @@
     "decision": "set",
     "note": "{\"title\": \"Nike Pegasus Premium Review: Hidden Tech Secrets Unveiled\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-pegasus-premium/ \"title=Nike Pegasus Premium Review: Hidden Tech Secrets Unveiled\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-pegasus-premium/ \"title=Nike Pegasus Premium Review: Hidden Tech Secrets Unveiled\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/garmin-fenix-6-series/",
@@ -175,7 +187,8 @@
     "decision": "set",
     "note": "{\"title\": \"Garmin Fenix 6X Review\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-6-series/ \"title=Garmin Fenix 6X Review\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-6-series/ \"title=Garmin Fenix 6X Review\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
@@ -189,7 +202,8 @@
     "decision": "set",
     "note": "{\"title\": \"Fastest Running Shoes for Regular Runners 2026: Race, Speed\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ \"title=Fastest Running Shoes for Regular Runners 2026: Race, Speed\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ \"title=Fastest Running Shoes for Regular Runners 2026: Race, Speed\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
@@ -203,7 +217,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Yoga Mats for Beginners\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-yoga-mats-for-beginners/ \"title=Best Yoga Mats for Beginners\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-yoga-mats-for-beginners/ \"title=Best Yoga Mats for Beginners\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
@@ -217,7 +232,8 @@
     "decision": "set",
     "note": "{\"title\": \"7 Best Running Shoes for Supination & High Arches (2026)\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/ \"title=7 Best Running Shoes for Supination & High Arches (2026)\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/ \"title=7 Best Running Shoes for Supination & High Arches (2026)\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
@@ -231,7 +247,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Running Shoes for Shin Splints 2026: Expert Reviews\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-shin-splints/ \"title=Best Running Shoes for Shin Splints 2026: Expert Reviews\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-shin-splints/ \"title=Best Running Shoes for Shin Splints 2026: Expert Reviews\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
@@ -245,7 +262,8 @@
     "decision": "set",
     "note": "{\"title\": \"Best Massage Guns for Muscle Recovery: Honest Buyer\\u2019s Guide\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/ \"title=Best Massage Guns for Muscle Recovery: Honest Buyer’s Guide\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/ \"title=Best Massage Guns for Muscle Recovery: Honest Buyer’s Guide\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-manuka-honey/",
@@ -259,7 +277,8 @@
     "decision": "set",
     "note": "{\"title\": \"10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-manuka-honey/ \"title=10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-manuka-honey/ \"title=10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
@@ -273,7 +292,8 @@
     "decision": "set",
     "note": "{\"title\": \"Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide\"}"
    },
-   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-dumbbells-for-home-workouts/ \"title=Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide\""
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-dumbbells-for-home-workouts/ \"title=Top Dumbbell Sets for Home Fitness in 2025: Our Expert Guide\"",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
@@ -567,6 +587,299 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-fitness-trackers/ \"title=Best Fitness Trackers 2026: Top Bands, Watches & Rings\"",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
+   "current": "How Long to See Weight Loss Results: A Realistic Timeline | GearUpToFit",
+   "title": "How Long to See Weight Loss Results: A Realistic Timeline",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
+    "decision": "set",
+    "note": "{\"title\": \"How Long to See Weight Loss Results: A Realistic Timeline\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/ \"title=How Long to See Weight Loss Results: A Realistic Timeline\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "current": "Free Running Shoe Finder Quiz: Match Shoes to Your Feet | RunMatch AI",
+   "title": "Free Running Shoe Finder Quiz: Match Shoes to Your Feet",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/shoe-finder/",
+    "decision": "set",
+    "note": "{\"title\": \"Free Running Shoe Finder Quiz: Match Shoes to Your Feet\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/shoe-finder/ \"title=Free Running Shoe Finder Quiz: Match Shoes to Your Feet\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
+   "current": "Best Running Sneakers for Achilles Tendonitis Relief 2025 | GearUpToFit",
+   "title": "Best Running Sneakers for Achilles Tendonitis Relief 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Sneakers for Achilles Tendonitis Relief 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis/ \"title=Best Running Sneakers for Achilles Tendonitis Relief 2025\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "current": "Running for Weight Loss: Schedule & Results for Beginners | GearUpToFit",
+   "title": "Running for Weight Loss: Schedule & Results for Beginners",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Running for Weight Loss: Schedule & Results for Beginners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-for-weight-loss/ \"title=Running for Weight Loss: Schedule & Results for Beginners\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/",
+   "current": "How to Start Running: Beginner Tips to Build Confidence & Endurance | GearUpToFit",
+   "title": "How to Start Running",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Start Running\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/ \"title=How to Start Running\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/running/morning-jogging/",
+   "current": "Morning Jogging Benefits for Mental Clarity: Shocking Secrets Revealed | GearUpToFit",
+   "title": "Morning Jogging Benefits for Mental Clarity",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/morning-jogging/",
+    "decision": "set",
+    "note": "{\"title\": \"Morning Jogging Benefits for Mental Clarity\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/morning-jogging/ \"title=Morning Jogging Benefits for Mental Clarity\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/upright-go-s-posture-trainer-review/",
+   "current": "Upright GO S Features: Improve Your Posture & Back Health Quickly | GearUpToFit",
+   "title": "Upright GO S Features",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/upright-go-s-posture-trainer-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Upright GO S Features\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/upright-go-s-posture-trainer-review/ \"title=Upright GO S Features\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+   "current": "Suunto Vertical 2: In-Depth Review of Battery, GPS, Maps & Training | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-endorphin-azura/",
+   "current": "Saucony Endorphin Azura Review: Specs, Ride Feel, Comparisons | GearUpToFit",
+   "title": "Saucony Endorphin Azura Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/saucony-endorphin-azura/",
+    "decision": "set",
+    "note": "{\"title\": \"Saucony Endorphin Azura Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/saucony-endorphin-azura/ \"title=Saucony Endorphin Azura Review\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-vomero-18/",
+   "current": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses | GearUpToFit",
+   "title": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nike-vomero-18/",
+    "decision": "set",
+    "note": "{\"title\": \"Nike Vomero Plus Review: Cushioning, Fit and Best Uses\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-vomero-18/ \"title=Nike Vomero Plus Review: Cushioning, Fit and Best Uses\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+   "current": "Nike ACG Pegasus Trail Review 2026: Road-to-Trail Shoe for Dry Gravel, Dirt and Mixed Routes | GearUpToFit",
+   "title": "Nike ACG Pegasus Trail Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+    "decision": "set",
+    "note": "{\"title\": \"Nike ACG Pegasus Trail Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-acg-pegasus-trail/ \"title=Nike ACG Pegasus Trail Review 2026\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
+   "current": "New Balance More v6 Review — Plush Fresh Foam X Max-Cushion Trainer | GearUpToFit",
+   "title": "New Balance More v6 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
+    "decision": "set",
+    "note": "{\"title\": \"New Balance More v6 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/ \"title=New Balance More v6 Review\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-speedgoat-7/",
+   "current": "HOKA Speedgoat 7 Review 2026: Trail Protection and Grip | GearUpToFit",
+   "title": "HOKA Speedgoat 7 Review 2026: Trail Protection and Grip",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/hoka-speedgoat-7/",
+    "decision": "set",
+    "note": "{\"title\": \"HOKA Speedgoat 7 Review 2026: Trail Protection and Grip\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/hoka-speedgoat-7/ \"title=HOKA Speedgoat 7 Review 2026: Trail Protection and Grip\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "current": "HOKA Clifton 10 Review 2026: Plush Daily Trainer for Running, Walking & All-Day Comfort | GearUpToFit",
+   "title": "HOKA Clifton 10 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/hoka-clifton-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"HOKA Clifton 10 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/hoka-clifton-pro/ \"title=HOKA Clifton 10 Review 2026\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/hoka-clifton-10/",
+   "current": "HOKA Clifton 10 Review 2026: Plush Daily Trainer for Running, Walking & All-Day Comfort | GearUpToFit",
+   "title": "HOKA Clifton 10 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/hoka-clifton-10/",
+    "decision": "set",
+    "note": "{\"title\": \"HOKA Clifton 10 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/hoka-clifton-10/ \"title=HOKA Clifton 10 Review 2026\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-x1/",
+   "current": "Garmin Venu X1 Review: Display, Battery and Running Features | GearUpToFit",
+   "title": "Garmin Venu X1 Review: Display, Battery and Running Features",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-venu-x1/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Venu X1 Review: Display, Battery and Running Features\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-venu-x1/ \"title=Garmin Venu X1 Review: Display, Battery and Running Features\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-venu-sq-2/",
+   "current": "Garmin Venu Sq 2 Waterproof Review: Key Fitness Features Explained | GearUpToFit",
+   "title": "Garmin Venu Sq 2 Waterproof Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-venu-sq-2/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Venu Sq 2 Waterproof Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-venu-sq-2/ \"title=Garmin Venu Sq 2 Waterproof Review\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
+   "current": "Garmin Training Readiness Score: What It Actually Means and How to Fix Bad Readings | GearUpToFit",
+   "title": "Garmin Training Readiness Score",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Training Readiness Score\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/ \"title=Garmin Training Readiness Score\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
+   "current": "Garmin tactix Delta Solar: Rugged Military-Grade GPS Watch | GearUpToFit",
+   "title": "Garmin tactix Delta Solar: Rugged Military-Grade GPS Watch",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin tactix Delta Solar: Rugged Military-Grade GPS Watch\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-tactix-delta-solar/ \"title=Garmin tactix Delta Solar: Rugged Military-Grade GPS Watch\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
+   "current": "Garmin Instinct 3 vs Fenix 8: Best Outdoor GPS Smartwatch Comparison | GearUpToFit",
+   "title": "Garmin Instinct 3 vs Fenix 8",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Instinct 3 vs Fenix 8\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/ \"title=Garmin Instinct 3 vs Fenix 8\"",
+   "checked": "2026-12-19"
   }
  ]
 }

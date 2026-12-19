@@ -1,13 +1,13 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 39 articles
+- AEO page score: 86/100 over 40 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 46 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 47 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 12
 - Google index: 28/46 sitemap URLs indexed (61%) · 14 crawled-not-indexed · 2 discovered · 2 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 2259 impressions · position 42.9 · 1 findings (period-over-period (api))
@@ -17,7 +17,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 209 | Stop bulk date changes: 10 of 29 posts (34%) on micegoneguide.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
+| 209 | Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 37 | shorten the title on 2 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |

@@ -8934,7 +8934,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
@@ -9414,7 +9414,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -9924,7 +9927,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -9948,7 +9954,10 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
@@ -10097,7 +10106,10 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-26",
@@ -10559,7 +10571,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -10593,7 +10608,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/tools/commission-calculator": {
    "url": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
@@ -10944,7 +10959,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -10978,7 +10996,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
@@ -11591,7 +11609,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -11625,7 +11646,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/copy-ai-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
@@ -11687,7 +11708,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -11721,7 +11745,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
@@ -11968,7 +11992,10 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-26",
@@ -12006,7 +12033,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
@@ -12133,7 +12160,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -12414,7 +12444,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -12507,7 +12540,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide": {
    "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
@@ -12572,7 +12605,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
@@ -12634,7 +12667,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -12730,7 +12766,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -12764,7 +12803,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/disclaimer": {
    "url": "https://affiliatemarketingforsuccess.com/disclaimer/",
@@ -12829,7 +12868,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/privacy-policy": {
    "url": "https://affiliatemarketingforsuccess.com/privacy-policy/",
@@ -12894,7 +12933,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
@@ -12922,7 +12961,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -12946,14 +12988,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025": {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
@@ -12981,7 +13026,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13034,14 +13082,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/namehero-hosting-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
@@ -13069,7 +13120,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13093,14 +13147,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison": {
    "url": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
@@ -13128,7 +13185,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13152,14 +13212,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert": {
    "url": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
@@ -13187,7 +13250,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13211,14 +13277,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/bramework-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
@@ -13246,7 +13315,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13270,14 +13342,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders": {
    "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
@@ -13305,7 +13380,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13329,14 +13407,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
@@ -13364,7 +13445,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13416,7 +13500,10 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
@@ -13451,7 +13538,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13506,14 +13596,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
@@ -13541,7 +13634,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13565,14 +13661,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/ai/copywriting-frameworks": {
    "url": "https://affiliatemarketingforsuccess.com/ai/copywriting-frameworks/",
@@ -13600,7 +13699,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -13655,14 +13757,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/review/marketmuse-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",

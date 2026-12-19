@@ -20,15 +20,15 @@
  },
  "49": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "status": "done",
-  "summary": "21 of 25 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 25 of 43 page(s) covered so far, 18 next run",
+  "summary": "34 of 41 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json",
   "closed": false,
-  "covered": 25,
-  "of": 43,
-  "prepared_items": 21,
-  "batch_seconds": 9.973223,
+  "covered": 41,
+  "of": 41,
+  "prepared_items": 34,
+  "batch_seconds": 7.81779,
   "batch_rows": 1
  },
  "286": {
@@ -51,15 +51,15 @@
  },
  "334": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-14",
+  "day": "2026-12-19",
   "status": "done",
-  "summary": "Article JSON-LD prepared for 2 of 2 page(s)",
+  "summary": "Article JSON-LD prepared for 3 of 3 page(s)",
   "prepared": "data/prepared/mysticaldigits.com/article-schema-334.json",
   "closed": false,
-  "covered": 2,
-  "of": 2,
-  "prepared_items": 2,
-  "batch_seconds": 0.388578,
+  "covered": 3,
+  "of": 3,
+  "prepared_items": 3,
+  "batch_seconds": 0.081825,
   "batch_rows": 1
  },
  "335": {

@@ -1,13 +1,13 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 122 articles
+- AEO page score: 88/100 over 126 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 130 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 133 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 15
 - Google index: 41/128 sitemap URLs indexed (32%) · 41 crawled-not-indexed · 29 discovered · 16 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 1 clicks · 534 impressions · position 51.3 · 0 findings (period-over-period (api))
@@ -17,7 +17,7 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 158 | Stop bulk date changes: 55 of 116 posts (47%) on mysticaldigits.com changed their sitemap date on 2026-12-11 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
+| 158 | Stop bulk date changes: 84 of 109 posts (77%) on mysticaldigits.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only w | quality | grouped | open | 2026-12-01 |  |
 | 286 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/advanced-techniques-in-business-nume | crawler monitor | owner | open | 2026-12-08 |  |
 | 322 | restore the full HTML on 1 page(s), e.g. https://mysticaldigits.com/astrological-birth-chart/ | crawler monitor | owner | open | 2026-12-11 |  |
 | 49 | shorten the title on 41 new/updated page(s), e.g. /the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/ | publish-to-index | owner | open | 2026-11-28 |  |

@@ -130,5 +130,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-25"
+ },
+ "https://gearuptogrow.com/?page_id=19": {
+  "day": "2026-12-19",
+  "operation_id": "ac71ad074f8b3ac5dda66c4ac91106cd",
+  "owner": null,
+  "before": 301,
+  "http": 404,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
+ },
+ "https://gearuptogrow.com/?page_id=4512": {
+  "day": "2026-12-19",
+  "operation_id": "03bf6089003caa5b1671de9ae1112097",
+  "owner": null,
+  "before": 301,
+  "http": 404,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
  }
 }

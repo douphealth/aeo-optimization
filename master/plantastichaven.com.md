@@ -1,14 +1,14 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 156 articles
+- AEO page score: 88/100 over 155 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 162 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 12
 - Google index: 160/162 sitemap URLs indexed (99%) · 2 crawled-not-indexed · 0 discovered · 0 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 53 clicks · 17183 impressions · position 31.9 · 17 findings (period-over-period (api))
 - 90-day plan: +38 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -18,7 +18,8 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 230 | November 2026 core update: clicks per day fell 87% (11.7→1.6). Self-assess the pages that dropped with Google's helpful-content questions (the engine already co | updates | grouped | open | 2026-12-04 |  |
-| 152 | Stop bulk date changes: 16 of 135 posts (12%) on plantastichaven.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
+| 152 | Stop bulk date changes: 115 of 134 posts (86%) on plantastichaven.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only | quality | grouped | open | 2026-12-01 |  |
+| 363 | unpublished or noindexed: confirm the 1 page(s) that left the sitemap are meant to be gone, e.g. https://plantastichaven.com/transform-your-home-with-philodendr | crawler monitor | owner | open | 2026-12-19 |  |
 | 239 | Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content for "philodendron dripping water from leaves". | gsc:declining_page | grouped | open | 2026-12-07 |  |
 | 104 | add internal links to 3 pages that need them (plan: data/links/plantastichaven.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-11-30 |  |
 | 124 | Push "string of pearls indoor care" from position 8.85 onto page 1: expand /string-of-pearls-plant-care/ and add internal links. | gsc:page1_opportunity | grouped | open | 2026-11-30 |  |
@@ -108,6 +109,11 @@ Non-overlapping estimate: **+38 organic clicks a month** across 9 pages after co
 **AI visibility** (not valued in clicks)
 - #296 owner: Content that needs first-hand facts: 13 pages on plantastichaven.com (questions, rising queries, striking distance, video, own evidence); th · P2 · est. +48 clicks/28d, None conf.
 - #297 owner: Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on plantastichaven.com · P3 · unvalued
+
+## Crawler change history
+
+- 2026-12-19 · 1 regressions · 0 fixes
+  - REGRESSION https://plantastichaven.com/transform-your-home-with-philodendrons ·  · dropped from the sitemap
 
 ## Changelog
 

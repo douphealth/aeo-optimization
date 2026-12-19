@@ -130,5 +130,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-25"
+ },
+ "http://gearuptofit.com/": {
+  "day": "2026-12-19",
+  "operation_id": "d640fb7571ef73e6a0aa369bca7956bd",
+  "owner": null,
+  "before": 301,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
+ },
+ "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/": {
+  "day": "2026-12-19",
+  "operation_id": "6feabc298d14f92950ea5856efa9613e",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
  }
 }

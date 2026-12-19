@@ -90,5 +90,12 @@
    "status": 200,
    "source": "live look"
   }
+ },
+ "links_to_noindexed": {
+  "day": "2026-12-19",
+  "links": 0,
+  "pages": 0,
+  "sources": 0,
+  "top": []
  }
 }

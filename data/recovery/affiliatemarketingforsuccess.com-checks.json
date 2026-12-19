@@ -130,5 +130,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-25"
+ },
+ "https://affiliatemarketingforsuccess.com/contact-us/": {
+  "day": "2026-12-19",
+  "operation_id": "a4fc8dbabc35f969ca3dc68f0ef253e7",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
+ },
+ "http://affiliatemarketingforsuccess.com/affiliate-marketing": {
+  "day": "2026-12-19",
+  "operation_id": "85bc9ac1a8fd6c49bec12f6d78f95c69",
+  "owner": null,
+  "before": 301,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-26"
  }
 }

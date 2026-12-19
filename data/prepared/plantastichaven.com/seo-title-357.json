@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "row": 357,
  "proposals": [
   {
@@ -56,35 +56,57 @@
    "checked": "2026-12-17"
   },
   {
-   "url": "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
-   "current": "Is Snake Plant Toxic to Cats and Dogs? What Pet Owners Should Know",
+   "url": "https://plantastichaven.com/snake-plant-yellow-leaves/",
+   "current": "Why Are My Snake Plant Leaves Turning Yellow? Common Causes and Fixes",
    "title": null,
    "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": true,
-   "checked": "2026-12-17"
+   "ymyl_or_product": false,
+   "checked": "2026-12-19"
   },
   {
-   "url": "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
-   "current": "Is Pothos Toxic to Cats and Dogs? Pet-Safety Guide for Plant Owners",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": true,
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
-   "current": "Best Environment for Philodendrons: Light, Temperature, Humidity & Soil",
-   "title": "Best Environment for Philodendrons",
+   "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
+   "current": "Snake Plant Mushy Leaves: What Causes Them and How to Save the Plant",
+   "title": "Snake Plant Mushy Leaves",
    "how": "the current title's leading part",
    "ymyl_or_product": true,
    "decision": {
     "kind": "seo_meta",
-    "target": "https://plantastichaven.com/best-environment-for-philodendron-care/",
+    "target": "https://plantastichaven.com/snake-plant-mushy-leaves/",
     "decision": "set",
-    "note": "{\"title\": \"Best Environment for Philodendrons\"}"
+    "note": "{\"title\": \"Snake Plant Mushy Leaves\"}"
    },
-   "command": "python -m aeo decide seo_meta https://plantastichaven.com/best-environment-for-philodendron-care/ \"title=Best Environment for Philodendrons\"",
-   "checked": "2026-12-17"
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/snake-plant-mushy-leaves/ \"title=Snake Plant Mushy Leaves\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-light-requirements/",
+   "current": "Snake Plant Light Requirements: Best Light for Stronger Upright Growth",
+   "title": "Snake Plant Light Requirements",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/snake-plant-light-requirements/",
+    "decision": "set",
+    "note": "{\"title\": \"Snake Plant Light Requirements\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/snake-plant-light-requirements/ \"title=Snake Plant Light Requirements\"",
+   "checked": "2026-12-19"
+  },
+  {
+   "url": "https://plantastichaven.com/snake-plant-care-guide/",
+   "current": "Snake Plant Care Guide: How to Grow Stronger, Healthier Leaves Indoors",
+   "title": "Snake Plant Care Guide",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://plantastichaven.com/snake-plant-care-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"Snake Plant Care Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://plantastichaven.com/snake-plant-care-guide/ \"title=Snake Plant Care Guide\"",
+   "checked": "2026-12-19"
   }
  ]
 }

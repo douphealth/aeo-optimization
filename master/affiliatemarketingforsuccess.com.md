@@ -1,13 +1,13 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 92 articles
+- AEO page score: 87/100 over 91 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 93 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 92 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 13
 - Google index: 1/93 sitemap URLs indexed (1%) · 20 crawled-not-indexed · 0 discovered · 72 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 4 clicks · 25 impressions · position 2.6 · 0 findings (period-over-period (api))
@@ -17,8 +17,8 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 155 | Stop bulk date changes: 9 of 77 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
-| 285 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/review/kinsta-wordpres | crawler monitor | owner | open | 2026-12-08 |  |
+| 155 | Stop bulk date changes: 9 of 76 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
+| 285 | put the URLs back in the sitemap on 1 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 14 new/updated page(s), e.g. /review/blogify-ai-review/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 72 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 93 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
@@ -95,6 +95,8 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 
 ## Crawler change history
 
+- 2026-12-19 · 1 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners ·  · dropped from the sitemap
 - 2026-12-10 · 2 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review ·  · dropped from the sitemap
   - REGRESSION https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai ·  · dropped from the sitemap

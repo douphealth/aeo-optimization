@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-19",
  "row": 334,
  "patches": [
   {
@@ -37,6 +37,24 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-14"
+  },
+  {
+   "url": "https://mysticaldigits.com/corrections-policy/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://mysticaldigits.com/corrections-policy/#article",
+    "mainEntityOfPage": "https://mysticaldigits.com/corrections-policy/",
+    "headline": "Corrections Policy",
+    "publisher": {
+     "@id": "https://mysticaldigits.com/#organization"
+    },
+    "datePublished": "2026-04-20",
+    "dateModified": "2026-12-18",
+    "image": "https://mysticaldigits.com/wp-content/uploads/2026/04/Mystical-Digits-Home-Page.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-19"
   }
  ]
 }

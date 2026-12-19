@@ -1,18 +1,18 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "source": "corpus",
  "window_days": 7,
- "total": 111,
- "redated": 22,
- "by_others": 21,
- "share": 0.189,
+ "total": 110,
+ "redated": 66,
+ "by_others": 66,
+ "share": 0.6,
  "threshold": 0.2,
- "over": false,
+ "over": true,
  "examples": [
   "https://gearuptogrow.com/productivity/best-todo-list-apps/",
   "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
   "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
-  "https://gearuptogrow.com/productivity/time-blocking-for-adhd-adults/",
-  "https://gearuptogrow.com/productivity/deep-work-schedule-examples/"
+  "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
+  "https://gearuptogrow.com/productivity/ai-cognitive-offloading/"
  ]
 }

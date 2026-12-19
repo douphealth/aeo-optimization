@@ -1,0 +1,2 @@
+- 2026-12-19 · 1 regressions · 0 fixes
+  - REGRESSION https://plantastichaven.com/transform-your-home-with-philodendrons ·  · dropped from the sitemap

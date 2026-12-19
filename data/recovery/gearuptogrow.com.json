@@ -6386,7 +6386,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/personal-development/goal-achievement": {
    "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
@@ -6744,7 +6744,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -6768,7 +6771,10 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
@@ -6832,7 +6838,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -6856,14 +6865,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/chronic-stress": {
    "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
@@ -7190,7 +7202,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7224,7 +7239,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/ditch-todo-lists": {
    "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
@@ -7382,7 +7397,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7406,14 +7424,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/journaling-self-improvement": {
    "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
@@ -7441,7 +7462,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7465,14 +7489,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/stop-excuses": {
    "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
@@ -7500,7 +7527,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7524,14 +7554,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/success-habits": {
    "url": "https://gearuptogrow.com/personal-development/success-habits/",
@@ -7559,7 +7592,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7583,14 +7619,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/productivity-mindset": {
    "url": "https://gearuptogrow.com/productivity/productivity-mindset/",
@@ -7618,7 +7657,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7642,14 +7684,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/positive-affirmations": {
    "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
@@ -7677,7 +7722,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -7701,14 +7749,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   }
  }
 }

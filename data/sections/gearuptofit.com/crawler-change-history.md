@@ -1,3 +1,48 @@
+- 2026-12-19 · 44 regressions · 0 fixes
+  - REGRESSION https://gearuptofit.com/beginner-running-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/cardio-workout-for-fat-loss ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/get-out-of-shape ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-carbs-can-impact-performance ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-good-are-hiit-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-stay-motivated-to-work-out ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/top-10-fitness-trends ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/apple-watch-vs-garmin ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-protein-powders-for-muscle-gain ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-overpronation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/garmin-instinct-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/hoka-clifton-pro ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/new-balance-1080v15 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/nike-vomero-18 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/best-running-shoes-outdoor-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/how-to-choose-the-right-running-shoes ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/how-to-increase-stamina-for-running ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/long-run-nutrition ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-2-miles-a-day ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-biomechanics-and-injury-prevention ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-outside-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-outside-weather-conditions ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-uphill ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-keto-diet-for-a-beginner ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-metabolism-reset-diet ·  · dropped from the sitemap
 - 2026-12-10 · 63 regressions · 0 fixes
   - REGRESSION https://gearuptofit.com/fitness/10-ways-to-charge-your-body ·  · dropped from the sitemap
   - REGRESSION https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts ·  · dropped from the sitemap

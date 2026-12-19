@@ -1,10 +1,10 @@
 {
  "domain": "affiliatemarketingforsuccess.com",
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 295,
+   "claims": 296,
    "covers": [
     "edit",
     "indexnow",
@@ -36,32 +36,32 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-18)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)); 25 internal-link suggestions for the owner (autopilot.json of 2026-12-19)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 120,
-  "inspected_by_both_7d": 62,
+  "inspected_by_both_7d": 46,
   "posts_edited_by_both": 21,
   "posts_edited_by_both_3d": 11,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 120,
-    "inspected_by_both_7d": 62,
+    "inspected_by_both_7d": 46,
     "posts_edited_by_both": 21,
     "posts_edited_by_both_3d": 11,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 12,
-      "they_duplicated_us": 108,
+      "we_duplicated_them": 20,
+      "they_duplicated_us": 100,
       "same_day": 0
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 10,
+      "we_duplicated_them": 8,
       "they_duplicated_us": 1,
-      "same_day": 51
+      "same_day": 37
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 5,
@@ -73,14 +73,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 12,
-    "they_duplicated_us": 108,
+    "we_duplicated_them": 20,
+    "they_duplicated_us": 100,
     "same_day": 0
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 10,
+    "we_duplicated_them": 8,
     "they_duplicated_us": 1,
-    "same_day": 51
+    "same_day": 37
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 5,
@@ -91,14 +91,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 12,
+    "we_duplicated_them": 20,
     "they_duplicated_us": 0,
     "same_day": 0
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 10,
+    "we_duplicated_them": 8,
     "they_duplicated_us": 1,
-    "same_day": 39
+    "same_day": 26
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -108,10 +108,8 @@
   }
  },
  "inspect_today": {
-  "left": 1831,
-  "used": {
-   "douphealth/aeo-optimization": 19
-  },
+  "left": 1850,
+  "used": {},
   "unknown": [
    "douphealth/index-engine"
   ],

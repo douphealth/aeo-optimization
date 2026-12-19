@@ -1,10 +1,11 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
-  "internal_404": 1
+  "internal_404": 1,
+  "content_tier_a": 1
  },
  "used": {},
  "done": [
@@ -21,7 +22,15 @@
    "value": 0.0,
    "basis": "reserved for broken links the link pass finds",
    "granted": true
+  },
+  {
+   "kind": "content_tier_a",
+   "url": "https://gearuptogrow.com/learning/",
+   "value": 0.65,
+   "basis": "answer-first summary",
+   "claims": false,
+   "granted": true
   }
  ],
- "bids_total": 1
+ "bids_total": 2
 }

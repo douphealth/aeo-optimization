@@ -1,13 +1,13 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 79/100 over 455 articles
+- AEO page score: 79/100 over 411 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 469 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 425 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 19
 - Google index: 1/468 sitemap URLs indexed (0%) · 73 crawled-not-indexed · 0 discovered · 394 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 29 impressions · position 14.9 · 0 findings (period-over-period (api))
@@ -17,10 +17,10 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 188 of 440 posts (43%) on gearuptofit.com changed their sitemap date on 2026-12-16 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
+| 151 | Stop bulk date changes: 257 of 398 posts (65%) on gearuptofit.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 381 new/updated page(s), e.g. /weight-loss/how-long-to-see-weight-loss-results/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 375 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 291 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptofit.com/fitness/5-effective-ways-to-improve-you | crawler monitor | owner | open | 2026-12-10 |  |
+| 291 | put the URLs back in the sitemap on 44 page(s), e.g. https://gearuptofit.com/beginner-running-guide | crawler monitor | owner | open | 2026-12-10 |  |
 | 232 | shorten the meta description on 14 new/updated page(s), e.g. /review/best-running-shoes-without-a-carbon-plate/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 11 | add a relevant affiliate recommendation, display ads or an email opt-in on /shoe-finder/ | monetization | grouped | open | 2026-11-28 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | grouped | open | 2026-11-28 |  |
@@ -112,6 +112,51 @@ Non-overlapping estimate: **+0 organic clicks a month** across 67 pages after co
 
 ## Crawler change history
 
+- 2026-12-19 · 44 regressions · 0 fixes
+  - REGRESSION https://gearuptofit.com/beginner-running-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/cardio-workout-for-fat-loss ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/get-out-of-shape ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-carbs-can-impact-performance ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-good-are-hiit-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/how-to-stay-motivated-to-work-out ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/fitness/top-10-fitness-trends ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/apple-watch-vs-garmin ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-protein-powders-for-muscle-gain ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-overpronation ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/garmin-instinct-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/hoka-clifton-pro ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/new-balance-1080v15 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/review/nike-vomero-18 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/best-running-shoes-outdoor-workouts ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/how-to-choose-the-right-running-shoes ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/how-to-increase-stamina-for-running ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/long-run-nutrition ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-2-miles-a-day ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-biomechanics-and-injury-prevention ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-outside-for-beginners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-outside-weather-conditions ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/running-uphill ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss-guide ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-keto-diet-for-a-beginner ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/weight-loss/the-metabolism-reset-diet ·  · dropped from the sitemap
 - 2026-12-10 · 63 regressions · 0 fixes
   - REGRESSION https://gearuptofit.com/fitness/10-ways-to-charge-your-body ·  · dropped from the sitemap
   - REGRESSION https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts ·  · dropped from the sitemap
@@ -127,52 +172,7 @@ Non-overlapping estimate: **+0 organic clicks a month** across 67 pages after co
   - REGRESSION https://gearuptofit.com/fitness/does-calisthenics-burn-fat ·  · dropped from the sitemap
   - REGRESSION https://gearuptofit.com/fitness/essential-oils-in-sports-recovery ·  · dropped from the sitemap
   - REGRESSION https://gearuptofit.com/fitness/excuses-for-not-exercising ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/hiit-for-endurance-athletes ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-to-train-after-the-age-of-40 ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/improve-posture-with-hiit-workouts ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/kettlebells-vs-dumbbells ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/maximizing-small-space-workouts ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/power-lifting-exercises ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/recovery-smoothies-post-running ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/tabata-vs-hiit ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/video-workout/10-min-intense-full-upper-body-workout ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/vo2-max-improving-running-performance ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/walking-on-an-incline-vs-running ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/what-are-resistance-bands-good-for ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60 ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/health/metabolism-slow-symptoms ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/health/supplements/ranking-the-best-protein-powder-for-weight-loss-female ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/best-almonds ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/best-vitamin-e-supplements ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/healthy-weight-management-strategies ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/low-carb-diet ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/meal-planning-for-athletes ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/asics-megablast ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/calisthenics-bars ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/core-exercises-for-runners ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/half-marathon-training-guide ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/how-to-increase-running-cadence ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/is-running-30-minutes-a-day-enough ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-calorie-calculator ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-economy ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-for-weight-loss ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-gut-health ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-is-the-most-convenient-form-of-exercise ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-mental-training ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/treadmill-weight-loss-workout ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor ·  · dropped from the sitemap
-_… 4 older lines in data/sections/gearuptofit.com/_
+_… 49 older lines in data/sections/gearuptofit.com/_
 
 ## Changelog
 

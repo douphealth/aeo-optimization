@@ -1,13 +1,13 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 74 articles
+- AEO page score: 90/100 over 73 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 81 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 80 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 13
 - Google index: 39/79 sitemap URLs indexed (49%) · 13 crawled-not-indexed · 17 discovered · 9 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 3 clicks · 2905 impressions · position 30.2 · 6 findings (period-over-period (api))
@@ -17,8 +17,8 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 154 | Stop bulk date changes: 13 of 57 posts (23%) on gearuptogrow.com changed their sitemap date on 2026-12-15 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
-| 283 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/mental-wellness/chronic-stress (noinde | crawler monitor | owner | open | 2026-12-08 |  |
+| 154 | Stop bulk date changes: 40 of 56 posts (71%) on gearuptogrow.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
+| 283 | put the URLs back in the sitemap on 1 page(s), e.g. https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent | crawler monitor | owner | open | 2026-12-08 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 236 | add Article/BlogPosting schema on 1 new/updated page(s), e.g. /focus-habit-reset/ | publish-to-index | owner | open | 2026-12-05 |  |
@@ -28,13 +28,13 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | 248 | add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: "best habit tracker app"; "best to  | seo:questions | grouped | open | 2026-12-07 |  |
 | 249 | add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections that cover them: "weekly review template"; "weekly r | seo:questions | grouped | open | 2026-12-07 |  |
 | 250 | add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that cover them: "best to do list app"; "best to do list | seo:questions | grouped | open | 2026-12-07 |  |
-| 77 | 26 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 77 | 26 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
 | 274 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 106 | add internal links to 3 pages that need them (plan: data/links/gearuptogrow.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 106 | add internal links to 3 pages that need them (plan: data/links/gearuptogrow.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
 | 127 | Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 240 | Build on momentum for "content switching productivity solutions": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-12-07 |  |
-| 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 114 | 1 pages Google last crawled with noindex or an error (2026-08-28 to 2026-08-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | watch | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,507 URLs but the sitemap lists 79: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 256 | fix the errors Search Console reports in /feed/ | index:sitemap_errors | watch | open | 2026-12-07 |  |
 | 257 | 10 of 94 published posts (11%) are live outside the sitemap; 10 of 10 sampled answer noindex (est. 10 noindexed, medium confidence); 30 sampled indexable pages  | index:noindex_live | watch | open | 2026-12-07 |  |
@@ -96,6 +96,9 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Crawler change history
 
+- 2026-12-19 · 1 regressions · 1 fixes
+  - REGRESSION https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent ·  · dropped from the sitemap
+  - FIX https://gearuptogrow.com/privacy-policy/ · Googlebot · noindex removed
 - 2026-12-09 · 5 regressions · 0 fixes
   - REGRESSION https://gearuptogrow.com/mental-wellness/chronic-stress ·  · dropped from the sitemap
   - REGRESSION https://gearuptogrow.com/mental-wellness/gratitude-power ·  · dropped from the sitemap

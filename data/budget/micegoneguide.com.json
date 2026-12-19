@@ -1,11 +1,10 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
-  "internal_404": 1,
-  "seo_title": 1
+  "internal_404": 1
  },
  "used": {},
  "done": [
@@ -22,17 +21,7 @@
    "value": 0.0,
    "basis": "reserved for broken links the link pass finds",
    "granted": true
-  },
-  {
-   "kind": "seo_title",
-   "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-   "value": 70.92,
-   "basis": "engine SEO field",
-   "reasons": [
-    "truncated"
-   ],
-   "granted": true
   }
  ],
- "bids_total": 2
+ "bids_total": 1
 }

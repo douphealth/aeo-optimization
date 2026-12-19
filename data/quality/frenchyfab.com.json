@@ -1,5 +1,5 @@
 {
- "day": "2026-12-18",
+ "day": "2026-12-19",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -11,69 +11,72 @@
    {
     "date": "2026-12-07",
     "modified": 1,
-    "share": 0.007,
+    "share": 0.008,
     "engine": 0
    },
    {
     "date": "2026-12-08",
     "modified": 1,
-    "share": 0.007,
+    "share": 0.008,
     "engine": 0
    },
    {
     "date": "2026-12-09",
     "modified": 17,
-    "share": 0.122,
+    "share": 0.136,
     "engine": 0
    },
    {
     "date": "2026-12-10",
     "modified": 3,
-    "share": 0.022,
+    "share": 0.024,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 11,
-    "share": 0.079,
+    "share": 0.088,
     "engine": 0
    },
    {
     "date": "2026-12-13",
     "modified": 1,
-    "share": 0.007,
+    "share": 0.008,
     "engine": 0
    },
    {
     "date": "2026-12-15",
     "modified": 11,
-    "share": 0.079,
+    "share": 0.088,
     "engine": 0
    },
    {
     "date": "2026-12-16",
     "modified": 8,
-    "share": 0.058,
+    "share": 0.064,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-18",
+    "modified": 4,
+    "share": 0.032,
     "engine": 0
    }
   ],
-  "max_share": 0.122,
+  "max_share": 0.136,
   "alert": true,
-  "posts": 139,
+  "posts": 125,
   "bulk": {
    "date": "2026-12-09",
    "owner_modified": 17,
    "engine": 0,
-   "posts": 139,
-   "visible": 15,
+   "posts": 125,
+   "visible": 12,
    "clicks_28d": 0,
    "urls": [
-    "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
     "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
     "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
     "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
-    "https://frenchyfab.com/french-bulldog-off-leash-training/",
-    "https://frenchyfab.com/french-bulldog-training-essentials/",
     "https://frenchyfab.com/french-bulldog-training-tips/",
     "https://frenchyfab.com/french-bulldog-weight-guide/",
     "https://frenchyfab.com/french-bulldog-weight-management-framework/",
@@ -95,7 +98,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 11,
+   "affiliate_links": 14,
    "clicks_28d": 0
   },
   {
@@ -106,7 +109,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 10,
+   "affiliate_links": 12,
    "clicks_28d": 0
   },
   {
@@ -117,7 +120,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 7,
+   "affiliate_links": 10,
    "clicks_28d": 0
   },
   {
@@ -127,6 +130,60 @@
    "missing": [
     "first_hand",
     "methodology"
+   ],
+   "affiliate_links": 10,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
+   "title": "Best Wipes for French Bulldog Skin Folds",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
+   "title": "Best Mental Stimulation Toys for French Bulldogs: Puzzle",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+   "title": "Best French Bulldog Supplements: What May Help, What to Skip",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
+   "title": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
+   "intent": "best",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
@@ -143,49 +200,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://frenchyfab.com/best-dog-foods-for-french-bulldogs/",
-   "title": "Best Dog Food for French Bulldogs: How to Compare Diets and Ingredients",
-   "intent": "best",
-   "missing": [
-    "first_hand"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
-   "title": "Best Wipes for French Bulldog Skin Folds",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
-   "title": "Best Mental Stimulation Toys for French Bulldogs: Puzzle",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
-   "title": "Best French Bulldog Supplements: What May Help, What to Skip",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
    "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
    "intent": "best",
@@ -193,25 +207,14 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 5,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
-   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
-   ],
-   "affiliate_links": 5,
+   "affiliate_links": 6,
    "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-18",
+  "day": "2026-12-19",
   "year": 2026,
-  "audited": 154,
+  "audited": 140,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 150,
   "wordpress_complete": true,
@@ -250,7 +253,7 @@
    {
     "url": "https://frenchyfab.com/french-bulldog-colors-guide/",
     "title": "French Bulldog Coat Colors and Patterns: Recognized Colors, Rare Claims, and Health",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "h2",
@@ -337,7 +340,7 @@
    {
     "url": "https://frenchyfab.com/french-bulldog-training-essentials/",
     "title": "French Bulldog Training Guide: Foundation Skills, Short Sessions, and Calm Behavior",
-    "source": "audit+wordpress",
+    "source": "wordpress",
     "stale_years": [
      {
       "where": "intro",

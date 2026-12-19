@@ -1,28 +1,23 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "share": 0.002,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "edited within 90 days": 48,
-  "affiliate value (ACE evidence)": 390,
-  "affiliate links (commercial value)": 9,
-  "Bing clicks": 1,
-  "published within 180 days": 8,
+  "edited within 90 days": 38,
+  "affiliate value (ACE evidence)": 359,
+  "affiliate links (commercial value)": 8,
+  "published within 180 days": 7,
   "published date unknown": 7,
   "trust or utility page": 5
  },
  "utility": [],
  "engine_edits": {
-  "explained": {
-   "this engine": 1
-  },
+  "explained": {},
   "not_read": [
    "index-engine saves posts but publishes no per-post record this run (publishes data/coord/<domain>.json from its dashboard once its coord-publish workflow has the DASHBOARD_URL and ENGINE_TOKEN secrets; until then nothing public to read): its edits count as the owner's"
   ]
  },
- "edit_review": [
-  "https://gearuptofit.com/ai-recipe-generator/"
- ],
+ "edit_review": [],
  "picks": []
 }

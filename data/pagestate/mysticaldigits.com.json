@@ -120,5 +120,17 @@
    "status": 200,
    "source": "live look"
   }
+ },
+ "links_to_noindexed": {
+  "day": "2026-12-19",
+  "links": 1,
+  "pages": 1,
+  "sources": 1,
+  "top": [
+   [
+    "https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start",
+    1
+   ]
+  ]
  }
 }

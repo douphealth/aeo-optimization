@@ -3,7 +3,7 @@
 | Site | Open actions | Doc |
 |---|---|---|
 | GearUpToFit | 19 | [gearuptofit.com.md](gearuptofit.com.md) |
-| PlantasticHaven | 11 | [plantastichaven.com.md](plantastichaven.com.md) |
+| PlantasticHaven | 12 | [plantastichaven.com.md](plantastichaven.com.md) |
 | Mice Gone Guide | 12 | [micegoneguide.com.md](micegoneguide.com.md) |
 | Gear Up to Grow | 13 | [gearuptogrow.com.md](gearuptogrow.com.md) |
 | Affiliate Marketing for Success | 13 | [affiliatemarketingforsuccess.com.md](affiliatemarketingforsuccess.com.md) |

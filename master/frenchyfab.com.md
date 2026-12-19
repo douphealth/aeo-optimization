@@ -1,13 +1,13 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 147 articles
+- AEO page score: 88/100 over 133 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 154 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
+- Crawlers: 140 sitemap URLs · AI tokens blocked in robots.txt: Google-Extended, Applebot-Extended · llms.txt 200
 - Open actions: 10
 - Google index: 30/150 sitemap URLs indexed (20%) · 26 crawled-not-indexed · 60 discovered · 34 unknown (inspected 2026-12-13)
 - Search Console 2026-11-14..2026-12-11: 0 clicks · 40 impressions · position 32.2 · 0 findings (period-over-period (api))
@@ -18,8 +18,8 @@ _Generated 2026-12-18 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 157 | Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
-| 284 | unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://frenchyfab.com/french-bulldog-names-2025-guide (noindex | crawler monitor | owner | open | 2026-12-08 |  |
-| 231 | robots.txt on frenchyfab.com opts Google-Extended (154 of 154 sitemap paths), Applebot-Extended (154 of 154 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
+| 284 | put the URLs back in the sitemap on 14 page(s), e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness | crawler monitor | owner | open | 2026-12-08 |  |
+| 231 | robots.txt on frenchyfab.com opts Google-Extended (140 of 140 sitemap paths), Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model tra | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 217 | set an og:image from the page, not the site logo on 3 new/updated page(s), e.g. /best-wipes-for-french-bulldog-skin-folds/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
@@ -83,6 +83,21 @@ Non-overlapping estimate: **+5287 organic clicks a month** across 29 pages after
 
 ## Crawler change history
 
+- 2026-12-19 · 14 regressions · 0 fixes
+  - REGRESSION https://frenchyfab.com/addressing-french-bulldog-stubbornness ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-dietary-supplements-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-exercise-needs-and-activities ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-feeding-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-health-101-guide ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-health-and-wellness ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-off-leash-training ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-social-interaction-training ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-stress-signs-fixes ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/french-bulldog-training-essentials ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/stopping-french-bulldog-destruction ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs ·  · dropped from the sitemap
+  - REGRESSION https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much ·  · dropped from the sitemap
 - 2026-12-08 · 11 regressions · 0 fixes
   - REGRESSION https://frenchyfab.com/cookie-policy ·  · dropped from the sitemap
   - REGRESSION https://frenchyfab.com/french-bulldog-names-2025-guide ·  · dropped from the sitemap

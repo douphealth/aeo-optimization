@@ -10920,7 +10920,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence": {
    "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
@@ -12081,7 +12081,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-impact-of-technology-on-society": {
    "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
@@ -12146,7 +12146,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/coming-of-age-ya-story-prompts": {
    "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
@@ -12211,7 +12211,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing": {
    "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
@@ -12276,7 +12276,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners": {
    "url": "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
@@ -12341,7 +12341,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/life-balance-journal-prompts": {
    "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
@@ -12471,7 +12471,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/celebrating-everyday-moments": {
    "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
@@ -12536,7 +12536,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/space-opera-drama-prompts": {
    "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
@@ -12647,7 +12647,10 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-26",
@@ -12668,7 +12671,10 @@
    "checks": {
     "7": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-26",
@@ -12679,7 +12685,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/journey-through-time-prompts": {
    "url": "https://efficientgptprompts.com/journey-through-time-prompts/",

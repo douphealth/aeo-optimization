@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-19",
+ "urls": [
+  {
+   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons",
+   "day": "2026-12-19",
+   "http": 200,
+   "final_url": "https://plantastichaven.com/philodendron-care/",
+   "robots": "",
+   "canonical": "https://plantastichaven.com/philodendron-care/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 173.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  }
+ ],
+ "causes": {
+  "unpublished in WordPress (draft)": 1
+ },
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ },
+ "note": "read-only: live fetch and WordPress REST status; nothing was changed. Only engine records, trust and utility pages count as on purpose (C24.F); a noindex, 404 or redirect stays the owner's to confirm."
+}

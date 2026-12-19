@@ -1,3 +1,23 @@
+- 2026-12-19 · 19 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/alien-civilizations-and-first-contact ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/character-development-story-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/dystopian-society-scenarios ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/exploring-different-cultures-and-traditions ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/journey-through-time-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/legends-reimagined-mythology-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/lost-in-nature-wilderness-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/mythical-creatures-and-legends ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/post-apocalyptic-horror-scenarios ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-age-of-discovery-new-worlds-and-conflicts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-detectives-forgotten-case ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/the-small-town-with-big-secrets ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/war-and-conflict-storylines ·  · dropped from the sitemap
 - 2026-12-12 · 2 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/ai-revenue-operator-pack ·  · dropped from the sitemap
   - REGRESSION https://efficientgptprompts.com/product/ai-revenue-operator-pack-product ·  · dropped from the sitemap

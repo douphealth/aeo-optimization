@@ -35,15 +35,25 @@
  },
  "357": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-17",
+  "day": "2026-12-19",
   "status": "done",
-  "summary": "4 of 7 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "6 of 8 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/plantastichaven.com/seo-title-357.json",
   "closed": false,
-  "covered": 7,
-  "of": 7,
-  "prepared_items": 4,
-  "batch_seconds": 1.001238,
+  "covered": 8,
+  "of": 8,
+  "prepared_items": 6,
+  "batch_seconds": 0.669957,
+  "batch_rows": 1
+ },
+ "363": {
+  "handler": "research.sitemap_drops",
+  "day": "2026-12-19",
+  "status": "done",
+  "summary": "1 URL(s) out of the sitemap, 1 fetched this run; causes: 1 unpublished in WordPress (draft). Most demand: /transform-your-home-with-philodendrons (Google 0 clicks/173 impr. (16 mo), Bing 0 clicks, GA4 4 sessions (90 d))",
+  "prepared": "data/research/plantastichaven.com/sitemap-drops.json",
+  "closed": false,
+  "batch_seconds": 0.757711,
   "batch_rows": 1
  }
 }

@@ -10009,7 +10009,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/omega-3-supplements-french-bulldogs": {
    "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
@@ -10074,7 +10074,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs": {
    "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
@@ -10139,7 +10139,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/managing-french-bulldog-hyperactivity": {
    "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
@@ -10204,7 +10204,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-exercise-requirements-and-tips": {
    "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
@@ -10269,7 +10269,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-size-and-appearance-characteristics": {
    "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
@@ -10334,7 +10334,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery": {
    "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
@@ -10522,7 +10522,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/are-french-bulldogs-good-with-kids": {
    "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
@@ -10587,7 +10587,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/why-do-french-bulldogs-sleep-so-much": {
    "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
@@ -10717,7 +10717,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-healthy-treats-guide": {
    "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
@@ -10782,7 +10782,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/what-can-french-bulldogs-not-eat": {
    "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
@@ -10912,7 +10912,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-celebrities": {
    "url": "https://frenchyfab.com/french-bulldog-celebrities/",
@@ -10977,7 +10977,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-apartment-living": {
    "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
@@ -11005,7 +11005,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -11029,14 +11032,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/frenchie-asmr": {
    "url": "https://frenchyfab.com/frenchie-asmr/",
@@ -11064,7 +11070,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -11088,14 +11097,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-rescue-and-adoption": {
    "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
@@ -11123,7 +11135,10 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-02",
@@ -11147,14 +11162,17 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-02",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-overheating-playbook": {
    "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",

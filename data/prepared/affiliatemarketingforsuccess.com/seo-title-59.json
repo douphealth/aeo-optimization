@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "row": 59,
  "proposals": [
   {
@@ -175,21 +175,6 @@
     "note": "{\"title\": \"AI Affiliate Marketing\"}"
    },
    "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/ \"title=AI Affiliate Marketing\"",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
-   "current": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
-   "title": "Affiliate Marketing Strategies (2026)",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
-    "decision": "set",
-    "note": "{\"title\": \"Affiliate Marketing Strategies (2026)\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/ \"title=Affiliate Marketing Strategies (2026)\"",
    "checked": "2026-12-18"
   }
  ]
