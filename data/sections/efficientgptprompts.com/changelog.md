@@ -1,3 +1,43 @@
+- 2026-12-19 published https://efficientgptprompts.com/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (66 chars)
+- 2026-12-19 published https://efficientgptprompts.com/whispers-of-the-past/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (67 chars)
+- 2026-12-19 published https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/cultural-and-folk-tales-for-children/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/a-different-lens-diverse-perspectives-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/supernatural-abilities-and-powers/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-art-of-letting-go/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/environmental-ya-story-themes/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/gothic-horror-inspiration/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (67 chars)
+- 2026-12-19 published https://efficientgptprompts.com/the-secret-society-conspiracy/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (400)
+- 2026-12-19 published https://efficientgptprompts.com/the-cryptic-code-in-the-painting/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/love-beyond-time-time-travel-romance/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-corporate-espionage-game/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-disappearance-on-the-orient-express/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/dark-fantasy-and-gothic-tales/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/friends-to-lovers-transition/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/creating-a-unique-magic-system-for-a-fantasy-setting/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/science-fiction-futuristic-visions-space-exploration-and-technological-advancements/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-power-of-language-and-communication/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/social-studies-exploration-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/love-and-art-creative-partnerships/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/friendship-and-teamwork-story-ideas/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/holiday-romance-adventures/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/humorous-prompts-that-encourage-wordplay-and-clever-storytelling/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/the-regency-era-romance-and-manners/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/high-school-sweethearts-reunion/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/elementary-science-discovery-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/horror-writing-prompts-for-beginners/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/isolated-island-mystery/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/beyond-reality-surrealism-prompts/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/time-travel-adventure-ideas/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/business-writing-effective-communication-for-the-workplace/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/futuristic-and-sci-fi-stories-for-kids/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-19 published https://efficientgptprompts.com/psychological-horror-writing-ideas/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-18 published https://efficientgptprompts.com/the-world-of-cryptocurrencies/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-18 published https://efficientgptprompts.com/the-tangle-of-technology/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-18 published https://efficientgptprompts.com/the-rhythm-of-the-rain/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (403)
