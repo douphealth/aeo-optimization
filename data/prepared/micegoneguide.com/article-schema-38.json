@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 38,
  "patches": [
   {
@@ -86,6 +86,27 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-19"
+  },
+  {
+   "url": "https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/#article",
+    "mainEntityOfPage": "https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/",
+    "headline": "About Alexios Papaioannou and Mice Gone Guide",
+    "publisher": {
+     "@id": "https://micegoneguide.com/#organization"
+    },
+    "datePublished": "2026-04-03",
+    "dateModified": "2026-10-03",
+    "author": {
+     "@type": "Person",
+     "name": "Alexios Papaioannou"
+    }
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-20"
   }
  ]
 }

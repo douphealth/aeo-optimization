@@ -10,4 +10,4 @@
 | Frenchy Fab | 10 | [frenchyfab.com.md](frenchyfab.com.md) |
 | Mystical Digits | 15 | [mysticaldigits.com.md](mysticaldigits.com.md) |
 | Outdoor Misting | 9 | [outdoormisting.com.md](outdoormisting.com.md) |
-| EfficientGPTPrompts | 13 | [efficientgptprompts.com.md](efficientgptprompts.com.md) |
+| EfficientGPTPrompts | 12 | [efficientgptprompts.com.md](efficientgptprompts.com.md) |

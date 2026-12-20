@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "links": [
   {
    "source": "https://efficientgptprompts.com/a-choose-your-own-adventure-style-story-with-multiple-endings/",
@@ -2187,6 +2187,15 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-18"
+  },
+  {
+   "source": "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/",
+   "href": "https://efficientgptprompts.com/character-development-story-prompts/",
+   "status": 301,
+   "location": "https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-20"
   },
   {
    "source": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",

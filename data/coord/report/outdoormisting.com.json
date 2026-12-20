@@ -1,6 +1,6 @@
 {
  "domain": "outdoormisting.com",
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -36,7 +36,7 @@
    "claims": 0,
    "covers": [],
    "acts": [],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)) (autopilot.json of 2026-12-19)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection off (Search Console key not set (GSC_SERVICE_ACCOUNT_JSON)) (autopilot.json of 2026-12-20)",
    "updated": ""
   }
  },
@@ -108,8 +108,10 @@
   }
  },
  "inspect_today": {
-  "left": 1850,
-  "used": {},
+  "left": 1847,
+  "used": {
+   "douphealth/aeo-optimization": 3
+  },
   "unknown": [
    "douphealth/index-engine"
   ],

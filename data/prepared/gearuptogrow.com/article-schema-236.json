@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-20",
  "row": 236,
  "patches": [
   {
@@ -19,6 +19,24 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://gearuptogrow.com/growth-plan/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptogrow.com/growth-plan/#article",
+    "mainEntityOfPage": "https://gearuptogrow.com/growth-plan/",
+    "headline": "Personal Growth Plan: A Free Four-Step Worksheet",
+    "publisher": {
+     "@id": "https://gearuptogrow.com/#organization"
+    },
+    "datePublished": "2026-05-02",
+    "dateModified": "2026-12-18",
+    "image": "https://gearuptogrow.com/wp-content/uploads/2026/08/growth-plan-os-planning-engine.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-20"
   }
  ]
 }

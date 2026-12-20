@@ -1,6 +1,78 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-20",
  "urls": [
+  {
+   "url": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/survival-scenario-challenges/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/survival-scenario-challenges/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 4.0,
+    "gsc_impressions": 328.0,
+    "bing_clicks": 6.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/journey-through-time-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 1.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/at-the-crossroads-of-time-time-travel-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/time-travel-adventure-ideas/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 189.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/futuristic-tech-scenarios/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/futuristic-tech-scenarios/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 67.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 0.0
+   }
+  },
   {
    "url": "https://efficientgptprompts.com/ai-revenue-operator-pack",
    "day": "2026-12-12",
@@ -15,7 +87,43 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 67.0,
     "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-small-town-with-big-secrets",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/small-town-secrets-rural-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 59.0,
+    "bing_clicks": 0.0,
     "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/war-and-conflict-storylines",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 19.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
    }
   },
   {
@@ -34,9 +142,219 @@
     "bing_clicks": 0.0,
     "ga4_sessions": 0.0
    }
+  },
+  {
+   "url": "https://efficientgptprompts.com/post-apocalyptic-horror-scenarios",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/dystopian-society-scenarios",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/tales-of-tomorrow-dystopian-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 7.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/legends-reimagined-mythology-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/mythology-and-legends/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/mythology-and-legends/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 4.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/alien-civilizations-and-first-contact",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/exploring-the-implications-of-contact-with-an-alien-civilization/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/exploring-the-implications-of-contact-with-an-alien-civilization/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/character-development-story-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/character-development-building-memorable-and-relatable-characters/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/exploring-different-cultures-and-traditions",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/horror-spine-tingling-scares-supernatural-phenomena-and-psychological-thrills",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/supernatural-horror-writing-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/supernatural-horror-writing-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {}
+  },
+  {
+   "url": "https://efficientgptprompts.com/mythical-creatures-and-legends",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/dragons-and-mythical-beasts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/dragons-and-mythical-beasts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/sci-fi-horror-and-cosmic-fear",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/sci-fi-horror-crossover-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {}
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-age-of-discovery-new-worlds-and-conflicts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {}
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-detectives-forgotten-case",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {}
+  },
+  {
+   "url": "https://efficientgptprompts.com/the-magic-of-dialogue-creating-natural-and-engaging-conversations",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/dialogue-driven-scenes/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {}
+  },
+  {
+   "url": "https://efficientgptprompts.com/unexplained-phenomena-paranormal-prompts",
+   "day": "2026-12-20",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/paranormal-activity-writing-prompts/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/paranormal-activity-writing-prompts/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 0.0
+   }
   }
  ],
  "causes": {
+  "unpublished in WordPress (draft)": 19,
   "unpublished in WordPress (trash)": 1,
   "redirects": 1
  },

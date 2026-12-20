@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -135,6 +135,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
+   "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
    "title": "Best Wipes for French Bulldog Skin Folds",
    "intent": "vs",
@@ -189,17 +200,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
-   "title": "Best Dog Food for a French Bulldog With a Sensitive Stomach",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
    "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
    "intent": "best",
@@ -212,7 +212,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "year": 2026,
   "audited": 140,
   "wordpress_day": "2026-12-16",

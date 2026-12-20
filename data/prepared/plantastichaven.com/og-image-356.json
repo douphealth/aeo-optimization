@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "row": 356,
  "patches": [
   {
@@ -64,6 +64,20 @@
    "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-environment-for-philodendron-care-setup.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-17"
+  },
+  {
+   "url": "https://plantastichaven.com/solid-green-spider-plants/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/solid-green-spider-plants-care-identification.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/solid-green-spider-plants-care-identification.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://plantastichaven.com/philodendron-gloriosum/",
+   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/philodendron-gloriosum-care-soil-light.webp",
+   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/philodendron-gloriosum-care-soil-light.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-20"
   }
  ]
 }

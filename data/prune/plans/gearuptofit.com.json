@@ -1,14 +1,14 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "share": 0.002,
  "blockers": [],
  "skipped": {
   "homepage": 1,
   "edited within 90 days": 38,
   "affiliate value (ACE evidence)": 359,
-  "affiliate links (commercial value)": 8,
+  "affiliate links (commercial value)": 7,
   "published within 180 days": 7,
-  "published date unknown": 7,
+  "published date unknown": 8,
   "trust or utility page": 5
  },
  "utility": [],

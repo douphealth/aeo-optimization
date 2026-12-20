@@ -7374,7 +7374,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/probiotics-french-bulldogs-guide": {
    "url": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
@@ -7479,8 +7479,8 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -7517,7 +7517,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-hydration-tips": {
    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
@@ -7611,7 +7611,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-diet-for-seniors": {
    "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
@@ -7705,7 +7705,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog": {
    "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
@@ -8464,7 +8464,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -10615,8 +10618,8 @@
       },
       "14": {
        "due": "2026-12-15",
-       "state": "Discovered - currently not indexed",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -10642,8 +10645,8 @@
     },
     "14": {
      "due": "2026-12-15",
-     "state": "Discovered - currently not indexed",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -11070,8 +11073,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -11097,8 +11100,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
      "changed": null,
      "direction": "unknown"
     },
@@ -11107,7 +11110,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-rescue-and-adoption": {
    "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
@@ -11128,15 +11131,15 @@
      "checks": {
       "7": {
        "due": "2026-12-12",
-       "state": "Discovered - currently not indexed",
-       "inspected": "2026-12-12",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -11155,15 +11158,15 @@
    "checks": {
     "7": {
      "due": "2026-12-12",
-     "state": "Discovered - currently not indexed",
-     "inspected": "2026-12-12",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
      "changed": null,
      "direction": "unknown"
     },
@@ -11172,7 +11175,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-overheating-playbook": {
    "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
@@ -11790,8 +11793,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-12"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -11811,8 +11814,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "Discovered - currently not indexed",
-    "inspected": "2026-12-12"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -11828,7 +11831,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/best-brushes-for-french-bulldogs": {
    "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",

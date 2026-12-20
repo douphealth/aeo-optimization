@@ -1,6 +1,6 @@
 {
  "http://gearuptogrow.com/": {
-  "day": "2026-12-13",
+  "day": "2026-12-20",
   "operation_id": "519b16e9eeee9a32f8726cb9da776821",
   "owner": null,
   "before": 301,
@@ -8,18 +8,18 @@
   "state": "blocked",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://gearuptogrow.com/?pa_capacity=256gb": {
-  "day": "2026-12-13",
+  "day": "2026-12-20",
   "operation_id": "74d82f46e6def2ba7f2c556f85570b4a",
   "owner": null,
-  "before": 301,
+  "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://gearuptogrow.com/?pa_capacity=intel-core-i7-16gb-ram-512gb": {
   "day": "2026-12-14",

@@ -1,18 +1,10 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "picked": [],
  "skipped": [
   {
-   "url": "https://micegoneguide.com/rodent-infestation-cleanup-protocols/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
    "url": "https://micegoneguide.com/can-mice-climb-walls/",
    "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
-  },
-  {
-   "url": "https://micegoneguide.com/diy-mouse-traps/",
-   "reason": "summary: the title asks no question (not read)"
   },
   {
    "url": "https://micegoneguide.com/diseases-from-mice/",
@@ -32,7 +24,7 @@
   }
  ],
  "owner": [],
- "candidates": 7,
+ "candidates": 5,
  "ymyl_pages": 1,
  "counts": {},
  "timing": {
@@ -41,6 +33,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.6
+  "seconds": 0.8
  }
 }

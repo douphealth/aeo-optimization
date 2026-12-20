@@ -51,15 +51,15 @@
  },
  "334": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "status": "done",
-  "summary": "Article JSON-LD prepared for 3 of 3 page(s)",
+  "summary": "Article JSON-LD prepared for 5 of 5 page(s)",
   "prepared": "data/prepared/mysticaldigits.com/article-schema-334.json",
   "closed": false,
-  "covered": 3,
-  "of": 3,
-  "prepared_items": 3,
-  "batch_seconds": 0.081825,
+  "covered": 5,
+  "of": 5,
+  "prepared_items": 5,
+  "batch_seconds": 0.616142,
   "batch_rows": 1
  },
  "335": {

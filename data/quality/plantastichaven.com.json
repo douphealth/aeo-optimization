@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-06",
-    "modified": 1,
-    "share": 0.007,
-    "engine": 0
-   },
    {
     "date": "2026-12-07",
     "modified": 7,
@@ -78,7 +72,7 @@
    "engine": 0,
    "posts": 134,
    "visible": 115,
-   "clicks_28d": 21,
+   "clicks_28d": 19,
    "urls": [
     "https://plantastichaven.com/philodendron-pink-princess-care/",
     "https://plantastichaven.com/philodendron-white-knight-care/",
@@ -143,7 +137,7 @@
     "methodology"
    ],
    "affiliate_links": 2,
-   "clicks_28d": 6
+   "clicks_28d": 7
   },
   {
    "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
@@ -374,7 +368,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-18",

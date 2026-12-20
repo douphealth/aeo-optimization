@@ -1,29 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-11-26,active recall,sgp,0,1
-2026-11-26,active recall,usa,0,1
-2026-11-26,active recall methods,aus,0,1
-2026-11-26,best app for checklist,usa,0,1
-2026-11-26,best online to do list,usa,0,1
-2026-11-26,best spaced repetition schedule,usa,0,1
-2026-11-26,best task app,usa,0,1
-2026-11-26,content switching productivity solutions,deu,0,1
-2026-11-26,content switching productivity solutions,gbr,0,2
-2026-11-26,content switching productivity solutions,usa,0,2
-2026-11-26,context switching,can,0,1
-2026-11-26,context switching,usa,0,2
-2026-11-26,context switching in communication,gbr,0,1
-2026-11-26,context-switching,usa,0,1
-2026-11-26,habitual process,cri,0,1
-2026-11-26,i want to start a subscription for a guided reflection and habit tracking service today.,deu,0,1
-2026-11-26,our weekly brief review meeting takes about ten hours. any template that checks whether a brief is actually ready for production before it gets assigned,usa,0,1
-2026-11-26,productivity hub,deu,0,1
-2026-11-26,reduce context switching sales,usa,0,1
-2026-11-26,spaced repetition schedule,usa,0,1
-2026-11-26,todo apps,can,0,1
-2026-11-26,weekly review,usa,0,1
-2026-11-26,weekly review checklist,ind,0,1
-2026-11-26,weekly time blocking,aut,0,1
 2026-11-27,active recall,irl,0,1
 2026-11-27,active recall,usa,0,2
 2026-11-27,active recall method,can,0,1
@@ -867,3 +843,85 @@ date,query,country,clicks,impressions
 2026-12-16,what is miniature behavior,kwt,0,1
 2026-12-16,what is the best to do list app,usa,0,1
 2026-12-16,wunderlist alternatives,usa,0,2
+2026-12-17,active recall,usa,0,1
+2026-12-17,active recall vs retrieval practice,usa,0,1
+2026-12-17,any do vs ticktick,usa,0,1
+2026-12-17,any.do vs todoist,usa,0,1
+2026-12-17,average spacing review,bol,0,1
+2026-12-17,best checklist app,usa,0,1
+2026-12-17,best digital to do list,usa,0,2
+2026-12-17,best habit tracker app,usa,0,1
+2026-12-17,best habit tracker for adhd,usa,0,1
+2026-12-17,best healthy habit tracking apps for adults,usa,0,1
+2026-12-17,best iphone todo list app,usa,0,1
+2026-12-17,best list making app,gbr,0,1
+2026-12-17,best to do app,usa,0,2
+2026-12-17,best to do list app,can,0,1
+2026-12-17,best to do list app,usa,0,3
+2026-12-17,best to do list app 2018,usa,0,1
+2026-12-17,best to do list app iphone,usa,0,1
+2026-12-17,best to do list apps,usa,0,3
+2026-12-17,best to-do lists apps,usa,0,1
+2026-12-17,best todo apps,usa,0,1
+2026-12-17,best todo list app,usa,0,1
+2026-12-17,best todo software,usa,0,1
+2026-12-17,block scheduling examples,gbr,0,1
+2026-12-17,block work schedule,usa,0,2
+2026-12-17,blocking example,usa,0,1
+2026-12-17,burnout versus stress,usa,0,1
+2026-12-17,change context,usa,0,1
+2026-12-17,content switching productivity solutions,gbr,0,1
+2026-12-17,content switching productivity solutions,usa,0,1
+2026-12-17,context switching,gbr,0,1
+2026-12-17,context switching,usa,0,2
+2026-12-17,context switching in communication,usa,0,1
+2026-12-17,context-switching,usa,0,1
+2026-12-17,empty routine review,esp,0,1
+2026-12-17,free todoist alternative,nld,0,1
+2026-12-17,growth plan definition,usa,0,1
+2026-12-17,habit tracker apps,usa,0,1
+2026-12-17,habit tracking apps,can,0,1
+2026-12-17,how to study effectively,usa,0,1
+2026-12-17,memory recall strategies,usa,0,1
+2026-12-17,productivity hub,aus,0,4
+2026-12-17,productivity hub,aut,0,4
+2026-12-17,productivity hub,bel,0,3
+2026-12-17,productivity hub,can,0,28
+2026-12-17,productivity hub,che,0,1
+2026-12-17,productivity hub,cze,0,6
+2026-12-17,productivity hub,deu,0,5
+2026-12-17,productivity hub,dnk,0,8
+2026-12-17,productivity hub,est,0,2
+2026-12-17,productivity hub,fra,0,2
+2026-12-17,productivity hub,gbr,0,2
+2026-12-17,productivity hub,hun,0,2
+2026-12-17,productivity hub,nld,0,11
+2026-12-17,productivity hub,nor,0,2
+2026-12-17,productivity hub,nzl,0,2
+2026-12-17,productivity hub,sgp,0,2
+2026-12-17,productivity hub,swe,0,3
+2026-12-17,productivity hub,ukr,0,22
+2026-12-17,productivity hub,usa,0,2
+2026-12-17,reduce context switching slack teams,deu,0,1
+2026-12-17,reduce context switching slack teams,gbr,0,1
+2026-12-17,reduce context switching slack teams,usa,0,1
+2026-12-17,spaced repetition schedule,usa,0,1
+2026-12-17,time block schedule,usa,0,3
+2026-12-17,time blocking,gbr,0,1
+2026-12-17,time blocking,usa,0,7
+2026-12-17,time blocking example,usa,0,2
+2026-12-17,time blocking examples,usa,0,1
+2026-12-17,time blocking productivity,usa,0,1
+2026-12-17,time blocking techniques,usa,0,1
+2026-12-17,time blocking tips,usa,0,2
+2026-12-17,time blocking vs time boxing,usa,0,1
+2026-12-17,tiny behaviour,arg,0,1
+2026-12-17,to do vs wunderlist,usa,0,1
+2026-12-17,todo vs wunderlist,usa,0,1
+2026-12-17,top rated to do list app,usa,0,1
+2026-12-17,weekly review,usa,0,2
+2026-12-17,weekly time blocking,usa,0,1
+2026-12-17,what is productive extension,chl,0,1
+2026-12-17,what is productive extension,vnm,0,1
+2026-12-17,what's active recall,aus,0,1
+2026-12-17,wunderlist alternatives,usa,0,1

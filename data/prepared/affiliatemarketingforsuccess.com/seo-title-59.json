@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 59,
  "proposals": [
   {
@@ -81,14 +81,6 @@
   {
    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
    "current": "MarketMuse Review: Content Strategy, Topic Authority, and Prioritization for Serious SEO Teams",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": true,
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/",
-   "current": "INK Review 2026: AI Writing & SEO Content Optimization, Re-Evaluated",
    "title": null,
    "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
    "ymyl_or_product": true,

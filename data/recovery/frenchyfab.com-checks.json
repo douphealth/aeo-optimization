@@ -1,25 +1,25 @@
 {
  "https://frenchyfab.com/french-bulldog-behavior-issues-guide/": {
-  "day": "2026-12-13",
-  "operation_id": "2fc6adbf642230da0f8ca44e3a24ef8e",
+  "day": "2026-12-20",
+  "operation_id": "73663e6f18aa33ca877d3b8d97b260d7",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://frenchyfab.com/french-bulldog-care-guide/": {
-  "day": "2026-12-13",
-  "operation_id": "3f8507526496ddbfc5041f0320125402",
+  "day": "2026-12-20",
+  "operation_id": "f8603889ec16617d367b557f3194deb8",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://frenchyfab.com/frenchie-homemade-dog-food-recipes/": {
   "day": "2026-12-14",

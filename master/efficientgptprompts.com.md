@@ -1,14 +1,14 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-20 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 462 articles
+- AEO page score: 87/100 over 462 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 471 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
+- Open actions: 12
 - Google index: 141/490 sitemap URLs indexed (29%) · 147 crawled-not-indexed · 58 discovered · 15 unknown (inspected 2026-12-14)
 - Search Console 2026-11-14..2026-12-11: 12 clicks · 2235 impressions · position 28.3 · 1 findings (period-over-period (api))
 - 90-day plan: +2396 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -19,10 +19,9 @@ _Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 323 | Stop bulk date changes: 433 of 446 posts (97%) on efficientgptprompts.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 24 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 324 | put the URLs back in the sitemap on 19 page(s), e.g. https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts | crawler monitor | owner | open | 2026-12-12 |  |
+| 324 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://efficientgptprompts.com/a-glimpse-into-the-future-futur | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 35 new/updated page(s), e.g. /the-secret-society-conspiracy/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 234 | shorten the meta description on 1 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ | publish-to-index | watch | open | 2026-12-04 |  |
 | 52 | shorten the title on 15 new/updated page(s), e.g. /lgbtq-love-stories-diversity-and-acceptance/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 228 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 229 | set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | open | 2026-12-03 |  |
@@ -36,6 +35,7 @@ _Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change 
 | 130 | Consolidate "prompt score" onto /; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
 | 332 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
+| 234 | shorten the meta description on 1 new/updated page(s), e.g. /ancient-magic-and-forgotten-spells/ | publish-to-index | watch | done | 2026-12-04 | 2026-12-19 |
 | 280 | add a relevant affiliate recommendation, display ads or an email opt-in on /horror-writing-prompts-for-teens/ | monetization | owner | done | 2026-12-07 | 2026-12-14 |
 | 56 | set name on homepage schema to "EfficientGPTPrompts" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |
 | 57 | set publisher on homepage schema to "Organization "EfficientGPTPrompts" (decide which entity publishes the site)" | entity audit | owner | done | 2026-11-28 | 2026-12-10 |

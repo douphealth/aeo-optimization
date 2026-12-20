@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "picked": [],
  "skipped": [
   {
@@ -8,9 +8,9 @@
   }
  ],
  "owner": [],
- "candidates": 2,
+ "candidates": 3,
  "claims_remembered": 1,
- "ymyl_pages": 0,
+ "ymyl_pages": 1,
  "counts": {
   "tier_a_claims_remembered": 1
  },
@@ -20,6 +20,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.8
+  "seconds": 1.0
  }
 }

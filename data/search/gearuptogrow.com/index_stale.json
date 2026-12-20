@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "urls": {
   "gearuptogrow.com/health/brain-foods": {
    "url": "https://gearuptogrow.com/health/brain-foods/",
@@ -140,6 +140,11 @@
    "url": "https://gearuptogrow.com/productivity/virtual-body-doubling-adhd/",
    "left": "2026-12-09",
    "stale_since": "2026-12-09"
+  },
+  "gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent": {
+   "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
+   "left": "2026-12-20",
+   "stale_since": ""
   }
  }
 }

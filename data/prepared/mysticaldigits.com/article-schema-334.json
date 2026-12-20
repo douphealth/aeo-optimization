@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 334,
  "patches": [
   {
@@ -55,6 +55,42 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-19"
+  },
+  {
+   "url": "https://mysticaldigits.com/ai-assisted-content-policy/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://mysticaldigits.com/ai-assisted-content-policy/#article",
+    "mainEntityOfPage": "https://mysticaldigits.com/ai-assisted-content-policy/",
+    "headline": "AI-Assisted Content Policy",
+    "publisher": {
+     "@id": "https://mysticaldigits.com/#organization"
+    },
+    "datePublished": "2026-04-20",
+    "dateModified": "2026-04-27",
+    "image": "https://mysticaldigits.com/wp-content/uploads/2026/04/Mystical-Digits-Home-Page.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://mysticaldigits.com/about-alexios-papaioannou/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://mysticaldigits.com/about-alexios-papaioannou/#article",
+    "mainEntityOfPage": "https://mysticaldigits.com/about-alexios-papaioannou/",
+    "headline": "About Alexios Papaioannou",
+    "publisher": {
+     "@id": "https://mysticaldigits.com/#organization"
+    },
+    "datePublished": "2026-04-15",
+    "dateModified": "2026-12-18",
+    "image": "https://mysticaldigits.com/wp-content/uploads/2026/04/Mystical-Digits-Home-Page.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-20"
   }
  ]
 }

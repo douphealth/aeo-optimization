@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-20",
  "row": 149,
  "proposals": [
-  {
-   "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
-   "current": "Foods French Bulldogs Cannot Eat: Toxic Foods, Risky Treats, and What to Do",
-   "title": "Foods French Bulldogs Cannot Eat",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
-    "decision": "set",
-    "note": "{\"title\": \"Foods French Bulldogs Cannot Eat\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/what-can-french-bulldogs-not-eat/ \"title=Foods French Bulldogs Cannot Eat\"",
-   "checked": "2026-12-18"
-  },
   {
    "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
    "current": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",

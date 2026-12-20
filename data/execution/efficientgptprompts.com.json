@@ -43,15 +43,15 @@
  },
  "51": {
   "handler": "prepare.og_image",
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "status": "done",
-  "summary": "og:image proposed for 51 of 52 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 34 of 35 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
   "closed": false,
-  "covered": 52,
-  "of": 52,
-  "prepared_items": 51,
-  "batch_seconds": 25.664834,
+  "covered": 35,
+  "of": 35,
+  "prepared_items": 34,
+  "batch_seconds": 0.001075,
   "batch_rows": 1
  },
  "229": {
@@ -82,10 +82,12 @@
  },
  "324": {
   "handler": "research.sitemap_drops",
-  "day": "2026-12-12",
+  "day": "2026-12-20",
   "status": "done",
-  "summary": "2 URL(s) out of the sitemap, 2 fetched this run; causes: 1 unpublished in WordPress (trash); 1 redirects. Most demand: /ai-revenue-operator-pack (Google 0 clicks/67 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d)); /product/ai-revenue-operator-pack-product (Google 0 clicks/31 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d))",
+  "summary": "21 URL(s) out of the sitemap, 19 fetched this run, 2 answered by a look of the last 28 days; causes: 19 unpublished in WordPress (draft); 1 unpublished in WordPress (trash); 1 redirects. Most demand: /lost-in-nature-wilderness-prompts (Google 4 clicks/328 impr. (16 mo), Bing 6 clicks, GA4 0 sessions (90 d)); /journey-through-time-prompts (Google 0 clicks/0 impr. (16 mo), Bing 2 clicks, GA4 1 sessions (90 d)); /at-the-crossroads-of-time-time-travel-prompts (Google 0 clicks/189 impr. (16 mo), Bing 0 clicks, GA4 0 sessions (90 d))",
   "prepared": "data/research/efficientgptprompts.com/sitemap-drops.json",
-  "closed": false
+  "closed": false,
+  "batch_seconds": 20.52212,
+  "batch_rows": 1
  }
 }

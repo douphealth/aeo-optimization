@@ -1,25 +1,25 @@
 {
  "https://efficientgptprompts.com/current-events-journaling-prompts/": {
-  "day": "2026-12-13",
-  "operation_id": "5c4c80bbf89fdd1e3bcc779b85824c09",
+  "day": "2026-12-20",
+  "operation_id": "3ba821baf8d014b1f6652dd7e5af93a3",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://efficientgptprompts.com/survival-scenario-challenges/": {
-  "day": "2026-12-13",
-  "operation_id": "5cd22aded6ce5b907adb25a987a67264",
+  "day": "2026-12-20",
+  "operation_id": "290abb8af09dfee8a2b429f3d83b6bd3",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/": {
   "day": "2026-12-14",

@@ -1,3 +1,5 @@
+- 2026-12-20 · 0 regressions · 1 fixes
+  - FIX https://gearuptogrow.com/privacy-policy/ · GPTBot · noindex removed
 - 2026-12-19 · 1 regressions · 1 fixes
   - REGRESSION https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent ·  · dropped from the sitemap
   - FIX https://gearuptogrow.com/privacy-policy/ · Googlebot · noindex removed

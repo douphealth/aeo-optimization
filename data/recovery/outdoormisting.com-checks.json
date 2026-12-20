@@ -1,6 +1,6 @@
 {
  "https://www.outdoormisting.com/types-outdoor-cooling-solutions/": {
-  "day": "2026-12-13",
+  "day": "2026-12-20",
   "operation_id": "8151362d5e15c96ed22a7b84388a369d",
   "owner": null,
   "before": 200,
@@ -8,18 +8,18 @@
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions": {
-  "day": "2026-12-13",
+  "day": "2026-12-20",
   "operation_id": "8583702bdf0d4a527dda755ea4a80fa9",
   "owner": null,
-  "before": null,
+  "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-20"
+  "next": "2026-12-27"
  },
  "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/": {
   "day": "2026-12-14",

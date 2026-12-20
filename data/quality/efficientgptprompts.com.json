@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-06",
-    "modified": 11,
-    "share": 0.025,
-    "engine": 0
-   },
    {
     "date": "2026-12-07",
     "modified": 10,
@@ -84,7 +78,7 @@
    "engine": 0,
    "posts": 446,
    "visible": 433,
-   "clicks_28d": 6,
+   "clicks_28d": 7,
    "urls": [
     "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
     "https://efficientgptprompts.com/utopian-worlds-and-ideal-societies/",
@@ -154,7 +148,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "year": 2026,
   "audited": 471,
   "wordpress_day": "2026-12-16",

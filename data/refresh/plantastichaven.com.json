@@ -749,7 +749,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "ok": true,
     "against": "public rendered page",
     "applied": 1,
@@ -802,7 +802,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "ok": false,
     "against": "public rendered page",
     "error": "images would be lost: https://www.youtube-nocookie.com/embed/KpwI760DvLo?autoplay=1&rel=0, https://www.youtube-nocookie.com/embed/8OlyiyOzCm8?autoplay=1&rel=0"

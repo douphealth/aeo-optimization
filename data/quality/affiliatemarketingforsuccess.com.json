@@ -1,5 +1,5 @@
 {
- "day": "2026-12-19",
+ "day": "2026-12-20",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -79,6 +79,12 @@
     "modified": 4,
     "share": 0.053,
     "engine": 0
+   },
+   {
+    "date": "2026-12-19",
+    "modified": 1,
+    "share": 0.013,
+    "engine": 0
    }
   ],
   "max_share": 0.158,
@@ -127,7 +133,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-19",
+  "day": "2026-12-20",
   "year": 2026,
   "audited": 92,
   "wordpress_day": "2026-12-16",
@@ -1313,28 +1319,6 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
-    "title": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
     "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
     "title": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
     "source": "audit+wordpress",
@@ -1371,28 +1355,6 @@
       "where": "h1",
       "year": 2025,
       "text": "MarketMuse Review (2025): Worth the SEO Investment?",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
-    "title": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
       "source": "audit"
      }
     ],
@@ -1689,6 +1651,22 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
+    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+    "title": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
     "url": "https://affiliatemarketingforsuccess.com/blogging/lead-nurturing/",
     "title": "Lead Nurturing Guide 2025: Convert Prospects Faster",
     "source": "wordpress",
@@ -1825,6 +1803,22 @@
       "where": "title",
       "year": 2025,
       "text": "NameHero Hosting Review 2025: Fast, Affordable WP Hosting",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
+    "title": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
       "source": "wordpress"
      }
     ],

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 357,
  "proposals": [
   {
@@ -38,21 +38,6 @@
     "note": "{\"title\": \"Why Your Monstera Is Not Splitting\"}"
    },
    "command": "python -m aeo decide seo_meta https://plantastichaven.com/monstera-not-splitting/ \"title=Why Your Monstera Is Not Splitting\"",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/white-princess-philodendron-care/",
-   "current": "White Princess Philodendron Care Guide (2026): Light, Water, Growth",
-   "title": "White Princess Philodendron Care Guide (2026)",
-   "how": "the current title's leading part",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://plantastichaven.com/white-princess-philodendron-care/",
-    "decision": "set",
-    "note": "{\"title\": \"White Princess Philodendron Care Guide (2026)\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://plantastichaven.com/white-princess-philodendron-care/ \"title=White Princess Philodendron Care Guide (2026)\"",
    "checked": "2026-12-17"
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 27,
  "proposals": [
   {
@@ -880,6 +880,299 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-instinct-3-vs-fenix-8/ \"title=Garmin Instinct 3 vs Fenix 8\"",
    "checked": "2026-12-19"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-mental-training/",
+   "current": "Mental Training Secrets for Runners to Boost Performance | GearUpToFit",
+   "title": "Mental Training Secrets for Runners to Boost Performance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-mental-training/",
+    "decision": "set",
+    "note": "{\"title\": \"Mental Training Secrets for Runners to Boost Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-mental-training/ \"title=Mental Training Secrets for Runners to Boost Performance\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-gut-health/",
+   "current": "Running and Gut Health: 7 Steps to Prevent GI Distress | GearUpToFit",
+   "title": "Running and Gut Health: 7 Steps to Prevent GI Distress",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-gut-health/",
+    "decision": "set",
+    "note": "{\"title\": \"Running and Gut Health: 7 Steps to Prevent GI Distress\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-gut-health/ \"title=Running and Gut Health: 7 Steps to Prevent GI Distress\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-economy/",
+   "current": "Proper Running Form Tips to Boost Running Economy Fast in 2025 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+   "current": "2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain | GearUpToFit",
+   "title": "2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/ \"title=2025 Hybrid Workout Plan for Rapid Fat Loss & Muscle Gain\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "current": "2025 Half Marathon Training Hacks: Proven Tips to Improve Your Race | GearUpToFit",
+   "title": "2025 Half Marathon Training Hacks",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/half-marathon-training-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"2025 Half Marathon Training Hacks\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/half-marathon-training-guide/ \"title=2025 Half Marathon Training Hacks\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "current": "The Ultimate Fueling Guide for Runners: How to Fuel Your Body | GearUpToFit",
+   "title": "The Ultimate Fueling Guide for Runners",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+    "decision": "set",
+    "note": "{\"title\": \"The Ultimate Fueling Guide for Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/fueling-tips-for-every-runner/ \"title=The Ultimate Fueling Guide for Runners\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/core-exercises-for-runners/",
+   "current": "7 Core Power Secrets to Boost Running Speed Effectively | GearUpToFit",
+   "title": "7 Core Power Secrets to Boost Running Speed Effectively",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/core-exercises-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Core Power Secrets to Boost Running Speed Effectively\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/core-exercises-for-runners/ \"title=7 Core Power Secrets to Boost Running Speed Effectively\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/best-running-sunglasses/",
+   "current": "Best Running Sunglasses in 2026: For Road, Trail & Budget | GearUpToFit",
+   "title": "Best Running Sunglasses in 2026: For Road, Trail & Budget",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/best-running-sunglasses/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Sunglasses in 2026: For Road, Trail & Budget\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/best-running-sunglasses/ \"title=Best Running Sunglasses in 2026: For Road, Trail & Budget\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/barefoot-running/",
+   "current": "Barefoot Running: Science, Risks and Safe Transition | GearUpToFit",
+   "title": "Barefoot Running: Science, Risks and Safe Transition",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/barefoot-running/",
+    "decision": "set",
+    "note": "{\"title\": \"Barefoot Running: Science, Risks and Safe Transition\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/barefoot-running/ \"title=Barefoot Running: Science, Risks and Safe Transition\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
+   "current": "Adidas UltraBoost 2020 Review: Benefits for Runners in 2023 | GearUpToFit",
+   "title": "Adidas UltraBoost 2020 Review: Benefits for Runners in 2023",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas UltraBoost 2020 Review: Benefits for Runners in 2023\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/adidas-ultraboost-2020-review/ \"title=Adidas UltraBoost 2020 Review: Benefits for Runners in 2023\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-vertical-titanium/",
+   "current": "Discover 7 Must-Know Suunto Vertical Watch Features Today | GearUpToFit",
+   "title": "Discover 7 Must-Know Suunto Vertical Watch Features Today",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-vertical-titanium/",
+    "decision": "set",
+    "note": "{\"title\": \"Discover 7 Must-Know Suunto Vertical Watch Features Today\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-vertical-titanium/ \"title=Discover 7 Must-Know Suunto Vertical Watch Features Today\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-run/",
+   "current": "Suunto Run Review 2025: The Best Budget GPS Running Watch | GearUpToFit",
+   "title": "Suunto Run Review 2025: The Best Budget GPS Running Watch",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-run/",
+    "decision": "set",
+    "note": "{\"title\": \"Suunto Run Review 2025: The Best Budget GPS Running Watch\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-run/ \"title=Suunto Run Review 2025: The Best Budget GPS Running Watch\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-race-titanium/",
+   "current": "Suunto Race Titanium Review: AMOLED Display, GPS and Battery | GearUpToFit",
+   "title": "Suunto Race Titanium Review: AMOLED Display, GPS and Battery",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-race-titanium/",
+    "decision": "set",
+    "note": "{\"title\": \"Suunto Race Titanium Review: AMOLED Display, GPS and Battery\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-race-titanium/ \"title=Suunto Race Titanium Review: AMOLED Display, GPS and Battery\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-race-2/",
+   "current": "Suunto Race 2 Review: Garmin Forerunner 970 Alternative? | GearUpToFit",
+   "title": "Suunto Race 2 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-race-2/",
+    "decision": "set",
+    "note": "{\"title\": \"Suunto Race 2 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-race-2/ \"title=Suunto Race 2 Review\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/suunto-9-peak-pro/",
+   "current": "Top 2024 Sports Watch Review: Discover the Suunto 9 Peak Features | GearUpToFit",
+   "title": "Top 2024 Sports Watch Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/suunto-9-peak-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"Top 2024 Sports Watch Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/suunto-9-peak-pro/ \"title=Top 2024 Sports Watch Review\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+   "current": "Saucony Endorphin Speed 5 Review: Speed Trainer for Workouts | GearUpToFit",
+   "title": "Saucony Endorphin Speed 5 Review: Speed Trainer for Workouts",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+    "decision": "set",
+    "note": "{\"title\": \"Saucony Endorphin Speed 5 Review: Speed Trainer for Workouts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/saucony-endorphin-speed-5/ \"title=Saucony Endorphin Speed 5 Review: Speed Trainer for Workouts\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
+   "current": "Saucony Endorphin Elite 3 Review 2026: Softer, Bouncier Carbon Marathon Racer | GearUpToFit",
+   "title": "Saucony Endorphin Elite 3 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Saucony Endorphin Elite 3 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/saucony-endorphin-elite-3/ \"title=Saucony Endorphin Elite 3 Review 2026\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+   "current": "Samsung Galaxy Watch 8 Classic Review 2026: For Android Runners | GearUpToFit",
+   "title": "Samsung Galaxy Watch 8 Classic Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+    "decision": "set",
+    "note": "{\"title\": \"Samsung Galaxy Watch 8 Classic Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/ \"title=Samsung Galaxy Watch 8 Classic Review 2026\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/",
+   "current": "Top 5 Lightest New Balance Trail Shoes for 2025 | Outdoor Running Gear | GearUpToFit",
+   "title": "Top 5 Lightest New Balance Trail Shoes for 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"Top 5 Lightest New Balance Trail Shoes for 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/running-shoes/new-balance-trail-running-shoes/ \"title=Top 5 Lightest New Balance Trail Shoes for 2025\"",
+   "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/review/resistance-bands-vs-free-weights/",
+   "current": "Resistance Bands vs. Free Weights: Which Builds More Muscle? | GearUpToFit",
+   "title": "Resistance Bands vs. Free Weights",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/resistance-bands-vs-free-weights/",
+    "decision": "set",
+    "note": "{\"title\": \"Resistance Bands vs. Free Weights\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/resistance-bands-vs-free-weights/ \"title=Resistance Bands vs. Free Weights\"",
+   "checked": "2026-12-20"
   }
  ]
 }

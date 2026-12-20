@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-20",
  "row": 37,
  "proposals": [
   {
@@ -24,6 +24,21 @@
    },
    "command": "python -m aeo decide seo_meta https://micegoneguide.com/how-to-remove-mice-droppings-safely/ \"title=How to Clean Up Mouse Droppings Safely: Do Not Vacuum First\"",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://micegoneguide.com/about-us/",
+   "current": "About Mice Gone Guide: Editorial Standards, Safety Protocol & Founder",
+   "title": "About Mice Gone Guide",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://micegoneguide.com/about-us/",
+    "decision": "set",
+    "note": "{\"title\": \"About Mice Gone Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://micegoneguide.com/about-us/ \"title=About Mice Gone Guide\"",
+   "checked": "2026-12-20"
   }
  ]
 }

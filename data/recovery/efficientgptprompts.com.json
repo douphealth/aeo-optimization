@@ -11158,7 +11158,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts": {
    "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
@@ -12809,8 +12809,8 @@
      "verification_source": "live_fix_record",
      "cause": "noindex",
      "baseline": {
-      "state": "Excluded by ‘noindex’ tag",
-      "inspected": "2026-12-12"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -12830,8 +12830,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "Excluded by ‘noindex’ tag",
-    "inspected": "2026-12-12"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -12847,7 +12847,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings": {
    "url": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
@@ -13000,8 +13000,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-12"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -13021,8 +13021,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "Discovered - currently not indexed",
-    "inspected": "2026-12-12"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -13038,7 +13038,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/pirate-adventure-writing-prompts": {
    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",

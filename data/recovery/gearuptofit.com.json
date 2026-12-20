@@ -16094,8 +16094,8 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -16132,7 +16132,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/treadmill-weight-loss-workout": {
    "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
@@ -16189,7 +16189,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners": {
    "url": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
@@ -16323,8 +16323,8 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -16361,7 +16361,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism": {
    "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
@@ -17407,67 +17407,8 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
-       "changed": null,
-       "direction": "unknown"
-      },
-      "14": {
-       "due": "2026-12-26",
-       "state": null
-      },
-      "28": {
-       "due": "2027-01-09",
-       "state": null
-      }
-     }
-    }
-   ],
-   "first_live": "2026-12-12",
-   "baseline": {
-    "state": null,
-    "inspected": null
-   },
-   "checks": {
-    "7": {
-     "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
-     "changed": null,
-     "direction": "unknown"
-    },
-    "14": {
-     "due": "2026-12-26",
-     "state": null
-    },
-    "28": {
-     "due": "2027-01-09",
-     "state": null
-    }
-   },
-   "inspect_queued": true
-  },
-  "gearuptofit.com/nutrition/trail-running-nutrition-guide": {
-   "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "repairs": [
-    {
-     "kind": "internal_redirect",
-     "from": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-     "live_at": "2026-12-12T03:45:39Z",
-     "op_id": "fix:internal_redirect:gearuptofit.com/nutrition/trail-running-nutrition-guide>gearuptofit.com/nutrition/trail-running-nutrition-guide@2026-12-12T03:45:39Z",
-     "attribution": "legacy_fix_record",
-     "verified_at": "2026-12-12T03:45:39Z",
-     "verification_source": "live_fix_record",
-     "cause": "not_discovered",
-     "baseline": {
-      "state": null,
-      "inspected": null
-     },
-     "checks": {
-      "7": {
-       "due": "2026-12-19",
        "state": "URL is unknown to Google",
-       "inspected": "2026-12-19",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -17491,7 +17432,66 @@
     "7": {
      "due": "2026-12-19",
      "state": "URL is unknown to Google",
-     "inspected": "2026-12-19",
+     "inspected": "2026-12-20",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-26",
+     "state": null
+    },
+    "28": {
+     "due": "2027-01-09",
+     "state": null
+    }
+   },
+   "inspect_queued": false
+  },
+  "gearuptofit.com/nutrition/trail-running-nutrition-guide": {
+   "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "repairs": [
+    {
+     "kind": "internal_redirect",
+     "from": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+     "live_at": "2026-12-12T03:45:39Z",
+     "op_id": "fix:internal_redirect:gearuptofit.com/nutrition/trail-running-nutrition-guide>gearuptofit.com/nutrition/trail-running-nutrition-guide@2026-12-12T03:45:39Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-12T03:45:39Z",
+     "verification_source": "live_fix_record",
+     "cause": "not_discovered",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-19",
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-26",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-09",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-12",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-19",
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
      "changed": null,
      "direction": "unknown"
     },
@@ -17525,8 +17525,8 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -17549,8 +17549,8 @@
    "checks": {
     "7": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
      "changed": null,
      "direction": "unknown"
     },
@@ -17563,7 +17563,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type": {
    "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
@@ -17820,8 +17820,8 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
        "changed": null,
        "direction": "unknown"
       },
@@ -17844,8 +17844,8 @@
    "checks": {
     "7": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
      "changed": null,
      "direction": "unknown"
     },
@@ -17858,7 +17858,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/best-electrolyte-powders-for-runners": {
    "url": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
@@ -18056,7 +18056,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -18077,7 +18080,10 @@
    "checks": {
     "7": {
      "due": "2026-12-20",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-27",
@@ -18088,7 +18094,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/new-balance-fresh-foam-x-more-v6": {
    "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
@@ -18109,7 +18115,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-20",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -18130,7 +18139,10 @@
    "checks": {
     "7": {
      "due": "2026-12-20",
-     "state": null
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-20",
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-27",
@@ -18162,7 +18174,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -18183,7 +18198,10 @@
    "checks": {
     "7": {
      "due": "2026-12-20",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-27",
@@ -18215,7 +18233,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -18236,7 +18257,10 @@
    "checks": {
     "7": {
      "due": "2026-12-20",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-27",
@@ -18268,7 +18292,10 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-27",
@@ -18289,7 +18316,10 @@
    "checks": {
     "7": {
      "due": "2026-12-20",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-27",
@@ -18316,8 +18346,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-12"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18337,8 +18367,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-12"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18354,7 +18384,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/zone-2-running-calculator": {
    "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
@@ -18694,8 +18724,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-12"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -18715,8 +18745,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-12"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -18732,7 +18762,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/how-to-set-fitness-goals": {
    "url": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",

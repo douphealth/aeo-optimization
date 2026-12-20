@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-19 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-20 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -96,6 +96,8 @@ Non-overlapping estimate: **+1198 organic clicks a month** across 14 pages after
 
 ## Crawler change history
 
+- 2026-12-20 · 0 regressions · 1 fixes
+  - FIX https://gearuptogrow.com/privacy-policy/ · GPTBot · noindex removed
 - 2026-12-19 · 1 regressions · 1 fixes
   - REGRESSION https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent ·  · dropped from the sitemap
   - FIX https://gearuptogrow.com/privacy-policy/ · Googlebot · noindex removed

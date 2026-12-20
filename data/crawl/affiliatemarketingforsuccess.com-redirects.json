@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
@@ -20,15 +20,6 @@
    "checked": "2026-12-19"
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/success-blueprint/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-16"
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-increase-your-affiliate-marketing-conversion-rate/",
    "status": 301,
@@ -38,21 +29,12 @@
    "checked": "2026-12-19"
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing",
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
    "final_status": 200,
    "final_canonical_self": null,
-   "checked": "2026-12-15"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
-   "href": "https://affiliatemarketingforsuccess.com/category/about-us/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
    "checked": "2026-12-18"
   },
   {
@@ -74,22 +56,13 @@
    "checked": "2026-12-17"
   },
   {
-   "source": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-   "href": "/how-to-quickly-generate-leads/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/blogging/how-to-quickly-generate-leads/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-18"
-  },
-  {
    "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
    "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/repurpose-long-form-content-into-short-form-videos/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-16"
+   "checked": "2026-12-20"
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",

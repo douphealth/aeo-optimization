@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "row": 51,
  "patches": [
   {
@@ -17,30 +17,9 @@
    "checked": "2026-12-18"
   },
   {
-   "url": "https://efficientgptprompts.com/the-psychology-behind-consumer-behavior/",
-   "current_og_image": "https://live.staticflickr.com/2400/4507954714_0e51720a8f_b.jpg",
-   "proposed_og_image": "https://live.staticflickr.com/2400/4507954714_0e51720a8f_b.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-future-of-work-in-the-digital-age/",
    "current_og_image": "https://c0.wallpaperflare.com/preview/697/898/445/cloud-computing-illustration-technology-thumbnail.jpg",
    "proposed_og_image": "https://c0.wallpaperflare.com/preview/697/898/445/cloud-computing-illustration-technology-thumbnail.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-   "current_og_image": "https://c4.wallpaperflare.com/wallpaper/357/305/227/murder-on-the-orient-express-4k-high-quality-images-wallpaper-thumb.jpg",
-   "proposed_og_image": "https://c4.wallpaperflare.com/wallpaper/357/305/227/murder-on-the-orient-express-4k-high-quality-images-wallpaper-thumb.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-cryptic-code-in-the-painting/",
-   "current_og_image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/816214/1964634/main-image",
-   "proposed_og_image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/816214/1964634/main-image",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-18"
   },
@@ -62,27 +41,6 @@
    "url": "https://efficientgptprompts.com/supernatural-ya-story-ideas/",
    "current_og_image": "https://c4.wallpaperflare.com/wallpaper/205/437/320/tv-show-supernatural-wallpaper-preview.jpg",
    "proposed_og_image": "https://c4.wallpaperflare.com/wallpaper/205/437/320/tv-show-supernatural-wallpaper-preview.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/isolation-themed-horror-writing-ideas/",
-   "current_og_image": "https://c4.wallpaperflare.com/wallpaper/460/833/95/graveyard-gothic-fantasy-world-painting-wallpaper-thumb.jpg",
-   "proposed_og_image": "https://c4.wallpaperflare.com/wallpaper/460/833/95/graveyard-gothic-fantasy-world-painting-wallpaper-thumb.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
-   "current_og_image": "https://lh4.googleusercontent.com/proxy/PMhQV8LQQJJmZdWGEXWYJHoORqPdRsxhUxme-ppR3owUoCY42DUWJrlbHV72ILX0IbFLqhB3eUrMGoq-FAU5MreEfIrQY_abzqMoVLcTFlM1F6I1B-oPoYHeqpU4FzbGHjiZcg=s0-d",
-   "proposed_og_image": "https://lh4.googleusercontent.com/proxy/PMhQV8LQQJJmZdWGEXWYJHoORqPdRsxhUxme-ppR3owUoCY42DUWJrlbHV72ILX0IbFLqhB3eUrMGoq-FAU5MreEfIrQY_abzqMoVLcTFlM1F6I1B-oPoYHeqpU4FzbGHjiZcg=s0-d",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/environmental-ya-story-themes/",
-   "current_og_image": "https://p0.pikist.com/photos/311/99/nature-earth-sustainability-leaf-caution-cycle-green-ecology-globe.jpg",
-   "proposed_og_image": "https://p0.pikist.com/photos/311/99/nature-earth-sustainability-leaf-caution-cycle-green-ecology-globe.jpg",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-18"
   },
@@ -283,86 +241,9 @@
    "checked": "2026-12-19"
   },
   {
-   "url": "https://efficientgptprompts.com/a-different-lens-diverse-perspectives-prompts/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-creative-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-creative-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/whispers-of-the-past/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-poetry-and-lyric-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-poetry-and-lyric-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
    "current_og_image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/311167/665989/main-image",
    "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-final-frontier-space-exploration-prompts/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-creative-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-creative-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-corporate-espionage-game/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-art-of-letting-go/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-poetry-and-lyric-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-poetry-and-lyric-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/supernatural-abilities-and-powers/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-fantasy-and-science-fiction-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-fantasy-and-science-fiction-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/love-beyond-time-time-travel-romance/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-romance-and-relationship-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-romance-and-relationship-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/legacy-and-life-impact-journal-prompts/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-journaling-and-personal-reflection-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-journaling-and-personal-reflection-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/gothic-horror-inspiration/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-horror-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-horror-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/exploring-the-human-brain-and-its-mysteries/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-non-fiction-and-essay-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-non-fiction-and-essay-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/cultural-and-folk-tales-for-children/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-childrens-story-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-childrens-story-writing-prompts.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-19"
   }
