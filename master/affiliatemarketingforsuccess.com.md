@@ -19,7 +19,7 @@ _Generated 2026-12-20 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 9 of 76 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
 | 285 | put the URLs back in the sitemap on 1 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners | crawler monitor | owner | open | 2026-12-08 |  |
-| 59 | shorten the title on 13 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
+| 59 | shorten the title on 13 new/updated page(s), e.g. /review/blogify-ai-review/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 72 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 93 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
@@ -149,6 +149,12 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 
 ## Changelog
 
+- 2026-12-20 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/: Crawled - currently not indexed
+- 2026-12-20 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-20 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-21
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/; indexing: GSC inspection queued for 2026-12-20
@@ -223,13 +229,7 @@ Non-overlapping estimate: **+4093 organic clicks a month** across 37 pages after
 - 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
 - 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-tools/; re-check of an open row; fixes: add a meta description; fix 1 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/about/
 - 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/ai/agility-writer-review/; re-check of an open row; fixes: fix 2 broken internal link(s), e.g. https://affiliatemarketingforsuccess.com/advanced-seo-strategies/
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/bramework-review/; re-check of an open row; fixes: shorten the title (73 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/inkforall-review-2024/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (68 chars); serve GPTBot the full page (15781 chars); add to the sitemap
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; re-check of an open row; fixes: shorten the title (69 chars)
-_… 178 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 184 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

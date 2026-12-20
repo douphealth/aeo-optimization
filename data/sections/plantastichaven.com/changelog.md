@@ -1,3 +1,74 @@
+- 2026-12-20 published https://plantastichaven.com/house-plants-in-fish-tank/; indexing: GSC indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/house-plants-with-white-flowers/; indexing: GSC indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/philodendron-birkin/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/what-does-philodendron-look-like/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/how-to-repot-a-philodendron/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/where-to-buy-a-philodendron/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/how-to-propagate-philodendron-selloum/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/purple-spider-plant/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/spider-plant-leaves-bending/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/philodendron-squamiferum/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/prince-of-orange-philodendron/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/philodendron-melanochrysum/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/plants-that-look-like-spider-plants/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/silver-sword-philodendron/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/humidity-and-spider-plants/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/pink-spider-plant/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/how-to-make-spider-plant-bushier/; indexing: GSC Crawled - currently not indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/overwatered-spider-plant/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/brick-planter-in-front-of-house/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/philodendron-billietiae-care/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/painted-lady-philodendron-care/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/philodendron-leaves-curling-and-yellow/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/lemon-lime-philodendron-care/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/split-leaf-philodendron-care/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/fuzzy-petiole-philodendron-care/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/plant-house-nursery/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/california-house-plants/; indexing: GSC indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/plant-room-in-house/; indexing: GSC inspection queued for 2026-12-20
+- 2026-12-20 published https://plantastichaven.com/japanese-house-plants/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/hydrangeas-where-to-plant-them/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/heart-shaped-leaves/; indexing: GSC Crawled - currently not indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/cane-house-plants/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/house-plant-appreciation-day/; indexing: GSC Crawled - currently not indexed; fixes: fix og:image (404)
+- 2026-12-20 published https://plantastichaven.com/house-plants-with-variegated-leaves/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/philodendron-cordatum-care/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/houseplants-for-bathrooms/; indexing: GSC indexed
+- 2026-12-20 published https://plantastichaven.com/monstera-not-splitting/; indexing: GSC indexed; fixes: shorten the title (72 chars)
+- 2026-12-20 published https://plantastichaven.com/philodendron-shangri-la/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 published https://plantastichaven.com/best-environment-for-philodendron-care/; indexing: GSC indexed; fixes: fix og:image (404)
+- 2026-12-20 GSC inspection of https://plantastichaven.com/airplane-plant-vs-spider-plant/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/can-spider-plants-live-outside/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplants-with-colorful-foliage/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/how-cold-can-philodendron-tolerate/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/how-to-start-a-philodendron/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-propagation-methods-guide/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/air-purifying-houseplants/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/blue-house-plants/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/bonnie-spider-plant/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/brown-spots-on-houseplant-leaves/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/crochet-house-plants-patterns/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/diy-macrame-plant-hangers/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/dripping-water-in-philodendron-plants/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplant-pest-control/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplant-styling-tips/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplants-for-air-conditioning/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplants-for-low-light/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/houseplants-for-office-spaces/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/indoor-plant-care/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/kitchen-houseplants/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/maranta-vs-calathea/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/mold-on-houseplant-soil/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-burle-marx/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-care/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-gloriosum/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-mayoi/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-pink-princess-care/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-red-emerald-care/: indexed
+- 2026-12-20 GSC inspection of https://plantastichaven.com/philodendron-soil-mix/: indexed
 - 2026-12-19 published https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; indexing: GSC inspection queued for 2026-12-20; fixes: shorten the title (66 chars); fix og:image (404)
 - 2026-12-19 published https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (404)
 - 2026-12-19 published https://plantastichaven.com/transplanting-spider-plants/; indexing: GSC inspection queued for 2026-12-20; fixes: fix og:image (404)

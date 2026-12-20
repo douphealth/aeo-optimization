@@ -1,3 +1,28 @@
+- 2026-12-20 GSC inspection of https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/: Excluded by ‘noindex’ tag
+- 2026-12-20 GSC inspection of https://micegoneguide.com/mice-allergy-risks/: URL is unknown to Google
+- 2026-12-20 GSC inspection of https://micegoneguide.com/rats-vs-mice-whats-the-difference/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/safely-remove-mice/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/signs-of-mice-infestation/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/best-bait-for-mouse-traps/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/can-mice-climb-walls/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/diseases-from-mice/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/diy-mouse-traps/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/foods-that-attract-mice/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-car/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/how-to-get-rid-of-mice/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/identifying-mouse-nests-in-your-home/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/mouse-droppings/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/natural-mouse-repellents/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/peppermint-oil-for-mouse-repellent/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/rodent-infestation-cleanup-protocols/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/snap-traps-for-mice/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/: indexed
+- 2026-12-20 GSC inspection of https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/: indexed
 - 2026-12-19 published https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; indexing: GSC not inspected; fixes: add Article/BlogPosting schema; set an og:image
 - 2026-12-19 published https://micegoneguide.com/terms-and-conditions/; indexing: GSC not inspected
 - 2026-12-19 published https://micegoneguide.com/contact-us/; indexing: GSC not inspected; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection

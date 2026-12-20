@@ -1,3 +1,9 @@
+- 2026-12-20 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-22
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/: Crawled - currently not indexed
+- 2026-12-20 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-20 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-21
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/; indexing: GSC inspection queued for 2026-12-20

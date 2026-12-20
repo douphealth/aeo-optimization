@@ -1,3 +1,11 @@
+- 2026-12-20 published https://frenchyfab.com/training-against-french-bulldog-guarding/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
+- 2026-12-20 published https://frenchyfab.com/best-brushes-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
+- 2026-12-20 published https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
+- 2026-12-20 published https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
+- 2026-12-20 GSC inspection of https://frenchyfab.com/fluffy-french-bulldog-guide/: URL is unknown to Google
+- 2026-12-20 GSC inspection of https://frenchyfab.com/french-bulldog-colors-guide/: Discovered - currently not indexed
+- 2026-12-20 GSC inspection of https://frenchyfab.com/french-bulldog-health-problems-guide/: Crawled - currently not indexed
+- 2026-12-20 GSC inspection of https://frenchyfab.com/french-bulldog-mixes-guide/: Crawled - currently not indexed
 - 2026-12-19 published https://frenchyfab.com/french-bulldog-mixes-guide/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://frenchyfab.com/french-bulldog-health-problems-guide/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://frenchyfab.com/fluffy-french-bulldog-guide/; indexing: GSC inspection queued for 2026-12-20
