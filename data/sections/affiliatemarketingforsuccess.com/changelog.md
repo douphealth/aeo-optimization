@@ -1,3 +1,5 @@
+- 2026-12-21 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-23
+- 2026-12-21 rechecked https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; re-check of an open row; fixes: shorten the meta description (356 chars)
 - 2026-12-20 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-22
 - 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
 - 2026-12-20 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/: Crawled - currently not indexed

@@ -20,10 +20,10 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 | 209 | Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 37 | shorten the title on 3 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 212 | set an og:image on 4 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | watch | open | 2026-12-18 |  |
+| 37 | shorten the title on 3 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 212 | set an og:image on 2 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 362 | shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | watch | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
 | 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
@@ -117,6 +117,10 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-21 rechecked https://micegoneguide.com/editorial-policy-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-21 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-21 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-21 rechecked https://micegoneguide.com/safety-disclaimer-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-20 GSC inspection of https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/: Excluded by ‘noindex’ tag
 - 2026-12-20 GSC inspection of https://micegoneguide.com/mice-allergy-risks/: URL is unknown to Google
 - 2026-12-20 GSC inspection of https://micegoneguide.com/rats-vs-mice-whats-the-difference/: Crawled - currently not indexed
@@ -193,11 +197,7 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 - 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-19
 - 2026-12-18 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: GSC Crawled - currently not indexed
 - 2026-12-18 published https://micegoneguide.com/mice-allergy-risks/; indexing: GSC Discovered - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/safely-remove-mice/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/humane-mouse-traps/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: GSC indexed
-_… 199 older lines in data/sections/micegoneguide.com/_
+_… 203 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

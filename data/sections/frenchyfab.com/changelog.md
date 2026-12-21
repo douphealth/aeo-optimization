@@ -1,3 +1,5 @@
+- 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars); set an og:image from the page, not the site logo
+- 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars); set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/training-against-french-bulldog-guarding/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/best-brushes-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo

@@ -21,10 +21,10 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 | 284 | put the URLs back in the sitemap on 14 page(s), e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness | crawler monitor | owner | open | 2026-12-08 |  |
 | 231 | robots.txt on frenchyfab.com opts Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 217 | set an og:image from the page, not the site logo on 7 new/updated page(s), e.g. /training-against-french-bulldog-guarding/ | publish-to-index | owner | open | 2026-12-03 |  |
+| 217 | set an og:image from the page, not the site logo on 9 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 222 | set an og:image on 1 new/updated page(s), e.g. /french-bulldog-product-hub/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 149 | shorten the title on 4 new/updated page(s), e.g. /best-harness-for-french-bulldog-that-pulls/ | publish-to-index | owner | open | 2026-12-01 |  |
-| 290 | shorten the meta description on 3 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/ | publish-to-index | owner | open | 2026-12-09 |  |
+| 149 | shorten the title on 4 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ | publish-to-index | owner | open | 2026-12-01 |  |
+| 290 | shorten the meta description on 3 new/updated page(s), e.g. /french-bulldog-instagram-stars/ | publish-to-index | owner | open | 2026-12-09 |  |
 | 19 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /review-methodology/ | monetization | grouped | open | 2026-11-28 |  |
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | grouped | open | 2026-11-28 |  |
 | 352 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-pet-insurance-for-french-bulldogs/ | monetization | grouped | open | 2026-12-14 |  |
@@ -122,6 +122,8 @@ Non-overlapping estimate: **+3492 organic clicks a month** across 23 pages after
 
 ## Changelog
 
+- 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars); set an og:image from the page, not the site logo
+- 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars); set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/training-against-french-bulldog-guarding/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/best-brushes-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo
@@ -200,9 +202,7 @@ Non-overlapping estimate: **+3492 organic clicks a month** across 23 pages after
 - 2026-12-13 GSC inspection of https://frenchyfab.com/owning-a-french-bulldog-guide/: URL is unknown to Google
 - 2026-12-13 GSC inspection of https://frenchyfab.com/food-aggression-in-french-bulldogs/: Crawled - currently not indexed
 - 2026-12-13 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Crawled - currently not indexed
-- 2026-12-13 GSC inspection of https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/: Discovered - currently not indexed
-- 2026-12-13 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: Discovered - currently not indexed
-_… 228 older lines in data/sections/frenchyfab.com/_
+_… 230 older lines in data/sections/frenchyfab.com/_
 
 ## Entity audit
 
