@@ -1,3 +1,10 @@
+- 2026-12-21 · 6 regressions · 0 fixes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · GPTBot · 47,000 → 11,000 bytes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · OAI-SearchBot · 47,000 → 11,000 bytes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · ClaudeBot · 47,000 → 11,000 bytes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · PerplexityBot · 47,000 → 11,000 bytes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · Googlebot · 47,000 → 11,000 bytes
+  - REGRESSION https://gearuptofit.com/supplement-match/ · Bingbot · 47,000 → 11,000 bytes
 - 2026-12-19 · 44 regressions · 0 fixes
   - REGRESSION https://gearuptofit.com/beginner-running-guide ·  · dropped from the sitemap
   - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health ·  · dropped from the sitemap

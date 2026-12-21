@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "row": 52,
  "proposals": [
   {
@@ -26,36 +26,6 @@
    "checked": "2026-12-11"
   },
   {
-   "url": "https://efficientgptprompts.com/lead-magnet-prompt/",
-   "current": "Lead Magnet Prompt: Useful Business Asset Workflow | EfficientGPTPrompts",
-   "title": "Lead Magnet Prompt: Useful Business Asset Workflow",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/lead-magnet-prompt/",
-    "decision": "set",
-    "note": "{\"title\": \"Lead Magnet Prompt: Useful Business Asset Workflow\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lead-magnet-prompt/ \"title=Lead Magnet Prompt: Useful Business Asset Workflow\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/landing-page-copy-prompt/",
-   "current": "Landing Page Copy Prompt: Offer-to-Conversion Workflow | EfficientGPTPrompts",
-   "title": "Landing Page Copy Prompt: Offer-to-Conversion Workflow",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/landing-page-copy-prompt/",
-    "decision": "set",
-    "note": "{\"title\": \"Landing Page Copy Prompt: Offer-to-Conversion Workflow\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/landing-page-copy-prompt/ \"title=Landing Page Copy Prompt: Offer-to-Conversion Workflow\"",
-   "checked": "2026-12-11"
-  },
-  {
    "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
    "current": "Healing and Love: Overcoming Personal Traumas | EfficientGPTPrompts",
    "title": "Healing and Love: Overcoming Personal Traumas",
@@ -68,36 +38,6 @@
     "note": "{\"title\": \"Healing and Love: Overcoming Personal Traumas\"}"
    },
    "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/ \"title=Healing and Love: Overcoming Personal Traumas\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
-   "current": "Epic Fantasy: Quests, Magic, and Ancient Prophecies | EfficientGPTPrompts",
-   "title": "Epic Fantasy: Quests, Magic, and Ancient Prophecies",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
-    "decision": "set",
-    "note": "{\"title\": \"Epic Fantasy: Quests, Magic, and Ancient Prophecies\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/ \"title=Epic Fantasy: Quests, Magic, and Ancient Prophecies\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
-   "current": "Claude Contract Review Prompt: Internal Issue-Spotting Workflow | EfficientGPTPrompts",
-   "title": "Claude Contract Review Prompt",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
-    "decision": "set",
-    "note": "{\"title\": \"Claude Contract Review Prompt\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/ \"title=Claude Contract Review Prompt\"",
    "checked": "2026-12-11"
   },
   {

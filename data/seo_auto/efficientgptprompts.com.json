@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -11,23 +11,23 @@
    "reason": "WordPress write budget full (site_7d); the first slot frees 2026-12-22 (C36.A)"
   }
  ],
- "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-17 now)",
- "candidates": 13,
+ "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)",
+ "candidates": 14,
  "stats": {
-  "seo_title_not_seen_by_google": 19,
-  "seo_title_candidates": 12,
+  "seo_title_not_seen_by_google": 18,
+  "seo_title_candidates": 13,
   "seo_description_not_seen_by_google": 3,
   "seo_description_candidates": 1,
   "about_site_or_utility": 2,
-  "pages": 13,
+  "pages": 14,
   "suffix": " | EfficientGPTPrompts",
   "site_clicks": 1,
-  "site_expected": 14.2,
-  "ratio": 0.615,
+  "site_expected": 14.0,
+  "ratio": 0.617,
   "ctr_suppressed": true
  },
  "counts": {
-  "candidates": 13,
+  "candidates": 14,
   "written": 0,
   "live": 0
  }

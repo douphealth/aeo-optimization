@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "items": [
   {
    "type": "template",
@@ -9,7 +9,7 @@
    "clicks": 0,
    "impressions": 0,
    "position": 0,
-   "action": "drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 24 titles over 65 characters at once)",
+   "action": "drop \"| EfficientGPTPrompts\" from the SEO title template (fixes 10 titles over 65 characters at once)",
    "impact": null
   }
  ],

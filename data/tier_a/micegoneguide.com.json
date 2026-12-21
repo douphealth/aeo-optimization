@@ -1,7 +1,11 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "picked": [],
  "skipped": [
+  {
+   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
+   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-18 (box_updated); tried again on a later run"
+  },
   {
    "url": "https://micegoneguide.com/can-mice-climb-walls/",
    "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
@@ -24,8 +28,8 @@
   }
  ],
  "owner": [],
- "candidates": 5,
- "ymyl_pages": 1,
+ "candidates": 6,
+ "ymyl_pages": 2,
  "counts": {},
  "timing": {
   "select": 0.0,

@@ -1,11 +1,11 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "source": "corpus",
  "window_days": 7,
  "total": 110,
- "redated": 64,
- "by_others": 64,
- "share": 0.582,
+ "redated": 67,
+ "by_others": 67,
+ "share": 0.609,
  "threshold": 0.2,
  "over": true,
  "examples": [
@@ -13,6 +13,6 @@
   "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
   "https://gearuptogrow.com/productivity/habit-stacking-executive-dysfunction/",
   "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
-  "https://gearuptogrow.com/productivity/ai-cognitive-offloading/"
+  "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/"
  ]
 }

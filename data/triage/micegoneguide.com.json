@@ -1,70 +1,24 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "urls": 49,
  "counts": {
-  "suppressed-historical": 3,
-  "indexable-not-indexed": 17,
-  "unclassified": 3,
-  "nonindexable": 1,
-  "healthy-indexed": 25
+  "indexable-not-indexed": 21,
+  "unclassified": 2,
+  "healthy-indexed": 26
  },
  "risk": {
-  "critical": 3,
-  "high": 12,
+  "high": 14,
   "medium": 9,
-  "low": 25
+  "low": 26
  },
  "status_sources": {
-  "crawl": 46,
-  "none": 3
+  "crawl": 47,
+  "none": 2
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,
  "confirmed_5xx": [],
- "review": [
-  {
-   "url": "https://micegoneguide.com/review-methodology/",
-   "class": "suppressed-historical",
-   "risk": "critical",
-   "review": "review-indexability-conflict",
-   "reason": "Nonindexable URL has historical signals.",
-   "http_status": "200",
-   "status_source": "crawl",
-   "clicks": 0.0,
-   "impressions": 2.0,
-   "gsc_clicks": 0.0,
-   "sources": "crawl gsc-clicks gsc-inspection",
-   "in_indexation": false
-  },
-  {
-   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
-   "class": "suppressed-historical",
-   "risk": "critical",
-   "review": "review-indexability-conflict",
-   "reason": "Nonindexable URL has historical signals.",
-   "http_status": "200",
-   "status_source": "crawl",
-   "clicks": 0.0,
-   "impressions": 2.0,
-   "gsc_clicks": 0.0,
-   "sources": "crawl gsc-clicks gsc-inspection",
-   "in_indexation": false
-  },
-  {
-   "url": "https://micegoneguide.com/editorial-policy-micegoneguide/",
-   "class": "suppressed-historical",
-   "risk": "critical",
-   "review": "review-indexability-conflict",
-   "reason": "Nonindexable URL has historical signals.",
-   "http_status": "200",
-   "status_source": "crawl",
-   "clicks": 0.0,
-   "impressions": 1.0,
-   "gsc_clicks": 0.0,
-   "sources": "crawl gsc-clicks gsc-inspection",
-   "in_indexation": false
-  }
- ],
+ "review": [],
  "noindex_review": null,
  "redirects": {
   "total": 0,

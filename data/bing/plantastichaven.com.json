@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-14",
- "sitemap_urls": 162,
+ "updated": "2026-12-21",
+ "sitemap_urls": 161,
  "source": "api",
- "pulled": "2026-12-14",
- "crawl_end": "2026-12-13",
- "in_index": 2642,
- "in_index_28d_ago": 2350,
- "crawled_7d": 4190,
+ "pulled": "2026-12-21",
+ "crawl_end": "2026-12-20",
+ "in_index": 2808,
+ "in_index_28d_ago": 2341,
+ "crawled_7d": 6693,
  "code_5xx": 1,
- "code_4xx": 3,
- "blocked_by_robots": 14,
+ "code_4xx": 14,
+ "blocked_by_robots": 13,
  "code_5xx_7d_ago": 1,
- "code_5xx_28d_ago": 6,
- "crawled_per_day": 599,
+ "code_5xx_28d_ago": 1,
+ "crawled_per_day": 956,
  "in_index_trend": [
-  {
-   "date": "2026-09-20",
-   "in_index": 1939
-  },
   {
    "date": "2026-09-27",
    "in_index": 2126
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-13",
    "in_index": 2642
+  },
+  {
+   "date": "2026-12-20",
+   "in_index": 2808
   }
  ],
  "redirect_patterns": [],
@@ -77,24 +77,24 @@
   {
    "url": "https://plantastichaven.com/wp-content/uploads/2026/08/plant-care-checklist-v1.0-20260802.pdf",
    "clicks": 2.0,
-   "impressions": 93.0
+   "impressions": 90.0
   }
  ],
  "traffic": {
-  "end": "2026-12-12",
-  "clicks": 16,
-  "clicks_prior": 19,
-  "impressions": 3728,
-  "impressions_prior": 3159
+  "end": "2026-12-19",
+  "clicks": 18,
+  "clicks_prior": 21,
+  "impressions": 4148,
+  "impressions_prior": 3439
  },
- "submitted_7d": 0,
- "submitted_total": 161,
+ "submitted_7d": 128,
+ "submitted_total": 162,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 2,642 URLs but the sitemap lists 162: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "2,642 in Bing's index vs 162 sitemap URLs (16x)"
+   "action": "Bing indexes 2,808 URLs but the sitemap lists 161: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "2,808 in Bing's index vs 161 sitemap URLs (17x)"
   }
  ],
  "evaluated": [

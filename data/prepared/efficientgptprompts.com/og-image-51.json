@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "row": 51,
  "patches": [
   {
@@ -48,20 +48,6 @@
    "url": "https://efficientgptprompts.com/echoes-of-the-past-historical-prompts/",
    "current_og_image": "https://prodimage.images-bn.com/pimages/9798215556375_p0_v1_s600x595.jpg",
    "proposed_og_image": "https://prodimage.images-bn.com/pimages/9798215556375_p0_v1_s600x595.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/alternative-reality-plots/",
-   "current_og_image": "https://i.redd.it/u28rrloj23a01.jpg",
-   "proposed_og_image": "https://i.redd.it/u28rrloj23a01.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-dance-of-time/",
-   "current_og_image": "https://c4.wallpaperflare.com/wallpaper/53/100/907/map-time-zones-infographics-time-wallpaper-preview.jpg",
-   "proposed_og_image": "https://c4.wallpaperflare.com/wallpaper/53/100/907/map-time-zones-infographics-time-wallpaper-preview.jpg",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-18"
   },
@@ -150,27 +136,6 @@
    "checked": "2026-12-18"
   },
   {
-   "url": "https://efficientgptprompts.com/the-science-of-happiness/",
-   "current_og_image": "https://c4.wallpaperflare.com/wallpaper/340/533/201/abstract-abstraction-biology-chemistry-wallpaper-preview.jpg",
-   "proposed_og_image": "https://c4.wallpaperflare.com/wallpaper/340/533/201/abstract-abstraction-biology-chemistry-wallpaper-preview.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
-   "current_og_image": "https://www.publicdomainpictures.net/pictures/60000/velka/road-less-taken.jpg",
-   "proposed_og_image": "https://www.publicdomainpictures.net/pictures/60000/velka/road-less-taken.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
-   "current_og_image": "https://www.history.com/.image/t_share/MTU3ODc5MDg2OTcyOTM3NTQ1/rafael-sanzio-da-urbino-april-6-or-march-28-1483-april-6-1520-the-school-of-athens-or-scuola-di-atene-in-italian-is-one-of-the-most-famous-paintings-by-the-italian-renaissance-artist-raphael.jpg",
-   "proposed_og_image": "https://www.history.com/.image/t_share/MTU3ODc5MDg2OTcyOTM3NTQ1/rafael-sanzio-da-urbino-april-6-or-march-28-1483-april-6-1520-the-school-of-athens-or-scuola-di-atene-in-italian-is-one-of-the-most-famous-paintings-by-the-italian-renaissance-artist-raphael.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-puzzle-of-identity/",
    "current_og_image": "https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/3d-j-num-305-1.jpg?auto=format&con=3&dpr=1.5&fm=jpg&ixlib=php-1.1.0&mark=rawpixel-watermark.png&markalpha=90&markpad=13&markscale=10&markx=25&q=60&usm=15&vib=3&w=1600&s=13d97ca4894ed43d8e05a10bdd8d2029",
    "proposed_og_image": "https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/3d-j-num-305-1.jpg?auto=format&con=3&dpr=1.5&fm=jpg&ixlib=php-1.1.0&mark=rawpixel-watermark.png&markalpha=90&markpad=13&markscale=10&markx=25&q=60&usm=15&vib=3&w=1600&s=13d97ca4894ed43d8e05a10bdd8d2029",
@@ -178,74 +143,18 @@
    "checked": "2026-12-18"
   },
   {
-   "url": "https://efficientgptprompts.com/the-elizabethan-era-intrigue-and-conquest/",
-   "current_og_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Queen_Elizabeth_I_by_George_Gower.jpg/1200px-Queen_Elizabeth_I_by_George_Gower.jpg",
-   "proposed_og_image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Queen_Elizabeth_I_by_George_Gower.jpg/1200px-Queen_Elizabeth_I_by_George_Gower.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
-   "current_og_image": "https://studymoose.com/wp-content/uploads/essay-thumbnails/technology-its-effects-on-society.webp",
-   "proposed_og_image": "https://studymoose.com/wp-content/uploads/essay-thumbnails/technology-its-effects-on-society.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/shadows-and-light/",
-   "current_og_image": "https://www.publicdomainpictures.net/pictures/120000/velka/light-and-shadow-reflection-repeat.jpg",
-   "proposed_og_image": "https://www.publicdomainpictures.net/pictures/120000/velka/light-and-shadow-reflection-repeat.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/mythical-creatures-and-legends/",
-   "current_og_image": "http://mythologian.net/wp-content/uploads/2017/06/Cerberus-Creature-Greek-Mythology-1024x1024.jpg",
-   "proposed_og_image": "http://mythologian.net/wp-content/uploads/2017/06/Cerberus-Creature-Greek-Mythology-1024x1024.jpg",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://efficientgptprompts.com/legends-reimagined-mythology-prompts/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-poetry-and-lyric-writing-prompts.webp",
-   "proposed_og_image": null,
-   "why": "post not found in the public REST API",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/fantasy-worlds-and-romantic-quests/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-romance-and-relationship-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-romance-and-relationship-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/exploring-the-implications-of-contact-with-an-alien-civilization/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-worldbuilding-and-speculative-fiction-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-worldbuilding-and-speculative-fiction-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-young-adult-ya-writing-prompts.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-young-adult-ya-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
-   "current_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-writing-prompts-for-script-and-screenplay-writers.webp",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-writing-prompts-for-script-and-screenplay-writers.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-19"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
    "current_og_image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/311167/665989/main-image",
    "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-19"
+  },
+  {
+   "url": "https://efficientgptprompts.com/dystopian-world-building/",
+   "current_og_image": "https://www.scmp.com/sites/default/files/2015/03/31/handout_30mar15_fe_art2_babiru_scmp_02.jpg",
+   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-writing-prompts-for-script-and-screenplay-writers.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-21"
   }
  ]
 }

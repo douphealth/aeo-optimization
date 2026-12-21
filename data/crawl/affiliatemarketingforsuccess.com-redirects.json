@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
@@ -18,42 +18,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-19"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
-   "href": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-increase-your-affiliate-marketing-conversion-rate/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/seo/website-architecture-that-drives-conversions/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-18"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
-   "href": "/about/",
-   "status": 410,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null,
-   "checked": "2026-12-18"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
-   "href": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-examples/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/ai/chatgpt-prompt-engineering/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-17"
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",

@@ -1,17 +1,19 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "suggestions": [
   {
    "target": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "title": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes - PlantasticHaven",
+   "title": "String of Pearls Care Indoors: Light, Water, Soil & Rescue",
    "reason": "page1 opportunity: \"string of pearls indoor care\"",
    "how": "anchor",
-   "est_clicks": 27.0,
+   "est_clicks": 22.0,
    "anchors": [
-    "string of pearls indoor care",
     "how to care for string of pearls",
-    "string of pearls care",
-    "String of Pearls Indoor",
+    "string of pearls indoor care",
+    "best soil for string of pearls",
+    "String of Pearls Plant Care",
+    "String of Pearls Care Indoors",
+    "String of Pearls Plant",
     "String of Pearls"
    ],
    "context": {},
@@ -19,111 +21,168 @@
     {
      "url": "https://plantastichaven.com/philodendron-undulata-cinderella/",
      "title": "Philodendron Cinderella Care: 7 Expert Tips for Thriving Plants",
-     "relevance": 0.21,
+     "relevance": 0.1,
      "strength": 2.0,
-     "pagerank": 0.0323,
-     "score": 0.642
+     "pagerank": 0.0326,
+     "score": 0.314
     }
    ]
   },
   {
    "target": "https://plantastichaven.com/monstera-care-guide/",
    "title": "Monstera Care Guide: Grow Bigger, Healthier Split Leaves Indoors",
-   "reason": "striking distance: \"how to care for monstera\" at 6",
+   "reason": "striking distance: \"how to care for monstera\" at 5",
    "how": "anchor",
-   "est_clicks": 4.3,
+   "est_clicks": 9.2,
    "anchors": [
     "how to care for monstera",
-    "healthy monstera plant",
-    "how to care for monstera plant",
-    "monstera care tips indoors",
     "monstera deliciosa care",
-    "Monstera Care Guide",
-    "Monstera Deliciosa"
+    "how to care for monstera plant",
+    "healthy monstera plant",
+    "monstera care tips indoors",
+    "monstera deliciosa",
+    "Monstera Care Guide"
    ],
    "context": {},
    "sources": [
     {
      "url": "https://plantastichaven.com/split-leaf-philodendron-care/",
      "title": "Split Leaf Philodendron Care: Expert Guide for Lush Growth",
-     "relevance": 0.34,
-     "strength": 2.1,
-     "pagerank": 0.0368,
-     "score": 1.048
-    },
-    {
-     "url": "https://plantastichaven.com/philodendron-light-requirements/",
-     "title": "Philodendron Light Requirements: How Much Light They Need and Where to Place Them",
-     "relevance": 0.26,
-     "strength": 11.2,
-     "pagerank": 0.1755,
-     "score": 3.207
-    },
-    {
-     "url": "https://plantastichaven.com/philodendron-billietiae-care/",
-     "title": "Philodendron Billietiae Care: Expert Tips for Thriving Plants",
-     "relevance": 0.26,
-     "strength": 2.2,
-     "pagerank": 0.0309,
-     "score": 0.815
+     "relevance": 0.35,
+     "strength": 5.7,
+     "pagerank": 0.0446,
+     "score": 2.322
     },
     {
      "url": "https://plantastichaven.com/monstera-yellow-leaves/",
      "title": "Why Are My Monstera Leaves Turning Yellow? Common Causes and Fixes",
      "relevance": 0.21,
-     "strength": 5.3,
-     "pagerank": 0.0951,
-     "score": 1.302
+     "strength": 4.7,
+     "pagerank": 0.0925,
+     "score": 1.208
     },
     {
      "url": "https://plantastichaven.com/monstera-watering-guide/",
      "title": "Monstera Watering Guide: How to Water Without Root Stress",
      "relevance": 0.2,
-     "strength": 2.5,
-     "pagerank": 0.0445,
-     "score": 0.681
+     "strength": 2.7,
+     "pagerank": 0.0446,
+     "score": 0.75
     }
    ]
   },
   {
-   "target": "https://plantastichaven.com/why-is-my-philodendron-turning-brown/",
-   "title": "Philodendron Brown Leaves: Brown Tips, Edges & Spots",
-   "reason": "not indexed (crawled)",
+   "target": "https://plantastichaven.com/pothos-care-guide/",
+   "title": "Pothos Care: How to Grow Fuller, Healthier Vines Indoors",
+   "reason": "page1 opportunity: \"how to care for pothos\"",
    "how": "anchor",
-   "est_clicks": 0.2,
+   "est_clicks": 4.0,
    "anchors": [
-    "Philodendron Brown Leaves"
+    "how to care for pothos",
+    "pothos indoor care",
+    "pothos care",
+    "care for pothos",
+    "care of pothos",
+    "Pothos Plant Care"
    ],
    "context": {},
    "sources": [
     {
      "url": "https://plantastichaven.com/philodendron-shangri-la/",
      "title": "Philodendron Shangri La Care: Expert Tips for Thriving Plants",
-     "relevance": 0.24,
-     "strength": 4.0,
-     "pagerank": 0.034,
-     "score": 1.207
+     "relevance": 0.25,
+     "strength": 4.1,
+     "pagerank": 0.036,
+     "score": 1.273
+    }
+   ]
+  },
+  {
+   "target": "https://plantastichaven.com/winter-houseplant-care-guide/",
+   "title": "Winter Houseplant Care: Low Light, Dry Air & Cold Drafts",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Winter Houseplant Care Guide",
+    "Winter Houseplant Care",
+    "Winter Houseplant"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://plantastichaven.com/troubleshooting-philodendron-plants/",
+     "title": "Troubleshooting Philodendron Plants: Smart Fixes for Yellow Leaves, Drooping, Pests, and Root Stress",
+     "relevance": 0.31,
+     "strength": 4.7,
+     "pagerank": 0.1136,
+     "score": 1.742
     },
     {
-     "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
-     "title": "Painted Lady Philodendron Care: Expert Tips for Vibrant Leaves",
+     "url": "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
+     "title": "Snake Plant Leaf Curling: Causes, Diagnosis, and Fixes",
+     "relevance": 0.26,
+     "strength": 6.0,
+     "pagerank": 0.9428,
+     "score": 1.793
+    },
+    {
+     "url": "https://plantastichaven.com/philodendron-imperial-red-care/",
+     "title": "Philodendron Imperial Red Care: Expert Tips for Vibrant Leaves",
      "relevance": 0.23,
      "strength": 2.1,
-     "pagerank": 0.0342,
-     "score": 0.709
+     "pagerank": 0.0309,
+     "score": 0.705
     },
     {
-     "url": "https://plantastichaven.com/philodendron-melanochrysum/",
-     "title": "Philodendron Melanochrysum Care: Expert Tips for Lush Growth",
-     "relevance": 0.22,
-     "strength": 2.1,
-     "pagerank": 0.0349,
-     "score": 0.672
+     "url": "https://plantastichaven.com/philodendron-pink-princess-care/",
+     "title": "Philodendron Pink Princess Care: Light, Water, Soil, Variegation & Reversion Fixes",
+     "relevance": 0.21,
+     "strength": 5.0,
+     "pagerank": 0.0395,
+     "score": 1.276
+    },
+    {
+     "url": "https://plantastichaven.com/pink-spider-plant/",
+     "title": "Pink Spider Plant Care: Identification, Light, and Common Confusion",
+     "relevance": 0.2,
+     "strength": 6.2,
+     "pagerank": 0.0498,
+     "score": 1.47
+    },
+    {
+     "url": "https://plantastichaven.com/bonnie-spider-plant/",
+     "title": "Bonnie Spider Plant Care: Grow & Propagate Easily",
+     "relevance": 0.2,
+     "strength": 3.3,
+     "pagerank": 0.0453,
+     "score": 0.863
+    }
+   ]
+  },
+  {
+   "target": "https://plantastichaven.com/how-to-repot-a-philodendron/",
+   "title": "Repotting Philodendron: Step-by-Step Guide (2026 Update)",
+   "reason": "not indexed (crawled)",
+   "how": "related",
+   "est_clicks": 0.2,
+   "anchors": [
+    "Repotting Philodendron"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://plantastichaven.com/transplanting-spider-plants/",
+     "title": "How to Transplant a Spider Plant Without Stressing It",
+     "relevance": 0.34,
+     "strength": 2.4,
+     "pagerank": 0.0452,
+     "score": 1.153
     }
    ]
   }
  ],
- "targets": 6,
+ "targets": 10,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -147,54 +206,54 @@
   },
   {
    "url": "https://plantastichaven.com/",
-   "pagerank": 0.9956,
+   "pagerank": 0.9963,
    "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/house-plants-with-variegated-leaves/",
-   "pagerank": 0.9722,
-   "inlinks": 159
+   "pagerank": 0.9751,
+   "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
-   "pagerank": 0.963,
-   "inlinks": 159
+   "pagerank": 0.9684,
+   "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/indoor-plant-care/",
-   "pagerank": 0.961,
-   "inlinks": 159
+   "pagerank": 0.9648,
+   "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/best-indoor-plants/",
-   "pagerank": 0.9561,
-   "inlinks": 159
+   "pagerank": 0.9604,
+   "inlinks": 160
   },
   {
-   "url": "https://plantastichaven.com/about/",
-   "pagerank": 0.9519,
+   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "pagerank": 0.9604,
+   "inlinks": 160
+  },
+  {
+   "url": "https://plantastichaven.com/diagnose/",
+   "pagerank": 0.9579,
    "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/snake-plant-mushy-leaves/",
-   "pagerank": 0.9501,
-   "inlinks": 159
+   "pagerank": 0.955,
+   "inlinks": 160
   },
   {
    "url": "https://plantastichaven.com/monstera-not-splitting/",
-   "pagerank": 0.9501,
-   "inlinks": 159
-  },
-  {
-   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
-   "pagerank": 0.9501,
-   "inlinks": 159
+   "pagerank": 0.955,
+   "inlinks": 160
   }
  ],
  "corpus": 155,
- "checked": 6,
- "no_anchor": 3,
- "anchor": 3,
- "related": 0,
+ "checked": 10,
+ "no_anchor": 5,
+ "anchor": 4,
+ "related": 1,
  "cap": 40
 }

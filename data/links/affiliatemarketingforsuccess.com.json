@@ -1,96 +1,121 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "suggestions": [
   {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
-   "title": "How to Set Up Affiliate Links on YouTube (2026 Guide)",
-   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "title": "Amazon Associates Guide: Rates, Approval & Rules",
+   "reason": "recovery: not_discovered (confirmed)",
    "how": "anchor",
-   "est_clicks": 4036.3,
+   "est_clicks": 1091.0,
    "anchors": [
-    "YouTube Affiliate Marketing"
+    "Amazon Associates Guide",
+    "Amazon Associates"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
-     "title": "Social Media for Affiliate Marketing: 2026 Strategy Guide",
-     "relevance": 0.1,
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
+     "title": "Walmart Affiliate Program Guide: 2026 Commissions & Review",
+     "relevance": 0.2,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.104
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
-   "title": "Pinterest Affiliate Marketing: Beginner's Guide (2026)",
-   "reason": "recovery: crawled_not_indexed (confirmed)",
-   "how": "anchor",
-   "est_clicks": 1818.5,
-   "anchors": [
-    "pinterest affiliate marketing",
-    "pinterst affiliate marketing",
-    "how to do affiliate marketing on pinterest",
-    "affiliate marketing pinterest"
-   ],
-   "context": {},
-   "sources": [
+     "score": 0.208
+    },
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/discover-why-affiliate-marketing-is-the-best-business-model/",
-     "title": "Why Affiliate Marketing is the Best Business Model in 2026: The Data-Backed Truth",
-     "relevance": 0.07,
-     "strength": 0.1,
-     "pagerank": 0.0689,
-     "score": 0.079
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-   "title": "Affiliate Marketing on Instagram: 2026 Beginner's Guide",
-   "reason": "recovery: crawled_not_indexed (confirmed)",
-   "how": "anchor",
-   "est_clicks": 1797.5,
-   "anchors": [
-    "instagram affiliate marketing guide",
-    "instagram affiliate marketing for beginners",
-    "Affiliate Marketing on Instagram",
-    "Marketing on Instagram"
-   ],
-   "context": {
-    "Marketing on Instagram": [
-     "Affiliate"
-    ]
-   },
-   "sources": [
+     "url": "https://affiliatemarketingforsuccess.com/blogging/grow-your-affiliate-marketing-blog/",
+     "title": "Grow Your Affiliate Marketing Blog: 2026 Traffic Guide",
+     "relevance": 0.17,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.169
+    },
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/struggling-with-wordpress/",
-     "title": "WordPress Affiliate Marketing: 7 Fixes for Success (2025)",
+     "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+     "title": "How to Start an Affiliate Marketing Blog: Full Guide",
+     "relevance": 0.15,
+     "strength": 1.5,
+     "pagerank": 0.9804,
+     "score": 0.377
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+     "title": "2026 Affiliate Marketing Success Guide: The 5 Pillars to Win",
+     "relevance": 0.15,
+     "strength": 3.2,
+     "pagerank": 0.0953,
+     "score": 0.621
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+     "title": "How Many Affiliate Programs Should You Join? (2026 Guide)",
+     "relevance": 0.15,
+     "strength": 3.1,
+     "pagerank": 0.0842,
+     "score": 0.602
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+     "title": "How Long Does Affiliate Marketing Take to Pay Off? (2026)",
      "relevance": 0.14,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.137
+     "score": 0.146
     },
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
-     "title": "Social Media for Affiliate Marketing: 2026 Strategy Guide",
-     "relevance": 0.13,
+     "url": "https://affiliatemarketingforsuccess.com/seo/keywords-research/",
+     "title": "Importance of Keywords Research: 2026 SEO Guide",
+     "relevance": 0.14,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.13
+     "score": 0.139
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+     "title": "Affiliate Marketing Compliance: 2026 FTC Disclosure Guide",
+     "relevance": 0.14,
+     "strength": 0.1,
+     "pagerank": 0.0761,
+     "score": 0.156
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "title": "How to Start an Affiliate Marketing Blog",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1085.0,
+   "anchors": [
+    "How to Start an Affiliate Marketing Blog"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-your-niche/",
+     "title": "How to Choose a Profitable Affiliate Niche",
+     "relevance": 0.29,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.287
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/increase-domain-authority-quickly/",
+     "title": "How to Increase Domain Authority Quickly: 2026 SEO Guide",
+     "relevance": 0.23,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.227
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
-   "title": "Best Affiliate Programs for Beginners (2026): Top 8 Compared",
+   "title": "Best Affiliate Programs for Beginners: 8 Compared",
    "reason": "recovery: crawled_not_indexed (confirmed)",
    "how": "anchor",
    "est_clicks": 1082.0,
    "anchors": [
     "Best Affiliate Programs for Beginners",
-    "Best Affiliate Programs for Beginners (2026)",
     "Affiliate Programs for Beginners",
     "Programs for Beginners"
    ],
@@ -103,18 +128,112 @@
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
      "title": "How to Write Niche Specific Content: 7-Phase Blueprint",
-     "relevance": 0.17,
+     "relevance": 0.14,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.168
+     "score": 0.145
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-brand-storytelling/",
      "title": "Brand Storytelling for Bloggers: 5-Step Guide to Loyalty",
-     "relevance": 0.14,
+     "relevance": 0.11,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.142
+     "score": 0.106
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "title": "Affiliate Marketing Success Guide: The 5 Pillars to Win",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "anchor",
+   "est_clicks": 1080.5,
+   "anchors": [
+    "why affiliate marketers succeed",
+    "affiliate success",
+    "Affiliate Marketing Success Guide",
+    "Affiliate Marketing Success",
+    "Marketing Success Guide",
+    "Marketing Success",
+    "Success Guide"
+   ],
+   "context": {
+    "Marketing Success Guide": [
+     "Affiliate"
+    ],
+    "Marketing Success": [
+     "Affiliate"
+    ],
+    "Success Guide": [
+     "Affiliate",
+     "Marketing"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
+     "title": "Affiliate Email Marketing Strategies (2026 Success Guide)",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.306
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
+     "title": "Claude 2 for Affiliate Marketing: Pro Workflows (2025)",
+     "relevance": 0.26,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.26
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/how-chatgpt-works/",
+     "title": "How ChatGPT Works: Transformer Architecture & AI Explained",
+     "relevance": 0.24,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.236
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
+     "title": "The Power of AI in SEO: 7 Tips to Boost Rankings",
+     "relevance": 0.22,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.22
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/what-is-copywriting-promotes-advertises-or-entertains/",
+     "title": "What is Copywriting? Promote, Advertise & Entertain Guide",
+     "relevance": 0.22,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.219
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-succeed-in-email-marketing/",
+     "title": "2026 Email Marketing Guide for Affiliate Success",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.204
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
+     "title": "Affiliate Marketing Reviews: Spot Scams & High-ROI Programs",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.209
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+     "title": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
+     "relevance": 0.2,
+     "strength": 0.1,
+     "pagerank": 0.0658,
+     "score": 0.228
     }
    ]
   },
@@ -149,15 +268,15 @@
      "relevance": 0.21,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.212
+     "score": 0.211
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
-     "title": "How to Build an Email List for Affiliate Marketing (2026)",
+     "title": "How to Build an Email List for Affiliate Marketing",
      "relevance": 0.2,
      "strength": 0.3,
-     "pagerank": 0.1959,
-     "score": 0.257
+     "pagerank": 0.2155,
+     "score": 0.262
     }
    ]
   },
@@ -179,7 +298,7 @@
      "relevance": 0.32,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.322
+     "score": 0.321
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-clickfunnels/",
@@ -187,31 +306,31 @@
      "relevance": 0.27,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.274
+     "score": 0.273
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
      "title": "2026 Affiliate Marketing Success Guide: The 5 Pillars to Win",
      "relevance": 0.27,
      "strength": 3.2,
-     "pagerank": 0.0778,
-     "score": 1.121
+     "pagerank": 0.0953,
+     "score": 1.125
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
-     "title": "How to Start an Affiliate Marketing Blog in 2026: Full Guide",
+     "title": "How to Start an Affiliate Marketing Blog: Full Guide",
      "relevance": 0.23,
      "strength": 1.5,
-     "pagerank": 0.9803,
-     "score": 0.57
+     "pagerank": 0.9804,
+     "score": 0.566
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
-     "title": "How to Make Money With ClickBank: 2026 Ultimate Guide",
+     "title": "How to Make Money With ClickBank: Ultimate Guide",
      "relevance": 0.21,
      "strength": 3.1,
-     "pagerank": 0.0437,
-     "score": 0.864
+     "pagerank": 0.0495,
+     "score": 0.861
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/top-challenges-a-blogger-faces/",
@@ -219,7 +338,7 @@
      "relevance": 0.21,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.208
+     "score": 0.207
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
@@ -227,7 +346,7 @@
      "relevance": 0.21,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.212
+     "score": 0.21
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
@@ -235,7 +354,7 @@
      "relevance": 0.19,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.196
+     "score": 0.195
     }
    ]
   },
@@ -257,6 +376,49 @@
      "strength": 0.0,
      "pagerank": 0.0,
      "score": 0.163
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
+   "title": "How to Choose a Web Host: Decision Guide by Use Case",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "How to Choose a Web Host",
+    "Choose a Web Host"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
+     "title": "The Power of AI in SEO: 7 Tips to Boost Rankings",
+     "relevance": 0.08,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.085
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
+   "title": "AI Prompt Engineering & NLP for Affiliate Marketing",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "AI Prompt Engineering & NLP for Affiliate Marketing"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/the-power-of-large-language-models/",
+     "title": "Power of Large Language Models in Marketing: 2025 Guide",
+     "relevance": 0.21,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.214
     }
    ]
   },
@@ -291,36 +453,44 @@
      "score": 0.207
     },
     {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+     "title": "How to Make Money with Affiliate Marketing: Profit & Costs",
+     "relevance": 0.21,
+     "strength": 0.3,
+     "pagerank": 0.1726,
+     "score": 0.263
+    },
+    {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
-     "title": "Generative AI for Affiliate Marketing: 2025 Strategy Guide",
+     "title": "Generative AI for Affiliate Marketing: Strategy Guide",
      "relevance": 0.2,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.204
+     "score": 0.203
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
      "title": "How Many Affiliate Programs Should You Join? (2026 Guide)",
      "relevance": 0.19,
-     "strength": 0.1,
-     "pagerank": 0.0793,
-     "score": 0.217
+     "strength": 3.1,
+     "pagerank": 0.0842,
+     "score": 0.796
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
-     "title": "7 Best AI Affiliate Niches for 2026 (High Recurring Profits)",
+     "title": "7 Best AI Affiliate Niches (High Recurring Profits)",
      "relevance": 0.19,
      "strength": 0.1,
      "pagerank": 0.0,
-     "score": 0.219
+     "score": 0.216
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
      "title": "ConvertKit Pricing 2026: Plans, Hidden Costs & Savings",
      "relevance": 0.18,
-     "strength": 0.0,
-     "pagerank": 0.0301,
-     "score": 0.19
+     "strength": 0.1,
+     "pagerank": 0.0627,
+     "score": 0.198
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-api/",
@@ -328,7 +498,7 @@
      "relevance": 0.18,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.182
+     "score": 0.181
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
@@ -336,22 +506,348 @@
      "relevance": 0.18,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.181
+     "score": 0.18
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+   "title": "How to Update Old Blog Content for SEO: 7-Step Workflow",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "How to Update Old Blog Content for SEO"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/create-seo-friendly-blog-posts/",
+     "title": "Create SEO Friendly Blog Posts: Step-by-Step Guide",
+     "relevance": 0.24,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.236
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/about-alexios-lead-researcher-editor/",
+   "title": "About Alexios | Lead Researcher and Editor",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "About Alexios Papaioannou",
+    "Alexios Papaioannou"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-boost-the-ranking-of-an-existing-page-on-search-engines/",
+     "title": "How to Boost Ranking of an Existing Page: 2026 E-E-A-T Guide",
+     "relevance": 0.14,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.136
     },
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/",
-     "title": "AI Affiliate Funnels (2026): Build Compliant Automated Sales Systems",
+     "url": "https://affiliatemarketingforsuccess.com/blogging/a-guide-to-copyediting-vs-copywriting/",
+     "title": "Copywriting vs Copyediting: 2026 Key Differences & Careers",
+     "relevance": 0.1,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.103
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+     "title": "Sales Funnel Optimization: 2026 Conversion Guide",
+     "relevance": 0.08,
+     "strength": 0.1,
+     "pagerank": 0.0769,
+     "score": 0.09
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/launch-affiliate-business-ai-tools/",
+     "title": "Launch Affiliate Business with AI Tools: 2026 Strategy",
+     "relevance": 0.07,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.075
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/nvidia-ai/",
+     "title": "NVIDIA AI Use Cases for Affiliate Marketing (2025 Guide)",
+     "relevance": 0.07,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.075
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/undetectable-alternatives/",
+     "title": "10 Best Undetectable AI Alternatives (2026 Guide)",
+     "relevance": 0.07,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.075
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/seo/boost-your-organic-ranking/",
+     "title": "7 SEO Ranking Factors: 2026 Guide to Organic Growth",
+     "relevance": 0.07,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.072
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-has-changed-seo-forever/",
+     "title": "ChatGPT Changed SEO: 7 AEO Strategies for 2026",
+     "relevance": 0.07,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.072
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+   "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "QuillBot Review"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/",
+     "title": "Turnitin AI Detection 2026: Accuracy & Bypass Myths Guide",
+     "relevance": 0.21,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.207
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-plagiarize/",
+     "title": "Does ChatGPT Plagiarize? AI Content Risks & Safeguards 2026",
+     "relevance": 0.2,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.202
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/faq/",
+   "title": "Affiliate Marketing FAQ: 28 Most Common Questions Answered - Affiliate Marketing",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Affiliate Marketing FAQ",
+    "Marketing FAQ"
+   ],
+   "context": {
+    "Marketing FAQ": [
+     "Affiliate"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/seo/",
+     "title": "Affiliate SEO: The Complete SEO, AEO, and GEO System for Affiliate Sites",
+     "relevance": 0.25,
+     "strength": 1.4,
+     "pagerank": 0.9657,
+     "score": 0.603
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
+     "title": "Answer Engine Optimization (AEO): Examples and Publishing Checklist",
+     "relevance": 0.23,
+     "strength": 0.3,
+     "pagerank": 0.1794,
+     "score": 0.291
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+     "title": "How to Make Money with Affiliate Marketing: Profit & Costs",
+     "relevance": 0.22,
+     "strength": 0.3,
+     "pagerank": 0.1726,
+     "score": 0.279
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
+     "title": "Affiliate Marketing Email Sequence Template: The 7-Step Consent-First Framework (2026)",
+     "relevance": 0.2,
+     "strength": 1.5,
+     "pagerank": 0.9726,
+     "score": 0.503
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
+   "title": "Pictory Review 2026: Video Features, Pricing, Pros, Cons",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Pictory AI Review",
+    "Pictory Review 2026",
+    "Pictory AI"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/create-seo-friendly-blog-posts/",
+     "title": "Create SEO Friendly Blog Posts: Step-by-Step Guide",
      "relevance": 0.17,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.173
+     "score": 0.168
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "title": "GetResponse Review: Email Marketing, Funnels & Automation Tested",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "GetResponse Review"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+     "title": "How to Build an Email List for Affiliate Marketing",
+     "relevance": 0.23,
+     "strength": 0.3,
+     "pagerank": 0.2155,
+     "score": 0.31
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+     "title": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
+     "relevance": 0.18,
+     "strength": 0.2,
+     "pagerank": 0.1142,
+     "score": 0.211
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+   "title": "Agility Writer Review: Stealth Mode Guide",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Agility Writer Review",
+    "Agility Writer"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-vs-autoblogging-ai/",
+     "title": "Agility Writer vs Autoblogging AI: 2025 SEO Comparison",
+     "relevance": 0.28,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.282
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
+     "title": "The Power of AI in SEO: 7 Tips to Boost Rankings",
+     "relevance": 0.19,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.187
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
+   "title": "ClickFunnels Review 2026: Pricing, Pros, Cons, Alternatives",
+   "reason": "not indexed (unknown)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "ClickFunnels Review",
+    "ClickFunnels Review 2026"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/the-power-of-large-language-models/",
+     "title": "Power of Large Language Models in Marketing: 2025 Guide",
+     "relevance": 0.12,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.119
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
+   "title": "Generative Engine Optimization (GEO): A Practical Publisher Guide",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "Generative Engine Optimization (GEO)"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+     "title": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
+     "relevance": 0.19,
+     "strength": 0.3,
+     "pagerank": 0.1169,
+     "score": 0.241
+    },
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/ai-future-of-seo/",
+     "title": "What AI Search Changes for Affiliate Publishers (2026): GEO, AEO & Visibility Guide",
+     "relevance": 0.19,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.191
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "title": "Affiliate Marketing Timeline: 73% Fail Before This",
+   "reason": "not indexed (crawled)",
+   "how": "anchor",
+   "est_clicks": 0.1,
+   "anchors": [
+    "How Long to Succeed in Affiliate Marketing",
+    "Affiliate Marketing Timeline",
+    "Long to Succeed"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+     "title": "How Long Does Affiliate Marketing Take to Pay Off? (2026)",
+     "relevance": 0.24,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.246
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-costs-to-start-affiliate-marketing/",
    "title": "Affiliate Marketing Startup Costs: Budget, Renewals and Break-Even",
-   "reason": "not indexed (unknown)",
+   "reason": "not indexed (crawled)",
    "how": "anchor",
    "est_clicks": 0.1,
    "anchors": [
@@ -375,419 +871,7 @@
      "relevance": 0.09,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.089
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
-   "title": "Free Affiliate Link Generator [2026]: Build Trackable Links",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Free Affiliate Link Generator",
-    "Free Affiliate Link Generator [2026]"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
-     "title": "Affiliate Growth Checklist: 2025 Roadmap to Scale Revenue",
-     "relevance": 0.22,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.215
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/about-alexios-lead-researcher-editor/",
-   "title": "About Alexios | Lead Researcher and Editor",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "About Alexios Papaioannou",
-    "Alexios Papaioannou"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-boost-the-ranking-of-an-existing-page-on-search-engines/",
-     "title": "How to Boost Ranking of an Existing Page: 2026 E-E-A-T Guide",
-     "relevance": 0.13,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.134
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/blogging/a-guide-to-copyediting-vs-copywriting/",
-     "title": "Copywriting vs Copyediting: 2026 Key Differences & Careers",
-     "relevance": 0.1,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.102
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
-     "title": "Sales Funnel Optimization: 2026 Conversion Guide",
-     "relevance": 0.08,
-     "strength": 0.1,
-     "pagerank": 0.0407,
-     "score": 0.084
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/launch-affiliate-business-ai-tools/",
-     "title": "Launch Affiliate Business with AI Tools: 2026 Strategy",
-     "relevance": 0.07,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.074
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/undetectable-alternatives/",
-     "title": "10 Best Undetectable AI Alternatives (2026 Guide)",
-     "relevance": 0.07,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.073
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/nvidia-ai/",
-     "title": "NVIDIA AI Use Cases for Affiliate Marketing (2025 Guide)",
-     "relevance": 0.07,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.073
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/seo/boost-your-organic-ranking/",
-     "title": "7 SEO Ranking Factors: 2026 Guide to Organic Growth",
-     "relevance": 0.07,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.071
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-has-changed-seo-forever/",
-     "title": "ChatGPT Changed SEO: 7 AEO Strategies for 2026",
-     "relevance": 0.07,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.07
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
-   "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "QuillBot Review 2026",
-    "QuillBot Review"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/review/frase-io-vs-quillbot/",
-     "title": "Frase vs QuillBot: Which AI Tool is Better for SEO? (2026)",
-     "relevance": 0.3,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.303
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-plagiarism/",
-     "title": "Turnitin AI Detection 2026: Accuracy & Bypass Myths Guide",
-     "relevance": 0.21,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.207
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/faq/",
-   "title": "Affiliate Marketing FAQ: 28 Most Common Questions Answered (2026) - Affiliate Marketing",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Affiliate Marketing FAQ",
-    "Marketing FAQ"
-   ],
-   "context": {
-    "Marketing FAQ": [
-     "Affiliate"
-    ]
-   },
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/seo/",
-     "title": "Affiliate SEO: The Complete SEO, AEO, and GEO System for Affiliate Sites",
-     "relevance": 0.25,
-     "strength": 1.4,
-     "pagerank": 0.9587,
-     "score": 0.607
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
-     "title": "Answer Engine Optimization (AEO): Examples and Publishing Checklist",
-     "relevance": 0.23,
-     "strength": 0.2,
-     "pagerank": 0.1574,
-     "score": 0.285
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/voice-search-affiliate-content/",
-     "title": "Voice Search SEO for Affiliate Marketing: 2025 Strategy Guide",
-     "relevance": 0.22,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.218
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
-     "title": "Affiliate Marketing Email Sequence Template: The 7-Step Consent-First Framework (2026)",
-     "relevance": 0.21,
-     "strength": 1.5,
-     "pagerank": 0.9748,
-     "score": 0.51
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
-   "title": "GetResponse Review (2026): Email Marketing, Funnels & Automation Tested",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "GetResponse Review (2026)"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/kit-vs-beehiiv-for-affiliate-newsletters/",
-     "title": "Kit vs beehiiv: Best for Affiliate Newsletters? (2026 Showdown)",
-     "relevance": 0.25,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.25
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
-     "title": "How to Build an Email List for Affiliate Marketing (2026)",
-     "relevance": 0.24,
-     "strength": 0.3,
-     "pagerank": 0.1959,
-     "score": 0.305
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
-   "title": "Best Surfer SEO Alternatives for Content Optimization, Topi…",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Best Surfer SEO Alternatives",
-    "Best Surfer SEO Alternatives for Content Optimization, Topi…",
-    "Surfer SEO Alternatives"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
-     "title": "The Power of AI in SEO: 7 Tips to Boost Rankings (2026)",
-     "relevance": 0.19,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.187
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
-   "title": "Agility Writer Review 2026: Stealth Mode Guide",
-   "reason": "not indexed (unknown)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Agility Writer Review 2026"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-     "title": "Best Affiliate Marketing Tools 2026: The Lean Stack by Stage",
-     "relevance": 0.21,
-     "strength": 0.2,
-     "pagerank": 0.136,
-     "score": 0.248
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
-   "title": "Generative Engine Optimization (GEO): A Practical Publisher Guide",
-   "reason": "not indexed (crawled)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Generative Engine Optimization (GEO)"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist/",
-     "title": "The AI Citation Readiness Checklist: How to Get Cited by LLMs (2026)",
-     "relevance": 0.24,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.239
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
-     "title": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
-     "relevance": 0.19,
-     "strength": 0.2,
-     "pagerank": 0.112,
-     "score": 0.241
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/ai-future-of-seo/",
-     "title": "What AI Search Changes for Affiliate Publishers (2026): GEO, AEO & Visibility Guide",
-     "relevance": 0.19,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.191
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-   "title": "2026 Affiliate Marketing Success Guide: The 5 Pillars to Win",
-   "reason": "not indexed (crawled)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "2026 Affiliate Marketing Success Guide",
-    "2026 Affiliate Marketing Success",
-    "Affiliate Marketing Success Guide",
-    "Affiliate Marketing Success",
-    "Marketing Success Guide",
-    "Marketing Success",
-    "Success Guide"
-   ],
-   "context": {
-    "Marketing Success Guide": [
-     "Affiliate"
-    ],
-    "Marketing Success": [
-     "Affiliate"
-    ],
-    "Success Guide": [
-     "Affiliate",
-     "Marketing"
-    ]
-   },
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
-     "title": "Claude 2 for Affiliate Marketing: Pro Workflows (2025)",
-     "relevance": 0.26,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.262
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-power-of-ai-in-seo/",
-     "title": "The Power of AI in SEO: 7 Tips to Boost Rankings (2026)",
-     "relevance": 0.22,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.221
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/blogging/what-is-copywriting-promotes-advertises-or-entertains/",
-     "title": "What is Copywriting? Promote, Advertise & Entertain Guide",
-     "relevance": 0.22,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.22
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-succeed-in-email-marketing/",
-     "title": "2026 Email Marketing Guide for Affiliate Success",
-     "relevance": 0.2,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.203
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-marketing-for-small-businesses-a-powerful-tool/",
-     "title": "Email Marketing for Small Business: 2026 Strategy Guide",
-     "relevance": 0.2,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.201
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-success-planner-quiz/",
-     "title": "Affiliate Marketing Niche Quiz: Find Your Success Plan",
-     "relevance": 0.16,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.164
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
-   "title": "Affiliate Marketing Timeline 2026: 73% Fail Before This",
-   "reason": "not indexed (crawled)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "How Long to Succeed in Affiliate Marketing",
-    "Affiliate Marketing Timeline 2026",
-    "Long to Succeed"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
-     "title": "How Long Does Affiliate Marketing Take to Pay Off? (2026)",
-     "relevance": 0.24,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.248
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
-   "title": "Content Idea Generator: Evidence-First Content Briefs",
-   "reason": "not indexed (crawled)",
-   "how": "anchor",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Content Idea Generator"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-brand-storytelling/",
-     "title": "Brand Storytelling for Bloggers: 5-Step Guide to Loyalty",
-     "relevance": 0.03,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.026
+     "score": 0.09
     }
    ]
   },
@@ -808,21 +892,13 @@
      "relevance": 0.23,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.233
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/content-strategy-guide/",
-     "title": "Affiliate Content Strategy: 2025 Guide for SEO & AEO",
-     "relevance": 0.21,
-     "strength": 0.0,
-     "pagerank": 0.0,
-     "score": 0.208
+     "score": 0.231
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
-   "title": "Best Affiliate Marketing Niches: 8 Durable Picks (2026)",
+   "title": "Best Affiliate Marketing Niches: 8 Durable Picks Ranked",
    "reason": "not indexed (crawled)",
    "how": "anchor",
    "est_clicks": 0.1,
@@ -838,28 +914,12 @@
    },
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-     "title": "How to Make Money with Affiliate Marketing: 2026 Guide",
-     "relevance": 0.19,
-     "strength": 0.1,
-     "pagerank": 0.0725,
-     "score": 0.21
-    },
-    {
-     "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
-     "title": "How to Start an Affiliate Marketing Blog in 2026: Full Guide",
-     "relevance": 0.18,
-     "strength": 1.5,
-     "pagerank": 0.9803,
-     "score": 0.456
-    },
-    {
      "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches/",
      "title": "7 Criteria for Profitable Affiliate Niches (2026 Guide)",
      "relevance": 0.16,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.156
+     "score": 0.155
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/sustainable-content/",
@@ -867,15 +927,15 @@
      "relevance": 0.14,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.137
+     "score": 0.136
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
      "title": "AI Blog Automation Guide: Scale Content & Traffic in 2026",
      "relevance": 0.12,
-     "strength": 0.0,
-     "pagerank": 0.0301,
-     "score": 0.127
+     "strength": 0.1,
+     "pagerank": 0.0779,
+     "score": 0.135
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-success-planner-quiz/",
@@ -890,8 +950,8 @@
      "title": "How to Build an Affiliate Marketing Business (2026 Guide)",
      "relevance": 0.11,
      "strength": 0.1,
-     "pagerank": 0.0438,
-     "score": 0.116
+     "pagerank": 0.0838,
+     "score": 0.122
     },
     {
      "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-register-a-domain-name/",
@@ -899,16 +959,38 @@
      "relevance": 0.1,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.104
+     "score": 0.103
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "title": "Perplexity Affiliate Program: Status & Alternatives",
+   "reason": "recovery: crawled_not_indexed (confirmed)",
+   "how": "related",
+   "est_clicks": 1143.0,
+   "anchors": [
+    "perplexity referral program 2026",
+    "Perplexity Affiliate Program"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/write-with-perplexity/",
+     "title": "How to Use Perplexity AI for Affiliate Content: A Verification-First Workflow",
+     "relevance": 0.32,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.317
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
-   "title": "Affiliate Marketing Compliance: 2026 Rules & Best Practices",
+   "title": "Affiliate Marketing Compliance: Rules & Best Practices",
    "reason": "recovery: crawled_not_indexed (confirmed)",
    "how": "related",
-   "est_clicks": 1095.8,
+   "est_clicks": 1090.8,
    "anchors": [
     "Affiliate Marketing Compliance",
     "Marketing Compliance"
@@ -920,12 +1002,34 @@
    },
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/ai/ethics-for-bloggers/",
-     "title": "AI Ethics for Bloggers: 2026 Standards & Best Practices",
-     "relevance": 0.39,
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/common-affiliate-program-gaps/",
+     "title": "Affiliate Program Gaps & Red Flags: 2025 Affiliate Guide",
+     "relevance": 0.32,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.389
+     "score": 0.32
+    }
+   ]
+  },
+  {
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "title": "How Many Affiliate Programs Should I Join?",
+   "reason": "recovery: not_discovered (confirmed)",
+   "how": "related",
+   "est_clicks": 1086.0,
+   "anchors": [
+    "How Many Affiliate Programs Should You Join?",
+    "How Many Affiliate Programs Should I Join?"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
+     "title": "Claude 2 for Affiliate Marketing: Pro Workflows (2025)",
+     "relevance": 0.35,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.35
     }
    ]
   },
@@ -934,23 +1038,22 @@
    "title": "How to Monetize a Blog: Affiliate Links, Ads and Products",
    "reason": "recovery: not_discovered (confirmed)",
    "how": "related",
-   "est_clicks": 1083.8,
+   "est_clicks": 1079.8,
    "anchors": [
-    "How to Monetize Your Blog in 2026",
+    "How to Monetize Your Blog",
     "How to Monetize a Blog",
-    "Monetize Your Blog in 2026",
     "Monetize Your Blog",
     "Monetize a Blog"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
-     "title": "How to Make Money with Affiliate Marketing: 2026 Guide",
-     "relevance": 0.35,
-     "strength": 0.1,
-     "pagerank": 0.0725,
-     "score": 0.398
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+     "title": "Social Media for Affiliate Marketing: 2026 Strategy Guide",
+     "relevance": 0.34,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.343
     }
    ]
   },
@@ -961,6 +1064,7 @@
    "how": "related",
    "est_clicks": 0.1,
    "anchors": [
+    "How to Write High-Ranking Blog Posts (SEO Guide)",
     "How to Write a Blog Post That Ranks"
    ],
    "context": {},
@@ -968,48 +1072,43 @@
     {
      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
      "title": "Walmart Affiliate Program Guide: 2026 Commissions & Review",
-     "relevance": 0.37,
+     "relevance": 0.36,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.373
+     "score": 0.371
     }
    ]
   },
   {
-   "target": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
-   "title": "AI Strategies & Claude AI Tools for Affiliate Revenue Growth 2026",
+   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "title": "Affiliate Marketing Business: Build Profits in 30 Days",
    "reason": "not indexed (unknown)",
    "how": "related",
    "est_clicks": 0.1,
    "anchors": [
-    "Claude AI for Affiliate Marketing",
-    "Claude AI",
-    "Claude AI Tools"
+    "How to Build an Affiliate Marketing Business",
+    "Build an Affiliate Marketing Business"
    ],
-   "context": {
-    "Claude AI Tools": [
-     "Strategies"
-    ]
-   },
+   "context": {},
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
-     "title": "Claude 2 for Affiliate Marketing: Pro Workflows (2025)",
-     "relevance": 0.35,
+     "url": "https://affiliatemarketingforsuccess.com/blogging/grow-your-affiliate-marketing-blog/",
+     "title": "Grow Your Affiliate Marketing Blog: 2026 Traffic Guide",
+     "relevance": 0.36,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.353
+     "score": 0.363
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
-   "title": "ConvertKit Pricing 2026: The $1,440 Mistake You're Making",
+   "title": "ConvertKit Pricing: The $1,440 Mistake You're Making",
    "reason": "not indexed (unknown)",
    "how": "related",
    "est_clicks": 0.1,
    "anchors": [
-    "ConvertKit Pricing 2026"
+    "ConvertKit Pricing"
    ],
    "context": {},
    "sources": [
@@ -1019,304 +1118,95 @@
      "relevance": 0.34,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.341
+     "score": 0.34
     }
    ]
   },
   {
    "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
-   "title": "Best Email Marketing Tools for Affiliates (2026): 8 Compared",
+   "title": "Best Email Marketing Tools for Affiliates: 8 Compared",
    "reason": "not indexed (unknown)",
    "how": "related",
    "est_clicks": 0.1,
    "anchors": [
-    "email marketing tools affiliate marketers review 2026",
-    "Best Email Marketing Tools for Affiliate Marketers (2026)",
-    "Best Email Marketing Tools for Affiliates (2026)"
+    "Best Email Marketing Tools for Affiliate Marketers",
+    "Best Email Marketing Tools for Affiliates"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
-     "title": "GetResponse vs Mailchimp for Affiliate Marketing: Policy and Cost",
-     "relevance": 0.32,
-     "strength": 0.1,
-     "pagerank": 0.0743,
-     "score": 0.358
-    }
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
-   "title": "NeuronWriter Review 2026: NLP Content Scoring, Pricing & Alternatives",
-   "reason": "not indexed (crawled)",
-   "how": "related",
-   "est_clicks": 0.1,
-   "anchors": [
-    "NeuronWriter Review (2026)",
-    "NeuronWriter Review 2026"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer/",
-     "title": "NeuronWriter vs Surfer: Plans, Limits and Workflow Fit",
-     "relevance": 0.32,
+     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/kit-vs-beehiiv-for-affiliate-newsletters/",
+     "title": "Kit vs beehiiv: Best for Affiliate Newsletters?",
+     "relevance": 0.33,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.323
+     "score": 0.329
     }
    ]
   }
  ],
- "targets": 87,
- "orphans": 2,
+ "targets": 86,
+ "orphans": 0,
  "suppressed": false,
  "stopped": 0,
- "noindex_links": [
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-rephrase-a-sentence/",
-   "inlinks": 24,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
-   "inlinks": 24,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/tools/best-seo-tools-affiliate-marketers/",
-   "inlinks": 11,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/about-us/",
-    "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/grammarly/",
-   "inlinks": 6,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-    "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/semrush/",
-   "inlinks": 5,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-growth-checklist/",
-    "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/cloudways/",
-   "inlinks": 5,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
-    "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
-    "https://affiliatemarketingforsuccess.com/seo/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/review/frase/",
-   "inlinks": 4,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
-    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/surfer-ai/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/blogging/essential-tools-for-a-blogger/",
-   "inlinks": 4,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-    "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/seo/improve-your-ranking-in-seo/",
-   "inlinks": 3,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
-    "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
-    "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
-   "inlinks": 3,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
-    "https://affiliatemarketingforsuccess.com/review/surfer-ai/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/semrush-vs-ahrefs-for-affiliate-marketing/",
-   "inlinks": 3,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-    "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-gap-analysis-metrics/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
-    "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/ai/best-chatgpt-alternatives/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
-    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
-    "https://affiliatemarketingforsuccess.com/review/bramework-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/email-marketing/understanding-email-marketing/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/tools/nexus-ai-free-seo-toolkit/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/"
-   ]
-  },
-  {
-   "target": "https://affiliatemarketingforsuccess.com/ai/ai-future-of-seo/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
-    "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/"
-   ]
-  }
- ],
+ "noindex_links": [],
  "top_hubs": [
   {
    "url": "https://affiliatemarketingforsuccess.com/",
    "pagerank": 1.0,
-   "inlinks": 92
+   "inlinks": 91
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-   "pagerank": 0.9866,
-   "inlinks": 92
+   "pagerank": 0.9941,
+   "inlinks": 91
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
-   "pagerank": 0.9803,
+   "pagerank": 0.9804,
    "inlinks": 92
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-email-sequence-template/",
-   "pagerank": 0.9748,
+   "pagerank": 0.9726,
    "inlinks": 92
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/start-here/",
-   "pagerank": 0.9678,
-   "inlinks": 92
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/blog/",
-   "pagerank": 0.9636,
-   "inlinks": 92
+   "pagerank": 0.9694,
+   "inlinks": 91
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/seo/",
-   "pagerank": 0.9587,
-   "inlinks": 92
+   "pagerank": 0.9657,
+   "inlinks": 91
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/about-us/",
-   "pagerank": 0.9386,
+   "url": "https://affiliatemarketingforsuccess.com/blog/",
+   "pagerank": 0.9614,
    "inlinks": 91
   },
   {
    "url": "https://affiliatemarketingforsuccess.com/editorial-policy/",
-   "pagerank": 0.9217,
+   "pagerank": 0.944,
    "inlinks": 91
   },
   {
+   "url": "https://affiliatemarketingforsuccess.com/about-us/",
+   "pagerank": 0.9386,
+   "inlinks": 90
+  },
+  {
    "url": "https://affiliatemarketingforsuccess.com/about-alexios-lead-researcher-editor/",
-   "pagerank": 0.7171,
-   "inlinks": 80
+   "pagerank": 0.7196,
+   "inlinks": 79
   }
  ],
  "corpus": 323,
- "checked": 61,
- "no_anchor": 32,
- "anchor": 22,
- "related": 7,
+ "checked": 68,
+ "no_anchor": 37,
+ "anchor": 23,
+ "related": 8,
  "cap": 150,
  "low_share": true,
  "expanded": 1

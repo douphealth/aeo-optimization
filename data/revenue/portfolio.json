@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "groups": [],
  "affiliate_clicks": {
@@ -7,9 +7,9 @@
   "sites": [
    {
     "site": "gearuptofit.com",
-    "clicks": 48,
-    "outbound_clicks": 50,
-    "period": "2026-11-22..2026-12-19",
+    "clicks": 42,
+    "outbound_clicks": 44,
+    "period": "2026-11-23..2026-12-20",
     "property": "250003756",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -18,16 +18,16 @@
     "site": "plantastichaven.com",
     "clicks": 1,
     "outbound_clicks": 1,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "378647208",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
    },
    {
     "site": "micegoneguide.com",
-    "clicks": 1,
-    "outbound_clicks": 3,
-    "period": "2026-11-22..2026-12-19",
+    "clicks": 4,
+    "outbound_clicks": 6,
+    "period": "2026-11-23..2026-12-20",
     "property": "546636374",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -36,7 +36,7 @@
     "site": "gearuptogrow.com",
     "clicks": 0,
     "outbound_clicks": 0,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "300847192",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -45,7 +45,7 @@
     "site": "affiliatemarketingforsuccess.com",
     "clicks": 0,
     "outbound_clicks": 1,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "260509481",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -54,7 +54,7 @@
     "site": "frenchyfab.com",
     "clicks": 6,
     "outbound_clicks": 8,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "407291494",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -63,7 +63,7 @@
     "site": "mysticaldigits.com",
     "clicks": 0,
     "outbound_clicks": 0,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "387055444",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -72,7 +72,7 @@
     "site": "efficientgptprompts.com",
     "clicks": 0,
     "outbound_clicks": 0,
-    "period": "2026-11-22..2026-12-19",
+    "period": "2026-11-23..2026-12-20",
     "property": "546666742",
     "kind": "proxy",
     "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"

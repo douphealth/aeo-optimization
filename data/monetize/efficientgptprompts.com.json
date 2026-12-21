@@ -1,28 +1,22 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "summary": {
-  "pages": 490,
-  "monetized": 47,
-  "affiliate_pages": 45,
-  "ad_pages": 1,
+  "pages": 470,
+  "monetized": 41,
+  "affiliate_pages": 40,
+  "ad_pages": 0,
   "email_capture_pages": 1,
   "email_only_pages": 1,
   "multi_channel_pages": 0,
-  "no_channel_pages": 443,
+  "no_channel_pages": 429,
   "no_disclosure": 0
  },
  "items": [
   {
-   "url": "https://efficientgptprompts.com/absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/",
-   "issue": "demand 8, earns nothing",
+   "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
+   "issue": "demand 6, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 7.5
-  },
-  {
-   "url": "https://efficientgptprompts.com/life-lessons-and-morals-story-ideas/",
-   "issue": "demand 5, earns nothing",
-   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 5.3
+   "impact": 5.5
   },
   {
    "url": "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
@@ -34,13 +28,13 @@
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.3
+   "impact": 3.4
   },
   {
    "url": "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.3
+   "impact": 3.4
   },
   {
    "url": "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
@@ -57,12 +51,12 @@
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-16",
-  "end": "2026-12-13",
+  "start": "2026-11-23",
+  "end": "2026-12-20",
   "tracked": false,
   "outbound_clicks": 0,
   "clicks": 0,
-  "sessions": 72,
+  "sessions": 155,
   "amazon_clicks": 0,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [],
@@ -72,8 +66,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "45 audited pages link to Amazon",
+  "amazon_links": "40 audited pages link to Amazon",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-14"
+  "checked": "2026-12-21"
  }
 }

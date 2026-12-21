@@ -1,40 +1,34 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "summary": {
-  "pages": 128,
-  "monetized": 12,
-  "affiliate_pages": 10,
+  "pages": 139,
+  "monetized": 76,
+  "affiliate_pages": 76,
   "ad_pages": 0,
-  "email_capture_pages": 5,
-  "email_only_pages": 2,
-  "multi_channel_pages": 3,
-  "no_channel_pages": 116,
-  "no_disclosure": 1
+  "email_capture_pages": 2,
+  "email_only_pages": 0,
+  "multi_channel_pages": 2,
+  "no_channel_pages": 63,
+  "no_disclosure": 0
  },
  "items": [
   {
-   "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-   "issue": "demand 18, earns nothing",
-   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 17.8
-  },
-  {
    "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-   "issue": "demand 6, earns nothing",
+   "issue": "demand 7, earns nothing",
    "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
-   "impact": 6.5
-  },
-  {
-   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
-   "issue": "affiliate links, no disclosure",
-   "action": "add an affiliate disclosure above the first link (FTC)",
-   "impact": 4.0
+   "impact": 7.1
   },
   {
    "url": "https://mysticaldigits.com/best-numerology-calculator/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.4
+   "impact": 3.3
+  },
+  {
+   "url": "https://mysticaldigits.com/life-path-number-4-compatibility/",
+   "issue": "commercial intent, no affiliate links",
+   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
+   "impact": 3.1
   },
   {
    "url": "https://mysticaldigits.com/review-methodology/",
@@ -45,12 +39,12 @@
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-16",
-  "end": "2026-12-13",
+  "start": "2026-11-23",
+  "end": "2026-12-20",
   "tracked": false,
   "outbound_clicks": 0,
   "clicks": 0,
-  "sessions": 705,
+  "sessions": 518,
   "amazon_clicks": 0,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [],
@@ -60,8 +54,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "9 audited pages link to Amazon",
+  "amazon_links": "76 audited pages link to Amazon",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-14"
+  "checked": "2026-12-21"
  }
 }

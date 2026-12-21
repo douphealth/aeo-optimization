@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "mode": "period-over-period (api)",
  "property": "sc-domain:outdoormisting.com",
  "window": [
-  "2026-11-14",
-  "2026-12-11"
+  "2026-11-21",
+  "2026-12-18"
  ],
  "prior": [
-  "2026-10-17",
-  "2026-11-13"
+  "2026-10-24",
+  "2026-11-20"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 12,
-  "clicks_prior": 7,
-  "impressions": 2238,
-  "impressions_prior": 1620,
-  "position": 25.66,
-  "position_prior": 23.38,
+  "clicks": 9,
+  "clicks_prior": 10,
+  "impressions": 2490,
+  "impressions_prior": 1678,
+  "position": 25.87,
+  "position_prior": 24.27,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,7 +25,7 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 3
+  "unrated": 6
  },
  "low_volume": true,
  "items": [
@@ -34,19 +34,29 @@
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "outdoor cooling solutions",
    "priority": "unrated",
-   "est_clicks": 1.8,
+   "est_clicks": 2.4,
    "basis": "est.",
-   "evidence": "2 URLs share 133 impr.: /popular-outdoor-cooling-brands/ 68%, /outdoor-cooling-solutions-humid-climates/ 23%",
+   "evidence": "2 URLs share 167 impr.: /popular-outdoor-cooling-brands/ 71%, /outdoor-cooling-solutions-humid-climates/ 20%",
    "action": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check."
+  },
+  {
+   "type": "page1_opportunity",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "best outdoor cooling system",
+   "priority": "unrated",
+   "est_clicks": 2.0,
+   "basis": "est.",
+   "evidence": "position 9.72 · 50 impr. · 1 clicks",
+   "action": "Push \"best outdoor cooling system\" from position 9.72 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links."
   },
   {
    "type": "cannibalization",
    "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
    "query": "outdoor cooling",
    "priority": "unrated",
-   "est_clicks": 1.3,
+   "est_clicks": 1.8,
    "basis": "est.",
-   "evidence": "2 URLs share 114 impr.: /outdoor-cooling-solutions-humid-climates/ 16%, /popular-outdoor-cooling-brands/ 75%",
+   "evidence": "2 URLs share 169 impr.: /outdoor-cooling-solutions-humid-climates/ 14%, /popular-outdoor-cooling-brands/ 72%",
    "action": "Consolidate \"outdoor cooling\" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check."
   },
   {
@@ -54,15 +64,49 @@
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "query": "outdoor cooling system",
    "priority": "unrated",
-   "est_clicks": 0.1,
+   "est_clicks": 1.2,
    "basis": "est.",
-   "evidence": "Impr +66%, pos ↓6.9",
+   "evidence": "Impr +84%, pos ↓3.8",
    "action": "Build on momentum for \"outdoor cooling system\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+  },
+  {
+   "type": "cannibalization",
+   "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+   "query": "sustainble cooling for leisure activities",
+   "priority": "unrated",
+   "est_clicks": 0.2,
+   "basis": "est.",
+   "evidence": "2 URLs share 55 impr.: /environmental-impact-outdoor-cooling/ 14%, /future-trends-outdoor-cooling-solutions/ 86%",
+   "action": "Consolidate \"sustainble cooling for leisure activities\" onto /environmental-impact-outdoor-cooling/; merge or redirect the competing URLs after an intent check."
   }
  ],
  "declining_source": "page totals",
  "breakdown": [
+  {
+   "query": "best outdoor cooling system",
+   "clicks": 1,
+   "devices": {
+    "desktop": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 9.83
+    },
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 8.5
+    }
+   },
+   "countries": [
+    {
+     "country": "esp",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
   {
    "query": "acoustics for humid areas",
    "clicks": 0,
@@ -70,7 +114,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 79.0
+     "position": 81.5
     }
    },
    "countries": [],
@@ -90,7 +134,20 @@
    "note": ""
   },
   {
-   "query": "and outdoor systems operating under demanding environmental conditions.",
+   "query": "alfresco cooling",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 71.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "alternative cooling methods",
    "clicks": 0,
    "devices": {
     "desktop": {
@@ -101,34 +158,8 @@
    },
    "countries": [],
    "note": ""
-  },
-  {
-   "query": "backyard cooling",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 18.95
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "best cooling",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 12.0
-    }
-   },
-   "countries": [],
-   "note": ""
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+ "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
 }

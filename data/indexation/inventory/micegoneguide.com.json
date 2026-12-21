@@ -1,29 +1,12 @@
 {
  "status": "measured",
- "checked": "2026-12-07",
+ "checked": "2026-12-21",
  "posts": 30,
- "in_sitemap": 29,
- "outside": 1,
- "share": 0.033,
- "inlink_sources": 30,
- "inlinks_total": 2,
- "outside_urls": [
-  {
-   "url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://micegoneguide.com/humane-mouse-traps/",
-    "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/"
-   ]
-  }
- ],
- "sample": [
-  {
-   "url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "status": 200,
-   "final_url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "noindex": true,
-   "inlinks": 2
-  }
- ]
+ "in_sitemap": 30,
+ "outside": 0,
+ "share": 0.0,
+ "inlink_sources": 0,
+ "inlinks_total": 0,
+ "outside_urls": [],
+ "sample": []
 }

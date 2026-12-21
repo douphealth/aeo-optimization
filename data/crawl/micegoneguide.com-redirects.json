@@ -1,4 +1,32 @@
 {
- "checked": "2026-12-20",
- "links": []
+ "checked": "2026-12-21",
+ "links": [
+  {
+   "source": "https://micegoneguide.com/about-us/",
+   "href": "/contact/",
+   "status": 301,
+   "location": "https://micegoneguide.com/contact-us/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "source": "https://micegoneguide.com/mouse-cleanup-safety/",
+   "href": "/contact/",
+   "status": 301,
+   "location": "https://micegoneguide.com/contact-us/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "source": "https://micegoneguide.com/privacy-policy/",
+   "href": "/contact/",
+   "status": 301,
+   "location": "https://micegoneguide.com/contact-us/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-21"
+  }
+ ]
 }

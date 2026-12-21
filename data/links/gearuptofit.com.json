@@ -1,92 +1,24 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "suggestions": [
   {
-   "target": "https://gearuptofit.com/running/zone-2-running-calculator/",
-   "title": "Zone 2 Running Calculator: Find Your Easy Heart Rate and Pace | GearUpToFit",
-   "reason": "recovery: not_discovered (confirmed)",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Zone 2 Running Calculator"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
-     "title": "Garmin Training Readiness Guide: Fix Accuracy & Recovery Data",
-     "relevance": 0.26,
-     "strength": 0.8,
-     "pagerank": 0.0386,
-     "score": 0.462
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "title": "How to Choose Running Shoes: 6-Step Fit & Gait Guide (2026) | GearUpToFit",
-   "reason": "recovery: crawled_not_indexed (confirmed)",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "how to choose running shoes",
-    "how to choose a running shoes",
-    "quick guide to running shoes",
-    "quick guide to running shoes tips",
-    "Choose Running Shoes"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/shoe-finder/",
-     "title": "Running Shoe Finder: Free AI Quiz for the Perfect Fit",
-     "relevance": 0.49,
-     "strength": 20.7,
-     "pagerank": 0.8056,
-     "score": 10.682
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
-   "title": "Saucony Endorphin Speed 5 Review: Speed Trainer for Workouts | GearUpToFit",
+   "target": "https://gearuptofit.com/review/amazfit-active-max/",
+   "title": "Amazfit Active Max Review: Large AMOLED Watch With Long Battery Life | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "Saucony Endorphin Speed 5 Review",
-    "Saucony Endorphin Speed 5"
+    "Amazfit Active Max Review"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
-     "title": "7 Best Running Shoes Without a Carbon Plate (2026 Guide)",
-     "relevance": 0.28,
-     "strength": 29.5,
-     "pagerank": 0.1185,
-     "score": 8.466
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/improve-your-running-technique/",
-   "title": "Perfect Running Technique: Secrets for Injury-Free Running | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Perfect Running Technique"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/personalized-workout-plan/",
-     "title": "Personalized Workout Plan: 2026 AI Fitness Guide",
-     "relevance": 0.23,
-     "strength": 0.2,
-     "pagerank": 0.0122,
-     "score": 0.277
+     "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+     "title": "Best Budget Smartwatches for Fitness Tracking: 6 Value Picks",
+     "relevance": 0.39,
+     "strength": 1.4,
+     "pagerank": 0.0223,
+     "score": 0.951
     }
    ]
   },
@@ -104,118 +36,50 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
-     "title": "Paleo Training Guide 2026: 7 Primal Fitness Principles",
-     "relevance": 0.22,
-     "strength": 0.0,
-     "pagerank": 0.0123,
-     "score": 0.225
-    },
-    {
      "url": "https://gearuptofit.com/nutrition/diet-for-calisthenics/",
      "title": "Calisthenics Diet Guide 2026: Macros & Meal Plan",
      "relevance": 0.15,
-     "strength": 0.1,
-     "pagerank": 0.0114,
-     "score": 0.159
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/hoka-clifton-pro/",
-   "title": "HOKA Clifton PRO Review 2026: Clifton 10 vs Novablast Rival? | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "HOKA Clifton Pro Review",
-    "HOKA Clifton PRO Review 2026",
-    "HOKA Clifton Pro"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/nike-vomero-plus/",
-     "title": "Nike Vomero Plus Review: ZoomX Performance & Comparison Guide",
-     "relevance": 0.27,
-     "strength": 0.5,
-     "pagerank": 0.0583,
-     "score": 0.42
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
-   "title": "Unlock Your Fitness Potential with Strength Training &amp; Nutrition | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Fitness Beyond BMI"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/",
-     "title": "Ideal Body Weight Calculator: 2026 IBW Charts & Formulas",
-     "relevance": 0.23,
-     "strength": 0.2,
-     "pagerank": 0.0384,
-     "score": 0.276
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/running-stress-management/",
-   "title": "Running for Stress Management: Mental Health Benefits | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Running for Stress Management",
-    "Stress Management"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
-     "title": "Running 2 Miles a Day: Results, Calories & 2026 Guide",
-     "relevance": 0.22,
-     "strength": 0.3,
-     "pagerank": 0.0365,
-     "score": 0.286
-    },
-    {
-     "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-     "title": "How to Track Fitness Progress: 2026 Guide to Metrics & Tools",
-     "relevance": 0.12,
-     "strength": 1.4,
-     "pagerank": 0.0262,
-     "score": 0.295
-    },
-    {
-     "url": "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/",
-     "title": "Metabolic Reset Diet Plan: Fix Metabolism for Weight Loss",
-     "relevance": 0.1,
      "strength": 0.0,
-     "pagerank": 0.0118,
-     "score": 0.107
+     "pagerank": 0.0038,
+     "score": 0.158
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/hoka-bondi-9/",
+   "title": "HOKA Bondi 9 Review: Specs, Fit and Trade-offs | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "HOKA Bondi 9 Review",
+    "HOKA Bondi 9"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+     "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)",
+     "relevance": 0.21,
+     "strength": 13.5,
+     "pagerank": 0.0033,
+     "score": 2.977
     },
     {
-     "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
-     "title": "How to Lose Weight in 2 Weeks: 14-Day Safe Fat Loss Plan",
+     "url": "https://gearuptofit.com/running/return-to-running-after-injury/",
+     "title": "Return to Running After Injury: 8-Week Recovery Guide",
      "relevance": 0.1,
-     "strength": 90.4,
-     "pagerank": 0.0289,
-     "score": 9.134
+     "strength": 0.9,
+     "pagerank": 0.0237,
+     "score": 0.183
     },
     {
-     "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
-     "title": "Billie Eilish Weight Loss: What She Has Actually Said",
-     "relevance": 0.06,
-     "strength": 3.1,
-     "pagerank": 0.0091,
-     "score": 0.247
+     "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+     "title": "Running Surface & Injury Risk: Impact of Concrete vs. Grass",
+     "relevance": 0.1,
+     "strength": 2.1,
+     "pagerank": 0.0058,
+     "score": 0.296
     }
    ]
   },
@@ -231,20 +95,12 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/",
-     "title": "How Many Calories Does HIIT Burn? Estimates by Body Weight",
-     "relevance": 0.21,
-     "strength": 3.7,
-     "pagerank": 0.0228,
-     "score": 0.968
-    },
-    {
      "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
      "title": "Running 2 Miles a Day: Results, Calories & 2026 Guide",
      "relevance": 0.2,
-     "strength": 0.3,
-     "pagerank": 0.0365,
-     "score": 0.262
+     "strength": 0.2,
+     "pagerank": 0.0,
+     "score": 0.251
     }
    ]
   },
@@ -261,85 +117,12 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
-     "title": "How to Gain Weight With a Fast Metabolism (2026 Guide)",
-     "relevance": 0.27,
-     "strength": 11.4,
-     "pagerank": 0.0104,
-     "score": 3.369
-    },
-    {
      "url": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/",
      "title": "Ideal Body Weight Calculator: 2026 IBW Charts & Formulas",
      "relevance": 0.26,
-     "strength": 0.2,
-     "pagerank": 0.0384,
-     "score": 0.315
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
-   "title": "Dual-Energy X-ray Tech Reveals Hidden BMI Analysis Secrets | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Dual-Energy X-ray Tech Reveals Hidden BMI Analysis Secrets"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/",
-     "title": "Lean Body Mass Calculator: Track Muscle & Composition (2026)",
-     "relevance": 0.25,
      "strength": 0.1,
-     "pagerank": 0.0423,
-     "score": 0.271
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "title": "Set Fitness Goals for 2025: Expert Secrets to Stay Motivated | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "How to Set Fitness Goals",
-    "Set Fitness Goals for 2025",
-    "Set Fitness Goals"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-     "title": "How to Track Fitness Progress: 2026 Guide to Metrics & Tools",
-     "relevance": 0.14,
-     "strength": 1.4,
-     "pagerank": 0.0262,
-     "score": 0.329
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/targeting-weight-loss-strategies-beyond-the-calculator/",
-   "title": "Beyond Calorie Counting: Effective Fat Loss Strategies for 2025 | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Beyond Calorie Counting"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/nutrition/700-calories-a-day/",
-     "title": "700 Calorie Diet: Risks, Results & Medical VLCD Guide",
-     "relevance": 0.24,
-     "strength": 0.2,
-     "pagerank": 0.0117,
-     "score": 0.296
+     "pagerank": 0.0127,
+     "score": 0.289
     }
    ]
   },
@@ -357,41 +140,12 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-     "title": "How to Choose Running Shoes: 2026 Guide to Fit & Gait",
-     "relevance": 0.21,
-     "strength": 14.7,
-     "pagerank": 0.9234,
-     "score": 3.341
-    },
-    {
      "url": "https://gearuptofit.com/shoe-finder/",
      "title": "Running Shoe Finder: Free AI Quiz for the Perfect Fit",
      "relevance": 0.2,
-     "strength": 20.7,
-     "pagerank": 0.8056,
-     "score": 4.403
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
-   "title": "Macro &amp; Micronutrient Secrets for Better Health in 2025 | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Nutritional Value Analyzer"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-     "title": "Meal Planning with Calorie Control: 2026 Guide & Planner",
-     "relevance": 0.24,
-     "strength": 0.0,
-     "pagerank": 0.0121,
-     "score": 0.249
+     "strength": 13.7,
+     "pagerank": 0.2608,
+     "score": 2.959
     }
    ]
   },
@@ -412,61 +166,42 @@
      "title": "Lean Body Mass Calculator: Track Muscle & Composition (2026)",
      "relevance": 0.23,
      "strength": 0.1,
-     "pagerank": 0.0423,
-     "score": 0.255
+     "pagerank": 0.014,
+     "score": 0.245
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/garmin-enduro-3/",
+   "title": "Garmin Enduro 3 Review: GPS Battery Life and Solar Limits | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Garmin Enduro 3 Review",
+    "Enduro 3 Review"
+   ],
+   "context": {
+    "Enduro 3 Review": [
+     "Garmin"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/garmin-fenix-8/",
+     "title": "Garmin Fenix 8 Review: AMOLED, Solar & 2026 Battery Guide",
+     "relevance": 0.22,
+     "strength": 3.1,
+     "pagerank": 0.026,
+     "score": 0.916
     },
     {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
-     "title": "Body Fat Calculator 2026: Accurate Body Composition Guide",
-     "relevance": 0.21,
+     "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
+     "title": "Suunto Vertical 2 Review: AMOLED Battery & GPS Accuracy Guide",
+     "relevance": 0.22,
      "strength": 0.1,
-     "pagerank": 0.0366,
-     "score": 0.229
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "title": "CrossFit for Beginners: 12 Week Program | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "crossfit training program",
-    "12-Week CrossFit Program for Beginners",
-    "CrossFit for Beginners"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/personalized-workout-plan/",
-     "title": "Personalized Workout Plan: 2026 AI Fitness Guide",
-     "relevance": 0.21,
-     "strength": 0.2,
-     "pagerank": 0.0122,
-     "score": 0.249
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/bowflex-selecttech-552/",
-   "title": "Bowflex SelectTech 552 Review: Long-Term Durability Test | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Bowflex SelectTech 552 Review",
-    "Bowflex SelectTech 552"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
-     "title": "Dumbbell Strength Training for Women Over 60: 2026 Home Guide",
-     "relevance": 0.13,
-     "strength": 25.8,
-     "pagerank": 0.0338,
-     "score": 3.364
+     "pagerank": 0.0178,
+     "score": 0.242
     }
    ]
   },
@@ -494,6 +229,27 @@
    ]
   },
   {
+   "target": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+   "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews - Gear Up to Fit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Best Running Shoes for Shin Splints 2026"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+     "title": "Running Injuries: 7 Surprising Ways to Prevent Them [2026]",
+     "relevance": 0.26,
+     "strength": 0.0,
+     "pagerank": 0.0033,
+     "score": 0.263
+    }
+   ]
+  },
+  {
    "target": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
    "title": "7 Best Running Shoes for Supination & High Arches (2026) - Gear Up to Fit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
@@ -501,17 +257,18 @@
    "est_clicks": 0.0,
    "anchors": [
     "high arch running shoes",
-    "best running shoes for high arches"
+    "best running shoes for supination",
+    "best running shoe for high arches"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-     "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)",
-     "relevance": 0.32,
-     "strength": 19.8,
-     "pagerank": 0.0091,
-     "score": 6.604
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+     "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews",
+     "relevance": 0.41,
+     "strength": 0.0,
+     "pagerank": 0.0041,
+     "score": 0.419
     }
    ]
   },
@@ -533,103 +290,81 @@
      "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
      "title": "7 Best Running Shoes Without a Carbon Plate (2026 Guide)",
      "relevance": 0.23,
-     "strength": 29.5,
-     "pagerank": 0.1185,
-     "score": 6.995
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/the-best-tdee-calculator/",
-   "title": "Calculate TDEE &amp; Maximize Fat Burn: Proven Methods to Boost Your Metabolic Rate | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Calculate TDEE &amp; Maximize Fat Burn"
-   ],
-   "context": {},
-   "sources": [
+     "strength": 29.0,
+     "pagerank": 0.0254,
+     "score": 6.917
+    },
     {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-     "title": "Meal Planning with Calorie Control: 2026 Guide & Planner",
-     "relevance": 0.38,
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+     "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews",
+     "relevance": 0.19,
      "strength": 0.0,
-     "pagerank": 0.0121,
-     "score": 0.391
-    },
-    {
-     "url": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
-     "title": "How Long to See Weight Loss Results? 2026 Timeline Guide",
-     "relevance": 0.28,
-     "strength": 4.7,
-     "pagerank": 0.0091,
-     "score": 1.594
-    },
-    {
-     "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
-     "title": "How to Gain Weight With a Fast Metabolism (2026 Guide)",
-     "relevance": 0.26,
-     "strength": 11.4,
-     "pagerank": 0.0104,
-     "score": 3.287
-    },
-    {
-     "url": "https://gearuptofit.com/running/running-for-weight-loss/",
-     "title": "Running for Weight Loss: 2026 Guide & Beginner Schedule",
-     "relevance": 0.23,
-     "strength": 0.2,
-     "pagerank": 0.0,
-     "score": 0.283
+     "pagerank": 0.0041,
+     "score": 0.19
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
-   "title": "Best Running Shoes for Heavy Runners 2026: Stable, Cushioned Picks | GearUpToFit",
+   "target": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-3",
+   "title": "Amazfit T-Rex 3 Review: Specs, Battery Life & Who Should Skip It",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "Best Running Shoes for Heavy Runners 2026",
-    "Shoes for Heavy Runners 2026"
-   ],
-   "context": {
-    "Shoes for Heavy Runners 2026": [
-     "Running"
-    ]
-   },
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-     "title": "How to Choose Running Shoes: 2026 Guide to Fit & Gait",
-     "relevance": 0.32,
-     "strength": 14.7,
-     "pagerank": 0.9234,
-     "score": 5.068
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/puma-magmax-2/",
-   "title": "Puma MagMax 2 Reviewed: Lighter, Bouncier High‑Stack Trainer | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Puma MagMax 2 Review",
-    "Puma MagMax 2 Reviewed",
-    "Puma MagMax 2"
+    "Amazfit T-Rex 3"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
-     "title": "New Balance Fresh Foam X More v6 Review: 2026 Comfort King",
-     "relevance": 0.34,
-     "strength": 0.1,
-     "pagerank": 0.0106,
-     "score": 0.362
+     "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+     "title": "Amazfit T-Rex 3 Pro Review: Best Rugged AMOLED Watch 2026?",
+     "relevance": 0.22,
+     "strength": 6.9,
+     "pagerank": 0.0045,
+     "score": 1.721
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-instinct-3-amoled",
+   "title": "Coros Vertix 2S vs Garmin Instinct 3 AMOLED: Which Should You Buy?",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Coros Vertix 2S vs Garmin Instinct 3 AMOLED"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+     "title": "Garmin Instinct 3 Crossover AMOLED Review: 2026 Hybrid Guide",
+     "relevance": 0.23,
+     "strength": 0.0,
+     "pagerank": 0.0037,
+     "score": 0.245
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/bowflex-selecttech-552/",
+   "title": "BowFlex SelectTech 552 Review: Recall, Specs & Alternatives | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Bowflex SelectTech 552 Review",
+    "Bowflex SelectTech 552"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
+     "title": "Dumbbell Strength Training for Women Over 60: 2026 Home Guide",
+     "relevance": 0.13,
+     "strength": 21.1,
+     "pagerank": 0.0138,
+     "score": 2.808
     }
    ]
   },
@@ -650,17 +385,70 @@
      "url": "https://gearuptofit.com/review/apple-watch-series-12/",
      "title": "Apple Watch Series 12 Review for Runners (2026)",
      "relevance": 0.14,
-     "strength": 26.2,
-     "pagerank": 0.0153,
-     "score": 3.744
+     "strength": 27.1,
+     "pagerank": 0.0059,
+     "score": 3.874
     },
     {
      "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
      "title": "Apple Watch Ultra 4 Review: The Two-Day Battery Changes Everything (2026)",
      "relevance": 0.11,
-     "strength": 3.9,
-     "pagerank": 0.036,
-     "score": 0.55
+     "strength": 3.7,
+     "pagerank": 0.0044,
+     "score": 0.525
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
+   "title": "Saucony Endorphin Elite 3 Review 2026: Softer, Bouncier Carbon Marathon Racer | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Saucony Endorphin Elite 3 Review",
+    "Saucony Endorphin Elite 3 Review 2026",
+    "Saucony Endorphin Elite 3"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+     "title": "Li-Ning Feidian 6 Elite Review: Carbon Super Shoe 2026",
+     "relevance": 0.2,
+     "strength": 10.5,
+     "pagerank": 0.0201,
+     "score": 2.293
+    },
+    {
+     "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+     "title": "Running Surface & Injury Risk: Impact of Concrete vs. Grass",
+     "relevance": 0.06,
+     "strength": 2.1,
+     "pagerank": 0.0058,
+     "score": 0.198
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/best-running-shoes-for-plantar-fasciitis/",
+   "title": "7 Best Running Shoes for Plantar Fasciitis | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "7 Best Running Shoes for Plantar Fasciitis",
+    "Running Shoes for Plantar Fasciitis"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+     "title": "Running Injuries: 7 Surprising Ways to Prevent Them [2026]",
+     "relevance": 0.23,
+     "strength": 0.0,
+     "pagerank": 0.0033,
+     "score": 0.232
     }
    ]
   },
@@ -673,17 +461,52 @@
    "anchors": [
     "Garmin Venu 2 Plus Review",
     "Garmin Venu 2 Plus Waterproof Capabilities and Tips",
-    "Garmin Venu 2 Plus"
+    "Garmin Venu 2 Plus",
+    "Venu 2 Plus Review",
+    "Venu 2 Plus",
+    "Venu 2 Plus Waterproof Capabilities"
    ],
-   "context": {},
+   "context": {
+    "Venu 2 Plus Review": [
+     "Garmin"
+    ],
+    "Venu 2 Plus": [
+     "Garmin"
+    ],
+    "Venu 2 Plus Waterproof Capabilities": [
+     "Garmin"
+    ]
+   },
    "sources": [
     {
      "url": "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
      "title": "Eat Like a Celebrity & Stay Lean: 2026 Fat Loss Guide",
      "relevance": 0.11,
-     "strength": 0.1,
-     "pagerank": 0.0334,
-     "score": 0.122
+     "strength": 3.1,
+     "pagerank": 0.0032,
+     "score": 0.437
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
+   "title": "New Balance More v6 Review — Plush Fresh Foam X Max-Cushion Trainer | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "New Balance Fresh Foam X More v6 Review",
+    "Balance Fresh Foam X"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
+     "title": "6 Most Comfortable Running Shoes 2026: Expert Guide",
+     "relevance": 0.22,
+     "strength": 0.7,
+     "pagerank": 0.2037,
+     "score": 0.372
     }
    ]
   },
@@ -702,9 +525,9 @@
      "url": "https://gearuptofit.com/review/amazfit-band-7/",
      "title": "Amazfit Band 7 Review 2026: The Best Budget Fitness Tracker?",
      "relevance": 0.14,
-     "strength": 0.1,
-     "pagerank": 0.0108,
-     "score": 0.145
+     "strength": 0.0,
+     "pagerank": 0.0041,
+     "score": 0.143
     }
    ]
   },
@@ -716,8 +539,7 @@
    "est_clicks": 0.0,
    "anchors": [
     "COROS APEX 4 Review",
-    "COROS APEX 4 Review 2025",
-    "COROS APEX 4"
+    "COROS APEX 4 Review 2025"
    ],
    "context": {},
    "sources": [
@@ -725,32 +547,9 @@
      "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
      "title": "Apple Watch Ultra 4 Review: The Two-Day Battery Changes Everything (2026)",
      "relevance": 0.23,
-     "strength": 3.9,
-     "pagerank": 0.036,
-     "score": 1.12
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
-   "title": "Saucony Endorphin Elite 3 Review 2026: Softer, Bouncier Carbon Marathon Racer | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Saucony Endorphin Elite 3 Review",
-    "Saucony Endorphin Elite 3 Review 2026",
-    "Saucony Endorphin Elite 3"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-     "title": "Running Surface & Injury Risk: Impact of Concrete vs. Grass",
-     "relevance": 0.06,
-     "strength": 2.1,
-     "pagerank": 0.0187,
-     "score": 0.199
+     "strength": 3.7,
+     "pagerank": 0.0044,
+     "score": 1.071
     }
    ]
   },
@@ -771,9 +570,9 @@
      "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
      "title": "Dumbbell Strength Training for Women Over 60: 2026 Home Guide",
      "relevance": 0.21,
-     "strength": 25.8,
-     "pagerank": 0.0338,
-     "score": 5.517
+     "strength": 21.1,
+     "pagerank": 0.0138,
+     "score": 4.542
     }
    ]
   },
@@ -793,9 +592,60 @@
      "url": "https://gearuptofit.com/running/running-outside-for-beginners/",
      "title": "Running Outside for Beginners: 2026 Guide & 8-Week Plan",
      "relevance": 0.2,
-     "strength": 1.3,
-     "pagerank": 0.0188,
-     "score": 0.475
+     "strength": 3.7,
+     "pagerank": 0.0,
+     "score": 0.957
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/suunto-run/",
+   "title": "Suunto Run Review 2025: The Best Budget GPS Running Watch | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Suunto Run Review 2025"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/amazfit-balance-2/",
+     "title": "Amazfit Balance 2 Review: Battery, GPS, & Maps Guide (2026)",
+     "relevance": 0.23,
+     "strength": 0.0,
+     "pagerank": 0.0064,
+     "score": 0.233
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/compare",
+   "title": "179 Watch Comparisons: Apple, Garmin, Samsung, Coros, Polar & More",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Watch comparisons",
+    "179 Watch Comparisons"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+     "title": "Samsung Galaxy Watch 8 Classic Review: Bezel & Fitness Guide",
+     "relevance": 0.16,
+     "strength": 0.1,
+     "pagerank": 0.0048,
+     "score": 0.175
+    },
+    {
+     "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+     "title": "Garmin Forerunner 170 Music Review: AMOLED Run Watch Guide",
+     "relevance": 0.14,
+     "strength": 22.1,
+     "pagerank": 0.0041,
+     "score": 3.296
     }
    ]
   },
@@ -815,9 +665,131 @@
      "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
      "title": "Li-Ning Feidian 6 Elite Review: Carbon Super Shoe 2026",
      "relevance": 0.25,
-     "strength": 14.0,
-     "pagerank": 0.0294,
-     "score": 3.669
+     "strength": 10.5,
+     "pagerank": 0.0201,
+     "score": 2.81
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/watch/amazfit-bip-6",
+   "title": "Amazfit Bip 6 Review: Specs, Battery Life & Who Should Skip It",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Amazfit Bip 6",
+    "Amazfit Bip 6 Review"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+     "title": "Best Budget Smartwatches for Fitness Tracking: 6 Value Picks",
+     "relevance": 0.22,
+     "strength": 1.4,
+     "pagerank": 0.0223,
+     "score": 0.541
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/watch/garmin-venu-sq-2",
+   "title": "Garmin Venu Sq 2 Review: Specs, Battery Life & Who Should Skip It",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Garmin Venu Sq 2"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/garmin-venu-sq-2/",
+     "title": "Garmin Venu Sq 2 Review: AMOLED Fitness Smartwatch Guide",
+     "relevance": 0.19,
+     "strength": 0.0,
+     "pagerank": 0.0045,
+     "score": 0.199
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/watch/apple-watch-ultra-3",
+   "title": "Apple Watch Ultra 3 Review: Specs, Battery Life & Who Should Skip It",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Apple Watch Ultra 3"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
+     "title": "Apple Watch Series 11 Review: The Best GPS Watch for Runners?",
+     "relevance": 0.2,
+     "strength": 3.1,
+     "pagerank": 0.0265,
+     "score": 0.805
+    },
+    {
+     "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+     "title": "Apple Watch vs Garmin 2026: Which Fitness Watch is Best?",
+     "relevance": 0.14,
+     "strength": 0.9,
+     "pagerank": 0.0,
+     "score": 0.269
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/watch/apple-watch-series-11",
+   "title": "Apple Watch Series 11 Review: Specs, Battery Life & Who Should Skip It",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Apple Watch Series 11"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
+     "title": "Apple Watch Series 11 Review: The Best GPS Watch for Runners?",
+     "relevance": 0.2,
+     "strength": 3.1,
+     "pagerank": 0.0265,
+     "score": 0.815
+    },
+    {
+     "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+     "title": "Apple Watch vs Garmin 2026: Which Fitness Watch is Best?",
+     "relevance": 0.13,
+     "strength": 0.9,
+     "pagerank": 0.0,
+     "score": 0.244
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/watch-match/watch/apple-watch-series-12",
+   "title": "Apple Watch Series 12 Review: Specs, Battery Life & Who Should Skip It",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "anchor",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Apple Watch Series 12"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/apple-watch-series-12/",
+     "title": "Apple Watch Series 12 Review for Runners (2026)",
+     "relevance": 0.13,
+     "strength": 27.1,
+     "pagerank": 0.0059,
+     "score": 3.654
     }
    ]
   },
@@ -837,17 +809,17 @@
      "url": "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
      "title": "Running & Strength Training Schedule for Weight Loss (2026)",
      "relevance": 0.22,
-     "strength": 3.7,
-     "pagerank": 0.014,
-     "score": 1.023
+     "strength": 3.6,
+     "pagerank": 0.0044,
+     "score": 1.02
     },
     {
      "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
      "title": "Is 20 Minutes of HIIT Effective? 2026 Science Guide",
      "relevance": 0.16,
-     "strength": 0.1,
-     "pagerank": 0.0104,
-     "score": 0.164
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.162
     }
    ]
   },
@@ -867,9 +839,9 @@
      "url": "https://gearuptofit.com/nutrition/36-hour-fasting/",
      "title": "36-Hour Fasting Guide: Science, Schedule & Safety",
      "relevance": 0.24,
-     "strength": 11.2,
-     "pagerank": 0.0314,
-     "score": 2.903
+     "strength": 10.5,
+     "pagerank": 0.0264,
+     "score": 2.738
     }
    ]
   },
@@ -880,22 +852,17 @@
    "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "Best Running Shoes for Wide Feet 2026",
-    "Shoes for Wide Feet 2026"
+    "Best Running Shoes for Wide Feet 2026"
    ],
-   "context": {
-    "Shoes for Wide Feet 2026": [
-     "Running"
-    ]
-   },
+   "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
-     "title": "How Should Trail Running Shoes Fit? 2026 Sizing Guide",
+     "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
+     "title": "Best Daily Running Shoes: 5 Workhorse Trainers",
      "relevance": 0.2,
-     "strength": 7.6,
-     "pagerank": 0.0099,
-     "score": 1.731
+     "strength": 0.5,
+     "pagerank": 0.2969,
+     "score": 0.296
     }
    ]
   },
@@ -906,139 +873,133 @@
    "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "Garmin Training Readiness Score"
+    "Garmin Training Readiness Score",
+    "Training Readiness Score"
    ],
-   "context": {},
+   "context": {
+    "Training Readiness Score": [
+     "Garmin"
+    ]
+   },
    "sources": [
     {
      "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
      "title": "Garmin Forerunner 170 Music Review: AMOLED Run Watch Guide",
      "relevance": 0.32,
-     "strength": 25.4,
-     "pagerank": 0.0396,
-     "score": 8.45
+     "strength": 22.1,
+     "pagerank": 0.0041,
+     "score": 7.417
     },
     {
-     "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
-     "title": "Apple Watch vs Garmin 2026: Which Fitness Watch is Best?",
+     "url": "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
+     "title": "10 Health Benefits of Wearing a Fitness Tracker (2026 Guide)",
      "relevance": 0.28,
-     "strength": 0.9,
-     "pagerank": 0.0143,
-     "score": 0.531
+     "strength": 7.4,
+     "pagerank": 0.011,
+     "score": 2.388
     },
     {
      "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
      "title": "Samsung Galaxy Watch 8 Classic Review: Bezel & Fitness Guide",
      "relevance": 0.28,
      "strength": 0.1,
-     "pagerank": 0.0127,
-     "score": 0.315
+     "pagerank": 0.0048,
+     "score": 0.314
     },
     {
-     "url": "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
-     "title": "10 Health Benefits of Wearing a Fitness Tracker (2026 Guide)",
+     "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+     "title": "Apple Watch vs Garmin 2026: Which Fitness Watch is Best?",
      "relevance": 0.28,
-     "strength": 9.5,
-     "pagerank": 0.0339,
-     "score": 2.931
+     "strength": 0.9,
+     "pagerank": 0.0,
+     "score": 0.522
     },
     {
      "url": "https://gearuptofit.com/review/apple-watch-series-12/",
      "title": "Apple Watch Series 12 Review for Runners (2026)",
-     "relevance": 0.23,
-     "strength": 26.2,
-     "pagerank": 0.0153,
-     "score": 6.326
+     "relevance": 0.24,
+     "strength": 27.1,
+     "pagerank": 0.0059,
+     "score": 6.638
     },
     {
      "url": "https://gearuptofit.com/review/amazfit-falcon/",
      "title": "Amazfit Falcon Review 2026: Rugged Titanium GPS Watch Guide",
      "relevance": 0.21,
      "strength": 6.1,
-     "pagerank": 0.0102,
-     "score": 1.47
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/hoka-bondi-9/",
-   "title": "HOKA Bondi 9 Review 2026: Specs, Fit and Value | GearUpToFit",
-   "reason": "not indexed (crawled) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "anchor",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Hoka Bondi 9 Review",
-    "HOKA Bondi 9 Review 2026",
-    "Hoka Bondi 9"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-     "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)",
-     "relevance": 0.18,
-     "strength": 19.8,
-     "pagerank": 0.0091,
-     "score": 3.751
+     "pagerank": 0.0036,
+     "score": 1.475
     },
     {
-     "url": "https://gearuptofit.com/running/return-to-running-after-injury/",
-     "title": "Return to Running After Injury: 8-Week Recovery Guide",
-     "relevance": 0.12,
+     "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+     "title": "Garmin Forerunner 165 Review (2026): Specs, Price, Battery & vs 265",
+     "relevance": 0.19,
      "strength": 1.0,
-     "pagerank": 0.072,
-     "score": 0.235
+     "pagerank": 0.0038,
+     "score": 0.391
     },
     {
-     "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-     "title": "Running Surface & Injury Risk: Impact of Concrete vs. Grass",
-     "relevance": 0.11,
-     "strength": 2.1,
-     "pagerank": 0.0187,
-     "score": 0.325
+     "url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
+     "title": "How to Speed Up Metabolism After 60: 5 Science-Backed Tips",
+     "relevance": 0.09,
+     "strength": 0.1,
+     "pagerank": 0.0,
+     "score": 0.108
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
-   "title": "New Balance More v6 Review — Plush Fresh Foam X Max-Cushion Trainer | GearUpToFit",
+   "target": "https://gearuptofit.com/review/hoka-clifton-10/",
+   "title": "HOKA Clifton 10 Review 2026: Plush Daily Trainer for Running, Walking & All-Day Comfort | GearUpToFit",
    "reason": "not indexed (crawled) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "anchor",
    "est_clicks": 0.0,
    "anchors": [
-    "New Balance Fresh Foam X More v6 Review",
-    "Balance Fresh Foam X"
+    "HOKA Clifton 10 Review",
+    "HOKA Clifton 10 Review 2026",
+    "HOKA Clifton 10"
    ],
    "context": {},
    "sources": [
     {
      "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
      "title": "6 Most Comfortable Running Shoes 2026: Expert Guide",
-     "relevance": 0.22,
-     "strength": 1.5,
-     "pagerank": 0.7059,
-     "score": 0.552
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
-   "title": "Athlete Nutrition Plan: Carbs and Protein per kg, With a 7-Day Menu | GearUpToFit",
-   "reason": "recovery: crawled_not_indexed (confirmed)",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Athlete Nutrition Plan"
-   ],
-   "context": {},
-   "sources": [
+     "relevance": 0.35,
+     "strength": 0.7,
+     "pagerank": 0.2037,
+     "score": 0.597
+    },
     {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-     "title": "Meal Planning with Calorie Control: 2026 Guide & Planner",
-     "relevance": 0.31,
+     "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+     "title": "7 Best Running Shoes Without a Carbon Plate (2026 Guide)",
+     "relevance": 0.23,
+     "strength": 29.0,
+     "pagerank": 0.0254,
+     "score": 6.765
+    },
+    {
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+     "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews",
+     "relevance": 0.21,
      "strength": 0.0,
-     "pagerank": 0.0121,
-     "score": 0.325
+     "pagerank": 0.0041,
+     "score": 0.216
+    },
+    {
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+     "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews)",
+     "relevance": 0.2,
+     "strength": 13.5,
+     "pagerank": 0.0033,
+     "score": 2.892
+    },
+    {
+     "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
+     "title": "7 Best Running Shoes for Supination & High Arches (2026)",
+     "relevance": 0.18,
+     "strength": 29.5,
+     "pagerank": 0.0035,
+     "score": 5.536
     }
    ]
   },
@@ -1057,9 +1018,9 @@
      "url": "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
      "title": "10 Health Benefits of Wearing a Fitness Tracker (2026 Guide)",
      "relevance": 0.32,
-     "strength": 9.5,
-     "pagerank": 0.0339,
-     "score": 3.35
+     "strength": 7.4,
+     "pagerank": 0.011,
+     "score": 2.689
     }
    ]
   },
@@ -1081,8 +1042,29 @@
      "title": "Suunto Vertical 2 Review: AMOLED Battery & GPS Accuracy Guide",
      "relevance": 0.3,
      "strength": 0.1,
-     "pagerank": 0.0503,
-     "score": 0.339
+     "pagerank": 0.0178,
+     "score": 0.33
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/",
+   "title": "Benefits of a Daily Running Routine for Your Health and Wellness | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Benefits of Running a Mile a Day"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
+     "title": "Running 2 Miles a Day: Results, Calories & 2026 Guide",
+     "relevance": 0.31,
+     "strength": 0.2,
+     "pagerank": 0.0,
+     "score": 0.381
     }
    ]
   },
@@ -1104,9 +1086,9 @@
      "url": "https://gearuptofit.com/fitness/the-best-full-body-stretching-routine-for-flexibility/",
      "title": "Full Body Stretching Routine for Flexibility: How to Build One That Works",
      "relevance": 0.3,
-     "strength": 3.2,
-     "pagerank": 0.0176,
-     "score": 1.263
+     "strength": 1.9,
+     "pagerank": 0.0042,
+     "score": 0.878
     }
    ]
   },
@@ -1125,9 +1107,9 @@
      "url": "https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/",
      "title": "How Many Calories Does HIIT Burn? Estimates by Body Weight",
      "relevance": 0.4,
-     "strength": 3.7,
-     "pagerank": 0.0228,
-     "score": 1.848
+     "strength": 6.7,
+     "pagerank": 0.0057,
+     "score": 3.042
     }
    ]
   },
@@ -1143,35 +1125,33 @@
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
-     "title": "Boxing for Weight Loss Results: Calories, Realistic Timeline and Beginner Workouts",
-     "relevance": 0.4,
-     "strength": 3.2,
-     "pagerank": 0.0163,
-     "score": 1.656
+     "url": "https://gearuptofit.com/running/running-vs-walking-calories/",
+     "title": "Running vs Walking Calories: Per Minute and Per Mile",
+     "relevance": 0.45,
+     "strength": 0.2,
+     "pagerank": 0.0036,
+     "score": 0.528
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
-   "title": "How to Gain Weight With a Fast Metabolism: Realistic Plan | GearUpToFit",
+   "target": "https://gearuptofit.com/running/improve-your-running-technique/",
+   "title": "Perfect Running Technique: Secrets for Injury-Free Running | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "how to gain weight with fast metabolism",
-    "how to gain weight with a fast metabolism",
-    "how to gain weight fast with fast metabolism"
+    "Perfect Running Technique"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/health/supplements/ranking-the-best-supplements-that-gain-weight/",
-     "title": "Best Weight Gain Supplements: What the Evidence Supports",
-     "relevance": 0.31,
-     "strength": 0.3,
-     "pagerank": 0.0087,
-     "score": 0.4
+     "url": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+     "title": "Running Injuries: 7 Surprising Ways to Prevent Them [2026]",
+     "relevance": 0.37,
+     "strength": 0.0,
+     "pagerank": 0.0033,
+     "score": 0.383
     }
    ]
   },
@@ -1191,52 +1171,9 @@
      "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete/",
      "title": "Athlete Nutrition Plan: 2026 Guide to Macros & Fueling",
      "relevance": 0.32,
-     "strength": 220.4,
-     "pagerank": 0.0355,
-     "score": 71.235
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/running/how-to-increase-stamina-for-running/",
-   "title": "Proper Running Form Tips to Boost Endurance & Performance | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "How to Increase Running Stamina",
-    "Increase Running Stamina"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
-     "title": "Running 2 Miles a Day: Results, Calories & 2026 Guide",
-     "relevance": 0.33,
-     "strength": 0.3,
-     "pagerank": 0.0365,
-     "score": 0.432
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss/",
-   "title": "2025 Proven HIIT for Weight Loss: Effective Strategies Revealed | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "2025 Proven HIIT for Weight Loss"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
-     "title": "Is 20 Minutes of HIIT Effective? 2026 Science Guide",
-     "relevance": 0.31,
-     "strength": 0.1,
-     "pagerank": 0.0104,
-     "score": 0.326
+     "strength": 151.8,
+     "pagerank": 0.0,
+     "score": 49.261
     }
    ]
   },
@@ -1255,54 +1192,9 @@
      "url": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
      "title": "7 Best Post-Run Cool-Down Stretches for Fast Recovery",
      "relevance": 0.35,
-     "strength": 0.4,
-     "pagerank": 0.0141,
-     "score": 0.488
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
-   "title": "Apple Watch vs Garmin 2026: Key Fitness Differences Explored | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Apple Watch vs Garmin 2026"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
-     "title": "Apple Watch Ultra 4 Review: The Two-Day Battery Changes Everything (2026)",
-     "relevance": 0.33,
-     "strength": 3.9,
-     "pagerank": 0.036,
-     "score": 1.63
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
-   "title": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "forerunner 170 music",
-    "garmin forerunner 170 music review",
-    "garmin forerunner 170 music",
-    "Garmin Forerunner 170 Music Review 2026"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
-     "title": "Garmin Forerunner 165 Review (2026): Specs, Price, Battery & vs 265",
-     "relevance": 0.32,
-     "strength": 1.4,
-     "pagerank": 0.0105,
-     "score": 0.747
+     "strength": 0.5,
+     "pagerank": 0.0046,
+     "score": 0.538
     }
    ]
   },
@@ -1322,9 +1214,82 @@
      "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator/",
      "title": "Body Fat Calculator 2026: Accurate Body Composition Guide",
      "relevance": 0.37,
-     "strength": 0.1,
-     "pagerank": 0.0366,
-     "score": 0.4
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.378
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness/personalized-workout-plan/",
+   "title": "How to Create a Personalized Workout Plan (Step by Step) | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Personalized Workout Plan"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+     "title": "CrossFit vs Bootcamp: 2026 Comparison & Fitness Guide",
+     "relevance": 0.31,
+     "strength": 0.0,
+     "pagerank": 0.0062,
+     "score": 0.32
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "title": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "garmin forerunner 170 music review",
+    "Garmin Forerunner 170 Music Review 2026",
+    "Forerunner 170 Music Review",
+    "Forerunner 170 Music Review 2026"
+   ],
+   "context": {
+    "Forerunner 170 Music Review": [
+     "Garmin"
+    ],
+    "Forerunner 170 Music Review 2026": [
+     "Garmin"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+     "title": "Garmin Forerunner 165 Review (2026): Specs, Price, Battery & vs 265",
+     "relevance": 0.32,
+     "strength": 1.0,
+     "pagerank": 0.0038,
+     "score": 0.65
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+   "title": "Strength Training for Runners: Unlock Proven Injury Prevention Tips | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Strength Training for Runners"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
+     "title": "Negative Side Effects of Rebounding: Safety & Risks Guide",
+     "relevance": 0.37,
+     "strength": 8.1,
+     "pagerank": 0.0073,
+     "score": 3.324
     }
    ]
   },
@@ -1343,31 +1308,30 @@
      "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
      "title": "How to Gain Weight With a Fast Metabolism (2026 Guide)",
      "relevance": 0.37,
-     "strength": 11.4,
-     "pagerank": 0.0104,
-     "score": 4.617
+     "strength": 3.4,
+     "pagerank": 0.0,
+     "score": 1.652
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
-   "title": "adidas Hyperboost Edge Review: Is This Super Trainer Worth It? | GearUpToFit",
+   "target": "https://gearuptofit.com/fitness-and-health-calculators/targeting-weight-loss-strategies-beyond-the-calculator/",
+   "title": "Beyond Calorie Counting: Effective Fat Loss Strategies for 2025 | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "Adidas Hyperboost Edge Review",
-    "Adidas Hyperboost Edge"
+    "Beyond Calorie Counting"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
-     "title": "Adios Pro 4 vs Metaspeed Sky & Edge Paris: 2026 Race Shoe Guide",
-     "relevance": 0.3,
-     "strength": 3.1,
-     "pagerank": 0.0362,
-     "score": 1.25
+     "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit/",
+     "title": "Is 20 Minutes of HIIT Effective? 2026 Science Guide",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.371
     }
    ]
   },
@@ -1385,10 +1349,10 @@
     {
      "url": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
      "title": "1250 Calorie Meal Plan: 7-Day Guide & Weight Loss Risks",
-     "relevance": 0.31,
+     "relevance": 0.3,
      "strength": 0.1,
-     "pagerank": 0.0091,
-     "score": 0.334
+     "pagerank": 0.0037,
+     "score": 0.331
     }
    ]
   },
@@ -1408,29 +1372,50 @@
      "title": "Lean Body Mass Calculator: Track Muscle & Composition (2026)",
      "relevance": 0.35,
      "strength": 0.1,
-     "pagerank": 0.0423,
-     "score": 0.39
+     "pagerank": 0.014,
+     "score": 0.375
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness/get-out-of-shape/",
-   "title": "Getting Back Into Shape: Proven Strategies to Prevent Weight Gain | GearUpToFit",
+   "target": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+   "title": "CrossFit vs Bootcamp: Which Fitness Method Works Best? | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "Getting Back Into Shape"
+    "CrossFit vs Bootcamp"
    ],
    "context": {},
    "sources": [
     {
      "url": "https://gearuptofit.com/fitness/personalized-workout-plan/",
      "title": "Personalized Workout Plan: 2026 AI Fitness Guide",
-     "relevance": 0.32,
+     "relevance": 0.31,
      "strength": 0.2,
-     "pagerank": 0.0122,
-     "score": 0.377
+     "pagerank": 0.0043,
+     "score": 0.381
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/running-vs-walking-calories/",
+   "title": "Running vs Walking Calories: Which Burns More? | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Running vs Walking Calories"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
+     "title": "Boxing for Weight Loss Results: Calories, Realistic Timeline and Beginner Workouts",
+     "relevance": 0.34,
+     "strength": 3.1,
+     "pagerank": 0.0036,
+     "score": 1.423
     }
    ]
   },
@@ -1441,7 +1426,6 @@
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "10 strengthening exercises",
     "10 Best Strength Training Exercises to Build Muscle"
    ],
    "context": {},
@@ -1450,9 +1434,9 @@
      "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
      "title": "Dumbbell Strength Training for Women Over 60: 2026 Home Guide",
      "relevance": 0.3,
-     "strength": 25.8,
-     "pagerank": 0.0338,
-     "score": 8.146
+     "strength": 21.1,
+     "pagerank": 0.0138,
+     "score": 6.674
     }
    ]
   },
@@ -1471,64 +1455,9 @@
      "url": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
      "title": "7 Best Raspberry Ketone Supplements 2026: Fat Burner Rankings",
      "relevance": 0.34,
-     "strength": 0.1,
-     "pagerank": 0.0102,
-     "score": 0.356
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/galaxy-watch-ultra/",
-   "title": "Samsung Watch Ultra Tips: Maximize Your Device’s Features | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Galaxy Watch Ultra",
-    "Samsung Watch Ultra Tips"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/review/amazfit-band-7/",
-     "title": "Amazfit Band 7 Review 2026: The Best Budget Fitness Tracker?",
-     "relevance": 0.3,
-     "strength": 0.1,
-     "pagerank": 0.0108,
-     "score": 0.317
-    }
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
-   "title": "Best Running Shoes for Overpronation: Stability Shoe Guide | GearUpToFit",
-   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
-   "how": "related",
-   "est_clicks": 0.0,
-   "anchors": [
-    "Best Running Shoes for Overpronation 2026",
-    "Best Running Shoes for Overpronation",
-    "Running Shoes for Overpronation 2026",
-    "Shoes for Overpronation 2026",
-    "Running Shoes for Overpronation",
-    "Shoes for Overpronation"
-   ],
-   "context": {
-    "Shoes for Overpronation 2026": [
-     "Running"
-    ],
-    "Shoes for Overpronation": [
-     "Running"
-    ]
-   },
-   "sources": [
-    {
-     "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-     "title": "How to Choose Running Shoes: 2026 Guide to Fit & Gait",
-     "relevance": 0.34,
-     "strength": 14.7,
-     "pagerank": 0.9234,
-     "score": 5.413
+     "strength": 0.0,
+     "pagerank": 0.0033,
+     "score": 0.353
     }
    ]
   },
@@ -1549,9 +1478,9 @@
      "url": "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
      "title": "7 Breathing Exercises for Runners to Boost Lung Power",
      "relevance": 0.31,
-     "strength": 12.7,
-     "pagerank": 0.0121,
-     "score": 4.253
+     "strength": 15.9,
+     "pagerank": 0.0049,
+     "score": 5.264
     }
    ]
   },
@@ -1562,39 +1491,48 @@
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "COROS Pace Pro Review",
-    "COROS Pace Pro"
+    "COROS Pace Pro Review"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/review/garmin-venu-sq-2/",
-     "title": "Garmin Venu Sq 2 Review: AMOLED Fitness Smartwatch Guide",
+     "url": "https://gearuptofit.com/review/amazfit-band-7/",
+     "title": "Amazfit Band 7 Review 2026: The Best Budget Fitness Tracker?",
      "relevance": 0.32,
      "strength": 0.0,
-     "pagerank": 0.0126,
-     "score": 0.334
+     "pagerank": 0.0041,
+     "score": 0.339
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr/",
-   "title": "Calculate BMI &amp; BMR Quickly: Boost Your Fitness in 2025 | GearUpToFit",
+   "target": "https://gearuptofit.com/review/garmin-fenix-7x-review/",
+   "title": "Garmin Fenix 7X Pro Solar Review: Power & Durability Insights | GearUpToFit",
    "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "Calculate BMI &amp; BMR Quickly"
+    "Garmin Fenix 7X Pro Solar Review",
+    "Garmin Fenix 7X Pro Solar",
+    "Fenix 7X Pro Solar Review",
+    "Fenix 7X Pro Solar"
    ],
-   "context": {},
+   "context": {
+    "Fenix 7X Pro Solar Review": [
+     "Garmin"
+    ],
+    "Fenix 7X Pro Solar": [
+     "Garmin"
+    ]
+   },
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/",
-     "title": "Ideal Body Weight Calculator: 2026 IBW Charts & Formulas",
-     "relevance": 0.31,
-     "strength": 0.2,
-     "pagerank": 0.0384,
-     "score": 0.37
+     "url": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
+     "title": "Garmin Tactix Delta Solar Review: 2026 Tactical Guide",
+     "relevance": 0.34,
+     "strength": 0.0,
+     "pagerank": 0.0034,
+     "score": 0.345
     }
    ]
   },
@@ -1605,17 +1543,71 @@
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "Garmin Instinct 3 vs Fenix 8"
+    "Garmin Instinct 3 vs Fenix 8",
+    "Instinct 3 vs Fenix 8"
    ],
-   "context": {},
+   "context": {
+    "Instinct 3 vs Fenix 8": [
+     "Garmin"
+    ]
+   },
    "sources": [
     {
      "url": "https://gearuptofit.com/review/garmin-instinct-3/",
      "title": "Garmin Instinct 3 Review: Solar, AMOLED & 2026 Specs Guide",
      "relevance": 0.32,
-     "strength": 0.4,
-     "pagerank": 0.01,
-     "score": 0.455
+     "strength": 0.2,
+     "pagerank": 0.0,
+     "score": 0.399
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+   "title": "Adidas Hyperboost Edge Review: Specs, Fit and Caveats | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Adidas Hyperboost Edge Review",
+    "Adidas Hyperboost Edge"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/review/puma-magmax-2/",
+     "title": "Puma MagMax 2 Review: Lighter High-Stack Long Run Shoe",
+     "relevance": 0.3,
+     "strength": 0.1,
+     "pagerank": 0.0035,
+     "score": 0.339
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
+   "title": "7 Proven Secrets to Master Your BMI for Optimal Health in 2024 | GearUpToFit",
+   "reason": "not indexed (unknown) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
+   "how": "related",
+   "est_clicks": 0.0,
+   "anchors": [
+    "Secrets to Master Your BMI",
+    "BMI for Optimal Health",
+    "Master Your BMI"
+   ],
+   "context": {
+    "Secrets to Master Your BMI": [
+     "Proven"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://gearuptofit.com/fitness-and-health-calculators/ideal-body-weight-ibw-calculator/",
+     "title": "Ideal Body Weight Calculator: 2026 IBW Charts & Formulas",
+     "relevance": 0.36,
+     "strength": 0.1,
+     "pagerank": 0.0127,
+     "score": 0.396
     }
    ]
   },
@@ -1635,36 +1627,37 @@
      "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
      "title": "Nike Pegasus Turbo Review: ZoomX Performance & Durability",
      "relevance": 0.35,
-     "strength": 0.1,
-     "pagerank": 0.037,
-     "score": 0.39
+     "strength": 3.4,
+     "pagerank": 0.0039,
+     "score": 1.543
     }
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts/",
-   "title": "Shocking Benefits of High-Intensity HIIT Workouts in 2025 | GearUpToFit",
+   "target": "https://gearuptofit.com/review/amazfit-band-7/",
+   "title": "Amazon Fitness Secret: Amazfit Band 7 Review & Waterproof Features | GearUpToFit",
    "reason": "not indexed (crawled) · for Bing and readers: Google suppresses the site, so this does not get it indexed",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "Shocking Benefits of High-Intensity HIIT Workouts in 2025"
+    "Amazfit Band 7 Review 2026",
+    "Amazon Fitness Secret"
    ],
    "context": {},
    "sources": [
     {
-     "url": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
-     "title": "Does Calisthenics Burn Fat? 2026 Science-Backed Guide",
-     "relevance": 0.32,
-     "strength": 3.1,
-     "pagerank": 0.0,
-     "score": 1.297
+     "url": "https://gearuptofit.com/review/garmin-venu-sq-2/",
+     "title": "Garmin Venu Sq 2 Review: AMOLED Fitness Smartwatch Guide",
+     "relevance": 0.36,
+     "strength": 0.0,
+     "pagerank": 0.0045,
+     "score": 0.365
     }
    ]
   }
  ],
- "targets": 449,
- "orphans": 40,
+ "targets": 574,
+ "orphans": 39,
  "suppressed": true,
  "stopped": 0,
  "noindex_links": [
@@ -1672,19 +1665,27 @@
    "target": "https://gearuptofit.com/review/5k-training-plan/",
    "inlinks": 5,
    "linked_from": [
-    "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
     "https://gearuptofit.com/review/amazfit-falcon/",
     "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
-    "https://gearuptofit.com/running/creatine-for-runners/",
-    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/"
+    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
+    "https://gearuptofit.com/running/how-to-get-better-at-running/",
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/health/metabolic-health/",
+   "target": "https://gearuptofit.com/review/running-shoes/asics-mens-gt-2000-8-running-shoes/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
-    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/"
+    "https://gearuptofit.com/nutrition/healthy-food-to-boost-your-energy-levels/",
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/",
+    "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/"
    ]
   },
   {
@@ -1699,55 +1700,63 @@
    "target": "https://gearuptofit.com/health/metabolism-makeover/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-    "https://gearuptofit.com/review/apple-watch-ultra-2/"
+    "https://gearuptofit.com/review/apple-watch-ultra-2/",
+    "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/weight-loss/foods-speed-up-metabolism-and-burn-fat/",
+   "target": "https://gearuptofit.com/fitness/resting-metabolic-rate-rmr-calculation-tool/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
-    "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/"
+    "https://gearuptofit.com/running/essential-outdoor-running-gear/",
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/weight-loss/calorie-calculation-tool/",
+   "target": "https://gearuptofit.com/running/running-socks-blister-prevention/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/",
-    "https://gearuptofit.com/weight-loss/40-40-20-diet-meal-plans/"
+    "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "target": "https://gearuptofit.com/review/the-best-fitness-tracking-watches/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
-    "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/"
+    "https://gearuptofit.com/running/how-to-get-better-at-running/",
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/health/5-fun-forms-of-summer-exercise-to-keep-you-active/",
+   "target": "https://gearuptofit.com/fitness/how-to-lead-a-healthier-life/",
    "inlinks": 2,
    "linked_from": [
     "https://gearuptofit.com/nutrition/best-keto-supplements/",
-    "https://gearuptofit.com/running/does-running-make-you-lose-weight/"
+    "https://gearuptofit.com/running/how-to-get-better-at-running/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/fitness/the-importance-of-zone-two-cardio/",
+   "target": "https://gearuptofit.com/nutrition/protein-is-the-key-to-optimal-health/",
    "inlinks": 2,
    "linked_from": [
-    "https://gearuptofit.com/nutrition/plant-based-pre-workout-foods/",
-    "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/"
+    "https://gearuptofit.com/nutrition/best-keto-supplements/",
+    "https://gearuptofit.com/running/how-to-get-better-at-running/"
    ]
   },
   {
-   "target": "https://gearuptofit.com/review/running-shoes/asics-mens-gt-2000-8-running-shoes/",
+   "target": "https://gearuptofit.com/running/cross-training-for-runners/",
+   "inlinks": 2,
+   "linked_from": [
+    "https://gearuptofit.com/running/creatine-for-runners/",
+    "https://gearuptofit.com/running/how-to-get-better-at-running/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/health/metabolic-health/",
    "inlinks": 1,
    "linked_from": [
-    "https://gearuptofit.com/nutrition/healthy-food-to-boost-your-energy-levels/"
+    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/"
    ]
   },
   {
@@ -1758,38 +1767,17 @@
    ]
   },
   {
-   "target": "https://gearuptofit.com/running/how-to-get-better-at-running/",
+   "target": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
    "inlinks": 1,
    "linked_from": [
-    "https://gearuptofit.com/fitness/how-carbs-can-impact-performance/"
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/"
+    "https://gearuptofit.com/running/how-to-get-better-at-running/"
    ]
   },
   {
    "target": "https://gearuptofit.com/fitness/benefits-of-adding-an-upright-bike-to-your-workout/",
    "inlinks": 1,
    "linked_from": [
-    "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/"
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/review/best-gps-running-watches-for-marathon-beginners/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptofit.com/running/creatine-for-runners/"
-   ]
-  },
-  {
-   "target": "https://gearuptofit.com/nutrition/low-calorie-meal-prep-ideas/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/"
+    "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/"
    ]
   },
   {
@@ -1812,66 +1800,80 @@
    "linked_from": [
     "https://gearuptofit.com/weight-loss/the-metabolic-reset-diet-plan/"
    ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/running/how-to-get-better-at-running/"
+   ]
+  },
+  {
+   "target": "https://gearuptofit.com/fitness/pre-workout-vs-post-workout/",
+   "inlinks": 1,
+   "linked_from": [
+    "https://gearuptofit.com/running/creatine-for-runners/"
+   ]
   }
  ],
  "top_hubs": [
   {
-   "url": "https://gearuptofit.com/",
+   "url": "https://gearuptofit.com/watch-match/",
    "pagerank": 1.0,
-   "inlinks": 464
+   "inlinks": 587
   },
   {
-   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "pagerank": 0.9615,
-   "inlinks": 457
+   "url": "https://gearuptofit.com/watch-match/methodology",
+   "pagerank": 0.3184,
+   "inlinks": 146
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes/",
-   "pagerank": 0.9318,
-   "inlinks": 455
+   "pagerank": 0.2981,
+   "inlinks": 426
   },
   {
-   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "pagerank": 0.9234,
-   "inlinks": 455
+   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "pagerank": 0.2969,
+   "inlinks": 426
   },
   {
-   "url": "https://gearuptofit.com/running/",
-   "pagerank": 0.8702,
-   "inlinks": 463
+   "url": "https://gearuptofit.com/",
+   "pagerank": 0.2845,
+   "inlinks": 433
   },
   {
    "url": "https://gearuptofit.com/reviews/",
-   "pagerank": 0.8645,
-   "inlinks": 461
+   "pagerank": 0.2799,
+   "inlinks": 463
+  },
+  {
+   "url": "https://gearuptofit.com/running/",
+   "pagerank": 0.2784,
+   "inlinks": 420
   },
   {
    "url": "https://gearuptofit.com/nutrition/",
-   "pagerank": 0.8124,
-   "inlinks": 459
-  },
-  {
-   "url": "https://gearuptofit.com/watch-match/",
-   "pagerank": 0.8056,
-   "inlinks": 460
+   "pagerank": 0.2612,
+   "inlinks": 419
   },
   {
    "url": "https://gearuptofit.com/shoe-finder/",
-   "pagerank": 0.8056,
-   "inlinks": 460
+   "pagerank": 0.2608,
+   "inlinks": 429
   },
   {
    "url": "https://gearuptofit.com/calculators/",
-   "pagerank": 0.7516,
-   "inlinks": 458
+   "pagerank": 0.2404,
+   "inlinks": 415
   }
  ],
  "corpus": 1381,
- "checked": 348,
- "no_anchor": 281,
- "anchor": 38,
+ "checked": 432,
+ "no_anchor": 366,
+ "anchor": 37,
  "related": 29,
  "cap": 150,
  "low_share": true,
- "expanded": 1
+ "expanded": 4
 }

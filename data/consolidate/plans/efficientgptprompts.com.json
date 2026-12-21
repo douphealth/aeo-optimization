@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20",
- "share": 0.288,
+ "date": "2026-12-21",
+ "share": 0.313,
  "blockers": [],
  "clusters": [
   {
@@ -13,13 +13,13 @@
     "ai_referrals": 0,
     "indexed": true,
     "internal_inlinks": 15,
-    "words": 830,
+    "words": 809,
     "published": "2024-06-09",
     "title": "Alien Encounter Horror Prompts",
     "windows": {
-     "google": "2025-08-04..2026-12-17 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-21..2026-12-17",
-     "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+     "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-22..2026-12-18",
+     "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
      "ga4": "2026-09-16..2026-12-14 (546666742)",
      "ai": "since 2026-10-03"
@@ -28,7 +28,7 @@
     "backlinks": "0 (Bing inbound links, 2026-12-16)"
    },
    "keeper_ok": false,
-   "keeper_why": "owner edit: edited 2026-12-18 and no engine save explains it",
+   "keeper_why": "owner edit: edited 2026-12-20 and no engine save explains it",
    "weak": [
     {
      "url": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
@@ -45,9 +45,9 @@
       "published": "2024-05-04",
       "title": "Alien Encounter YA Story Prompts",
       "windows": {
-       "google": "2025-08-04..2026-12-17 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-21..2026-12-17",
-       "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+       "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-22..2026-12-18",
+       "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
        "ga4": "2026-09-16..2026-12-14 (546666742)",
        "ai": "since 2026-10-03"
@@ -63,14 +63,14 @@
       "relaxed": true
      },
      "query_share": null,
-     "why": "owner edit: edited 2026-12-18 and no engine save explains it"
+     "why": "owner edit: edited 2026-12-20 and no engine save explains it"
     }
    ]
   }
  ],
  "merges": [],
  "skipped": {
-  "owner edit: edited 2026-12-18 and no engine save explains it": 1
+  "owner edit: edited 2026-12-20 and no engine save explains it": 1
  },
  "engine_edits": {
   "not_read": [

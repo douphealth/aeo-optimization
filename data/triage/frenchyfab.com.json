@@ -1,25 +1,135 @@
 {
- "updated": "2026-12-14",
- "urls": 166,
+ "updated": "2026-12-21",
+ "urls": 167,
  "counts": {
-  "indexable-not-indexed": 120,
-  "unclassified": 16,
-  "healthy-indexed": 30
+  "indexable-not-indexed": 107,
+  "unclassified": 27,
+  "healthy-indexed": 33
  },
  "risk": {
-  "high": 71,
-  "medium": 65,
-  "low": 30
+  "high": 66,
+  "medium": 68,
+  "low": 33
  },
  "status_sources": {
-  "crawl": 150,
-  "none": 16
+  "crawl": 140,
+  "none": 27
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,
  "confirmed_5xx": [],
  "review": [],
- "noindex_review": null,
+ "noindex_review": {
+  "checked": "2026-12-21",
+  "posts": 140,
+  "outside": 15,
+  "groups": {
+   "lift_noindex": {
+    "count": 2,
+    "urls": [
+     {
+      "url": "https://frenchyfab.com/french-bulldog-therapy-dogs/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": true
+     },
+     {
+      "url": "https://frenchyfab.com/frenchie-asmr/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     }
+    ]
+   },
+   "merge_301": {
+    "count": 0,
+    "urls": []
+   },
+   "gone_410": {
+    "count": 13,
+    "urls": [
+     {
+      "url": "https://frenchyfab.com/french-bulldog-eating-habits/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/french-bulldog-stress-signs-fixes/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/understanding-macronutrients-for-french-bulldogs/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://frenchyfab.com/french-bulldog-off-leash-training/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/best-french-bulldog-toys-guide/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/stopping-french-bulldog-destruction/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/low-calorie-treats-french-bulldogs/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://frenchyfab.com/travel-essentials-for-french-bulldog-owners/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     }
+    ]
+   }
+  }
+ },
  "redirects": {
   "total": 0,
   "in_sitemap": 0,

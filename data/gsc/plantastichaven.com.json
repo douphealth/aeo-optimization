@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "mode": "period-over-period (api)",
  "property": "sc-domain:plantastichaven.com",
  "window": [
-  "2026-11-14",
-  "2026-12-11"
+  "2026-11-21",
+  "2026-12-18"
  ],
  "prior": [
-  "2026-10-17",
-  "2026-11-13"
+  "2026-10-24",
+  "2026-11-20"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 53,
-  "clicks_prior": 307,
-  "impressions": 17183,
-  "impressions_prior": 27432,
-  "position": 31.91,
-  "position_prior": 11.84,
+  "clicks": 56,
+  "clicks_prior": 228,
+  "impressions": 18844,
+  "impressions_prior": 24214,
+  "position": 31.35,
+  "position_prior": 13.74,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,53 +25,64 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 18
+  "unrated": 16
  },
  "low_volume": true,
  "items": [
   {
    "type": "declining_page",
    "page": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
-   "query": "plant that looks like a spider plant but isn t",
+   "query": "plants that look like spider plants",
    "priority": "unrated",
-   "est_clicks": 111.0,
+   "est_clicks": 79.0,
    "basis": "observed loss",
-   "evidence": "clicks 128→17 · Avg position 4.3→8.4; impressions −63%",
-   "action": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plant that looks like a spider plant but isn t\".",
+   "evidence": "clicks 100→21 · Avg position 4.5→8.7; impressions −57%",
+   "action": "Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for \"plants that look like spider plants\".",
    "cause": "position_drop",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+  },
+  {
+   "type": "rising_query",
+   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "query": "how to care for string of pearls",
+   "priority": "unrated",
+   "est_clicks": 41.0,
+   "basis": "est.",
+   "evidence": "New this period",
+   "action": "Build on momentum for \"how to care for string of pearls\": strengthen the ranking page or create a dedicated page.",
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
   },
   {
    "type": "declining_page",
    "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
    "query": "philodendron dripping water from leaves",
    "priority": "unrated",
-   "est_clicks": 39.0,
+   "est_clicks": 29.0,
    "basis": "observed loss",
-   "evidence": "clicks 48→9 · Avg position 4.1→8.1; impressions −69%",
+   "evidence": "clicks 35→6 · Avg position 4.0→9.4; impressions −69%",
    "action": "Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content for \"philodendron dripping water from leaves\".",
    "cause": "position_drop",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
   },
   {
    "type": "page1_opportunity",
    "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
    "query": "string of pearls indoor care",
    "priority": "unrated",
-   "est_clicks": 27.0,
+   "est_clicks": 22.0,
    "basis": "est.",
-   "evidence": "position 8.85 · 450 impr. · 0 clicks",
-   "action": "Push \"string of pearls indoor care\" from position 8.85 onto page 1: expand /string-of-pearls-plant-care/ and add internal links."
+   "evidence": "position 8.58 · 361 impr. · 0 clicks",
+   "action": "Push \"string of pearls indoor care\" from position 8.58 onto page 1: expand /string-of-pearls-plant-care/ and add internal links."
   },
   {
    "type": "cannibalization",
-   "page": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+   "page": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
    "query": "how to grow philodendron",
    "priority": "unrated",
-   "est_clicks": 21.8,
+   "est_clicks": 21.5,
    "basis": "est.",
-   "evidence": "2 URLs share 627 impr.: /philodendron-propagation-methods-guide/ 25%, /how-to-start-a-philodendron/ 75%",
-   "action": "Consolidate \"how to grow philodendron\" onto /philodendron-propagation-methods-guide/; merge or redirect the competing URLs after an intent check."
+   "evidence": "3 URLs share 688 impr.: /transform-your-home-with-philodendrons/ 52%, /philodendron-propagation-methods-guide/ 36%, /how-to-start-a-philodendron/ 13%",
+   "action": "Consolidate \"how to grow philodendron\" onto /transform-your-home-with-philodendrons/; merge or redirect the competing URLs after an intent check."
   },
   {
    "type": "ctr_opportunity",
@@ -92,98 +103,60 @@
    "basis": "est.",
    "evidence": "Impr +3671%, pos ↑17.0",
    "action": "Build on momentum for \"indoor plants low light\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
   },
   {
    "type": "declining_page",
    "page": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
-   "query": "how cold can philodendron tolerate",
+   "query": "philodendron cold tolerance",
    "priority": "unrated",
-   "est_clicks": 13.0,
+   "est_clicks": 18.0,
    "basis": "observed loss",
-   "evidence": "clicks 21→8 · Impressions −82% at stable position (consistent with lower demand)",
-   "action": "Position held but impressions fell on /how-cold-can-philodendron-tolerate/; likely lower demand. Monitor; no on-page fix indicated by the data.",
-   "cause": "impressions_drop",
-   "monitor": true,
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-  },
-  {
-   "type": "rising_query",
-   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "query": "when to plant philodendron",
-   "priority": "unrated",
-   "est_clicks": 12.4,
-   "basis": "est.",
-   "evidence": "Impr +1024%, pos ↑16.4",
-   "action": "Build on momentum for \"when to plant philodendron\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-  },
-  {
-   "type": "declining_page",
-   "page": "https://plantastichaven.com/can-spider-plants-live-outside/",
-   "query": "7a",
-   "priority": "unrated",
-   "est_clicks": 12.0,
-   "basis": "observed loss",
-   "evidence": "clicks 13→1 · Avg position 7.0→37.5; impressions −90%",
-   "action": "Check /can-spider-plants-live-outside/ for recent edits, indexing or canonical changes; refresh content for \"7a\".",
+   "evidence": "clicks 21→3 · Avg position 3.9→5.5; impressions −77%",
+   "action": "Check /how-cold-can-philodendron-tolerate/ for recent edits, indexing or canonical changes; refresh content for \"philodendron cold tolerance\".",
    "cause": "position_drop",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-  },
-  {
-   "type": "rising_query",
-   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "query": "how to care for string of pearls",
-   "priority": "unrated",
-   "est_clicks": 10.9,
-   "basis": "est.",
-   "evidence": "New this period",
-   "action": "Build on momentum for \"how to care for string of pearls\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-  },
-  {
-   "type": "declining_page",
-   "page": "https://plantastichaven.com/how-to-stake-philodendron/",
-   "query": "can you show a picture",
-   "priority": "unrated",
-   "est_clicks": 10.0,
-   "basis": "observed loss",
-   "evidence": "clicks 10→0 · Avg position 6.5→19.3; impressions −93%",
-   "action": "Check /how-to-stake-philodendron/ for recent edits, indexing or canonical changes; refresh content for \"can you show a picture\".",
-   "cause": "position_drop",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-  },
-  {
-   "type": "rising_query",
-   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "query": "string of pearls indoor care",
-   "priority": "unrated",
-   "est_clicks": 9.3,
-   "basis": "est.",
-   "evidence": "Impr +400%, pos ↑1.9",
-   "action": "Build on momentum for \"string of pearls indoor care\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
   },
   {
    "type": "page1_opportunity",
-   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "query": "houseplant vs fish tank",
+   "page": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
+   "query": "philodendron indoor care",
    "priority": "unrated",
-   "est_clicks": 5.0,
+   "est_clicks": 12.0,
    "basis": "est.",
-   "evidence": "position 8.91 · 91 impr. · 0 clicks",
-   "action": "Push \"houseplant vs fish tank\" from position 8.91 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
+   "evidence": "position 8.82 · 204 impr. · 0 clicks",
+   "action": "Push \"philodendron indoor care\" from position 8.82 onto page 1: expand /transform-your-home-with-philodendrons/ and add internal links."
+  },
+  {
+   "type": "cannibalization",
+   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
+   "query": "philodendron growing guide",
+   "priority": "unrated",
+   "est_clicks": 7.7,
+   "basis": "est.",
+   "evidence": "2 URLs share 226 impr.: /how-to-start-a-philodendron/ 34%, /transform-your-home-with-philodendrons/ 66%",
+   "action": "Consolidate \"philodendron growing guide\" onto /how-to-start-a-philodendron/; merge or redirect the competing URLs after an intent check."
+  },
+  {
+   "type": "ctr_opportunity",
+   "page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "query": "string of pearls growing guide",
+   "priority": "unrated",
+   "est_clicks": 7.0,
+   "basis": "est.",
+   "evidence": "position 4.7 · CTR 0.0% vs 6.6% expected · 108 impr.",
+   "action": "Rewrite the title and meta description for \"string of pearls growing guide\" (ranks 4.7, CTR -6.6pp vs. benchmark)."
   },
   {
    "type": "rising_query",
-   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "query": "difference between fish tank and houseplant",
+   "page": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
+   "query": "philodendron indoor care",
    "priority": "unrated",
-   "est_clicks": 4.4,
+   "est_clicks": 4.9,
    "basis": "est.",
-   "evidence": "Impr +5100%, pos ↑1.1",
-   "action": "Build on momentum for \"difference between fish tank and houseplant\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "evidence": "New this period",
+   "action": "Build on momentum for \"philodendron indoor care\": strengthen the ranking page or create a dedicated page.",
+   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
   },
   {
    "type": "page1_opportunity",
@@ -192,51 +165,64 @@
    "priority": "unrated",
    "est_clicks": 4.0,
    "basis": "est.",
-   "evidence": "position 8.95 · 75 impr. · 0 clicks",
-   "action": "Push \"difference between houseplant and fish tank\" from position 8.95 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
+   "evidence": "position 8.67 · 61 impr. · 0 clicks",
+   "action": "Push \"difference between houseplant and fish tank\" from position 8.67 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
   },
   {
-   "type": "cannibalization",
-   "page": "https://plantastichaven.com/how-to-start-a-philodendron/",
-   "query": "philodendron growing guide",
+   "type": "page1_opportunity",
+   "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+   "query": "houseplant vs fish tank",
    "priority": "unrated",
-   "est_clicks": 2.5,
+   "est_clicks": 4.0,
    "basis": "est.",
-   "evidence": "2 URLs share 87 impr.: /how-to-start-a-philodendron/ 80%, /transform-your-home-with-philodendrons/ 20%",
-   "action": "Consolidate \"philodendron growing guide\" onto /how-to-start-a-philodendron/; merge or redirect the competing URLs after an intent check."
+   "evidence": "position 8.62 · 69 impr. · 0 clicks",
+   "action": "Push \"houseplant vs fish tank\" from position 8.62 onto page 1: expand /house-plants-in-fish-tank/ and add internal links."
   },
   {
-   "type": "rising_query",
-   "page": "https://plantastichaven.com/houseplants-for-office-spaces/",
-   "query": "office plants",
+   "type": "page1_opportunity",
+   "page": "https://plantastichaven.com/pothos-care-guide/",
+   "query": "how to care for pothos",
    "priority": "unrated",
-   "est_clicks": 0.1,
+   "est_clicks": 4.0,
    "basis": "est.",
-   "evidence": "Impr +117%, pos ↑5.2",
-   "action": "Build on momentum for \"office plants\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+   "evidence": "position 9.13 · 61 impr. · 0 clicks",
+   "action": "Push \"how to care for pothos\" from position 9.13 onto page 1: expand /pothos-care-guide/ and add internal links."
   }
  ],
  "declining_source": "page totals",
  "breakdown": [
   {
-   "query": "african indoor plants",
+   "query": "dracaena vs spider plant",
    "clicks": 1,
    "devices": {
     "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 22.0
-    },
-    "tablet": {
      "clicks": 1,
      "share": 1.0,
-     "position": 34.0
+     "position": 5.71
     }
    },
    "countries": [
     {
-     "country": "usa",
+     "country": "can",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "query": "is this plant poisonous to dogs?",
+   "clicks": 1,
+   "devices": {
+    "mobile": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 3.0
+    }
+   },
+   "countries": [
+    {
+     "country": "ind",
      "clicks": 1,
      "share": 1.0
     }
@@ -255,7 +241,7 @@
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 6.0
+     "position": 6.86
     }
    },
    "countries": [
@@ -268,42 +254,23 @@
    "note": ""
   },
   {
-   "query": "similar to spider plant",
-   "clicks": 1,
-   "devices": {
-    "mobile": {
-     "clicks": 1,
-     "share": 1.0,
-     "position": 6.0
-    }
-   },
-   "countries": [
-    {
-     "country": "svn",
-     "clicks": 1,
-     "share": 1.0
-    }
-   ],
-   "note": ""
-  },
-  {
-   "query": "spider plant vs dracaena",
+   "query": "plants similar to spider plant",
    "clicks": 1,
    "devices": {
     "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 3.5
+     "clicks": 1,
+     "share": 1.0,
+     "position": 10.67
     },
     "mobile": {
-     "clicks": 1,
-     "share": 1.0,
-     "position": 4.38
+     "clicks": 0,
+     "share": 0.0,
+     "position": 5.37
     }
    },
    "countries": [
     {
-     "country": "usa",
+     "country": "can",
      "clicks": 1,
      "share": 1.0
     }
@@ -311,19 +278,25 @@
    "note": ""
   },
   {
-   "query": "+low light houseplants",
-   "clicks": 0,
+   "query": "qual é essa planta?",
+   "clicks": 1,
    "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 39.0
+    "mobile": {
+     "clicks": 1,
+     "share": 1.0,
+     "position": 4.0
     }
    },
-   "countries": [],
+   "countries": [
+    {
+     "country": "bra",
+     "clicks": 1,
+     "share": 1.0
+    }
+   ],
    "note": ""
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+ "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
 }

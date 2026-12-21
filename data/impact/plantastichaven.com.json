@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "changes": [
   {
    "date": "2026-11-30",
@@ -9,6 +9,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 7,
+    "after_clicks": 2,
+    "page_change": -0.714,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -26,6 +35,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 10,
+    "after_clicks": 8,
+    "page_change": -0.2,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -43,6 +61,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 2,
+    "after_clicks": 1,
+    "page_change": -0.5,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -60,6 +87,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -77,6 +113,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -94,6 +139,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -111,6 +165,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -128,6 +191,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -145,6 +217,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 1,
+    "after_clicks": 0,
+    "page_change": -1.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -162,6 +243,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 1,
+    "after_clicks": 1,
+    "page_change": 0.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -179,6 +269,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -196,13 +295,22 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -213,6 +321,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -230,6 +347,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -247,6 +373,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -264,6 +399,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -281,12 +425,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -298,6 +451,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -315,6 +477,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -332,13 +503,22 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -349,6 +529,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -366,12 +555,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-13",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -383,6 +581,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -400,12 +607,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 1,
+    "after_clicks": 0,
+    "page_change": -1.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-21",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -417,12 +633,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 1,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-30",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -434,13 +659,22 @@
    "to": "r-3426-20261130: 15 edits",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 2,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -451,6 +685,15 @@
    "to": "r-3442-20261130: 15 edits",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 1,
+    "after_clicks": 1,
+    "page_change": 0.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -468,6 +711,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -485,12 +737,21 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-12",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -502,6 +763,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -519,6 +789,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 5,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -536,6 +815,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -553,6 +841,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -570,13 +867,22 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -587,6 +893,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -604,6 +919,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 1,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -621,6 +945,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -638,6 +971,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -655,6 +997,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 1,
+    "after_clicks": 0,
+    "page_change": -1.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -672,6 +1023,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -689,6 +1049,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -706,6 +1075,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -723,12 +1101,21 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-09",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -740,6 +1127,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -757,6 +1153,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -774,12 +1179,21 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -791,6 +1205,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -808,6 +1231,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -825,6 +1257,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -842,6 +1283,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -859,6 +1309,15 @@
    "to": "saved; not visible yet (cache?); not confirmed on a cache-bypassing fetch on 2026-12-05 (live page answered a bot challenge (HTTP 403), not checked)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -876,13 +1335,22 @@
    "to": "\"string of pearls\" → https://plantastichaven.com/string-of-pearls-plant-care/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live pa",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -893,6 +1361,15 @@
    "to": "\"mental health\" → https://plantastichaven.com/houseplants-for-mental-health/ (not visible yet); not confirmed on a cache-bypassing fetch on 2026-12-05 (live pag",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -910,13 +1387,22 @@
    "to": "\"philodendron temperature tolerance\" → https://plantastichaven.com/how-cold-can-philodendron-tolerate/; live page answered a bot challenge (HTTP 403), not check",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 3,
+    "after_clicks": 1,
+    "page_change": -0.667,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -927,6 +1413,15 @@
    "to": "\"Silver Sword\" → https://plantastichaven.com/silver-sword-philodendron/; live page answered a bot challenge (HTTP 403), not checked; not confirmed on a cache-by",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -944,6 +1439,15 @@
    "to": "\"Philodendron melanochrysum\" → https://plantastichaven.com/philodendron-melanochrysum/; live page answered a bot challenge (HTTP 403), not checked; not confirme",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1343,6 +1847,320 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/",
+   "type": "edit:h1",
+   "from": "Practical Houseplant Care, Diagnosis & Guides",
+   "to": "Houseplant care for real homes",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-06",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "type": "edit:title",
+   "from": "Plants That Look Like Spider Plants: 7 Lookalikes + ID Chart",
+   "to": "Plants That Look Like Spider Plants: Lookalikes & ID Check",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "type": "edit:h1",
+   "from": "Plants That Look Like Spider Plants: Identification and Comparison Guide",
+   "to": "Plants That Look Like Spider Plants: How to Identify Them",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "type": "edit:meta",
+   "from": "Dracaena, lilyturf, mondo grass, purple heart, yucca: 7 plants similar to spider plants with a leaf-and-stem ID checklist to name yours in minutes.",
+   "to": "Striped dracaena, lucky bamboo, lilyturf, sedges and more: tell a true spider plant from its lookalikes by crown, runners and flowers. Quick ID check.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "type": "edit:title",
+   "from": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes - PlantasticHaven",
+   "to": "String of Pearls Care Indoors: Light, Water, Soil & Rescue",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "type": "edit:h1",
+   "from": "String of Pearls Indoor Care: Light, Watering, Soil & Fixes",
+   "to": "String of Pearls Plant Care: Light, Watering, Soil & Rescue",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "type": "edit:meta",
+   "from": "Learn string of pearls indoor care: light, watering, fast-draining soil, propagation and how to diagnose shriveled or mushy leaves. Includes pet-safety tips.",
+   "to": "String of pearls care indoors: light the crown, water only when the shallow pot is dry, use a gritty mix, and rescue wrinkled or mushy pearls step by step.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "type": "edit:title",
+   "from": "Philodendron Dripping Water? Guttation (When to Worry)",
+   "to": "Philodendron Dripping Water? Guttation vs. Overwatering",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "type": "edit:h1",
+   "from": "Why Is My Philodendron Dripping Water?",
+   "to": "Why Is My Philodendron Dripping Water? Guttation or a Problem?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "type": "edit:meta",
+   "from": "Water droplets on philodendron leaf tips are guttation — usually normal. How to tell it from overwatering and the 3 root-stress triggers to check.",
+   "to": "Clear drops on philodendron leaf tips are usually guttation, which is normal. Tell it apart from condensation, pest honeydew and root trouble in minutes.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "type": "edit:title",
+   "from": "Can Spider Plants Live Outside? Yes — Temp Limits & Sun Rules",
+   "to": "Can Spider Plants Live Outside? Temperatures, Sun & Timing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "type": "edit:h1",
+   "from": "Can Spider Plants Live Outside? Temperature, Sun, Pots, and Seasonal Care",
+   "to": "Can Spider Plants Live Outside? Safe Temperatures, Sun & Seasonal Care",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-11-28",
+   "url": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "type": "edit:meta",
+   "from": "Yes in zones 9–11 and all summer elsewhere. Spider plant temperature range (35–100°F), sun rules, pot vs ground, and when to bring them back inside.",
+   "to": "Yes, in the warm season: move spider plants out once nights stay above 50°F (10°C), keep them in bright shade, and bring them in before nights hit 45°F.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "url": "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+   "type": "fix:content_tier_a",
+   "from": "",
+   "to": "every change confirmed on the live page (read as a browser)",
+   "source": "fixer",
+   "status": "measuring: first full window after the change ends about 2027-01-21",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-09",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://plantastichaven.com/monstera-care-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Monstera deliciosa\" → https://plantastichaven.com/monstera-care-guide/; live page answered a bot challenge (HTTP 403), not checked; confirmed in WordPress's re",
+   "source": "fixer",
+   "intervention_id": "09d51efe274f7794d0c805d88fedcf1f",
+   "workflow_run": "49454827135",
+   "request_id": "be024c753411",
+   "op_id": "84fae6c5717f7841",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-08",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://plantastichaven.com/painted-lady-philodendron-care/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "5502d719a9222616911c90af31f5ceb2",
+   "workflow_run": "49711827757",
+   "request_id": "39adc0a4c347",
+   "op_id": "1d635436c7d12c78",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-10-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://plantastichaven.com/monstera-care-guide/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Monstera Deliciosa\" → https://plantastichaven.com/monstera-care-guide/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "1eab84dca320571322952a6912434c89",
+   "workflow_run": "49711827757",
+   "request_id": "bb4d320ea8fe",
+   "op_id": "c8fd3957ce4c642f",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-08",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -1353,7 +2171,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 49
   },
   "fix:refresh": {
    "changes": 2,
@@ -1362,16 +2180,16 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   },
   "fix:internal_links": {
-   "changes": 16,
+   "changes": 18,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 5
   },
   "fix:seo_title": {
    "changes": 5,
@@ -1392,7 +2210,43 @@
    "early": 0
   },
   "fix:content_tier_a": {
-   "changes": 3,
+   "changes": 4,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:h1": {
+   "changes": 5,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:title": {
+   "changes": 4,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "edit:meta": {
+   "changes": 4,
+   "measured": 0,
+   "confounded": 0,
+   "median_lift": null,
+   "click_gain": 0.0,
+   "lifts": [],
+   "early": 0
+  },
+  "fix:internal_redirect": {
+   "changes": 1,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -1403,8 +2257,8 @@
  },
  "works": {
   "internal_links": {
-   "units": 10,
-   "mixed": 10,
+   "units": 11,
+   "mixed": 11,
    "confounded": 0,
    "waiting": 0,
    "index": {
@@ -1413,7 +2267,7 @@
     "unreadable": 0,
     "no_control": 0,
     "confounded": 0,
-    "mixed": 10,
+    "mixed": 11,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -1454,11 +2308,11 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 10 mixed with other changes, 0 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 11 mixed with other changes, 0 overlap a Google update)"
   },
   "internal_redirect": {
-   "units": 0,
-   "mixed": 0,
+   "units": 1,
+   "mixed": 1,
    "confounded": 0,
    "waiting": 0,
    "index": {
@@ -1467,7 +2321,7 @@
     "unreadable": 0,
     "no_control": 0,
     "confounded": 0,
-    "mixed": 0,
+    "mixed": 1,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -1508,7 +2362,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 0 mixed with other changes, 0 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 0 overlap a Google update)"
   },
   "internal_404": {
    "units": 0,
@@ -1677,13 +2531,13 @@
    "units": 49,
    "mixed": 43,
    "confounded": 6,
-   "waiting": 0,
+   "waiting": 6,
    "index": {
     "days": 14,
-    "waiting": 3,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 3,
+    "confounded": 6,
     "mixed": 43,
     "crawl": {
      "n": 0,
@@ -1725,7 +2579,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 43 mixed with other changes, 6 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (6 still in their window, 43 mixed with other changes, 6 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -1790,8 +2644,8 @@
    "why": "a noindexed page leaves the index by design, so its own clicks fall to zero: a per-page effect says nothing about the site; counted, not judged"
   },
   "content_tier_a": {
-   "units": 3,
-   "mixed": 3,
+   "units": 4,
+   "mixed": 4,
    "confounded": 0,
    "waiting": 0,
    "index": {
@@ -1800,7 +2654,7 @@
     "unreadable": 0,
     "no_control": 0,
     "confounded": 0,
-    "mixed": 3,
+    "mixed": 4,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -1841,7 +2695,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 3 mixed with other changes, 0 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 4 mixed with other changes, 0 overlap a Google update)"
   },
   "consolidate": {
    "units": 0,
@@ -2069,26 +2923,6 @@
   }
  },
  "works_history": {
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_title": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
   "affiliate_rel": [
    {
     "day": "2026-12-14",
@@ -2097,41 +2931,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_redirect": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_description": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "consolidate": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2147,21 +2949,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "prune_noindex": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "duplicate_draft": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2169,9 +2959,35 @@
     "effect": null
    }
   ],
-  "faq_schema": [
+  "demand_draft": [
    {
     "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2187,11 +3003,81 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "refresh": [
+  "seo_title": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2202,6 +3088,86 @@
   "content_tier_a": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,

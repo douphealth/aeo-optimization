@@ -1,3 +1,5 @@
+- 2026-12-21 · 1 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/shop ·  · dropped from the sitemap
 - 2026-12-19 · 19 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/a-glimpse-into-the-future-futuristic-prompts ·  · dropped from the sitemap
   - REGRESSION https://efficientgptprompts.com/alien-civilizations-and-first-contact ·  · dropped from the sitemap

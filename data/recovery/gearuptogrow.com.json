@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "domain": "gearuptogrow.com",
  "indexed": 39,
- "total": 79,
+ "total": 80,
  "suppressed": false,
  "missing": [],
  "commercial_source": "ACE's data/evidence/urls.csv",
  "rank_basis": "heuristic order, not an estimate: 10 x clicks (Google 16 months, Bing) + GA4 sessions + 0.1 x impressions + 25 x inbound links + 5 x affiliate clicks + 50 if ACE marks it commercial",
  "counts": {
-  "cohort": 115,
+  "cohort": 91,
   "http_404": 1,
   "rechecks": 42,
   "redirect_proposals": 0,
-  "owner_checks": 28,
+  "owner_checks": 1,
   "commercial": 22,
   "causes": {
-   "crawled_not_indexed": 23,
+   "crawled_not_indexed": 14,
    "live_404_equity": 1,
-   "noindex": 1,
-   "not_discovered": 44,
+   "noindex": 3,
+   "not_discovered": 27,
    "not_inspected": 4,
    "unverified_status": 42
   },
-  "confirmed": 69
+  "confirmed": 45
  },
  "rows": [
   {
    "url": "http://gearuptogrow.com/",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -80,12 +80,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_capacity=256gb",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -133,12 +133,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_capacity=intel-core-i7-16gb-ram-512gb",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -186,12 +186,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_length=13-3-inches",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -239,12 +239,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_manufacturer=skagen",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -292,12 +292,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_model=14dka99",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -345,12 +345,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_number-of-items=1&paged=2",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -398,12 +398,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_product-group=mobile-applications&add_to_wishlist=1492",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -451,12 +451,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_release-date=2019-10-30t000001z",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -504,12 +504,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_size=4gb-128gb",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -557,12 +557,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?pa_style=watch",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -610,12 +610,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?page_id=10",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -663,12 +663,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?page_id=19",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -716,12 +716,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?page_id=4512",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -769,12 +769,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?page_id=93",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -822,12 +822,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=all-new-fire-hd-10-tablet-10-1-1080p-full-hd-display&post_type=product&name=all-new-fire-hd-10-tablet-10-1-1080p-full-hd-display&add_to_wishlist=1205",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -875,12 +875,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-13in-macbook-air-1-8ghz-intel-core-i5-dual-core-processor-8gb-ram-128gb-ssd-mac-os-silver-mqd32ll-a-newest-version-renewed&post_type=product&name=apple-13in-macbook-air-1-8ghz-intel-core-i5-dual-core-processor-8gb-ram-128gb-ssd-mac-os-silver-mqd32ll-a-newest-version-renewed&add_to_wishlist=1752",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -928,12 +928,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-7&post_type=product&name=apple-iphone-7&add_to_wishlist=3003",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -981,12 +981,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-7&post_type=product&name=apple-iphone-7&add_to_wishlist=4172",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1034,12 +1034,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-7-32gb&post_type=product&name=apple-iphone-7-32gb&add_to_wishlist=4203",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1087,12 +1087,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-7-gsm-unlocked-renewed&post_type=product&name=apple-iphone-7-gsm-unlocked-renewed&add_to_wishlist=3102",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1140,12 +1140,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-x-256gb-gsm-unlocked&post_type=product&name=apple-iphone-x-256gb-gsm-unlocked&add_to_wishlist=3034",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1193,12 +1193,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-x-gsm-unlocked&post_type=product&name=apple-iphone-x-gsm-unlocked&add_to_wishlist=3143",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1246,12 +1246,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-x-gsm-unlocked&post_type=product&name=apple-iphone-x-gsm-unlocked&add_to_wishlist=4179",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1299,12 +1299,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-iphone-x-gsm-unlocked&post_type=product&name=apple-iphone-x-gsm-unlocked&add_to_wishlist=4206",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1352,12 +1352,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-watch-series-4-gps-40mm-aluminium-case&post_type=product&name=apple-watch-series-4-gps-40mm-aluminium-case&add_to_wishlist=3901",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1405,12 +1405,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-watch-series-5-gps&post_type=product&name=apple-watch-series-5-gps&add_to_wishlist=3819",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1458,12 +1458,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=apple-watch-series-5-gps&post_type=product&name=apple-watch-series-5-gps&add_to_wishlist=3956",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1511,12 +1511,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=lenovo&post_type=product&name=lenovo&add_to_wishlist=1176",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1564,12 +1564,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=new-microsoft-surface-go&post_type=product&name=new-microsoft-surface-go&add_to_wishlist=1205",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1617,12 +1617,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-5t-a5010-64gb-midnight-black-dual-sim-6-01-6gb-ram-gsm-unlocked-international-model-no-warranty&post_type=product&name=oneplus-5t-a5010-64gb-midnight-black-dual-sim-6-01-6gb-ram-gsm-unlocked-international-model-no-warranty&add_to_wishlist=2710",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1670,12 +1670,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-5t-a5010-8gb-ram-128gb-6-01-inch-international-version-no-warranty&post_type=product&name=oneplus-5t-a5010-8gb-ram-128gb-6-01-inch-international-version-no-warranty&add_to_wishlist=2665",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1723,12 +1723,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-6t-a6013-256gb-storage-8gb-memory-factory-unlocked-6-41-inch-amoled-display-android-9-midnight-black-us-version&post_type=product&name=oneplus-6t-a6013-256gb-storage-8gb-memory-factory-unlocked-6-41-inch-amoled-display-android-9-midnight-black-us-version&add_to_wishlist=2477",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1776,12 +1776,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-6t-a6013-256gb-storage-8gb-memory-factory-unlocked-6-41-inch-amoled-display-android-9-midnight-black-us-version&post_type=product&name=oneplus-6t-a6013-256gb-storage-8gb-memory-factory-unlocked-6-41-inch-amoled-display-android-9-midnight-black-us-version&add_to_wishlist=2710",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1829,12 +1829,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-6t-dual-sim-128gb-rom-6gb-ram-4g-lte-smartphone-international-version-renewed&post_type=product&name=oneplus-6t-dual-sim-128gb-rom-6gb-ram-4g-lte-smartphone-international-version-renewed&add_to_wishlist=2543",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1882,12 +1882,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-6t-dual-sim-128gb-rom-6gb-ram-4g-lte-smartphone-international-version-renewed&post_type=product&name=oneplus-6t-dual-sim-128gb-rom-6gb-ram-4g-lte-smartphone-international-version-renewed&add_to_wishlist=4894",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1935,12 +1935,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product=oneplus-7t-dual-sim-128gb-8gb-ram-gsm-cdma-factory-unlocked-4g-lte-android-smartphone-international-version&post_type=product&name=oneplus-7t-dual-sim-128gb-8gb-ram-gsm-cdma-factory-unlocked-4g-lte-android-smartphone-international-version&add_to_wishlist=2555",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -1988,12 +1988,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product_cat=apple-laptops&add_to_wishlist=1899",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -2041,12 +2041,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product_cat=apple-laptops&add_to_wishlist=1910",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -2094,12 +2094,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product_cat=apple-smartwatches",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -2147,12 +2147,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product_cat=laptops&add_to_wishlist=618",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -2200,12 +2200,12 @@
   },
   {
    "url": "https://gearuptogrow.com/?product_cat=smartphones&paged=2",
-   "rank": 459.3,
+   "rank": 489.3,
    "value": {
     "gsc_clicks_16m": 2.0,
     "gsc_impressions_16m": 703.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 369.0,
+    "ga4_sessions_90d": 399.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -2253,15 +2253,15 @@
   },
   {
    "url": "https://gearuptogrow.com/personal-development/development-plan/",
-   "rank": 153.0,
+   "rank": 152.0,
    "value": {
     "gsc_clicks_16m": 1.0,
     "gsc_impressions_16m": 10.0,
     "bing_clicks": 6.0,
-    "ga4_sessions_90d": 32.0,
+    "ga4_sessions_90d": 31.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 10,
+    "internal_inlinks": 11,
     "commercial": true
    },
    "diagnosis": {
@@ -2303,15 +2303,15 @@
   },
   {
    "url": "https://gearuptogrow.com/learning-development/chunking-method/",
-   "rank": 110.1,
+   "rank": 112.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 291.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 31.0,
+    "ga4_sessions_90d": 33.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 9,
+    "internal_inlinks": 12,
     "commercial": true
    },
    "diagnosis": {
@@ -2323,23 +2323,21 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
    ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
+   "hypotheses": [],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: Discovered - currently not indexed"
     ],
     "repairs": [
      {
@@ -2361,7 +2359,7 @@
     "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 11,
+    "internal_inlinks": 14,
     "commercial": true
    },
    "diagnosis": {
@@ -2400,16 +2398,74 @@
    }
   },
   {
+   "url": "https://gearuptogrow.com/personal-development/habit-stacking/",
+   "rank": 92.6,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 6.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 22.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 19,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://gearuptogrow.com/personal-development/habit-stacking/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-07-09"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-07-09)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-07-09)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
    "url": "https://gearuptogrow.com/productivity/time-management/",
-   "rank": 91.6,
+   "rank": 89.6,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 6.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 41.0,
+    "ga4_sessions_90d": 39.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 11,
+    "internal_inlinks": 12,
     "commercial": true
    },
    "diagnosis": {
@@ -2423,12 +2479,12 @@
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
@@ -2450,16 +2506,64 @@
    }
   },
   {
+   "url": "https://gearuptogrow.com/personal-development/goal-setting/",
+   "rank": 78.6,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 6.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 8.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 13,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
    "url": "https://gearuptogrow.com/productivity/free-time-blocking-template/",
-   "rank": 82.2,
+   "rank": 77.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 32.0,
+    "ga4_sessions_90d": 27.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 13,
+    "internal_inlinks": 17,
     "commercial": true
    },
    "diagnosis": {
@@ -2502,171 +2606,7 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/goal-setting/",
-   "rank": 79.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 9.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 6,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/habit-stacking/",
-   "rank": 79.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 19.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 18,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/habit-stacking/",
-    "inspected": "2026-12-11",
-    "last_crawl": "2026-07-09"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-07-09)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-07-09)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/life-management/",
-   "rank": 71.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 11.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 3,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/life-management/",
-    "inspected": "2026-12-13",
-    "last_crawl": "2026-11-27"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-11-27)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-11-27)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -2681,7 +2621,7 @@
     "ga4_sessions_90d": 11.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 8,
+    "internal_inlinks": 13,
     "commercial": true
    },
    "diagnosis": {
@@ -2724,7 +2664,65 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/life-management/",
+   "rank": 69.6,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 6.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": 9.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 5,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://gearuptogrow.com/personal-development/life-management/",
+    "inspected": "2026-12-13",
+    "last_crawl": "2026-11-27"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-11-27)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-11-27)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -2739,7 +2737,7 @@
     "ga4_sessions_90d": 19.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 11,
     "commercial": true
    },
    "diagnosis": {
@@ -2753,12 +2751,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -2779,15 +2777,15 @@
   },
   {
    "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
-   "rank": 69.0,
+   "rank": 68.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 19.0,
+    "ga4_sessions_90d": 18.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 13,
+    "internal_inlinks": null,
     "commercial": true
    },
    "diagnosis": {
@@ -2797,20 +2795,26 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": true,
+    "in_sitemap": false,
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": "2026-07-22"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-07-22)"
+    "not in the sitemap",
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-07-22)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
    "cause": {
     "class": "crawled_not_indexed",
     "confirmed": true,
@@ -2830,7 +2834,7 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -2845,123 +2849,7 @@
     "ga4_sessions_90d": 17.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 10,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
-    "inspected": "2026-12-13",
-    "last_crawl": "2026-06-21"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-06-21)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-06-21)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/success-habits/",
-   "rank": 65.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 11.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 64.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 9,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/success-habits/",
-    "inspected": "2026-12-12",
-    "last_crawl": "2026-12-01"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-12, last crawl 2026-12-01)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-12-01)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/80-20-rule/",
-   "rank": 64.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 14.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 4,
+    "internal_inlinks": 23,
     "commercial": true
    },
    "diagnosis": {
@@ -2975,12 +2863,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-06-21"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl 2026-06-21)"
    ],
    "hypotheses": [],
    "cause": {
@@ -3000,6 +2888,64 @@
    }
   },
   {
+   "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+   "rank": 64.2,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 2.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-12-18"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-12-18)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-12-18)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
    "url": "https://gearuptogrow.com/productivity/task-priority/",
    "rank": 61.6,
    "value": {
@@ -3009,7 +2955,7 @@
     "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 27,
     "commercial": true
    },
    "diagnosis": {
@@ -3059,7 +3005,7 @@
     "ga4_sessions_90d": 11.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 17,
     "commercial": true
    },
    "diagnosis": {
@@ -3098,6 +3044,112 @@
    }
   },
   {
+   "url": "https://gearuptogrow.com/personal-development/success-habits/",
+   "rank": 60.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 11.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 59.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://gearuptogrow.com/personal-development/success-habits/",
+    "inspected": "2026-12-20",
+    "last_crawl": "2026-12-01"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-20, last crawl 2026-12-01)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-12-01)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/80-20-rule/",
+   "rank": 60.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 10.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 9,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
    "url": "https://gearuptogrow.com/health/cognitive-function/",
    "rank": 58.3,
    "value": {
@@ -3107,7 +3159,7 @@
     "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 12,
     "commercial": true
    },
    "diagnosis": {
@@ -3155,7 +3207,7 @@
     "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 4,
+    "internal_inlinks": 6,
     "commercial": true
    },
    "diagnosis": {
@@ -3195,15 +3247,15 @@
   },
   {
    "url": "https://gearuptogrow.com/health/focus-supplements/",
-   "rank": 58.1,
+   "rank": 57.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 4,
+    "internal_inlinks": 6,
     "commercial": true
    },
    "diagnosis": {
@@ -3246,22 +3298,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://gearuptogrow.com/personal-development/morning-routine/",
-   "rank": 55.5,
+   "rank": 56.5,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 5.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 10,
+    "internal_inlinks": 8,
     "commercial": true
    },
    "diagnosis": {
@@ -3301,12 +3353,12 @@
   },
   {
    "url": "https://gearuptogrow.com/productivity/best-habit-tracker-apps",
-   "rank": 53.9,
+   "rank": 55.9,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 269.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 27.0,
+    "ga4_sessions_90d": 29.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -3348,116 +3400,16 @@
    }
   },
   {
-   "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
-   "rank": 53.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 3.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 3,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/stress-relief/",
-   "rank": 53.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 3.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 8,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://gearuptogrow.com/focus-habit-reset/",
-   "rank": 52.3,
+   "rank": 53.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 3.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 1,
     "commercial": true
    },
    "diagnosis": {
@@ -3500,19 +3452,69 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/stress-relief/",
+   "rank": 51.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 1.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 10,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
      }
     ]
    }
   },
   {
    "url": "https://gearuptogrow.com/productivity/spaced-repetition-schedule-for-studying/",
-   "rank": 47.9,
+   "rank": 46.9,
    "value": {
     "gsc_clicks_16m": 1.0,
     "gsc_impressions_16m": 79.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 30.0,
+    "ga4_sessions_90d": 29.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -3563,7 +3565,7 @@
     "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 5,
+    "internal_inlinks": 11,
     "commercial": false
    },
    "diagnosis": {
@@ -3606,22 +3608,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/",
-   "rank": 36.0,
+   "rank": 35.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 36.0,
+    "ga4_sessions_90d": 35.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 11,
     "commercial": false
    },
    "diagnosis": {
@@ -3663,15 +3665,15 @@
   },
   {
    "url": "https://gearuptogrow.com/learning-development/employee-empowerment/",
-   "rank": 30.1,
+   "rank": 31.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 10.0,
+    "ga4_sessions_90d": 11.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 4,
     "commercial": false
    },
    "diagnosis": {
@@ -3685,12 +3687,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -3711,12 +3713,12 @@
   },
   {
    "url": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-   "rank": 29.3,
+   "rank": 30.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 3.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 19.0,
+    "ga4_sessions_90d": 20.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 6,
@@ -3759,15 +3761,15 @@
   },
   {
    "url": "https://gearuptogrow.com/mental-wellness/beat-fomo/",
-   "rank": 21.1,
+   "rank": 20.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 11.0,
+    "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 4,
+    "internal_inlinks": 3,
     "commercial": false
    },
    "diagnosis": {
@@ -3781,12 +3783,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://gearuptogrow.com/mental-wellness/beat-fomo/",
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": "2026-12-01"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-12-01)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-12-01)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -3810,68 +3812,7 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/comfort-zone/",
-   "rank": 19.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 19.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -3900,12 +3841,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -3926,21 +3867,21 @@
   },
   {
    "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
-   "rank": 16.2,
+   "rank": 18.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 16.0,
+    "ga4_sessions_90d": 18.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
     "commercial": false
    },
    "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
@@ -3952,18 +3893,13 @@
     "last_crawl": "2026-10-16"
    },
    "observed": [
-    "HTTP 200 (crawl)",
+    "HTTP status not recorded",
     "not in the sitemap",
     "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-10-16)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
    "cause": {
     "class": "crawled_not_indexed",
     "confirmed": true,
@@ -3983,345 +3919,28 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
-   "url": "https://gearuptogrow.com/personal-development/find-passion/",
-   "rank": 15.7,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 7.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 15.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/find-passion/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-11-27"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-11-27)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-11-27)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/learning-development/conscious-practice/",
-   "rank": 14.0,
+   "url": "https://gearuptogrow.com/personal-development/comfort-zone/",
+   "rank": 17.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 14.0,
+    "ga4_sessions_90d": 17.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
     "commercial": false
    },
    "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/learning-development/conscious-practice/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-10-16"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-10-16)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-10-16)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
-   "rank": 13.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 13.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/health/brain-foods/",
-   "rank": 11.9,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 9.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 11.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
-   "rank": 11.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 36.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/learning-development/self-expression/",
-   "rank": 11.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 11.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
@@ -4333,16 +3952,11 @@
     "last_crawl": null
    },
    "observed": [
-    "HTTP 200 (crawl)",
+    "HTTP status not recorded",
     "not in the sitemap",
     "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
    ],
    "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
@@ -4368,15 +3982,15 @@
   },
   {
    "url": "https://gearuptogrow.com/personal-development/self-discipline/",
-   "rank": 11.1,
+   "rank": 12.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 11.0,
+    "ga4_sessions_90d": 12.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 9,
+    "internal_inlinks": 13,
     "commercial": false
    },
    "diagnosis": {
@@ -4415,16 +4029,16 @@
    }
   },
   {
-   "url": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
-   "rank": 11.0,
+   "url": "https://gearuptogrow.com/productivity/stop-multitasking/",
+   "rank": 10.2,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
+    "gsc_impressions_16m": 2.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 11.0,
+    "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": null,
+    "internal_inlinks": 14,
     "commercial": false
    },
    "diagnosis": {
@@ -4434,32 +4048,23 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": false,
+    "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-08",
+    "inspected": "2026-12-13",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
+   "hypotheses": [],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
+     "Google: Discovered - currently not indexed"
     ],
     "repairs": [
      {
@@ -4467,27 +4072,21 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
      }
     ]
    }
   },
   {
    "url": "https://gearuptogrow.com/personal-development/reward-yourself/",
-   "rank": 10.8,
+   "rank": 8.8,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 8.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 10.0,
+    "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 8,
+    "internal_inlinks": 9,
     "commercial": false
    },
    "diagnosis": {
@@ -4528,610 +4127,16 @@
    }
   },
   {
-   "url": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
-   "rank": 10.5,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 5.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 10.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-10-15"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-10-15)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-10-15)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/deep-work/",
-   "rank": 10.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 11.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 9.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
-   "rank": 9.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 9.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/health/quick-workouts/",
-   "rank": 9.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 9.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/health/sleep-better/",
-   "rank": 8.5,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 5.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/positive-self-image/",
-   "rank": 8.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": null,
-    "status_source": null,
-    "status_current": false,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
-   "rank": 8.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-09",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-09, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
-   "rank": 8.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 3,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/virtual-body-doubling-adhd/",
-   "rank": 8.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-09",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-09, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/visualization/",
-   "rank": 7.8,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 18.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 6.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/visualization/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-07-23"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-07-23)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-07-23)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
    "url": "https://gearuptogrow.com/learning-development/learn-faster/",
-   "rank": 7.6,
+   "rank": 8.6,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 6.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 7.0,
+    "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 9,
     "commercial": false
    },
    "diagnosis": {
@@ -5179,7 +4184,7 @@
     "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 8,
     "commercial": false
    },
    "diagnosis": {
@@ -5222,577 +4227,41 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
-   "url": "https://gearuptogrow.com/productivity/stop-multitasking/",
-   "rank": 7.2,
+   "url": "https://gearuptogrow.com/review-methodology/",
+   "rank": 7.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 7.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 8,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
-   "rank": 6.9,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 29.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-07-10"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-07-10)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-07-10)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/health/sleep-productivity/",
-   "rank": 6.4,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 4.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 6.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/health/mental-health-sleep/",
-   "rank": 6.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 6.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/stress-response/",
-   "rank": 5.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
+    "gsc_impressions_16m": 20.0,
     "bing_clicks": 0.0,
     "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 79,
     "commercial": false
    },
    "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/self-improvement/",
-   "rank": 5.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-09",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-09, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
-   "rank": 5.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-12-01"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-12-01)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-12-01)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
-   "rank": 5.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
-    "inspected": "2026-12-09",
-    "last_crawl": "2026-07-23"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-09, last crawl 2026-07-23)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-07-23)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
-   "rank": 5.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/",
-   "rank": 5.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 78,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
     "coverage": "Excluded by ‘noindex’ tag",
-    "google_canonical": "https://gearuptogrow.com/personal-development/",
-    "inspected": "2026-12-11",
-    "last_crawl": "2026-08-28"
+    "google_canonical": "https://gearuptogrow.com/review-methodology/",
+    "inspected": "2026-12-19",
+    "last_crawl": "2026-12-13"
    },
    "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Excluded by ‘noindex’ tag (inspected 2026-12-11, last crawl 2026-08-28)"
+    "HTTP status not recorded",
+    "Google: Excluded by ‘noindex’ tag (inspected 2026-12-19, last crawl 2026-12-13)"
    ],
    "hypotheses": [],
    "cause": {
@@ -5814,16 +4283,66 @@
    }
   },
   {
-   "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
-   "rank": 5.0,
+   "url": "https://gearuptogrow.com/privacy-policy/",
+   "rank": 6.9,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 10.0,
+    "gsc_impressions_16m": 9.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 8,
+    "internal_inlinks": 79,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Excluded by ‘noindex’ tag",
+    "google_canonical": "https://gearuptogrow.com/privacy-policy/",
+    "inspected": "2026-12-20",
+    "last_crawl": "2026-12-12"
+   },
+   "observed": [
+    "HTTP status not recorded",
+    "Google: Excluded by ‘noindex’ tag (inspected 2026-12-20, last crawl 2026-12-12)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "noindex",
+    "confirmed": true,
+    "evidence": [
+     "Google: Excluded by ‘noindex’ tag",
+     "set by: not known (no prune record; research.noindex has not named it)"
+    ],
+    "set_by": "not known (no prune record; research.noindex has not named it)",
+    "repairs": [
+     {
+      "kind": "noindex_lift_proposal",
+      "handler": "owner:noindex_lift",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/stress-response/",
+   "rank": 6.6,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 6.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 6.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 9,
     "commercial": false
    },
    "diagnosis": {
@@ -5862,143 +4381,64 @@
    }
   },
   {
-   "url": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
-   "rank": 4.5,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 5.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
-   "rank": 4.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-11-16"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-11-16)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-11-16)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/boost-motivation/",
-   "rank": 4.2,
+   "url": "https://gearuptogrow.com/personal-development/positive-self-image/",
+   "rank": 6.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": null,
+    "coverage": null,
+    "google_canonical": null,
+    "inspected": null,
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP status not recorded",
+    "not in the sitemap"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_inspected",
+    "confirmed": false,
+    "evidence": [
+     "no URL Inspection on record"
+    ],
+    "repairs": [
+     {
+      "kind": "inspect",
+      "handler": "research:url_inspection",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
+   "rank": 6.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 6.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
     "commercial": false
    },
    "diagnosis": {
@@ -6008,31 +4448,23 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": false,
+    "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://gearuptogrow.com/personal-development/boost-motivation/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-08-26"
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-08-26)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
+   "hypotheses": [],
    "cause": {
-    "class": "crawled_not_indexed",
+    "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-08-26)"
+     "Google: Discovered - currently not indexed"
     ],
     "repairs": [
      {
@@ -6040,29 +4472,69 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
-     },
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+   "rank": 6.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 10.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 5.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 12,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
      {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
      }
     ]
    }
   },
   {
    "url": "https://gearuptogrow.com/productivity/productivity-mindset/",
-   "rank": 4.0,
+   "rank": 6.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 4,
     "commercial": false
    },
    "diagnosis": {
@@ -6076,12 +4548,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://gearuptogrow.com/productivity/productivity-mindset/",
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": "2026-11-17"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-13, last crawl 2026-11-17)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-11-17)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -6105,22 +4577,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
-   "url": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
-   "rank": 3.3,
+   "url": "https://gearuptogrow.com/personal-development/",
+   "rank": 5.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
+    "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": null,
+    "internal_inlinks": 79,
     "commercial": false
    },
    "diagnosis": {
@@ -6130,41 +4602,30 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": false,
+    "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-09",
-    "last_crawl": null
+    "coverage": "Excluded by ‘noindex’ tag",
+    "google_canonical": "https://gearuptogrow.com/personal-development/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-08-28"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-09, last crawl none)"
+    "Google: Excluded by ‘noindex’ tag (inspected 2026-12-18, last crawl 2026-08-28)"
    ],
    "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
    "cause": {
-    "class": "not_discovered",
+    "class": "noindex",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
+     "Google: Excluded by ‘noindex’ tag",
+     "set by: not known (no prune record; research.noindex has not named it)"
     ],
+    "set_by": "not known (no prune record; research.noindex has not named it)",
     "repairs": [
      {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
+      "kind": "noindex_lift_proposal",
+      "handler": "owner:noindex_lift",
       "executor": "owner",
       "applied": false
      }
@@ -6235,7 +4696,7 @@
     "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 6,
     "commercial": false
    },
    "diagnosis": {
@@ -6706,8 +5167,8 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -6737,15 +5198,15 @@
      "checks": {
       "7": {
        "due": "2026-12-12",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -6764,15 +5225,15 @@
    "checks": {
     "7": {
      "due": "2026-12-12",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-21",
      "changed": null,
      "direction": "unknown"
     },
@@ -6781,7 +5242,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/health/mental-health-sleep": {
    "url": "https://gearuptogrow.com/health/mental-health-sleep/",
@@ -6989,7 +5450,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent": {
    "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
@@ -7008,8 +5469,8 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -7034,8 +5495,8 @@
      "verification_source": "live_fix_record",
      "cause": "crawled_not_indexed",
      "baseline": {
-      "state": "Crawled - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -7061,8 +5522,8 @@
    "checks": {
     "7": {
      "due": "2026-12-18",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-21",
      "changed": null,
      "direction": "unknown"
     },
@@ -7075,7 +5536,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/focus-habit-reset": {
    "url": "https://gearuptogrow.com/focus-habit-reset/",
@@ -7325,8 +5786,8 @@
      "checks": {
       "7": {
        "due": "2026-12-10",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -7352,8 +5813,8 @@
    "checks": {
     "7": {
      "due": "2026-12-10",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -7369,7 +5830,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/mental-wellness/stress-creativity": {
    "url": "https://gearuptogrow.com/mental-wellness/stress-creativity/",
@@ -7390,15 +5851,15 @@
      "checks": {
       "7": {
        "due": "2026-12-12",
-       "state": "Discovered - currently not indexed",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -7417,15 +5878,15 @@
    "checks": {
     "7": {
      "due": "2026-12-12",
-     "state": "Discovered - currently not indexed",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "Discovered - currently not indexed",
+     "inspected": "2026-12-21",
      "changed": null,
      "direction": "unknown"
     },
@@ -7434,7 +5895,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/personal-development/journaling-self-improvement": {
    "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
@@ -7455,15 +5916,15 @@
      "checks": {
       "7": {
        "due": "2026-12-12",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -7482,15 +5943,15 @@
    "checks": {
     "7": {
      "due": "2026-12-12",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-21",
      "changed": null,
      "direction": "unknown"
     },
@@ -7499,7 +5960,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/personal-development/stop-excuses": {
    "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
@@ -7650,15 +6111,15 @@
      "checks": {
       "7": {
        "due": "2026-12-12",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-19",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -7677,15 +6138,15 @@
    "checks": {
     "7": {
      "due": "2026-12-12",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-19",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-21",
      "changed": null,
      "direction": "unknown"
     },
@@ -7694,7 +6155,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/mental-wellness/positive-affirmations": {
    "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",

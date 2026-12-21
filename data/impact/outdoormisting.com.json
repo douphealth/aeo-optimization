@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "changes": [
   {
    "date": "2026-11-28",
@@ -9,6 +9,15 @@
    "to": "#8 answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /popular-outdoor-cooling",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-05",
+   "early": {
+    "label": "early",
+    "window": "2026-11-14..2026-11-27 vs 2026-11-29..2026-12-12",
+    "before_clicks": 0,
+    "after_clicks": 1,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -26,12 +35,21 @@
    "to": "#9 answer \"outdoor cooling solutions\" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-c",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-05",
+   "early": {
+    "label": "early",
+    "window": "2026-11-14..2026-11-27 vs 2026-11-29..2026-12-12",
+    "before_clicks": 1,
+    "after_clicks": 1,
+    "page_change": 0.0,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-02",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -43,6 +61,15 @@
    "to": "#201 replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to \"Ultimate Guide to Outdoor Cooling",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -60,6 +87,15 @@
    "to": "#202 replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to \"evaporative cooling\"",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -78,7 +114,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   },
   "action:docs pass": {
    "changes": 2,
@@ -87,7 +123,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   }
  },
  "works": {
@@ -660,16 +696,6 @@
   }
  },
  "works_history": {
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
   "affiliate_rel": [
    {
     "day": "2026-12-14",
@@ -678,31 +704,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_redirect": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "consolidate": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -718,21 +722,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "prune_noindex": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "duplicate_draft": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -740,9 +732,35 @@
     "effect": null
    }
   ],
-  "faq_schema": [
+  "demand_draft": [
    {
     "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -758,11 +776,45 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "refresh": [
+  "meta_trim": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -773,6 +825,86 @@
   "content_tier_a": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,

@@ -1,39 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-11-27,active recall,irl,0,1
-2026-11-27,active recall,usa,0,2
-2026-11-27,active recall method,can,0,1
-2026-11-27,apps for to do list,can,0,1
-2026-11-27,best online to do list,usa,0,1
-2026-11-27,best todo app,usa,0,1
-2026-11-27,burnout vs stress,usa,0,1
-2026-11-27,content switching productivity solutions,deu,0,1
-2026-11-27,content switching productivity solutions,gbr,0,1
-2026-11-27,context switching,can,0,1
-2026-11-27,context switching,usa,0,4
-2026-11-27,context switching in communication,gbr,0,1
-2026-11-27,context switching in communication,usa,0,2
-2026-11-27,context-switching,usa,0,1
-2026-11-27,how to do spaced repetition,usa,0,1
-2026-11-27,how to do weekly review,usa,0,1
-2026-11-27,reduce context switching sales,usa,0,1
-2026-11-27,time block adhd,usa,0,2
-2026-11-27,time blocking,deu,0,2
-2026-11-27,time blocking adhd,usa,0,2
-2026-11-27,time blocking for adhd,usa,0,1
-2026-11-27,todoist extension,usa,0,1
-2026-11-27,weekly mission review framework,can,0,1
-2026-11-27,weekly review,usa,0,3
-2026-11-27,weekly review checklist,usa,0,1
-2026-11-27,weekly review checklist template,usa,0,1
-2026-11-27,weekly review document,usa,0,1
-2026-11-27,weekly review guide,usa,0,2
-2026-11-27,weekly review list,usa,0,1
-2026-11-27,weekly review process,usa,0,1
-2026-11-27,weekly review productivity,usa,0,2
-2026-11-27,what is a weekly review,usa,0,1
-2026-11-27,what is active recall study method,mlt,0,1
-2026-11-27,what's the most efficient way to eliminate app switching during brief writing?,usa,0,1
 2026-11-28,active recall,sgp,0,2
 2026-11-28,active recall,usa,0,1
 2026-11-28,active recall method,aus,0,1
@@ -925,3 +891,93 @@ date,query,country,clicks,impressions
 2026-12-17,what is productive extension,vnm,0,1
 2026-12-17,what's active recall,aus,0,1
 2026-12-17,wunderlist alternatives,usa,0,1
+2026-12-18,active retrieval,usa,0,3
+2026-12-18,best app for todo list,gbr,0,1
+2026-12-18,best checklist app,gbr,0,1
+2026-12-18,best checklist app,usa,0,1
+2026-12-18,best habit tracker,arg,0,1
+2026-12-18,best habit tracker,che,0,1
+2026-12-18,best habit tracker,chl,0,2
+2026-12-18,best habit tracker,chn,0,6
+2026-12-18,best habit tracker,deu,0,1
+2026-12-18,best habit tracker,gbr,0,2
+2026-12-18,best habit tracker,guy,0,1
+2026-12-18,best habit tracker,ita,0,1
+2026-12-18,best habit tracker,per,0,1
+2026-12-18,best habit tracker,ukr,0,2
+2026-12-18,best habit tracker,usa,0,1
+2026-12-18,best habit tracker app,usa,0,2
+2026-12-18,best habit tracker app for adhd,usa,0,1
+2026-12-18,best habit tracker apps,usa,0,2
+2026-12-18,best list app,nor,0,1
+2026-12-18,best online todo list,gbr,0,1
+2026-12-18,best task list,gbr,0,1
+2026-12-18,best task list app,gbr,0,1
+2026-12-18,best task list app,usa,0,1
+2026-12-18,best to do app,che,0,1
+2026-12-18,best to do app,fra,0,1
+2026-12-18,best to do app,gbr,0,1
+2026-12-18,best to do app,usa,0,2
+2026-12-18,best to do list app,usa,0,3
+2026-12-18,best to do list app iphone,usa,0,1
+2026-12-18,best to do list apps,usa,0,1
+2026-12-18,best todo apps,usa,0,1
+2026-12-18,best todo list app,gbr,0,1
+2026-12-18,best todo list apps,usa,0,2
+2026-12-18,breakable spacing review,phl,0,1
+2026-12-18,calendar blocking,usa,0,2
+2026-12-18,content review checklist,deu,0,1
+2026-12-18,content switching productivity solutions,deu,0,1
+2026-12-18,content switching productivity solutions,gbr,0,2
+2026-12-18,content switching productivity solutions,usa,0,1
+2026-12-18,context switching,usa,0,1
+2026-12-18,context switching in communication,gbr,0,1
+2026-12-18,context switching in communication,usa,0,1
+2026-12-18,context-switching,usa,0,2
+2026-12-18,cost of context switching,usa,0,1
+2026-12-18,dull spacing review,chl,0,1
+2026-12-18,getting things done weekly review,usa,0,1
+2026-12-18,gtd weekly review checklist,usa,0,1
+2026-12-18,gtd weekly review checklist pdf,usa,0,1
+2026-12-18,gtd weekly review form,usa,0,1
+2026-12-18,habit tracker app,usa,0,1
+2026-12-18,habit tracker app review,esp,0,1
+2026-12-18,habitual software review,esp,0,1
+2026-12-18,how to do weekly review,usa,0,1
+2026-12-18,how to reduce context switching,gbr,0,3
+2026-12-18,how to reduce context switching,usa,0,4
+2026-12-18,mini habits,usa,0,1
+2026-12-18,ragged repeat review,vnm,0,1
+2026-12-18,recommend habit online,kaz,0,1
+2026-12-18,reduce context switching slack,usa,0,1
+2026-12-18,reduce context switching slack teams,deu,0,1
+2026-12-18,reduce context switching slack teams,gbr,0,1
+2026-12-18,reduce context switching slack teams,usa,0,2
+2026-12-18,review tasks,nld,0,1
+2026-12-18,review week,usa,0,1
+2026-12-18,spurious schedule review,rus,0,1
+2026-12-18,stress vs burnout,usa,0,1
+2026-12-18,the best to do list app,gbr,0,1
+2026-12-18,time blocking,ind,0,2
+2026-12-18,time blocking,usa,0,8
+2026-12-18,time blocking examples,usa,0,1
+2026-12-18,time blocking methods,usa,0,1
+2026-12-18,time blocking techniques,usa,0,1
+2026-12-18,weekly review,usa,0,4
+2026-12-18,weekly review checklist,usa,0,1
+2026-12-18,weekly review checklist gtd,usa,0,1
+2026-12-18,weekly review checklist template,usa,0,1
+2026-12-18,weekly review document,usa,0,1
+2026-12-18,weekly review form,usa,0,1
+2026-12-18,weekly review guide,usa,0,1
+2026-12-18,weekly review list,usa,0,1
+2026-12-18,weekly review meeting,usa,0,1
+2026-12-18,weekly review pdf,usa,0,1
+2026-12-18,weekly review process,usa,0,1
+2026-12-18,weekly review template,usa,0,3
+2026-12-18,weekly review worksheet,usa,0,1
+2026-12-18,weekly task review routine,usa,0,1
+2026-12-18,what is a weekly review,usa,0,2
+2026-12-18,what is dysfunctional stacking,sau,0,1
+2026-12-18,what is dysfunctional stacking,zaf,0,1
+2026-12-18,what is productive extension,vnm,0,1

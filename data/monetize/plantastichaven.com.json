@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "summary": {
   "pages": 161,
   "monetized": 138,
@@ -16,29 +16,50 @@
    "url": "https://plantastichaven.com/blue-house-plants/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 20.6
+   "impact": 9.0
+  },
+  {
+   "url": "https://plantastichaven.com/heart-shaped-leaves/",
+   "issue": "demand 7, earns nothing",
+   "action": "add a relevant affiliate recommendation, display ads or an email opt-in",
+   "impact": 6.7
   },
   {
    "url": "https://plantastichaven.com/california-house-plants/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.3
+   "impact": 3.4
   },
   {
    "url": "https://plantastichaven.com/review-methodology/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
    "impact": 3
+  },
+  {
+   "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+   "issue": "52 sessions, 6 affiliate links, 0 affiliate clicks in 28 days; the engine checked 3 affiliate link(s) on 2026-12-21: 0 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 3.0,
+   "liveness": {
+    "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+    "day": "2026-12-21",
+    "checked": 3,
+    "live": 0,
+    "dead": [],
+    "unknown": 3,
+    "links": 3
+   }
   }
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-16",
-  "end": "2026-12-13",
+  "start": "2026-11-23",
+  "end": "2026-12-20",
   "tracked": true,
   "outbound_clicks": 1,
   "clicks": 1,
-  "sessions": 375,
+  "sessions": 726,
   "amazon_clicks": 1,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [
@@ -53,14 +74,23 @@
     }
    }
   ],
-  "zero_click": [],
+  "zero_click": [
+   {
+    "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+    "clicks": 0,
+    "sessions": 52,
+    "ctr": 0.0,
+    "affiliate_links": 6,
+    "link_domains": {}
+   }
+  ],
   "redirect_unmeasured_count": 0,
   "redirect_unmeasured": []
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "1 clicks on Amazon links in GA4 (2026-11-16 to 2026-12-13)",
+  "amazon_links": "1 clicks on Amazon links in GA4 (2026-11-23 to 2026-12-20)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-14"
+  "checked": "2026-12-21"
  }
 }

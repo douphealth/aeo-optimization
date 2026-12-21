@@ -1,38 +1,39 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "domain": "frenchyfab.com",
- "indexed": 30,
- "total": 150,
+ "indexed": 33,
+ "total": 140,
  "suppressed": false,
  "missing": [],
  "commercial_source": "ACE's data/evidence/urls.csv",
  "rank_basis": "heuristic order, not an estimate: 10 x clicks (Google 16 months, Bing) + GA4 sessions + 0.1 x impressions + 25 x inbound links + 5 x affiliate clicks + 50 if ACE marks it commercial",
  "counts": {
-  "cohort": 140,
+  "cohort": 125,
   "http_404": 0,
   "rechecks": 0,
   "redirect_proposals": 0,
-  "owner_checks": 9,
-  "commercial": 87,
+  "owner_checks": 11,
+  "commercial": 86,
   "causes": {
-   "crawled_not_indexed": 30,
-   "not_discovered": 97,
-   "not_inspected": 13
+   "crawled_not_indexed": 36,
+   "duplicate_twin": 1,
+   "not_discovered": 80,
+   "not_inspected": 8
   },
-  "confirmed": 127
+  "confirmed": 117
  },
  "rows": [
   {
    "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
-   "rank": 1336.0,
+   "rank": 1359.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
-    "bing_clicks": 127.0,
-    "ga4_sessions_90d": 6.0,
+    "bing_clicks": 129.0,
+    "ga4_sessions_90d": 9.0,
     "affiliate_clicks_90d": 2.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 9,
+    "internal_inlinks": 11,
     "commercial": true
    },
    "diagnosis": {
@@ -44,21 +45,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+    "inspected": "2026-12-20",
+    "last_crawl": "2026-12-13"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-20, last crawl 2026-12-13)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-13)"
     ],
     "repairs": [
      {
@@ -66,21 +69,29 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-care-guide/",
-   "rank": 1192.0,
+   "rank": 1214.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 190.0,
-    "bing_clicks": 112.0,
-    "ga4_sessions_90d": 3.0,
+    "bing_clicks": 114.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 16,
+    "internal_inlinks": 19,
     "commercial": true
    },
    "diagnosis": {
@@ -92,23 +103,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-care-guide/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-12-13"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-12-13)"
    ],
    "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-13)"
     ],
     "repairs": [
      {
@@ -116,18 +127,26 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/frenchie-homemade-dog-food-recipes/",
-   "rank": 1097.5,
+   "rank": 1099.5,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 25.0,
     "bing_clicks": 104.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 1,
@@ -173,22 +192,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-   "rank": 1039.0,
+   "rank": 1080.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
-    "bing_clicks": 98.0,
-    "ga4_sessions_90d": 9.0,
+    "bing_clicks": 102.0,
+    "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 4,
     "commercial": true
    },
    "diagnosis": {
@@ -228,15 +247,15 @@
   },
   {
    "url": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
-   "rank": 871.0,
+   "rank": 874.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 82.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 8,
+    "internal_inlinks": 10,
     "commercial": true
    },
    "diagnosis": {
@@ -248,21 +267,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/bite-prevention-in-french-bulldogs/",
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-12-19"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-12-19)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-19)"
     ],
     "repairs": [
      {
@@ -270,21 +291,29 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
-   "rank": 870.0,
+   "rank": 871.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 81.0,
-    "ga4_sessions_90d": 10.0,
+    "ga4_sessions_90d": 11.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 11,
     "commercial": true
    },
    "diagnosis": {
@@ -326,16 +355,16 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-vaccination-guide/",
-   "rank": 730.0,
+   "rank": 781.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 73.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 1.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 4,
-    "commercial": false
+    "internal_inlinks": 5,
+    "commercial": true
    },
    "diagnosis": {
     "http_status": 200,
@@ -374,15 +403,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
-   "rank": 686.2,
+   "rank": 696.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
-    "bing_clicks": 63.0,
+    "bing_clicks": 64.0,
     "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 3,
     "commercial": true
    },
    "diagnosis": {
@@ -422,12 +451,12 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-c-section-guide/",
-   "rank": 609.3,
+   "rank": 622.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 33.0,
-    "bing_clicks": 55.0,
-    "ga4_sessions_90d": 6.0,
+    "bing_clicks": 56.0,
+    "ga4_sessions_90d": 9.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 6,
@@ -470,15 +499,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
-   "rank": 592.3,
+   "rank": 594.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 83.0,
     "bing_clicks": 53.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 149,
+    "internal_inlinks": 139,
     "commercial": true
    },
    "diagnosis": {
@@ -492,12 +521,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": "2026-10-20"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-10-20)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-10-20)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -521,22 +550,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
-   "rank": 473.1,
+   "rank": 486.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 51.0,
     "bing_clicks": 41.0,
-    "ga4_sessions_90d": 8.0,
+    "ga4_sessions_90d": 21.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 8,
     "commercial": true
    },
    "diagnosis": {
@@ -579,22 +608,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/",
-   "rank": 404.0,
+   "rank": 407.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 35.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 16,
+    "internal_inlinks": 11,
     "commercial": true
    },
    "diagnosis": {
@@ -634,15 +663,15 @@
   },
   {
    "url": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
-   "rank": 385.8,
+   "rank": 388.8,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 48.0,
     "bing_clicks": 33.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 4,
     "commercial": true
    },
    "diagnosis": {
@@ -685,22 +714,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
-   "rank": 381.1,
+   "rank": 384.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 33.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 13,
+    "internal_inlinks": 14,
     "commercial": true
    },
    "diagnosis": {
@@ -714,12 +743,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -740,15 +769,78 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
-   "rank": 376.2,
+   "rank": 380.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 32.0,
-    "ga4_sessions_90d": 6.0,
+    "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+   "rank": 355.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 29.0,
+    "ga4_sessions_90d": 15.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 3,
     "commercial": true
    },
    "diagnosis": {
@@ -762,12 +854,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -787,63 +879,13 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
-   "rank": 358.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 30.0,
-    "ga4_sessions_90d": 8.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
-   "rank": 335.2,
+   "rank": 336.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 28.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 10,
@@ -860,12 +902,12 @@
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
@@ -888,15 +930,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-drooling-guide/",
-   "rank": 285.3,
+   "rank": 297.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 3.0,
-    "bing_clicks": 23.0,
-    "ga4_sessions_90d": 5.0,
+    "bing_clicks": 24.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 3,
     "commercial": true
    },
    "diagnosis": {
@@ -939,22 +981,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
-   "rank": 273.5,
+   "rank": 276.5,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 25.0,
     "bing_clicks": 22.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 14,
+    "internal_inlinks": 12,
     "commercial": true
    },
    "diagnosis": {
@@ -997,80 +1039,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
-   "rank": 255.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 40.0,
-    "bing_clicks": 20.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 11,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
-    "inspected": "2026-12-11",
-    "last_crawl": "2026-06-22"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-06-22)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-06-22)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/breeding-french-bulldogs-guide/",
-   "rank": 253.1,
+   "rank": 257.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 20.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 0,
     "commercial": true
    },
    "diagnosis": {
@@ -1098,7 +1082,8 @@
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: URL is unknown to Google",
+     "no internal links on our crawl"
     ],
     "repairs": [
      {
@@ -1106,6 +1091,64 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
+   "rank": 257.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 40.0,
+    "bing_clicks": 20.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 16,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-ear-infection-blueprint/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-06-22"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-06-22)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-06-22)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -1132,21 +1175,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
@@ -1159,16 +1204,74 @@
    }
   },
   {
+   "url": "https://frenchyfab.com/french-bulldog-mixes-guide/",
+   "rank": 243.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 19.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 0,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-12-17"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-12-17)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-12-17)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
    "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
-   "rank": 226.8,
+   "rank": 230.8,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 18.0,
     "bing_clicks": 17.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 1.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 5,
     "commercial": true
    },
    "diagnosis": {
@@ -1210,15 +1313,15 @@
   },
   {
    "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
-   "rank": 214.0,
+   "rank": 217.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 16.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 5,
+    "internal_inlinks": 7,
     "commercial": true
    },
    "diagnosis": {
@@ -1266,7 +1369,7 @@
     "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 24,
+    "internal_inlinks": 19,
     "commercial": true
    },
    "diagnosis": {
@@ -1308,12 +1411,12 @@
   },
   {
    "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
-   "rank": 207.0,
+   "rank": 202.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
-    "bing_clicks": 15.0,
-    "ga4_sessions_90d": 7.0,
+    "bing_clicks": 14.0,
+    "ga4_sessions_90d": 12.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 9,
@@ -1358,15 +1461,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
-   "rank": 192.2,
+   "rank": 196.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 12.0,
     "bing_clicks": 19.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 1,
     "commercial": false
    },
    "diagnosis": {
@@ -1380,12 +1483,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": "2026-09-26"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-09-26)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-09-26)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -1409,7 +1512,7 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -1424,7 +1527,7 @@
     "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 29,
+    "internal_inlinks": 26,
     "commercial": true
    },
    "diagnosis": {
@@ -1467,71 +1570,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-mixes-guide/",
-   "rank": 181.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 18.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 0,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-weight-management-framework/",
-   "rank": 174.0,
+   "rank": 182.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 12.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 12.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 24,
+    "internal_inlinks": 17,
     "commercial": true
    },
    "diagnosis": {
@@ -1624,12 +1678,12 @@
   },
   {
    "url": "https://frenchyfab.com/stop-french-bulldog-barking/",
-   "rank": 165.1,
+   "rank": 167.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 16.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 7.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 5,
@@ -1674,12 +1728,12 @@
   },
   {
    "url": "https://frenchyfab.com/training-games-and-fun-activities-for-french-bulldogs/",
-   "rank": 163.2,
+   "rank": 164.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 11.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 11,
@@ -1694,14 +1748,113 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-12",
+    "inspected": "2026-12-20",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-20, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/",
+   "rank": 162.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 11.0,
+    "ga4_sessions_90d": 2.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 0,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-20",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-20, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed",
+     "no internal links on our crawl"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "rank": 152.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 1.0,
+    "bing_clicks": 10.0,
+    "ga4_sessions_90d": 2.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 6,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -1722,11 +1875,11 @@
   },
   {
    "url": "https://frenchyfab.com/homemade-meals-for-french-bulldogs/",
-   "rank": 160.1,
+   "rank": 150.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
-    "bing_clicks": 16.0,
+    "bing_clicks": 15.0,
     "ga4_sessions_90d": 0.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
@@ -1769,114 +1922,16 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/",
-   "rank": 160.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 11.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
-   "rank": 150.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 10.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 7,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
-   "rank": 143.0,
+   "rank": 145.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 9.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 18,
+    "internal_inlinks": 16,
     "commercial": true
    },
    "diagnosis": {
@@ -1916,15 +1971,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-chewing-solutions/",
-   "rank": 136.0,
+   "rank": 142.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 8.0,
-    "ga4_sessions_90d": 6.0,
+    "ga4_sessions_90d": 12.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 2,
     "commercial": true
    },
    "diagnosis": {
@@ -1964,15 +2019,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-feeding-guide/",
-   "rank": 135.2,
+   "rank": 139.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 8.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 9.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 22,
+    "internal_inlinks": null,
     "commercial": true
    },
    "diagnosis": {
@@ -1982,25 +2037,31 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": true,
+    "in_sitemap": false,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-feeding-guide/",
+    "inspected": "2026-12-20",
+    "last_crawl": "2026-12-13"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
+    "not in the sitemap",
+    "Google: Crawled - currently not indexed (inspected 2026-12-20, last crawl 2026-12-13)"
    ],
    "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-13)"
     ],
     "repairs": [
      {
@@ -2008,21 +2069,29 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-colors-guide/",
-   "rank": 133.3,
+   "rank": 134.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 3.0,
     "bing_clicks": 13.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 4,
+    "internal_inlinks": 5,
     "commercial": false
    },
    "diagnosis": {
@@ -2036,12 +2105,60 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
+   "rank": 134.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 1.0,
+    "bing_clicks": 7.0,
+    "ga4_sessions_90d": 14.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -2062,15 +2179,15 @@
   },
   {
    "url": "https://frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners/",
-   "rank": 132.0,
+   "rank": 134.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 8.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
+    "internal_inlinks": 7,
     "commercial": true
    },
    "diagnosis": {
@@ -2084,12 +2201,60 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "rank": 133.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 8.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 10,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -2160,161 +2325,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
-   "rank": 123.7,
+   "rank": 125.7,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 17.0,
     "bing_clicks": 7.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
-   "rank": 123.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 7.0,
-    "ga4_sessions_90d": 3.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 9,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
-   "rank": 122.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 7.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
-   "rank": 120.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 7.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 6,
     "commercial": true
    },
    "diagnosis": {
@@ -2354,12 +2373,12 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-tantrum-management/",
-   "rank": 120.0,
+   "rank": 125.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 7.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 0,
@@ -2404,13 +2423,63 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
-   "rank": 119.1,
+   "url": "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+   "rank": 125.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 6.0,
-    "ga4_sessions_90d": 9.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 7.0,
+    "ga4_sessions_90d": 5.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
+   "rank": 122.3,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 3.0,
+    "bing_clicks": 7.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 2,
@@ -2452,16 +2521,66 @@
    }
   },
   {
+   "url": "https://frenchyfab.com/french-bulldog-socialization-guide/",
+   "rank": 118.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 1.0,
+    "bing_clicks": 6.0,
+    "ga4_sessions_90d": 8.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 16,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
    "url": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
-   "rank": 114.7,
+   "rank": 115.7,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 27.0,
     "bing_clicks": 6.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 4,
     "commercial": true
    },
    "diagnosis": {
@@ -2475,12 +2594,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/fluffy-french-bulldog-guide/",
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": "2026-04-28"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-04-28)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-04-28)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -2504,69 +2623,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-socialization-guide/",
-   "rank": 114.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 6.0,
-    "ga4_sessions_90d": 4.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 19,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
-   "rank": 113.1,
+   "rank": 114.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 1.0,
     "bing_clicks": 11.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 5,
@@ -2583,12 +2652,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": "2026-07-24"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-07-24)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-07-24)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -2612,19 +2681,67 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-weight-guide/",
+   "rank": 114.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 6.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 13,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-digestive-problems/",
-   "rank": 111.0,
+   "rank": 113.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 6.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 6,
@@ -2670,67 +2787,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-weight-guide/",
-   "rank": 111.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 6.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 14,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/",
-   "rank": 107.9,
+   "rank": 112.9,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 49.0,
     "bing_clicks": 5.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 8.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 0,
@@ -2776,22 +2845,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-training-tips/",
-   "rank": 107.5,
+   "rank": 112.5,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 125.0,
     "bing_clicks": 4.0,
-    "ga4_sessions_90d": 5.0,
+    "ga4_sessions_90d": 10.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 5,
+    "internal_inlinks": 19,
     "commercial": true
    },
    "diagnosis": {
@@ -2834,7 +2903,70 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-training-essentials/",
+   "rank": 109.2,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 2.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions_90d": 9.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
      }
     ]
    }
@@ -2849,56 +2981,7 @@
     "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 0,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-training-essentials/",
-   "rank": 102.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 5.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 21,
+    "internal_inlinks": 2,
     "commercial": true
    },
    "diagnosis": {
@@ -2937,279 +3020,13 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
-   "rank": 100.5,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 5.0,
-    "bing_clicks": 10.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 5,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
-   "rank": 97.7,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 67.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 10,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/leash-training-french-bulldogs/",
-    "inspected": "2026-12-11",
-    "last_crawl": "2026-11-04"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-11, last crawl 2026-11-04)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-11-04)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
-   "rank": 95.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions_90d": 5.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 4,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
-    "inspected": "2026-12-12",
-    "last_crawl": "2026-07-23"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-12, last crawl 2026-07-23)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-07-23)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/stopping-french-bulldog-destruction/",
-   "rank": 92.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 6,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/",
-   "rank": 92.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 12,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://frenchyfab.com/safest-way-to-hold-french-bulldog/",
-   "rank": 90.9,
+   "rank": 102.9,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 9.0,
-    "bing_clicks": 9.0,
-    "ga4_sessions_90d": 0.0,
+    "bing_clicks": 10.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 4,
@@ -3255,67 +3072,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/homemade-treats-for-french-bulldogs-healthy-and-tasty/",
-   "rank": 90.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 9.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": null,
-    "status_source": null,
-    "status_current": false,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
-   "rank": 90.0,
+   "rank": 102.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions_90d": 0.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 2,
@@ -3357,13 +3126,192 @@
    }
   },
   {
+   "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
+   "rank": 99.7,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 67.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 7,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/leash-training-french-bulldogs/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-11-04"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-11-04)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-11-04)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+   "rank": 97.3,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 3.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": 7.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 4,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/are-french-bulldogs-good-with-kids/",
+    "inspected": "2026-12-20",
+    "last_crawl": "2026-07-23"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-20, last crawl 2026-07-23)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-07-23)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/stopping-french-bulldog-destruction/",
+   "rank": 92.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions_90d": 2.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
    "url": "https://frenchyfab.com/can-french-bulldogs-swim-and-should-they-guide/",
-   "rank": 84.0,
+   "rank": 88.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 30.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 1,
@@ -3409,19 +3357,67 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
-   "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
-   "rank": 83.6,
+   "url": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+   "rank": 84.1,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
+    "gsc_impressions_16m": 1.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 6,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+   "rank": 84.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 5,
@@ -3463,16 +3459,129 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
-   "rank": 82.1,
+   "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+   "rank": 83.6,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
+    "gsc_impressions_16m": 6.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 5,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-stress-signs-fixes/",
+   "rank": 83.3,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 3.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "rank": 83.2,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 2.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
     "commercial": true
    },
    "diagnosis": {
@@ -3486,12 +3595,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-18, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -3511,7 +3620,57 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+   "url": "https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/",
+   "rank": 83.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
    "rank": 82.0,
    "value": {
     "gsc_clicks_16m": 0.0,
@@ -3520,55 +3679,7 @@
     "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 6,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-exercise-needs-and-activities/",
-   "rank": 81.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 14,
+    "internal_inlinks": 1,
     "commercial": true
    },
    "diagnosis": {
@@ -3616,7 +3727,7 @@
     "ga4_sessions_90d": 1.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 17,
+    "internal_inlinks": 16,
     "commercial": true
    },
    "diagnosis": {
@@ -3643,56 +3754,6 @@
     "confirmed": true,
     "evidence": [
      "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/",
-   "rank": 81.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
@@ -3728,12 +3789,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-12",
+    "inspected": "2026-12-20",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-20, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -3741,399 +3802,6 @@
     "confirmed": true,
     "evidence": [
      "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-stress-signs-fixes/",
-   "rank": 80.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 3.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 4,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
-   "rank": 80.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
-   "rank": 80.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 3,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
-   "rank": 73.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 3.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 3,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
-   "rank": 72.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 18,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
-   "rank": 72.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 148,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
-   "rank": 71.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 6.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 1,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/calm-whiny-french-bulldog/",
-   "rank": 71.2,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 2.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 0,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "no internal links on our crawl"
     ],
     "repairs": [
      {
@@ -4147,15 +3815,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
-   "rank": 71.1,
+   "rank": 75.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 11.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 7,
+    "internal_inlinks": 9,
     "commercial": true
    },
    "diagnosis": {
@@ -4198,22 +3866,168 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
+   "rank": 75.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 5.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 3,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+   "rank": 74.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 1.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 15,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "rank": 74.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 138,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
-   "rank": 70.2,
+   "rank": 73.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 2.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 0,
+    "internal_inlinks": 2,
     "commercial": true
    },
    "diagnosis": {
@@ -4239,55 +4053,6 @@
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
-   "rank": 70.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 6,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
      "Google: Discovered - currently not indexed"
     ],
     "repairs": [
@@ -4301,16 +4066,16 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
-   "rank": 70.0,
+   "url": "https://frenchyfab.com/calm-whiny-french-bulldog/",
+   "rank": 73.2,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
+    "gsc_impressions_16m": 2.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 1,
     "commercial": true
    },
    "diagnosis": {
@@ -4351,61 +4116,13 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
-   "rank": 70.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 6,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://frenchyfab.com/french-bulldog-family-integration-protocol/",
-   "rank": 70.0,
+   "rank": 73.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 1,
@@ -4420,21 +4137,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
@@ -4447,13 +4166,67 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
-   "rank": 70.0,
+   "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness/",
+   "rank": 72.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "Page with redirect",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-12-19"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: Page with redirect (inspected 2026-12-21, last crawl 2026-12-19)"
+   ],
+   "hypotheses": [],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "duplicate_twin",
+    "confirmed": true,
+    "evidence": [
+     "Google: Page with redirect; Google's canonical https://frenchyfab.com/french-bulldog-behavior-modification/"
+    ],
+    "repairs": [
+     {
+      "kind": "canonical_or_merge_review",
+      "handler": "owner:duplicate",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
+   "rank": 72.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 2,
@@ -4495,6 +4268,127 @@
    }
   },
   {
+   "url": "https://frenchyfab.com/french-bulldog-health-and-wellness/",
+   "rank": 71.6,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 6.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 1.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+   "rank": 71.1,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 1.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 1.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 6,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-12-13"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-12-13)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-12-13)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
    "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
    "rank": 70.0,
    "value": {
@@ -4516,14 +4410,64 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-separation-anxiety/",
+   "rank": 69.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": 9.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 152,
+    "commercial": true
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -4543,7 +4487,7 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/french-bulldog-separation-anxiety/",
+   "url": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
    "rank": 65.0,
    "value": {
     "gsc_clicks_16m": 0.0,
@@ -4552,7 +4496,7 @@
     "ga4_sessions_90d": 5.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 148,
+    "internal_inlinks": 3,
     "commercial": true
    },
    "diagnosis": {
@@ -4592,12 +4536,12 @@
   },
   {
    "url": "https://frenchyfab.com/creating-safe-environment-french-bulldog/",
-   "rank": 62.5,
+   "rank": 64.5,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 15.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 8,
@@ -4643,19 +4587,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
-   "rank": 62.3,
+   "rank": 64.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 23.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 2,
@@ -4701,67 +4645,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
-   "rank": 62.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 2.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 4,
-    "commercial": true
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-life-jacket-guide/",
-   "rank": 61.2,
+   "rank": 63.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 12.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 1,
@@ -4807,22 +4703,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-off-leash-training/",
-   "rank": 61.0,
+   "rank": 63.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 0,
+    "internal_inlinks": null,
     "commercial": true
    },
    "diagnosis": {
@@ -4832,26 +4728,31 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": true,
+    "in_sitemap": false,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/french-bulldog-off-leash-training/",
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-12-18"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+    "not in the sitemap",
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-12-18)"
    ],
    "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google",
-     "no internal links on our crawl"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-18)"
     ],
     "repairs": [
      {
@@ -4859,21 +4760,29 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy/",
-   "rank": 60.0,
+   "rank": 62.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 8,
+    "internal_inlinks": null,
     "commercial": true
    },
    "diagnosis": {
@@ -4883,31 +4792,44 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": true,
+    "in_sitemap": false,
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
    ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
     ],
     "repairs": [
      {
       "kind": "internal_links",
       "handler": "fix:internal_links",
       "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
       "applied": false
      }
     ]
@@ -4915,15 +4837,15 @@
   },
   {
    "url": "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
-   "rank": 60.0,
+   "rank": 62.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 2,
     "commercial": true
    },
    "diagnosis": {
@@ -4937,12 +4859,12 @@
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-11, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
@@ -4985,21 +4907,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+    "inspected": "2026-12-21",
+    "last_crawl": "2026-12-19"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-12-19)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
    "cause": {
-    "class": "not_discovered",
+    "class": "crawled_not_indexed",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: Crawled - currently not indexed (last crawl 2026-12-19)"
     ],
     "repairs": [
      {
@@ -5007,21 +4931,29 @@
       "handler": "fix:internal_links",
       "executor": "auto",
       "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
-   "rank": 43.1,
+   "rank": 44.1,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 21.0,
     "bing_clicks": 4.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 3,
+    "internal_inlinks": 2,
     "commercial": false
    },
    "diagnosis": {
@@ -5064,7 +4996,7 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
@@ -5079,7 +5011,7 @@
     "ga4_sessions_90d": 0.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 5,
+    "internal_inlinks": null,
     "commercial": false
    },
    "diagnosis": {
@@ -5089,31 +5021,44 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": true,
+    "in_sitemap": false,
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-13",
+    "inspected": "2026-12-21",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-21, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
    ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google"
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
     ],
     "repairs": [
      {
       "kind": "internal_links",
       "handler": "fix:internal_links",
       "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
       "applied": false
      }
     ]
@@ -5169,15 +5114,15 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-vs-pug/",
-   "rank": 36.8,
+   "rank": 38.8,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 68.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 3,
     "commercial": false
    },
    "diagnosis": {
@@ -5220,22 +5165,22 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
-   "rank": 36.3,
+   "rank": 38.3,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 23.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 4.0,
+    "ga4_sessions_90d": 6.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 45,
+    "internal_inlinks": 61,
     "commercial": false
    },
    "diagnosis": {
@@ -5249,12 +5194,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
-    "inspected": "2026-12-12",
+    "inspected": "2026-12-21",
     "last_crawl": "2026-10-19"
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Crawled - currently not indexed (inspected 2026-12-12, last crawl 2026-10-19)"
+    "Google: Crawled - currently not indexed (inspected 2026-12-21, last crawl 2026-10-19)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
@@ -5278,19 +5223,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
-   "rank": 32.0,
+   "rank": 34.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 2.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 4,
@@ -5333,12 +5278,12 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
-   "rank": 31.0,
+   "rank": 33.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 3.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 0,
@@ -5383,6 +5328,64 @@
    }
   },
   {
+   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+   "rank": 32.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions_90d": 2.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Crawled - currently not indexed",
+    "google_canonical": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+    "inspected": "2026-12-18",
+    "last_crawl": "2026-12-15"
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Crawled - currently not indexed (inspected 2026-12-18, last crawl 2026-12-15)"
+   ],
+   "hypotheses": [
+    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
+   ],
+   "cause": {
+    "class": "crawled_not_indexed",
+    "confirmed": true,
+    "evidence": [
+     "Google: Crawled - currently not indexed (last crawl 2026-12-15)"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "refresh_candidate",
+      "handler": "owner:refresh",
+      "executor": "owner",
+      "applied": false,
+      "held": true,
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+     }
+    ]
+   }
+  },
+  {
    "url": "https://frenchyfab.com/stop-french-bulldog-jumping-guide/",
    "rank": 31.0,
    "value": {
@@ -5421,54 +5424,6 @@
     "confirmed": true,
     "evidence": [
      "Google: URL is unknown to Google"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
-   "rank": 30.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
     ],
     "repairs": [
      {
@@ -5529,112 +5484,16 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/category/training-techniques/",
-   "rank": 26.5,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 165.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": null,
-    "status_source": null,
-    "status_current": false,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/category/nutrition-and-diet/",
-   "rank": 25.4,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 254.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": null,
-    "status_source": null,
-    "status_current": false,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
    "url": "https://frenchyfab.com/food-aggression-in-french-bulldogs/",
-   "rank": 25.2,
+   "rank": 26.2,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 22.0,
     "bing_clicks": 2.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 2,
     "commercial": false
    },
    "diagnosis": {
@@ -5677,19 +5536,130 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
-   "url": "https://frenchyfab.com/category/health-and-wellness/",
-   "rank": 25.0,
+   "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
+   "rank": 24.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 250.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-20",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-20, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "proposal": {
+    "kind": "owner_check",
+    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
+    "applied": false
+   },
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
+   "rank": 23.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 1,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-20",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-20, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/category/puppy-care/",
+   "rank": 22.3,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 203.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -5731,7 +5701,7 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
+   "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
    "rank": 22.0,
    "value": {
     "gsc_clicks_16m": 0.0,
@@ -5740,7 +5710,7 @@
     "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 1,
+    "internal_inlinks": 0,
     "commercial": false
    },
    "diagnosis": {
@@ -5754,19 +5724,20 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-12",
+    "inspected": "2026-12-13",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed"
+     "Google: Discovered - currently not indexed",
+     "no internal links on our crawl"
     ],
     "repairs": [
      {
@@ -5876,111 +5847,13 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
-   "rank": 21.0,
+   "url": "https://frenchyfab.com/french-bulldog-therapy-dogs/",
+   "rank": 19.6,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 0,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/",
-   "rank": 21.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 0,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/category/puppy-care/",
-   "rank": 20.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 203.0,
+    "gsc_impressions_16m": 176.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": null,
@@ -5994,54 +5867,6 @@
     "robots_blocked": false,
     "canonical": null,
     "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-therapy-dogs/",
-   "rank": 17.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 176.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
     "verdict": "NEUTRAL",
     "coverage": "Crawled - currently not indexed",
     "google_canonical": "https://frenchyfab.com/french-bulldog-therapy-dogs/",
@@ -6049,18 +5874,13 @@
     "last_crawl": "2026-07-22"
    },
    "observed": [
-    "HTTP 200 (crawl)",
+    "HTTP status not recorded",
     "not in the sitemap",
     "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-07-22)"
    ],
    "hypotheses": [
     "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
    ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
    "cause": {
     "class": "crawled_not_indexed",
     "confirmed": true,
@@ -6080,291 +5900,19 @@
       "executor": "owner",
       "applied": false,
       "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/terms-and-conditions/",
-   "rank": 13.1,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 131.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/terms-and-conditions/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-08-20"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-08-20)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-08-20)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-lifespan/",
-   "rank": 13.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 3.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 8,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-11",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/privacy-policy/",
-   "rank": 11.6,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 116.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/privacy-policy/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-08-22"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-08-22)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-08-22)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/category/breed-specific-information/",
-   "rank": 11.4,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 114.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": null,
-    "status_source": null,
-    "status_current": false,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": null,
-    "coverage": null,
-    "google_canonical": null,
-    "inspected": null,
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP status not recorded",
-    "not in the sitemap"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_inspected",
-    "confirmed": false,
-    "evidence": [
-     "no URL Inspection on record"
-    ],
-    "repairs": [
-     {
-      "kind": "inspect",
-      "handler": "research:url_inspection",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
-   "rank": 11.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 5,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
+      "held_why": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
      }
     ]
    }
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-celebrities/",
-   "rank": 11.0,
+   "rank": 13.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 1.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
     "internal_inlinks": 1,
@@ -6406,79 +5954,16 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/cookie-policy/",
-   "rank": 10.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 100.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 0.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
-   "rank": 10.0,
+   "url": "https://frenchyfab.com/french-bulldog-lifespan/",
+   "rank": 13.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 3.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 0,
+    "internal_inlinks": 8,
     "commercial": false
    },
    "diagnosis": {
@@ -6490,22 +5975,23 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-12",
+    "inspected": "2026-12-18",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
    ],
-   "hypotheses": [],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: Discovered - currently not indexed",
-     "no internal links on our crawl"
+     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
@@ -6519,15 +6005,65 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
-   "rank": 10.0,
+   "rank": 12.0,
    "value": {
     "gsc_clicks_16m": 0.0,
     "gsc_impressions_16m": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions_90d": 0.0,
+    "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 2,
+    "internal_inlinks": 1,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-18",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-18, last crawl none)"
+   ],
+   "hypotheses": [
+    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
+   ],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+   "rank": 11.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions_90d": 1.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 5,
     "commercial": false
    },
    "diagnosis": {
@@ -6541,12 +6077,12 @@
     "verdict": "NEUTRAL",
     "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-11",
+    "inspected": "2026-12-20",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-11, last crawl none)"
+    "Google: Discovered - currently not indexed (inspected 2026-12-20, last crawl none)"
    ],
    "hypotheses": [],
    "cause": {
@@ -6566,76 +6102,12 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
-   "rank": 6.1,
+   "url": "https://frenchyfab.com/why-french-bulldogs-expensive/",
+   "rank": 10.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 21.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 4.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Crawled - currently not indexed",
-    "google_canonical": "https://frenchyfab.com/what-can-french-bulldogs-not-eat/",
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-08-29"
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Crawled - currently not indexed (inspected 2026-12-08, last crawl 2026-08-29)"
-   ],
-   "hypotheses": [
-    "Google crawled it and chose not to index it: a quality or duplication judgment (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "crawled_not_indexed",
-    "confirmed": true,
-    "evidence": [
-     "Google: Crawled - currently not indexed (last crawl 2026-08-29)"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "refresh_candidate",
-      "handler": "owner:refresh",
-      "executor": "owner",
-      "applied": false,
-      "held": true,
-      "held_why": "December 2026 spam update settling: held until Search Console data reaches 2026-12-16 (through 2026-12-11 now)"
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/category/common-behavioral-issues/",
-   "rank": 5.3,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 53.0,
-    "bing_clicks": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 1.0,
     "ga4_sessions_90d": 0.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
@@ -6678,16 +6150,16 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/travel-essentials-for-french-bulldog-owners/",
-   "rank": 3.1,
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "rank": 4.0,
    "value": {
     "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 1.0,
+    "gsc_impressions_16m": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions_90d": 3.0,
+    "ga4_sessions_90d": 4.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": null,
+    "internal_inlinks": 10,
     "commercial": false
    },
    "diagnosis": {
@@ -6697,26 +6169,221 @@
     "noindex": false,
     "robots_blocked": false,
     "canonical": null,
-    "in_sitemap": false,
+    "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "google_canonical": null,
-    "inspected": "2026-12-08",
+    "inspected": "2026-12-13",
     "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
+   "rank": 4.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 4.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-16",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP status not recorded",
     "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
+    "Google: URL is unknown to Google (inspected 2026-12-16, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google",
+     "not in the sitemap"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     },
+     {
+      "kind": "sitemap_fix_ask",
+      "handler": "owner:sitemap",
+      "executor": "owner",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
+   "rank": 3.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 18,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "Discovered - currently not indexed",
+    "google_canonical": null,
+    "inspected": "2026-12-21",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: Discovered - currently not indexed (inspected 2026-12-21, last crawl none)"
+   ],
+   "hypotheses": [],
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: Discovered - currently not indexed"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "rank": 3.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": 2,
+    "commercial": false
+   },
+   "diagnosis": {
+    "http_status": 200,
+    "status_source": "crawl",
+    "status_current": true,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": true,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-13",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP 200 (crawl)",
+    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
    ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
+   "cause": {
+    "class": "not_discovered",
+    "confirmed": true,
+    "evidence": [
+     "Google: URL is unknown to Google"
+    ],
+    "repairs": [
+     {
+      "kind": "internal_links",
+      "handler": "fix:internal_links",
+      "executor": "auto",
+      "applied": false
+     }
+    ]
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/frenchie-asmr/",
+   "rank": 3.0,
+   "value": {
+    "gsc_clicks_16m": 0.0,
+    "gsc_impressions_16m": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions_90d": 3.0,
+    "affiliate_clicks_90d": 0.0,
+    "inbound_links": 0.0,
+    "internal_inlinks": null,
+    "commercial": false
    },
+   "diagnosis": {
+    "http_status": null,
+    "status_source": null,
+    "status_current": false,
+    "noindex": false,
+    "robots_blocked": false,
+    "canonical": null,
+    "in_sitemap": false,
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "google_canonical": null,
+    "inspected": "2026-12-20",
+    "last_crawl": null
+   },
+   "observed": [
+    "HTTP status not recorded",
+    "not in the sitemap",
+    "Google: URL is unknown to Google (inspected 2026-12-20, last crawl none)"
+   ],
+   "hypotheses": [],
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
@@ -6789,7 +6456,7 @@
    }
   },
   {
-   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "url": "https://frenchyfab.com/care-plan-quiz/",
    "rank": 2.0,
    "value": {
     "gsc_clicks_16m": 0.0,
@@ -6798,7 +6465,7 @@
     "ga4_sessions_90d": 2.0,
     "affiliate_clicks_90d": 0.0,
     "inbound_links": 0.0,
-    "internal_inlinks": 10,
+    "internal_inlinks": 138,
     "commercial": false
    },
    "diagnosis": {
@@ -6825,104 +6492,6 @@
     "confirmed": true,
     "evidence": [
      "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
-   "rank": 1.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 149,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
-   "rank": 1.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": 2,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": true,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-13",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: URL is unknown to Google (inspected 2026-12-13, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
@@ -6956,214 +6525,29 @@
     "canonical": null,
     "in_sitemap": true,
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-12",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "Google: Discovered - currently not indexed (inspected 2026-12-12, last crawl none)"
-   ],
-   "hypotheses": [],
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
-   "rank": 1.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: Discovered - currently not indexed (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: Discovered - currently not indexed",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/frenchie-asmr/",
-   "rank": 1.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": "2026-06-10"
+    "inspected": "2026-12-20",
+    "last_crawl": null
    },
    "observed": [
     "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl 2026-06-10)"
+    "Google: URL is unknown to Google (inspected 2026-12-20, last crawl none)"
    ],
    "hypotheses": [
     "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
    ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
    "cause": {
     "class": "not_discovered",
     "confirmed": true,
     "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
+     "Google: URL is unknown to Google"
     ],
     "repairs": [
      {
       "kind": "internal_links",
       "handler": "fix:internal_links",
       "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
-      "applied": false
-     }
-    ]
-   }
-  },
-  {
-   "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
-   "rank": 1.0,
-   "value": {
-    "gsc_clicks_16m": 0.0,
-    "gsc_impressions_16m": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions_90d": 1.0,
-    "affiliate_clicks_90d": 0.0,
-    "inbound_links": 0.0,
-    "internal_inlinks": null,
-    "commercial": false
-   },
-   "diagnosis": {
-    "http_status": 200,
-    "status_source": "crawl",
-    "status_current": true,
-    "noindex": false,
-    "robots_blocked": false,
-    "canonical": null,
-    "in_sitemap": false,
-    "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
-    "google_canonical": null,
-    "inspected": "2026-12-08",
-    "last_crawl": null
-   },
-   "observed": [
-    "HTTP 200 (crawl)",
-    "not in the sitemap",
-    "Google: URL is unknown to Google (inspected 2026-12-08, last crawl none)"
-   ],
-   "hypotheses": [
-    "discovery: Google has not crawled it yet; internal links from indexed pages may help (not proven)"
-   ],
-   "proposal": {
-    "kind": "owner_check",
-    "why": "a page with recorded value is held out of the index by the site itself (see observed)",
-    "applied": false
-   },
-   "cause": {
-    "class": "not_discovered",
-    "confirmed": true,
-    "evidence": [
-     "Google: URL is unknown to Google",
-     "not in the sitemap"
-    ],
-    "repairs": [
-     {
-      "kind": "internal_links",
-      "handler": "fix:internal_links",
-      "executor": "auto",
-      "applied": false
-     },
-     {
-      "kind": "sitemap_fix_ask",
-      "handler": "owner:sitemap",
-      "executor": "owner",
       "applied": false
      }
     ]
@@ -7236,8 +6620,8 @@
      "checks": {
       "7": {
        "due": "2026-12-10",
-       "state": "Discovered - currently not indexed",
-       "inspected": "2026-12-13",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -7263,8 +6647,8 @@
    "checks": {
     "7": {
      "due": "2026-12-10",
-     "state": "Discovered - currently not indexed",
-     "inspected": "2026-12-13",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -7280,7 +6664,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-sleeping-habits": {
    "url": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
@@ -7922,7 +7306,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/why-french-bulldogs-fart-so-much": {
    "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
@@ -7979,7 +7363,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-dietary-supplements-guide": {
    "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide/",
@@ -8027,8 +7411,8 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -8102,7 +7486,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-social-interaction-training": {
    "url": "https://frenchyfab.com/french-bulldog-social-interaction-training/",
@@ -8146,13 +7530,16 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-21",
-       "state": null
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-21",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-28",
@@ -8187,7 +7574,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/understanding-skin-allergies-in-french-bulldogs": {
    "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
@@ -8235,8 +7622,8 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -8273,7 +7660,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-tail-pocket-infections-guide": {
    "url": "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/",
@@ -8407,8 +7794,8 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -8445,7 +7832,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/raw-food-diet-for-french-bulldogs": {
    "url": "https://frenchyfab.com/raw-food-diet-for-french-bulldogs/",
@@ -8464,8 +7851,8 @@
      "checks": {
       "7": {
        "due": "2026-12-20",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-21",
        "changed": null,
        "direction": "unknown"
       },
@@ -8523,13 +7910,16 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
        "due": "2026-12-21",
-       "state": null
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-21",
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-28",
@@ -8567,7 +7957,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-drooling-guide": {
    "url": "https://frenchyfab.com/french-bulldog-drooling-guide/",
@@ -8747,8 +8137,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -8791,7 +8181,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-weight-guide": {
    "url": "https://frenchyfab.com/french-bulldog-weight-guide/",
@@ -8841,8 +8231,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -8870,8 +8260,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -8914,7 +8304,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-labor-whelping-guide": {
    "url": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
@@ -9029,8 +8419,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -9058,8 +8448,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -9102,7 +8492,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-winter-care-bible": {
    "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
@@ -10387,8 +9777,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -10416,8 +9806,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "Discovered - currently not indexed",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -10460,7 +9850,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-eye-care-protocol": {
    "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
@@ -11465,8 +10855,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -11486,8 +10876,8 @@
    ],
    "first_live": "2026-12-15",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-13"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -11503,7 +10893,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/noise-fear-in-french-bulldogs": {
    "url": "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
@@ -11901,8 +11291,8 @@
      "verification_source": "live_fix_record",
      "cause": "not_discovered",
      "baseline": {
-      "state": "URL is unknown to Google",
-      "inspected": "2026-12-13"
+      "state": null,
+      "inspected": null
      },
      "checks": {
       "7": {
@@ -11922,8 +11312,8 @@
    ],
    "first_live": "2026-12-16",
    "baseline": {
-    "state": "URL is unknown to Google",
-    "inspected": "2026-12-13"
+    "state": null,
+    "inspected": null
    },
    "checks": {
     "7": {
@@ -11939,7 +11329,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   }
  }
 }

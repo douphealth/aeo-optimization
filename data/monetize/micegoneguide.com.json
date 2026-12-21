@@ -1,36 +1,82 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "summary": {
-  "pages": 46,
-  "monetized": 44,
+  "pages": 47,
+  "monetized": 45,
   "affiliate_pages": 34,
   "ad_pages": 0,
-  "email_capture_pages": 44,
-  "email_only_pages": 10,
+  "email_capture_pages": 45,
+  "email_only_pages": 11,
   "multi_channel_pages": 34,
   "no_channel_pages": 2,
   "no_disclosure": 0
  },
- "items": [],
+ "items": [
+  {
+   "url": "https://micegoneguide.com/mouse-droppings/",
+   "issue": "52 sessions, 2 affiliate links, 0 affiliate clicks in 28 days; the engine checked 1 affiliate link(s) on 2026-12-21: 0 answer",
+   "action": "put the top pick next to the answer",
+   "impact": 3.0,
+   "liveness": {
+    "url": "https://micegoneguide.com/mouse-droppings/",
+    "day": "2026-12-21",
+    "checked": 1,
+    "live": 0,
+    "dead": [],
+    "unknown": 1,
+    "links": 1
+   }
+  }
+ ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-16",
-  "end": "2026-12-13",
-  "tracked": false,
-  "outbound_clicks": 0,
-  "clicks": 0,
-  "sessions": 1025,
-  "amazon_clicks": 0,
+  "start": "2026-11-23",
+  "end": "2026-12-20",
+  "tracked": true,
+  "outbound_clicks": 6,
+  "clicks": 4,
+  "sessions": 926,
+  "amazon_clicks": 4,
   "ctr_note": "affiliate clicks / sessions on the page",
-  "top": [],
-  "zero_click": [],
+  "top": [
+   {
+    "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
+    "clicks": 3,
+    "sessions": 65,
+    "ctr": 0.046,
+    "affiliate_links": 10,
+    "link_domains": {
+     "amazon.com": 3
+    }
+   },
+   {
+    "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
+    "clicks": 1,
+    "sessions": 10,
+    "ctr": 0.1,
+    "affiliate_links": 6,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   }
+  ],
+  "zero_click": [
+   {
+    "url": "https://micegoneguide.com/mouse-droppings/",
+    "clicks": 0,
+    "sessions": 52,
+    "ctr": 0.0,
+    "affiliate_links": 2,
+    "link_domains": {}
+   }
+  ],
   "redirect_unmeasured_count": 0,
   "redirect_unmeasured": []
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "34 audited pages link to Amazon",
+  "amazon_links": "4 clicks on Amazon links in GA4 (2026-11-23 to 2026-12-20)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-14"
+  "checked": "2026-12-21"
  }
 }

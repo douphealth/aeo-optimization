@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20",
- "share": 0.494,
+ "date": "2026-12-21",
+ "share": 0.487,
  "blockers": [],
  "clusters": [],
  "merges": [],
@@ -11,7 +11,7 @@
   ]
  },
  "triage_twins": {
-  "proposed": 0,
+  "proposed": 1,
   "in_corpus": 0,
   "paired": 0
  },

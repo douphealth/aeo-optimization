@@ -1,4 +1,14 @@
 {
- "checked": "2026-12-20",
- "links": []
+ "checked": "2026-12-21",
+ "links": [
+  {
+   "source": "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
+   "href": "https://frenchyfab.com/understanding-macronutrients-for-french-bulldogs/",
+   "status": 301,
+   "location": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-21"
+  }
+ ]
 }

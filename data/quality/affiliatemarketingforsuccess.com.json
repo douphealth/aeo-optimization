@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-07",
-    "modified": 1,
-    "share": 0.013,
-    "engine": 0
-   },
    {
     "date": "2026-12-08",
     "modified": 1,
@@ -85,6 +79,12 @@
     "modified": 1,
     "share": 0.013,
     "engine": 0
+   },
+   {
+    "date": "2026-12-20",
+    "modified": 1,
+    "share": 0.013,
+    "engine": 0
    }
   ],
   "max_share": 0.158,
@@ -133,7 +133,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "year": 2026,
   "audited": 92,
   "wordpress_day": "2026-12-16",
@@ -1297,72 +1297,6 @@
     "refreshable": true
    },
    {
-    "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
-    "title": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
-    "title": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "title": "MarketMuse Review (2025): Worth the SEO Investment?",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "MarketMuse Review (2025): Worth the SEO Investment?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "MarketMuse Review (2025): Worth the SEO Investment?",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/common-affiliate-program-gaps/",
     "title": "Affiliate Program Gaps & Red Flags: 2025 Affiliate Guide",
     "source": "wordpress",
@@ -1515,6 +1449,22 @@
       "where": "title",
       "year": 2025,
       "text": "Claude 2 Jailbreak: Risks & Safe AI Prompting Guide (2025)",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+    "title": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
       "source": "wordpress"
      }
     ],
@@ -1779,6 +1729,22 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
+    "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
+    "title": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
     "url": "https://affiliatemarketingforsuccess.com/review/frase/",
     "title": "Frase Review 2025: Better SEO Briefs & Content Optimization?",
     "source": "wordpress",
@@ -1787,6 +1753,22 @@
       "where": "title",
       "year": 2025,
       "text": "Frase Review 2025: Better SEO Briefs & Content Optimization?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+    "title": "MarketMuse Review (2025): Worth the SEO Investment?",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "MarketMuse Review (2025): Worth the SEO Investment?",
       "source": "wordpress"
      }
     ],

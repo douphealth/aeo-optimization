@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "row": 49,
  "proposals": [
   {
@@ -393,21 +393,6 @@
     "note": "{\"title\": \"Angel Number 888 Meaning for Money, Career and Manifestation\"}"
    },
    "command": "python -m aeo decide seo_meta https://mysticaldigits.com/angel-number-888-meaning-money-career-manifestation/ \"title=Angel Number 888 Meaning for Money, Career and Manifestation\"",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-   "current": "444 Angel Number Meaning: Love, Twin Flame, Career & Money",
-   "title": "444 Angel Number Meaning",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-    "decision": "set",
-    "note": "{\"title\": \"444 Angel Number Meaning\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/ \"title=444 Angel Number Meaning\"",
    "checked": "2026-12-19"
   },
   {

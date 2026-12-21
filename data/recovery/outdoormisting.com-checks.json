@@ -22,7 +22,7 @@
   "next": "2026-12-27"
  },
  "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/": {
-  "day": "2026-12-14",
+  "day": "2026-12-21",
   "operation_id": "a1ea241469f1db8ae44b433c9186bfe2",
   "owner": null,
   "before": 200,
@@ -30,18 +30,18 @@
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-21"
+  "next": "2026-12-28"
  },
  "https://www.outdoormisting.com/environmental-impact-outdoor-cooling": {
-  "day": "2026-12-14",
+  "day": "2026-12-21",
   "operation_id": "19faf67949680ef8e76752ab6e523eb3",
   "owner": null,
-  "before": null,
+  "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-21"
+  "next": "2026-12-28"
  },
  "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/": {
   "day": "2026-12-15",

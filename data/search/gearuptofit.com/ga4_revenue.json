@@ -1,9 +1,9 @@
 {
  "property": "250003756",
- "start": "2026-11-20",
- "end": "2026-12-17",
+ "start": "2026-11-21",
+ "end": "2026-12-18",
  "aligned_with": "gsc",
- "pulled": "2026-12-20",
+ "pulled": "2026-12-21",
  "currency": "USD",
  "time_zone": "America/Los_Angeles",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -19,7 +19,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 10221,
+   "sessions": 10153,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -28,7 +28,7 @@
   },
   {
    "channel": "Organic Search",
-   "sessions": 1122,
+   "sessions": 1106,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -37,7 +37,7 @@
   },
   {
    "channel": "Organic Social",
-   "sessions": 526,
+   "sessions": 534,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -46,7 +46,7 @@
   },
   {
    "channel": "Unassigned",
-   "sessions": 265,
+   "sessions": 261,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -55,7 +55,7 @@
   },
   {
    "channel": "AI Assistant",
-   "sessions": 51,
+   "sessions": 50,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -101,7 +101,7 @@
    "kind": "outbound_click",
    "event": "click",
    "channel": "Organic Search",
-   "count": 27
+   "count": 28
   },
   {
    "kind": "outbound_click",

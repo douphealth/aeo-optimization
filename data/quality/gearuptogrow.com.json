@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -67,59 +67,50 @@
     "modified": 40,
     "share": 0.714,
     "engine": 0
+   },
+   {
+    "date": "2026-12-20",
+    "modified": 25,
+    "share": 0.446,
+    "engine": 0
    }
   ],
   "max_share": 0.714,
   "alert": true,
   "posts": 56,
   "bulk": {
-   "date": "2026-12-18",
-   "owner_modified": 40,
+   "date": "2026-12-20",
+   "owner_modified": 25,
    "engine": 0,
    "posts": 56,
-   "visible": 40,
-   "clicks_28d": 2,
+   "visible": 25,
+   "clicks_28d": 1,
    "urls": [
     "https://gearuptogrow.com/blog/",
-    "https://gearuptogrow.com/mental-wellness/stress-creativity/",
-    "https://gearuptogrow.com/personal-development/success-habits/",
-    "https://gearuptogrow.com/mental-wellness/growth-mindset/",
-    "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
-    "https://gearuptogrow.com/mental-wellness/daily-affirmations/",
-    "https://gearuptogrow.com/productivity/end-procrastination/",
-    "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
-    "https://gearuptogrow.com/learning-development/employee-empowerment/",
-    "https://gearuptogrow.com/personal-development/mini-habits/",
-    "https://gearuptogrow.com/productivity/free-time-blocking-template/",
-    "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
-    "https://gearuptogrow.com/personal-development/habit-stacking/",
-    "https://gearuptogrow.com/personal-development/life-management/",
-    "https://gearuptogrow.com/personal-development/morning-routine/",
-    "https://gearuptogrow.com/productivity/productivity-and-success/",
-    "https://gearuptogrow.com/personal-development/self-improvement-steps/",
-    "https://gearuptogrow.com/productivity/ai-cognitive-offloading/",
-    "https://gearuptogrow.com/productivity/stop-multitasking/",
-    "https://gearuptogrow.com/personal-development/self-discipline/",
-    "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
-    "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
-    "https://gearuptogrow.com/personal-development/energy-boost/",
-    "https://gearuptogrow.com/personal-development/break-habits/",
-    "https://gearuptogrow.com/personal-development/goal-achievement/",
-    "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
-    "https://gearuptogrow.com/productivity/time-management/",
-    "https://gearuptogrow.com/productivity/productivity-extensions/",
-    "https://gearuptogrow.com/productivity/productivity-mindset/",
-    "https://gearuptogrow.com/productivity/80-20-rule/",
-    "https://gearuptogrow.com/productivity/motivational-quotes/",
-    "https://gearuptogrow.com/learning-development/learn-faster/",
-    "https://gearuptogrow.com/mental-wellness/beat-fomo/",
     "https://gearuptogrow.com/mental-wellness/stress-relief/",
     "https://gearuptogrow.com/health/cognitive-function/",
-    "https://gearuptogrow.com/personal-development/build-confidence/",
     "https://gearuptogrow.com/personal-development/goal-setting/",
-    "https://gearuptogrow.com/productivity/best-todo-list-apps/",
+    "https://gearuptogrow.com/personal-development/break-habits/",
+    "https://gearuptogrow.com/personal-development/goal-achievement/",
+    "https://gearuptogrow.com/productivity/stop-multitasking/",
+    "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
     "https://gearuptogrow.com/personal-development/development-plan/",
-    "https://gearuptogrow.com/productivity/task-priority/"
+    "https://gearuptogrow.com/personal-development/life-management/",
+    "https://gearuptogrow.com/productivity/task-priority/",
+    "https://gearuptogrow.com/personal-development/self-discipline/",
+    "https://gearuptogrow.com/health/focus-supplements/",
+    "https://gearuptogrow.com/productivity/end-procrastination/",
+    "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+    "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+    "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+    "https://gearuptogrow.com/personal-development/morning-routine/",
+    "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/",
+    "https://gearuptogrow.com/productivity/free-time-blocking-template/",
+    "https://gearuptogrow.com/productivity/ai-cognitive-offloading/",
+    "https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/",
+    "https://gearuptogrow.com/personal-development/mini-habits/",
+    "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
+    "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/"
    ]
   }
  },
@@ -157,16 +148,32 @@
   }
  ],
  "content": {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "year": 2026,
   "audited": 80,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 85,
   "wordpress_complete": true,
-  "stale_year_pages": 0,
+  "stale_year_pages": 1,
   "claim_pages": 0,
-  "refreshable_pages": 0,
+  "refreshable_pages": 1,
   "info_only_pages": 0,
-  "pages": []
+  "pages": [
+   {
+    "url": "https://gearuptogrow.com/mental-wellness/mindfulness-exercises/",
+    "title": "Surprising Mindfulness Exercises for Stress (10 Min a Day)",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2014,
+      "text": "The most cited review, a 2014 JAMA Internal Medicine meta-analysis by Goyal and colleagues, pooled 47 randomized trials with 3,515 adults.",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   }
+  ]
  }
 }

@@ -1,6 +1,6 @@
 {
- "date": "2026-12-20",
- "share": 0.32,
+ "date": "2026-12-21",
+ "share": 0.302,
  "blockers": [],
  "clusters": [
   {
@@ -17,9 +17,9 @@
     "published": "",
     "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
     "windows": {
-     "google": "2025-08-04..2026-12-17 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-21..2026-12-17",
-     "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+     "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-22..2026-12-18",
+     "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
      "ga4": "2026-09-16..2026-12-14 (387055444)",
      "ai": "since 2026-10-03"
@@ -45,9 +45,9 @@
       "published": "",
       "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
       "windows": {
-       "google": "2025-08-04..2026-12-17 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-21..2026-12-17",
-       "bing": "2025-08-29..2026-12-10 (67 weekly buckets)",
+       "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-22..2026-12-18",
+       "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
        "ga4": "2026-09-16..2026-12-14 (387055444)",
        "ai": "since 2026-10-03"
@@ -77,8 +77,8 @@
   ]
  },
  "triage_twins": {
-  "proposed": 4,
-  "in_corpus": 3,
+  "proposed": 25,
+  "in_corpus": 18,
   "paired": 0
  },
  "pairs": 1,

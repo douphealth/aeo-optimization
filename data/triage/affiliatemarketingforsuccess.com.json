@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14",
- "urls": 949,
+ "updated": "2026-12-21",
+ "urls": 947,
  "counts": {
   "server-error": 35,
-  "indexable-not-indexed": 92,
+  "indexable-not-indexed": 91,
   "robots-blocked": 1,
-  "unclassified": 20,
+  "unclassified": 19,
   "redirect": 717,
   "missing-no-known-value": 82,
   "healthy-indexed": 1,
@@ -13,14 +13,14 @@
  },
  "risk": {
   "critical": 35,
-  "high": 21,
-  "medium": 891,
+  "high": 26,
+  "medium": 884,
   "low": 2
  },
  "status_sources": {
   "bing-last-crawl": 785,
-  "crawl": 93,
-  "none": 21,
+  "crawl": 92,
+  "none": 20,
   "live": 50
  },
  "live_checked": 50,
@@ -533,34 +533,40 @@
   }
  ],
  "noindex_review": {
-  "checked": "2026-12-07",
-  "posts": 314,
-  "outside": 213,
+  "checked": "2026-12-21",
+  "posts": 313,
+  "outside": 238,
   "groups": {
    "lift_noindex": {
-    "count": 24,
+    "count": 19,
     "urls": [
      {
       "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-vs-grammarly/",
-      "inlinks": 1,
+      "inlinks": 0,
       "search_value": 0.3,
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
-      "inlinks": 24,
-      "search_value": 0.1,
-      "noindex": true
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
+      "inlinks": 0,
+      "search_value": 0.2,
+      "noindex": null
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
-      "inlinks": 2,
+      "inlinks": 0,
       "search_value": 0.1,
       "noindex": true
      },
      {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/enhance-your-affiliate-marketing-content/",
-      "inlinks": 1,
+      "inlinks": 0,
       "search_value": 0.1,
       "noindex": null
      },
@@ -601,74 +607,38 @@
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-rephrase-a-sentence/",
-      "inlinks": 24,
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
+      "inlinks": 0,
       "search_value": 0.0,
-      "noindex": true
+      "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/tools/best-seo-tools-affiliate-marketers/",
-      "inlinks": 11,
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-approval-checklist/",
+      "inlinks": 0,
       "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/review/grammarly/",
-      "inlinks": 6,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/review/cloudways/",
-      "inlinks": 5,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/review/semrush/",
-      "inlinks": 5,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/essential-tools-for-a-blogger/",
-      "inlinks": 4,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/review/frase/",
-      "inlinks": 4,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/semrush-vs-ahrefs-for-affiliate-marketing/",
-      "inlinks": 3,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/email-marketing/effective-email-marketing-strategies/",
-      "inlinks": 3,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/seo/improve-your-ranking-in-seo/",
-      "inlinks": 3,
-      "search_value": 0.0,
-      "noindex": true
+      "noindex": null
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
-      "inlinks": 1,
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earning-timeframe/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/",
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-read-images/",
-      "inlinks": 1,
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      },
@@ -679,7 +649,7 @@
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/seo/google-ranking-factors/",
+      "url": "https://affiliatemarketingforsuccess.com/seo/programmatic-seo/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
@@ -691,155 +661,155 @@
     "urls": []
    },
    "gone_410": {
-    "count": 189,
+    "count": 219,
     "urls": [
      {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
-      "inlinks": 2,
+      "url": "https://affiliatemarketingforsuccess.com/ai/large-language-models-comparison/",
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/email-marketing/proven-ways-to-grow-your-email-list/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-vs-tinyemail/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-revolutionize-affiliate-strategy/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/write-with-claude-2/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-social-media-for-affiliate-marketing/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/benefits-of-semantic-clustering/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/multimodal-ai-models-guide/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/frase/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/promote-your-blog-to-increase-traffic/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/optimize-the-upload-speed-of-your-blog/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/wp-rocket-boost-wordpress-performance/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/review/shareasale-review/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": false
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-create-evergreen-content/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/home-business/run-a-successful-home-business/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/chatgpt-prompts/awesome-chatgpt-prompts/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-analyze-your-blogs-user-behavior-metrics/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/blogging/blog-monetization-strategies/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-funnels/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/gemini-bypass-detection/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-marketing-for-small-businesses-a-powerful-tool/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-      "inlinks": 2,
+      "inlinks": 0,
       "search_value": 0.0,
-      "noindex": true
+      "noindex": null
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/ai/how-chatbot-can-make-you-money/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/ai/best-chatgpt-alternatives/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/neuronwriter-vs-surfer/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/email-marketing/understanding-email-marketing/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/tools/nexus-ai-free-seo-toolkit/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/ai/ai-future-of-seo/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/review/wpx-hosting-review/",
-      "inlinks": 2,
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-use-new-methods-to-capture-leads/",
-      "inlinks": 2,
+      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-detect-quillbot-paraphrasing/",
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-ai-detection-free/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-networks/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-quickly-generate-leads/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/what-is-a-creative-copywriter/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/google-pagespeed-insights/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/generative-ai/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/ai/gemini-vs-chatgpt-vs-grok/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-citation-readiness-checklist/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-with-no-audience/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/seo/web-positioning-in-google/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/blogging/a-guide-to-copyediting-vs-copywriting/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/high-ticket-affiliate-marketing/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/how-to-start/criteria-for-profitable-affiliate-niches/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/seo/how-will-voice-search-impact-your-seo-strategy/",
-      "inlinks": 2,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-affiliate-marketing-helps-you-to-become-an-influencer/",
-      "inlinks": 2,
+      "url": "https://affiliatemarketingforsuccess.com/how-to-start/10-simple-steps-to-build-your-website-a-beginners-guide/",
+      "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      }

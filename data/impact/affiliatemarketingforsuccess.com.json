@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "changes": [
   {
    "date": "2026-11-30",
@@ -9,6 +9,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -26,12 +35,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -43,12 +61,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -60,12 +87,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -77,12 +113,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -94,12 +139,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-06",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -111,6 +165,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -128,12 +191,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-06",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -145,12 +217,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -162,12 +243,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -179,6 +269,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -196,12 +295,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -213,12 +321,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-13",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -230,6 +347,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -247,12 +373,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -264,6 +399,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -281,6 +425,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -298,6 +451,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -315,12 +477,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -332,12 +503,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -349,12 +529,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -366,12 +555,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -383,12 +581,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -400,13 +607,22 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -417,6 +633,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -434,6 +659,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -451,6 +685,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -468,12 +711,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -485,12 +737,21 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -502,12 +763,21 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -519,12 +789,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -536,12 +815,21 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -553,12 +841,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -570,6 +867,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -587,12 +893,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -604,6 +919,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -621,12 +945,21 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -638,6 +971,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -655,6 +997,15 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -672,12 +1023,21 @@
    "to": "confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -689,6 +1049,15 @@
    "to": "\"best affiliate programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commissio",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -706,6 +1075,15 @@
    "to": "\"programs for beginners\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; confirmed o",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-09",
+   "early": {
+    "label": "early",
+    "window": "2026-11-18..2026-12-01 vs 2026-12-03..2026-12-16",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -723,12 +1101,21 @@
    "to": "\"Build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?);",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-09",
+   "early": {
+    "label": "early",
+    "window": "2026-11-18..2026-12-01 vs 2026-12-03..2026-12-16",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -740,12 +1127,21 @@
    "to": "\"build an email list\" → https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/; not visible on the live page yet (cache?);",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -757,12 +1153,21 @@
    "to": "\"Affiliate marketing vs dropshipping\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/; confirmed on the live",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -774,12 +1179,21 @@
    "to": "\"affiliate marketing success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; not visible on the live page yet (cac",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -791,12 +1205,21 @@
    "to": "\"Affiliate marketing tracking\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; co",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -811,9 +1234,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-27",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -828,9 +1251,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -862,9 +1285,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -879,9 +1302,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -930,9 +1353,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -947,9 +1370,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -964,9 +1387,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -981,9 +1404,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -998,9 +1421,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1015,9 +1438,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1066,9 +1489,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1100,9 +1523,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1248,9 +1671,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1265,9 +1688,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1299,9 +1722,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1340,6 +1763,15 @@
    "to": "#186 replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ with the d",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1357,6 +1789,15 @@
    "to": "#187 replace the intro on https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/ with the drafted answer ",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1487,7 +1928,15 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-09",
@@ -1584,7 +2033,15 @@
    "from": "",
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-09",
@@ -1593,7 +2050,15 @@
    "from": "",
    "to": "2 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-09",
@@ -1662,7 +2127,15 @@
    "from": "",
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; live page not fetched (ReadTimeout); confirmed on a cache-b",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-09",
@@ -2221,6 +2694,2379 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/",
+   "type": "edit:h1",
+   "from": "Learn affiliate marketing without the hype.",
+   "to": "Affiliate marketing, step by step.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-10",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/",
+   "type": "edit:meta",
+   "from": "Learn affiliate marketing without the hype: step-by-step guides, a free earnings calculator, and affiliate program terms re-checked against official sources.",
+   "to": "Learn affiliate marketing step by step. Choose a niche, compare affiliate programs and estimate commissions after costs with a free earnings calculator.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-10",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+   "type": "edit:title",
+   "from": "AI Affiliate Marketing 2026: Strategies for SEO, AEO & Publisher Trust | Affiliate Marketing",
+   "to": "AI Affiliate Marketing: Strategies for SEO, AEO & Publisher Trust | Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+   "type": "edit:h1",
+   "from": "AI Affiliate Marketing 2026: Strategies for SEO, AEO & Publisher Trust",
+   "to": "AI Affiliate Marketing: Strategies for SEO, AEO & Publisher Trust",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "type": "edit:title",
+   "from": "Best Affiliate Marketing Niches: 8 Durable Picks (2026)",
+   "to": "Best Affiliate Marketing Niches: 8 Durable Picks Ranked",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "type": "edit:h1",
+   "from": "Best Affiliate Marketing Niches: 8 Durable Picks for 2026",
+   "to": "Best Affiliate Marketing Niches: 8 Durable Picks Ranked by Fit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "type": "edit:title",
+   "from": "2026 Affiliate Marketing Business: Build Profits in 30 Days",
+   "to": "Affiliate Marketing Business: Build Profits in 30 Days",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business/",
+   "type": "edit:h1",
+   "from": "How to Build an Affiliate Marketing Business (2026 Guide)",
+   "to": "How to Build an Affiliate Marketing Business",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
+   "type": "edit:title",
+   "from": "Frase vs Surfer (2026): Research, Outlines, Editing & AI Visibility Compared",
+   "to": "Frase vs Surfer: Research, Outlines, Editing & AI Visibility Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/",
+   "type": "edit:h1",
+   "from": "Frase vs Surfer (2026): Research, Outlines, Editing & AI Visibility Compared",
+   "to": "Frase vs Surfer: Research, Outlines, Editing & AI Visibility Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "type": "edit:title",
+   "from": "Copy.ai vs Katteb 2026: Which AI Tool Dominates SEO?",
+   "to": "Copy.ai vs Katteb: Which AI Writer Wins for SEO?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "type": "edit:h1",
+   "from": "Copy.ai vs Katteb (2026): Which AI Writer Wins for SEO?",
+   "to": "Copy.ai vs Katteb: Which AI Writer Wins for SEO?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/",
+   "type": "edit:meta",
+   "from": "Comparing Copy.ai vs Katteb? Analyze features, strengths, and weaknesses side-by-side to determine the best fit for your copywriting tasks.",
+   "to": "Copy.ai vs Katteb compared by workflow — marketing copy and automation vs fact-checked SEO articles — with current pricing caveats for both tools.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/discover-why-affiliate-marketing-is-the-best-business-model/",
+   "type": "edit:title",
+   "from": "Why Affiliate Marketing is the Best Business Model in 2026",
+   "to": "Why Affiliate Marketing is the Best Business Model",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/discover-why-affiliate-marketing-is-the-best-business-model/",
+   "type": "edit:h1",
+   "from": "Why Affiliate Marketing is the Best Business Model in 2026: The Data-Backed Truth",
+   "to": "Why Affiliate Marketing is the Best Business Model: The Data-Backed Truth",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
+   "type": "edit:title",
+   "from": "How to Choose a Web Host (2026): Decision Guide by Use Case",
+   "to": "How to Choose a Web Host: Decision Guide by Use Case",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host/",
+   "type": "edit:h1",
+   "from": "How to Choose a Web Host (2026): A WordPress Decision Guide by Use Case",
+   "to": "How to Choose a Web Host: A WordPress Decision Guide by Use Case",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+   "type": "edit:title",
+   "from": "How to Update Old Blog Content for SEO (2026): 7-Step Workflow",
+   "to": "How to Update Old Blog Content for SEO: 7-Step Workflow",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/update-old-blog-content/",
+   "type": "edit:h1",
+   "from": "How to Update Old Blog Content for SEO (2026): A 7-Step Refresh Workflow",
+   "to": "How to Update Old Blog Content for SEO: A 7-Step Refresh Workflow",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "type": "edit:title",
+   "from": "ConvertKit Pricing 2026: The $1,440 Mistake You're Making",
+   "to": "ConvertKit Pricing: The $1,440 Mistake You're Making",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "type": "edit:h1",
+   "from": "ConvertKit Pricing 2026: Plans, Hidden Costs & Savings",
+   "to": "ConvertKit Pricing: Plans, Hidden Costs & Savings",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
+   "type": "edit:title",
+   "from": "AI Blog Automation: 2026 Step-by-Step Guide",
+   "to": "AI Blog Automation: Step-by-Step Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
+   "type": "edit:h1",
+   "from": "AI Blog Automation Guide: Scale Content & Traffic in 2026",
+   "to": "AI Blog Automation Guide: Scale Content & Traffic",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
+   "type": "edit:h1",
+   "from": "Pictory AI Review 2026: Best Script-to-Video Tool?",
+   "to": "Pictory AI Review: Best Script-to-Video Tool?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "type": "edit:title",
+   "from": "GetResponse Review (2026): Email Marketing, Funnels & Automation Tested",
+   "to": "GetResponse Review: Email Marketing, Funnels & Automation Tested",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "type": "edit:h1",
+   "from": "GetResponse Review (2026): Email Marketing, Funnels & Automation Tested",
+   "to": "GetResponse Review: Email Marketing, Funnels & Automation Tested",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
+   "type": "edit:h1",
+   "from": "Blogify AI Review (2025): Best YouTube to Blog Tool?",
+   "to": "Blogify AI Review: Best YouTube to Blog Tool?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-25",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
+   "type": "edit:h1",
+   "from": "NameHero Hosting Review 2025: Fast, Affordable WP Hosting",
+   "to": "NameHero Hosting Review: Fast, Affordable WP Hosting",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+   "type": "edit:h1",
+   "from": "MarketMuse Review (2025): Worth the SEO Investment?",
+   "to": "MarketMuse Review: Worth the SEO Investment?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
+   "type": "edit:h1",
+   "from": "SpreadSimple Review 2025: Build Sites from Google Sheets",
+   "to": "SpreadSimple Review: Build Sites from Google Sheets",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
+   "type": "edit:h1",
+   "from": "ClickFunnels Review 2026: Is It Still the Best Funnel Builder?",
+   "to": "ClickFunnels Review: Is It Still the Best Funnel Builder?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
+   "type": "edit:h1",
+   "from": "Best Surfer SEO Alternatives: 2025 Content Optimization Guide",
+   "to": "Best Surfer SEO Alternatives: Content Optimization Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/",
+   "type": "edit:h1",
+   "from": "Web Hosting Comparison 2025: Best WordPress Guides",
+   "to": "Web Hosting Comparison: Best WordPress Guides",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
+   "type": "edit:title",
+   "from": "How to Actually Make Money Online with AI in 2026 (A Realistic Guide, No Hype) | Affiliate Marketing",
+   "to": "How to Actually Make Money Online with AI (A Realistic Guide, No Hype) | Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/",
+   "type": "edit:h1",
+   "from": "How to Actually Make Money Online with AI in 2026 (A Realistic Guide, No Hype)",
+   "to": "How to Actually Make Money Online with AI (A Realistic Guide, No Hype)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
+   "type": "edit:title",
+   "from": "Lasso vs Pretty Links vs ThirstyAffiliates 2026",
+   "to": "Lasso vs Pretty Links vs ThirstyAffiliates",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/",
+   "type": "edit:h1",
+   "from": "Lasso vs Pretty Links vs ThirstyAffiliates: Which WordPress Plugin Wins in 2026?",
+   "to": "Lasso vs Pretty Links vs ThirstyAffiliates: Which WordPress Plugin Wins?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
+   "type": "edit:title",
+   "from": "Awin vs Impact.com: Which Affiliate Network Wins in 2026?",
+   "to": "Awin vs Impact.com: Which Affiliate Network Wins?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
+   "type": "edit:h1",
+   "from": "Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins in 2026?",
+   "to": "Awin (Formerly ShareASale) vs Impact.com: Which Affiliate Network Wins?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/",
+   "type": "edit:title",
+   "from": "GetResponse vs Mailchimp 2026: Policy & Cost for Affiliates",
+   "to": "GetResponse vs Mailchimp: Policy & Cost for Affiliates",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+   "type": "edit:title",
+   "from": "Originality.ai Review 2026: AI Detector Accuracy Tested",
+   "to": "Originality.ai Review: AI Detector Accuracy Tested",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+   "type": "edit:h1",
+   "from": "Originality.ai Review 2026: AI Detector Accuracy Tested — Is It Worth It?",
+   "to": "Originality.ai Review: AI Detector Accuracy Tested — Is It Worth It?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
+   "type": "edit:title",
+   "from": "AI Prompt Engineering & NLP for Affiliate Marketing (2026)",
+   "to": "AI Prompt Engineering & NLP for Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
+   "type": "edit:h1",
+   "from": "AI Prompt Engineering & NLP for Affiliate Marketing (2026)",
+   "to": "AI Prompt Engineering & NLP for Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "type": "edit:title",
+   "from": "Best Email Marketing Tools for Affiliates (2026): 8 Compared",
+   "to": "Best Email Marketing Tools for Affiliates: 8 Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "type": "edit:h1",
+   "from": "Best Email Marketing Tools for Affiliate Marketers (2026): Compared by Business Model",
+   "to": "Best Email Marketing Tools for Affiliate Marketers: Compared by Business Model",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "type": "edit:h1",
+   "from": "Affiliate Marketing for Beginners: Complete 2026 Guide",
+   "to": "Affiliate Marketing for Beginners: A Step-by-Step Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "type": "edit:meta",
+   "from": "Learn affiliate marketing with a practical six-step plan for niche selection, useful content, relevant programs, disclosure, traffic, and measurement.",
+   "to": "Start affiliate marketing with a clear niche, approved programs, useful content, a 30-day roadmap and realistic first-commission milestones.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+   "type": "edit:title",
+   "from": "Best AI Writing Tools for Affiliate Marketers (2026): Compared by Workflow",
+   "to": "Best AI Writing Tools for Affiliate Marketers: Compared by Workflow",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
+   "type": "edit:h1",
+   "from": "Best AI Writing Tools for Affiliate Marketers (2026): Compared by Workflow",
+   "to": "Best AI Writing Tools for Affiliate Marketers: Compared by Workflow",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "type": "edit:title",
+   "from": "How to Start an Affiliate Marketing Blog in 2026",
+   "to": "How to Start an Affiliate Marketing Blog",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "type": "edit:h1",
+   "from": "How to Start an Affiliate Marketing Blog in 2026: Full Guide",
+   "to": "How to Start an Affiliate Marketing Blog: Full Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "type": "edit:title",
+   "from": "Best WordPress Hosting for Affiliate Sites (2026): Plans, Real Costs & Limits",
+   "to": "Best WordPress Hosting for Affiliate Sites: Plans, Real Costs & Limits",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "type": "edit:h1",
+   "from": "Best WordPress Hosting for Affiliate Sites (2026): Plans, Real Costs & Limits",
+   "to": "Best WordPress Hosting for Affiliate Sites: Plans, Real Costs & Limits",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+   "type": "edit:title",
+   "from": "AI Strategies & Claude AI Tools for Affiliate Revenue Growth 2026",
+   "to": "AI Strategies & Claude AI Tools for Affiliate Revenue Growth",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/claude-ai-for-affiliate-marketers/",
+   "type": "edit:h1",
+   "from": "Claude AI for Affiliate Marketing: 2025 Anthropic Guide",
+   "to": "Claude AI for Affiliate Marketing: Anthropic Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+   "type": "edit:h1",
+   "from": "QuillBot Review 2026: The AI Paraphrasing Tool, Tested — Is Premium Worth It?",
+   "to": "QuillBot Review: The AI Paraphrasing Tool, Tested — Is Premium Worth It?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "type": "edit:h1",
+   "from": "NeuronWriter Review (2026): Workflow, Limits, Pricing & Who Should Buy",
+   "to": "NeuronWriter Review: Workflow, Limits, Pricing & Who Should Buy",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
+   "type": "edit:h1",
+   "from": "Scalenut Review 2025: Best All-in-One AI SEO Writer?",
+   "to": "Scalenut Review: Best All-in-One AI SEO Writer?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
+   "to": "Affiliate Marketing Strategies: 9 Systems of Affiliate Growth",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/",
+   "type": "edit:h1",
+   "from": "Affiliate Marketing Strategies (2026): 9 Systems of Affiliate Growth",
+   "to": "Affiliate Marketing Strategies: 9 Systems of Affiliate Growth",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
+   "type": "edit:h1",
+   "from": "Copy.ai Review (2025): Best AI Marketing & GTM Workflows?",
+   "to": "Copy.ai Review: Best AI Marketing & GTM Workflows?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
+   "type": "edit:title",
+   "from": "How to Write Meta Descriptions That Convert (2026): CTR Playbook",
+   "to": "How to Write Meta Descriptions That Convert: CTR Playbook",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/seo/write-meta-descriptions-that-convert/",
+   "type": "edit:h1",
+   "from": "How to Write Meta Descriptions That Convert (2026): The Hook + Data + Constraint CTR Playbook",
+   "to": "How to Write Meta Descriptions That Convert: The Hook + Data + Constraint CTR Playbook",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+   "type": "edit:title",
+   "from": "Bramework Review: AI Blog Writing for Long-Form Content and SEO Workflows",
+   "to": "Bramework Shut Down: How to Recover Drafts and Move On",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-25",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+   "type": "edit:h1",
+   "from": "Bramework Review 2025: Is It the Best AI Writer for Blogs?",
+   "to": "Bramework shut down: how to recover drafts and replace your workflow",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-25",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
+   "type": "edit:meta",
+   "from": "Bramework review for bloggers and affiliate marketers who want faster long-form drafts without losing editorial control.",
+   "to": "Bramework closed on December 5, 2026. Check which drafts survive outside the app, recover what you can, and test a replacement before paying for one.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-25",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "type": "edit:title",
+   "from": "2026 Guide: How Many Affiliate Programs Should I Join?",
+   "to": "How Many Affiliate Programs Should I Join?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+   "type": "edit:h1",
+   "from": "How Many Affiliate Programs Should You Join? (2026 Guide)",
+   "to": "How Many Affiliate Programs Should You Join?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "type": "edit:title",
+   "from": "How to Make Money with Affiliate Marketing 2026: Complete $10K/Month Blueprint",
+   "to": "How to Make Money with Affiliate Marketing: Profit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "type": "edit:h1",
+   "from": "How to Make Money with Affiliate Marketing: 2026 Guide",
+   "to": "How to Make Money with Affiliate Marketing: Profit & Costs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/",
+   "type": "edit:meta",
+   "from": "Discover 7 proven ways to make money with affiliate marketing in 2026. Perfect for beginners & intermediates. Start earning today!",
+   "to": "Calculate affiliate earnings, break-even traffic, operating costs and net profit. Learn how to build a realistic content and revenue plan.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/",
+   "type": "edit:title",
+   "from": "Zero-Click Affiliate Marketing: How to Earn Commissions (2026)",
+   "to": "Zero-Click Affiliate Marketing: How to Earn Commissions",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/",
+   "type": "edit:h1",
+   "from": "Zero-Click Affiliate Marketing: 2026 Strategy Guide",
+   "to": "Zero-Click Affiliate Marketing: Strategy Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "edit:title",
+   "from": "Pinterest Affiliate Marketing: Beginner's Guide (2026)",
+   "to": "Pinterest Affiliate Marketing: Start, Get Clicks & Earn",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "edit:h1",
+   "from": "Pinterest Affiliate Marketing: A Step-by-Step Guide for Beginners (2026)",
+   "to": "Pinterest Affiliate Marketing: How to Start, Get Clicks & Earn",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "edit:meta",
+   "from": "Pinterest affiliate marketing step by step: the official rules, best niches, pin design, Amazon tips, an earnings calculator and a 90-day plan.",
+   "to": "Learn how to add affiliate links on Pinterest safely, choose a compliant Pin strategy, create useful content, track sales and calculate your expected profit.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing on Instagram: 2026 Beginner's Guide",
+   "to": "Instagram Affiliate Marketing: Reels, Links & Sales",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "type": "edit:h1",
+   "from": "Affiliate Marketing on Instagram: A Beginner’s Guide for 2026",
+   "to": "Instagram Affiliate Marketing: Reels, Links & Earnings",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "type": "edit:meta",
+   "from": "Instagram affiliate marketing done right: where links work, Reels that sell, comment-to-DM funnels, clear disclosure, top programs and a 30-day plan.",
+   "to": "Learn how to start Instagram affiliate marketing, use eligible links and disclosures, create useful Reels and Stories, and track real commissions.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "type": "edit:title",
+   "from": "Amazon Affiliate Program 2026: Rates, Rules & Approval",
+   "to": "Amazon Associates Guide: Rates, Approval & Rules",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "type": "edit:h1",
+   "from": "Amazon Affiliate Program (Amazon Associates): 2026 Rates, Rules and Approval Guide",
+   "to": "Amazon Associates Guide: Commission Rates, Approval & Rules",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/",
+   "type": "edit:meta",
+   "from": "Amazon Associates explained: official 2026 commission rates, the 3-sales-in-180-days approval rule, payouts, link rules and a free commission calculator.",
+   "to": "Understand Amazon Associates commission rates, qualifying purchases, 180-day application review, disclosure and realistic earnings under current rules.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing Timeline 2026: 73% Fail Before This",
+   "to": "Affiliate Marketing Timeline: 73% Fail Before This",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "type": "edit:h1",
+   "from": "How Long to Succeed in Affiliate Marketing: 2026 Timeline",
+   "to": "How Long to Succeed in Affiliate Marketing: Timeline",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/email-list-for-affiliate-marketing/",
+   "type": "edit:h1",
+   "from": "How to Build an Email List for Affiliate Marketing (2026)",
+   "to": "How to Build an Email List for Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "type": "edit:title",
+   "from": "2026 Affiliate Marketing Success Guide: The 5 Pillars to Win",
+   "to": "Affiliate Marketing Success Guide: The 5 Pillars to Win",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+   "type": "edit:h1",
+   "from": "2026 Affiliate Marketing Success Guide: The 5 Pillars to Win",
+   "to": "Affiliate Marketing Success Guide: The 5 Pillars to Win",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
+   "type": "edit:title",
+   "from": "WarriorPlus Affiliate Program 2026: Approval, Payouts, Rules",
+   "to": "WarriorPlus Affiliate Program: Approval & Payouts",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
+   "type": "edit:h1",
+   "from": "WarriorPlus Affiliate Program: How to Join, Get Approved and Get Paid (2026)",
+   "to": "WarriorPlus Affiliate Program: Approval, Offers & Payouts",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/",
+   "type": "edit:meta",
+   "from": "How the WarriorPlus affiliate program works: vendor approval, the 3–90 day commission delay, the 5-buyer and $5 withdrawal rules, and a payout planner.",
+   "to": "Learn how WarriorPlus affiliate approval, offer screening, pending commissions and Wallet withdrawals work, with practical risk and payout planning.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "type": "edit:title",
+   "from": "Best Affiliate Programs for Beginners (2026): Top 8 Compared",
+   "to": "Best Affiliate Programs for Beginners: 8 Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "type": "edit:h1",
+   "from": "Best Affiliate Programs for Beginners: Commissions and Eligibility",
+   "to": "Best Affiliate Programs for Beginners: 8 Options Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/",
+   "type": "edit:meta",
+   "from": "8 beginner affiliate programs compared: Amazon, Walmart, Target, Kit, GetResponse, Shopify, WP Engine, Semrush — commissions, cookies, eligibility.",
+   "to": "Compare eight affiliate programs by audience, commission model, approval and payout conditions. Choose a program using expected net earnings, not hype.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "type": "edit:title",
+   "from": "Perplexity Affiliate Program: Still Active in 2026?",
+   "to": "Perplexity Affiliate Program: Status & Alternatives",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "type": "edit:h1",
+   "from": "Perplexity Affiliate Program: Is It Still Running in 2026? Status, Payouts and Alternatives",
+   "to": "Perplexity Affiliate Program: Referral Status & Alternatives",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/",
+   "type": "edit:meta",
+   "from": "Perplexity's Comet referral program (via Dub) ended Nov 6, 2025. How pending payouts work, what still pays publishers, and how to spot fake offers.",
+   "to": "Check whether Perplexity referrals still pay, understand the Comet and Pro shutdown dates, and use a verified AI research workflow for affiliate content.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-25",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
+   "type": "edit:title",
+   "from": "How to Choose the Right Affiliate Program (2026 Checklist)",
+   "to": "How to Choose the Right Affiliate Program (Checklist)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
+   "type": "edit:h1",
+   "from": "How to Choose the Best Affiliate Program for You (2026 Checklist and Calculator)",
+   "to": "How to Choose the Best Affiliate Program for You (Checklist and Calculator)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+   "type": "edit:h1",
+   "from": "Affiliate Marketing Tracking: Measure ROI & KPIs (2026)",
+   "to": "Affiliate Marketing Tracking: Measure ROI & KPIs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
+   "type": "edit:h1",
+   "from": "9 Ways to Promote Affiliate Products Without a Website (2026)",
+   "to": "9 Ways to Promote Affiliate Products Without a Website",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
+   "type": "edit:h1",
+   "from": "How to Monetize Your Blog in 2026: 7 Proven Strategies",
+   "to": "How to Monetize Your Blog: 7 Proven Strategies",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+   "type": "edit:h1",
+   "from": "How to Write High-Ranking Blog Posts (2025 SEO Guide)",
+   "to": "How to Write High-Ranking Blog Posts (SEO Guide)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
+   "type": "edit:h1",
+   "from": "How to Make Money With ClickBank: 2026 Ultimate Guide",
+   "to": "How to Make Money With ClickBank: Ultimate Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/optimize-your-sales-funnel/",
+   "type": "edit:h1",
+   "from": "Sales Funnel Optimization: 2026 Conversion Guide",
+   "to": "Sales Funnel Optimization: Conversion Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "type": "edit:h1",
+   "from": "Best Affiliate Networks 2026: Top High-Paying Platforms",
+   "to": "Best Affiliate Networks: Top High-Paying Platforms",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing FAQ: 28 Most Common Questions Answered (2026) - Affiliate Marketing",
+   "to": "Affiliate Marketing FAQ: 28 Most Common Questions Answered - Affiliate Marketing",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "type": "edit:h1",
+   "from": "Affiliate Marketing FAQ: 28 Most Common Questions Answered (2026)",
+   "to": "Affiliate Marketing FAQ: 28 Most Common Questions Answered",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-27",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-tools/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing Tool Selection Guide - Affiliate Marketing",
+   "to": "Affiliate Marketing Tool Selection Guide - Affiliate Marketing for Success",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+   "type": "edit:h1",
+   "from": "Best Affiliate Marketing Tools (2025): The Growth Stack",
+   "to": "Best Affiliate Marketing Tools: The Growth Stack",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-25",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/start-here/",
+   "type": "edit:title",
+   "from": "Start Affiliate Marketing in 2026: The Step-by-Step Roadmap",
+   "to": "Start Affiliate Marketing: The Step-by-Step Roadmap",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://affiliatemarketingforsuccess.com/start-here/",
+   "type": "edit:meta",
+   "from": "Start affiliate marketing in 2026 with a step-by-step roadmap: pick a niche, build trustworthy content, choose programs, add FTC-safe disclosure, and measure gr",
+   "to": "Start affiliate marketing with a step-by-step roadmap: pick a niche, build trustworthy content, choose programs, add FTC-safe disclosure, and measure growth.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"YouTube affiliate marketing\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/; confirmed on a cache-b",
+   "source": "fixer",
+   "intervention_id": "4f7e98a4e44d192f5f021ed4dc21e23b",
+   "workflow_run": "49454827135",
+   "request_id": "8f742cb84433",
+   "op_id": "cd34b72d951abfaa",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"pinterest affiliate marketing\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; confirmed on a cache-bypassing",
+   "source": "fixer",
+   "intervention_id": "9bb07f5893935c14a31e8724dc3c6795",
+   "workflow_run": "49454827135",
+   "request_id": "82f8b4e7f095",
+   "op_id": "efef684b45a21614",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"affiliate marketing on Instagram\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; confirmed on a cache-bypass",
+   "source": "fixer",
+   "intervention_id": "0473f1b7cbc339180cd8f1d3f221c44e",
+   "workflow_run": "49454827135",
+   "request_id": "64ed64722fde",
+   "op_id": "ae7f2ee6d9bb08b0",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"free affiliate\" → https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "e8b895604a7eb748e3df63b0c4bffa6b",
+   "workflow_run": "49454827135",
+   "request_id": "a042a0923ba9",
+   "op_id": "ab2bf3b746e2643d",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Pinterest Affiliate Marketing: How to Start, Get Clicks & Earn\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-",
+   "source": "fixer",
+   "intervention_id": "d08a6a4fc8d9a17adf49ac680b70a888",
+   "workflow_run": "49711827757",
+   "request_id": "029fe6fb1a59",
+   "op_id": "4e4c9414164d6b6e",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"paraphrasing tool\" → https://affiliatemarketingforsuccess.com/review/quillbot-review/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "87d8733efbeefa9d22b5a30a11133d71",
+   "workflow_run": "49711827757",
+   "request_id": "78c2ef9e8128",
+   "op_id": "383e56062f0391a0",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"questions answered\" → https://affiliatemarketingforsuccess.com/faq/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "778a7f92172dd30eef2ecc27f961aa70",
+   "workflow_run": "49711827757",
+   "request_id": "3d77bb0b8e69",
+   "op_id": "f3f90e1771a67298",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"funnel automation\" → https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "c39ac702c0b50db8f87e9cc556710969",
+   "workflow_run": "49711827757",
+   "request_id": "0a7e216f2034",
+   "op_id": "34b0568827717824",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Surfer SEO alternatives\" → https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "46883af85578d10c1b539620ed85b061",
+   "workflow_run": "49711827757",
+   "request_id": "e57871052245",
+   "op_id": "ff2cc9270cff50c2",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"honest verdicts\" → https://affiliatemarketingforsuccess.com/ai/agility-writer-review/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "76eb88f8e86a2e7b4222a964ae893a57",
+   "workflow_run": "49711827757",
+   "request_id": "7bd0acc00bb0",
+   "op_id": "d0762e917301a57b",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Generative Engine\" → https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "24a6fa119b7d9618802f72bc68364828",
+   "workflow_run": "49711827757",
+   "request_id": "5104e8b44334",
+   "op_id": "3d9a39d54604eaf0",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Content Idea Generator\" → https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "c98cbf46660a672f60b0c9ab30f43738",
+   "workflow_run": "49711827757",
+   "request_id": "7e005cb2646c",
+   "op_id": "455a0e70f9e5436e",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-06",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"answer engines\" → https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "8450fdc5a2a9fc52f622b83a26e5bbaf",
+   "workflow_run": "49711827757",
+   "request_id": "0b6af3a5c4f7",
+   "op_id": "35e34357e6be9e63",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"affiliate marketing niche\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/; confirmed on a cache-bypassing",
+   "source": "fixer",
+   "intervention_id": "bd06a2425ef06fda9f4c0a0e00a51fc0",
+   "workflow_run": "49711827757",
+   "request_id": "aa4dbed1adcd",
+   "op_id": "65f0ffc433e0df14",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Affiliate Marketing Compliance: 2026 FTC Disclosure Guide\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/ (no anchor phras",
+   "source": "fixer",
+   "intervention_id": "3d36dbdef23e210428ca84ca31bb9752",
+   "workflow_run": "49711827757",
+   "request_id": "f431b525029b",
+   "op_id": "f2477ea5d235d7e0",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: Best Email Marketing Tools for Affiliate Marketers (2026): Compared by Business Model\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/",
+   "source": "fixer",
+   "intervention_id": "3b3cc2c800389d2113f62301abf08aa4",
+   "workflow_run": "49711827757",
+   "request_id": "94fc1a8911a0",
+   "op_id": "ea384e3045bae655",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Related: NeuronWriter Review (2026): Workflow, Limits, Pricing & Who Should Buy\" → https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ (no anc",
+   "source": "fixer",
+   "intervention_id": "b6101c0732034dc6bdb9bb44cbf3eec6",
+   "workflow_run": "49711827757",
+   "request_id": "4c27724ace18",
+   "op_id": "667a8e510952ddd6",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -2231,16 +5077,16 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 40
   },
   "fix:internal_links": {
-   "changes": 32,
+   "changes": 49,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 7
   },
   "fix:meta_trim": {
    "changes": 16,
@@ -2267,10 +5113,10 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   },
   "edit:title": {
-   "changes": 1,
+   "changes": 41,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2279,7 +5125,7 @@
    "early": 0
   },
   "edit:h1": {
-   "changes": 1,
+   "changes": 61,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2288,7 +5134,7 @@
    "early": 0
   },
   "edit:meta": {
-   "changes": 1,
+   "changes": 13,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2317,17 +5163,17 @@
  },
  "works": {
   "internal_links": {
-   "units": 21,
-   "mixed": 10,
-   "confounded": 11,
-   "waiting": 0,
+   "units": 37,
+   "mixed": 27,
+   "confounded": 10,
+   "waiting": 10,
    "index": {
     "days": 14,
-    "waiting": 11,
+    "waiting": 9,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
-    "mixed": 10,
+    "confounded": 3,
+    "mixed": 25,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -2368,20 +5214,20 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 10 mixed with other changes, 11 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (10 still in their window, 27 mixed with other changes, 10 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 26,
-   "mixed": 12,
-   "confounded": 14,
-   "waiting": 0,
+   "mixed": 13,
+   "confounded": 13,
+   "waiting": 13,
    "index": {
     "days": 14,
-    "waiting": 14,
+    "waiting": 4,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
-    "mixed": 12,
+    "confounded": 9,
+    "mixed": 13,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -2422,13 +5268,13 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 12 mixed with other changes, 14 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (13 still in their window, 13 mixed with other changes, 13 overlap a Google update)"
   },
   "internal_404": {
    "units": 17,
    "mixed": 9,
    "confounded": 8,
-   "waiting": 0,
+   "waiting": 8,
    "index": {
     "days": 14,
     "waiting": 8,
@@ -2476,20 +5322,20 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 8 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (8 still in their window, 9 mixed with other changes, 8 overlap a Google update)"
   },
   "meta_trim": {
    "units": 16,
-   "mixed": 9,
-   "confounded": 7,
+   "mixed": 16,
+   "confounded": 0,
    "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 7,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
-    "mixed": 9,
+    "confounded": 2,
+    "mixed": 14,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -2530,7 +5376,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 7 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 16 mixed with other changes, 0 overlap a Google update)"
   },
   "affiliate_rel": {
    "units": 0,
@@ -2589,15 +5435,15 @@
   },
   "faq_schema": {
    "units": 40,
-   "mixed": 24,
-   "confounded": 16,
-   "waiting": 0,
+   "mixed": 31,
+   "confounded": 9,
+   "waiting": 9,
    "index": {
     "days": 14,
-    "waiting": 2,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 14,
+    "confounded": 16,
     "mixed": 24,
     "crawl": {
      "n": 0,
@@ -2639,7 +5485,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 24 mixed with other changes, 16 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (9 still in their window, 31 mixed with other changes, 9 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -2707,7 +5553,7 @@
    "units": 3,
    "mixed": 1,
    "confounded": 2,
-   "waiting": 0,
+   "waiting": 2,
    "index": {
     "days": 14,
     "waiting": 2,
@@ -2755,7 +5601,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 1 mixed with other changes, 2 overlap a Google update)"
   },
   "consolidate": {
    "units": 0,
@@ -2875,16 +5721,6 @@
   }
  },
  "works_history": {
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
   "affiliate_rel": [
    {
     "day": "2026-12-14",
@@ -2893,31 +5729,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_redirect": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "consolidate": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2933,21 +5747,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "prune_noindex": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "duplicate_draft": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2955,9 +5757,35 @@
     "effect": null
    }
   ],
-  "faq_schema": [
+  "demand_draft": [
    {
     "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2973,11 +5801,45 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "refresh": [
+  "meta_trim": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2988,6 +5850,86 @@
   "content_tier_a": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,

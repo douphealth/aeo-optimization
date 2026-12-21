@@ -1,33 +1,52 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "items": [
   {
    "type": "questions",
-   "page": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
-   "query": "what is stored as glycogen",
+   "page": "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+   "query": "zone delivery diet pills reviews youtube reviews consumer reports",
    "queries": [
-    "what is stored as glycogen",
-    "how does glycogen act as an energy source"
+    "zone delivery diet pills reviews youtube reviews consumer reports",
+    "zone delivery diet pills reviews consumer reports",
+    "weight loss best otc",
+    "best weight loss pills that actually work over the counter",
+    "best weight loss pill for women otc",
+    "best otc weight loss medicine thats works quickly"
    ],
    "clicks": 0,
-   "impressions": 46.0,
-   "position": 16.7,
-   "action": "add a specific answer for these 2 questions to /nutrition/glycogen-metabolism/, inside the sections that cover them: \"what is stored as glycogen\"; \"how does glycogen act as an energy source\"",
-   "impact": 1.6
+   "impressions": 148.0,
+   "position": 5.2,
+   "action": "add a specific answer for these 6 questions to /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/, inside the sections that cover them: \"zone delivery diet pills reviews youtube reviews consumer reports\"; \"zone delivery diet pills reviews consumer reports\"; \"weight loss best otc\" and 3 more",
+   "impact": 7.1
   },
   {
    "type": "questions",
-   "page": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "page": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
    "query": "garmin forerunner 70 vs 165",
    "queries": [
     "garmin forerunner 70 vs 165",
-    "garmin forerunner 165 vs 70"
+    "forerunner 70 vs 165"
    ],
    "clicks": 0,
-   "impressions": 49.0,
-   "position": 3.8,
-   "action": "add a specific answer for these 2 questions to /review/garmin-forerunner-165/, inside the sections that cover them: \"garmin forerunner 70 vs 165\"; \"garmin forerunner 165 vs 70\"",
-   "impact": 1.5
+   "impressions": 63.0,
+   "position": 3.6,
+   "action": "add a specific answer for these 2 questions to /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, inside the sections that cover them: \"garmin forerunner 70 vs 165\"; \"forerunner 70 vs 165\"",
+   "impact": 1.9
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+   "query": "how does glycogen act as an energy source",
+   "queries": [
+    "how does glycogen act as an energy source",
+    "what is stored as glycogen",
+    "why is glycogen important"
+   ],
+   "clicks": 0,
+   "impressions": 83.0,
+   "position": 16.5,
+   "action": "add a specific answer for these 3 questions to /nutrition/glycogen-metabolism/, inside the sections that cover them: \"how does glycogen act as an energy source\"; \"what is stored as glycogen\"; \"why is glycogen important\"",
+   "impact": 0.9
   },
   {
    "type": "template",
@@ -37,7 +56,7 @@
    "clicks": 0,
    "impressions": 0,
    "position": 0,
-   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 375 titles over 65 characters at once)",
+   "action": "drop \"| GearUpToFit\" from the SEO title template (fixes 345 titles over 65 characters at once)",
    "impact": null
   }
  ],

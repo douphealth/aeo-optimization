@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "version": 1,
  "site": "outdoormisting.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-20",
-   "end": "2026-12-17",
+   "start": "2026-11-21",
+   "end": "2026-12-18",
    "age_days": 3,
-   "queries": 167,
-   "pages": 10,
+   "queries": 173,
+   "pages": 9,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "page_queries": 39,
    "stale": false
   },
@@ -27,10 +27,10 @@
   "audit": {
    "status": "ok",
    "pages": 21,
-   "important": 16,
-   "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-20",
-   "age_days": 6,
+   "important": 17,
+   "checked_oldest": "2026-12-20",
+   "checked_newest": "2026-12-21",
+   "age_days": 1,
    "v2_rows": 21,
    "full_text": false,
    "stale": false
@@ -38,20 +38,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 19,
+   "age_days": 20,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answers": {
@@ -63,7 +63,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-20"
+   "updated": "2026-12-21"
   },
   "bing_ai": {
    "status": "missing",
@@ -111,25 +111,25 @@
   "pages": [
    {
     "url": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-    "impressions": 1599,
+    "impressions": 1633,
     "clicks": 2,
-    "queries": 51,
+    "queries": 54,
     "intents": {
      "core": {
-      "queries": 37,
-      "impressions": 1288
+      "queries": 38,
+      "impressions": 1310
      },
      "best": {
-      "queries": 8,
-      "impressions": 78
+      "queries": 9,
+      "impressions": 86
      },
      "what": {
       "queries": 4,
-      "impressions": 18
+      "impressions": 21
      },
      "for_audience": {
-      "queries": 1,
-      "impressions": 2
+      "queries": 2,
+      "impressions": 5
      },
      "vs": {
       "queries": 1,
@@ -141,6 +141,13 @@
     "seen": 3,
     "not_seen": [
      {
+      "q": "what outdoor cooling devices are most energy efficient for my backyard?",
+      "intent": "what",
+      "impressions": 9,
+      "position": 3.0,
+      "seen": false
+     },
+     {
       "q": "best outdoor patio air cooler",
       "intent": "best",
       "impressions": 8,
@@ -149,11 +156,12 @@
       "existing_action": 252
      },
      {
-      "q": "what outdoor cooling devices are most energy efficient for my backyard?",
+      "q": "what are good cooling options for large open spaces and outdoor patios",
       "intent": "what",
       "impressions": 8,
-      "position": 3.2,
-      "seen": false
+      "position": 2.6,
+      "seen": false,
+      "existing_action": 252
      },
      {
       "q": "best natural cooler",
@@ -161,30 +169,22 @@
       "impressions": 6,
       "position": 4.2,
       "seen": false
-     },
-     {
-      "q": "what are good cooling options for large open spaces and outdoor patios",
-      "intent": "what",
-      "impressions": 6,
-      "position": 2.3,
-      "seen": false,
-      "existing_action": 252
      }
     ],
-    "not_seen_total": 11,
-    "not_seen_impressions": 44,
+    "not_seen_total": 13,
+    "not_seen_impressions": 53,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
-    "impressions": 435,
+    "impressions": 438,
     "clicks": 5,
-    "queries": 39,
+    "queries": 38,
     "intents": {
      "core": {
-      "queries": 15,
-      "impressions": 76
+      "queries": 14,
+      "impressions": 74
      },
      "for_audience": {
       "queries": 9,
@@ -192,7 +192,7 @@
      },
      "how": {
       "queries": 8,
-      "impressions": 20
+      "impressions": 21
      },
      "best": {
       "queries": 3,
@@ -241,23 +241,23 @@
      }
     ],
     "not_seen_total": 21,
-    "not_seen_impressions": 57,
+    "not_seen_impressions": 58,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
-    "impressions": 233,
+    "impressions": 227,
     "clicks": 3,
     "queries": 24,
     "intents": {
      "core": {
       "queries": 21,
-      "impressions": 103
+      "impressions": 102
      },
      "for_audience": {
       "queries": 3,
-      "impressions": 57
+      "impressions": 55
      }
     },
     "coverage": "lead+faq",
@@ -267,8 +267,8 @@
      {
       "q": "sustainble cooling for leisure activities",
       "intent": "for_audience",
-      "impressions": 49,
-      "position": 82.3,
+      "impressions": 47,
+      "position": 82.1,
       "seen": false
      },
      {
@@ -287,37 +287,37 @@
      }
     ],
     "not_seen_total": 3,
-    "not_seen_impressions": 57,
+    "not_seen_impressions": 55,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
-    "impressions": 188,
+    "impressions": 197,
     "clicks": 0,
     "queries": 50,
     "intents": {
      "core": {
-      "queries": 31,
+      "queries": 28,
       "impressions": 93
      },
      "how": {
-      "queries": 12,
-      "impressions": 30
+      "queries": 14,
+      "impressions": 32
      },
      "what": {
       "queries": 2,
-      "impressions": 11
+      "impressions": 12
      },
      "examples": {
       "queries": 2,
       "impressions": 2
      },
-     "for_audience": {
-      "queries": 1,
-      "impressions": 1
-     },
      "cost": {
+      "queries": 2,
+      "impressions": 2
+     },
+     "for_audience": {
       "queries": 1,
       "impressions": 1
      },
@@ -333,8 +333,8 @@
      {
       "q": "evaporative cooler definition",
       "intent": "what",
-      "impressions": 9,
-      "position": 87.7,
+      "impressions": 10,
+      "position": 88.5,
       "seen": false
      },
      {
@@ -359,14 +359,75 @@
       "seen": false
      }
     ],
-    "not_seen_total": 12,
-    "not_seen_impressions": 22,
+    "not_seen_total": 15,
+    "not_seen_impressions": 26,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+    "impressions": 45,
+    "clicks": 0,
+    "queries": 10,
+    "intents": {
+     "core": {
+      "queries": 6,
+      "impressions": 36
+     },
+     "for_audience": {
+      "queries": 1,
+      "impressions": 3
+     },
+     "yes_no": {
+      "queries": 2,
+      "impressions": 2
+     },
+     "how": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 0,
+    "not_seen": [
+     {
+      "q": "cooling system for outdoor patio",
+      "intent": "for_audience",
+      "impressions": 3,
+      "position": 7.0,
+      "seen": false
+     },
+     {
+      "q": "does a misting system work better in direct sun or shade",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 6.0,
+      "seen": false
+     },
+     {
+      "q": "how do hot countries around the world reduce humidity in outdoor spaces",
+      "intent": "how",
+      "impressions": 1,
+      "position": 8.0,
+      "seen": false
+     },
+     {
+      "q": "is there shade or air-conditioning to make shopping comfortable in hot weather",
+      "intent": "yes_no",
+      "impressions": 1,
+      "position": 3.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 4,
+    "not_seen_impressions": 6,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
-    "impressions": 26,
+    "impressions": 29,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -376,7 +437,7 @@
      },
      "for_audience": {
       "queries": 1,
-      "impressions": 6
+      "impressions": 8
      },
      "what": {
       "queries": 1,
@@ -398,8 +459,8 @@
      {
       "q": "sustainble cooling for leisure activities",
       "intent": "for_audience",
-      "impressions": 6,
-      "position": 73.5,
+      "impressions": 8,
+      "position": 75.4,
       "seen": false
      },
      {
@@ -425,13 +486,13 @@
      }
     ],
     "not_seen_total": 4,
-    "not_seen_impressions": 10,
+    "not_seen_impressions": 12,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
-    "impressions": 16,
+    "impressions": 15,
     "clicks": 0,
     "queries": 2,
     "intents": {
@@ -451,7 +512,7 @@
    },
    {
     "url": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
-    "impressions": 10,
+    "impressions": 9,
     "clicks": 0,
     "queries": 2,
     "intents": {
@@ -478,56 +539,6 @@
     ],
     "not_seen_total": 1,
     "not_seen_impressions": 2,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
-    "impressions": 8,
-    "clicks": 0,
-    "queries": 6,
-    "intents": {
-     "core": {
-      "queries": 3,
-      "impressions": 4
-     },
-     "yes_no": {
-      "queries": 2,
-      "impressions": 2
-     },
-     "how": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 0,
-    "not_seen": [
-     {
-      "q": "does a misting system work better in direct sun or shade",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 6.0,
-      "seen": false
-     },
-     {
-      "q": "how do hot countries around the world reduce humidity in outdoor spaces",
-      "intent": "how",
-      "impressions": 1,
-      "position": 8.0,
-      "seen": false
-     },
-     {
-      "q": "is there shade or air-conditioning to make shopping comfortable in hot weather",
-      "intent": "yes_no",
-      "impressions": 1,
-      "position": 3.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 3,
-    "not_seen_impressions": 3,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -649,7 +660,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 3,
+  "age_days": 4,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -663,11 +674,11 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 15,
-  "listed": 11,
+  "checked": 16,
+  "listed": 12,
   "unknown_rows": 0,
-  "known": 15,
-  "listed_known": 11,
+  "known": 16,
+  "listed_known": 12,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -676,7 +687,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 2,
-    "impressions": 1599,
+    "impressions": 1633,
     "missing": [
      "first_hand",
      "own_images",
@@ -691,7 +702,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 5,
-    "impressions": 435,
+    "impressions": 438,
     "missing": [
      "first_hand",
      "own_images",
@@ -706,7 +717,7 @@
     "intent": "list",
     "ai_sessions": 0,
     "clicks": 3,
-    "impressions": 233,
+    "impressions": 227,
     "missing": [
      "first_hand",
      "own_images",
@@ -723,52 +734,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 188,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "dates"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 26,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "dates"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 16,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "dates"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 10,
+    "impressions": 197,
     "missing": [
      "first_hand",
      "own_images",
@@ -783,7 +749,52 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 8,
+    "impressions": 45,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "dates"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 29,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "dates"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 15,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "dates"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 9,
     "missing": [
      "first_hand",
      "own_images",
@@ -798,22 +809,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 4,
-    "missing": [
-     "first_hand",
-     "own_images",
-     "dates"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 3,
+    "impressions": 5,
     "missing": [
      "first_hand",
      "own_images",
@@ -828,11 +824,41 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 3,
+    "impressions": 4,
     "missing": [
      "first_hand",
      "own_images",
      "numbers_or_tables",
+     "dates"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/installation-tips-outdoor-cooling-solutions/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 2,
+    "missing": [
+     "first_hand",
+     "own_images",
+     "dates"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 1,
+    "missing": [
+     "first_hand",
+     "own_images",
      "dates"
     ],
     "unknown": [],
@@ -844,16 +870,16 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 15,
+  "checked": 16,
   "lead": {
    "yes": 8,
-   "partly": 5,
+   "partly": 6,
    "no": 2,
    "unknown": 0
   },
   "lead_measured": {
    "yes": 3,
-   "partly": 0,
+   "partly": 1,
    "no": 1
   },
   "faq_weak_pages": 0,
@@ -868,6 +894,19 @@
     "question_source": "query",
     "lead": "no",
     "why": "first 70 words cover 1/4 terms of \"sustainble cooling for leisure activities\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 0,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+    "question": "outdoor cooling system",
+    "question_source": "query",
+    "lead": "partly",
+    "why": "first 70 words cover 1/3 terms of \"outdoor cooling system\"",
     "lead_issue": null,
     "lead_issue_detail": null,
     "faq_pairs": 0,
@@ -902,19 +941,6 @@
     "draft": false
    },
    {
-    "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
-    "question": "outdoor cooling system",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"outdoor cooling system\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 0,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
     "url": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
     "question": "Outdoor Cooling Systems Case Studies: Transforming Spaces in 2025",
     "question_source": "title",
@@ -923,6 +949,19 @@
     "lead_issue": null,
     "lead_issue_detail": null,
     "faq_pairs": 3,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
+    "url": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
+    "question": "Outdoor Cooling Benefits in 2025: How I Cut Summer Energy Bills by 37% and Gained a Healthier Patio",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words cover 4/10 terms of \"Outdoor Cooling Benefits in 2025: How I Cut Summer Energy Bills by 37% and Gained a Healthier Patio\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 5,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -941,14 +980,14 @@
     "draft": false
    },
    {
-    "url": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
-    "question": "Outdoor Cooling Benefits in 2025: How I Cut Summer Energy Bills by 37% and Gained a Healthier Patio",
+    "url": "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/",
+    "question": "Outdoor Cooling: 9 Surprising Ways to Beat the Heat!",
     "question_source": "title",
     "lead": "partly",
-    "why": "first 70 words cover 4/10 terms of \"Outdoor Cooling Benefits in 2025: How I Cut Summer Energy Bills by 37% and Gained a Healthier Patio\"",
+    "why": "first 70 words cover 2/5 terms of \"Outdoor Cooling: 9 Surprising Ways to Beat the Heat!\"",
     "lead_issue": null,
     "lead_issue_detail": null,
-    "faq_pairs": 5,
+    "faq_pairs": 0,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -958,13 +997,13 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 16,
-  "ok": 16,
+  "checked": 17,
+  "ok": 17,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-20",
+  "crawled": "2026-12-21",
   "problems_more": 0
  },
  "ai_visibility": {
@@ -976,7 +1015,7 @@
   "by_source": [],
   "pages": [],
   "eligible": {
-   "checked": 16,
+   "checked": 17,
    "eligible": 4,
    "index_and_crawl": 8,
    "answer_first": 8
@@ -991,7 +1030,7 @@
   "losses": [],
   "losses_status": "missing",
   "losses_reason": "no GA4 AI-referral rows for this site",
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1040,10 +1079,10 @@
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 1,599 impressions, 2 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 1,633 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 1599,
-   "est": "est. 1,599 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 1633,
+   "est": "est. 1,633 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1056,10 +1095,10 @@
    "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 435 impressions, 5 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 438 impressions, 5 clicks",
    "metric": "impressions",
-   "value": 435,
-   "est": "est. 435 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 438,
+   "est": "est. 438 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1072,10 +1111,10 @@
    "page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: no (first 70 words cover 1/4 terms of \"sustainble cooling for leisure activities\"); 233 impressions, 3 clicks",
+   "evidence": "lead: no (first 70 words cover 1/4 terms of \"sustainble cooling for leisure activities\"); 227 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 233,
-   "est": "est. 233 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 227,
+   "est": "est. 227 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1088,10 +1127,10 @@
    "page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, dates, methodology; 233 impressions, 3 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables, dates, methodology; 227 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 233,
-   "est": "est. 233 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 227,
+   "est": "est. 227 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1104,62 +1143,30 @@
    "page": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 188 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 197 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 188,
-   "est": "est. 188 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 197,
+   "est": "est. 197 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 5
   },
   {
-   "key": "geo:original_evidence:outdoormisting.com/environmental-impact-outdoor-cooling",
-   "kind": "original_evidence",
-   "action": "on /environmental-impact-outdoor-cooling/, add what you tested, measured or photographed yourself",
-   "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 26 impressions, 0 clicks",
+   "key": "geo:answer_extraction:outdoormisting.com/outdoor-cooling-solutions-hot-climates",
+   "kind": "answer_extraction",
+   "action": "answer \"outdoor cooling system\" in the opening sentences of /outdoor-cooling-solutions-hot-climates/",
+   "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words cover 1/3 terms of \"outdoor cooling system\"); 45 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 26,
-   "est": "est. 26 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 45,
+   "est": "est. 45 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 6
-  },
-  {
-   "key": "geo:original_evidence:outdoormisting.com/upgrading-outdoor-cooling-system",
-   "kind": "original_evidence",
-   "action": "on /upgrading-outdoor-cooling-system/, add what you tested, measured or photographed yourself",
-   "page": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 16 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 16,
-   "est": "est. 16 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 7
-  },
-  {
-   "key": "geo:original_evidence:outdoormisting.com/user-reviews-outdoor-cooling-solutions",
-   "kind": "original_evidence",
-   "action": "on /user-reviews-outdoor-cooling-solutions/, add what you tested, measured or photographed yourself",
-   "page": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 10 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 10,
-   "est": "est. 10 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
   },
   {
    "key": "geo:original_evidence:outdoormisting.com/outdoor-cooling-solutions-hot-climates",
@@ -1168,32 +1175,64 @@
    "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 8 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 45 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 8,
-   "est": "est. 8 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 45,
+   "est": "est. 45 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 7
+  },
+  {
+   "key": "geo:original_evidence:outdoormisting.com/environmental-impact-outdoor-cooling",
+   "kind": "original_evidence",
+   "action": "on /environmental-impact-outdoor-cooling/, add what you tested, measured or photographed yourself",
+   "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 29 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 29,
+   "est": "est. 29 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 8
+  },
+  {
+   "key": "geo:original_evidence:outdoormisting.com/upgrading-outdoor-cooling-system",
+   "kind": "original_evidence",
+   "action": "on /upgrading-outdoor-cooling-system/, add what you tested, measured or photographed yourself",
+   "page": "https://www.outdoormisting.com/upgrading-outdoor-cooling-system/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 15 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 15,
+   "est": "est. 15 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 9
   },
   {
-   "key": "geo:original_evidence:outdoormisting.com/types-outdoor-cooling-solutions",
+   "key": "geo:original_evidence:outdoormisting.com/user-reviews-outdoor-cooling-solutions",
    "kind": "original_evidence",
-   "action": "on /types-outdoor-cooling-solutions/, add what you tested, measured or photographed yourself",
-   "page": "https://www.outdoormisting.com/types-outdoor-cooling-solutions/",
+   "action": "on /user-reviews-outdoor-cooling-solutions/, add what you tested, measured or photographed yourself",
+   "page": "https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 4 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, dates; 9 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 4,
-   "est": "est. 4 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 9,
+   "est": "est. 9 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 12,
- "actions_new": 12
+ "actions_total": 14,
+ "actions_new": 14
 }

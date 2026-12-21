@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "headline": {
   "adjusted_monthly_clicks": 1547.4,
-  "pages": 11,
+  "pages": 12,
   "site_wide_items": 4
  },
  "phases": [
@@ -14,6 +14,11 @@
      "workstream": "Add contextual links from strong pages to pages that need crawl and ranking help",
      "driver": "link /case-studies-outdoor-cooling-solutions/ from ",
      "area": "Internal links"
+    },
+    {
+     "workstream": "Scope and baseline the rankings work so month 3 starts from evidence",
+     "driver": "Push \"best outdoor cooling system\" from position 9.72 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links.",
+     "area": "Rankings"
     },
     {
      "workstream": "Rewrite titles and descriptions where the position earns more clicks than the page gets",
@@ -119,11 +124,6 @@
    "focus": "Refreshes, consolidation and pages Google knows but skips.",
    "workstreams": [
     {
-     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
-     "driver": "answer \"best outdoor cooling system\" directly in the section that covers it (its first one or two sentences)",
-     "area": "Rankings"
-    },
-    {
      "workstream": "One URL per query: merge split pages and redirect the rest",
      "driver": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
      "area": "Consolidation"
@@ -136,34 +136,18 @@
    ],
    "items": [
     {
-     "type": "striking",
-     "area": "Rankings",
-     "title": "answer \"best outdoor cooling system\" directly in the section that covers it (its first one or two sentences)",
-     "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-     "evidence": "44 impr.",
-     "owner": "agent",
-     "raw_monthly_clicks": 3.9,
-     "est_clicks_28d": 3.6,
-     "confidence": 0.35,
-     "adjusted_monthly_clicks": 1.3,
-     "effort_weeks": 2,
-     "score": 8.1,
-     "action_key": "seo striking outdoormisting com popular outdoor cooling brands best outdoor cooling system",
-     "text_key": "answer best outdoor cooling system directly in the section that covers it its first one or two sentences on popular outdoor cooling brands"
-    },
-    {
      "type": "cannibalization",
      "area": "Consolidation",
      "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
      "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-     "evidence": "2 URLs share 133 impr.: /popular-outdoor-cooling-brands/ 68%, /outdoor-cooling-solutions-humid-climates/ 23%",
+     "evidence": "2 URLs share 167 impr.: /popular-outdoor-cooling-brands/ 71%, /outdoor-cooling-solutions-humid-climates/ 20%",
      "owner": "agent",
-     "raw_monthly_clicks": 1.9,
-     "est_clicks_28d": 1.8,
+     "raw_monthly_clicks": 2.6,
+     "est_clicks_28d": 2.4,
      "confidence": 0.4,
-     "adjusted_monthly_clicks": 0.8,
+     "adjusted_monthly_clicks": 1.0,
      "effort_weeks": 3,
-     "score": 3.09,
+     "score": 4.11,
      "action_key": "gsc cannibalization outdoor cooling solutions"
     },
     {
@@ -171,29 +155,44 @@
      "area": "Consolidation",
      "title": "Consolidate \"outdoor cooling\" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check.",
      "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
-     "evidence": "2 URLs share 114 impr.: /outdoor-cooling-solutions-humid-climates/ 16%, /popular-outdoor-cooling-brands/ 75%",
+     "evidence": "2 URLs share 169 impr.: /outdoor-cooling-solutions-humid-climates/ 14%, /popular-outdoor-cooling-brands/ 72%",
      "owner": "agent",
-     "raw_monthly_clicks": 1.4,
-     "est_clicks_28d": 1.3,
+     "raw_monthly_clicks": 1.9,
+     "est_clicks_28d": 1.8,
      "confidence": 0.4,
-     "adjusted_monthly_clicks": 0.6,
+     "adjusted_monthly_clicks": 0.8,
      "effort_weeks": 3,
-     "score": 2.23,
+     "score": 3.09,
      "action_key": "gsc cannibalization outdoor cooling"
+    },
+    {
+     "type": "cannibalization",
+     "area": "Consolidation",
+     "title": "Consolidate \"sustainble cooling for leisure activities\" onto /environmental-impact-outdoor-cooling/; merge or redirect the competing URLs after an intent check.",
+     "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+     "evidence": "2 URLs share 55 impr.: /environmental-impact-outdoor-cooling/ 14%, /future-trends-outdoor-cooling-solutions/ 86%",
+     "owner": "agent",
+     "raw_monthly_clicks": 0.2,
+     "est_clicks_28d": 0.2,
+     "confidence": 0.4,
+     "adjusted_monthly_clicks": 0.1,
+     "effort_weeks": 3,
+     "score": 0.34,
+     "action_key": "gsc cannibalization sustainble cooling for leisure activities"
     },
     {
      "type": "index_discovery",
      "area": "Indexation",
      "title": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
      "page": "",
-     "evidence": "8/21 indexed · value portfolio average 0.09 (41 clicks over 450 indexed pages in 28 days), capped at this site's own 1.50 (8 indexed here, too few to measure alone)",
+     "evidence": "8/21 indexed · value portfolio average 0.08 (35 clicks over 458 indexed pages in 28 days), capped at this site's own 1.12 (8 indexed here, too few to measure alone)",
      "owner": "agent",
      "raw_monthly_clicks": 0.2,
      "est_clicks_28d": 0.2,
      "confidence": 0.3,
-     "adjusted_monthly_clicks": 0.1,
+     "adjusted_monthly_clicks": 0.0,
      "effort_weeks": 2,
-     "score": 0.35,
+     "score": 0.29,
      "action_key": "index-discovery"
     },
     {
@@ -201,7 +200,7 @@
      "area": "Indexation",
      "title": "remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02)",
      "page": "",
-     "evidence": "8/21 indexed · value portfolio average 0.09 (41 clicks over 450 indexed pages in 28 days), capped at this site's own 1.50 (8 indexed here, too few to measure alone)",
+     "evidence": "8/21 indexed · value portfolio average 0.08 (35 clicks over 458 indexed pages in 28 days), capped at this site's own 1.12 (8 indexed here, too few to measure alone)",
      "owner": "owner",
      "raw_monthly_clicks": 0.0,
      "est_clicks_28d": 0.0,
@@ -216,8 +215,29 @@
   {
    "title": "Days 61-90: compound",
    "focus": "Slower work started now so it lands in months 4 to 6.",
-   "workstreams": [],
+   "workstreams": [
+    {
+     "workstream": "Expand near-page-1 pages with what the top results have and they lack",
+     "driver": "Push \"best outdoor cooling system\" from position 9.72 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links.",
+     "area": "Rankings"
+    }
+   ],
    "items": [
+    {
+     "type": "page1_opportunity",
+     "area": "Rankings",
+     "title": "Push \"best outdoor cooling system\" from position 9.72 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links.",
+     "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+     "evidence": "position 9.72 · 50 impr. · 1 clicks",
+     "owner": "agent",
+     "raw_monthly_clicks": 2.1,
+     "est_clicks_28d": 2.0,
+     "confidence": 0.3,
+     "adjusted_monthly_clicks": 0.6,
+     "effort_weeks": 4,
+     "score": 1.93,
+     "action_key": "gsc page1_opportunity best outdoor cooling system"
+    },
     {
      "type": "index_quality",
      "area": "Indexation",
@@ -442,34 +462,18 @@
    "action_key": "links-plan"
   },
   {
-   "type": "striking",
-   "area": "Rankings",
-   "title": "answer \"best outdoor cooling system\" directly in the section that covers it (its first one or two sentences)",
-   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-   "evidence": "44 impr.",
-   "owner": "agent",
-   "raw_monthly_clicks": 3.9,
-   "est_clicks_28d": 3.6,
-   "confidence": 0.35,
-   "adjusted_monthly_clicks": 1.3,
-   "effort_weeks": 2,
-   "score": 8.1,
-   "action_key": "seo striking outdoormisting com popular outdoor cooling brands best outdoor cooling system",
-   "text_key": "answer best outdoor cooling system directly in the section that covers it its first one or two sentences on popular outdoor cooling brands"
-  },
-  {
    "type": "cannibalization",
    "area": "Consolidation",
    "title": "Consolidate \"outdoor cooling solutions\" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check.",
    "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-   "evidence": "2 URLs share 133 impr.: /popular-outdoor-cooling-brands/ 68%, /outdoor-cooling-solutions-humid-climates/ 23%",
+   "evidence": "2 URLs share 167 impr.: /popular-outdoor-cooling-brands/ 71%, /outdoor-cooling-solutions-humid-climates/ 20%",
    "owner": "agent",
-   "raw_monthly_clicks": 1.9,
-   "est_clicks_28d": 1.8,
+   "raw_monthly_clicks": 2.6,
+   "est_clicks_28d": 2.4,
    "confidence": 0.4,
-   "adjusted_monthly_clicks": 0.8,
+   "adjusted_monthly_clicks": 1.0,
    "effort_weeks": 3,
-   "score": 3.09,
+   "score": 4.11,
    "action_key": "gsc cannibalization outdoor cooling solutions"
   },
   {
@@ -477,15 +481,30 @@
    "area": "Consolidation",
    "title": "Consolidate \"outdoor cooling\" onto /outdoor-cooling-solutions-humid-climates/; merge or redirect the competing URLs after an intent check.",
    "page": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
-   "evidence": "2 URLs share 114 impr.: /outdoor-cooling-solutions-humid-climates/ 16%, /popular-outdoor-cooling-brands/ 75%",
+   "evidence": "2 URLs share 169 impr.: /outdoor-cooling-solutions-humid-climates/ 14%, /popular-outdoor-cooling-brands/ 72%",
    "owner": "agent",
-   "raw_monthly_clicks": 1.4,
-   "est_clicks_28d": 1.3,
+   "raw_monthly_clicks": 1.9,
+   "est_clicks_28d": 1.8,
    "confidence": 0.4,
-   "adjusted_monthly_clicks": 0.6,
+   "adjusted_monthly_clicks": 0.8,
    "effort_weeks": 3,
-   "score": 2.23,
+   "score": 3.09,
    "action_key": "gsc cannibalization outdoor cooling"
+  },
+  {
+   "type": "page1_opportunity",
+   "area": "Rankings",
+   "title": "Push \"best outdoor cooling system\" from position 9.72 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links.",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "evidence": "position 9.72 · 50 impr. · 1 clicks",
+   "owner": "agent",
+   "raw_monthly_clicks": 2.1,
+   "est_clicks_28d": 2.0,
+   "confidence": 0.3,
+   "adjusted_monthly_clicks": 0.6,
+   "effort_weeks": 4,
+   "score": 1.93,
+   "action_key": "gsc page1_opportunity best outdoor cooling system"
   },
   {
    "type": "links",
@@ -518,18 +537,33 @@
    "action_key": "links-plan"
   },
   {
+   "type": "cannibalization",
+   "area": "Consolidation",
+   "title": "Consolidate \"sustainble cooling for leisure activities\" onto /environmental-impact-outdoor-cooling/; merge or redirect the competing URLs after an intent check.",
+   "page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
+   "evidence": "2 URLs share 55 impr.: /environmental-impact-outdoor-cooling/ 14%, /future-trends-outdoor-cooling-solutions/ 86%",
+   "owner": "agent",
+   "raw_monthly_clicks": 0.2,
+   "est_clicks_28d": 0.2,
+   "confidence": 0.4,
+   "adjusted_monthly_clicks": 0.1,
+   "effort_weeks": 3,
+   "score": 0.34,
+   "action_key": "gsc cannibalization sustainble cooling for leisure activities"
+  },
+  {
    "type": "index_discovery",
    "area": "Indexation",
    "title": "10 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
    "page": "",
-   "evidence": "8/21 indexed · value portfolio average 0.09 (41 clicks over 450 indexed pages in 28 days), capped at this site's own 1.50 (8 indexed here, too few to measure alone)",
+   "evidence": "8/21 indexed · value portfolio average 0.08 (35 clicks over 458 indexed pages in 28 days), capped at this site's own 1.12 (8 indexed here, too few to measure alone)",
    "owner": "agent",
    "raw_monthly_clicks": 0.2,
    "est_clicks_28d": 0.2,
    "confidence": 0.3,
-   "adjusted_monthly_clicks": 0.1,
+   "adjusted_monthly_clicks": 0.0,
    "effort_weeks": 2,
-   "score": 0.35,
+   "score": 0.29,
    "action_key": "index-discovery"
   },
   {
@@ -582,7 +616,7 @@
    "area": "Indexation",
    "title": "drop 2 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages",
    "page": "",
-   "evidence": "8/21 indexed · value portfolio average 0.09 (41 clicks over 450 indexed pages in 28 days), capped at this site's own 1.50 (8 indexed here, too few to measure alone)",
+   "evidence": "8/21 indexed · value portfolio average 0.08 (35 clicks over 458 indexed pages in 28 days), capped at this site's own 1.12 (8 indexed here, too few to measure alone)",
    "owner": "Eng",
    "raw_monthly_clicks": 0.0,
    "est_clicks_28d": 0.0,
@@ -597,7 +631,7 @@
    "area": "Indexation",
    "title": "remove sitemaps Google stopped reading from Search Console: /sitemap-post-type-post.xml (last read 2025-01-02)",
    "page": "",
-   "evidence": "8/21 indexed · value portfolio average 0.09 (41 clicks over 450 indexed pages in 28 days), capped at this site's own 1.50 (8 indexed here, too few to measure alone)",
+   "evidence": "8/21 indexed · value portfolio average 0.08 (35 clicks over 458 indexed pages in 28 days), capped at this site's own 1.12 (8 indexed here, too few to measure alone)",
    "owner": "owner",
    "raw_monthly_clicks": 0.0,
    "est_clicks_28d": 0.0,

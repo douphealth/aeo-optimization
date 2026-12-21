@@ -1,5 +1,5 @@
 {
- "day": "2026-12-20",
+ "day": "2026-12-21",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-07",
-    "modified": 7,
-    "share": 0.052,
-    "engine": 0
-   },
    {
     "date": "2026-12-08",
     "modified": 4,
@@ -61,69 +55,58 @@
     "modified": 115,
     "share": 0.858,
     "engine": 0
+   },
+   {
+    "date": "2026-12-20",
+    "modified": 33,
+    "share": 0.246,
+    "engine": 0
    }
   ],
   "max_share": 0.858,
   "alert": true,
   "posts": 134,
   "bulk": {
-   "date": "2026-12-18",
-   "owner_modified": 115,
+   "date": "2026-12-20",
+   "owner_modified": 33,
    "engine": 0,
    "posts": 134,
-   "visible": 115,
-   "clicks_28d": 19,
+   "visible": 33,
+   "clicks_28d": 4,
    "urls": [
-    "https://plantastichaven.com/philodendron-pink-princess-care/",
-    "https://plantastichaven.com/philodendron-white-knight-care/",
-    "https://plantastichaven.com/pothos-and-philodendron-differences/",
-    "https://plantastichaven.com/pothos-yellow-leaves/",
-    "https://plantastichaven.com/houseplant-vs-fish-tank/",
-    "https://plantastichaven.com/terrarium-building-for-beginners/",
-    "https://plantastichaven.com/diy-macrame-plant-hangers/",
-    "https://plantastichaven.com/houseplants-for-mental-health/",
-    "https://plantastichaven.com/philodendron-verrucosum/",
-    "https://plantastichaven.com/philodendron-propagation-methods-guide/",
+    "https://plantastichaven.com/philodendron-micans-care/",
+    "https://plantastichaven.com/humidity-and-spider-plants/",
     "https://plantastichaven.com/philodendron-undulata-cinderella/",
-    "https://plantastichaven.com/string-of-pearls-plant-care/",
+    "https://plantastichaven.com/philodendron-melanochrysum/",
+    "https://plantastichaven.com/philodendron-shangri-la/",
+    "https://plantastichaven.com/prince-of-orange-philodendron/",
+    "https://plantastichaven.com/fuzzy-petiole-philodendron-care/",
+    "https://plantastichaven.com/painted-lady-philodendron-care/",
+    "https://plantastichaven.com/philodendron-billietiae-care/",
+    "https://plantastichaven.com/house-plants-with-variegated-leaves/",
+    "https://plantastichaven.com/japanese-house-plants/",
+    "https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/",
+    "https://plantastichaven.com/houseplants-for-mental-health/",
+    "https://plantastichaven.com/houseplants-for-bedrooms/",
+    "https://plantastichaven.com/how-to-repot-a-philodendron/",
+    "https://plantastichaven.com/pothos-yellow-leaves/",
     "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-    "https://plantastichaven.com/crochet-house-plants-patterns/",
-    "https://plantastichaven.com/philodendron-care/",
-    "https://plantastichaven.com/terracotta-pots-for-indoor-plants/",
-    "https://plantastichaven.com/succulent-soil-mix/",
-    "https://plantastichaven.com/snake-plant-soil-mix/",
-    "https://plantastichaven.com/maranta-vs-calathea/",
-    "https://plantastichaven.com/mold-on-houseplant-soil/",
-    "https://plantastichaven.com/brown-spots-on-houseplant-leaves/",
-    "https://plantastichaven.com/snake-plant-propagation/",
-    "https://plantastichaven.com/snake-plant-toxic-to-cats-and-dogs/",
-    "https://plantastichaven.com/pothos-toxic-to-cats-and-dogs/",
-    "https://plantastichaven.com/snake-plant-mushy-leaves/",
-    "https://plantastichaven.com/snake-plant-yellow-leaves/",
     "https://plantastichaven.com/snake-plant-watering-guide/",
-    "https://plantastichaven.com/snake-plant-care-guide/",
     "https://plantastichaven.com/snake-plant-light-requirements/",
     "https://plantastichaven.com/monstera-yellow-leaves/",
     "https://plantastichaven.com/monstera-watering-guide/",
-    "https://plantastichaven.com/pothos-propagation/",
     "https://plantastichaven.com/yellow-house-plants/",
-    "https://plantastichaven.com/winter-houseplant-care-guide/",
-    "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
-    "https://plantastichaven.com/spider-plant-vs-dracaena/",
-    "https://plantastichaven.com/indoor-plant-care/",
-    "https://plantastichaven.com/rare-houseplants-2025-guide/",
-    "https://plantastichaven.com/can-spider-plants-live-outside/",
+    "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
     "https://plantastichaven.com/houseplant-subscription-boxes/",
-    "https://plantastichaven.com/houseplant-styling-tips/",
-    "https://plantastichaven.com/solid-green-spider-plants/",
-    "https://plantastichaven.com/philodendron-mayoi/",
-    "https://plantastichaven.com/houseplants-for-low-light/",
-    "https://plantastichaven.com/air-purifying-houseplants/",
-    "https://plantastichaven.com/pet-friendly-houseplants/",
-    "https://plantastichaven.com/houseplants-for-office-spaces/",
     "https://plantastichaven.com/houseplants-with-fragrant-flowers/",
-    "https://plantastichaven.com/houseplants-for-air-conditioning/",
-    "https://plantastichaven.com/houseplants-for-bedrooms/"
+    "https://plantastichaven.com/pet-friendly-houseplants/",
+    "https://plantastichaven.com/troubleshooting-philodendron-plants/",
+    "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+    "https://plantastichaven.com/philodendron-imperial-red-care/",
+    "https://plantastichaven.com/where-to-buy-a-philodendron/",
+    "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
+    "https://plantastichaven.com/house-plants-with-purple-leaves/",
+    "https://plantastichaven.com/houseplant-vs-fish-tank/"
    ]
   }
  },
@@ -137,7 +120,7 @@
     "methodology"
    ],
    "affiliate_links": 2,
-   "clicks_28d": 7
+   "clicks_28d": 6
   },
   {
    "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
@@ -368,7 +351,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-20",
+  "day": "2026-12-21",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-18",

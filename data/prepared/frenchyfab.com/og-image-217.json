@@ -1,18 +1,20 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "row": 217,
  "patches": [
   {
    "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
    "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
-   "why": "the post's featured image (REST read)"
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/",
    "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
-   "why": "the post's featured image (REST read)"
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
@@ -20,6 +22,34 @@
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/02/Training-Against-French-Bulldog-Guarding.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-frenchyfab-59.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-frenchyfab-73.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://frenchyfab.com/best-brushes-for-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/best-brushes-for-french-bulldogs-grooming-tools-for-short-coats_782.png",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-21"
   }
  ]
 }

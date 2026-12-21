@@ -1,39 +1,6 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "items": [
-  {
-   "type": "striking",
-   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-   "query": "best outdoor cooling system",
-   "clicks": 0.0,
-   "impressions": 44.0,
-   "position": 10.32,
-   "action": "answer \"best outdoor cooling system\" directly in the section that covers it (its first one or two sentences)",
-   "impact": 3.6
-  },
-  {
-   "type": "questions",
-   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
-   "query": "which cooling solutions work well for a backyard adu?",
-   "queries": [
-    "which cooling solutions work well for a backyard adu?",
-    "what are good cooling options for large open spaces and outdoor patios",
-    "best outdoor patio air cooler",
-    "best natural cooler",
-    "best outdoor patio cooling system",
-    "best cooling system for wenatchee summers",
-    "best outdoor cooling",
-    "most popular cooling solutions for a home right now",
-    "cooling options for outdoor events with limited power",
-    "we need outdoor cooling devices that are easy to store. what options are available?",
-    "who offers reliable cooling maintenance during summer?"
-   ],
-   "clicks": 0,
-   "impressions": 41.0,
-   "position": 9.1,
-   "action": "add a specific answer for these 11 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: \"which cooling solutions work well for a backyard adu?\"; \"what are good cooling options for large open spaces and outdoor patios\"; \"best outdoor patio air cooler\" and 8 more",
-   "impact": 1.9
-  },
   {
    "type": "template",
    "page": "",

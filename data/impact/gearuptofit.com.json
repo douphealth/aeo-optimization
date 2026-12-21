@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "changes": [
   {
    "date": "2026-11-30",
@@ -9,12 +9,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -26,12 +35,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -43,12 +61,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -60,6 +87,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -77,12 +113,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -94,12 +139,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-07-15",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -111,6 +165,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -128,6 +191,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -145,6 +217,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -162,6 +243,15 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -179,12 +269,21 @@
    "to": "saved; not visible yet (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-07",
+   "early": {
+    "label": "early",
+    "window": "2026-11-16..2026-11-29 vs 2026-12-01..2026-12-14",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -380,9 +479,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -398,9 +497,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -416,9 +515,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -470,9 +569,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -488,9 +587,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-04-20",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -506,9 +605,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -560,9 +659,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -650,9 +749,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-04-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -790,6 +889,15 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -807,6 +915,15 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -824,12 +941,21 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -841,6 +967,15 @@
    "to": "saved; not visible yet (cache?); confirmed on a cache-bypassing fetch on 2026-12-05",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -858,6 +993,15 @@
    "to": "\"Thermogenic supplements\" → https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ (not visible yet); confirmed on a cache-bypass",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -875,6 +1019,15 @@
    "to": "\"Half Marathon Training\" → https://gearuptofit.com/running/half-marathon-training-guide/; modified date moved (AEO helper not installed); not visible on the liv",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -892,6 +1045,15 @@
    "to": "removed 1 engine link(s), text kept; modified date moved (AEO helper not installed); the live page still shows a link to the target (cache?)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -909,6 +1071,15 @@
    "to": "#29 shorten the meta description on 1 new/updated page(s), e.g. /review/best-compression-boots/",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-05",
+   "early": {
+    "label": "early",
+    "window": "2026-11-14..2026-11-27 vs 2026-11-29..2026-12-12",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -926,12 +1097,21 @@
    "to": "#143 shorten the meta description on 2 new/updated page(s), e.g. /review/best-sports-watches-for-triathletes/",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-08",
+   "early": {
+    "label": "early",
+    "window": "2026-11-17..2026-11-30 vs 2026-12-02..2026-12-15",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -943,12 +1123,21 @@
    "to": "#163 replace the intro on https://gearuptofit.com/running/ with the drafted answer to \"Run smarter with training guides, shoe advice, pace tools,",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-09",
+   "early": {
+    "label": "early",
+    "window": "2026-11-18..2026-12-01 vs 2026-12-03..2026-12-16",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-10-05",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -960,6 +1149,15 @@
    "to": "#166 replace the intro on https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ with the drafted answer to \"How to Lose Weight for ",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -977,6 +1175,15 @@
    "to": "#167 replace the intro on https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/ with the drafted answer to \"Fastest Running S",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -994,12 +1201,21 @@
    "to": "#210 shorten the meta description on 6 new/updated page(s), e.g. /health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
    "source": "tracker",
    "status": "measuring: first full window after the change ends about 2027-01-10",
+   "early": {
+    "label": "early",
+    "window": "2026-11-19..2026-12-02 vs 2026-12-04..2026-12-17",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3121,6 +3337,1232 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+   "type": "edit:meta",
+   "from": "Weather Effects on Running Performance: Secrets for Better Marathons: practical running guidance with key considerations, buyer signals, safety notes, and cle",
+   "to": "Explore adapting running for climate challenges. Gain insights on weather's impact and enhance your training and performance strategies!",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/new-balance-1080-v14/",
+   "type": "edit:meta",
+   "from": "New Balance 1080 v14 Review (2026): practical review guidance with key considerations, buyer signals, safety notes, and clear next steps for readers.",
+   "to": "New Balance 1080 v14 review: Fresh Foam X comfort, 6mm drop, and whether it's worth $165 in 2026.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-12",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
+   "type": "edit:title",
+   "from": "Best Keto Protein Powder 2026: Low-Carb Whey and Collagen Compared | GearUpToFit",
+   "to": "Best Keto Protein Powder: 3 Low-Carb Options | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
+   "type": "edit:h1",
+   "from": "Best Keto Protein Powder 2026: Low-Carb Protein Guide",
+   "to": "Best Keto Protein Powder: 3 Low-Carb Options",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-keto-protein-powder/",
+   "type": "edit:meta",
+   "from": "Compare the best keto protein powders in 2026. Explore the science behind whey isolates and collagen peptides, evaluate sweeteners, and optimize your macros.",
+   "to": "Compare three low-carb protein powders by protein, carbs, allergens and cost. Learn when whey isolate, pea protein and collagen make sense.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-12",
+   "url": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
+   "type": "edit:meta",
+   "from": "Leptitox Review: Explore the benefits and ingredients of this weight loss supplement. Discover if it",
+   "to": "Leptitox Review: Explore the benefits and ingredients of this weight loss supplement. Discover if it's an effective option for your goals.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/health/athletes-with-asthma/",
+   "type": "edit:title",
+   "from": "Managing Asthma for Athletes in 2026: Expert Tips and Practices | GearUpToFit",
+   "to": "Athletes With Asthma: How to Train and Compete Safely | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/health/athletes-with-asthma/",
+   "type": "edit:h1",
+   "from": "Athletes with Asthma: 2026 Management & Training Guide",
+   "to": "Athletes With Asthma: How to Train and Compete Safely",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/health/athletes-with-asthma/",
+   "type": "edit:meta",
+   "from": "Swimming and other sports for asthma patients. Learn how to manage asthma effectively and boost your athletic performance in 2026!",
+   "to": "Training and competing with asthma or exercise-induced bronchoconstriction: diagnosis, an action plan with your doctor, warm-ups, triggers and emergency signs.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-26",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-12",
+   "url": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
+   "type": "edit:title",
+   "from": "15-Minute Full-Body Stretch Routine: Timed Steps | GearUpToFit",
+   "to": "15-Minute Full-Body Stretch Routine: 11 Timed Moves | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-12",
+   "url": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
+   "type": "edit:h1",
+   "from": "15-Minute Full-Body Stretch Routine: Timed Follow-Along Guide",
+   "to": "15-Minute Full-Body Stretch Routine: 11 Timed Moves",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "since": "2026-12-12",
+   "url": "https://gearuptofit.com/fitness/video-workout/full-body-stretch-routine-15-mins/",
+   "type": "edit:meta",
+   "from": "A timed 15-minute full-body stretch routine: 15 one-minute stretches with how-to steps, common mistakes and what the research says.",
+   "to": "Follow a 15-minute full-body stretch with timed instructions, chair alternatives, gentle mobility and evidence-based safety tips.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-23",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "type": "edit:title",
+   "from": "Best Budget Smartwatches for Fitness Tracking Without Flagship Prices | GearUpToFit",
+   "to": "Best Budget Smartwatches for Fitness Tracking: 6 Picks | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "type": "edit:h1",
+   "from": "Best Budget Smartwatches for Fitness Tracking (2026 Guide)",
+   "to": "Best Budget Smartwatches for Fitness Tracking: 6 Value Picks",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "type": "edit:meta",
+   "from": "Amazfit Active Max is a strong budget choice for a large screen, long battery and broad sport tracking. Garmin Forerunner 55 or discounted 165 models are b",
+   "to": "Compare affordable fitness watches by price, GPS, battery, phone compatibility and tracking accuracy. Find the right smartwatch for your workouts and budget.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
+   "type": "edit:h1",
+   "from": "Best Running Shoes 2026: Expert Reviews & Top Picks",
+   "to": "Best Running Shoes 2026: Fit-First Picks by Runner Type and Budget",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
+   "type": "edit:h1",
+   "from": "Best Smartwatches for Runners 2026: Top GPS Watches Compared",
+   "to": "Best Smartwatches for Runners: 7 GPS Watches Compared",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/supplement-match/",
+   "type": "edit:h1",
+   "from": "Supplement Match Evidence-Aware Supplement Guidance",
+   "to": "Your goals. Your supplement guide.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-05",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/watch-match/",
+   "type": "edit:title",
+   "from": "Fitness Watch Match — Find the Right Watch for Your Training",
+   "to": "Fitness Watch Finder | Compare GPS Watches & Trackers",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/watch-match/",
+   "type": "edit:h1",
+   "from": "Fitness Watch Match — Find the Right Watch for Your Training",
+   "to": "Which watch fits your life?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/watch-match/",
+   "type": "edit:meta",
+   "from": "Compare fitness watches by GPS accuracy, battery life, heart-rate features, training metrics, recovery insights, mapping, comfort, phone compatibility and budge",
+   "to": "Compare 88 fitness watches by phone, budget, case size and battery life. Filter the catalog or take a free nine-question quiz for a ranked shortlist.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "type": "edit:h1",
+   "from": "Running Shoe Finder Quiz: Find the Right Running Shoes for Your Feet, Mileage, Terrain and Budget",
+   "to": "Running Shoe Finder Quiz Find the Right Running Shoes for Your Feet, Mileage, Terrain and Budget",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-17",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "type": "edit:meta",
+   "from": "Free running shoe finder quiz. Get shoes matched to your feet, mileage, terrain and budget in 2 minutes, with the reasons behind every pick. By GearUpToFit.",
+   "to": "Free running shoe finder quiz. Get shoes matched to your feet, mileage, terrain and budget. 9 questions · ~60 seconds, with the reasons behind every pick. By Ge",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-28",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-17",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/rowing-machine-workouts-for-fat-loss/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "5b4c1b74ae1e9d3c0995e1827dbb77d2",
+   "workflow_run": "49454827135",
+   "request_id": "46ebfb93f8df",
+   "op_id": "adbe368dafedf9da",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/running-to-the-music-the-natural-motivator/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "d13e3ad4bb6bbcf9270192810fce9811",
+   "workflow_run": "49454827135",
+   "request_id": "c7e6787b92c5",
+   "op_id": "d5250c53a623677d",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/setting-up-a-home-gym-essential-strength-training-equipment/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "e9146d3ca87b2b9f51f42007ceefdaa2",
+   "workflow_run": "49454827135",
+   "request_id": "bdefca89c9ba",
+   "op_id": "15049363be5d8653",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/simple-ways-to-enhance-your-natural-fitness-abilities/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "232d0dc87c0f42b8c1cd9653c956da9b",
+   "workflow_run": "49454827135",
+   "request_id": "584a3157ef0f",
+   "op_id": "265dd129fa0fcbb7",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/stay-active-during-pandemics/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "d263d2f40d4043cac85051179261ca4e",
+   "workflow_run": "49454827135",
+   "request_id": "b427e29db305",
+   "op_id": "50175816cbed1508",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/the-best-exercises-for-weight-loss/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "3324453c733276fde92ea1c78732a9f7",
+   "workflow_run": "49454827135",
+   "request_id": "1663d19ce627",
+   "op_id": "656d2c89a85c185f",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/the-best-ways-to-get-the-most-out-of-leg-day/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "d6ed834e58dc72e88bb53d15c544c761",
+   "workflow_run": "49454827135",
+   "request_id": "c4e8ef99e37f",
+   "op_id": "20d01f4e10d26a87",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/the-importance-of-zone-two-cardio/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "8574165bb4fd97811513d1358c9ba65b",
+   "workflow_run": "49454827135",
+   "request_id": "374b55828648",
+   "op_id": "4a42428e2f88fbe8",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/the-myth-of-walking-10000-steps-a-day/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "e1a6c6359f7a09dab4da2c95dafbcdfc",
+   "workflow_run": "49454827135",
+   "request_id": "c0fe3a59fa88",
+   "op_id": "53d8950acafcdec0",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/the-top-5-benefits-of-endurance-training/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "8ea12a1092f2b836dea72eff75e5aede",
+   "workflow_run": "49454827135",
+   "request_id": "5834e0f2de4b",
+   "op_id": "ab15ca04a7d91896",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/tips-for-exercising-safely-with-arthritis-or-joint-pain/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "460f44076b169f84d414e15053c11022",
+   "workflow_run": "49454827135",
+   "request_id": "75ac69b9aa6a",
+   "op_id": "9e41a654be78b7d1",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/tips-for-making-your-workout-more-interesting/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "67d3dc678b86c668f2ed75ba9a35de83",
+   "workflow_run": "49454827135",
+   "request_id": "fed8d6652b7e",
+   "op_id": "709990c76cdff5ab",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/treadmill-running-as-effective-as-running-outside/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "c0ed6433b009dd028bdfce9713c349d2",
+   "workflow_run": "49454827135",
+   "request_id": "77fbcb69cdef",
+   "op_id": "efc684d117a75459",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/video-workout/30-minute-bodyweight-hiit-workout/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "02ef0aa459e87717c1d69395c3a4c6b7",
+   "workflow_run": "49454827135",
+   "request_id": "a8a7d18e5178",
+   "op_id": "b0132302bbd01ea2",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/vo2-max-aerobic-fitness-cardio-health/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "84f8b41be8b343fb3517e602688cf78f",
+   "workflow_run": "49454827135",
+   "request_id": "982c75f406e8",
+   "op_id": "0e9d17fa1f8f1947",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/vo2-max-for-endurance-performance/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "9557f2cb105efb22bfa094d5156d277d",
+   "workflow_run": "49454827135",
+   "request_id": "7a5c42777b04",
+   "op_id": "0ffa72bd9415e582",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/vo2-max-improving-running-performance/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "4f1d0b767366e62e48ccd0b217850166",
+   "workflow_run": "49454827135",
+   "request_id": "1a3cb086a167",
+   "op_id": "90f4620d236aad6e",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/walking-vs-running-easy-to-fit-into-your-busy-schedule/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "5b411c530a2fa901d95da0c2cd058f57",
+   "workflow_run": "49454827135",
+   "request_id": "624c5bf40b52",
+   "op_id": "450fb3e3b9c1e1e3",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/what-are-the-benefits-of-training-in-the-cold/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "64a73e7335984c1c6d199e60a4de031b",
+   "workflow_run": "49454827135",
+   "request_id": "408494ab0cfd",
+   "op_id": "7acd73cd84786ff8",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/what-are-the-best-exercises-for-older-adults-to-do/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "b921e69bf5376958278fbf173598c086",
+   "workflow_run": "49454827135",
+   "request_id": "5d910e39f64b",
+   "op_id": "eda4a23275737ff2",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/what-are-the-health-benefits-of-exercise/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "cc3663c41581d2c2972953840cc7dcc1",
+   "workflow_run": "49454827135",
+   "request_id": "44b70d755d9c",
+   "op_id": "8d496de158a738a1",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "8a249b2882f9c0a4c8c48966f4826c2c",
+   "workflow_run": "49454827135",
+   "request_id": "201765f08f88",
+   "op_id": "9ed86906701e9e5c",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/what-is-interval-training-and-why-you-might-be-doing-it/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "4acdbb1be1c5869494d4e115155d2bd0",
+   "workflow_run": "49454827135",
+   "request_id": "9328aa69d3a2",
+   "op_id": "6597fe4b221beb5c",
+   "status": "measuring: first full window after the change ends about 2027-01-22"
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/whats-that-smell-food-fitness-family/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "bb9b10e0ee33dc95c9cc15eb74e7cfff",
+   "workflow_run": "49454827135",
+   "request_id": "2bc2b40d4274",
+   "op_id": "2d9af6154c652cdb",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/winter-outdoor-fitness-tips/",
+   "type": "fix:internal_redirect",
+   "from": "",
+   "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "d00777bd4cf25920c8ebf3dfd2231a7d",
+   "workflow_run": "49454827135",
+   "request_id": "aa5c89cceed9",
+   "op_id": "dc04f20d00de95fc",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"aerobic run\" → https://gearuptofit.com/running/zone-2-running-calculator/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "0fff1119b57d4636e46f339e68e05af5",
+   "workflow_run": "49454827135",
+   "request_id": "94514de45de3",
+   "op_id": "fb03869ad590c241",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"choosing running shoes\" → https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "825edc7380e7a4d92f89248bc4a11624",
+   "workflow_run": "49454827135",
+   "request_id": "ff752a099360",
+   "op_id": "69b6f6f4deb78d4c",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Saucony Endorphin Speed 5\" → https://gearuptofit.com/review/saucony-endorphin-speed-5/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "28ce149df51ed9d5e0046bd17dc1b57a",
+   "workflow_run": "49454827135",
+   "request_id": "e6648201ed19",
+   "op_id": "307a26db266547dc",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/running/improve-your-running-technique/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"perfect form\" → https://gearuptofit.com/running/improve-your-running-technique/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "ed919b0f71ba2f85f31d9d26fa1919ce",
+   "workflow_run": "49454827135",
+   "request_id": "a21fa73b8f1c",
+   "op_id": "26a60748a4990ed1",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/pistol-squats-exercise/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"pistol squats\" → https://gearuptofit.com/fitness/pistol-squats-exercise/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "a23bb747458205dd18ec38c276d010ef",
+   "workflow_run": "49454827135",
+   "request_id": "5500f801c8ae",
+   "op_id": "ef7f86eb45dbbf73",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"foam stack\" → https://gearuptofit.com/review/hoka-clifton-pro/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "22ca6e1bdde7fdf5dd50b4beb20a5b84",
+   "workflow_run": "49454827135",
+   "request_id": "5013d85a2eab",
+   "op_id": "70bd0e1d30260f75",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"health metrics\" → https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/; confirmed on a c",
+   "source": "fixer",
+   "intervention_id": "f5f7aa608ead60554c96b1909798c29f",
+   "workflow_run": "49454827135",
+   "request_id": "f4e265852bcc",
+   "op_id": "281b0754112e803a",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/running/running-stress-management/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"stress management\" → https://gearuptofit.com/running/running-stress-management/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "a2a96a375377f9be25111a6787f9d92a",
+   "workflow_run": "49454827135",
+   "request_id": "38c0939965f3",
+   "op_id": "7f7a878d5b219db5",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"MET value\" → https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/; confirmed on a cache-byp",
+   "source": "fixer",
+   "intervention_id": "a4508c674c6cd9217bf4ae737a18df94",
+   "workflow_run": "49454827135",
+   "request_id": "090abdcbf536",
+   "op_id": "4fd9dc7faf449629",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Track muscle\" → https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "45b469dd63eaa6af24da5e5d00d26d0d",
+   "workflow_run": "49454827135",
+   "request_id": "541bc045519e",
+   "op_id": "c2d91cd152412d8a",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"true health\" → https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "dce7e11badc8350dae12e29ea89270e7",
+   "workflow_run": "49454827135",
+   "request_id": "693c15d125e2",
+   "op_id": "c35ea562064cd3f3",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Setting fitness goals\" → https://gearuptofit.com/fitness/how-to-set-fitness-goals/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "166354bc55699a37da83b579b88ae340",
+   "workflow_run": "49454827135",
+   "request_id": "ae45d264ef3f",
+   "op_id": "35220c70356c6f36",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/targeting-weight-loss-strategies-beyond-the-calculator/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"loss beyond\" → https://gearuptofit.com/fitness-and-health-calculators/targeting-weight-loss-strategies-beyond-the-calculator/; confirmed on a cache-bypassing f",
+   "source": "fixer",
+   "intervention_id": "e8e5cf638c724aca10697cecf38fc42e",
+   "workflow_run": "49454827135",
+   "request_id": "5efa944d4843",
+   "op_id": "36fb98834e88ebe9",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"nutritional values\" → https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "7cad4f6d779602986d45a6fc093c8bb7",
+   "workflow_run": "49454827135",
+   "request_id": "685c9124c143",
+   "op_id": "884c100f2ea89158",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"tracking fitness progress\" → https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "b2d5fa441214fca9316c56f241fb686d",
+   "workflow_run": "49454827135",
+   "request_id": "c6afb4faa8d0",
+   "op_id": "334051b3eede1a0c",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"CrossFit for beginners\" → https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "e921d638796ade3afeb59bb4f17c9f74",
+   "workflow_run": "49454827135",
+   "request_id": "dcae5290e85a",
+   "op_id": "353bdd0287397a2b",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/review/bowflex-selecttech-552/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"Bowflex SelectTech 552\" → https://gearuptofit.com/review/bowflex-selecttech-552/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "fedb290a7a4c5ca2f77e77cb2a21e1c4",
+   "workflow_run": "49454827135",
+   "request_id": "fae0dd0f9e3c",
+   "op_id": "e75ea6b4b1fe24ed",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/review/brooks-ghost-18/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"DNA Loft\" → https://gearuptofit.com/review/brooks-ghost-18/; the address redirects to https://gearuptofit.com/review/best-running-shoes/: the saved post is not",
+   "source": "fixer",
+   "intervention_id": "21e2a425fabb51b51b96a1575fbac093",
+   "workflow_run": "49454827135",
+   "request_id": "e3df3edd47f5",
+   "op_id": "3c53b217e91bfd15",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"high arches\" → https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "832f550556e107c3f1d8b088fe0c2475",
+   "workflow_run": "49454827135",
+   "request_id": "b47e9aaf6069",
+   "op_id": "cd55f349a63614c9",
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -3131,10 +4573,10 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 15
   },
   "edit:title": {
-   "changes": 19,
+   "changes": 24,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -3143,7 +4585,7 @@
    "early": 0
   },
   "edit:meta": {
-   "changes": 29,
+   "changes": 38,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -3152,7 +4594,7 @@
    "early": 0
   },
   "edit:h1": {
-   "changes": 19,
+   "changes": 28,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -3161,13 +4603,13 @@
    "early": 0
   },
   "fix:internal_links": {
-   "changes": 11,
+   "changes": 30,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   },
   "fix:unlink": {
    "changes": 1,
@@ -3176,7 +4618,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 1
   },
   "action:publish-to-index": {
    "changes": 3,
@@ -3185,7 +4627,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 3
   },
   "action:docs pass": {
    "changes": 3,
@@ -3194,10 +4636,10 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 3
   },
   "fix:internal_redirect": {
-   "changes": 75,
+   "changes": 100,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -3217,17 +4659,17 @@
  },
  "works": {
   "internal_links": {
-   "units": 7,
-   "mixed": 6,
-   "confounded": 1,
-   "waiting": 0,
+   "units": 26,
+   "mixed": 21,
+   "confounded": 5,
+   "waiting": 5,
    "index": {
     "days": 14,
-    "waiting": 1,
+    "waiting": 5,
     "unreadable": 0,
     "no_control": 0,
     "confounded": 0,
-    "mixed": 6,
+    "mixed": 21,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -3268,20 +4710,20 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 6 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (5 still in their window, 21 mixed with other changes, 5 overlap a Google update)"
   },
   "internal_redirect": {
-   "units": 75,
-   "mixed": 50,
-   "confounded": 25,
-   "waiting": 0,
+   "units": 100,
+   "mixed": 61,
+   "confounded": 39,
+   "waiting": 39,
    "index": {
     "days": 14,
-    "waiting": 25,
+    "waiting": 39,
     "unreadable": 0,
     "no_control": 0,
     "confounded": 0,
-    "mixed": 50,
+    "mixed": 61,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -3322,7 +4764,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 50 mixed with other changes, 25 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (39 still in their window, 61 mixed with other changes, 39 overlap a Google update)"
   },
   "internal_404": {
    "units": 0,
@@ -3382,7 +4824,7 @@
    "units": 11,
    "mixed": 9,
    "confounded": 2,
-   "waiting": 0,
+   "waiting": 2,
    "index": {
     "days": 14,
     "waiting": 2,
@@ -3430,7 +4872,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
   },
   "affiliate_rel": {
    "units": 0,
@@ -3491,7 +4933,7 @@
    "units": 15,
    "mixed": 14,
    "confounded": 1,
-   "waiting": 0,
+   "waiting": 1,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -3539,7 +4981,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 14 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (1 still in their window, 14 mixed with other changes, 1 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -3829,16 +5271,6 @@
   }
  },
  "works_history": {
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
   "affiliate_rel": [
    {
     "day": "2026-12-14",
@@ -3847,31 +5279,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_redirect": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "consolidate": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3887,9 +5297,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "prune_noindex": [
+  "demand_draft": [
    {
     "day": "2026-12-14",
     "verdict": "not judged",
@@ -3897,9 +5315,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "duplicate_draft": [
+  "refresh": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -3907,21 +5333,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "unlink": [
+   },
    {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "faq_schema": [
-   {
-    "day": "2026-12-14",
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3937,11 +5351,63 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "refresh": [
+  "meta_trim": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "unlink": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_redirect": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3952,6 +5418,86 @@
   "content_tier_a": [
    {
     "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "faq_schema": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "consolidate": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "prune_noindex": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "duplicate_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,

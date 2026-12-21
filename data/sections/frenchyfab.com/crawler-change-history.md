@@ -1,3 +1,5 @@
+- 2026-12-21 · 0 regressions · 1 fixes
+  - FIX https://frenchyfab.com/robots.txt ·  · robots.txt allows Google-Extended again
 - 2026-12-19 · 14 regressions · 0 fixes
   - REGRESSION https://frenchyfab.com/addressing-french-bulldog-stubbornness ·  · dropped from the sitemap
   - REGRESSION https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy ·  · dropped from the sitemap

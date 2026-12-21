@@ -178,6 +178,15 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://gearuptofit.com/privacy-policy": {
+   "url": "https://gearuptofit.com/privacy-policy",
+   "day": "2026-12-21",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://gearuptofit.com/privacy-policy-2/",
+   "hop": "permanent",
+   "source": "live look"
   }
  }
 }

@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-20",
-   "end": "2026-12-17",
+   "start": "2026-11-21",
+   "end": "2026-12-18",
    "age_days": 3,
-   "queries": 225,
+   "queries": 220,
    "pages": 53,
    "stale": false
   },
@@ -17,46 +17,46 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "page_queries": 99,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-15",
-   "end": "2026-12-19",
+   "start": "2026-11-16",
+   "end": "2026-12-20",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 133,
-   "important": 23,
-   "checked_oldest": "2026-12-14",
-   "checked_newest": "2026-12-20",
-   "age_days": 6,
-   "v2_rows": 133,
+   "pages": 139,
+   "important": 15,
+   "checked_oldest": "2026-12-21",
+   "checked_newest": "2026-12-21",
+   "age_days": 0,
+   "v2_rows": 139,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 19,
+   "age_days": 20,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-20"
+   "updated": "2026-12-21"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,12 +80,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-15",
-   "end": "2026-12-19"
+   "start": "2026-11-16",
+   "end": "2026-12-20"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 2,
-  "pages_with_sessions": 2,
+  "sessions": 1,
+  "pages_with_sessions": 1,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -99,70 +99,58 @@
      "chatgpt.com": 1
     },
     "google_index": "Submitted and indexed"
-   },
-   {
-    "url": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 1,
-    "first": "2026-11-15",
-    "last": "2026-11-15",
-    "sources": {
-     "chatgpt.com": 1
-    },
-    "google_index": "Crawled - currently not indexed"
    }
   ],
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 2,
-   "not_indexed": 1,
+   "inspected": 1,
+   "not_indexed": 0,
    "not_inspected": 0
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 92,
+   "count": 126,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
      "clicks": 0,
-     "impressions": 451
-    },
-    {
-     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-     "clicks": 4,
-     "impressions": 79
+     "impressions": 597
     },
     {
      "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-     "clicks": 0,
-     "impressions": 131
+     "clicks": 1,
+     "impressions": 251
     },
     {
-     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-     "clicks": 0,
-     "impressions": 92
-    },
-    {
-     "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
-     "clicks": 2,
-     "impressions": 11
-    },
-    {
-     "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
-     "clicks": 2,
-     "impressions": 3
-    },
-    {
-     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-     "clicks": 0,
-     "impressions": 71
+     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
+     "clicks": 5,
+     "impressions": 83
     },
     {
      "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
      "clicks": 0,
-     "impressions": 55
+     "impressions": 171
+    },
+    {
+     "url": "https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/",
+     "clicks": 2,
+     "impressions": 13
+    },
+    {
+     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
+     "clicks": 0,
+     "impressions": 91
+    },
+    {
+     "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+     "clicks": 2,
+     "impressions": 5
+    },
+    {
+     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
+     "clicks": 0,
+     "impressions": 62
     }
    ]
   },
@@ -186,7 +174,7 @@
   "pages": [
    {
     "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-    "impressions": 451,
+    "impressions": 597,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -206,8 +194,8 @@
    },
    {
     "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "impressions": 131,
-    "clicks": 0,
+    "impressions": 251,
+    "clicks": 1,
     "queries": 8,
     "intents": {
      "what": {
@@ -248,8 +236,47 @@
     "unknown_impressions": 0
    },
    {
+    "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
+    "impressions": 171,
+    "clicks": 0,
+    "queries": 7,
+    "intents": {
+     "tool": {
+      "queries": 5,
+      "impressions": 23
+     },
+     "how": {
+      "queries": 2,
+      "impressions": 14
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 5,
+    "not_seen": [
+     {
+      "q": "chaldean numerology calculator excel",
+      "intent": "tool",
+      "impressions": 8,
+      "position": 9.0,
+      "seen": false
+     },
+     {
+      "q": "chaldean calculator numerology toolbox",
+      "intent": "tool",
+      "impressions": 1,
+      "position": 11.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 2,
+    "not_seen_impressions": 9,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 92,
+    "impressions": 91,
     "clicks": 0,
     "queries": 47,
     "intents": {
@@ -310,8 +337,8 @@
    },
    {
     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "impressions": 79,
-    "clicks": 4,
+    "impressions": 83,
+    "clicks": 5,
     "queries": 10,
     "intents": {
      "examples": {
@@ -375,22 +402,22 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "impressions": 71,
+    "impressions": 62,
     "clicks": 0,
-    "queries": 24,
+    "queries": 21,
     "intents": {
      "core": {
-      "queries": 14,
-      "impressions": 32
+      "queries": 12,
+      "impressions": 27
      },
      "what": {
-      "queries": 10,
-      "impressions": 20
+      "queries": 9,
+      "impressions": 18
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 9,
+    "seen": 8,
     "not_seen": [
      {
       "q": "who should number 6 marry?",
@@ -406,45 +433,6 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
-    "impressions": 55,
-    "clicks": 0,
-    "queries": 7,
-    "intents": {
-     "tool": {
-      "queries": 5,
-      "impressions": 23
-     },
-     "how": {
-      "queries": 2,
-      "impressions": 14
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 5,
-    "not_seen": [
-     {
-      "q": "chaldean numerology calculator excel",
-      "intent": "tool",
-      "impressions": 8,
-      "position": 9.0,
-      "seen": false
-     },
-     {
-      "q": "chaldean calculator numerology toolbox",
-      "intent": "tool",
-      "impressions": 1,
-      "position": 11.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 9,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
     "impressions": 55,
     "clicks": 0,
@@ -452,7 +440,7 @@
     "intents": {
      "tool": {
       "queries": 8,
-      "impressions": 27
+      "impressions": 25
      },
      "core": {
       "queries": 2,
@@ -613,7 +601,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 3,
+  "age_days": 4,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -627,11 +615,11 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 22,
-  "listed": 4,
+  "checked": 14,
+  "listed": 2,
   "unknown_rows": 0,
-  "known": 22,
-  "listed_known": 4,
+  "known": 14,
+  "listed_known": 2,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -640,7 +628,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 451,
+    "impressions": 597,
     "missing": [
      "first_hand",
      "own_images"
@@ -653,36 +641,8 @@
     "url": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 131,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/numerology-calculators/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 22,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://mysticaldigits.com/angel-numbers/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 14,
+    "clicks": 1,
+    "impressions": 251,
     "missing": [
      "first_hand",
      "own_images"
@@ -696,11 +656,11 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 22,
+  "checked": 14,
   "lead": {
-   "yes": 19,
-   "partly": 2,
-   "no": 1,
+   "yes": 11,
+   "partly": 3,
+   "no": 0,
    "unknown": 0
   },
   "lead_measured": {
@@ -730,6 +690,19 @@
     "draft": false
    },
    {
+    "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+    "question": "8 Truths Why Astrology Is Nonsense in 2026",
+    "question_source": "title",
+    "lead": "partly",
+    "why": "first 70 words cover 1/3 terms of \"8 Truths Why Astrology Is Nonsense in 2026\"",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 6,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
     "question": "life path number calculator",
     "question_source": "title",
@@ -754,53 +727,40 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/numerology-911-what-does-it-mean-and-how-to-interpret-it/",
-    "question": "what does 9 and 11 mean",
-    "question_source": "title",
-    "lead": "no",
-    "why": "first 70 words cover 0/1 terms of \"what does 9 and 11 mean\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 8,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
    }
   ],
   "pages_more": 0
  },
  "ai_access": {
   "status": "measured",
-  "checked": 23,
-  "ok": 23,
+  "checked": 15,
+  "ok": 15,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-20",
+  "crawled": "2026-12-21",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-22",
-   "end": "2026-12-19"
+   "start": "2026-11-23",
+   "end": "2026-12-20"
   },
   "prior": {
-   "start": "2026-10-25",
-   "end": "2026-11-21"
+   "start": "2026-10-26",
+   "end": "2026-11-22"
   },
   "sessions": 0,
   "prior_sessions": 5,
   "by_source": [],
   "pages": [],
   "eligible": {
-   "checked": 23,
-   "eligible": 15,
-   "index_and_crawl": 16,
-   "answer_first": 20
+   "checked": 15,
+   "eligible": 6,
+   "index_and_crawl": 7,
+   "answer_first": 12
   },
   "bing_ai": {
    "status": "missing",
@@ -811,8 +771,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-17 now)",
-  "updated": "2026-12-20"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)",
+  "updated": "2026-12-21"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -861,10 +821,10 @@
    "page": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 451 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 597 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 451,
-   "est": "est. 451 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 597,
+   "est": "est. 597 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -877,10 +837,10 @@
    "page": "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 131 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 251 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 131,
-   "est": "est. 131 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 251,
+   "est": "est. 251 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -893,10 +853,10 @@
    "page": "https://mysticaldigits.com/chaldean-numerology-calculator/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: yes (answers in the first 70 words); 1 of 8 FAQ answers do not answer first; 55 impressions, 0 clicks",
+   "evidence": "lead: yes (answers in the first 70 words); 1 of 8 FAQ answers do not answer first; 171 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 55,
-   "est": "est. 55 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 171,
+   "est": "est. 171 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -917,40 +877,8 @@
    "status": "new",
    "existing_action": null,
    "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/numerology-calculators",
-   "kind": "original_evidence",
-   "action": "on /numerology-calculators/, add what you tested, measured or photographed yourself",
-   "page": "https://mysticaldigits.com/numerology-calculators/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 22 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 22,
-   "est": "est. 22 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
-  },
-  {
-   "key": "geo:original_evidence:mysticaldigits.com/angel-numbers",
-   "kind": "original_evidence",
-   "action": "on /angel-numbers/, add what you tested, measured or photographed yourself",
-   "page": "https://mysticaldigits.com/angel-numbers/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 14 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 14,
-   "est": "est. 14 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
   }
  ],
- "actions_total": 6,
- "actions_new": 6
+ "actions_total": 4,
+ "actions_new": 4
 }

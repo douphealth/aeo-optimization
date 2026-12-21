@@ -1,74 +1,150 @@
 {
  "status": "measured",
- "checked": "2026-12-07",
- "posts": 94,
- "in_sitemap": 84,
- "outside": 10,
- "share": 0.106,
+ "checked": "2026-12-21",
+ "posts": 84,
+ "in_sitemap": 55,
+ "outside": 29,
+ "share": 0.345,
  "inlink_sources": 30,
- "inlinks_total": 11,
+ "inlinks_total": 0,
  "outside_urls": [
   {
-   "url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/",
-    "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/"
-   ]
+   "url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/",
-    "https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/"
-   ]
+   "url": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/",
-    "https://gearuptogrow.com/productivity/best-habit-tracker-apps/"
-   ]
+   "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/"
-   ]
+   "url": "https://gearuptogrow.com/health/sleep-productivity/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/generative-friction/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/"
-   ]
+   "url": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/"
-   ]
+   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/"
-   ]
+   "url": "https://gearuptogrow.com/personal-development/self-improvement/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
-   "inlinks": 1,
-   "linked_from": [
-    "https://gearuptogrow.com/blog/"
-   ]
+   "url": "https://gearuptogrow.com/personal-development/visualization/",
+   "inlinks": 0,
+   "linked_from": []
   },
   {
-   "url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+   "url": "https://gearuptogrow.com/health/brain-foods/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/conscious-practice/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/boost-motivation/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/find-passion/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/health/quick-workouts/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/health/sleep-better/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/rapid-skill-learning/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/self-expression/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/virtual-body-doubling-adhd/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/deep-work/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/comfort-zone/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/health/mental-health-sleep/",
+   "inlinks": 0,
+   "linked_from": []
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
    "inlinks": 0,
    "linked_from": []
   },
@@ -80,72 +156,142 @@
  ],
  "sample": [
   {
-   "url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
+   "url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
    "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/sixty-second-focus-reset/",
-   "noindex": true,
-   "inlinks": 2
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/exhale-comfort-ladder/",
-   "noindex": true,
-   "inlinks": 2
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/zero-initiation-stack/",
-   "noindex": true,
-   "inlinks": 2
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/discrimination-first-mixing-ratio/",
-   "noindex": true,
-   "inlinks": 1
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/generative-friction/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/generative-friction/",
-   "noindex": true,
-   "inlinks": 1
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/morning-signal-ladder/",
-   "noindex": true,
-   "inlinks": 1
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/cortisol-to-parasympathetic-shift-protocol/",
-   "noindex": true,
-   "inlinks": 1
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/presence-contract-cycle/",
-   "noindex": true,
-   "inlinks": 1
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
-   "status": 200,
-   "final_url": "https://gearuptogrow.com/productivity/attention-recovery-ladder/",
+   "final_url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
    "noindex": true,
    "inlinks": 0
   },
   {
-   "url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+   "url": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
    "status": 200,
-   "final_url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
+   "final_url": "https://gearuptogrow.com/mental-wellness/gratitude-depression/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/quick-meditation/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/health/sleep-productivity/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/health/sleep-productivity/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/self-improvement/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+   "noindex": false,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/visualization/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/visualization/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/health/brain-foods/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/health/brain-foods/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/positive-affirmations/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/context-switching/",
+   "noindex": false,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/learning-development/conscious-practice/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/learning-development/conscious-practice/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/productivity/how-to-recover-from-burnout-while-working/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/boost-motivation/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/boost-motivation/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/find-passion/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/find-passion/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/health/quick-workouts/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/health/quick-workouts/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/health/sleep-better/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/health/sleep-better/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "noindex": false,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/personal-development/stop-excuses/",
+   "noindex": true,
+   "inlinks": 0
+  },
+  {
+   "url": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
+   "status": 200,
+   "final_url": "https://gearuptogrow.com/mental-wellness/mental-wellness-guide/",
    "noindex": true,
    "inlinks": 0
   }

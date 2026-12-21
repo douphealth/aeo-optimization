@@ -20,15 +20,15 @@
  },
  "49": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-19",
+  "day": "2026-12-21",
   "status": "done",
-  "summary": "34 of 41 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "33 of 40 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/mysticaldigits.com/seo-title-49.json",
   "closed": false,
-  "covered": 41,
-  "of": 41,
-  "prepared_items": 34,
-  "batch_seconds": 7.81779,
+  "covered": 40,
+  "of": 40,
+  "prepared_items": 33,
+  "batch_seconds": 0.015399,
   "batch_rows": 1
  },
  "286": {

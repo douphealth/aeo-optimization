@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "summary": {
-  "pages": 93,
-  "monetized": 91,
-  "affiliate_pages": 6,
-  "ad_pages": 2,
-  "email_capture_pages": 91,
-  "email_only_pages": 83,
-  "multi_channel_pages": 8,
+  "pages": 92,
+  "monetized": 90,
+  "affiliate_pages": 5,
+  "ad_pages": 1,
+  "email_capture_pages": 90,
+  "email_only_pages": 84,
+  "multi_channel_pages": 6,
   "no_channel_pages": 2,
   "no_disclosure": 0
  },
@@ -127,12 +127,6 @@
    "impact": 3
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-   "issue": "commercial intent, no affiliate links",
-   "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3
-  },
-  {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
@@ -189,12 +183,12 @@
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-16",
-  "end": "2026-12-13",
+  "start": "2026-11-23",
+  "end": "2026-12-20",
   "tracked": true,
   "outbound_clicks": 1,
   "clicks": 0,
-  "sessions": 1184,
+  "sessions": 1266,
   "amazon_clicks": 0,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [],
@@ -204,8 +198,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "3 audited pages link to Amazon",
+  "amazon_links": "2 audited pages link to Amazon",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-14"
+  "checked": "2026-12-21"
  }
 }

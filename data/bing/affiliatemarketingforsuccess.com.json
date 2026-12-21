@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-14",
- "sitemap_urls": 93,
+ "updated": "2026-12-21",
+ "sitemap_urls": 92,
  "source": "api",
- "pulled": "2026-12-14",
- "crawl_end": "2026-12-13",
- "in_index": 12810,
- "in_index_28d_ago": 14779,
- "crawled_7d": 4572,
- "code_5xx": 3,
- "code_4xx": 5,
- "blocked_by_robots": 336,
+ "pulled": "2026-12-21",
+ "crawl_end": "2026-12-20",
+ "in_index": 12612,
+ "in_index_28d_ago": 14625,
+ "crawled_7d": 5120,
+ "code_5xx": 1,
+ "code_4xx": 17,
+ "blocked_by_robots": 281,
  "code_5xx_7d_ago": 3,
- "code_5xx_28d_ago": 10,
- "crawled_per_day": 653,
+ "code_5xx_28d_ago": 7,
+ "crawled_per_day": 731,
  "in_index_trend": [
-  {
-   "date": "2026-09-20",
-   "in_index": 9563
-  },
   {
    "date": "2026-09-27",
    "in_index": 10707
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-13",
    "in_index": 12810
+  },
+  {
+   "date": "2026-12-20",
+   "in_index": 12612
   }
  ],
  "redirect_patterns": [
@@ -121,20 +121,20 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [],
  "traffic": {
-  "end": "2026-12-12",
+  "end": "2026-12-19",
   "clicks": 11,
-  "clicks_prior": 40,
-  "impressions": 1766,
-  "impressions_prior": 2869
+  "clicks_prior": 31,
+  "impressions": 1706,
+  "impressions_prior": 2553
  },
- "submitted_7d": 6,
+ "submitted_7d": 22,
  "submitted_total": 120,
  "findings": [
   {
    "key": "bing_bloat",
    "owner": "owner",
-   "action": "Bing indexes 12,810 URLs but the sitemap lists 93: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
-   "evidence": "12,810 in Bing's index vs 93 sitemap URLs (138x); URLs Bing last crawled as redirects, by pattern: top-level pages (651) no longer redirect: 5 re-checked live answer 410 ×5, http:// variants (33) still redirect: 5 re-checked live answer 301 ×5, /category/ archives (13) still redirect: 5 re-checked live answer 301 ×5"
+   "action": "Bing indexes 12,612 URLs but the sitemap lists 92: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern",
+   "evidence": "12,612 in Bing's index vs 92 sitemap URLs (137x); URLs Bing last crawled as redirects, by pattern: top-level pages (651) no longer redirect: 5 re-checked live answer 410 ×5, http:// variants (33) still redirect: 5 re-checked live answer 301 ×5, /category/ archives (13) still redirect: 5 re-checked live answer 301 ×5"
   }
  ],
  "evaluated": [

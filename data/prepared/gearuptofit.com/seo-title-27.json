@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "row": 27,
  "proposals": [
   {
@@ -1173,6 +1173,299 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/resistance-bands-vs-free-weights/ \"title=Resistance Bands vs. Free Weights\"",
    "checked": "2026-12-20"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/13-tasty-smoothies-to-lose-belly-fat-fast/",
+   "current": "Antioxidant-Rich Smoothies Proven to Boost Weight Loss in 2025 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
+   "current": "Zone 2 Running Calculator: Find Your Easy Heart Rate and Pace | GearUpToFit",
+   "title": "Zone 2 Running Calculator",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/zone-2-running-calculator/",
+    "decision": "set",
+    "note": "{\"title\": \"Zone 2 Running Calculator\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/zone-2-running-calculator/ \"title=Zone 2 Running Calculator\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-pace-calculator/",
+   "current": "Running Pace Calculator & Race Time Predictor (2026) - Gear Up to FitGear Up to Fit",
+   "title": "Running Pace Calculator & Race Time Predictor (2026)",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-pace-calculator/",
+    "decision": "set",
+    "note": "{\"title\": \"Running Pace Calculator & Race Time Predictor (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-pace-calculator/ \"title=Running Pace Calculator & Race Time Predictor (2026)\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-for-seniors/",
+   "current": "Top Secrets to Running for Health & Longevity in 2025 | GearUpToFit",
+   "title": "Top Secrets to Running for Health & Longevity in 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-for-seniors/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Secrets to Running for Health & Longevity in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-for-seniors/ \"title=Top Secrets to Running for Health & Longevity in 2025\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
+   "current": "Outdoor vs Treadmill Running: Which Enhances Fitness Better? | GearUpToFit",
+   "title": "Outdoor vs Treadmill Running",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
+    "decision": "set",
+    "note": "{\"title\": \"Outdoor vs Treadmill Running\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/outdoor-running-vs-treadmill/ \"title=Outdoor vs Treadmill Running\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
+   "current": "2025 Running Shoe Innovation Secrets You Must Know Now | GearUpToFit",
+   "title": "2025 Running Shoe Innovation Secrets You Must Know Now",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"2025 Running Shoe Innovation Secrets You Must Know Now\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/new-technologies-in-running-shoes/ \"title=2025 Running Shoe Innovation Secrets You Must Know Now\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+   "current": "Mixed Surfaces for Runners: Maximize Speed & Reduce Injury Risk | GearUpToFit",
+   "title": "Mixed Surfaces for Runners",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+    "decision": "set",
+    "note": "{\"title\": \"Mixed Surfaces for Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/ \"title=Mixed Surfaces for Runners\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
+   "current": "Trail Running Shoe Fit Tips for Comfort and Performance | GearUpToFit",
+   "title": "Trail Running Shoe Fit Tips for Comfort and Performance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
+    "decision": "set",
+    "note": "{\"title\": \"Trail Running Shoe Fit Tips for Comfort and Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/how-should-trail-running-shoes-fit/ \"title=Trail Running Shoe Fit Tips for Comfort and Performance\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/garmin-enduro-3/",
+   "current": "Garmin Enduro 3 Review: GPS Battery Life and Solar Limits | GearUpToFit",
+   "title": "Garmin Enduro 3 Review: GPS Battery Life and Solar Limits",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/garmin-enduro-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Enduro 3 Review: GPS Battery Life and Solar Limits\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/garmin-enduro-3/ \"title=Garmin Enduro 3 Review: GPS Battery Life and Solar Limits\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
+   "current": "Elite Runner Training: How to Optimize for Race Performance | GearUpToFit",
+   "title": "Elite Runner Training: How to Optimize for Race Performance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
+    "decision": "set",
+    "note": "{\"title\": \"Elite Runner Training: How to Optimize for Race Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/ \"title=Elite Runner Training: How to Optimize for Race Performance\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/oneplus-watch-3/",
+   "current": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
+   "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/oneplus-watch-3/",
+    "decision": "set",
+    "note": "{\"title\": \"OnePlus Watch 3 Review: The Top Android Smartwatch for 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/oneplus-watch-3/ \"title=OnePlus Watch 3 Review: The Top Android Smartwatch for 2025\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
+   "current": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? - Gear Up to Fit",
+   "title": "Huawei Watch GT Runner 2 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
+    "decision": "set",
+    "note": "{\"title\": \"Huawei Watch GT Runner 2 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/huawei-watch-gt-runner-2/ \"title=Huawei Watch GT Runner 2 Review\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/google-pixel-watch-4/",
+   "current": "Google Pixel Watch 4 Review: Battery Life and Satellite SOS | GearUpToFit",
+   "title": "Google Pixel Watch 4 Review: Battery Life and Satellite SOS",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/google-pixel-watch-4/",
+    "decision": "set",
+    "note": "{\"title\": \"Google Pixel Watch 4 Review: Battery Life and Satellite SOS\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/google-pixel-watch-4/ \"title=Google Pixel Watch 4 Review: Battery Life and Satellite SOS\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-8/",
+   "current": "Garmin Fenix 8 Review 2026: Specs, Features, Battery & Verdict | GearUpToFit",
+   "title": "Garmin Fenix 8 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-fenix-8/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Fenix 8 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-8/ \"title=Garmin Fenix 8 Review 2026\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-apex-4/",
+   "current": "COROS APEX 4 Review 2025: Rugged, Advanced & Unbeatable? | GearUpToFit",
+   "title": "COROS APEX 4 Review 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/coros-apex-4/",
+    "decision": "set",
+    "note": "{\"title\": \"COROS APEX 4 Review 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/coros-apex-4/ \"title=COROS APEX 4 Review 2025\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/brooks-glycerin-flex/",
+   "current": "Brooks Glycerin Flex Review 2026: Cushioned Daily Trainer That Lets Your Foot Move | GearUpToFit",
+   "title": "Brooks Glycerin Flex Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/brooks-glycerin-flex/",
+    "decision": "set",
+    "note": "{\"title\": \"Brooks Glycerin Flex Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/brooks-glycerin-flex/ \"title=Brooks Glycerin Flex Review 2026\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-walking-shoes/",
+   "current": "Best Walking Shoes 2026: Comfortable Picks for Standing, Travel, Rec | GearUpToFit",
+   "title": "Best Walking Shoes 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-walking-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Walking Shoes 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-walking-shoes/ \"title=Best Walking Shoes 2026\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/",
+   "current": "Best Budget GPS Running Watch Under $200: What to Buy and What to Skip | GearUpToFit",
+   "title": "Best Budget GPS Running Watch Under $200",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Budget GPS Running Watch Under $200\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-budget-gps-running-watch-under-200/ \"title=Best Budget GPS Running Watch Under $200\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-novablast-4/",
+   "current": "ASICS Novablast 4 Review: Specs, Fit and Who It Suits | GearUpToFit",
+   "title": "ASICS Novablast 4 Review: Specs, Fit and Who It Suits",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-novablast-4/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Novablast 4 Review: Specs, Fit and Who It Suits\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-novablast-4/ \"title=ASICS Novablast 4 Review: Specs, Fit and Who It Suits\"",
+   "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-gel-nimbus-27/",
+   "current": "ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide | GearUpToFit",
+   "title": "ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-gel-nimbus-27/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-gel-nimbus-27/ \"title=ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide\"",
+   "checked": "2026-12-21"
   }
  ]
 }

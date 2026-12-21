@@ -1,14 +1,13 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "suggestions": [
   {
    "target": "https://micegoneguide.com/natural-mouse-repellents/",
    "title": "Natural Mouse Repellents: What Helps and What Fails",
    "reason": "not indexed (crawled)",
    "how": "related",
-   "est_clicks": 0.0,
+   "est_clicks": 0.1,
    "anchors": [
-    "what is a natural mouse repellent",
     "Natural Mouse Repellents"
    ],
    "context": {},
@@ -16,105 +15,95 @@
     {
      "url": "https://micegoneguide.com/mouse-proofing/",
      "title": "Mouse Proofing: Find and Seal Entry Gaps",
-     "relevance": 0.36,
-     "strength": 6.2,
-     "pagerank": 0.9914,
-     "score": 2.636
+     "relevance": 0.42,
+     "strength": 6.6,
+     "pagerank": 0.999,
+     "score": 3.216
     }
    ]
   },
   {
-   "target": "https://micegoneguide.com/safely-remove-mice/",
-   "title": "How to Remove Mice Safely: A Step-by-Step Guide",
-   "reason": "not indexed (crawled)",
+   "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+   "title": "Do Ultrasonic Mouse Repellents Work for Mice?",
+   "reason": "not indexed (stale)",
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
-    "How to Remove Mice Safely",
-    "Remove Mice Safely"
+    "Do Ultrasonic Mouse Repellents Work for Mice?"
    ],
    "context": {},
    "sources": [
     {
      "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
      "title": "Mouse Control Tools & Safety Gear",
-     "relevance": 0.38,
+     "relevance": 0.4,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.379
+     "score": 0.401
     }
    ]
   }
  ],
- "targets": 17,
+ "targets": 21,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
- "noindex_links": [
-  {
-   "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "inlinks": 2,
-   "linked_from": [
-    "https://micegoneguide.com/humane-mouse-traps/",
-    "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/"
-   ]
-  }
- ],
+ "noindex_links": [],
  "top_hubs": [
   {
-   "url": "https://micegoneguide.com/how-to-get-rid-of-mice/",
+   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
    "pagerank": 1.0,
-   "inlinks": 45
+   "inlinks": 46
+  },
+  {
+   "url": "https://micegoneguide.com/",
+   "pagerank": 0.9995,
+   "inlinks": 46
+  },
+  {
+   "url": "https://micegoneguide.com/can-mice-climb-walls/",
+   "pagerank": 0.9995,
+   "inlinks": 46
+  },
+  {
+   "url": "https://micegoneguide.com/snap-traps-for-mice/",
+   "pagerank": 0.9995,
+   "inlinks": 46
+  },
+  {
+   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "pagerank": 0.9995,
+   "inlinks": 46
+  },
+  {
+   "url": "https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/",
+   "pagerank": 0.9995,
+   "inlinks": 46
   },
   {
    "url": "https://micegoneguide.com/mouse-droppings/",
-   "pagerank": 0.9931,
-   "inlinks": 45
-  },
-  {
-   "url": "https://micegoneguide.com/signs-of-mice-infestation/",
-   "pagerank": 0.9914,
-   "inlinks": 45
-  },
-  {
-   "url": "https://micegoneguide.com/mouse-proofing/",
-   "pagerank": 0.9914,
-   "inlinks": 45
+   "pagerank": 0.9995,
+   "inlinks": 46
   },
   {
    "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
-   "pagerank": 0.9873,
-   "inlinks": 45
+   "pagerank": 0.9995,
+   "inlinks": 46
   },
   {
-   "url": "https://micegoneguide.com/mouse-removal/",
-   "pagerank": 0.9873,
-   "inlinks": 45
+   "url": "https://micegoneguide.com/signs-of-mice-infestation/",
+   "pagerank": 0.9995,
+   "inlinks": 46
   },
   {
-   "url": "https://micegoneguide.com",
-   "pagerank": 0.985,
-   "inlinks": 45
-  },
-  {
-   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
-   "pagerank": 0.9794,
-   "inlinks": 45
-  },
-  {
-   "url": "https://micegoneguide.com/where-to-place-mouse-traps/",
-   "pagerank": 0.9762,
-   "inlinks": 45
-  },
-  {
-   "url": "https://micegoneguide.com/best-mouse-traps-for-homes/",
-   "pagerank": 0.9217,
-   "inlinks": 44
+   "url": "https://micegoneguide.com/natural-mouse-repellents/",
+   "pagerank": 0.9995,
+   "inlinks": 35
   }
  ],
  "corpus": 39,
- "checked": 13,
- "no_anchor": 11,
+ "checked": 17,
+ "no_anchor": 15,
  "anchor": 0,
  "related": 2,
  "cap": 40
