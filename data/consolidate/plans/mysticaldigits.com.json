@@ -1,27 +1,27 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "share": 0.302,
  "blockers": [],
  "clusters": [
   {
-   "keeper": "https://mysticaldigits.com/astrology-and-relationships-advice/",
+   "keeper": "https://mysticaldigits.com/exploring-your-life-path-through-natal-astrology/",
    "keeper_evidence": {
     "google_clicks_16m": 0,
     "google_impressions": 0,
     "bing_clicks": 0,
-    "ga4_visits_90d": 20,
+    "ga4_visits_90d": 18,
     "ai_referrals": 0,
     "indexed": false,
-    "internal_inlinks": 4,
-    "words": 3909,
+    "internal_inlinks": 3,
+    "words": 3654,
     "published": "",
-    "title": "Astrology Relationship Advice: 2026 Zodiac Compatibility Guide |…",
+    "title": "Natal Astrology Life Path: Uncover Your Destiny in 2026",
     "windows": {
-     "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-22..2026-12-18",
+     "google": "2025-08-04..2026-12-19 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-23..2026-12-19",
      "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
      "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
-     "ga4": "2026-09-16..2026-12-14 (387055444)",
+     "ga4": "2026-09-23..2026-12-21 (387055444)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
@@ -31,33 +31,33 @@
    "keeper_why": "",
    "weak": [
     {
-     "url": "https://mysticaldigits.com/zodiac-compatibility-a-comprehensive-guide-to-love-and-relationships/",
+     "url": "https://mysticaldigits.com/mastering-the-basics-of-natal-astrology-a-comprehensive-guide/",
      "merge": false,
      "evidence": {
       "google_clicks_16m": 0,
       "google_impressions": 0,
       "bing_clicks": 0,
-      "ga4_visits_90d": 14,
+      "ga4_visits_90d": 8,
       "ai_referrals": 0,
       "indexed": false,
-      "internal_inlinks": 1,
-      "words": 4305,
+      "internal_inlinks": 2,
+      "words": 4638,
       "published": "",
-      "title": "Zodiac Compatibility: Ultimate 2026 Guide to Love & Relationships",
+      "title": "Natal Astrology Basics: Your 2026 Guide | Mystical Digits",
       "windows": {
-       "google": "2025-08-04..2026-12-18 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-22..2026-12-18",
+       "google": "2025-08-04..2026-12-19 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-23..2026-12-19",
        "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
        "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
-       "ga4": "2026-09-16..2026-12-14 (387055444)",
+       "ga4": "2026-09-23..2026-12-21 (387055444)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
       "backlinks": "0 (Bing inbound links, 2026-12-16)"
      },
      "similarity": {
-      "cosine": 0.628,
-      "prose": 0.639,
+      "cosine": 0.577,
+      "prose": 0.583,
       "title": 0.58,
       "queries": null
      },

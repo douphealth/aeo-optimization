@@ -25,15 +25,15 @@
  },
  "212": {
   "handler": "prepare.og_image",
-  "day": "2026-12-20",
+  "day": "2026-12-22",
   "status": "partial",
-  "summary": "og:image proposed for 0 of 4 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 0 of 2 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/micegoneguide.com/og-image-212.json",
   "closed": false,
-  "covered": 4,
-  "of": 4,
+  "covered": 2,
+  "of": 2,
   "prepared_items": 0,
-  "batch_seconds": 1.698219,
+  "batch_seconds": 0.000364,
   "batch_rows": 1
  },
  "37": {

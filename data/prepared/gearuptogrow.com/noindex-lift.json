@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-22",
+ "proposals": [
+  {
+   "url": "https://gearuptogrow.com/personal-development/comfort-zone/",
+   "noindex_served": true,
+   "seo_plugin_field": "not readable",
+   "set_by": "not the engine (no prune record); SEO plugin field unreadable, origin unknown",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   },
+   "proposal": "lift noindex on /personal-development/comfort-zone/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   },
+   "proposal": "lift noindex on /productivity/productivity-secrets/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptogrow.com/productivity/focus-at-work-when-interrupted/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": false,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 5.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   },
+   "proposal": "no noindex is served on /productivity/focus-at-work-when-interrupted/: list it in the sitemap only",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  }
+ ],
+ "note": "",
+ "demand_sources": {
+  "gsc_16m": true,
+  "bing": true,
+  "ga4_90d": true
+ }
+}

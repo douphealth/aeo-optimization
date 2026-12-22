@@ -74,5 +74,35 @@
   "prepared_items": 0,
   "batch_seconds": 1.202775,
   "batch_rows": 1
+ },
+ "259": {
+  "handler": "research.noindex",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "25 post(s) checked: noindex served on 19, not on 6, 0 not judged; 25 per-URL proposals",
+  "prepared": "data/prepared/mysticaldigits.com/noindex-lift.json",
+  "closed": false,
+  "batch_seconds": 17.544154,
+  "batch_rows": 3
+ },
+ "379": {
+  "handler": "research.noindex",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "25 post(s) checked: noindex served on 19, not on 6, 0 not judged; 25 per-URL proposals",
+  "prepared": "data/prepared/mysticaldigits.com/noindex-lift.json",
+  "closed": false,
+  "batch_seconds": 17.544154,
+  "batch_rows": 3
+ },
+ "382": {
+  "handler": "research.noindex",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "25 post(s) checked: noindex served on 19, not on 6, 0 not judged; 25 per-URL proposals",
+  "prepared": "data/prepared/mysticaldigits.com/noindex-lift.json",
+  "closed": false,
+  "batch_seconds": 17.544154,
+  "batch_rows": 3
  }
 }

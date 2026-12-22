@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -17,7 +17,7 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 323 | Stop bulk date changes: 212 of 446 posts (48%) on efficientgptprompts.com changed their sitemap date on 2026-12-20 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
+| 323 | Stop bulk date changes: 54 of 446 posts (12%) on efficientgptprompts.com changed their sitemap date on 2026-12-21 without an engine save. Change a page's date o | quality | grouped | open | 2026-12-12 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 10 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 324 | put the URLs back in the sitemap on 1 page(s), e.g. https://efficientgptprompts.com/shop | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 12 new/updated page(s), e.g. /fantasy-quests-for-young-adventurers/ | publish-to-index | owner | open | 2026-11-28 |  |
@@ -252,6 +252,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -276,7 +277,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-21_
+_Week to 2026-12-22_
 
 ## Docs answerability
 

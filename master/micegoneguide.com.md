@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 47 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 11
+- Open actions: 10
 - Google index: 26/47 sitemap URLs indexed (55%) · 14 crawled-not-indexed · 1 discovered · 3 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 1 clicks · 2670 impressions · position 46.5 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -34,8 +34,8 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 | 119 | Bing indexes 1,011 URLs but the sitemap lists 47: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 298 | Content that needs first-hand facts: 3 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
 | 327 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 360 | Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; this engine does not ch | pages:trust_noindex | owner | open | 2026-12-18 |  |
 | 390 | Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on micegoneguide.com | group:monetization | owner | open | 2026-12-21 |  |
+| 360 | Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; this engine does not ch | pages:trust_noindex | owner | done | 2026-12-18 | 2026-12-22 |
 | 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what food do mice like"; "what can mice not eat | seo:questions | owner | done | 2026-12-07 | 2026-12-21 |
 | 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | owner | done | 2026-12-07 | 2026-12-21 |
 | 345 | review /review-methodology/ (suppressed-historical): review indexability conflict | triage:suppressed-historical | watch | done | 2026-12-14 | 2026-12-21 |
@@ -231,6 +231,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -255,7 +256,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-21_
+_Week to 2026-12-22_
 
 ## Docs answerability
 

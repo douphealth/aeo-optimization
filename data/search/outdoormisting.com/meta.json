@@ -2,24 +2,24 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:outdoormisting.com",
-  "start": "2026-11-21",
-  "end": "2026-12-18",
-  "prior_start": "2026-10-24",
-  "prior_end": "2026-11-20",
+  "start": "2026-11-22",
+  "end": "2026-12-19",
+  "prior_start": "2026-10-25",
+  "prior_end": "2026-11-21",
   "pages_prior": true
  },
  "bing": {
   "source": "api",
   "site_url": "https://outdoormisting.com/",
-  "pulled": "2026-12-21",
+  "pulled": "2026-12-22",
   "weeks": 4,
   "start": "2026-11-20",
   "end": "2026-12-17",
   "pages_all_start": "2026-02-27",
   "pages_all_end": "2026-12-17",
   "pages_all_weeks": 42,
-  "daily_end": "2026-12-19",
-  "crawl_end": "2026-12-20",
+  "daily_end": "2026-12-20",
+  "crawl_end": "2026-12-21",
   "crawl_ok": true,
   "site_clicks_in_window": 1,
   "page_clicks_in_window": 1,
@@ -32,27 +32,27 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-21"
+  "pulled": "2026-12-22"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-21",
-  "crawl_end": "2026-12-20"
+  "pulled": "2026-12-22",
+  "crawl_end": "2026-12-21"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:outdoormisting.com",
-  "start": "2026-08-21",
-  "end": "2026-12-18",
-  "pulled": "2026-12-21",
-  "settled_through": "2026-12-16",
+  "start": "2026-08-22",
+  "end": "2026-12-19",
+  "pulled": "2026-12-22",
+  "settled_through": "2026-12-17",
   "days_fetched": 3,
   "rows": 606
  },
  "brand": {
   "status": "unsupported",
   "property": "sc-domain:outdoormisting.com",
-  "checked": "2026-12-15",
+  "checked": "2026-12-22",
   "reason": "no rows: Google returns none for properties it does not classify"
  },
  "history_16m": {

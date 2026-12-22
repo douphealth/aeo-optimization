@@ -44,26 +44,26 @@
   "next": "2026-12-28"
  },
  "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/": {
-  "day": "2026-12-15",
-  "operation_id": "f29e2be5f70e78a9d241944d40552aa2",
+  "day": "2026-12-22",
+  "operation_id": "56a99729b2da863a658d83b138bbeeaf",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
  },
  "https://www.outdoormisting.com/outdoor-cooling-solutions/": {
-  "day": "2026-12-15",
-  "operation_id": "4181f5fec610cfdc3366bb54f4b7976c",
+  "day": "2026-12-22",
+  "operation_id": "678f77d50250c5af555b1bf1ddbc5afd",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
  },
  "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/": {
   "day": "2026-12-16",

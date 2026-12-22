@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "row": 212,
  "patches": [
   {
@@ -8,20 +8,6 @@
    "proposed_og_image": null,
    "why": "no featured image readable: the owner picks one",
    "checked": "2026-12-18"
-  },
-  {
-   "url": "https://micegoneguide.com/safety-disclaimer-micegoneguide/",
-   "current_og_image": "",
-   "proposed_og_image": null,
-   "why": "no featured image readable: the owner picks one",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://micegoneguide.com/editorial-policy-micegoneguide/",
-   "current_og_image": "",
-   "proposed_og_image": null,
-   "why": "no featured image readable: the owner picks one",
-   "checked": "2026-12-19"
   },
   {
    "url": "https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/",

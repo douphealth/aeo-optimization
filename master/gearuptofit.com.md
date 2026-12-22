@@ -1,13 +1,13 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 77/100 over 578 articles
+- AEO page score: 78/100 over 501 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 747 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 526 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 21
 - Google index: 1/723 sitemap URLs indexed (0%) · 56 crawled-not-indexed · 0 discovered · 666 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 3 clicks · 22 impressions · position 16.4 · 0 findings (period-over-period (api))
@@ -20,8 +20,8 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 | 151 | Stop bulk date changes: 257 of 398 posts (65%) on gearuptofit.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 382 new/updated page(s), e.g. /running/when-was-running-invented/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 345 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 291 | put the URLs back in the sitemap on 44 page(s), e.g. https://gearuptofit.com/beginner-running-guide | crawler monitor | owner | open | 2026-12-10 |  |
-| 366 | restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/supplement-match/ | crawler monitor | owner | open | 2026-12-21 |  |
+| 291 | put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 | crawler monitor | owner | open | 2026-12-10 |  |
+| 366 | restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/watch-match/compare | crawler monitor | owner | open | 2026-12-21 |  |
 | 385 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70 | monetization | grouped | open | 2026-12-21 |  |
 | 232 | shorten the meta description on 10 new/updated page(s), e.g. /review/garmin-hrm-600/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | grouped | open | 2026-11-28 |  |
@@ -113,67 +113,67 @@ Non-overlapping estimate: **+0 organic clicks a month** across 66 pages after co
 
 ## Crawler change history
 
-- 2026-12-21 · 6 regressions · 0 fixes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · GPTBot · 47,000 → 11,000 bytes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · OAI-SearchBot · 47,000 → 11,000 bytes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · ClaudeBot · 47,000 → 11,000 bytes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · PerplexityBot · 47,000 → 11,000 bytes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · Googlebot · 47,000 → 11,000 bytes
-  - REGRESSION https://gearuptofit.com/supplement-match/ · Bingbot · 47,000 → 11,000 bytes
-- 2026-12-19 · 44 regressions · 0 fixes
-  - REGRESSION https://gearuptofit.com/beginner-running-guide ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/cardio-workout-for-fat-loss ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/get-out-of-shape ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-carbs-can-impact-performance ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-good-are-hiit-workouts ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/how-to-stay-motivated-to-work-out ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/top-10-fitness-trends ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/apple-watch-vs-garmin ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/best-protein-powders-for-muscle-gain ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-beginners ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/best-running-shoes-for-overpronation ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/garmin-instinct-3 ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/hoka-clifton-pro ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/new-balance-1080v15 ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/review/nike-vomero-18 ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/best-running-shoes-outdoor-workouts ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/how-to-choose-the-right-running-shoes ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/how-to-increase-stamina-for-running ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/long-run-nutrition ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-2-miles-a-day ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-biomechanics-and-injury-prevention ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-outside-for-beginners ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-outside-weather-conditions ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/running-uphill ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/weight-loss-guide ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/weight-loss/the-keto-diet-for-a-beginner ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/weight-loss/the-metabolism-reset-diet ·  · dropped from the sitemap
-- 2026-12-10 · 63 regressions · 0 fixes
-  - REGRESSION https://gearuptofit.com/fitness/10-ways-to-charge-your-body ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/5-effective-ways-to-improve-your-yoga-workouts ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/advanced-fitness-techniques ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/alternatives-to-hiit ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/beginners-guide-to-pilates ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/benefits-of-squats-for-men ·  · dropped from the sitemap
-  - REGRESSION https://gearuptofit.com/fitness/benefits-of-stretching-before-bed ·  · dropped from the sitemap
-_… 56 older lines in data/sections/gearuptofit.com/_
+- 2026-12-22 · 230 regressions · 0 fixes
+  - REGRESSION https://gearuptofit.com/watch-match/compare · Googlebot · 160,000 → 58,000 bytes
+  - REGRESSION https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/amazfit-bip-5-vs-amazfit-bip-6 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/amazfit-bip-5-vs-fitbit-charge-6 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/amazfit-cheetah-2-ultra-vs-garmin-forerunner-970 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-amazfit-t-rex-dual-solar ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-10 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-11 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-ultra-2 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-ultra-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-garmin-forerunner-165 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-google-pixel-watch-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-google-pixel-watch-4 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-7 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-ultra ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-ultra-2025 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-2 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-garmin-forerunner-265 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-garmin-forerunner-965 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-google-pixel-watch-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-google-pixel-watch-4 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-7 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-ultra ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-ultra-2025 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-forerunner-570 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-google-pixel-watch-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-google-pixel-watch-4 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-7 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-ultra ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-ultra-2025 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-series-12-vs-google-pixel-watch-5 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-google-pixel-watch-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-google-pixel-watch-4 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-7 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-ultra ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-ultra-2025 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-google-pixel-watch-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-google-pixel-watch-4 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-7 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-ultra ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-ultra-2025 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-garmin-fenix-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-suunto-vertical-2 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-vertix-2s ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-fenix-8 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-265 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-570 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-965 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-970 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-instinct-3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-instinct-3-amoled ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-polar-vantage-v3 ·  · dropped from the sitemap
+  - REGRESSION https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-suunto-race ·  · dropped from the sitemap
+_… 287 older lines in data/sections/gearuptofit.com/_
 
 ## Changelog
 
@@ -318,6 +318,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -342,7 +343,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-21_
+_Week to 2026-12-22_
 
 ## Docs answerability
 

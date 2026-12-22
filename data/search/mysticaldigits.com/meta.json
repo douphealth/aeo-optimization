@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:mysticaldigits.com",
-  "start": "2026-11-21",
-  "end": "2026-12-18",
-  "prior_start": "2026-10-24",
-  "prior_end": "2026-11-20",
+  "start": "2026-11-22",
+  "end": "2026-12-19",
+  "prior_start": "2026-10-25",
+  "prior_end": "2026-11-21",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "387055444"
   ],
   "streams": "primary",
-  "start": "2026-11-16",
-  "end": "2026-12-20",
+  "start": "2026-11-17",
+  "end": "2026-12-21",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,15 +26,15 @@
  "bing": {
   "source": "api",
   "site_url": "https://mysticaldigits.com/",
-  "pulled": "2026-12-21",
+  "pulled": "2026-12-22",
   "weeks": 4,
   "start": "2026-11-20",
   "end": "2026-12-17",
   "pages_all_start": "2025-08-29",
   "pages_all_end": "2026-12-17",
   "pages_all_weeks": 68,
-  "daily_end": "2026-12-19",
-  "crawl_end": "2026-12-20",
+  "daily_end": "2026-12-20",
+  "crawl_end": "2026-12-21",
   "crawl_ok": true,
   "site_clicks_in_window": 26,
   "page_clicks_in_window": 25,
@@ -47,44 +47,44 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-21"
+  "pulled": "2026-12-22"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-21",
-  "crawl_end": "2026-12-20"
+  "pulled": "2026-12-22",
+  "crawl_end": "2026-12-21"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:mysticaldigits.com",
-  "start": "2026-08-21",
-  "end": "2026-12-18",
-  "pulled": "2026-12-21",
-  "settled_through": "2026-12-16",
+  "start": "2026-08-22",
+  "end": "2026-12-19",
+  "pulled": "2026-12-22",
+  "settled_through": "2026-12-17",
   "days_fetched": 3,
-  "rows": 350
+  "rows": 351
  },
  "brand": {
   "status": "unsupported",
   "property": "sc-domain:mysticaldigits.com",
-  "checked": "2026-12-15",
+  "checked": "2026-12-22",
   "reason": "no rows: Google returns none for properties it does not classify"
  },
  "ga4_affiliate": {
   "source": "api",
   "property": "387055444",
-  "start": "2026-11-23",
-  "end": "2026-12-20",
-  "pulled": "2026-12-21",
+  "start": "2026-11-24",
+  "end": "2026-12-21",
+  "pulled": "2026-12-22",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "387055444",
-  "start": "2026-11-21",
-  "end": "2026-12-18",
-  "pulled": "2026-12-21",
+  "start": "2026-11-22",
+  "end": "2026-12-19",
+  "pulled": "2026-12-22",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "387055444": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-20"
+    "end": "2026-12-21"
    },
    "fetched": {
-    "start": "2026-12-17",
-    "end": "2026-12-20"
+    "start": "2026-12-18",
+    "end": "2026-12-21"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "387055444"
   ],
-  "updated": "2026-12-21"
+  "updated": "2026-12-22"
  },
  "history_16m": {
   "source": "api",
@@ -129,16 +129,15 @@
   "failed": [],
   "forbidden": [],
   "thresholded": [],
-  "start": "2026-09-16",
-  "end": "2026-12-14",
-  "pulled": "2026-12-15",
-  "complete": true,
-  "not_asked": []
+  "start": "2026-09-23",
+  "end": "2026-12-21",
+  "pulled": "2026-12-22",
+  "complete": true
  },
  "index": {
   "source": "api",
   "property": "sc-domain:mysticaldigits.com",
-  "inspected": "2026-12-21",
+  "inspected": "2026-12-22",
   "count": 474
  }
 }

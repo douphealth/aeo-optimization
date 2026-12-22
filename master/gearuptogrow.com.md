@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 80 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 14
+- Open actions: 13
 - Google index: 39/80 sitemap URLs indexed (49%) · 12 crawled-not-indexed · 19 discovered · 7 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 4 clicks · 3248 impressions · position 31.7 · 6 findings (period-over-period (api))
 - 90-day plan: +1219 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -34,14 +34,15 @@ _Generated 2026-12-21 from data/ by the AEO engine. Do not edit by hand: change 
 | 114 | 3 pages Google last crawled with noindex or an error (2026-08-28 to 2026-12-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | watch | open | 2026-11-30 |  |
 | 120 | Bing indexes 2,494 URLs but the sitemap lists 80: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 256 | fix the errors Search Console reports in /feed/ | index:sitemap_errors | watch | open | 2026-12-07 |  |
-| 257 | 29 of 84 published posts (34%) are live outside the sitemap; 17 of 20 sampled answer noindex (est. 25 noindexed, medium confidence): decide per group in the tri | index:noindex_live | agent | open | 2026-12-07 |  |
+| 257 | 29 of 84 published posts (34%) are live outside the sitemap; 17 of 20 sampled answer noindex (est. 25 noindexed, medium confidence): decide per group in the tri | index:noindex_live | grouped | open | 2026-12-07 |  |
 | 264 | decide on 25 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
 | 299 | Content that needs first-hand facts: 5 pages on gearuptogrow.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write ex | group:content | owner | open | 2026-12-10 |  |
 | 300 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on gearuptogrow.com | group:monetization | owner | open | 2026-12-10 |  |
 | 328 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 359 | 1 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://gearuptogrow.com/m | fix | owner | open | 2026-12-17 |  |
-| 383 | lift noindex (and list in the sitemap) on the 3 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | agent | open | 2026-12-21 |  |
+| 383 | lift noindex (and list in the sitemap) on the 3 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
 | 384 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-21 |  |
+| 392 | lift noindex (and list in the sitemap) on the 3 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask f | group:noindex | owner | open | 2026-12-22 |  |
 | 127 | Build on momentum for "context switching": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | done | 2026-11-30 | 2026-12-21 |
 | 128 | Build on momentum for "active recall": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | done | 2026-11-30 | 2026-12-21 |
 | 240 | Build on momentum for "content switching productivity solutions": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | done | 2026-12-07 | 2026-12-21 |
@@ -262,6 +263,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-17 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -286,7 +288,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-21_
+_Week to 2026-12-22_
 
 ## Docs answerability
 

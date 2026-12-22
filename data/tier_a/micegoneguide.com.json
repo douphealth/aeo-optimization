@@ -1,10 +1,10 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "picked": [],
  "skipped": [
   {
    "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-18 (box_updated); tried again on a later run"
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
    "url": "https://micegoneguide.com/can-mice-climb-walls/",
@@ -12,7 +12,7 @@
   },
   {
    "url": "https://micegoneguide.com/diseases-from-mice/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-18 (box_updated); tried again on a later run"
+   "reason": "other writers re-dated 30 of 50 posts on this site in 7 days (60% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
    "url": "https://micegoneguide.com/safely-remove-mice/",
@@ -37,6 +37,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.8
+  "seconds": 0.9
  }
 }

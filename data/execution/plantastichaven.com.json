@@ -55,5 +55,18 @@
   "closed": false,
   "batch_seconds": 0.757711,
   "batch_rows": 1
+ },
+ "391": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 3 of 3 page(s)",
+  "prepared": "data/prepared/plantastichaven.com/article-schema-391.json",
+  "closed": false,
+  "covered": 3,
+  "of": 3,
+  "prepared_items": 3,
+  "batch_seconds": 0.370378,
+  "batch_rows": 1
  }
 }

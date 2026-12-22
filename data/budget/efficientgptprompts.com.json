@@ -1,9 +1,12 @@
 {
- "day": "2026-12-21",
- "free": 0,
- "code": "site_7d",
- "frees_on": "2026-12-22",
- "quota": {},
+ "day": "2026-12-22",
+ "free": 2,
+ "code": "",
+ "frees_on": null,
+ "quota": {
+  "internal_404": 1,
+  "content_tier_a": 1
+ },
  "used": {},
  "done": [
   "fix",
@@ -12,6 +15,22 @@
   "seo-auto",
   "refresh"
  ],
- "bids": [],
- "bids_total": 0
+ "bids": [
+  {
+   "kind": "internal_404",
+   "url": "",
+   "value": 0.0,
+   "basis": "reserved for broken links the link pass finds",
+   "granted": true
+  },
+  {
+   "kind": "content_tier_a",
+   "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
+   "value": 0.0,
+   "basis": "claims to remove",
+   "claims": true,
+   "granted": true
+  }
+ ],
+ "bids_total": 2
 }

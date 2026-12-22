@@ -1,12 +1,12 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)",
+ "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-19 now)",
  "candidates": 0,
  "stats": {
   "about_site_or_utility": 5,
@@ -14,7 +14,7 @@
   "pages": 0,
   "suffix": "",
   "site_clicks": 0,
-  "site_expected": 0.9,
+  "site_expected": 0.8,
   "ratio": 0.959,
   "ctr_suppressed": true
  },

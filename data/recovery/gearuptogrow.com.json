@@ -5501,7 +5501,10 @@
      "checks": {
       "7": {
        "due": "2026-12-22",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-29",
@@ -5536,7 +5539,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/focus-habit-reset": {
    "url": "https://gearuptogrow.com/focus-habit-reset/",

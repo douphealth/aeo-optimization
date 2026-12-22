@@ -1,5 +1,5 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,108 +9,79 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-08",
-    "modified": 2,
-    "share": 0.017,
-    "engine": 0
-   },
-   {
     "date": "2026-12-09",
     "modified": 133,
-    "share": 1.157,
+    "share": 1.081,
     "engine": 0
    },
    {
     "date": "2026-12-10",
     "modified": 54,
-    "share": 0.47,
+    "share": 0.439,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 55,
-    "share": 0.478,
+    "share": 0.447,
     "engine": 0
    },
    {
     "date": "2026-12-13",
     "modified": 1,
-    "share": 0.009,
+    "share": 0.008,
     "engine": 0
    },
    {
     "date": "2026-12-15",
     "modified": 9,
-    "share": 0.078,
+    "share": 0.073,
     "engine": 0
    },
    {
     "date": "2026-12-18",
     "modified": 84,
-    "share": 0.73,
+    "share": 0.683,
     "engine": 0
    },
    {
     "date": "2026-12-20",
     "modified": 43,
-    "share": 0.374,
+    "share": 0.35,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-21",
+    "modified": 14,
+    "share": 0.114,
     "engine": 0
    }
   ],
-  "max_share": 1.157,
+  "max_share": 1.081,
   "alert": true,
-  "posts": 115,
+  "posts": 123,
   "bulk": {
-   "date": "2026-12-20",
-   "owner_modified": 43,
+   "date": "2026-12-21",
+   "owner_modified": 14,
    "engine": 0,
-   "posts": 115,
-   "visible": 43,
+   "posts": 123,
+   "visible": 14,
    "clicks_28d": 0,
    "urls": [
-    "https://mysticaldigits.com/angel-number-666-meaning/",
-    "https://mysticaldigits.com/angel-number-1010-meaning/",
-    "https://mysticaldigits.com/numerology-symbols-refresh/",
-    "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
-    "https://mysticaldigits.com/compatibility-check-life-path-numbers-6-and-9/",
-    "https://mysticaldigits.com/why-astrology-is-nonsense/",
-    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/",
-    "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
-    "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
-    "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-    "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
-    "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
-    "https://mysticaldigits.com/soul-urge-personal-profiles/",
-    "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
-    "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
-    "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
-    "https://mysticaldigits.com/unlocking-compatibility-between-life-paths-1-and-11/",
-    "https://mysticaldigits.com/deciphering-the-significance-of-67-in-numerology/",
-    "https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/",
-    "https://mysticaldigits.com/discovering-the-true-essence-of-life-path-number-13/",
-    "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
-    "https://mysticaldigits.com/numerology-and-sexual-compatibility/",
-    "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+    "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+    "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+    "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
+    "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
+    "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+    "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
+    "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
     "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
-    "https://mysticaldigits.com/numerology-quantum-consciousness/",
-    "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
-    "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
-    "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
-    "https://mysticaldigits.com/decoding-the-power-of-life-path-number-30/",
-    "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
-    "https://mysticaldigits.com/birth-number-4-and-destiny-number-4-a-perfect-match/",
-    "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
-    "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
-    "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
-    "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
-    "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
-    "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
-    "https://mysticaldigits.com/challenge-numbers-overcome/",
-    "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
-    "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
-    "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
-    "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/"
+    "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
+    "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+    "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/",
+    "https://mysticaldigits.com/life-path-number-calculator/",
+    "https://mysticaldigits.com/best-numerology-calculator/",
+    "https://mysticaldigits.com/life-path-calculation-methods-compared/"
    ]
   }
  },
@@ -195,6 +166,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+   "title": "888 Biblical Meaning: Is 888 the Number of Jesus?",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
    "title": "Career Best Suited for Life Path 5: Jobs and Work Style",
    "intent": "best",
@@ -230,9 +212,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "year": 2026,
-  "audited": 139,
+  "audited": 147,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 560,
   "wordpress_complete": true,

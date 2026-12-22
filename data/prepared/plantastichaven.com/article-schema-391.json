@@ -1,0 +1,60 @@
+{
+ "updated": "2026-12-22",
+ "row": 391,
+ "patches": [
+  {
+   "url": "https://plantastichaven.com/plant-light-requirements/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/plant-light-requirements/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/plant-light-requirements/",
+    "headline": "Plant Light Requirements: Measure Your Room and Match Plants to Light",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-18",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/ph-measuring-plant-light-lux-meter-1200x675-1.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://plantastichaven.com/houseplant-pest-control/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/houseplant-pest-control/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/houseplant-pest-control/",
+    "headline": "Houseplant Pest Control: Identify the Pest Before Choosing Treatment",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-18",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/ph-inspecting-leaf-underside-pests-1200x675-1.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://plantastichaven.com/alexios-papaioannou-founder-of-plantastichaven/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/alexios-papaioannou-founder-of-plantastichaven/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/alexios-papaioannou-founder-of-plantastichaven/",
+    "headline": "Alexios Papaioannou, Founder & Lead Editor",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-06-07",
+    "dateModified": "2026-12-20",
+    "image": "https://plantastichaven.com/wp-content/uploads/2025/07/Repotting_Spider_Plant_with_Tool-1.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-22"
+  }
+ ]
+}

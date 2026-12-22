@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "row": 27,
  "proposals": [
   {
@@ -1466,6 +1466,285 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-gel-nimbus-27/ \"title=ASICS Gel-Nimbus 27 Review: Cushioned Daily Trainer Guide\"",
    "checked": "2026-12-21"
+  },
+  {
+   "url": "https://gearuptofit.com/running/when-was-running-invented/",
+   "current": "When Was Running Invented? History and the Thomas Running Myth | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor/",
+   "current": "What Does Running Do to Your Body? Benefits and Risks | GearUpToFit",
+   "title": "What Does Running Do to Your Body? Benefits and Risks",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor/",
+    "decision": "set",
+    "note": "{\"title\": \"What Does Running Do to Your Body? Benefits and Risks\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor/ \"title=What Does Running Do to Your Body? Benefits and Risks\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/running/understanding-vo2-max/",
+   "current": "Maximize Your VO2 Max in 2025: Proven Tips to Boost Endurance | GearUpToFit",
+   "title": "Maximize Your VO2 Max in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/understanding-vo2-max/",
+    "decision": "set",
+    "note": "{\"title\": \"Maximize Your VO2 Max in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/understanding-vo2-max/ \"title=Maximize Your VO2 Max in 2025\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
+   "current": "Prevent Joint Pain for Runners in 2025: Essential Tips & Stretches | GearUpToFit",
+   "title": "Prevent Joint Pain for Runners in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
+    "decision": "set",
+    "note": "{\"title\": \"Prevent Joint Pain for Runners in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/cool-down-stretches-outdoor-running/ \"title=Prevent Joint Pain for Runners in 2025\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
+   "current": "Best Comfortable Running Shoes for Easy Miles, Long Runs and Recovery | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-hrm-600/",
+   "current": "Garmin HRM 600 Review 2026: Best Premium Chest Strap for Garmin Runners? | GearUpToFit",
+   "title": "Garmin HRM 600 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-hrm-600/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin HRM 600 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-hrm-600/ \"title=Garmin HRM 600 Review 2026\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/brooks-ghost-18/",
+   "current": "Brooks Ghost 18 Review 2026: Best Neutral Daily Trainer? | GearUpToFit",
+   "title": "Brooks Ghost 18 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/brooks-ghost-18/",
+    "decision": "set",
+    "note": "{\"title\": \"Brooks Ghost 18 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/brooks-ghost-18/ \"title=Brooks Ghost 18 Review 2026\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes/",
+   "current": "Best Running Shoes 2026: Fit-First Picks by Runner Type and Budget | GearUpToFit",
+   "title": "Best Running Shoes 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes/ \"title=Best Running Shoes 2026\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-compression-boots/",
+   "current": "Best Compression Boots of 2026: Top Recovery Boots for Runners, Athletes & Sore Legs | GearUpToFit",
+   "title": "Best Compression Boots of 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-compression-boots/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Compression Boots of 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-compression-boots/ \"title=Best Compression Boots of 2026\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/airpods-pro-3/",
+   "current": "2025 AirPods Pro 3 Sports Review for Athletes: Best Workout Earbuds | GearUpToFit",
+   "title": "2025 AirPods Pro 3 Sports Review for Athletes",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/airpods-pro-3/",
+    "decision": "set",
+    "note": "{\"title\": \"2025 AirPods Pro 3 Sports Review for Athletes\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/airpods-pro-3/ \"title=2025 AirPods Pro 3 Sports Review for Athletes\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+   "current": "Adidas Hyperboost Edge Review: Specs, Fit and Caveats | GearUpToFit",
+   "title": "Adidas Hyperboost Edge Review: Specs, Fit and Caveats",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas Hyperboost Edge Review: Specs, Fit and Caveats\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-hyperboost-edge/ \"title=Adidas Hyperboost Edge Review: Specs, Fit and Caveats\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
+   "current": "Vegan Bodybuilding Tips for Max Muscle Gains and Strength | GearUpToFit",
+   "title": "Vegan Bodybuilding Tips for Max Muscle Gains and Strength",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
+    "decision": "set",
+    "note": "{\"title\": \"Vegan Bodybuilding Tips for Max Muscle Gains and Strength\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/ \"title=Vegan Bodybuilding Tips for Max Muscle Gains and Strength\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
+   "current": "Strategic Water Consumption Timing for Maximum Health Benefits | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+   "current": "Top Superfoods for Immunity in 2025: Boost Your Long-Term Health | GearUpToFit",
+   "title": "Top Superfoods for Immunity in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Superfoods for Immunity in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-superfoods/ \"title=Top Superfoods for Immunity in 2025\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
+   "current": "Raspberry Ketone Supplements in 2025: Benefits & Safety Guides | GearUpToFit",
+   "title": "Raspberry Ketone Supplements in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
+    "decision": "set",
+    "note": "{\"title\": \"Raspberry Ketone Supplements in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/ \"title=Raspberry Ketone Supplements in 2025\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+   "current": "Maximize Glycogen Stores & Boost Athletic Performance Today | GearUpToFit",
+   "title": "Maximize Glycogen Stores & Boost Athletic Performance Today",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+    "decision": "set",
+    "note": "{\"title\": \"Maximize Glycogen Stores & Boost Athletic Performance Today\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/glycogen-metabolism/ \"title=Maximize Glycogen Stores & Boost Athletic Performance Today\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/does-beer-ruin-your-workout/",
+   "current": "Does Beer Ruin Your Workout? Alcohol, Recovery and Gains | GearUpToFit",
+   "title": "Does Beer Ruin Your Workout? Alcohol, Recovery and Gains",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/does-beer-ruin-your-workout/",
+    "decision": "set",
+    "note": "{\"title\": \"Does Beer Ruin Your Workout? Alcohol, Recovery and Gains\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/does-beer-ruin-your-workout/ \"title=Does Beer Ruin Your Workout? Alcohol, Recovery and Gains\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
+   "current": "Best Spirulina Supplements 2024: Top Natural Boost for Wellness | GearUpToFit",
+   "title": "Best Spirulina Supplements 2024",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Spirulina Supplements 2024\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/best-spirulina-supplements/ \"title=Best Spirulina Supplements 2024\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/36-hour-fasting/",
+   "current": "36-Hour Fasting: How It Works, Risks and Who Should Avoid It | GearUpToFit",
+   "title": "36-Hour Fasting: How It Works, Risks and Who Should Avoid It",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/36-hour-fasting/",
+    "decision": "set",
+    "note": "{\"title\": \"36-Hour Fasting: How It Works, Risks and Who Should Avoid It\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/36-hour-fasting/ \"title=36-Hour Fasting: How It Works, Risks and Who Should Avoid It\"",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
+   "current": "Resistance Band Benefits: Transform Your Strength in 2025 | GearUpToFit",
+   "title": "Resistance Band Benefits: Transform Your Strength in 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/",
+    "decision": "set",
+    "note": "{\"title\": \"Resistance Band Benefits: Transform Your Strength in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/ \"title=Resistance Band Benefits: Transform Your Strength in 2025\"",
+   "checked": "2026-12-22"
   }
  ]
 }

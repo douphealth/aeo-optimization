@@ -12,15 +12,15 @@
  },
  "217": {
   "handler": "prepare.og_image",
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "status": "done",
-  "summary": "og:image proposed for 7 of 7 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 9 of 9 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
   "closed": false,
-  "covered": 7,
-  "of": 7,
-  "prepared_items": 7,
-  "batch_seconds": 3.277297,
+  "covered": 9,
+  "of": 9,
+  "prepared_items": 9,
+  "batch_seconds": 1.615423,
   "batch_rows": 1
  },
  "222": {
@@ -58,5 +58,25 @@
   "closed": false,
   "batch_seconds": 3.094453,
   "batch_rows": 1
+ },
+ "377": {
+  "handler": "research.noindex",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
+  "closed": false,
+  "batch_seconds": 1.813643,
+  "batch_rows": 2
+ },
+ "380": {
+  "handler": "research.noindex",
+  "day": "2026-12-22",
+  "status": "done",
+  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
+  "closed": false,
+  "batch_seconds": 1.813643,
+  "batch_rows": 2
  }
 }

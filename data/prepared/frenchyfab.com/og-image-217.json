@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "row": 217,
  "patches": [
   {
@@ -50,6 +50,20 @@
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/best-brushes-for-french-bulldogs-grooming-tools-for-short-coats_782.png",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-21"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/04/image.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-22"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/08/french-bulldog-genetic-testing-dna.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-22"
   }
  ]
 }

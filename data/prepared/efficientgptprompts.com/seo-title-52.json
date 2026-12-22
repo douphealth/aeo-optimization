@@ -1,15 +1,7 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "row": 52,
  "proposals": [
-  {
-   "url": "https://efficientgptprompts.com/outreach-email-prompt/",
-   "current": "Outreach Email Prompt Template for Specific, Useful Cold Emails | EfficientGPTPrompts",
-   "title": null,
-   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
-   "ymyl_or_product": false,
-   "checked": "2026-12-11"
-  },
   {
    "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
    "current": "Offer Positioning Prompt: B2B Messaging Workflow | EfficientGPTPrompts",

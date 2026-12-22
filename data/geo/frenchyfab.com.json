@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-21",
-   "end": "2026-12-18",
+   "start": "2026-11-22",
+   "end": "2026-12-19",
    "age_days": 3,
    "queries": 16,
    "pages": 40,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 242,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-16",
-   "end": "2026-12-20",
+   "start": "2026-11-17",
+   "end": "2026-12-21",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 140,
    "important": 24,
    "checked_oldest": "2026-12-18",
-   "checked_newest": "2026-12-21",
-   "age_days": 3,
+   "checked_newest": "2026-12-22",
+   "age_days": 4,
    "v2_rows": 140,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 20,
+   "age_days": 21,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-21"
+   "updated": "2026-12-22"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-16",
-   "end": "2026-12-20"
+   "start": "2026-11-17",
+   "end": "2026-12-21"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -115,7 +115,7 @@
     {
      "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
      "clicks": 8,
-     "impressions": 130
+     "impressions": 131
     },
     {
      "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
@@ -394,7 +394,7 @@
    },
    {
     "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-    "impressions": 130,
+    "impressions": 131,
     "clicks": 8,
     "queries": 8,
     "intents": {
@@ -613,7 +613,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -654,7 +654,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 8,
-    "impressions": 130,
+    "impressions": 131,
     "missing": [
      "first_hand",
      "own_images"
@@ -943,18 +943,18 @@
   "robots_blocked_ai": [
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-21",
+  "crawled": "2026-12-22",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-23",
-   "end": "2026-12-20"
+   "start": "2026-11-24",
+   "end": "2026-12-21"
   },
   "prior": {
-   "start": "2026-10-26",
-   "end": "2026-11-22"
+   "start": "2026-10-27",
+   "end": "2026-11-23"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -981,8 +981,8 @@
   ],
   "eligible": {
    "checked": 24,
-   "eligible": 2,
-   "index_and_crawl": 3,
+   "eligible": 4,
+   "index_and_crawl": 8,
    "answer_first": 16
   },
   "bing_ai": {
@@ -994,8 +994,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)",
-  "updated": "2026-12-21"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-19 now)",
+  "updated": "2026-12-22"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1108,10 +1108,10 @@
    "page": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 130 impressions, 8 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 131 impressions, 8 clicks",
    "metric": "impressions",
-   "value": 130,
-   "est": "est. 130 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 131,
+   "est": "est. 131 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

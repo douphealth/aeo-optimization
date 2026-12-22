@@ -44,26 +44,26 @@
   "next": "2026-12-28"
  },
  "https://gearuptogrow.com/?pa_manufacturer=skagen": {
-  "day": "2026-12-15",
+  "day": "2026-12-22",
   "operation_id": "f47eb735bee30f0d740771ed4abd8352",
   "owner": null,
-  "before": 301,
+  "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
  },
  "https://gearuptogrow.com/?pa_model=14dka99": {
-  "day": "2026-12-15",
+  "day": "2026-12-22",
   "operation_id": "05c82a79ef0c2f0775de4f628c37c81c",
   "owner": null,
-  "before": 301,
+  "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
  },
  "https://gearuptogrow.com/?pa_number-of-items=1&paged=2": {
   "day": "2026-12-16",

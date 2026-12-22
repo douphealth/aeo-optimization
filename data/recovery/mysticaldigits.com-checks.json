@@ -44,26 +44,26 @@
   "next": "2026-12-21"
  },
  "https://mysticaldigits.com/why-astrology-is-nonsense/": {
-  "day": "2026-12-15",
-  "operation_id": "7b11cabdc65813f2e3d6e597e162e8a7",
-  "owner": null,
-  "before": null,
-  "http": 200,
-  "state": "reachable",
-  "scope": "HTTP only",
-  "failures": 0,
-  "next": "2026-12-22"
- },
- "https://mysticaldigits.com/delve-into-the-meaning-of-26-through-number-numerology/": {
-  "day": "2026-12-15",
-  "operation_id": "277c34795f69f7989a694bcafde4dada",
+  "day": "2026-12-22",
+  "operation_id": "f24b37d42d5853ea399be5b67a73381f",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
+ },
+ "https://mysticaldigits.com/delve-into-the-meaning-of-26-through-number-numerology/": {
+  "day": "2026-12-22",
+  "operation_id": "53aa83fb911b8e69f814424543f1869c",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-29"
  },
  "https://mysticaldigits.com/life-path-3-8-compatibility-guide/": {
   "day": "2026-12-16",

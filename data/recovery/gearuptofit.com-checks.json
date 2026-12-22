@@ -55,15 +55,15 @@
   "next": "2026-12-22"
  },
  "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/": {
-  "day": "2026-12-15",
-  "operation_id": "240840e8eebab4701d813b99c8d13ed1",
+  "day": "2026-12-22",
+  "operation_id": "ab19b1e87e2ad90d9a2599484a8db348",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-22"
+  "next": "2026-12-29"
  },
  "https://gearuptofit.com/review/most-comfortable-shoes/": {
   "day": "2026-12-16",
@@ -152,5 +152,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-26"
+ },
+ "https://www.gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/": {
+  "day": "2026-12-22",
+  "operation_id": "f28fd168ba59b458e6f484ef3cee258e",
+  "owner": null,
+  "before": null,
+  "http": 301,
+  "state": "blocked",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-29"
  }
 }

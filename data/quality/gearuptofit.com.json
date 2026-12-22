@@ -1,5 +1,5 @@
 {
- "day": "2026-12-21",
+ "day": "2026-12-22",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,21 +9,15 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-08",
-    "modified": 18,
-    "share": 0.045,
-    "engine": 0
-   },
-   {
     "date": "2026-12-09",
     "modified": 198,
-    "share": 0.497,
+    "share": 0.489,
     "engine": 1
    },
    {
     "date": "2026-12-10",
     "modified": 18,
-    "share": 0.045,
+    "share": 0.044,
     "engine": 1
    },
    {
@@ -35,7 +29,7 @@
    {
     "date": "2026-12-12",
     "modified": 9,
-    "share": 0.023,
+    "share": 0.022,
     "engine": 0
    },
    {
@@ -59,19 +53,19 @@
    {
     "date": "2026-12-16",
     "modified": 188,
-    "share": 0.472,
+    "share": 0.464,
     "engine": 0
    },
    {
     "date": "2026-12-17",
     "modified": 33,
-    "share": 0.083,
+    "share": 0.081,
     "engine": 0
    },
    {
     "date": "2026-12-18",
     "modified": 257,
-    "share": 0.646,
+    "share": 0.635,
     "engine": 0
    },
    {
@@ -79,69 +73,75 @@
     "modified": 2,
     "share": 0.005,
     "engine": 0
+   },
+   {
+    "date": "2026-12-21",
+    "modified": 14,
+    "share": 0.035,
+    "engine": 0
    }
   ],
-  "max_share": 0.646,
+  "max_share": 0.635,
   "alert": true,
-  "posts": 398,
+  "posts": 405,
   "bulk": {
    "date": "2026-12-18",
    "owner_modified": 257,
    "engine": 0,
-   "posts": 398,
-   "visible": 256,
+   "posts": 405,
+   "visible": 52,
    "clicks_28d": 0,
    "urls": [
-    "https://gearuptofit.com/review/garmin-forerunner-170-music/",
     "https://gearuptofit.com/review/garmin-forerunner-70/",
     "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
     "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
     "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
-    "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
-    "https://gearuptofit.com/running/vo2-max-calculator/",
-    "https://gearuptofit.com/review/pixel-watch-5/",
-    "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
-    "https://gearuptofit.com/review/resistance-bands-vs-free-weights/",
-    "https://gearuptofit.com/review/bowflex-selecttech-552/",
     "https://gearuptofit.com/review/asics-gel-nimbus-27/",
     "https://gearuptofit.com/review/best-treadmills-for-home/",
-    "https://gearuptofit.com/review/fastest-running-shoes-for-regular-runners/",
     "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
     "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
     "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
     "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
-    "https://gearuptofit.com/review/brooks-ghost-18/",
-    "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
     "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
     "https://gearuptofit.com/review/brooks-glycerin-flex/",
-    "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
-    "https://gearuptofit.com/review/adidas-adizero-adios-pro-evo-3/",
     "https://gearuptofit.com/review/oura-ring-5/",
-    "https://gearuptofit.com/review/best-massage-guns-for-muscle-recovery/",
-    "https://gearuptofit.com/review/amazfit-falcon/",
-    "https://gearuptofit.com/review/hoka-speedgoat-7/",
-    "https://gearuptofit.com/fitness/best-clothing-for-staying-active-in-hot-weather/",
     "https://gearuptofit.com/review/hoka-clifton-10/",
     "https://gearuptofit.com/review/best-compression-boots/",
-    "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
-    "https://gearuptofit.com/review/nike-pegasus-42/",
     "https://gearuptofit.com/review/nike-pegasus-trail-5/",
-    "https://gearuptofit.com/running/best-running-sunglasses/",
-    "https://gearuptofit.com/review/puma-deviate-nitro-4/",
-    "https://gearuptofit.com/review/amazfit-t-rex-ultra-2/",
     "https://gearuptofit.com/running/zone-2-running-calculator/",
-    "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-    "https://gearuptofit.com/review/asics-superblast-3/",
-    "https://gearuptofit.com/review/saucony-endorphin-azura/",
     "https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/",
-    "https://gearuptofit.com/review/suunto-vertical-2-2/",
-    "https://gearuptofit.com/review/best-daily-running-shoes/",
-    "https://gearuptofit.com/review/most-comfortable-shoes/",
     "https://gearuptofit.com/review/best-walking-shoes/",
-    "https://gearuptofit.com/review/smartwatch-awards/",
-    "https://gearuptofit.com/review/asics-gel-nimbus-28/",
-    "https://gearuptofit.com/review/puma-magmax-2/",
-    "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/"
+    "https://gearuptofit.com/fitness/low-impact-workout/",
+    "https://gearuptofit.com/review/suunto-race-2/",
+    "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
+    "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
+    "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
+    "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
+    "https://gearuptofit.com/review/best-fitness-trackers/",
+    "https://gearuptofit.com/running/when-was-running-invented/",
+    "https://gearuptofit.com/fitness/hiit-for-mental-health/",
+    "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+    "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
+    "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
+    "https://gearuptofit.com/review/best-running-shoes-for-women/",
+    "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
+    "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
+    "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
+    "https://gearuptofit.com/review/amazfit-active-max/",
+    "https://gearuptofit.com/review/garmin-fenix-8/",
+    "https://gearuptofit.com/review/fitbit-sense-2-review/",
+    "https://gearuptofit.com/review/galaxy-watch-ultra/",
+    "https://gearuptofit.com/running/master-proper-running-form/",
+    "https://gearuptofit.com/review/amazfit-t-rex-3/",
+    "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
+    "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
+    "https://gearuptofit.com/review/asics-novablast-4/",
+    "https://gearuptofit.com/review/garmin-venu-x1/",
+    "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+    "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+    "https://gearuptofit.com/review/puma-deviate-elite-4/",
+    "https://gearuptofit.com/nutrition/36-hour-fasting/",
+    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/"
    ]
   }
  },
@@ -1554,6 +1554,19 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/low-light-running-headlamps/",
+   "title": "Best Running Headlamps for Low Light and Night Runs | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 5,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/nike-pegasus-premium/",
    "title": "Nike Pegasus Premium Review: Hidden Tech Secrets Unveiled | GearUpToFit",
    "intent": "review",
@@ -1740,6 +1753,19 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/nutrition/meal-planning-for-athletes/",
+   "title": "7 Proven Secrets to Athlete Meal Planning Success | GearUpToFit",
+   "intent": "list",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
    "title": "Top Superfoods for Immunity in 2025: Boost Your Long-Term Health | GearUpToFit",
    "intent": "best",
@@ -1849,6 +1875,29 @@
    "missing": [
     "first_hand",
     "methodology"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3/",
+   "title": "Garmin Instinct 3 Review: Features, Battery and AMOLED vs MIP | GearUpToFit",
+   "intent": "vs",
+   "missing": [
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 4,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/new-balance-1080v15/",
+   "title": "New Balance 1080v15 Review: Plush Daily Trainer | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -2006,6 +2055,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
+   "title": "Adidas Adizero Boston 13 Review: Fit, Sizing and Ride | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 3,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
    "title": "Adidas Hyperboost Edge Review: Specs, Fit and Caveats | GearUpToFit",
    "intent": "review",
@@ -2108,16 +2168,6 @@
     "methodology",
     "own_photos",
     "citations"
-   ],
-   "affiliate_links": 3,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
-   "title": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand"
    ],
    "affiliate_links": 3,
    "clicks_28d": 0
@@ -2345,6 +2395,18 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/nike-vomero-18/",
+   "title": "Nike Vomero 18 Review 2026: The Most Cushioned Daily Trainer | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/running/outdoor-running-vs-treadmill/",
    "title": "Outdoor vs Treadmill Running: Which Enhances Fitness Better? | GearUpToFit",
    "intent": "vs",
@@ -2363,6 +2425,17 @@
     "methodology"
    ],
    "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-adizero-adios-pro-5/",
+   "title": "Adidas Adizero Adios Pro 5 Review: Lab Data, Fit & Durability (2026) | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 1,
    "clicks_28d": 0
   },
   {
@@ -2433,6 +2506,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "title": "Nike Alphafly 4 Review (2026): Lab Data & Tools | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand"
+   ],
+   "affiliate_links": 1,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/oneplus-watch-3/",
    "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
    "intent": "review",
@@ -2443,19 +2526,30 @@
    ],
    "affiliate_links": 1,
    "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/saucony-triumph-24/",
+   "title": "Saucony Triumph 24 Review (2026): incrediLUX Lab Data, Fit & Rivals | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 1,
+   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-21",
+  "day": "2026-12-22",
   "year": 2026,
-  "audited": 596,
+  "audited": 526,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 1350,
   "wordpress_complete": true,
-  "stale_year_pages": 184,
+  "stale_year_pages": 186,
   "claim_pages": 64,
   "refreshable_pages": 163,
-  "info_only_pages": 71,
+  "info_only_pages": 72,
   "pages": [
    {
     "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
@@ -2809,6 +2903,27 @@
      {
       "kind": "result",
       "text": "Two 3-min immersions/week boosted my adiponectin 18 % and blunted DOMS after CrossFit sessions .",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/health/building-a-strong-immune-system/",
+    "title": "How to Build a Strong Immune System: 7 Proven 2026 Steps",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Reduce Inflammation with Exercise: 2025 Proven Strategies | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "result",
+      "text": "My Whoop 5.0 showed this simple act dropped morning cortisol by an average of 12%.",
       "source": "wordpress"
      }
     ],
@@ -3218,20 +3333,6 @@
      {
       "kind": "result",
       "text": "See real results from members like Sarah K., who lost 23 lbs in 90 days using our meal-tracking templates.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://gearuptofit.com/health/building-a-strong-immune-system/",
-    "title": "How to Build a Strong Immune System: 7 Proven 2026 Steps",
-    "source": "wordpress",
-    "stale_years": [],
-    "claims": [
-     {
-      "kind": "result",
-      "text": "My Whoop 5.0 showed this simple act dropped morning cortisol by an average of 12%.",
       "source": "wordpress"
      }
     ],
@@ -5623,116 +5724,6 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
-    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-ultra-2025",
-    "title": "Apple Watch SE (2nd gen) vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Apple Watch SE (2nd gen) vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-      "source": "audit"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Apple Watch SE (2nd gen) vs Samsung Galaxy Watch Ultra (2025)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-ultra-2025",
-    "title": "Apple Watch Series 10 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Apple Watch Series 10 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-      "source": "audit"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Apple Watch Series 10 vs Samsung Galaxy Watch Ultra (2025)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-ultra-2025",
-    "title": "Apple Watch Series 11 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Apple Watch Series 11 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-      "source": "audit"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Apple Watch Series 11 vs Samsung Galaxy Watch Ultra (2025)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-ultra-2025",
-    "title": "Apple Watch Ultra 2 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Apple Watch Ultra 2 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-      "source": "audit"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Apple Watch Ultra 2 vs Samsung Galaxy Watch Ultra (2025)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
-    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-ultra-2025",
-    "title": "Apple Watch Ultra 3 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "Apple Watch Ultra 3 vs Samsung Galaxy Watch Ultra (2025): Which Should You Buy?",
-      "source": "audit"
-     },
-     {
-      "where": "h1",
-      "year": 2025,
-      "text": "Apple Watch Ultra 3 vs Samsung Galaxy Watch Ultra (2025)",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
-   },
-   {
     "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
     "title": "7 Proven Secrets to Master Your BMI for Optimal Health in 2024 | GearUpToFit",
     "source": "audit",
@@ -5861,6 +5852,22 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
+    "url": "https://gearuptofit.com/fitness/benefits-of-walking-for-seniors/",
+    "title": "Senior Fitness Tips for 2025: Proven Strategies to Improve Mobility | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Senior Fitness Tips for 2025: Proven Strategies to Improve Mobility | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
     "url": "https://gearuptofit.com/fitness/body-weight-amrap-workouts/",
     "title": "2025 Guide to Effective Home Workouts Using AMRAP Training | GearUpToFit",
     "source": "audit",
@@ -5909,6 +5916,22 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
+    "url": "https://gearuptofit.com/fitness/gear-up-to-fit/",
+    "title": "Shocking Secrets to Faster Fitness Goals in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Shocking Secrets to Faster Fitness Goals in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
     "url": "https://gearuptofit.com/fitness/hiit-for-mental-health/",
     "title": "Top HIIT Exercises to Improve Mental Health & Mood in 2025 | GearUpToFit",
     "source": "audit",
@@ -5917,6 +5940,22 @@
       "where": "title",
       "year": 2025,
       "text": "Top HIIT Exercises to Improve Mental Health & Mood in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/hiit-weight-loss-techniques/",
+    "title": "Effective Fat Burning Workouts in 2025: Proven HIIT & Exercises | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Effective Fat Burning Workouts in 2025: Proven HIIT & Exercises | GearUpToFit",
       "source": "audit"
      }
     ],
@@ -5989,6 +6028,22 @@
     "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    },
    {
+    "url": "https://gearuptofit.com/fitness/rowing-machine-workouts-for-fat-loss/",
+    "title": "Top Fat Loss Workouts with Rowing Machines in 2025 | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Top Fat Loss Workouts with Rowing Machines in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
     "url": "https://gearuptofit.com/fitness/the-best-sports-to-play-for-a-good-workout/",
     "title": "2025 Guide to 10 Surprising Fitness Sports for Rapid Results | GearUpToFit",
     "source": "audit",
@@ -6029,6 +6084,22 @@
       "where": "title",
       "year": 2025,
       "text": "Beginner Treadmill Workouts to Burn Fat Fast in 2025 | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/health/how-can-you-optimize-your-physical-health/",
+    "title": "Unlock Your Physical Health in 2025: Top Expert Tips | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Unlock Your Physical Health in 2025: Top Expert Tips | GearUpToFit",
       "source": "audit"
      }
     ],
@@ -6750,6 +6821,22 @@
       "year": 2025,
       "text": "DASH vs Mediterranean Diet: 2025 Weight Loss Comparison",
       "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/weight-loss/maximum-weight-loss-in-a-month/",
+    "title": "Achieve Weight Loss Goals Fast in 2025 with Proven Strategies | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Achieve Weight Loss Goals Fast in 2025 with Proven Strategies | GearUpToFit",
+      "source": "audit"
      }
     ],
     "claims": [],
