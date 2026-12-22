@@ -1,3 +1,50 @@
+- 2026-12-22 published https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-puppy-bond-guide/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-boundary-training/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/stop-french-bulldog-jumping-guide/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/calm-whiny-french-bulldog/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/managing-french-bulldog-hyperactivity/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-family-integration-protocol/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/digging-deterrents-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/territorial-french-bulldog-fix/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-hiking/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-rescue-and-adoption/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/creating-safe-environment-french-bulldog/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-vet-check-ups-guide/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/agility-training-for-active-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-training-tips/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-diet-for-seniors/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/food-aggression-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/begging-deterrence-in-french-bulldogs/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-instagram-stars/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/french-bulldog-body-language-and-communication-style/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 published https://frenchyfab.com/; indexing: GSC inspection queued for 2026-12-23
+- 2026-12-22 GSC inspection of https://frenchyfab.com/best-brushes-for-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://frenchyfab.com/essential-vitamins-and-minerals-for-french-bulldogs/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/: indexed
+- 2026-12-22 GSC inspection of https://frenchyfab.com/training-against-french-bulldog-guarding/: Crawled - currently not indexed
+- 2026-12-22 rechecked https://frenchyfab.com/are-french-bulldogs-hypoallergenic/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/best-dog-food-for-french-bulldogs-with-sensitive-stomach/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/best-dog-foods-for-french-bulldogs/; re-check of an open row; fixes: shorten the title (71 chars); set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/; re-check of an open row; fixes: shorten the title (79 chars); set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/french-bulldog-product-hub/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/french-bulldog-winter-care-bible/; re-check of an open row; fixes: shorten the meta description (166 chars); set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://frenchyfab.com/what-do-french-bulldogs-usually-die-from/; re-check of an open row; fixes: shorten the meta description (174 chars); set an og:image from the page, not the site logo
 - 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars); set an og:image from the page, not the site logo
 - 2026-12-21 rechecked https://frenchyfab.com/french-bulldog-instagram-stars/; re-check of an open row; fixes: shorten the meta description (174 chars); set an og:image from the page, not the site logo
 - 2026-12-20 published https://frenchyfab.com/training-against-french-bulldog-guarding/; indexing: GSC inspection queued for 2026-12-22; fixes: set an og:image from the page, not the site logo

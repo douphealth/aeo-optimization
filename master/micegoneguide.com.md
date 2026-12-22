@@ -8,7 +8,7 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 47 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 10
+- Open actions: 9
 - Google index: 26/47 sitemap URLs indexed (55%) · 14 crawled-not-indexed · 1 discovered · 3 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 1 clicks · 2670 impressions · position 46.5 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -20,10 +20,9 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 | 209 | Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 37 | shorten the title on 3 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 212 | set an og:image on 2 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 362 | shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | watch | open | 2026-12-18 |  |
+| 37 | shorten the title on 3 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | watch | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
 | 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
@@ -35,6 +34,7 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 | 298 | Content that needs first-hand facts: 3 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
 | 327 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 390 | Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on micegoneguide.com | group:monetization | owner | open | 2026-12-21 |  |
+| 212 | set an og:image on 2 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-22 |
 | 360 | Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; this engine does not ch | pages:trust_noindex | owner | done | 2026-12-18 | 2026-12-22 |
 | 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what food do mice like"; "what can mice not eat | seo:questions | owner | done | 2026-12-07 | 2026-12-21 |
 | 247 | add a specific answer for these 4 questions to /signs-of-mice-infestation/, inside the sections that cover them: "how many babies do mice have"; "how long are h | seo:questions | owner | done | 2026-12-07 | 2026-12-21 |
@@ -117,6 +117,13 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-22 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-22 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-22 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)
+- 2026-12-22 rechecked https://micegoneguide.com/contact-us/; re-check of an open row; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection
+- 2026-12-22 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-22 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-21 rechecked https://micegoneguide.com/editorial-policy-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-21 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
 - 2026-12-21 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
@@ -190,14 +197,7 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 - 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: GSC indexed
 - 2026-12-18 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: GSC Crawled - currently not indexed; fixes: shorten the title (67 chars)
 - 2026-12-18 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/rats-vs-mice-whats-the-difference/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/foods-that-attract-mice/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-garage/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-19
-- 2026-12-18 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/mice-allergy-risks/; indexing: GSC Discovered - currently not indexed
-_… 203 older lines in data/sections/micegoneguide.com/_
+_… 210 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

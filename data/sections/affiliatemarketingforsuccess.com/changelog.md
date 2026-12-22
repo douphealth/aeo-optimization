@@ -1,3 +1,16 @@
+- 2026-12-22 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (87 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (77 chars); serve GPTBot the full page (25944 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (97 chars); serve GPTBot the full page (30604 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; re-check of an open row; fixes: shorten the title (92 chars); shorten the meta description (209 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/disclaimer/; re-check of an open row; fixes: shorten the meta description (169 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; re-check of an open row
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (20814 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/writesonic-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (20376 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (20177 chars); add to the sitemap
 - 2026-12-21 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-23
 - 2026-12-21 rechecked https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; re-check of an open row; fixes: shorten the meta description (356 chars)
 - 2026-12-20 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-22

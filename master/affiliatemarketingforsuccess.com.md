@@ -19,11 +19,11 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 9 of 76 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
 | 285 | put the URLs back in the sitemap on 1 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners | crawler monitor | owner | open | 2026-12-08 |  |
-| 59 | shorten the title on 13 new/updated page(s), e.g. /review/blogify-ai-review/ | publish-to-index | owner | open | 2026-11-29 |  |
+| 59 | shorten the title on 12 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 70 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 92 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 361 | shorten the meta description on 3 new/updated page(s), e.g. /blogging/start-affiliate-marketing-blog/ | publish-to-index | owner | open | 2026-12-18 |  |
+| 361 | shorten the meta description on 3 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | open | 2026-12-18 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | grouped | open | 2026-11-28 |  |
 | 351 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /ai/perplexity-ai-affiliate-marketing/ | monetization | grouped | open | 2026-12-14 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | grouped | open | 2026-12-07 |  |
@@ -149,6 +149,19 @@ Non-overlapping estimate: **+3277 organic clicks a month** across 42 pages after
 
 ## Changelog
 
+- 2026-12-22 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (87 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (77 chars); serve GPTBot the full page (25944 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (97 chars); serve GPTBot the full page (30604 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; re-check of an open row; fixes: shorten the title (92 chars); shorten the meta description (209 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/disclaimer/; re-check of an open row; fixes: shorten the meta description (169 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/neuronwriter-review/; re-check of an open row
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (20814 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/review/writesonic-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (20376 chars); add to the sitemap
+- 2026-12-22 rechecked https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (20177 chars); add to the sitemap
 - 2026-12-21 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-23
 - 2026-12-21 rechecked https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; re-check of an open row; fixes: shorten the meta description (356 chars)
 - 2026-12-20 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-22
@@ -216,20 +229,7 @@ Non-overlapping estimate: **+3277 organic clicks a month** across 42 pages after
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-18
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
 - 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/ai/perplexity-ai-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/warriorplus-affiliate-program-unlock-lucrative-opportunities/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-programs-for-beginners-with-high-commission/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 published https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/; indexing: GSC inspection queued for 2026-12-17
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (92 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (74 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (77 chars); serve GPTBot the full page (26344 chars); add to the sitemap
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (97 chars); serve GPTBot the full page (31067 chars); add to the sitemap
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; re-check of an open row; fixes: shorten the title (100 chars); shorten the meta description (209 chars)
-- 2026-12-16 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
-_… 186 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 199 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

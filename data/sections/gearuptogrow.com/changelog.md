@@ -1,3 +1,36 @@
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/blog/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/focus-habit-reset/: Crawled - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/growth-plan/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/guides/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/health/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/health/cognitive-function/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/health/focus-supplements/: Crawled - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/learning/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/mental-wellness/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/mental-wellness/burnout-symptoms/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/mental-wellness/journaling-benefits/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/mental-wellness/mindfulness-exercises/: Crawled - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/mental-wellness/stress-relief/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/: Excluded by ‘noindex’ tag
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/break-habits/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/development-plan/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/goal-achievement/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/goal-setting/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/life-management/: Crawled - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/mini-habits/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/morning-routine/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/personal-development/self-discipline/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/ai-cognitive-offloading/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/deep-work-schedule-examples/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/end-procrastination/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/free-time-blocking-template/: Crawled - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/improve-focus-7-day-protocol/: indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/: Discovered - currently not indexed
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/mental-clarity-guide/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/stop-multitasking/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/task-priority/: URL is unknown to Google
+- 2026-12-22 GSC inspection of https://gearuptogrow.com/productivity/vagus-nerve-desk-workers/: indexed
 - 2026-12-20 published https://gearuptogrow.com/learning/; indexing: GSC inspection queued for 2026-12-22
 - 2026-12-20 published https://gearuptogrow.com/mental-wellness/burnout-vs-stress/; indexing: GSC indexed
 - 2026-12-20 published https://gearuptogrow.com/habits/; indexing: GSC indexed
