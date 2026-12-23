@@ -1,3 +1,5 @@
+- 2026-12-23 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-23 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC inspection queued for 2026-12-24; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-22 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
 - 2026-12-22 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC inspection queued for 2026-12-24
 - 2026-12-22 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo

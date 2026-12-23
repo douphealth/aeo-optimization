@@ -8,7 +8,7 @@ _Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 47 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 9
+- Open actions: 10
 - Google index: 26/47 sitemap URLs indexed (55%) · 14 crawled-not-indexed · 1 discovered · 3 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 1 clicks · 2670 impressions · position 46.5 · 2 findings (period-over-period (api))
 - 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -24,6 +24,7 @@ _Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change 
 | 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | watch | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
+| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | agent | open | 2026-12-23 |  |
 | 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
 | 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get rid of mice in the walls"; " | seo:questions | grouped | open | 2026-12-21 |  |
@@ -117,6 +118,8 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-23 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
+- 2026-12-23 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC inspection queued for 2026-12-24; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-22 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
 - 2026-12-22 published https://micegoneguide.com/mouse-cleanup-safety/; indexing: GSC inspection queued for 2026-12-24
 - 2026-12-22 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
@@ -195,9 +198,7 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 - 2026-12-18 published https://micegoneguide.com/natural-mouse-repellents/; indexing: GSC Crawled - currently not indexed
 - 2026-12-18 published https://micegoneguide.com/diseases-from-mice/; indexing: GSC Crawled - currently not indexed
 - 2026-12-18 published https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; indexing: GSC Crawled - currently not indexed; fixes: shorten the title (67 chars)
-- 2026-12-18 published https://micegoneguide.com/rodent-infestation-cleanup-protocols/; indexing: GSC Crawled - currently not indexed
-_… 210 older lines in data/sections/micegoneguide.com/_
+_… 212 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 
