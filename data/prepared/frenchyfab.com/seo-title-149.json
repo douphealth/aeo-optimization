@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "row": 149,
  "proposals": [
   {
@@ -30,21 +30,6 @@
     "note": "{\"title\": \"Best Dog Food for French Bulldogs\"}"
    },
    "command": "python -m aeo decide seo_meta https://frenchyfab.com/best-dog-foods-for-french-bulldogs/ \"title=Best Dog Food for French Bulldogs\"",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-   "current": "Are French Bulldogs Hypoallergenic? The Honest Answer | Frenchy Fab",
-   "title": "Are French Bulldogs Hypoallergenic? The Honest Answer",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
-    "decision": "set",
-    "note": "{\"title\": \"Are French Bulldogs Hypoallergenic? The Honest Answer\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://frenchyfab.com/are-french-bulldogs-hypoallergenic/ \"title=Are French Bulldogs Hypoallergenic? The Honest Answer\"",
    "checked": "2026-12-18"
   },
   {

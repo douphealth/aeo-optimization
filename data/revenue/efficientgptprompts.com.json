@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "domain": "efficientgptprompts.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-22..2026-12-19",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-23..2026-12-20",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-22",
-  "end": "2026-12-19",
+  "start": "2026-11-23",
+  "end": "2026-12-20",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "USD",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 48,
+  "sessions": 51,
   "revenue": null,
   "ad_impressions": 0,
   "key_events": 0.0
  },
  "all_channels": {
-  "sessions": 516,
+  "sessions": 530,
   "revenue": null,
   "ad_impressions": 0,
   "key_events": 0.0
@@ -58,13 +58,13 @@
  "source": {
   "kind": "ga4",
   "property": "546666742",
-  "pulled": "2026-12-22",
+  "pulled": "2026-12-23",
   "time_zone": "Europe/Athens"
  },
  "affiliate_clicks": {
   "clicks": 0,
   "outbound_clicks": 0,
-  "period": "2026-11-24..2026-12-21",
+  "period": "2026-11-25..2026-12-22",
   "property": "546666742",
   "kind": "proxy",
   "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -72,7 +72,7 @@
  "split": {
   "actual": {
    "organic_revenue": null,
-   "organic_sessions": 48,
+   "organic_sessions": 51,
    "organic_key_events": 0.0,
    "currency": "USD",
    "source": null
@@ -81,7 +81,7 @@
   "attribution_confidence": null,
   "attribution_basis": "revenue is credited to the default channel group of the session it happened in",
   "missing": [
-   "GA4 revenue (not_tracked: GA4 recorded no revenue of any kind in any channel, 2026-11-22..2026-12-19)",
+   "GA4 revenue (not_tracked: GA4 recorded no revenue of any kind in any channel, 2026-11-23..2026-12-20)",
    "affiliate commissions: no earnings source (blocked: needs a network API secret, e.g. an Amazon Associates or affiliate-network reporting key, or the owner's earnings export for the period)",
    "direct sales (blocked: no Stripe secret, e.g. a restricted STRIPE_API_KEY with read access)"
   ]

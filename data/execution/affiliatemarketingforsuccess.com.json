@@ -12,15 +12,15 @@
  },
  "59": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-20",
+  "day": "2026-12-23",
   "status": "done",
-  "summary": "9 of 13 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "8 of 12 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json",
   "closed": false,
-  "covered": 13,
-  "of": 13,
-  "prepared_items": 9,
-  "batch_seconds": 0.059682,
+  "covered": 12,
+  "of": 12,
+  "prepared_items": 8,
+  "batch_seconds": 0.000496,
   "batch_rows": 1
  },
  "258": {

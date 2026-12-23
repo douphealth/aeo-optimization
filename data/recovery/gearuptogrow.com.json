@@ -5031,7 +5031,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -5055,14 +5058,17 @@
     },
     "14": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-06",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/goal-setting": {
    "url": "https://gearuptogrow.com/personal-development/goal-setting/",

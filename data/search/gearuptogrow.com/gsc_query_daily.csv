@@ -1,31 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-11-29,active recall,mys,0,1
-2026-11-29,active recall,sgp,0,1
-2026-11-29,active recall,usa,0,1
-2026-11-29,active recall explained,usa,0,1
-2026-11-29,best to do app,usa,0,1
-2026-11-29,block work schedule,usa,0,1
-2026-11-29,blocking schedule,usa,0,2
-2026-11-29,content switching productivity solutions,gbr,0,1
-2026-11-29,content switching productivity solutions,usa,0,1
-2026-11-29,context switching,usa,0,4
-2026-11-29,context switching in communication,deu,0,1
-2026-11-29,context-switching,usa,0,1
-2026-11-29,productivity frameworks,usa,0,1
-2026-11-29,reduce context switching slack teams,deu,0,2
-2026-11-29,reduce context switching slack teams,usa,0,1
-2026-11-29,spaced repetition schedule,usa,0,2
-2026-11-29,stress vs burnout,usa,0,2
-2026-11-29,system habits,mar,0,1
-2026-11-29,time block scheduling,usa,0,1
-2026-11-29,time blocking,nld,0,1
-2026-11-29,time blocking,usa,0,9
-2026-11-29,time blocking example,usa,0,1
-2026-11-29,time blocking for adhd,usa,0,2
-2026-11-29,week review,usa,0,1
-2026-11-29,weekly review,usa,0,3
-2026-11-29,weekly review template,usa,0,1
 2026-11-30,active recall,sgp,0,1
 2026-11-30,active recall studying,usa,0,1
 2026-11-30,best habit tracker apps,usa,0,1
@@ -998,3 +972,49 @@ date,query,country,clicks,impressions
 2026-12-19,what is miniature routine,tun,0,1
 2026-12-19,what is productive extension,rus,0,1
 2026-12-19,what is time blocking,usa,0,1
+2026-12-20,block timing,usa,0,1
+2026-12-20,blocking time,usa,0,1
+2026-12-20,burnout versus stress,usa,0,1
+2026-12-20,content switching productivity solutions,deu,0,1
+2026-12-20,content switching productivity solutions,gbr,0,1
+2026-12-20,content switching productivity solutions,usa,0,1
+2026-12-20,context switching,usa,0,1
+2026-12-20,context switching in communication,gbr,0,1
+2026-12-20,context switching in communication,usa,0,1
+2026-12-20,context switching penalty,gbr,0,1
+2026-12-20,context switching productivity,gbr,0,2
+2026-12-20,context switching productivity,usa,0,1
+2026-12-20,context-switching,usa,0,1
+2026-12-20,cost of context switching,gbr,0,2
+2026-12-20,cost of context switching,usa,0,3
+2026-12-20,difference between stress and burnout,gbr,0,1
+2026-12-20,free habit tracking apps,usa,0,1
+2026-12-20,goal achievement,bra,0,1
+2026-12-20,goal achievement,gbr,0,1
+2026-12-20,goal completion,usa,0,2
+2026-12-20,habit forming software market,usa,0,1
+2026-12-20,habitual optimisation,bra,0,1
+2026-12-20,how to follow through on goals,gbr,0,1
+2026-12-20,mini habits,ind,0,1
+2026-12-20,mini habits,usa,0,1
+2026-12-20,planleggingsverktøy gratis,swe,0,1
+2026-12-20,planning for achievement,usa,0,2
+2026-12-20,productivity templates,usa,0,2
+2026-12-20,reduce context switching slack,usa,0,1
+2026-12-20,reduce context switching slack teams,deu,0,1
+2026-12-20,reduce context switching slack teams,gbr,0,3
+2026-12-20,reduce context switching slack teams,usa,0,1
+2026-12-20,small behaviour,isr,0,1
+2026-12-20,spurious repeat review,ecu,0,1
+2026-12-20,time blocking,aus,0,2
+2026-12-20,time blocking,ind,0,27
+2026-12-20,time blocking for adhd,usa,0,2
+2026-12-20,time management,usa,0,1
+2026-12-20,weekly review,usa,0,2
+2026-12-20,weekly review commitments,can,0,1
+2026-12-20,weekly review template,usa,0,1
+2026-12-20,what is a self discipline,usa,0,1
+2026-12-20,what is dysfunctional stacking,cog,0,1
+2026-12-20,what is the best focus technique,nld,0,1
+2026-12-20,what is tiny following,ago,0,1
+2026-12-20,which is best to do,usa,0,2

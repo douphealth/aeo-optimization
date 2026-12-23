@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "mode": "no_ai",
  "competitors": [],
  "pages": [
@@ -8,7 +8,7 @@
    "title": "French Bulldog vs Pug: Health, Temperament, Size, Owner Fit",
    "modified": "2026-11-30",
    "stale": false,
-   "impressions": 10.0,
+   "impressions": 12.0,
    "clicks": 0.0,
    "competitors": []
   },
@@ -17,17 +17,26 @@
    "title": "Review Methodology | Frenchy Fab - Frenchy Fab",
    "modified": "2026-09-24",
    "stale": false,
-   "impressions": 1.0,
+   "impressions": 8.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
-   "title": "French Bulldog Reverse Sneezing vs Choking: Sounds",
-   "modified": "2026-09-19",
+   "title": "Reverse Sneezing vs Choking in French Bulldogs: How to Tell",
+   "modified": "2026-12-23",
    "stale": false,
-   "impressions": 0,
-   "clicks": 0,
+   "impressions": 1.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/",
+   "title": "French Bulldog vs Pug, Boston Terrier, Bulldog and Cavalier",
+   "modified": "2026-12-20",
+   "stale": false,
+   "impressions": 1.0,
+   "clicks": 0.0,
    "competitors": []
   }
  ],

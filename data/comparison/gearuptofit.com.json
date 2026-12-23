@@ -1,78 +1,87 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "mode": "no_ai",
  "competitors": [],
  "pages": [
   {
    "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
    "title": "adidas Adizero Evo SL EXO: Differences, Fit and Buying Guide | GearUpToFit",
-   "modified": "2026-11-28",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 1615.0,
-   "clicks": 91.0,
+   "impressions": 1501.0,
+   "clicks": 84.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "title": "Garmin Forerunner 165 vs Garmin Forerunner 70: Which Should You Buy?",
+   "modified": "2026-10-20",
+   "stale": false,
+   "impressions": 497.0,
+   "clicks": 13.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
-   "title": "7 Best Running Shoes for Supination & High Arches (2026) - Gear Up to Fit",
-   "modified": "2026-11-28",
+   "title": "7 Best Running Shoes for Supination & High Arches (2026) | GearUpToFit",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 369.0,
-   "clicks": 10.0,
+   "impressions": 274.0,
+   "clicks": 8.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
    "title": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
-   "modified": "2026-12-10",
+   "modified": "2026-12-21",
    "stale": false,
-   "impressions": 218.0,
-   "clicks": 7.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
-   "title": "Best Running Shoes Without a Carbon Plate: Fast, Comfortable | GearUpToFit",
-   "modified": "2026-11-28",
-   "stale": false,
-   "impressions": 118.0,
-   "clicks": 9.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
-   "title": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
-   "modified": "2026-12-12",
-   "stale": false,
-   "impressions": 118.0,
-   "clicks": 1.0,
+   "impressions": 207.0,
+   "clicks": 6.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/apple-watch-series-12/",
    "title": "Apple Watch Series 12 Review: Worth It for Runners in 2026? | GearUpToFit",
-   "modified": "2026-12-09",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 110.0,
+   "impressions": 157.0,
    "clicks": 8.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
-   "title": "Li-Ning Feidian 6 Elite Review: Bouncy Carbon Racer | GearUpToFit",
-   "modified": "2026-11-28",
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-8",
+   "title": "Samsung Galaxy Watch 7 vs Samsung Galaxy Watch 8: Which Should You Buy?",
+   "modified": "2026-10-20",
    "stale": false,
-   "impressions": 96.0,
-   "clicks": 4.0,
+   "impressions": 103.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+   "title": "Best Running Shoes Without a Carbon Plate: Fast, Comfortable | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 98.0,
+   "clicks": 9.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) - Gear Up to Fit",
-   "modified": "2026-11-30",
+   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) | GearUpToFit",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 89.0,
-   "clicks": 6.0,
+   "impressions": 73.0,
+   "clicks": 4.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+   "title": "Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 71.0,
+   "clicks": 3.0,
    "competitors": []
   },
   {
@@ -80,44 +89,44 @@
    "title": "Best Budget Smartwatches for Fitness Tracking: 6 Picks | GearUpToFit",
    "modified": "2026-12-14",
    "stale": false,
-   "impressions": 79.0,
-   "clicks": 2.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
-   "title": "Nike ACG Pegasus Trail Review 2026: Road-to-Trail Shoe for Dry Gravel, Dirt and Mixed Routes | GearUpToFit",
-   "modified": "2026-11-28",
-   "stale": false,
-   "impressions": 77.0,
-   "clicks": 2.0,
+   "impressions": 69.0,
+   "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/best-yoga-mats-for-beginners/",
    "title": "Best Yoga Mats for Beginners (2026): Grip, Thickness and Picks | GearUpToFit",
-   "modified": "2026-12-08",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 69.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+   "title": "Nike ACG Pegasus Trail Review 2026: Road-to-Trail Shoe for Dry Gravel, Dirt and Mixed Routes | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 61.0,
+   "clicks": 1.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "title": "Nike Alphafly 4 Review (2026): Lab Data & Tools | GearUpToFit",
+   "modified": "2026-12-20",
+   "stale": false,
+   "impressions": 58.0,
    "clicks": 1.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
    "title": "Garmin Forerunner 165 Review (2026): Specs, Price & vs 265 | GearUpToFit",
-   "modified": "2026-12-04",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 67.0,
+   "impressions": 52.0,
    "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
-   "title": "Adidas Adizero Dropset Pro Review: HYROX and Training Shoe | GearUpToFit",
-   "modified": "2026-12-12",
-   "stale": false,
-   "impressions": 61.0,
-   "clicks": 2.0,
    "competitors": []
   },
   {
@@ -132,25 +141,16 @@
   {
    "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
    "title": "Amazfit T-Rex 3 Pro 44mm Review: GPS Accuracy & Power Features | GearUpToFit",
-   "modified": "2026-12-10",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 43.0,
    "clicks": 2.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
-   "title": "Apple Watch Ultra 4 Review: Worth $799 for Runners in 2026? | GearUpToFit",
-   "modified": "2026-12-12",
-   "stale": false,
-   "impressions": 43.0,
-   "clicks": 1.0,
-   "competitors": []
-  },
-  {
    "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
    "title": "Apple Watch vs Garmin 2026: Key Fitness Differences Explored | GearUpToFit",
-   "modified": "2026-12-09",
+   "modified": "2026-12-21",
    "stale": false,
    "impressions": 43.0,
    "clicks": 0.0,
@@ -159,7 +159,7 @@
   {
    "url": "https://gearuptofit.com/review/garmin-hrm-600/",
    "title": "Garmin HRM 600 Review 2026: Best Premium Chest Strap for Garmin Runners? | GearUpToFit",
-   "modified": "2026-11-28",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 39.0,
    "clicks": 1.0,
@@ -168,81 +168,63 @@
   {
    "url": "https://gearuptofit.com/review/garmin-training-readiness-score-body-battery-recovery-fix/",
    "title": "Garmin Training Readiness Score: What It Actually Means and How to Fix Bad Readings | GearUpToFit",
-   "modified": "2026-11-28",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 36.0,
+   "impressions": 39.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/resistance-bands-vs-free-weights/",
    "title": "Resistance Bands vs. Free Weights: Which Builds More Muscle? | GearUpToFit",
-   "modified": "2026-11-28",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 33.0,
+   "impressions": 35.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "title": "Adidas Takumi Sen 11 — Specs, Comparisons and Buying Guide | GearUpToFit",
-   "modified": "2026-12-09",
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+   "title": "Apple Watch Ultra 4 Review: Worth $799 for Runners in 2026? | GearUpToFit",
+   "modified": "2026-12-16",
    "stale": false,
-   "impressions": 31.0,
+   "impressions": 34.0,
    "clicks": 1.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/asics-novablast-6/",
-   "title": "ASICS Novablast 6 Review 2026: Fit, Ride, Cushioning, Pros & Cons | GearUpToFit",
-   "modified": "2026-11-28",
-   "stale": false,
-   "impressions": 30.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-pegasus-42/",
-   "title": "Nike Pegasus 42 Review 2026: Best Everyday Running Shoe for Beginners? | GearUpToFit",
-   "modified": "2026-12-09",
+   "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
+   "title": "Adidas Adizero Dropset Pro Review: HYROX and Training Shoe | GearUpToFit",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 25.0,
-   "clicks": 0.0,
+   "clicks": 1.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/fitbit-air/",
    "title": "Google Fitbit Air Review 2026: Screenless Tracker, Features and Value | GearUpToFit",
-   "modified": "2026-11-28",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 24.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "title": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses | GearUpToFit",
-   "modified": "2026-12-10",
-   "stale": false,
-   "impressions": 22.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "title": "Best Comfortable Running Shoes for Easy Miles, Long Runs and Recovery | GearUpToFit",
-   "modified": "2026-12-11",
-   "stale": false,
-   "impressions": 21.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/garmin-instinct-3/",
-   "title": "Garmin Instinct 3 Review: Features, Battery and AMOLED vs MIP | GearUpToFit",
-   "modified": "2026-10-04",
+   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+   "title": "Nike Pegasus Turbo Review: ZoomX Performance and Durability | GearUpToFit",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 20.0,
+   "clicks": 1.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
+   "title": "Adidas Takumi Sen 11 — Specs, Comparisons and Buying Guide | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 19.0,
    "clicks": 0.0,
    "competitors": []
   },
@@ -256,18 +238,54 @@
    "competitors": []
   },
   {
+   "url": "https://gearuptofit.com/review/most-comfortable-shoes/",
+   "title": "Best Comfortable Running Shoes for Easy Miles, Long Runs and Recovery | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 14.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
    "url": "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
    "title": "Garmin Enduro 4 vs Enduro 3 2026: Price, Battery, Specs & Upgrade Advice | GearUpToFit",
-   "modified": "2026-12-02",
+   "modified": "2026-12-17",
+   "stale": false,
+   "impressions": 13.0,
+   "clicks": 1.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3/",
+   "title": "Garmin Instinct 3 Review: Features, Battery and AMOLED vs MIP | GearUpToFit",
+   "modified": "2026-12-21",
    "stale": false,
    "impressions": 12.0,
-   "clicks": 1.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-novablast-6/",
+   "title": "ASICS Novablast 6 Review 2026: Fit, Ride, Cushioning, Pros & Cons | GearUpToFit",
+   "modified": "2026-12-16",
+   "stale": false,
+   "impressions": 11.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-vs-walking-calories/",
+   "title": "Running vs Walking Calories: Which Burns More? | GearUpToFit",
+   "modified": "2026-12-09",
+   "stale": false,
+   "impressions": 9.0,
+   "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://gearuptofit.com/review/adidas-adios-pro-4-vs-nike-alphafly-3/",
    "title": "Adidas Alphafly 4 and Nike Alphafly 3 Review: Which High-Performance Shoe Wins? | GearUpToFit",
-   "modified": "2026-12-11",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 6.0,
    "clicks": 1.0,
@@ -276,7 +294,16 @@
   {
    "url": "https://gearuptofit.com/review/puma-magmax-2/",
    "title": "Puma MagMax 2 Reviewed: Lighter, Bouncier High‑Stack Trainer | GearUpToFit",
-   "modified": "2026-12-09",
+   "modified": "2026-12-16",
+   "stale": false,
+   "impressions": 6.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970",
+   "title": "Garmin Forerunner 265 vs Garmin Forerunner 970: Which Should You Buy?",
+   "modified": "2026-10-20",
    "stale": false,
    "impressions": 6.0,
    "clicks": 0.0,
@@ -285,16 +312,25 @@
   {
    "url": "https://gearuptofit.com/review/adidas-evo-sl/",
    "title": "adidas Adizero Evo SL Review: Fast, Plate-Free Daily Trainer for 2026 | GearUpToFit",
-   "modified": "2026-12-09",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 5.0,
    "clicks": 1.0,
    "competitors": []
   },
   {
+   "url": "https://gearuptofit.com/review/nike-pegasus-42/",
+   "title": "Nike Pegasus 42 Review 2026: Best Everyday Running Shoe for Beginners? | GearUpToFit",
+   "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 5.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
    "url": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
    "title": "Samsung Galaxy Watch 8 Classic Review 2026: For Android Runners | GearUpToFit",
-   "modified": "2026-12-04",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 5.0,
    "clicks": 0.0,
@@ -303,25 +339,16 @@
   {
    "url": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
    "title": "Bone Conduction Headphones Review: Safe & Comfortable Listening | GearUpToFit",
-   "modified": "2026-12-01",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 4.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
-   "title": "Metaspeed Edge vs Adios Pro 4: Which Is Faster for Running? | GearUpToFit",
-   "modified": "2026-12-11",
-   "stale": false,
-   "impressions": 3.0,
-   "clicks": 1.0,
-   "competitors": []
-  },
-  {
    "url": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
    "title": "Apple Watch Series 11 Review for Runners (2026): Worth It? | GearUpToFit",
-   "modified": "2026-12-04",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 3.0,
    "clicks": 1.0,
@@ -337,18 +364,9 @@
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
-   "title": "Nike Pegasus Turbo Review: ZoomX Performance and Durability | GearUpToFit",
-   "modified": "2026-12-12",
-   "stale": false,
-   "impressions": 3.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
    "url": "https://gearuptofit.com/review/amazfit-falcon/",
    "title": "Amazfit Falcon Review 2026: Premium Titanium GPS Watch | GearUpToFit",
-   "modified": "2026-10-04",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 2.0,
    "clicks": 2.0,
@@ -357,7 +375,7 @@
   {
    "url": "https://gearuptofit.com/review/garmin-fenix-8/",
    "title": "Garmin Fenix 8 Review 2026: Specs, Features, Battery & Verdict | GearUpToFit",
-   "modified": "2026-12-01",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 2.0,
    "clicks": 1.0,
@@ -375,25 +393,7 @@
   {
    "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
    "title": "Garmin Fenix 8 Pro Review 2026: LTE, Satellite, MicroLED and Value | GearUpToFit",
-   "modified": "2026-12-10",
-   "stale": false,
-   "impressions": 2.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
-   "title": "New Balance More v6 Review — Plush Fresh Foam X Max-Cushion Trainer | GearUpToFit",
-   "modified": "2026-12-04",
-   "stale": false,
-   "impressions": 2.0,
-   "clicks": 0.0,
-   "competitors": []
-  },
-  {
-   "url": "https://gearuptofit.com/review/oneplus-watch-3/",
-   "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
-   "modified": "2026-12-06",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 2.0,
    "clicks": 0.0,
@@ -402,7 +402,7 @@
   {
    "url": "https://gearuptofit.com/review/running-shoes/asics-mens-gel-kayano-32/",
    "title": "ASICS Gel Kayano 32 Review: Stability, Fit and Ride | GearUpToFit",
-   "modified": "2026-12-02",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 2.0,
    "clicks": 0.0,
@@ -411,43 +411,43 @@
   {
    "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
    "title": "Suunto Vertical 2: In-Depth Review of Battery, GPS, Maps & Training | GearUpToFit",
-   "modified": "2026-12-04",
+   "modified": "2026-12-18",
    "stale": false,
    "impressions": 2.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
-   "title": "adidas Hyperboost Edge Review: Is This Super Trainer Worth It? | GearUpToFit",
-   "modified": "2026-12-13",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970",
+   "title": "Garmin Forerunner 965 vs Garmin Forerunner 970: Which Should You Buy?",
+   "modified": "2026-10-20",
    "stale": false,
-   "impressions": 1.0,
+   "impressions": 2.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/garmin-venu-sq-2/",
-   "title": "Garmin Venu Sq 2 Waterproof Review: Key Fitness Features Explained | GearUpToFit",
-   "modified": "2026-12-01",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical",
+   "title": "Garmin fēnix 8 vs Suunto Vertical: Which Should You Buy?",
+   "modified": "2026-10-20",
    "stale": false,
    "impressions": 1.0,
-   "clicks": 0.0,
+   "clicks": 2.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/hoka-speedgoat-7/",
-   "title": "HOKA Speedgoat 7 Review 2026: Trail Protection and Grip | GearUpToFit",
-   "modified": "2026-12-12",
+   "url": "https://gearuptofit.com/review/smartwatch-awards/",
+   "title": "Smartwatch Awards 2026: Best Watches by Phone, Fitness, Battery, Health & Value | GearUpToFit",
+   "modified": "2026-10-04",
    "stale": false,
    "impressions": 1.0,
-   "clicks": 0.0,
+   "clicks": 1.0,
    "competitors": []
   },
   {
-   "url": "https://gearuptofit.com/review/upright-go-s-posture-trainer-review/",
-   "title": "Upright GO S Features: Improve Your Posture & Back Health Quickly | GearUpToFit",
-   "modified": "2026-12-04",
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-bootcamp/",
+   "title": "CrossFit vs Bootcamp: Which Fitness Method Works Best? | GearUpToFit",
+   "modified": "2026-12-16",
    "stale": false,
    "impressions": 1.0,
    "clicks": 0.0,

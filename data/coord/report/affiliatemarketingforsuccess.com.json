@@ -1,6 +1,6 @@
 {
  "domain": "affiliatemarketingforsuccess.com",
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -38,20 +38,20 @@
    "acts": [
     "inspect"
    ],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection ran; 25 internal-link suggestions for the owner (autopilot.json of 2026-12-22)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection ran; 29 internal-link suggestions for the owner (autopilot.json of 2026-12-23)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 120,
-  "inspected_by_both_7d": 78,
+  "inspected_by_both_7d": 77,
   "posts_edited_by_both": 21,
   "posts_edited_by_both_3d": 11,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 120,
-    "inspected_by_both_7d": 78,
+    "inspected_by_both_7d": 77,
     "posts_edited_by_both": 21,
     "posts_edited_by_both_3d": 11,
     "direction": {
@@ -63,7 +63,7 @@
      "inspected_by_both_7d": {
       "we_duplicated_them": 1,
       "they_duplicated_us": 15,
-      "same_day": 62
+      "same_day": 61
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 5,
@@ -82,7 +82,7 @@
    "inspected_by_both_7d": {
     "we_duplicated_them": 1,
     "they_duplicated_us": 15,
-    "same_day": 62
+    "same_day": 61
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 5,
@@ -110,10 +110,8 @@
   }
  },
  "inspect_today": {
-  "left": 1749,
-  "used": {
-   "douphealth/aeo-optimization": 1
-  },
+  "left": 1750,
+  "used": {},
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

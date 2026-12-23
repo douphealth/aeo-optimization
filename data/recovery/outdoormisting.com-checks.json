@@ -66,26 +66,26 @@
   "next": "2026-12-29"
  },
  "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/": {
-  "day": "2026-12-16",
-  "operation_id": "b6b8e96a6f07c1a95514e18b3c4a9593",
+  "day": "2026-12-23",
+  "operation_id": "ea03bfd86b79e18472df04894c19efba",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-23"
+  "next": "2026-12-30"
  },
  "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/": {
-  "day": "2026-12-16",
-  "operation_id": "36c52435081183da47ad3f7dedd12f65",
+  "day": "2026-12-23",
+  "operation_id": "52e5b262c0e4c17e61f75cf9f06b6be9",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-23"
+  "next": "2026-12-30"
  },
  "https://www.outdoormisting.com/outdoor-cooling-solutions-hot-climates/": {
   "day": "2026-12-17",

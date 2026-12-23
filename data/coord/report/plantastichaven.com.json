@@ -1,6 +1,6 @@
 {
  "domain": "plantastichaven.com",
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -38,32 +38,32 @@
    "acts": [
     "inspect"
    ],
-   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection ran (autopilot.json of 2026-12-22)",
+   "note": "Bing URL submission off (Bing Webmaster API key not set (BING_WEBMASTER_API_KEY)); URL Inspection ran (autopilot.json of 2026-12-23)",
    "updated": ""
   }
  },
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 162,
-  "inspected_by_both_7d": 110,
+  "inspected_by_both_7d": 132,
   "posts_edited_by_both": 68,
   "posts_edited_by_both_3d": 41,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 162,
-    "inspected_by_both_7d": 110,
+    "inspected_by_both_7d": 132,
     "posts_edited_by_both": 68,
     "posts_edited_by_both_3d": 41,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 9,
-      "they_duplicated_us": 122,
+      "we_duplicated_them": 10,
+      "they_duplicated_us": 121,
       "same_day": 31
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 13,
+      "we_duplicated_them": 45,
       "they_duplicated_us": 32,
-      "same_day": 65
+      "same_day": 55
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 40,
@@ -75,14 +75,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 9,
-    "they_duplicated_us": 122,
+    "we_duplicated_them": 10,
+    "they_duplicated_us": 121,
     "same_day": 31
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 13,
+    "we_duplicated_them": 45,
     "they_duplicated_us": 32,
-    "same_day": 65
+    "same_day": 55
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 40,
@@ -93,14 +93,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 9,
-    "they_duplicated_us": 88,
+    "we_duplicated_them": 10,
+    "they_duplicated_us": 87,
     "same_day": 31
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 13,
+    "we_duplicated_them": 45,
     "they_duplicated_us": 32,
-    "same_day": 65
+    "same_day": 55
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,

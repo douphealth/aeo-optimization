@@ -6690,7 +6690,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -6758,7 +6761,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/probiotics-french-bulldogs-guide": {
    "url": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
@@ -6784,7 +6787,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -6808,14 +6814,17 @@
     },
     "14": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-06",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-boundary-training": {
    "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
@@ -6841,7 +6850,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -6894,14 +6906,17 @@
     },
     "14": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-06",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-hydration-tips": {
    "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
@@ -6927,7 +6942,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -6995,7 +7013,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-diet-for-seniors": {
    "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
@@ -7021,7 +7039,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -7089,7 +7110,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog": {
    "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
@@ -7115,7 +7136,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -7183,7 +7207,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/how-long-can-french-bulldogs-be-left-alone": {
    "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
@@ -7209,7 +7233,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -7306,7 +7333,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/why-french-bulldogs-fart-so-much": {
    "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
@@ -8272,7 +8299,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -8463,7 +8493,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -9824,7 +9857,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -10691,7 +10727,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -10780,7 +10819,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -11049,7 +11091,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -11138,7 +11183,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -11375,7 +11423,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",
@@ -11396,7 +11447,10 @@
    "checks": {
     "7": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "14": {
      "due": "2026-12-30",
@@ -11407,7 +11461,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   }
  }
 }

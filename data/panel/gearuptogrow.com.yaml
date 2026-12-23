@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Best to do list app
+    monitor: buyer
+    from: best to do list app
+    source: search 65 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: Best to do app
+    monitor: buyer
+    from: best to do app
+    source: search 37 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Best to do list apps
+    monitor: buyer
+    from: best to do list apps
+    source: search 27 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: Best online to do list
+    monitor: buyer
+    from: best online to do list
+    source: search 21 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Weekly mission review framework
+    monitor: buyer
+    from: weekly mission review framework
+    source: search 19 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Best todo app
+    monitor: buyer
+    from: best todo app
+    source: search 14 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

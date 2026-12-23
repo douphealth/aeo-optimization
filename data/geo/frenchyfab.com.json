@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-22",
-   "end": "2026-12-19",
+   "start": "2026-11-23",
+   "end": "2026-12-20",
    "age_days": 3,
-   "queries": 16,
-   "pages": 40,
+   "queries": 17,
+   "pages": 41,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 242,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-17",
-   "end": "2026-12-21",
+   "start": "2026-11-18",
+   "end": "2026-12-22",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 140,
    "important": 24,
    "checked_oldest": "2026-12-18",
-   "checked_newest": "2026-12-22",
-   "age_days": 4,
+   "checked_newest": "2026-12-23",
+   "age_days": 5,
    "v2_rows": 140,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 21,
+   "age_days": 22,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-17",
-   "end": "2026-12-21"
+   "start": "2026-11-18",
+   "end": "2026-12-22"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -110,7 +110,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 126,
+   "count": 127,
    "pages": [
     {
      "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
@@ -577,7 +577,7 @@
     "id": "q13",
     "q": "Safe food for french bulldogs",
     "monitor": "buyer",
-    "page": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+    "page": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
     "lead": "yes"
    },
    {
@@ -613,7 +613,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -943,18 +943,18 @@
   "robots_blocked_ai": [
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-22",
+  "crawled": "2026-12-23",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-24",
-   "end": "2026-12-21"
+   "start": "2026-11-25",
+   "end": "2026-12-22"
   },
   "prior": {
-   "start": "2026-10-27",
-   "end": "2026-11-23"
+   "start": "2026-10-28",
+   "end": "2026-11-24"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -994,8 +994,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-19 now)",
-  "updated": "2026-12-22"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-20 now)",
+  "updated": "2026-12-23"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",

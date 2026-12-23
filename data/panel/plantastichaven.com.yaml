@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: How to care for string of pearls
+    monitor: buyer
+    from: how to care for string of pearls
+    source: search 1065 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: How to care for monstera
+    monitor: buyer
+    from: how to care for monstera
+    source: search 264 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Best soil for string of pearls
+    monitor: buyer
+    from: best soil for string of pearls
+    source: search 259 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: When to plant string of pearls
+    monitor: buyer
+    from: when to plant string of pearls
+    source: search 222 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: How to care for pothos
+    monitor: buyer
+    from: how to care for pothos
+    source: search 95 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: How to propagate selloum
+    monitor: buyer
+    from: how to propagate selloum
+    source: search 43 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

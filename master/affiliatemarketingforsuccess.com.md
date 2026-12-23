@@ -1,13 +1,13 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 91 articles
+- AEO page score: 87/100 over 87 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 92 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 88 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 12
 - Google index: 1/92 sitemap URLs indexed (1%) · 21 crawled-not-indexed · 0 discovered · 70 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 3 clicks · 15 impressions · position 1.1 · 0 findings (period-over-period (api))
@@ -17,8 +17,8 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 155 | Stop bulk date changes: 9 of 76 posts (12%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-17 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
-| 285 | put the URLs back in the sitemap on 1 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners | crawler monitor | owner | open | 2026-12-08 |  |
+| 155 | Stop bulk date changes: 22 of 72 posts (31%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-22 without an engine save. Change a page' | quality | grouped | open | 2026-12-01 |  |
+| 285 | put the URLs back in the sitemap on 4 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 12 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 70 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 92 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
@@ -95,6 +95,11 @@ Non-overlapping estimate: **+3277 organic clicks a month** across 42 pages after
 
 ## Crawler change history
 
+- 2026-12-23 · 4 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison ·  · dropped from the sitemap
 - 2026-12-19 · 1 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners ·  · dropped from the sitemap
 - 2026-12-10 · 2 regressions · 0 fixes
@@ -244,28 +249,27 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ | 5.0 | 0.0 | 2026-10-03 | — |
+| https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ | 3.0 | 0.0 | 2026-10-03 | — |
 | https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ | 1.0 | 0.0 | 2026-10-03 | — |
 | https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/ | 0 | 0 | 2026-09-08 · stale | — |
 | https://affiliatemarketingforsuccess.com/ai/agility-writer-review/ | 0 | 0 | 2026-11-30 | — |
-| https://affiliatemarketingforsuccess.com/ai/originality-ai-review/ | 0 | 0 | 2026-11-28 | — |
-| https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/ | 0 | 0 | 2026-12-02 | — |
-| https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/ai/originality-ai-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/ | 0 | 0 | 2026-10-25 | — |
-| https://affiliatemarketingforsuccess.com/review/blogify-ai-review/ | 0 | 0 | 2026-11-28 | — |
-| https://affiliatemarketingforsuccess.com/review/bramework-review/ | 0 | 0 | 2026-11-28 | — |
-| https://affiliatemarketingforsuccess.com/review/clickfunnels/ | 0 | 0 | 2026-11-30 | — |
-| https://affiliatemarketingforsuccess.com/review/copy-ai-review/ | 0 | 0 | 2026-11-30 | — |
+| https://affiliatemarketingforsuccess.com/review/blogify-ai-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/bramework-review/ | 0 | 0 | 2026-12-17 | — |
+| https://affiliatemarketingforsuccess.com/review/clickfunnels/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/copy-ai-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/ | 0 | 0 | 2026-12-15 | — |
 | https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/ | 0 | 0 | 2026-10-03 | — |
-| https://affiliatemarketingforsuccess.com/review/marketmuse-review/ | 0 | 0 | 2026-12-02 | — |
-| https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/review/marketmuse-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ | 0 | 0 | 2026-11-30 | — |
-| https://affiliatemarketingforsuccess.com/review/pictory-ai-review/ | 0 | 0 | 2026-11-30 | — |
-| https://affiliatemarketingforsuccess.com/review/quillbot-review/ | 0 | 0 | 2026-11-30 | — |
-| https://affiliatemarketingforsuccess.com/review/scalenut-review/ | 0 | 0 | 2026-12-02 | — |
-| https://affiliatemarketingforsuccess.com/review/spreadsimple-review/ | 0 | 0 | 2026-09-25 | — |
-| https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison/ | 0 | 0 | 2026-09-25 | — |
+| https://affiliatemarketingforsuccess.com/review/pictory-ai-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/quillbot-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/scalenut-review/ | 0 | 0 | 2026-12-22 | — |
+| https://affiliatemarketingforsuccess.com/review/spreadsimple-review/ | 0 | 0 | 2026-12-22 | — |
 
 ## Weekly results
 
@@ -282,6 +286,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -307,7 +312,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-22_
+_Week to 2026-12-23_
 
 ## Docs answerability
 

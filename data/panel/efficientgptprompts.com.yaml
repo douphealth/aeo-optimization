@@ -89,6 +89,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Best ai prompt library for business
+    monitor: buyer
+    from: best ai prompt library for business
+    source: search 15 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: Best ai prompt libraries for business workflows
+    monitor: buyer
+    from: best ai prompt libraries for business workflows
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Best ideas for a boarding school story
+    monitor: buyer
+    from: best ideas for a boarding school story
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What could teens do now to prepare for being a horror fiction novelist in the future?
+    monitor: buyer
+    from: what could teens do now to prepare for being a horror fiction novelist in the future?
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Can you give me 10 writing prompts that start with a weird text message and then slowly turns into a mystery
+    monitor: buyer
+    from: can you give me 10 writing prompts that start with a weird text message and then slowly turns into a mystery
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: How to write family drama scenes
+    monitor: buyer
+    from: how to write family drama scenes
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

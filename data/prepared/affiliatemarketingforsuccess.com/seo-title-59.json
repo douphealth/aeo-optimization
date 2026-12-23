@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "row": 59,
  "proposals": [
   {
@@ -61,21 +61,6 @@
     "note": "{\"title\": \"SEOWriting.ai review\"}"
    },
    "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/ \"title=SEOWriting.ai review\"",
-   "checked": "2026-12-18"
-  },
-  {
-   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
-   "current": "NeuronWriter Review 2026: NLP Content Scoring, Pricing & Alternatives",
-   "title": "NeuronWriter Review 2026",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
-    "decision": "set",
-    "note": "{\"title\": \"NeuronWriter Review 2026\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ \"title=NeuronWriter Review 2026\"",
    "checked": "2026-12-18"
   },
   {

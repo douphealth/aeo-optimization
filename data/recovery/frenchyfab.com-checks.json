@@ -152,5 +152,27 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-26"
+ },
+ "https://frenchyfab.com/how-to-cut-french-bulldog-nails/": {
+  "day": "2026-12-23",
+  "operation_id": "86bc710cb729e61aca41c4a2392256a5",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-30"
+ },
+ "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/": {
+  "day": "2026-12-23",
+  "operation_id": "c5767d42d6b070d7db10db13a31103fa",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-30"
  }
 }

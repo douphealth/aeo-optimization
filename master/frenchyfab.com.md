@@ -1,10 +1,10 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 133 articles
+- AEO page score: 86/100 over 133 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 140 sitemap URLs · AI tokens blocked in robots.txt: Applebot-Extended · llms.txt 200
@@ -17,7 +17,7 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 157 | Stop bulk date changes: 17 of 138 posts (12%) on frenchyfab.com changed their sitemap date on 2026-12-09 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
+| 157 | Stop bulk date changes: 31 of 125 posts (25%) on frenchyfab.com changed their sitemap date on 2026-12-22 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
 | 284 | put the URLs back in the sitemap on 14 page(s), e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness | crawler monitor | owner | open | 2026-12-08 |  |
 | 231 | robots.txt on frenchyfab.com opts Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
@@ -218,9 +218,10 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://frenchyfab.com/french-bulldog-vs-pug/ | 10.0 | 0.0 | 2026-11-30 | — |
-| https://frenchyfab.com/review-methodology/ | 1.0 | 0.0 | 2026-09-24 | — |
-| https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/ | 0 | 0 | 2026-09-19 | — |
+| https://frenchyfab.com/french-bulldog-vs-pug/ | 12.0 | 0.0 | 2026-11-30 | — |
+| https://frenchyfab.com/review-methodology/ | 8.0 | 0.0 | 2026-09-24 | — |
+| https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/ | 1.0 | 0.0 | 2026-12-23 | — |
+| https://frenchyfab.com/french-bulldog-vs-other-breeds-a-comparison/ | 1.0 | 0.0 | 2026-12-20 | — |
 
 ## Weekly results
 
@@ -237,6 +238,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -262,7 +264,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-22_
+_Week to 2026-12-23_
 
 ## Docs answerability
 

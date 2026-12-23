@@ -1,0 +1,80 @@
+{
+ "actions": [
+  {
+   "title": "internal_links on https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "target": "https://gearuptogrow.com/productivity/time-management/ | any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-23-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptogrow.com/personal-development/life-management/",
+   "target": "https://gearuptogrow.com/personal-development/development-plan/ | https://gearuptogrow.com/productivity/ | any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/personal-development/life-management/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-23-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "target": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/ | https://gearuptogrow.com/personal-development/self-improvement-steps/ | https://gearuptogrow.com/productivity/mental-clarity-guide/ | any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-23-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptogrow.com/personal-development/",
+   "target": "https://gearuptogrow.com/personal-development/development-plan/ | any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/personal-development/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-23-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  },
+  {
+   "title": "internal_links on https://gearuptogrow.com/focus-habit-reset/",
+   "target": "https://gearuptogrow.com/personal-development/journaling-self-improvement/ | any published post on gearuptogrow.com whose paragraph already holds an anchor phrase",
+   "link_target": "https://gearuptogrow.com/focus-habit-reset/",
+   "action_type": "internal-link",
+   "evidence": "the target needs crawl or ranking help (links plan); the source is a published post whose own paragraph already holds an anchor phrase naming the target",
+   "validation": "re-fetch the live source page as Googlebot and find the link to the target",
+   "permission_level": "P3",
+   "risk": "low",
+   "backup": "backups/gearuptogrow.com/<post id>-2026-12-23-<fix[+fix…]>.html.gz (one per post per run, naming every fix in its save) before the save; WordPress keeps a revision",
+   "rollback": "restore the backup's content to the post (or its previous WordPress revision)",
+   "success_metric": "page clicks and impressions against the rest of the site (impact module)",
+   "observation_window": "28 days"
+  }
+ ],
+ "validation": {
+  "actions_checked": 5,
+  "errors": [],
+  "warnings": [],
+  "status": "ready"
+ }
+}

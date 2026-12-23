@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-23",
  "row": 228,
  "patches": [
   {
@@ -120,6 +120,78 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://efficientgptprompts.com/writing-prompt-pack/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://efficientgptprompts.com/writing-prompt-pack/#article",
+    "mainEntityOfPage": "https://efficientgptprompts.com/writing-prompt-pack/",
+    "headline": "Creative Writing Prompt Pack Starter",
+    "publisher": {
+     "@id": "https://efficientgptprompts.com/#organization"
+    },
+    "datePublished": "2026-09-21",
+    "dateModified": "2026-12-20",
+    "image": "https://efficientgptprompts.com/wp-content/uploads/2026/11/efficientgptprompts-writing-prompts-default.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://efficientgptprompts.com/services/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://efficientgptprompts.com/services/#article",
+    "mainEntityOfPage": "https://efficientgptprompts.com/services/",
+    "headline": "AI Prompt Engineering Services and Workflow Consulting",
+    "publisher": {
+     "@id": "https://efficientgptprompts.com/#organization"
+    },
+    "datePublished": "2023-06-05",
+    "dateModified": "2026-12-11",
+    "image": "https://efficientgptprompts.com/wp-content/uploads/2026/11/efficientgptprompts-writing-prompts-default.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://efficientgptprompts.com/refund-policy/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://efficientgptprompts.com/refund-policy/#article",
+    "mainEntityOfPage": "https://efficientgptprompts.com/refund-policy/",
+    "headline": "Refund Policy",
+    "publisher": {
+     "@id": "https://efficientgptprompts.com/#organization"
+    },
+    "datePublished": "2026-03-09",
+    "dateModified": "2026-12-11",
+    "image": "https://efficientgptprompts.com/wp-content/uploads/2026/11/efficientgptprompts-writing-prompts-default.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/#article",
+    "mainEntityOfPage": "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
+    "headline": "25 Revenue-Focused AI Prompts for Customer Acquisition, Conversion Optimization and Ecommerce",
+    "publisher": {
+     "@id": "https://efficientgptprompts.com/#organization"
+    },
+    "datePublished": "2026-03-09",
+    "dateModified": "2026-12-20",
+    "image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/07-25-revenue-focused-ai-prompts-workflow.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-23"
   }
  ]
 }

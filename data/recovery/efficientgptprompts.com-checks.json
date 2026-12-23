@@ -66,26 +66,26 @@
   "next": "2026-12-29"
  },
  "https://efficientgptprompts.com/coming-of-age-story-inspirations/": {
-  "day": "2026-12-16",
-  "operation_id": "43fcf814487567ced56d82fa8ddd5352",
+  "day": "2026-12-23",
+  "operation_id": "ab2f87de2fab43d3c70213b578de35f5",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-23"
+  "next": "2026-12-30"
  },
  "https://efficientgptprompts.com/magical-realism-writing-prompts/": {
-  "day": "2026-12-16",
-  "operation_id": "b086354bf11bfbfdc87b2791686e394e",
+  "day": "2026-12-23",
+  "operation_id": "842668dad68eafd3bdc8f108b053b6a3",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-23"
+  "next": "2026-12-30"
  },
  "https://efficientgptprompts.com/small-town-secrets-rural-prompts/": {
   "day": "2026-12-17",

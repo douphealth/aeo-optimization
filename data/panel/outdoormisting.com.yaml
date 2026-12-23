@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: What are good cooling options for large open spaces and outdoor patios
+    monitor: buyer
+    from: what are good cooling options for large open spaces and outdoor patios
+    source: search 10 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: What outdoor cooling devices are most energy efficient for my backyard?
+    monitor: buyer
+    from: what outdoor cooling devices are most energy efficient for my backyard?
+    source: search 10 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Best outdoor patio air cooler
+    monitor: buyer
+    from: best outdoor patio air cooler
+    source: search 8 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What are the most energy-efficient outdoor cooling options?
+    monitor: buyer
+    from: what are the most energy-efficient outdoor cooling options?
+    source: search 5 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Cool outside review
+    monitor: buyer
+    from: cool outside review
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Top home cooling gadgets for summer
+    monitor: buyer
+    from: top home cooling gadgets for summer
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

@@ -9,15 +9,15 @@
  },
  "228": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-18",
+  "day": "2026-12-23",
   "status": "done",
-  "summary": "Article JSON-LD prepared for 7 of 7 page(s)",
+  "summary": "Article JSON-LD prepared for 11 of 11 page(s)",
   "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json",
   "closed": false,
-  "covered": 7,
-  "of": 7,
-  "prepared_items": 7,
-  "batch_seconds": 1.193761,
+  "covered": 11,
+  "of": 11,
+  "prepared_items": 11,
+  "batch_seconds": 1.57642,
   "batch_rows": 1
  },
  "130": {
@@ -43,16 +43,16 @@
  },
  "51": {
   "handler": "prepare.og_image",
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "status": "done",
-  "summary": "og:image proposed for 12 of 12 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 5 of 5 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
   "closed": false,
-  "covered": 12,
-  "of": 12,
-  "prepared_items": 12,
-  "batch_seconds": 5.9045,
-  "batch_rows": 2
+  "covered": 5,
+  "of": 5,
+  "prepared_items": 5,
+  "batch_seconds": 0.000289,
+  "batch_rows": 1
  },
  "229": {
   "handler": "prepare.og_image",
@@ -69,15 +69,15 @@
  },
  "52": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "status": "done",
-  "summary": "10 of 10 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "5 of 5 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json",
   "closed": false,
-  "covered": 10,
-  "of": 10,
-  "prepared_items": 10,
-  "batch_seconds": 0.000485,
+  "covered": 5,
+  "of": 5,
+  "prepared_items": 5,
+  "batch_seconds": 0.000697,
   "batch_rows": 1
  },
  "324": {
@@ -88,6 +88,16 @@
   "prepared": "data/research/efficientgptprompts.com/sitemap-drops.json",
   "closed": false,
   "batch_seconds": 20.52212,
+  "batch_rows": 1
+ },
+ "396": {
+  "handler": "validate.refetch",
+  "day": "2026-12-23",
+  "status": "done",
+  "summary": "re-fetched 2026-12-23: all 1 page(s) show the claimed state (validate.refetch)",
+  "prepared": "data/research/efficientgptprompts.com/validate-396.json",
+  "closed": true,
+  "batch_seconds": 0.521552,
   "batch_rows": 1
  }
 }

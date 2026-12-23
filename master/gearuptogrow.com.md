@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -243,10 +243,11 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://gearuptogrow.com/productivity/weekly-review-checklist/ | 384.0 | 1.0 | 2026-12-15 | — |
-| https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/ | 70.0 | 0.0 | 2026-12-15 | — |
-| https://gearuptogrow.com/mental-wellness/burnout-vs-stress/ | 23.0 | 0.0 | 2026-12-01 | — |
-| https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/ | 7.0 | 0.0 | 2026-12-09 | — |
+| https://gearuptogrow.com/productivity/weekly-review-checklist/ | 428.0 | 1.0 | 2026-12-15 | — |
+| https://gearuptogrow.com/productivity/pomodoro-technique-vs-deep-work/ | 61.0 | 1.0 | 2026-12-15 | — |
+| https://gearuptogrow.com/mental-wellness/burnout-vs-stress/ | 24.0 | 0.0 | 2026-12-18 | — |
+| https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/ | 8.0 | 0.0 | 2026-12-20 | — |
+| https://gearuptogrow.com/review-methodology/ | 0 | 0 | 2026-07-31 · stale | — |
 
 ## Weekly results
 
@@ -263,6 +264,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -288,7 +290,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-22_
+_Week to 2026-12-23_
 
 ## Docs answerability
 

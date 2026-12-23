@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "secrets_in_this_run": {
   "GSC_SERVICE_ACCOUNT_JSON": true,
   "BING_API_KEY": true,
@@ -42,57 +42,57 @@
     "gearuptofit.com",
     "affiliatemarketingforsuccess.com"
    ],
-   "text": "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: gearuptofit.com 1 of 747 inspected sitemap URLs indexed (URL is unknown to Google 701, Crawled - currently not indexed 45, Submitted and indexed 1; inspected 2026-12-17 to 2026-12-21), Search Analytics sees 1 page(s); Google crawled 6 of 723 within 30 days (0.8%); affiliatemarketingforsuccess.com 1 of 92 inspected sitemap URLs indexed (URL is unknown to Google 69, Crawled - currently not indexed 22, Submitted and indexed 1; inspected 2026-12-18 to 2026-12-21), Search Analytics sees 1 page(s). gearuptofit.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality assessment, not proven (Search Console rules out only a manual action and security issues); watch, the remedy is the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest pages, so crawl and quality signals go to the best ones). affiliatemarketingforsuccess.com: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep the sitemap to indexable, canonical, 200 URLs"
+   "text": "Google index coverage loss, confirmed by URL Inspection, not a Search Console property or access problem: gearuptofit.com 1 of 526 inspected sitemap URLs indexed (URL is unknown to Google 479, Crawled - currently not indexed 46, Submitted and indexed 1; inspected 2026-12-17 to 2026-12-23), Search Analytics sees 1 page(s); Google crawled 6 of 723 within 30 days (0.8%); affiliatemarketingforsuccess.com 1 of 92 inspected sitemap URLs indexed (URL is unknown to Google 69, Crawled - currently not indexed 22, Submitted and indexed 1; inspected 2026-12-18 to 2026-12-21), Search Analytics sees 1 page(s). gearuptofit.com: no manual action or security issue as of 2026-12-04; cause: most likely an algorithmic quality assessment, not proven (Search Console rules out only a manual action and security issues); watch, the remedy is the engine's content-triage queue (URL triage, `aeo triage`: improve, merge or noindex the weakest pages, so crawl and quality signals go to the best ones). affiliatemarketingforsuccess.com: agent: link the unindexed URLs from indexed pages (internal-link plan); Eng: keep the sitemap to indexable, canonical, 200 URLs"
   }
  ],
  "sites": {
   "gearuptofit.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
     "pages": 1,
-    "page_queries": 6,
+    "page_queries": 5,
     "coverage_low": true,
-    "sitemap_urls": 747,
+    "sitemap_urls": 526,
     "property": "https://gearuptofit.com/",
     "coverage_cause": "index_loss",
     "inspection": {
-     "inspected": 747,
+     "inspected": 526,
      "indexed": 1,
-     "not_indexed": 746,
+     "not_indexed": 525,
      "indexed_unseen": 0,
      "states": {
-      "URL is unknown to Google": 701,
-      "Crawled - currently not indexed": 45,
+      "URL is unknown to Google": 479,
+      "Crawled - currently not indexed": 46,
       "Submitted and indexed": 1
      },
-     "date": "2026-12-21",
+     "date": "2026-12-23",
      "oldest": "2026-12-17"
     }
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-22",
+    "end": "2026-12-23",
     "age_days": 0,
     "status": "ok",
-    "urls": 1221,
-    "sitemap_urls": 747
+    "urls": 1224,
+    "sitemap_urls": 526
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 178,
     "crawl_issue_urls": 642
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -100,7 +100,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -112,33 +112,33 @@
   "plantastichaven.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
     "pages": 168,
-    "page_queries": 2923
+    "page_queries": 2933
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "status": "ok",
     "urls": 163,
     "sitemap_urls": 161
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 65,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -146,7 +146,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -158,33 +158,33 @@
   "micegoneguide.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
-    "pages": 29,
-    "page_queries": 722
+    "pages": 37,
+    "page_queries": 759
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "status": "ok",
     "urls": 49,
     "sitemap_urls": 47
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 29,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -192,7 +192,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -204,33 +204,33 @@
   "gearuptogrow.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
-    "pages": 43,
-    "page_queries": 318
+    "pages": 44,
+    "page_queries": 334
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "status": "ok",
     "urls": 109,
     "sitemap_urls": 80
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 27,
     "crawl_issue_urls": 389
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -238,7 +238,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -250,7 +250,7 @@
   "affiliatemarketingforsuccess.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
     "pages": 1,
@@ -276,24 +276,24 @@
    "url_inspection": {
     "source": "api",
     "end": "2026-12-22",
-    "age_days": 0,
+    "age_days": 1,
     "status": "ok",
     "urls": 123,
     "sitemap_urls": 92
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 45,
     "crawl_issue_urls": 837
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -301,7 +301,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -313,33 +313,33 @@
   "frenchyfab.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
-    "pages": 40,
-    "page_queries": 16
+    "pages": 41,
+    "page_queries": 17
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "status": "ok",
     "urls": 161,
     "sitemap_urls": 140
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 100,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -347,7 +347,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -359,33 +359,33 @@
   "mysticaldigits.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
     "pages": 52,
-    "page_queries": 216
+    "page_queries": 211
    },
    "url_inspection": {
     "source": "api",
-    "end": "2026-12-22",
+    "end": "2026-12-23",
     "age_days": 0,
     "status": "ok",
-    "urls": 474,
-    "sitemap_urls": 139
+    "urls": 475,
+    "sitemap_urls": 147
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 90,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -393,7 +393,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -405,27 +405,27 @@
   "outdoormisting.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
     "pages": 9,
-    "page_queries": 179
+    "page_queries": 182
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "status": "ok",
     "urls": 21,
     "sitemap_urls": 21
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 14,
     "crawl_issue_urls": 0
    }
@@ -433,33 +433,33 @@
   "efficientgptprompts.com": {
    "gsc": {
     "source": "api",
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "status": "ok",
-    "pages": 72,
-    "page_queries": 205
+    "pages": 73,
+    "page_queries": 208
    },
    "url_inspection": {
     "source": "api",
     "end": "2026-12-22",
-    "age_days": 0,
+    "age_days": 1,
     "status": "ok",
     "urls": 492,
     "sitemap_urls": 470
    },
    "bing": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "window_end": "2026-12-17",
-    "crawl_end": "2026-12-21",
+    "crawl_end": "2026-12-22",
     "pages": 95,
     "crawl_issue_urls": 0
    },
    "ga4": {
     "source": "api",
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "status": "ok",
     "properties": {
@@ -467,7 +467,7 @@
       "status": "ok",
       "http": 200,
       "role": "stream",
-      "checked": "2026-12-22"
+      "checked": "2026-12-23"
      }
     }
    },
@@ -491,10 +491,10 @@
  "writes": {
   "gearuptofit.com": {
    "budget": {
-    "free": 0,
-    "code": "site_7d",
-    "frees_at": "2026-12-22T03:34:28+00:00",
-    "frees_on": "2026-12-22"
+    "free": 3,
+    "code": "",
+    "frees_at": null,
+    "frees_on": null
    },
    "churn": {
     "day": "2026-12-18",
@@ -529,13 +529,13 @@
     "frees_on": null
    },
    "churn": {
-    "day": "2026-12-21",
+    "day": "2026-12-22",
     "total": 50,
     "by_others": 30,
     "share": 0.6,
     "over": true
    },
-   "churn_line": "other writers re-dated 30 of 50 posts in 7 days (60%, 2026-12-21): over 20%, this engine's non-urgent edits wait"
+   "churn_line": "other writers re-dated 30 of 50 posts in 7 days (60%, 2026-12-22): over 20%, this engine's non-urgent edits wait"
   },
   "gearuptogrow.com": {
    "budget": {
@@ -545,13 +545,13 @@
     "frees_on": null
    },
    "churn": {
-    "day": "2026-12-21",
+    "day": "2026-12-22",
     "total": 110,
     "by_others": 67,
     "share": 0.609,
     "over": true
    },
-   "churn_line": "other writers re-dated 67 of 110 posts in 7 days (61%, 2026-12-21): over 20%, this engine's non-urgent edits wait"
+   "churn_line": "other writers re-dated 67 of 110 posts in 7 days (61%, 2026-12-22): over 20%, this engine's non-urgent edits wait"
   },
   "affiliatemarketingforsuccess.com": {
    "budget": {
@@ -593,29 +593,29 @@
     "frees_on": "2026-12-23"
    },
    "churn": {
-    "day": "2026-12-21",
-    "total": 588,
-    "by_others": 124,
-    "share": 0.211,
+    "day": "2026-12-22",
+    "total": 589,
+    "by_others": 132,
+    "share": 0.224,
     "over": true
    },
-   "churn_line": "other writers re-dated 124 of 588 posts in 7 days (21%, 2026-12-21): over 20%, this engine's non-urgent edits wait"
+   "churn_line": "other writers re-dated 132 of 589 posts in 7 days (22%, 2026-12-22): over 20%, this engine's non-urgent edits wait"
   },
   "efficientgptprompts.com": {
    "budget": {
-    "free": 0,
-    "code": "site_7d",
-    "frees_at": "2026-12-22T03:32:43+00:00",
-    "frees_on": "2026-12-22"
+    "free": 2,
+    "code": "",
+    "frees_at": null,
+    "frees_on": null
    },
    "churn": {
-    "day": "2026-12-21",
+    "day": "2026-12-22",
     "total": 474,
     "by_others": 455,
     "share": 0.96,
     "over": true
    },
-   "churn_line": "other writers re-dated 455 of 474 posts in 7 days (96%, 2026-12-21): over 20%, this engine's non-urgent edits wait"
+   "churn_line": "other writers re-dated 455 of 474 posts in 7 days (96%, 2026-12-22): over 20%, this engine's non-urgent edits wait"
   }
  },
  "shared_locks": {
@@ -635,7 +635,7 @@
   "days": 14
  },
  "writer_readiness": {
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "source": "not_configured",
   "authority": "github://douphealth/amazon-optimization@ace-locks",
   "local_mode": "observe",
@@ -1800,40 +1800,40 @@
   "stale": [],
   "autopilot": {
    "status": "ok",
-   "end": "2026-12-21",
+   "end": "2026-12-22",
    "age_days": 1,
    "cadence_days": 1,
    "stale": false,
-   "last_morning": "2026-12-21",
-   "last_afternoon": "2026-12-21"
+   "last_morning": "2026-12-22",
+   "last_afternoon": "2026-12-22"
   },
   "affiliatemarketingforsuccess.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-22",
-    "age_days": 0,
+    "age_days": 1,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -1841,31 +1841,31 @@
   },
   "efficientgptprompts.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-22",
-    "age_days": 0,
+    "age_days": 1,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -1873,31 +1873,31 @@
   },
   "frenchyfab.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -1905,31 +1905,31 @@
   },
   "gearuptofit.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-22",
+    "end": "2026-12-23",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -1937,31 +1937,31 @@
   },
   "gearuptogrow.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -1969,31 +1969,31 @@
   },
   "micegoneguide.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -2001,31 +2001,31 @@
   },
   "mysticaldigits.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
-    "end": "2026-12-22",
+    "end": "2026-12-23",
     "age_days": 0,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -2033,25 +2033,25 @@
   },
   "outdoormisting.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
@@ -2059,31 +2059,31 @@
   },
   "plantastichaven.com": {
    "publish_index": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 1,
     "status": "ok"
    },
    "url_inspection": {
     "end": "2026-12-21",
-    "age_days": 1,
+    "age_days": 2,
     "max_age_days": 7,
     "status": "ok"
    },
    "gsc": {
-    "end": "2026-12-19",
+    "end": "2026-12-20",
     "age_days": 3,
     "max_age_days": 5,
     "status": "ok"
    },
    "ga4": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"
    },
    "bing": {
-    "end": "2026-12-21",
+    "end": "2026-12-22",
     "age_days": 1,
     "max_age_days": 3,
     "status": "ok"

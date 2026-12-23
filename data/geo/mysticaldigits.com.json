@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-22",
-   "end": "2026-12-19",
+   "start": "2026-11-23",
+   "end": "2026-12-20",
    "age_days": 3,
-   "queries": 216,
+   "queries": 211,
    "pages": 52,
    "stale": false
   },
@@ -17,46 +17,46 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 99,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-17",
-   "end": "2026-12-21",
+   "start": "2026-11-18",
+   "end": "2026-12-22",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
-   "pages": 147,
+   "pages": 149,
    "important": 17,
    "checked_oldest": "2026-12-21",
-   "checked_newest": "2026-12-22",
-   "age_days": 1,
-   "v2_rows": 147,
+   "checked_newest": "2026-12-23",
+   "age_days": 2,
+   "v2_rows": 149,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 21,
+   "age_days": 22,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-16",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-22"
+   "updated": "2026-12-23"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,37 +80,24 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-17",
-   "end": "2026-12-21"
+   "start": "2026-11-18",
+   "end": "2026-12-22"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 1,
-  "pages_with_sessions": 1,
+  "sessions": 0,
+  "pages_with_sessions": 0,
   "unattributed_sessions": 0,
-  "pages": [
-   {
-    "url": "https://mysticaldigits.com/",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 1,
-    "first": "2026-11-17",
-    "last": "2026-11-17",
-    "sources": {
-     "chatgpt.com": 1
-    },
-    "google_index": "Submitted and indexed"
-   }
-  ],
+  "pages": [],
   "pages_more": 0,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 1,
+   "inspected": 0,
    "not_indexed": 0,
    "not_inspected": 0
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 125,
+   "count": 126,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -140,7 +127,7 @@
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
      "clicks": 0,
-     "impressions": 90
+     "impressions": 87
     },
     {
      "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
@@ -276,7 +263,7 @@
    },
    {
     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 90,
+    "impressions": 87,
     "clicks": 0,
     "queries": 47,
     "intents": {
@@ -294,7 +281,7 @@
      },
      "what": {
       "queries": 4,
-      "impressions": 12
+      "impressions": 9
      }
     },
     "coverage": "lead+faq",
@@ -402,7 +389,7 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "impressions": 53,
+    "impressions": 51,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -412,7 +399,7 @@
      },
      "core": {
       "queries": 2,
-      "impressions": 3
+      "impressions": 2
      }
     },
     "coverage": "lead+faq",
@@ -434,17 +421,17 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "impressions": 48,
+    "impressions": 36,
     "clicks": 0,
-    "queries": 19,
+    "queries": 15,
     "intents": {
      "core": {
-      "queries": 11,
-      "impressions": 21
+      "queries": 7,
+      "impressions": 15
      },
      "what": {
       "queries": 8,
-      "impressions": 15
+      "impressions": 11
      }
     },
     "coverage": "lead+faq",
@@ -601,7 +588,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -616,10 +603,10 @@
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
   "checked": 16,
-  "listed": 2,
+  "listed": 3,
   "unknown_rows": 0,
   "known": 16,
-  "listed_known": 2,
+  "listed_known": 3,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -650,6 +637,20 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": false
+   },
+   {
+    "url": "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 1,
+    "impressions": 6,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
    }
   ],
   "pages_more": 0
@@ -658,13 +659,13 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 16,
   "lead": {
-   "yes": 13,
-   "partly": 3,
+   "yes": 14,
+   "partly": 2,
    "no": 0,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 3,
+   "yes": 4,
    "partly": 0,
    "no": 0
   },
@@ -687,19 +688,6 @@
      "How do I calculate my Chaldean name number?"
     ],
     "faq_weak_total": 1,
-    "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
-    "question": "8 Truths Why Astrology Is Nonsense in 2026",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words cover 1/3 terms of \"8 Truths Why Astrology Is Nonsense in 2026\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 6,
-    "faq_weak": [],
-    "faq_weak_total": 0,
     "draft": false
    },
    {
@@ -739,18 +727,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-22",
+  "crawled": "2026-12-23",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-24",
-   "end": "2026-12-21"
+   "start": "2026-11-25",
+   "end": "2026-12-22"
   },
   "prior": {
-   "start": "2026-10-27",
-   "end": "2026-11-23"
+   "start": "2026-10-28",
+   "end": "2026-11-24"
   },
   "sessions": 0,
   "prior_sessions": 5,
@@ -760,7 +748,7 @@
    "checked": 17,
    "eligible": 6,
    "index_and_crawl": 7,
-   "answer_first": 14
+   "answer_first": 15
   },
   "bing_ai": {
    "status": "missing",
@@ -771,8 +759,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-19 now)",
-  "updated": "2026-12-22"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-20 now)",
+  "updated": "2026-12-23"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -877,8 +865,24 @@
    "status": "new",
    "existing_action": null,
    "rank": 4
+  },
+  {
+   "key": "geo:original_evidence:mysticaldigits.com/the-wisdom-of-chinese-numerology",
+   "kind": "original_evidence",
+   "action": "on /the-wisdom-of-chinese-numerology/, add what you tested, measured or photographed yourself",
+   "page": "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 6 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 6,
+   "est": "est. 6 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
   }
  ],
- "actions_total": 4,
- "actions_new": 4
+ "actions_total": 5,
+ "actions_new": 5
 }

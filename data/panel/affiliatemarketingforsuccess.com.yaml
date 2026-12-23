@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Grammarly ai detector vs turnitin
+    monitor: buyer
+    from: grammarly ai detector vs turnitin
+    source: search 5 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: Tell me step by step how to generate $1000/wk using an amazon associate account
+    monitor: buyer
+    from: tell me step by step how to generate $1000/wk using an amazon associate account
+    source: search 3 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: What is amazon looking for when they review my platform as a amazon affiliate but you are starting out
+    monitor: buyer
+    from: what is amazon looking for when they review my platform as a amazon affiliate but you are starting out
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: Is grammarly considered ai in turnitin
+    monitor: buyer
+    from: is grammarly considered ai in turnitin
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: What are youtube afflite links
+    monitor: buyer
+    from: what are youtube afflite links
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Can one join more than one affiliate programs?
+    monitor: buyer
+    from: can one join more than one affiliate programs?
+    source: search 1 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

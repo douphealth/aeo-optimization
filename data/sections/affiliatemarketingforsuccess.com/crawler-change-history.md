@@ -1,3 +1,8 @@
+- 2026-12-23 · 4 regressions · 0 fixes
+  - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host ·  · dropped from the sitemap
+  - REGRESSION https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison ·  · dropped from the sitemap
 - 2026-12-19 · 1 regressions · 0 fixes
   - REGRESSION https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners ·  · dropped from the sitemap
 - 2026-12-10 · 2 regressions · 0 fixes

@@ -1,14 +1,14 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 463 articles
+- AEO page score: 86/100 over 460 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 470 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 13
+- Crawlers: 467 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Open actions: 12
 - Google index: 147/470 sitemap URLs indexed (31%) · 140 crawled-not-indexed · 47 discovered · 14 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 18 clicks · 2508 impressions · position 28.0 · 1 findings (period-over-period (api))
 - 90-day plan: +1638 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -17,14 +17,13 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 323 | Stop bulk date changes: 54 of 446 posts (12%) on efficientgptprompts.com changed their sitemap date on 2026-12-21 without an engine save. Change a page's date o | quality | grouped | open | 2026-12-12 |  |
+| 323 | Stop bulk date changes: 391 of 443 posts (88%) on efficientgptprompts.com changed their sitemap date on 2026-12-22 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
 | 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 10 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 324 | put the URLs back in the sitemap on 1 page(s), e.g. https://efficientgptprompts.com/shop | crawler monitor | owner | open | 2026-12-12 |  |
+| 324 | put the URLs back in the sitemap on 3 page(s), e.g. https://efficientgptprompts.com/fantasy-adventure-quests | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 5 new/updated page(s), e.g. /the-secret-society-conspiracy/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 52 | shorten the title on 5 new/updated page(s), e.g. / | publish-to-index | owner | open | 2026-11-28 |  |
 | 228 | add Article/BlogPosting schema on 11 new/updated page(s), e.g. /writing-prompt-pack/ | publish-to-index | owner | open | 2026-12-03 |  |
-| 396 | serve GPTBot the full page on 1 new/updated page(s), e.g. /contact/ | publish-to-index | agent | open | 2026-12-22 |  |
 | 388 | add a relevant affiliate recommendation, display ads or an email opt-in on /boarding-school-ya-story-prompts/ | monetization | grouped | open | 2026-12-21 |  |
 | 389 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /claude-project-instructions-legal-contract-redlining/ | monetization | grouped | open | 2026-12-21 |  |
 | 95 | 61 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
@@ -36,6 +35,7 @@ _Generated 2026-12-22 from data/ by the AEO engine. Do not edit by hand: change 
 | 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
 | 332 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 375 | fix the errors Search Console reports in /post-sitemap.xml | index:sitemap_errors | watch | open | 2026-12-21 |  |
+| 396 | serve GPTBot the full page on 1 new/updated page(s), e.g. /contact/ | publish-to-index | agent | done | 2026-12-22 | 2026-12-23 |
 | 229 | set an og:image on 2 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-22 |
 | 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | owner | done | 2026-11-28 | 2026-12-21 |
 | 355 | add a relevant affiliate recommendation, display ads or an email opt-in on /life-lessons-and-morals-story-ideas/ | monetization | owner | done | 2026-12-14 | 2026-12-21 |
@@ -107,6 +107,10 @@ Non-overlapping estimate: **+1638 organic clicks a month** across 182 pages afte
 
 ## Crawler change history
 
+- 2026-12-23 · 3 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/fantasy-adventure-quests ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/lost-civilization-adventure-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/technology-and-society-essay-prompts ·  · dropped from the sitemap
 - 2026-12-21 · 1 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/shop ·  · dropped from the sitemap
 - 2026-12-19 · 19 regressions · 0 fixes
@@ -234,9 +238,9 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://efficientgptprompts.com/alternative-reality-plots/ | 0 | 0 | 2026-12-11 | — |
-| https://efficientgptprompts.com/review-methodology/ | 0 | 0 | 2026-09-20 | — |
-| https://efficientgptprompts.com/the-road-not-taken-alternative-history/ | 0 | 0 | 2026-12-11 | — |
+| https://efficientgptprompts.com/alternative-reality-plots/ | 0 | 0 | 2026-12-22 | — |
+| https://efficientgptprompts.com/review-methodology/ | 0 | 0 | 2026-12-18 | — |
+| https://efficientgptprompts.com/the-road-not-taken-alternative-history/ | 0 | 0 | 2026-12-22 | — |
 
 ## Weekly results
 
@@ -253,6 +257,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-18 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -278,7 +283,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-22_
+_Week to 2026-12-23_
 
 ## Docs answerability
 

@@ -1,0 +1,24 @@
+{
+ "updated": "2026-12-23",
+ "row": 395,
+ "patches": [
+  {
+   "url": "https://gearuptofit.com/calculators/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/calculators/#article",
+    "mainEntityOfPage": "https://gearuptofit.com/calculators/",
+    "headline": "Free Fitness & Running Calculators | GearUpToFit",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-09-03",
+    "dateModified": "2026-12-18",
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-23"
+  }
+ ]
+}

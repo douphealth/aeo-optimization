@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-09",
-    "modified": 198,
-    "share": 0.489,
-    "engine": 1
-   },
    {
     "date": "2026-12-10",
     "modified": 18,
@@ -78,6 +72,12 @@
     "date": "2026-12-21",
     "modified": 14,
     "share": 0.035,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-23",
+    "modified": 1,
+    "share": 0.002,
     "engine": 0
    }
   ],
@@ -402,7 +402,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
-   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) - Gear Up to Fit",
+   "title": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -413,7 +413,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
-   "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews - Gear Up to Fit",
+   "title": "Best Running Shoes for Shin Splints 2026: Expert Reviews | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -424,7 +424,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
-   "title": "7 Best Running Shoes for Supination & High Arches (2026) - Gear Up to Fit",
+   "title": "7 Best Running Shoes for Supination & High Arches (2026) | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -569,17 +569,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
-   "title": "Nike Pegasus Turbo Review: ZoomX Performance and Durability | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 14,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/saucony-endorphin-azura/",
    "title": "Saucony Endorphin Azura Review: Specs, Ride Feel, Comparisons | GearUpToFit",
    "intent": "review",
@@ -618,7 +607,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/best-manuka-honey/",
-   "title": "10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide - Gear Up to Fit",
+   "title": "10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -794,6 +783,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+   "title": "Nike Pegasus Turbo Review: ZoomX Performance and Durability | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 12,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/nutrition/ranking-the-best-raspberry-ketone-supplements/",
    "title": "Raspberry Ketone Supplements in 2025: Benefits & Safety Guides | GearUpToFit",
    "intent": "best",
@@ -820,7 +820,8 @@
    "title": "Best Triathlon Watches (2026): 5 Multisport Picks | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand"
+    "first_hand",
+    "citations"
    ],
    "affiliate_links": 11,
    "clicks_28d": 0
@@ -1106,16 +1107,6 @@
     "first_hand",
     "methodology",
     "citations"
-   ],
-   "affiliate_links": 8,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/running/garmin-enduro-3/",
-   "title": "Garmin Enduro 3 Review: GPS Battery Life and Solar Limits | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand"
    ],
    "affiliate_links": 8,
    "clicks_28d": 0
@@ -1414,6 +1405,16 @@
     "first_hand",
     "methodology",
     "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/running/garmin-enduro-3/",
+   "title": "Garmin Enduro 3 Review: GPS Battery Life and Solar Limits | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -1802,17 +1803,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/amazfit-gts-4-mini-review/",
-   "title": "Amazfit GTS 4 Mini Review: The Best Fitness Smartwatch of 2025 | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/brooks-glycerin-flex/",
    "title": "Brooks Glycerin Flex Review 2026: Cushioned Daily Trainer That Lets Your Foot Move | GearUpToFit",
    "intent": "review",
@@ -1853,17 +1843,6 @@
     "first_hand",
     "methodology",
     "own_photos"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/garmin-forerunner-265/",
-   "title": "Garmin Forerunner 265 Review: Uncover Expert Tips & Features | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -2117,6 +2096,17 @@
   {
    "url": "https://gearuptofit.com/review/galaxy-watch-ultra/",
    "title": "Samsung Watch Ultra Tips: Maximize Your Device’s Features | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 3,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-265/",
+   "title": "Garmin Forerunner 265 Review: Uncover Expert Tips & Features | GearUpToFit",
    "intent": "review",
    "missing": [
     "first_hand",
@@ -2382,24 +2372,23 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/amazfit-gts-4-mini-review/",
+   "title": "Amazfit GTS 4 Mini Review: The Best Fitness Smartwatch of 2025 | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
    "title": "Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits | GearUpToFit",
    "intent": "review",
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
-   ],
-   "affiliate_links": 2,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/nike-vomero-18/",
-   "title": "Nike Vomero 18 Review 2026: The Most Cushioned Daily Trainer | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
     "own_photos",
     "citations"
    ],
@@ -2516,6 +2505,18 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/nike-vomero-18/",
+   "title": "Nike Vomero 18 Review 2026: The Most Cushioned Daily Trainer | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 1,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/oneplus-watch-3/",
    "title": "OnePlus Watch 3 Review: The Top Android Smartwatch for 2025 | GearUpToFit",
    "intent": "review",
@@ -2540,7 +2541,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
   "audited": 526,
   "wordpress_day": "2026-12-16",

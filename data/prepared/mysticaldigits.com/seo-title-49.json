@@ -1,22 +1,7 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "row": 49,
  "proposals": [
-  {
-   "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
-   "current": "Twin Flame Numerology: Reflective Patterns, Limits, and Relationship Safety | Mystical Digits",
-   "title": "Twin Flame Numerology",
-   "how": "the current title's leading part",
-   "ymyl_or_product": true,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
-    "decision": "set",
-    "note": "{\"title\": \"Twin Flame Numerology\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/ \"title=Twin Flame Numerology\"",
-   "checked": "2026-12-18"
-  },
   {
    "url": "https://mysticaldigits.com/numerology-spiritual-practices/",
    "current": "Numerology Meaning: 2026 Guide & Life Path Number | Mystical Digits",

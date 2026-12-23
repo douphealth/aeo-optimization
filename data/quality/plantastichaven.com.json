@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-09",
-    "modified": 16,
-    "share": 0.119,
-    "engine": 0
-   },
    {
     "date": "2026-12-12",
     "modified": 9,
@@ -55,6 +49,12 @@
     "modified": 33,
     "share": 0.246,
     "engine": 0
+   },
+   {
+    "date": "2026-12-22",
+    "modified": 10,
+    "share": 0.075,
+    "engine": 0
    }
   ],
   "max_share": 0.858,
@@ -65,8 +65,8 @@
    "owner_modified": 33,
    "engine": 0,
    "posts": 134,
-   "visible": 33,
-   "clicks_28d": 4,
+   "visible": 31,
+   "clicks_28d": 1,
    "urls": [
     "https://plantastichaven.com/philodendron-micans-care/",
     "https://plantastichaven.com/humidity-and-spider-plants/",
@@ -89,13 +89,11 @@
     "https://plantastichaven.com/snake-plant-light-requirements/",
     "https://plantastichaven.com/monstera-yellow-leaves/",
     "https://plantastichaven.com/monstera-watering-guide/",
-    "https://plantastichaven.com/yellow-house-plants/",
     "https://plantastichaven.com/snake-plant-leaves-curling-causes-and-fixes/",
     "https://plantastichaven.com/houseplant-subscription-boxes/",
     "https://plantastichaven.com/houseplants-with-fragrant-flowers/",
     "https://plantastichaven.com/pet-friendly-houseplants/",
     "https://plantastichaven.com/troubleshooting-philodendron-plants/",
-    "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
     "https://plantastichaven.com/philodendron-imperial-red-care/",
     "https://plantastichaven.com/where-to-buy-a-philodendron/",
     "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
@@ -276,7 +274,7 @@
   },
   {
    "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
-   "title": "Best Pot for a Spider Plant: Size, Drainage & When to Repot",
+   "title": "Spider Plant Pot Size: Best Pot, Size Chart & When to Repot",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -345,7 +343,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-18",

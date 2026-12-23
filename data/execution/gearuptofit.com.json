@@ -24,15 +24,15 @@
  },
  "27": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "status": "done",
-  "summary": "112 of 120 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 120 of 382 page(s) covered so far, 262 next run",
+  "summary": "130 of 140 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 140 of 385 page(s) covered so far, 245 next run",
   "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
   "closed": false,
-  "covered": 120,
-  "of": 382,
-  "prepared_items": 112,
-  "batch_seconds": 5.075659,
+  "covered": 140,
+  "of": 385,
+  "prepared_items": 130,
+  "batch_seconds": 5.217621,
   "batch_rows": 1
  },
  "255": {
@@ -82,5 +82,18 @@
   "summary": "re-fetched 2026-12-10: all 3 page(s) show the claimed state (validate.refetch)",
   "prepared": "data/research/gearuptofit.com/validate-288.json",
   "closed": true
+ },
+ "395": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-23",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 1 of 1 page(s)",
+  "prepared": "data/prepared/gearuptofit.com/article-schema-395.json",
+  "closed": false,
+  "covered": 1,
+  "of": 1,
+  "prepared_items": 1,
+  "batch_seconds": 1.051512,
+  "batch_rows": 1
  }
 }

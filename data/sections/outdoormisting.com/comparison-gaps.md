@@ -2,4 +2,4 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/ | 8.0 | 0.0 | — | — |
+| https://www.outdoormisting.com/user-reviews-outdoor-cooling-solutions/ | 13.0 | 0.0 | — | — |

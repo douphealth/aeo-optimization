@@ -1,9 +1,9 @@
-**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-22..2026-12-19
+**Status: not_tracked** · GA4 recorded no revenue of any kind in any channel, 2026-11-23..2026-12-20
 
-- Period 2026-11-22..2026-12-19 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
-- Organic Search: 266 sessions · revenue missing (not tracked)
+- Period 2026-11-23..2026-12-20 (28 days, aligned with gsc) · GA4 session default channel group, property reporting attribution model
+- Organic Search: 255 sessions · revenue missing (not tracked)
 - Revenue per organic visit: missing · excludes affiliate commissions
-- 4 affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured), 2026-11-24..2026-12-21
+- 4 affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured), 2026-11-25..2026-12-22
 
 **Tracking gaps**
 - GA4 records no revenue: revenue per visit is missing, not zero: 0 revenue, purchases and ad revenue in every channel; 0 ad impressions → Link AdSense or Ad Manager in GA4 (Admin > Product links), or send purchase / ad_impression events with value and currency

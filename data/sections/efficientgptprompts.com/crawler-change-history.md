@@ -1,3 +1,7 @@
+- 2026-12-23 · 3 regressions · 0 fixes
+  - REGRESSION https://efficientgptprompts.com/fantasy-adventure-quests ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/lost-civilization-adventure-prompts ·  · dropped from the sitemap
+  - REGRESSION https://efficientgptprompts.com/technology-and-society-essay-prompts ·  · dropped from the sitemap
 - 2026-12-21 · 1 regressions · 0 fixes
   - REGRESSION https://efficientgptprompts.com/shop ·  · dropped from the sitemap
 - 2026-12-19 · 19 regressions · 0 fixes

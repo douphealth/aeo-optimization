@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,104 +9,117 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-09",
-    "modified": 6,
-    "share": 0.079,
-    "engine": 0
-   },
-   {
     "date": "2026-12-10",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-12",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-13",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-14",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-15",
     "modified": 12,
-    "share": 0.158,
+    "share": 0.167,
     "engine": 0
    },
    {
     "date": "2026-12-16",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-17",
     "modified": 9,
-    "share": 0.118,
+    "share": 0.125,
     "engine": 0
    },
    {
     "date": "2026-12-18",
     "modified": 4,
-    "share": 0.053,
+    "share": 0.056,
     "engine": 0
    },
    {
     "date": "2026-12-19",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-20",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
     "engine": 0
    },
    {
     "date": "2026-12-21",
     "modified": 1,
-    "share": 0.013,
+    "share": 0.014,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-22",
+    "modified": 22,
+    "share": 0.306,
     "engine": 0
    }
   ],
-  "max_share": 0.158,
+  "max_share": 0.306,
   "alert": true,
-  "posts": 76,
+  "posts": 72,
   "bulk": {
-   "date": "2026-12-17",
-   "owner_modified": 9,
+   "date": "2026-12-22",
+   "owner_modified": 22,
    "engine": 0,
-   "posts": 76,
-   "visible": 9,
+   "posts": 72,
+   "visible": 22,
    "clicks_28d": 0,
    "urls": [
-    "https://affiliatemarketingforsuccess.com/review/bramework-review/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
+    "https://affiliatemarketingforsuccess.com/blog/",
+    "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
+    "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
+    "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
+    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
+    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
+    "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
+    "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
+    "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
     "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
-    "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
-    "https://affiliatemarketingforsuccess.com/tools/content-idea-generator/",
-    "https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/",
-    "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/"
+    "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
+    "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
+    "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
+    "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+    "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
+    "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/"
    ]
   }
  },
@@ -116,6 +129,7 @@
    "title": "QuillBot Review: Is the Paraphraser and Grammar Tool Worth It?",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 5,
@@ -126,6 +140,7 @@
    "title": "Originality.ai Review: AI Detector Accuracy Tested",
    "intent": "review",
    "missing": [
+    "first_hand",
     "methodology"
    ],
    "affiliate_links": 2,
@@ -133,13 +148,13 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
-  "audited": 92,
+  "audited": 88,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 314,
   "wordpress_complete": true,
-  "stale_year_pages": 54,
+  "stale_year_pages": 55,
   "claim_pages": 53,
   "refreshable_pages": 53,
   "info_only_pages": 44,
@@ -579,6 +594,37 @@
     "refreshable": true
    },
    {
+    "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+    "title": "ConvertKit Pricing 2026: Plans, Hidden Costs & Savings",
+    "source": "audit+wordpress",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Older reviews may still show lower prices, because Kit raised them in 2025.",
+      "source": "audit"
+     }
+    ],
+    "claims": [
+     {
+      "kind": "money",
+      "text": "I almost wasted $1,440 last year.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "result",
+      "text": "Real numbers: When I downgraded from Pro to Creator on one of my sites, my open rates stayed at 31%, click rates stayed at 4.2%, and my revenue from email actually increased by 8% because I focused more on content and less on features.",
+      "source": "wordpress"
+     },
+     {
+      "kind": "money",
+      "text": "For $25/month vs $59/month, that 23-minute response saved my $2,400 launch.",
+      "source": "wordpress"
+     }
+    ],
+    "refreshable": true
+   },
+   {
     "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
     "title": "Walmart Affiliate Program Guide: 2026 Commissions & Review",
     "source": "wordpress",
@@ -621,30 +667,6 @@
      {
       "kind": "result",
       "text": "Boosted my open rate to 43%.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
-    "title": "ConvertKit Pricing 2026: Plans, Hidden Costs & Savings",
-    "source": "audit+wordpress",
-    "stale_years": [],
-    "claims": [
-     {
-      "kind": "money",
-      "text": "I almost wasted $1,440 last year.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "result",
-      "text": "Real numbers: When I downgraded from Pro to Creator on one of my sites, my open rates stayed at 31%, click rates stayed at 4.2%, and my revenue from email actually increased by 8% because I focused more on content and less on features.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "money",
-      "text": "For $25/month vs $59/month, that 23-minute response saved my $2,400 launch.",
       "source": "wordpress"
      }
     ],

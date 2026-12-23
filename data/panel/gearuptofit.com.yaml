@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Zone delivery diet pills reviews scam alert cost today
+    monitor: buyer
+    from: zone delivery diet pills reviews scam alert cost today
+    source: search 63 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: How does glycogen act as an energy source
+    monitor: buyer
+    from: how does glycogen act as an energy source
+    source: search 49 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Garmin forerunner 70 vs 165
+    monitor: buyer
+    from: garmin forerunner 70 vs 165
+    source: search 48 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What is stored as glycogen
+    monitor: buyer
+    from: what is stored as glycogen
+    source: search 31 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: Difference between walking and jogging
+    monitor: buyer
+    from: difference between walking and jogging
+    source: search 21 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Apple watch best use for ultra 2
+    monitor: buyer
+    from: apple watch best use for ultra 2
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

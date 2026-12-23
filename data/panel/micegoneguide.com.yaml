@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-23'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 9
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: Do humane mouse traps work
+    monitor: buyer
+    from: do humane mouse traps work
+    source: search 68 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: How to exterminate mice
+    monitor: buyer
+    from: how to exterminate mice
+    source: search 43 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: How to get mice out of a long island attic
+    monitor: buyer
+    from: how to get mice out of a long island attic
+    source: search 11 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: How long are mice pregnant
+    monitor: buyer
+    from: how long are mice pregnant
+    source: search 11 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: How to get rid of rodents in walls
+    monitor: buyer
+    from: how to get rid of rodents in walls
+    source: search 10 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: How to get a mouse out of your car
+    monitor: buyer
+    from: how to get a mouse out of your car
+    source: search 8 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-16'
   status: awaiting owner
   quota:

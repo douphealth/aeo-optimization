@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "row": 52,
  "proposals": [
   {
@@ -15,21 +15,6 @@
     "note": "{\"title\": \"Offer Positioning Prompt: B2B Messaging Workflow\"}"
    },
    "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/offer-positioning-prompt/ \"title=Offer Positioning Prompt: B2B Messaging Workflow\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
-   "current": "Healing and Love: Overcoming Personal Traumas | EfficientGPTPrompts",
-   "title": "Healing and Love: Overcoming Personal Traumas",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/",
-    "decision": "set",
-    "note": "{\"title\": \"Healing and Love: Overcoming Personal Traumas\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/healing-and-love-overcoming-personal-traumas/ \"title=Healing and Love: Overcoming Personal Traumas\"",
    "checked": "2026-12-11"
   },
   {
@@ -78,51 +63,6 @@
    "checked": "2026-12-11"
   },
   {
-   "url": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
-   "current": "The Relationship Between Science and Religion | EfficientGPTPrompts",
-   "title": "The Relationship Between Science and Religion",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
-    "decision": "set",
-    "note": "{\"title\": \"The Relationship Between Science and Religion\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-relationship-between-science-and-religion/ \"title=The Relationship Between Science and Religion\"",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
-   "current": "The Role of Leadership in Organizational Success | EfficientGPTPrompts",
-   "title": "The Role of Leadership in Organizational Success",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
-    "decision": "set",
-    "note": "{\"title\": \"The Role of Leadership in Organizational Success\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/ \"title=The Role of Leadership in Organizational Success\"",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
-   "current": "The Art of Storytelling in Different Cultures | EfficientGPTPrompts",
-   "title": "The Art of Storytelling in Different Cultures",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/",
-    "decision": "set",
-    "note": "{\"title\": \"The Art of Storytelling in Different Cultures\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-art-of-storytelling-in-different-cultures/ \"title=The Art of Storytelling in Different Cultures\"",
-   "checked": "2026-12-19"
-  },
-  {
    "url": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
    "current": "Inner Demons: Psychological Thriller Prompts | EfficientGPTPrompts",
    "title": "Inner Demons: Psychological Thriller Prompts",
@@ -135,21 +75,6 @@
     "note": "{\"title\": \"Inner Demons: Psychological Thriller Prompts\"}"
    },
    "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/ \"title=Inner Demons: Psychological Thriller Prompts\"",
-   "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
-   "current": "LGBTQ+ Love Stories: Diversity and Acceptance | EfficientGPTPrompts",
-   "title": "LGBTQ+ Love Stories: Diversity and Acceptance",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/",
-    "decision": "set",
-    "note": "{\"title\": \"LGBTQ+ Love Stories: Diversity and Acceptance\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/lgbtq-love-stories-diversity-and-acceptance/ \"title=LGBTQ+ Love Stories: Diversity and Acceptance\"",
    "checked": "2026-12-19"
   }
  ]

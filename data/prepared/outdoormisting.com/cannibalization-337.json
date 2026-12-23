@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-23",
  "row": 337,
  "pages": [
   {
@@ -56,7 +56,8 @@
     "gsc_impressions": 16903.0,
     "bing_clicks": 55.0,
     "ga4_sessions": 0.0
-   }
+   },
+   "checked": "2026-12-15"
   },
   {
    "url": "https://outdoormisting.com/popular-outdoor-cooling-brands/",
@@ -112,7 +113,8 @@
     "gsc_impressions": 4325.0,
     "bing_clicks": 11.0,
     "ga4_sessions": 0.0
-   }
+   },
+   "checked": "2026-12-15"
   }
  ],
  "overlap": 0.32,

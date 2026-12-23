@@ -11491,7 +11491,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -11544,14 +11547,17 @@
     },
     "14": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-06",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/fairy-tale-rewriting-ideas": {
    "url": "https://efficientgptprompts.com/fairy-tale-rewriting-ideas/",
@@ -11577,7 +11583,10 @@
       },
       "14": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-06",
@@ -11601,14 +11610,17 @@
     },
     "14": {
      "due": "2026-12-23",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-06",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts": {
    "url": "https://efficientgptprompts.com/anxiety-and-stress-relief-journal-prompts/",
@@ -13372,7 +13384,10 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "14": {
        "due": "2026-12-30",

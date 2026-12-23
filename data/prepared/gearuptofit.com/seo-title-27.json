@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "row": 27,
  "proposals": [
   {
@@ -1745,6 +1745,292 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/what-are-resistance-bands-good-for/ \"title=Resistance Band Benefits: Transform Your Strength in 2025\"",
    "checked": "2026-12-22"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
+   "current": "Waist Trainers for Weight Loss: What They Can and Cannot Do | GearUpToFit",
+   "title": "Waist Trainers for Weight Loss: What They Can and Cannot Do",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Waist Trainers for Weight Loss: What They Can and Cannot Do\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/ \"title=Waist Trainers for Weight Loss: What They Can and Cannot Do\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
+   "current": "Calorie Cycling Guide: Proven Strategies for Rapid Weight Loss | GearUpToFit",
+   "title": "Calorie Cycling Guide",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Calorie Cycling Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/ \"title=Calorie Cycling Guide\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/running/creatine-for-runners/",
+   "current": "Creatine for Runners: Benefits, Weight Gain & Dosage (2026) | GearUpToFit",
+   "title": "Creatine for Runners: Benefits, Weight Gain & Dosage (2026)",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/creatine-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Creatine for Runners: Benefits, Weight Gain & Dosage (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/creatine-for-runners/ \"title=Creatine for Runners: Benefits, Weight Gain & Dosage (2026)\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/smartwatch-awards/",
+   "current": "Smartwatch Awards 2026: Best Watches by Phone, Fitness, Battery, Health & Value | GearUpToFit",
+   "title": "Smartwatch Awards 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/smartwatch-awards/",
+    "decision": "set",
+    "note": "{\"title\": \"Smartwatch Awards 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/smartwatch-awards/ \"title=Smartwatch Awards 2026\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
+   "current": "Garmin Enduro 4 vs Enduro 3 2026: Price, Battery, Specs & Upgrade Advice | GearUpToFit",
+   "title": "Garmin Enduro 4 vs Enduro 3 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Enduro 4 vs Enduro 3 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-enduro-4-vs-enduro-3/ \"title=Garmin Enduro 4 vs Enduro 3 2026\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-4/",
+   "current": "COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE | GearUpToFit",
+   "title": "COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/coros-pace-4/",
+    "decision": "set",
+    "note": "{\"title\": \"COROS Pace 4 Review \\u2014 AMOLED, Better HR Accuracy & Voice RPE\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/coros-pace-4/ \"title=COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+   "current": "Best Running Shoes Without a Carbon Plate: Fast, Comfortable | GearUpToFit",
+   "title": "Best Running Shoes Without a Carbon Plate: Fast, Comfortable",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes Without a Carbon Plate: Fast, Comfortable\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/ \"title=Best Running Shoes Without a Carbon Plate: Fast, Comfortable\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+   "current": "Best Electrolyte Powders for Runners (2026): 10 Smart Picks for Long Runs, Heat & Marathons | GearUpToFit",
+   "title": "Best Electrolyte Powders for Runners (2026)",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Electrolyte Powders for Runners (2026)\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-electrolyte-powders-for-runners/ \"title=Best Electrolyte Powders for Runners (2026)\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-daily-running-shoes/",
+   "current": "Best Daily Running Shoes 2026: Top Daily Trainers Ranked | GearUpToFit",
+   "title": "Best Daily Running Shoes 2026: Top Daily Trainers Ranked",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-daily-running-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Daily Running Shoes 2026: Top Daily Trainers Ranked\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-daily-running-shoes/ \"title=Best Daily Running Shoes 2026: Top Daily Trainers Ranked\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-superblast-3/",
+   "current": "ASICS Superblast 3 Review: High-Stack, Plate-Free Long-Run Trainer | GearUpToFit",
+   "title": "ASICS Superblast 3 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-superblast-3/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Superblast 3 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-superblast-3/ \"title=ASICS Superblast 3 Review\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
+   "current": "Asics Gel Nimbus 28 Review — Lighter, Comfort-First Trainer | GearUpToFit",
+   "title": "Asics Gel Nimbus 28 Review — Lighter, Comfort-First Trainer",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-gel-nimbus-28/",
+    "decision": "set",
+    "note": "{\"title\": \"Asics Gel Nimbus 28 Review \\u2014 Lighter, Comfort-First Trainer\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-gel-nimbus-28/ \"title=Asics Gel Nimbus 28 Review — Lighter, Comfort-First Trainer\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-t-rex-ultra-2/",
+   "current": "Amazfit T-Rex Ultra 2 Review 2026:The Toughest Outdoor GPS Watch Under $400? | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-falcon/",
+   "current": "Amazfit Falcon Review 2026: Premium Titanium GPS Watch | GearUpToFit",
+   "title": "Amazfit Falcon Review 2026: Premium Titanium GPS Watch",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/amazfit-falcon/",
+    "decision": "set",
+    "note": "{\"title\": \"Amazfit Falcon Review 2026: Premium Titanium GPS Watch\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/amazfit-falcon/ \"title=Amazfit Falcon Review 2026: Premium Titanium GPS Watch\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
+   "current": "Adidas Adizero Dropset Pro Review: HYROX and Training Shoe | GearUpToFit",
+   "title": "Adidas Adizero Dropset Pro Review: HYROX and Training Shoe",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas Adizero Dropset Pro Review: HYROX and Training Shoe\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-adizero-dropset-pro/ \"title=Adidas Adizero Dropset Pro Review: HYROX and Training Shoe\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-adizero-adios-pro-evo-3/",
+   "current": "Adidas Adizero Adios Pro Evo 3 Review 2026: Is the $500 Supershoe Worth It? | GearUpToFit",
+   "title": "Adidas Adizero Adios Pro Evo 3 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-adizero-adios-pro-evo-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas Adizero Adios Pro Evo 3 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-adizero-adios-pro-evo-3/ \"title=Adidas Adizero Adios Pro Evo 3 Review 2026\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/eat-like-a-celebrity-and-dont-get-fat/",
+   "current": "Celebrity Diet Secrets for Proven Weight Loss & Portion Control Tips | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
+   "current": "7 Proven Foods to Boost Your Metabolism Fast and Naturally | GearUpToFit",
+   "title": "7 Proven Foods to Boost Your Metabolism Fast and Naturally",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Proven Foods to Boost Your Metabolism Fast and Naturally\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/best-foods-for-increasing-metabolism/ \"title=7 Proven Foods to Boost Your Metabolism Fast and Naturally\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/what-time-does-planet-fitness-close/",
+   "current": "Planet Fitness Hours: What Time Does Planet Fitness Close? | GearUpToFit",
+   "title": "Planet Fitness Hours",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/fitness/what-time-does-planet-fitness-close/",
+    "decision": "set",
+    "note": "{\"title\": \"Planet Fitness Hours\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/what-time-does-planet-fitness-close/ \"title=Planet Fitness Hours\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/",
+   "current": "Psychology of Fitness: Motivation, Discipline and Success | GearUpToFit",
+   "title": "Psychology of Fitness: Motivation, Discipline and Success",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/",
+    "decision": "set",
+    "note": "{\"title\": \"Psychology of Fitness: Motivation, Discipline and Success\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/the-psychology-of-fitness-motivation-discipline-and-success/ \"title=Psychology of Fitness: Motivation, Discipline and Success\"",
+   "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/",
+   "current": "Signs of Cardio Overtraining: How to Prevent Injury & Burnout | GearUpToFit",
+   "title": "Signs of Cardio Overtraining",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/",
+    "decision": "set",
+    "note": "{\"title\": \"Signs of Cardio Overtraining\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/ \"title=Signs of Cardio Overtraining\"",
+   "checked": "2026-12-23"
   }
  ]
 }

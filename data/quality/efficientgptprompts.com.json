@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,21 +9,15 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-09",
-    "modified": 16,
-    "share": 0.036,
-    "engine": 5
-   },
-   {
     "date": "2026-12-10",
     "modified": 14,
-    "share": 0.031,
+    "share": 0.032,
     "engine": 5
    },
    {
     "date": "2026-12-11",
     "modified": 375,
-    "share": 0.841,
+    "share": 0.847,
     "engine": 0
    },
    {
@@ -41,95 +35,107 @@
    {
     "date": "2026-12-16",
     "modified": 371,
-    "share": 0.832,
+    "share": 0.837,
     "engine": 0
    },
    {
     "date": "2026-12-17",
     "modified": 2,
-    "share": 0.004,
+    "share": 0.005,
     "engine": 0
    },
    {
     "date": "2026-12-18",
     "modified": 433,
-    "share": 0.971,
+    "share": 0.977,
     "engine": 0
    },
    {
     "date": "2026-12-20",
     "modified": 212,
-    "share": 0.475,
+    "share": 0.479,
     "engine": 0
    },
    {
     "date": "2026-12-21",
     "modified": 54,
-    "share": 0.121,
+    "share": 0.122,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-22",
+    "modified": 391,
+    "share": 0.883,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-23",
+    "modified": 30,
+    "share": 0.068,
     "engine": 0
    }
   ],
-  "max_share": 0.971,
+  "max_share": 0.977,
   "alert": true,
-  "posts": 446,
+  "posts": 443,
   "bulk": {
-   "date": "2026-12-21",
-   "owner_modified": 54,
+   "date": "2026-12-22",
+   "owner_modified": 391,
    "engine": 0,
-   "posts": 446,
-   "visible": 54,
-   "clicks_28d": 1,
+   "posts": 443,
+   "visible": 391,
+   "clicks_28d": 7,
    "urls": [
-    "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
-    "https://efficientgptprompts.com/writing-as-a-career-insights-into-the-writing-profession/",
-    "https://efficientgptprompts.com/plot-development-creating-compelling-story-arcs-and-twists/",
-    "https://efficientgptprompts.com/historical-fiction-prompts-for-ya/",
-    "https://efficientgptprompts.com/the-age-of-exploration-voyages-and-discoveries/",
-    "https://efficientgptprompts.com/exploring-poetry-thematic-prompts/",
-    "https://efficientgptprompts.com/the-unsolved-case-of-a-vanishing-town/",
-    "https://efficientgptprompts.com/psychic-abilities-horror-prompts/",
-    "https://efficientgptprompts.com/aging-and-love-romance-in-later-years/",
-    "https://efficientgptprompts.com/the-future-of-democracy/",
-    "https://efficientgptprompts.com/revision-and-editing-polishing-your-writing-for-maximum-impact/",
-    "https://efficientgptprompts.com/artificial-intelligence-and-consciousness/",
-    "https://efficientgptprompts.com/romance-love-heartbreak-and-the-pursuit-of-happiness/",
-    "https://efficientgptprompts.com/the-renaissance-era-art-and-discovery/",
-    "https://efficientgptprompts.com/screenwriting-writing-for-film-and-television/",
-    "https://efficientgptprompts.com/the-golden-age-of-piracy-adventures-at-sea/",
-    "https://efficientgptprompts.com/virtual-reality-and-simulated-worlds/",
-    "https://efficientgptprompts.com/epic-fantasy-quests-magic-and-ancient-prophecies/",
-    "https://efficientgptprompts.com/scene-building-crafting-vivid-and-immersive-scenes/",
-    "https://efficientgptprompts.com/futuristic-tech-scenarios/",
-    "https://efficientgptprompts.com/body-horror-writing-ideas/",
-    "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
-    "https://efficientgptprompts.com/exploring-different-perspectives-writing-from-diverse-viewpoints/",
-    "https://efficientgptprompts.com/apocalyptic-horror-writing-prompts/",
-    "https://efficientgptprompts.com/mystery-and-thriller-unraveling-enigmas-suspenseful-plots-and-intriguing-characters/",
-    "https://efficientgptprompts.com/the-dance-of-time/",
-    "https://efficientgptprompts.com/reflections-in-a-cup-of-coffee/",
-    "https://efficientgptprompts.com/the-mysterious-lighthouse-riddle/",
-    "https://efficientgptprompts.com/love-and-art-creative-partnerships/",
-    "https://efficientgptprompts.com/travel-writing-capturing-the-essence-of-new-places-and-cultures/",
+    "https://efficientgptprompts.com/the-evolution-of-education/",
+    "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
+    "https://efficientgptprompts.com/student-life-opinion-piece-topics/",
     "https://efficientgptprompts.com/business-writing-effective-communication-for-the-workplace/",
-    "https://efficientgptprompts.com/life-balance-journal-prompts/",
-    "https://efficientgptprompts.com/imagining-your-ideal-future-self/",
-    "https://efficientgptprompts.com/the-psychology-of-social-media/",
-    "https://efficientgptprompts.com/the-crusades-religion-and-conflict/",
-    "https://efficientgptprompts.com/the-abandoned-asylum-secrets/",
-    "https://efficientgptprompts.com/the-cold-war-espionage-and-intrigue/",
-    "https://efficientgptprompts.com/the-haunted-village-whispers/",
-    "https://efficientgptprompts.com/the-corporate-espionage-game/",
-    "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-    "https://efficientgptprompts.com/the-ancient-curse-unleashed/",
-    "https://efficientgptprompts.com/the-lost-treasure-of-the-deep/",
-    "https://efficientgptprompts.com/the-politicians-deadly-secret/",
-    "https://efficientgptprompts.com/the-celebritys-last-night/",
-    "https://efficientgptprompts.com/the-ghost-ships-voyage/",
-    "https://efficientgptprompts.com/the-missing-heiress-puzzle/",
-    "https://efficientgptprompts.com/the-spys-last-mission/",
-    "https://efficientgptprompts.com/the-hidden-chamber-of-the-old-mansion/",
-    "https://efficientgptprompts.com/the-last-message-of-the-missing-journalist/",
-    "https://efficientgptprompts.com/the-wisdom-of-trees/"
+    "https://efficientgptprompts.com/lessons-learned-from-past-experiences/",
+    "https://efficientgptprompts.com/the-changing-landscape-of-news-media/",
+    "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
+    "https://efficientgptprompts.com/the-future-of-space-exploration/",
+    "https://efficientgptprompts.com/middle-school-debate-topics/",
+    "https://efficientgptprompts.com/personal-growth-journal-prompts/",
+    "https://efficientgptprompts.com/the-rise-of-renewable-energy/",
+    "https://efficientgptprompts.com/the-relationship-between-science-and-religion/",
+    "https://efficientgptprompts.com/creative-book-report-ideas/",
+    "https://efficientgptprompts.com/the-human-connection-relationship-prompts/",
+    "https://efficientgptprompts.com/laugh-out-loud-humor-writing-prompts/",
+    "https://efficientgptprompts.com/the-road-not-taken-alternative-history/",
+    "https://efficientgptprompts.com/crossroads-of-life-decision-making-prompts/",
+    "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+    "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+    "https://efficientgptprompts.com/into-the-abyss-horror-prompts/",
+    "https://efficientgptprompts.com/a-different-lens-diverse-perspectives-prompts/",
+    "https://efficientgptprompts.com/emotional-healing-journal-prompts/",
+    "https://efficientgptprompts.com/creative-storytelling-prompts-for-kids/",
+    "https://efficientgptprompts.com/elementary-science-discovery-prompts/",
+    "https://efficientgptprompts.com/persuasive-writing-topics-for-teenagers/",
+    "https://efficientgptprompts.com/social-studies-exploration-prompts/",
+    "https://efficientgptprompts.com/language-arts-poetic-devices-prompts/",
+    "https://efficientgptprompts.com/cultural-exploration-writing-prompts/",
+    "https://efficientgptprompts.com/creative-nonfiction-prompts-for-students/",
+    "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
+    "https://efficientgptprompts.com/social-media-and-youth-essay-topics/",
+    "https://efficientgptprompts.com/the-world-of-mythology-writing-prompts/",
+    "https://efficientgptprompts.com/opening-scene-hooks/",
+    "https://efficientgptprompts.com/character-conflict-scenarios/",
+    "https://efficientgptprompts.com/unconventional-love-stories/",
+    "https://efficientgptprompts.com/historical-drama-inspirations/",
+    "https://efficientgptprompts.com/sci-fi-universe-concepts/",
+    "https://efficientgptprompts.com/supernatural-and-paranormal-themes/",
+    "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
+    "https://efficientgptprompts.com/satirical-comedy-concepts/",
+    "https://efficientgptprompts.com/romantic-comedy-twists/",
+    "https://efficientgptprompts.com/sports-drama-inspirations/",
+    "https://efficientgptprompts.com/culturally-diverse-narratives/",
+    "https://efficientgptprompts.com/interstellar-exploration-prompts/",
+    "https://efficientgptprompts.com/episodic-series-concepts/",
+    "https://efficientgptprompts.com/alternative-reality-plots/",
+    "https://efficientgptprompts.com/magical-kingdoms-and-enchanted-realms/",
+    "https://efficientgptprompts.com/cyberpunk-dystopian-visions/",
+    "https://efficientgptprompts.com/parallel-universe-exploration/",
+    "https://efficientgptprompts.com/galactic-empires-and-political-intrigue/"
    ]
   }
  },
@@ -148,15 +154,15 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
-  "audited": 470,
-  "wordpress_day": "2026-12-16",
-  "wordpress_posts": 465,
+  "audited": 467,
+  "wordpress_day": "2026-12-23",
+  "wordpress_posts": 443,
   "wordpress_complete": true,
   "stale_year_pages": 0,
-  "claim_pages": 3,
-  "refreshable_pages": 3,
+  "claim_pages": 1,
+  "refreshable_pages": 1,
   "info_only_pages": 0,
   "pages": [
    {
@@ -168,34 +174,6 @@
      {
       "kind": "money",
       "text": "Whether you're pre-revenue or scaling past your first $1M ARR, these templates plug directly into your decision-making workflow — and when paired with our complete AI Prompt Library , they form a full-stack founder operating system.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
-    "title": "Magical Artifacts and Their Powers: The 2026 Definitive Guide for Writers, Game-Masters & World-Builders",
-    "source": "wordpress",
-    "stale_years": [],
-    "claims": [
-     {
-      "kind": "result",
-      "text": "From my own launch of a “Dragon-Scale Ring” PLF campaign, conversion rates jumped 29 % after I embedded a live mini-doc on how medieval blacksmiths forged fantasy metals .",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://efficientgptprompts.com/the-evolution-of-human-rights/",
-    "title": "The Evolution of Human Rights: A 2026 Expert's Guide From Hammurabi to AI Ethics",
-    "source": "wordpress",
-    "stale_years": [],
-    "claims": [
-     {
-      "kind": "result",
-      "text": "Example: “Check here to consent (Article 12: Privacy).” A/B tests on one of my partner SaaS tools boosted leads 22 % and cut chargebacks 38 % because clarity lowers suspicion.",
       "source": "wordpress"
      }
     ],

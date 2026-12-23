@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-09",
-    "modified": 7,
-    "share": 0.125,
-    "engine": 0
-   },
    {
     "date": "2026-12-10",
     "modified": 7,
@@ -142,11 +136,11 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
   "audited": 80,
-  "wordpress_day": "2026-12-16",
-  "wordpress_posts": 85,
+  "wordpress_day": "2026-12-23",
+  "wordpress_posts": 84,
   "wordpress_complete": true,
   "stale_year_pages": 1,
   "claim_pages": 0,

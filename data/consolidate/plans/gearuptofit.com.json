@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "share": 0.001,
  "blockers": [],
  "clusters": [
@@ -17,15 +17,15 @@
     "published": "",
     "title": "7 Healthy Ground Turkey Recipes for Weight Loss (2026)",
     "windows": {
-     "google": "2025-08-04..2026-12-19 web search only (the engine stores no image, Discover or News rows)",
-     "google_impressions": "2026-09-23..2026-12-19",
-     "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
-     "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
+     "google": "2025-08-04..2026-12-20 web search only (the engine stores no image, Discover or News rows)",
+     "google_impressions": "2026-09-24..2026-12-20",
+     "bing": "2025-09-05..2026-12-17 (67 weekly buckets)",
+     "backlinks": "Bing inbound links 2026-12-23 (partial: only the links Bing found)",
      "ga4": "2026-09-23..2026-12-21 (250003756)",
      "ai": "since 2026-10-03"
     },
     "inbound_links": 0,
-    "backlinks": "0 (Bing inbound links, 2026-12-16)"
+    "backlinks": "0 (Bing inbound links, 2026-12-23)"
    },
    "keeper_ok": false,
    "keeper_why": "owner edit: edited 2026-10-01 and no engine save explains it",
@@ -45,15 +45,15 @@
       "published": "",
       "title": "10 Healthy Ground Turkey Recipes for Weight Loss (2026)",
       "windows": {
-       "google": "2025-08-04..2026-12-19 web search only (the engine stores no image, Discover or News rows)",
-       "google_impressions": "2026-09-23..2026-12-19",
-       "bing": "2025-08-29..2026-12-17 (68 weekly buckets)",
-       "backlinks": "Bing inbound links 2026-12-16 (partial: only the links Bing found)",
+       "google": "2025-08-04..2026-12-20 web search only (the engine stores no image, Discover or News rows)",
+       "google_impressions": "2026-09-24..2026-12-20",
+       "bing": "2025-09-05..2026-12-17 (67 weekly buckets)",
+       "backlinks": "Bing inbound links 2026-12-23 (partial: only the links Bing found)",
        "ga4": "2026-09-23..2026-12-21 (250003756)",
        "ai": "since 2026-10-03"
       },
       "inbound_links": 0,
-      "backlinks": "0 (Bing inbound links, 2026-12-16)"
+      "backlinks": "0 (Bing inbound links, 2026-12-23)"
      },
      "similarity": {
       "cosine": 0.464,

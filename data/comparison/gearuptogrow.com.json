@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-23",
  "mode": "no_ai",
  "competitors": [],
  "pages": [
@@ -8,7 +8,7 @@
    "title": "Weekly Review Checklist: 20-Minute Template",
    "modified": "2026-12-15",
    "stale": false,
-   "impressions": 384.0,
+   "impressions": 428.0,
    "clicks": 1.0,
    "competitors": []
   },
@@ -17,26 +17,35 @@
    "title": "Pomodoro vs Deep Work: Which Focus Method Fits?",
    "modified": "2026-12-15",
    "stale": false,
-   "impressions": 70.0,
-   "clicks": 0.0,
+   "impressions": 61.0,
+   "clicks": 1.0,
    "competitors": []
   },
   {
    "url": "https://gearuptogrow.com/mental-wellness/burnout-vs-stress/",
    "title": "Burnout vs Stress: How to Tell the Difference & Recover",
-   "modified": "2026-12-01",
+   "modified": "2026-12-18",
    "stale": false,
-   "impressions": 23.0,
+   "impressions": 24.0,
    "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://gearuptogrow.com/productivity/interleaving-vs-blocked-practice/",
    "title": "Interleaving vs. Blocked Practice: The Evidence",
-   "modified": "2026-12-09",
+   "modified": "2026-12-20",
    "stale": false,
-   "impressions": 7.0,
+   "impressions": 8.0,
    "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://gearuptogrow.com/review-methodology/",
+   "title": "Review Methodology | Gear Up to Grow",
+   "modified": "2026-07-31",
+   "stale": true,
+   "impressions": 0,
+   "clicks": 0,
    "competitors": []
   }
  ],

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -9,21 +9,15 @@
  "edit_velocity": {
   "days": [
    {
-    "date": "2026-12-09",
-    "modified": 133,
-    "share": 1.081,
-    "engine": 0
-   },
-   {
     "date": "2026-12-10",
     "modified": 54,
-    "share": 0.439,
+    "share": 0.432,
     "engine": 0
    },
    {
     "date": "2026-12-11",
     "modified": 55,
-    "share": 0.447,
+    "share": 0.44,
     "engine": 0
    },
    {
@@ -35,67 +29,103 @@
    {
     "date": "2026-12-15",
     "modified": 9,
-    "share": 0.073,
+    "share": 0.072,
     "engine": 0
    },
    {
     "date": "2026-12-18",
     "modified": 84,
-    "share": 0.683,
+    "share": 0.672,
     "engine": 0
    },
    {
     "date": "2026-12-20",
     "modified": 43,
-    "share": 0.35,
+    "share": 0.344,
     "engine": 0
    },
    {
     "date": "2026-12-21",
     "modified": 14,
-    "share": 0.114,
+    "share": 0.112,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-22",
+    "modified": 40,
+    "share": 0.32,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-23",
+    "modified": 5,
+    "share": 0.04,
     "engine": 0
    }
   ],
-  "max_share": 1.081,
+  "max_share": 0.672,
   "alert": true,
-  "posts": 123,
+  "posts": 125,
   "bulk": {
-   "date": "2026-12-21",
-   "owner_modified": 14,
+   "date": "2026-12-22",
+   "owner_modified": 40,
    "engine": 0,
-   "posts": 123,
-   "visible": 14,
+   "posts": 125,
+   "visible": 40,
    "clicks_28d": 0,
    "urls": [
-    "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
-    "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
-    "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
-    "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
-    "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
-    "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
-    "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
-    "https://mysticaldigits.com/the-power-and-symbolism-of-number-seven-in-numerology/",
-    "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-    "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
-    "https://mysticaldigits.com/the-power-trio-decoding-numerology-numbers-11-22-and-33/",
+    "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
+    "https://mysticaldigits.com/discovering-the-true-essence-of-life-path-number-13/",
+    "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
+    "https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/",
+    "https://mysticaldigits.com/decoding-the-power-of-life-path-number-30/",
+    "https://mysticaldigits.com/unlocking-compatibility-between-life-paths-1-and-11/",
+    "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
+    "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
+    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/",
+    "https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/",
+    "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
+    "https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/",
+    "https://mysticaldigits.com/compatibility-of-life-path-1-and-5/",
+    "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
+    "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
+    "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
+    "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
+    "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
+    "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
+    "https://mysticaldigits.com/numerology-quantum-consciousness/",
+    "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+    "https://mysticaldigits.com/angel-number-666-meaning/",
+    "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+    "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+    "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+    "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+    "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+    "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
+    "https://mysticaldigits.com/soul-urge-personal-profiles/",
+    "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+    "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+    "https://mysticaldigits.com/why-astrology-is-nonsense/",
+    "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
+    "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
+    "https://mysticaldigits.com/life-path-number-4/",
+    "https://mysticaldigits.com/life-path-number-8-mastery/",
+    "https://mysticaldigits.com/life-path-number-9-meaning-compatibility/",
     "https://mysticaldigits.com/life-path-number-calculator/",
-    "https://mysticaldigits.com/best-numerology-calculator/",
-    "https://mysticaldigits.com/life-path-calculation-methods-compared/"
+    "https://mysticaldigits.com/the-secrets-of-life-path-number-11/",
+    "https://mysticaldigits.com/chaldean-numerology-calculator/"
    ]
   }
  },
  "exposed": [
   {
    "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
-   "title": "Best Books to Learn Chaldean Numerology",
+   "title": "Best Books to Learn Chaldean Numerology (Real Titles)",
    "intent": "best",
    "missing": [
-    "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
-   "affiliate_links": 3,
+   "affiliate_links": 7,
    "clicks_28d": 0
   },
   {
@@ -188,18 +218,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-   "title": "9 Ways to Learn Vedic Numerology at Home",
-   "intent": "list",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "citations"
-   ],
-   "affiliate_links": 2,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
    "title": "Star Signs and Numerology: Astrology vs Numerology",
    "intent": "vs",
@@ -212,15 +230,15 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
-  "audited": 147,
-  "wordpress_day": "2026-12-16",
-  "wordpress_posts": 560,
+  "audited": 149,
+  "wordpress_day": "2026-12-23",
+  "wordpress_posts": 561,
   "wordpress_complete": true,
-  "stale_year_pages": 96,
-  "claim_pages": 41,
-  "refreshable_pages": 106,
+  "stale_year_pages": 94,
+  "claim_pages": 39,
+  "refreshable_pages": 104,
   "info_only_pages": 0,
   "pages": [
    {
@@ -923,45 +941,6 @@
     "refreshable": true
    },
    {
-    "url": "https://mysticaldigits.com/learn-baby-name-numerology-free-online/",
-    "title": "Free Baby Name Numerology: Understand Your Child's 2026 Destiny",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "The 2025 Numerology Landscape: What's Different This Year",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025-Specific Trends: What's Working Right Now",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "The 2025 Birth Date Advantage",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "My Personal Formula for 2025 Babies",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [
-     {
-      "kind": "money",
-      "text": "I've spent $127,453.21 testing numerology services over the past 5 years.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
     "url": "https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal/",
     "title": "Pet Numerology: Find Your Pet's Number & Traits | Mystical Digits",
     "source": "wordpress",
@@ -1061,33 +1040,6 @@
      {
       "kind": "money",
       "text": "I lost $47,000 in 2021 waiting for the “right moment” to launch a product.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
-    "title": "Angel Number 888 Biblical Meaning | Mystical Digits",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How to Apply 888 Biblical Meaning in 2025",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "888 Biblical Meaning: The 2025 Perspective",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [
-     {
-      "kind": "money",
-      "text": "Within 60 days, my income increased by $17,342.",
       "source": "wordpress"
      }
     ],
@@ -2080,6 +2032,39 @@
     "refreshable": true
    },
    {
+    "url": "https://mysticaldigits.com/learn-baby-name-numerology-free-online/",
+    "title": "Free Baby Name Numerology: Understand Your Child's 2026 Destiny",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Numerology Landscape: What's Different This Year",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "2025-Specific Trends: What's Working Right Now",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "The 2025 Birth Date Advantage",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "My Personal Formula for 2025 Babies",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
     "url": "https://mysticaldigits.com/the-power-and-influence-of-life-path-number-ten/",
     "title": "Life Path 10 in 2026: The Pioneer's Roadmap to Purpose & Wealth",
     "source": "wordpress",
@@ -2916,21 +2901,6 @@
       "where": "h2",
       "year": 2025,
       "text": "2025 Numerology Updates: What's Changed and What Hasn't",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-    "title": "9 Ways to Learn Vedic Numerology at Home",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Why Vedic Numerology Beats Other Systems in 2025",
       "source": "wordpress"
      }
     ],

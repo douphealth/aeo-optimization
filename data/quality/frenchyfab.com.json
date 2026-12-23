@@ -1,5 +1,5 @@
 {
- "day": "2026-12-22",
+ "day": "2026-12-23",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-09",
-    "modified": 17,
-    "share": 0.136,
-    "engine": 0
-   },
    {
     "date": "2026-12-10",
     "modified": 3,
@@ -55,31 +49,62 @@
     "modified": 4,
     "share": 0.032,
     "engine": 0
+   },
+   {
+    "date": "2026-12-22",
+    "modified": 31,
+    "share": 0.248,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-23",
+    "modified": 6,
+    "share": 0.048,
+    "engine": 0
    }
   ],
-  "max_share": 0.136,
+  "max_share": 0.248,
   "alert": true,
   "posts": 125,
   "bulk": {
-   "date": "2026-12-09",
-   "owner_modified": 17,
+   "date": "2026-12-22",
+   "owner_modified": 31,
    "engine": 0,
    "posts": 125,
-   "visible": 12,
+   "visible": 31,
    "clicks_28d": 0,
    "urls": [
-    "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
-    "https://frenchyfab.com/french-bulldog-healthy-treats-guide/",
-    "https://frenchyfab.com/french-bulldog-training-tips/",
-    "https://frenchyfab.com/french-bulldog-weight-guide/",
-    "https://frenchyfab.com/french-bulldog-weight-management-framework/",
-    "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+    "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+    "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
     "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
-    "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+    "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+    "https://frenchyfab.com/french-bulldog-boundary-training/",
+    "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+    "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
+    "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+    "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
+    "https://frenchyfab.com/stop-french-bulldog-jumping-guide/",
+    "https://frenchyfab.com/calm-whiny-french-bulldog/",
+    "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+    "https://frenchyfab.com/french-bulldog-family-integration-protocol/",
+    "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+    "https://frenchyfab.com/territorial-french-bulldog-fix/",
+    "https://frenchyfab.com/french-bulldog-hiking/",
+    "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+    "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+    "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
+    "https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/",
+    "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
+    "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+    "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+    "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+    "https://frenchyfab.com/french-bulldog-training-tips/",
+    "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
+    "https://frenchyfab.com/food-aggression-in-french-bulldogs/",
+    "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
     "https://frenchyfab.com/french-bulldog-instagram-stars/",
-    "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
-    "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/"
+    "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/"
    ]
   }
  },
@@ -207,7 +232,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "year": 2026,
   "audited": 140,
   "wordpress_day": "2026-12-16",

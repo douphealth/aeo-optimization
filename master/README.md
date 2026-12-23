@@ -2,7 +2,7 @@
 
 | Site | Open actions | Doc |
 |---|---|---|
-| GearUpToFit | 22 | [gearuptofit.com.md](gearuptofit.com.md) |
+| GearUpToFit | 23 | [gearuptofit.com.md](gearuptofit.com.md) |
 | PlantasticHaven | 13 | [plantastichaven.com.md](plantastichaven.com.md) |
 | Mice Gone Guide | 9 | [micegoneguide.com.md](micegoneguide.com.md) |
 | Gear Up to Grow | 13 | [gearuptogrow.com.md](gearuptogrow.com.md) |
@@ -10,4 +10,4 @@
 | Frenchy Fab | 13 | [frenchyfab.com.md](frenchyfab.com.md) |
 | Mystical Digits | 16 | [mysticaldigits.com.md](mysticaldigits.com.md) |
 | Outdoor Misting | 9 | [outdoormisting.com.md](outdoormisting.com.md) |
-| EfficientGPTPrompts | 13 | [efficientgptprompts.com.md](efficientgptprompts.com.md) |
+| EfficientGPTPrompts | 12 | [efficientgptprompts.com.md](efficientgptprompts.com.md) |
