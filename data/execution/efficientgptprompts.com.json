@@ -43,15 +43,15 @@
  },
  "51": {
   "handler": "prepare.og_image",
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "status": "done",
-  "summary": "og:image proposed for 5 of 5 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 3 of 3 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
   "closed": false,
-  "covered": 5,
-  "of": 5,
-  "prepared_items": 5,
-  "batch_seconds": 0.000289,
+  "covered": 3,
+  "of": 3,
+  "prepared_items": 3,
+  "batch_seconds": 0.015581,
   "batch_rows": 1
  },
  "229": {

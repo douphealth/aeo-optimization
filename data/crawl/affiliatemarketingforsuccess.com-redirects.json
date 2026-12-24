@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "links": [
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
@@ -30,18 +30,9 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-   "href": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-niche-specific-content/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
    "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-write-niche-specific-content/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-22"
-  },
-  {
-   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
-   "href": "https://affiliatemarketingforsuccess.com/review-methodology/",
-   "status": 301,
-   "location": "https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/",
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-23"
@@ -192,6 +183,15 @@
   },
   {
    "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "href": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
+   "status": 301,
+   "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-23"
+  },
+  {
+   "source": "https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/",
    "href": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/",
    "status": 301,
    "location": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",

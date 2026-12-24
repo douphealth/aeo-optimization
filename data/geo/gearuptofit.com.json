@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "version": 1,
  "site": "gearuptofit.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-23",
-   "end": "2026-12-20",
+   "start": "2026-11-24",
+   "end": "2026-12-21",
    "age_days": 3,
    "queries": 5,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 6,
+   "age_days": 7,
    "page_queries": 374,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-18",
-   "end": "2026-12-22",
+   "start": "2026-11-19",
+   "end": "2026-12-23",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 526,
    "important": 37,
    "checked_oldest": "2026-12-19",
-   "checked_newest": "2026-12-23",
-   "age_days": 4,
+   "checked_newest": "2026-12-24",
+   "age_days": 5,
    "v2_rows": 526,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 22,
+   "age_days": 23,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
-   "updated": "2026-12-16",
-   "age_days": 7,
+   "updated": "2026-12-23",
+   "age_days": 1,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-23"
+   "updated": "2026-12-24"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,12 +80,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-18",
-   "end": "2026-12-22"
+   "start": "2026-11-19",
+   "end": "2026-12-23"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 60,
-  "pages_with_sessions": 28,
+  "sessions": 59,
+  "pages_with_sessions": 27,
   "unattributed_sessions": 3,
   "pages": [
    {
@@ -233,11 +233,11 @@
     "google_index": "URL is unknown to Google"
    }
   ],
-  "pages_more": 16,
+  "pages_more": 15,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 22,
-   "not_indexed": 21,
+   "inspected": 21,
+   "not_indexed": 20,
    "not_inspected": 6
   },
   "top_search_pages_without": {
@@ -860,7 +860,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 6,
+  "age_days": 7,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -1063,14 +1063,14 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 36,
   "lead": {
-   "yes": 29,
-   "partly": 5,
+   "yes": 27,
+   "partly": 7,
    "no": 2,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 9,
-   "partly": 0,
+   "yes": 8,
+   "partly": 1,
    "no": 0
   },
   "faq_weak_pages": 0,
@@ -1113,7 +1113,7 @@
     "why": "answers in the first 70 words",
     "lead_issue": "box_first",
     "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 7,
+    "faq_pairs": 6,
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
@@ -1159,10 +1159,10 @@
    },
    {
     "url": "https://gearuptofit.com/supplement-match/",
-    "question": "Your goals. Your supplement guide.",
+    "question": "See what your food already covers.",
     "question_source": "title",
-    "lead": "no",
-    "why": "first 70 words cover 0/2 terms of \"Your goals. Your supplement guide.\"",
+    "lead": "partly",
+    "why": "first 70 words cover 1/4 terms of \"See what your food already covers.\"",
     "lead_issue": null,
     "lead_issue_detail": null,
     "faq_pairs": 0,
@@ -1210,6 +1210,19 @@
     "draft": false
    },
    {
+    "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+    "question": "garmin forerunner 70 vs 165",
+    "question_source": "query",
+    "lead": "partly",
+    "why": "first 70 words state no answer",
+    "lead_issue": null,
+    "lead_issue_detail": null,
+    "faq_pairs": 4,
+    "faq_weak": [],
+    "faq_weak_total": 0,
+    "draft": false
+   },
+   {
     "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
     "question": "7 Best Running Shoes for Supination & High Arches (2026)",
     "question_source": "title",
@@ -1221,22 +1234,9 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
-   },
-   {
-    "url": "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
-    "question": "7 Best Running Shoes Without a Carbon Plate (2026 Guide)",
-    "question_source": "title",
-    "lead": "yes",
-    "why": "answers in the first 70 words",
-    "lead_issue": "box_first",
-    "lead_issue_detail": "a product box above the first paragraph",
-    "faq_pairs": 6,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
    }
   ],
-  "pages_more": 5
+  "pages_more": 7
  },
  "ai_access": {
   "status": "measured",
@@ -1246,26 +1246,26 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-23",
+  "crawled": "2026-12-24",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-25",
-   "end": "2026-12-22"
+   "start": "2026-11-26",
+   "end": "2026-12-23"
   },
   "prior": {
-   "start": "2026-10-28",
-   "end": "2026-11-24"
+   "start": "2026-10-29",
+   "end": "2026-11-25"
   },
-  "sessions": 53,
-  "prior_sessions": 39,
+  "sessions": 50,
+  "prior_sessions": 42,
   "by_source": [
    {
     "source": "chatgpt.com",
-    "sessions": 46,
-    "prior": 31
+    "sessions": 43,
+    "prior": 34
    },
    {
     "source": "claude.ai",
@@ -1286,7 +1286,7 @@
   "pages": [
    {
     "url": "https://gearuptofit.com/",
-    "sessions": 10,
+    "sessions": 8,
     "sources": [
      "chatgpt.com"
     ],
@@ -1477,18 +1477,6 @@
     "crawlers_ok": true
    },
    {
-    "url": "https://gearuptofit.com/review/garmin-forerunner-165",
-    "sessions": 1,
-    "sources": [
-     "chatgpt.com"
-    ],
-    "google_index": "not_indexed",
-    "google_verdict": "Crawled - currently not indexed",
-    "bing_ai_citations": null,
-    "answer_first": false,
-    "crawlers_ok": true
-   },
-   {
     "url": "https://gearuptofit.com/review/huawei-watch-gt-5-pro",
     "sessions": 1,
     "sources": [
@@ -1523,13 +1511,25 @@
     "bing_ai_citations": null,
     "answer_first": false,
     "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/supplement-match",
+    "sessions": 1,
+    "sources": [
+     "chatgpt.com"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "Crawled - currently not indexed",
+    "bing_ai_citations": null,
+    "answer_first": false,
+    "crawlers_ok": true
    }
   ],
   "eligible": {
    "checked": 37,
    "eligible": 0,
    "index_and_crawl": 1,
-   "answer_first": 19
+   "answer_first": 17
   },
   "bing_ai": {
    "status": "missing",
@@ -1540,8 +1540,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-20 now)",
-  "updated": "2026-12-23"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
+  "updated": "2026-12-24"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1590,7 +1590,7 @@
    "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-25..2026-12-22: 7 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-26..2026-12-23: 7 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 7,
    "est": "est. 7 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -1606,7 +1606,7 @@
    "page": "https://gearuptofit.com/watch-match",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-25..2026-12-22: 7 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-26..2026-12-23: 7 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 7,
    "est": "est. 7 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -1712,6 +1712,22 @@
    "rank": 8
   },
   {
+   "key": "geo:answer_extraction:gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "kind": "answer_extraction",
+   "action": "answer \"garmin forerunner 70 vs 165\" in the opening sentences of /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "page": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "owner": "agent",
+   "effort": "S",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 4 FAQ answers do not answer first; 497 impressions, 13 clicks",
+   "metric": "impressions",
+   "value": 497,
+   "est": "est. 497 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 9
+  },
+  {
    "key": "geo:original_evidence:gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
    "kind": "original_evidence",
    "action": "on /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, add what you tested, measured or photographed yourself",
@@ -1725,25 +1741,9 @@
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 9
-  },
-  {
-   "key": "geo:answer_extraction:gearuptofit.com/review/best-running-shoes-for-supination-high-arches",
-   "kind": "answer_extraction",
-   "action": "start /review/best-running-shoes-for-supination-high-arches/ with its answer; keep the disclosure clear and the product box after the first paragraph",
-   "page": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
-   "owner": "owner",
-   "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 274 impressions, 8 clicks",
-   "metric": "impressions",
-   "value": 274,
-   "est": "est. 274 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
    "rank": 10
   }
  ],
- "actions_total": 42,
- "actions_new": 42
+ "actions_total": 43,
+ "actions_new": 43
 }

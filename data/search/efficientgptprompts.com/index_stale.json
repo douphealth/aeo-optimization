@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "urls": {
   "efficientgptprompts.com/ai-revenue-operator-pack": {
    "url": "https://efficientgptprompts.com/ai-revenue-operator-pack/",
@@ -110,6 +110,21 @@
    "url": "https://efficientgptprompts.com/shop/",
    "left": "2026-12-22",
    "stale_since": "2026-12-22"
+  },
+  "efficientgptprompts.com/fantasy-adventure-quests": {
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
+   "left": "2026-12-24",
+   "stale_since": ""
+  },
+  "efficientgptprompts.com/lost-civilization-adventure-prompts": {
+   "url": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
+   "left": "2026-12-24",
+   "stale_since": ""
+  },
+  "efficientgptprompts.com/technology-and-society-essay-prompts": {
+   "url": "https://efficientgptprompts.com/technology-and-society-essay-prompts/",
+   "left": "2026-12-24",
+   "stale_since": ""
   }
  }
 }

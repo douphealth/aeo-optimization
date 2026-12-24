@@ -119,10 +119,18 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/": {
+   "url": "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
+   "day": "2026-12-24",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "links": 8,
   "pages": 2,
   "sources": 7,

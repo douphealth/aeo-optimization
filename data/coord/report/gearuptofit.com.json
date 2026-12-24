@@ -1,6 +1,6 @@
 {
  "domain": "gearuptofit.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -56,8 +56,8 @@
     "posts_edited_by_both_3d": 35,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 185,
-      "they_duplicated_us": 327,
+      "we_duplicated_them": 187,
+      "they_duplicated_us": 325,
       "same_day": 36
      },
      "inspected_by_both_7d": {
@@ -75,8 +75,8 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 185,
-    "they_duplicated_us": 327,
+    "we_duplicated_them": 187,
+    "they_duplicated_us": 325,
     "same_day": 36
    },
    "inspected_by_both_7d": {
@@ -93,8 +93,8 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 145,
-    "they_duplicated_us": 247,
+    "we_duplicated_them": 147,
+    "they_duplicated_us": 245,
     "same_day": 16
    },
    "inspected_by_both_7d": {
@@ -110,10 +110,8 @@
   }
  },
  "inspect_today": {
-  "left": 1747,
-  "used": {
-   "douphealth/aeo-optimization": 3
-  },
+  "left": 1750,
+  "used": {},
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

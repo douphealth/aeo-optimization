@@ -12,15 +12,15 @@
  },
  "59": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "status": "done",
-  "summary": "8 of 12 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "10 of 15 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/affiliatemarketingforsuccess.com/seo-title-59.json",
   "closed": false,
-  "covered": 12,
-  "of": 12,
-  "prepared_items": 8,
-  "batch_seconds": 0.000496,
+  "covered": 15,
+  "of": 15,
+  "prepared_items": 10,
+  "batch_seconds": 1.160597,
   "batch_rows": 1
  },
  "258": {
@@ -51,6 +51,19 @@
   "prepared": "data/research/affiliatemarketingforsuccess.com/sitemap-drops.json",
   "closed": false,
   "batch_seconds": 12.114695,
+  "batch_rows": 1
+ },
+ "400": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-24",
+  "status": "done",
+  "summary": "og:image proposed for 1 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/affiliatemarketingforsuccess.com/og-image-400.json",
+  "closed": false,
+  "covered": 1,
+  "of": 1,
+  "prepared_items": 1,
+  "batch_seconds": 6.617496,
   "batch_rows": 1
  }
 }

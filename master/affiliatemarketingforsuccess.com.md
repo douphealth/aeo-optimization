@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-24 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -24,7 +24,7 @@ _Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change 
 | 81 | concentrate: Google indexes 1 of 92 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 361 | shorten the meta description on 4 new/updated page(s), e.g. /review/spreadsimple-review/ | publish-to-index | owner | open | 2026-12-18 |  |
-| 400 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g. /email-marketing/getresponse-review-2025/ | publish-to-index | agent | open | 2026-12-23 |  |
+| 400 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g. /email-marketing/getresponse-review-2025/ | publish-to-index | owner | open | 2026-12-23 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | grouped | open | 2026-11-28 |  |
 | 351 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /ai/perplexity-ai-affiliate-marketing/ | monetization | grouped | open | 2026-12-14 |  |
 | 275 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-affiliate-marketing-niches-2025/ | monetization | grouped | open | 2026-12-07 |  |
@@ -239,10 +239,10 @@ _… 225 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 
-_Checked 2026-12-17. No entity block in sites.yaml: nothing compared._
+_Checked 2026-12-24. No entity block in sites.yaml: nothing compared._
 
-Surfaces: https://affiliatemarketingforsuccess.com/, https://affiliatemarketingforsuccess.com/about-us/, https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/
-Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, https://x.com/alexiospap, https://www.linkedin.com/in/alexios-papaioannou/
+Surfaces: https://affiliatemarketingforsuccess.com/, https://affiliatemarketingforsuccess.com/about-us/, https://www.facebook.com/AffiliateMarketingforSuccess, https://www.instagram.com/affiliatemarketingforsuccess/
+Organization sameAs: https://www.facebook.com/AffiliateMarketingforSuccess, https://www.instagram.com/affiliatemarketingforsuccess/
 
 ## Comparison gaps
 
@@ -287,6 +287,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -313,7 +314,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-23_
+_Week to 2026-12-24_
 
 ## Docs answerability
 

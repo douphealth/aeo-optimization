@@ -99,15 +99,15 @@
   "next": "2026-12-24"
  },
  "https://www.outdoormisting.com/how-outdoor-cooling-solutions-work/": {
-  "day": "2026-12-17",
-  "operation_id": "eb1acff31ba03edfb1d35add14dab18a",
+  "day": "2026-12-24",
+  "operation_id": "c61287706ad3e3118665e3f42ce6e91f",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-24"
+  "next": "2026-12-31"
  },
  "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/": {
   "day": "2026-12-18",

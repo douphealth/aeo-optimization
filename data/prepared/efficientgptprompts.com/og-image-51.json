@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "row": 51,
  "patches": [
   {
@@ -10,25 +10,11 @@
    "checked": "2026-12-18"
   },
   {
-   "url": "https://efficientgptprompts.com/the-puzzle-of-identity/",
-   "current_og_image": "https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/3d-j-num-305-1.jpg?auto=format&con=3&dpr=1.5&fm=jpg&ixlib=php-1.1.0&mark=rawpixel-watermark.png&markalpha=90&markpad=13&markscale=10&markx=25&q=60&usm=15&vib=3&w=1600&s=13d97ca4894ed43d8e05a10bdd8d2029",
-   "proposed_og_image": "https://img.rawpixel.com/s3fs-private/rawpixel_images/website_content/3d-j-num-305-1.jpg?auto=format&con=3&dpr=1.5&fm=jpg&ixlib=php-1.1.0&mark=rawpixel-watermark.png&markalpha=90&markpad=13&markscale=10&markx=25&q=60&usm=15&vib=3&w=1600&s=13d97ca4894ed43d8e05a10bdd8d2029",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-18"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-secret-society-conspiracy/",
    "current_og_image": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/311167/665989/main-image",
    "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/dystopian-world-building/",
-   "current_og_image": "https://www.scmp.com/sites/default/files/2015/03/31/handout_30mar15_fe_art2_babiru_scmp_02.jpg",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-writing-prompts-for-script-and-screenplay-writers.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-21"
   },
   {
    "url": "https://efficientgptprompts.com/fantasy-quests-for-young-adventurers/",

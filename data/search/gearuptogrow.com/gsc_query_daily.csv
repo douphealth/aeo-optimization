@@ -1,47 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-11-30,active recall,sgp,0,1
-2026-11-30,active recall studying,usa,0,1
-2026-11-30,best habit tracker apps,usa,0,1
-2026-11-30,best to do list app,usa,0,1
-2026-11-30,best to-do lists apps,usa,0,1
-2026-11-30,best todo list app,usa,0,1
-2026-11-30,block work schedule,usa,0,1
-2026-11-30,blocking schedule,usa,0,2
-2026-11-30,content switching productivity solutions,deu,0,1
-2026-11-30,content switching productivity solutions,usa,0,1
-2026-11-30,context switching,gbr,0,2
-2026-11-30,context switching,usa,0,5
-2026-11-30,context switching in communication,gbr,0,2
-2026-11-30,context switching in communication,usa,0,1
-2026-11-30,context switching productivity,usa,0,1
-2026-11-30,context-switching,usa,0,1
-2026-11-30,grow up,grc,0,1
-2026-11-30,habit breaking,aus,0,1
-2026-11-30,how to do weekly review,usa,0,2
-2026-11-30,pillars of productivity,usa,0,2
-2026-11-30,reduce context switching,usa,0,1
-2026-11-30,reduce context switching slack teams,deu,0,1
-2026-11-30,reduce context switching slack teams,gbr,0,1
-2026-11-30,reduce context switching slack teams,usa,0,3
-2026-11-30,schedule blocking,usa,0,1
-2026-11-30,spaced recall,usa,0,1
-2026-11-30,time blocking,nld,0,1
-2026-11-30,time blocking,usa,0,11
-2026-11-30,time blocking example,usa,0,1
-2026-11-30,time blocking examples,usa,0,1
-2026-11-30,weekly recommendation,dza,0,1
-2026-11-30,weekly recommendation,tun,0,1
-2026-11-30,weekly review,usa,0,4
-2026-11-30,weekly review checklist,usa,0,1
-2026-11-30,weekly review checklist template,usa,0,1
-2026-11-30,weekly review document,usa,0,1
-2026-11-30,weekly review guide,usa,0,1
-2026-11-30,weekly review list,usa,0,1
-2026-11-30,weekly review process,usa,0,1
-2026-11-30,weekly review productivity,usa,0,2
-2026-11-30,weekly review template,usa,0,3
-2026-11-30,what is a weekly review,usa,0,1
 2026-12-01,best do list app,usa,0,1
 2026-12-01,best habit tracker,usa,0,1
 2026-12-01,best habit tracker app,per,0,1
@@ -1018,3 +976,63 @@ date,query,country,clicks,impressions
 2026-12-20,what is the best focus technique,nld,0,1
 2026-12-20,what is tiny following,ago,0,1
 2026-12-20,which is best to do,usa,0,2
+2026-12-21,block timing,usa,0,2
+2026-12-21,content switching productivity solutions,deu,0,1
+2026-12-21,content switching productivity solutions,gbr,0,1
+2026-12-21,content switching productivity solutions,usa,0,1
+2026-12-21,context switching,usa,0,2
+2026-12-21,context switching in communication,gbr,0,1
+2026-12-21,context switching in communication,usa,0,1
+2026-12-21,context-switching,usa,0,2
+2026-12-21,cost of context switching,gbr,0,1
+2026-12-21,cost of context switching,usa,0,1
+2026-12-21,free productivity templates,usa,0,3
+2026-12-21,getting things done weekly review,usa,0,2
+2026-12-21,goal achievement,gbr,0,1
+2026-12-21,goal reached,usa,0,1
+2026-12-21,goal reaching,usa,0,1
+2026-12-21,goals achieved,gbr,0,1
+2026-12-21,growth plan example,gbr,0,1
+2026-12-21,gtd weekly review checklist,usa,0,1
+2026-12-21,gtd weekly review checklist pdf,usa,0,1
+2026-12-21,gtd weekly review form,usa,0,1
+2026-12-21,habit forming software market,usa,0,1
+2026-12-21,how to do weekly review,usa,0,2
+2026-12-21,important repeat review,arg,0,1
+2026-12-21,mini habits,usa,0,2
+2026-12-21,personal weekly review,usa,0,2
+2026-12-21,planning for achievement,usa,0,1
+2026-12-21,productivity hub,ltu,0,16
+2026-12-21,productivity templates,usa,0,4
+2026-12-21,reduce context switching sales,usa,0,1
+2026-12-21,reduce context switching slack teams,deu,0,2
+2026-12-21,reduce context switching slack teams,gbr,0,1
+2026-12-21,reduce context switching slack teams,usa,0,1
+2026-12-21,self control self discipline,usa,0,1
+2026-12-21,self discipline plan,usa,0,2
+2026-12-21,time blocking,usa,0,2
+2026-12-21,weekly review,usa,0,2
+2026-12-21,weekly review checklist,usa,0,1
+2026-12-21,weekly review checklist gtd,usa,0,1
+2026-12-21,weekly review checklist template,usa,0,1
+2026-12-21,weekly review document,usa,0,1
+2026-12-21,weekly review form,usa,0,1
+2026-12-21,weekly review get clear,usa,0,1
+2026-12-21,weekly review gtd,usa,0,1
+2026-12-21,weekly review guide,usa,0,1
+2026-12-21,weekly review list,usa,0,1
+2026-12-21,weekly review meeting,usa,0,1
+2026-12-21,weekly review paper,usa,0,1
+2026-12-21,weekly review pdf,usa,0,1
+2026-12-21,weekly review planner,usa,0,1
+2026-12-21,weekly review process,usa,0,1
+2026-12-21,weekly review productivity,usa,0,1
+2026-12-21,weekly review template,usa,0,4
+2026-12-21,weekly review template pdf,usa,0,1
+2026-12-21,weekly review worksheet,usa,0,1
+2026-12-21,what is a weekly review,usa,0,1
+2026-12-21,what is dysfunctional stacking,arg,0,1
+2026-12-21,what is dysfunctional stacking,bra,0,1
+2026-12-21,what is dysfunctional stacking,pak,0,1
+2026-12-21,what is the difference between stress and burnout,gbr,0,1
+2026-12-21,working context,usa,0,1

@@ -12,15 +12,15 @@
  },
  "217": {
   "handler": "prepare.og_image",
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "status": "done",
-  "summary": "og:image proposed for 28 of 29 page(s) from the featured image; set it in the SEO plugin's social image field; 29 of 47 page(s) covered so far, 18 next run",
+  "summary": "og:image proposed for 45 of 49 page(s) from the featured image; set it in the SEO plugin's social image field; 49 of 50 page(s) covered so far, 1 next run",
   "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
   "closed": false,
-  "covered": 29,
-  "of": 47,
-  "prepared_items": 28,
-  "batch_seconds": 15.236472,
+  "covered": 49,
+  "of": 50,
+  "prepared_items": 45,
+  "batch_seconds": 17.438074,
   "batch_rows": 1
  },
  "222": {
@@ -78,5 +78,18 @@
   "closed": false,
   "batch_seconds": 1.813643,
   "batch_rows": 2
+ },
+ "398": {
+  "handler": "prepare.article_schema",
+  "day": "2026-12-24",
+  "status": "done",
+  "summary": "Article JSON-LD prepared for 2 of 2 page(s)",
+  "prepared": "data/prepared/frenchyfab.com/article-schema-398.json",
+  "closed": false,
+  "covered": 2,
+  "of": 2,
+  "prepared_items": 2,
+  "batch_seconds": 0.143942,
+  "batch_rows": 1
  }
 }

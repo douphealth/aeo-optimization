@@ -1,12 +1,12 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
  "picked": [],
  "skipped": [],
- "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-20 now)",
+ "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
  "candidates": 1,
  "stats": {
   "seo_title_candidates": 1,
@@ -14,8 +14,8 @@
   "pages": 1,
   "suffix": "",
   "site_clicks": 0,
-  "site_expected": 12.0,
-  "ratio": 0.625,
+  "site_expected": 12.2,
+  "ratio": 0.622,
   "ctr_suppressed": true
  },
  "waiting": "missing Yoast or Rank Math (the helper reports SEO plugin: none) (never a date move for a title)"

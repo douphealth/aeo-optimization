@@ -1,30 +1,30 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "domain": "frenchyfab.com",
  "status": "not_tracked",
- "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-23..2026-12-20",
+ "reason": "GA4 recorded no revenue of any kind in any channel, 2026-11-24..2026-12-21",
  "ga4_status": "not_tracked",
  "attribution": "GA4 session default channel group, property reporting attribution model",
  "attribution_note": "revenue is credited to the default channel group of the session it happened in",
  "period": {
-  "start": "2026-11-23",
-  "end": "2026-12-20",
+  "start": "2026-11-24",
+  "end": "2026-12-21",
   "aligned_with": "gsc",
   "days": 28
  },
  "currency": "EUR",
  "organic": {
   "channel": "Organic Search",
-  "sessions": 142,
+  "sessions": 147,
   "revenue": null,
   "ad_impressions": 0,
-  "key_events": 0.0
+  "key_events": 2.0
  },
  "all_channels": {
-  "sessions": 973,
+  "sessions": 987,
   "revenue": null,
   "ad_impressions": 0,
-  "key_events": 0.0
+  "key_events": 2.0
  },
  "revenue_per_organic_visit": null,
  "value_per_visit": null,
@@ -44,7 +44,7 @@
   {
    "key": "no_ad_revenue_link",
    "gap": "Ads are on the site but no ad revenue reaches GA4",
-   "evidence": "3 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-23..2026-12-20",
+   "evidence": "3 pages carry ad code; GA4 ad revenue 0 and 0 ad impressions, 2026-11-24..2026-12-21",
    "fix": "Link the ad account to GA4 (AdSense / Ad Manager product link) or send ad_impression events with value",
    "owner": "owner"
   },
@@ -66,13 +66,13 @@
  "source": {
   "kind": "ga4",
   "property": "407291494",
-  "pulled": "2026-12-23",
+  "pulled": "2026-12-24",
   "time_zone": "Etc/GMT"
  },
  "affiliate_clicks": {
   "clicks": 8,
   "outbound_clicks": 10,
-  "period": "2026-11-25..2026-12-22",
+  "period": "2026-11-26..2026-12-23",
   "property": "407291494",
   "kind": "proxy",
   "label": "affiliate clicks, not revenue (GA4 outbound clicks to affiliate hosts; commissions are not measured)"
@@ -80,8 +80,8 @@
  "split": {
   "actual": {
    "organic_revenue": null,
-   "organic_sessions": 142,
-   "organic_key_events": 0.0,
+   "organic_sessions": 147,
+   "organic_key_events": 2.0,
    "currency": "EUR",
    "source": null
   },
@@ -89,7 +89,7 @@
   "attribution_confidence": null,
   "attribution_basis": "revenue is credited to the default channel group of the session it happened in",
   "missing": [
-   "GA4 revenue (not_tracked: GA4 recorded no revenue of any kind in any channel, 2026-11-23..2026-12-20)",
+   "GA4 revenue (not_tracked: GA4 recorded no revenue of any kind in any channel, 2026-11-24..2026-12-21)",
    "affiliate commissions: no earnings source (blocked: needs a network API secret, e.g. an Amazon Associates or affiliate-network reporting key, or the owner's earnings export for the period)",
    "ad revenue: the ad account is not linked to GA4",
    "direct sales (blocked: no Stripe secret, e.g. a restricted STRIPE_API_KEY with read access)"

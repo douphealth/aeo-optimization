@@ -1,10 +1,10 @@
 {
  "domain": "mysticaldigits.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 1378,
+   "claims": 1379,
    "covers": [
     "edit",
     "indexnow",
@@ -45,25 +45,25 @@
  "overlaps": {
   "window_days": 30,
   "submitted_by_both": 435,
-  "inspected_by_both_7d": 173,
+  "inspected_by_both_7d": 175,
   "posts_edited_by_both": 145,
   "posts_edited_by_both_3d": 18,
   "by_repo": {
    "douphealth/amazon-optimization": {
     "submitted_by_both": 435,
-    "inspected_by_both_7d": 173,
+    "inspected_by_both_7d": 175,
     "posts_edited_by_both": 145,
     "posts_edited_by_both_3d": 18,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 77,
-      "they_duplicated_us": 305,
-      "same_day": 53
+      "we_duplicated_them": 119,
+      "they_duplicated_us": 294,
+      "same_day": 22
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 20,
-      "they_duplicated_us": 38,
-      "same_day": 115
+      "we_duplicated_them": 30,
+      "they_duplicated_us": 37,
+      "same_day": 108
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 14,
@@ -75,14 +75,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 77,
-    "they_duplicated_us": 305,
-    "same_day": 53
+    "we_duplicated_them": 119,
+    "they_duplicated_us": 294,
+    "same_day": 22
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 20,
-    "they_duplicated_us": 38,
-    "same_day": 115
+    "we_duplicated_them": 30,
+    "they_duplicated_us": 37,
+    "same_day": 108
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 14,
@@ -93,14 +93,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 18,
-    "they_duplicated_us": 78,
-    "same_day": 41
+    "we_duplicated_them": 60,
+    "they_duplicated_us": 67,
+    "same_day": 10
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 20,
-    "they_duplicated_us": 38,
-    "same_day": 112
+    "we_duplicated_them": 30,
+    "they_duplicated_us": 37,
+    "same_day": 105
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -110,9 +110,9 @@
   }
  },
  "inspect_today": {
-  "left": 1749,
+  "left": 1747,
   "used": {
-   "douphealth/aeo-optimization": 1
+   "douphealth/aeo-optimization": 3
   },
   "unknown": [
    "douphealth/index-engine",

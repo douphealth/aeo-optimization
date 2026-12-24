@@ -1,10 +1,10 @@
 {
  "domain": "plantastichaven.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 552,
+   "claims": 559,
    "covers": [
     "edit",
     "indexnow",
@@ -56,13 +56,13 @@
     "posts_edited_by_both_3d": 41,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 10,
-      "they_duplicated_us": 121,
-      "same_day": 31
+      "we_duplicated_them": 27,
+      "they_duplicated_us": 105,
+      "same_day": 30
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 45,
-      "they_duplicated_us": 32,
+      "we_duplicated_them": 46,
+      "they_duplicated_us": 31,
       "same_day": 55
      },
      "posts_edited_by_both_3d": {
@@ -75,13 +75,13 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 10,
-    "they_duplicated_us": 121,
-    "same_day": 31
+    "we_duplicated_them": 27,
+    "they_duplicated_us": 105,
+    "same_day": 30
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 45,
-    "they_duplicated_us": 32,
+    "we_duplicated_them": 46,
+    "they_duplicated_us": 31,
     "same_day": 55
    },
    "posts_edited_by_both_3d": {
@@ -93,13 +93,13 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 10,
-    "they_duplicated_us": 87,
-    "same_day": 31
+    "we_duplicated_them": 27,
+    "they_duplicated_us": 75,
+    "same_day": 30
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 45,
-    "they_duplicated_us": 32,
+    "we_duplicated_them": 46,
+    "they_duplicated_us": 31,
     "same_day": 55
    },
    "posts_edited_by_both_3d": {

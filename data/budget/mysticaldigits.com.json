@@ -1,9 +1,11 @@
 {
- "day": "2026-12-23",
- "free": 0,
- "code": "site_7d",
- "frees_on": "2026-12-23",
- "quota": {},
+ "day": "2026-12-24",
+ "free": 3,
+ "code": "",
+ "frees_on": null,
+ "quota": {
+  "internal_404": 1
+ },
  "used": {},
  "done": [
   "fix",
@@ -12,6 +14,14 @@
   "seo-auto",
   "refresh"
  ],
- "bids": [],
- "bids_total": 0
+ "bids": [
+  {
+   "kind": "internal_404",
+   "url": "",
+   "value": 0.0,
+   "basis": "reserved for broken links the link pass finds",
+   "granted": true
+  }
+ ],
+ "bids_total": 1
 }

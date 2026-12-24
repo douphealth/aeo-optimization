@@ -1,10 +1,10 @@
 {
  "domain": "frenchyfab.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
-   "claims": 668,
+   "claims": 669,
    "covers": [
     "edit",
     "indexnow",
@@ -56,14 +56,14 @@
     "posts_edited_by_both_3d": 38,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 4,
-      "they_duplicated_us": 153,
+      "we_duplicated_them": 43,
+      "they_duplicated_us": 114,
       "same_day": 4
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 7,
+      "we_duplicated_them": 8,
       "they_duplicated_us": 9,
-      "same_day": 73
+      "same_day": 72
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 17,
@@ -75,14 +75,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 4,
-    "they_duplicated_us": 153,
+    "we_duplicated_them": 43,
+    "they_duplicated_us": 114,
     "same_day": 4
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 7,
+    "we_duplicated_them": 8,
     "they_duplicated_us": 9,
-    "same_day": 73
+    "same_day": 72
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 17,
@@ -93,14 +93,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 2,
-    "they_duplicated_us": 30,
+    "we_duplicated_them": 41,
+    "they_duplicated_us": 22,
     "same_day": 4
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 7,
+    "we_duplicated_them": 8,
     "they_duplicated_us": 9,
-    "same_day": 71
+    "same_day": 70
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -110,8 +110,10 @@
   }
  },
  "inspect_today": {
-  "left": 1750,
-  "used": {},
+  "left": 1749,
+  "used": {
+   "douphealth/aeo-optimization": 1
+  },
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

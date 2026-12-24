@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "surfaces": 3,
  "conflicts": [],
  "variants": {},
@@ -22,8 +22,8 @@
    "surface": "about",
    "url": "https://efficientgptprompts.com/about/",
    "checked": true,
-   "name": "Efficientgptprompts",
-   "description": "About Alexios Papaioannou and EfficientGPTPrompts: enterprise AI prompt engineering, revenue operations, and structured business workflows.",
+   "name": "EfficientGPTPrompts",
+   "description": "EfficientGPTPrompts is a free library of creative writing prompts for adults, teens and children, with a section of AI workflows. See who runs it and how.",
    "founder": "",
    "founding_year": "",
    "logo": ""
@@ -32,7 +32,7 @@
    "surface": "contact",
    "url": "https://efficientgptprompts.com/contact/",
    "checked": true,
-   "name": "Efficientgptprompts",
+   "name": "EfficientGPTPrompts",
    "description": "Questions about prompt workflows, PromptGrade, or consulting? Contact the EfficientGPTPrompts team for support and partnerships.",
    "founder": "",
    "founding_year": "",

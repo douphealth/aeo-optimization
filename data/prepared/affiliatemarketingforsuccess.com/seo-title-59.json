@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "row": 59,
  "proposals": [
   {
@@ -153,6 +153,44 @@
    },
    "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/ \"title=AI Affiliate Marketing\"",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "current": "Best WordPress Hosting for Affiliate Sites: Plans, Real Costs & Limits",
+   "title": "Best WordPress Hosting for Affiliate Sites",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+    "decision": "set",
+    "note": "{\"title\": \"Best WordPress Hosting for Affiliate Sites\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/ \"title=Best WordPress Hosting for Affiliate Sites\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
+   "current": "SpreadSimple Review: Is a Google Sheets Website Builder Enough for Affiliate Sites?",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
+   "current": "NameHero Hosting Review: Fast, Affordable WordPress Hosting for Growing Sites",
+   "title": "NameHero Hosting Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
+    "decision": "set",
+    "note": "{\"title\": \"NameHero Hosting Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ \"title=NameHero Hosting Review\"",
+   "checked": "2026-12-24"
   }
  ]
 }

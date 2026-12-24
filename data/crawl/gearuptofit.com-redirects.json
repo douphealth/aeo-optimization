@@ -1,25 +1,7 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "links": [
   {
-   "source": "https://gearuptofit.com/blog/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/blog/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
    "source": "https://gearuptofit.com/calculators/",
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
@@ -65,33 +47,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-body-composition/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-for-active-lifestyles/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -138,33 +93,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-guide-for-beginners/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-reduction-tips/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-reduction-tips/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/bmi-reduction-tips/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -299,33 +227,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/calories-burned-unveiled-what-daily-activities-really-contribute/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/daily-calorie-intake-calculation-tool/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -345,33 +246,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/daily-calorie-intake-calculation-tool/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/daily-calories-burned-calculation-tool/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/daily-calories-burned-calculation-tool/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/daily-calories-burned-calculation-tool/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -497,96 +371,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "href": "/medical-fitness-disclaimer/",
-   "status": 301,
-   "location": "https://gearuptofit.com/medical-disclaimer/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-13"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-calorie-calculator/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/meal-planning-with-calorie-control/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -668,114 +452,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -804,69 +480,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/beginners-guide-to-strength-training-for-women-over-50/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/boxing-for-weight-loss-results-the-complete-guide/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -939,51 +552,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/crossfit-for-teens/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/deadlift-squat-program/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/deadlift-squat-program/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/deadlift-squat-program/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/deadlift-squat-program/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/deadlift-squat-program/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -1118,42 +686,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-long-does-it-take-to-walk-2-miles/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness/how-many-calories-does-hiit-burn/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -1188,393 +720,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-much-rest-between-hiit-workouts/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
-   "href": "https://gearuptofit.com/free-fitness-plan/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness-plan/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-eat-healthy-for-fitness/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/indoor-climbing-fitness-benefits/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-flow-routines/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-flow-routines/",
-   "href": "https://gearuptofit.com/best-foam-rollers-for-muscle-recovery/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-foam-rollers-for-muscle-recovery/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-flow-routines/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-flow-routines/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-flow-routines/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-training/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-training/",
-   "href": "https://gearuptofit.com/best-foam-rollers-for-muscle-recovery/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-foam-rollers-for-muscle-recovery/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-training/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-training/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/mobility-training/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/plyometric-training-guide/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/plyometric-training-guide/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/plyometric-training-guide/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/plyometric-training-guide/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/setting-up-a-home-gym-on-a-budget/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/setting-up-a-home-gym-on-a-budget/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
   },
   {
    "source": "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
@@ -1730,42 +875,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/health/athletes-with-asthma/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -1827,51 +936,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-   "href": "https://gearuptofit.com/category/health/",
-   "status": 301,
-   "location": "https://gearuptofit.com/health/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/stay-ahead-of-the-game-hydration-tips/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
   },
   {
    "source": "https://gearuptofit.com/nutrition/",
@@ -1883,42 +947,6 @@
    "checked": "2026-12-05"
   },
   {
-   "source": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/1250-calorie-meal-plan/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -1983,42 +1011,6 @@
   },
   {
    "source": "https://gearuptofit.com/nutrition/36-hour-fasting/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/5000-calories-a-day/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2099,78 +1091,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/how-to-control-emotional-eating-and-stop-cravings/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2205,51 +1125,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
-   "href": "https://gearuptofit.com/reviews",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-18"
   },
   {
    "source": "https://gearuptofit.com/nutrition/post-workout-protein-shakes-recipes/",
@@ -2297,150 +1172,6 @@
    "checked": "2026-12-18"
   },
   {
-   "source": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/fuel-your-fitness-pre-and-post-workout-nutrition-tips/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-14"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/nutrition-plan-how-to-choose-the-right-foods-for-you",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/nutrition-plan-how-to-choose-the-right-foods-for-you/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-15"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/the-1600-calorie-meal-plan-lose-weight-feel-great",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/the-1600-calorie-meal-plan-lose-weight-feel-great/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-16"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-16"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/the-best-tips-to-fall-asleep-and-why-you-need-those-7-8-hours-so-bad/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-16"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-16"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-20"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-   "href": "https://gearuptofit.com/running/setting-smart-running-goals-strategies-for-success-and-long-term-progress",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/setting-smart-running-goals-strategies-for-success-and-long-term-progress/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-21"
-  },
-  {
    "source": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2469,51 +1200,6 @@
   },
   {
    "source": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
-   "href": "/breathing-techniques-while-running/",
-   "status": 404,
-   "location": null,
-   "final_status": null,
-   "final_canonical_self": null,
-   "checked": "2026-12-07"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
-   "href": "https://gearuptofit.com/category/nutrition/",
-   "status": 301,
-   "location": "https://gearuptofit.com/nutrition/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/nutrition/vegan-nutrition-for-athletes/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2558,78 +1244,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/adidas-adios-9/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-adios-9/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-adios-9/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-adios-9/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-evo-sl/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-evo-sl/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-evo-sl/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-evo-sl/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/review/adidas-hyperboost-edge/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2666,42 +1280,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/review/amazfit-active-max/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2730,42 +1308,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/amazfit-active-max/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-falcon/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-falcon/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-falcon/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-falcon/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2799,78 +1341,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-stratos-3/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-stratos-3/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-stratos-3/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-stratos-3/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
   },
   {
    "source": "https://gearuptofit.com/review/amazfit-t-rex-3/",
@@ -3152,42 +1622,6 @@
    "checked": "2026-12-17"
   },
   {
-   "source": "https://gearuptofit.com/review/fitbit-air/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/fitbit-air/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/fitbit-air/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/fitbit-air/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/review/fitbit-sense-2-review/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3324,42 +1758,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/garmin-fenix-7x-review/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -3575,42 +1973,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/review/garmin-tactix-delta-solar/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -3783,33 +2145,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/google-pixel-watch-4/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -3872,87 +2207,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/most-comfortable-shoes/",
-   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-17"
-  },
-  {
    "source": "https://gearuptofit.com/review/new-balance-1080v15/",
    "href": "https://gearuptofit.com/review/best-comfortable-running-shoes/",
    "status": 301,
@@ -4007,87 +2261,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/nike-pegasus-42/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-42/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-42/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-42/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-pegasus-premium/",
-   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-17"
-  },
-  {
    "source": "https://gearuptofit.com/review/nike-pegasus-trail-5/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -4152,42 +2325,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/nike-vaporfly-4/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-vomero-plus/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/nike-vomero-plus/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -4296,42 +2433,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/oura-ring-5/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/pixel-watch-5/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/pixel-watch-5/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/pixel-watch-5/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/pixel-watch-5/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -4512,105 +2613,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/running/custom-running-plan-free",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/custom-running-plan-free/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-azura/",
-   "href": "https://gearuptofit.com/running/heart-rate-training-for-runners",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/saucony-endorphin-elite-3/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -4815,87 +2817,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/fitness/hiking-nutrition-and-hydration-tips",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/hiking-nutrition-and-hydration-tips/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-07"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/fitness/optimize-fitness-tracker-use",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/optimize-fitness-tracker-use/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-09"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/review/garmin-venu-sq-2",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/garmin-venu-sq-2/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-17"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/review/suunto-core",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/suunto-core/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-18"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-vertical-2-2/",
-   "href": "https://gearuptofit.com/review/suunto-vertical-titanium",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/suunto-vertical-titanium/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-18"
   },
   {
    "source": "https://gearuptofit.com/review/suunto-vertical-titanium/",
@@ -5159,42 +3080,6 @@
    "checked": "2026-12-19"
   },
   {
-   "source": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/adidas-ultraboost-2020-review/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/running/barefoot-running/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5223,51 +3108,6 @@
   },
   {
    "source": "https://gearuptofit.com/running/barefoot-running/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running/benefits-of-aqua-jogging-for-runners/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -5310,141 +3150,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/creatine-for-runners/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/creatine-for-runners/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/creatine-for-runners/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/creatine-for-runners/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running/elite-runners-optimizing-training-for-race-performance/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/running/Outdoor-Running-Techniques",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/Outdoor-Running-Techniques/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-18"
-  },
-  {
-   "source": "https://gearuptofit.com/running/essential-outdoor-running-gear/",
-   "href": "https://gearuptofit.com/running/prevent-common-outdoor-running-injuries",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/prevent-common-outdoor-running-injuries/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-20"
   },
   {
    "source": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
@@ -5510,42 +3215,6 @@
    "checked": "2026-12-19"
   },
   {
-   "source": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/running/master-proper-running-form/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -5619,159 +3288,6 @@
   },
   {
    "source": "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/nike-running-shorts/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/nike-running-shorts/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/nike-running-shorts/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/nike-running-shorts/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/return-to-running-after-injury/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/return-to-running-after-injury/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/return-to-running-after-injury/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/return-to-running-after-injury/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/running-for-seniors/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/running-for-seniors/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/running-for-seniors/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/running-for-seniors/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running/running-for-seniors/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -5805,96 +3321,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running/understanding-vo2-max/",
-   "href": "https://gearuptofit.com/running/mindful-running-techniques",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/mindful-running-techniques/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-20"
-  },
-  {
-   "source": "https://gearuptofit.com/running/vo2-max-calculator/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/vo2-max-calculator/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/vo2-max-calculator/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/vo2-max-calculator/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
   },
   {
    "source": "https://gearuptofit.com/running/when-was-running-invented/",
@@ -6006,12 +3432,12 @@
   },
   {
    "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/inov8-trailfly-ultra-g-300",
+   "href": "/shoe-finder/shoes/hoka-challenger-8",
    "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/inov8-trailfly-ultra-g-300/",
+   "location": "https://gearuptofit.com/shoe-finder/shoes/hoka-challenger-8/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-23"
+   "checked": "2026-12-24"
   },
   {
    "source": "https://gearuptofit.com/shoe-finder/",
@@ -6060,6 +3486,15 @@
   },
   {
    "source": "https://gearuptofit.com/strength-training-hub/",
+   "href": "/tools/running-calorie-calculator/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-calorie-calculator/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-24"
+  },
+  {
+   "source": "https://gearuptofit.com/strength-training-hub/",
    "href": "https://gearuptofit.com/fitness-plan/",
    "status": 301,
    "location": "https://fitness-plan.gearuptofit.com/",
@@ -6077,42 +3512,6 @@
    "checked": "2026-12-19"
   },
   {
-   "source": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/5-of-the-most-important-vitamins-that-help-with-weight-loss/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -6177,42 +3576,6 @@
   },
   {
    "source": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -6348,114 +3711,6 @@
   },
   {
    "source": "https://gearuptofit.com/weight-loss/how-long-to-see-weight-loss-results/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",

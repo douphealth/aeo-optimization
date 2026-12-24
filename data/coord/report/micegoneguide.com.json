@@ -1,6 +1,6 @@
 {
  "domain": "micegoneguide.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -56,8 +56,8 @@
     "posts_edited_by_both_3d": 10,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 1,
-      "they_duplicated_us": 46,
+      "we_duplicated_them": 3,
+      "they_duplicated_us": 44,
       "same_day": 0
      },
      "inspected_by_both_7d": {
@@ -75,8 +75,8 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 1,
-    "they_duplicated_us": 46,
+    "we_duplicated_them": 3,
+    "they_duplicated_us": 44,
     "same_day": 0
    },
    "inspected_by_both_7d": {
@@ -93,8 +93,8 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 1,
-    "they_duplicated_us": 30,
+    "we_duplicated_them": 3,
+    "they_duplicated_us": 28,
     "same_day": 0
    },
    "inspected_by_both_7d": {

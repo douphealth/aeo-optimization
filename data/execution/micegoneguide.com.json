@@ -56,5 +56,18 @@
   "summary": "re-fetched 2026-12-10: still wrong on 3: /review-methodology/ still noindex (Googlebot); /editorial-policy-micegoneguide/ still noindex (Googlebot); /about-us/ still noindex (Googlebot)",
   "prepared": "data/research/micegoneguide.com/validate-282.json",
   "closed": false
+ },
+ "399": {
+  "handler": "prepare.og_image",
+  "day": "2026-12-24",
+  "status": "partial",
+  "summary": "og:image proposed for 0 of 4 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "prepared": "data/prepared/micegoneguide.com/og-image-399.json",
+  "closed": false,
+  "covered": 4,
+  "of": 4,
+  "prepared_items": 0,
+  "batch_seconds": 4.300186,
+  "batch_rows": 1
  }
 }

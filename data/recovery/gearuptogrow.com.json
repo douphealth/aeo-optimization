@@ -5094,7 +5094,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -5118,14 +5121,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/time-management": {
    "url": "https://gearuptogrow.com/productivity/time-management/",
@@ -5151,7 +5157,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -5248,7 +5257,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/health/mental-health-sleep": {
    "url": "https://gearuptogrow.com/health/mental-health-sleep/",
@@ -5274,7 +5283,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -5342,7 +5354,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/chronic-stress": {
    "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
@@ -5368,7 +5380,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -5392,14 +5407,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/learning-development/chunking-method": {
    "url": "https://gearuptogrow.com/learning-development/chunking-method/",
@@ -5425,7 +5443,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -5449,14 +5470,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent": {
    "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",

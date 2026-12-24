@@ -88,26 +88,26 @@
   "next": "2026-12-30"
  },
  "https://efficientgptprompts.com/small-town-secrets-rural-prompts/": {
-  "day": "2026-12-17",
-  "operation_id": "ca4f18ab1989b3edc1695f7a2fe12386",
+  "day": "2026-12-24",
+  "operation_id": "c39665845a261e9e493495aeb2eb6852",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-24"
+  "next": "2026-12-31"
  },
  "https://efficientgptprompts.com/magical-realism-in-love-stories/": {
-  "day": "2026-12-17",
-  "operation_id": "0be9064737f80c6b832f2cba0825638b",
+  "day": "2026-12-24",
+  "operation_id": "f45c9bbeff9797e0a3676ad3df8f5afa",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-24"
+  "next": "2026-12-31"
  },
  "https://efficientgptprompts.com/horror-comedy-writing-prompts/": {
   "day": "2026-12-18",

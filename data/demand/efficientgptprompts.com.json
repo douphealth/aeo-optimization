@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-20",
-  "end": "2026-12-14"
+  "start": "2026-10-27",
+  "end": "2026-12-21"
  },
  "stats": {
-  "queries": 201,
-  "topics": 118,
-  "candidates": 6,
+  "queries": 224,
+  "topics": 120,
+  "candidates": 5,
   "skipped": {
    "covered": 4,
    "top10": 1
@@ -20,83 +20,16 @@
   "ai_fanout": 0
  },
  "counts": {
-  "new": 1,
+  "new": 0,
   "expand": 0,
   "asked": 0
  },
- "briefs": [
-  {
-   "key": "demand new prompt-rat",
-   "type": "new",
-   "head": "rate this prompt",
-   "why": "no page holds the topic (nearest https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/, 25% of its key words)",
-   "stems": [
-    "prompt",
-    "rat"
-   ],
-   "impressions": 60,
-   "clicks": 0,
-   "days": 56,
-   "best_position": 75.3,
-   "best_page": "https://promptgrade.efficientgptprompts.com/",
-   "ranking_page": "https://promptgrade.efficientgptprompts.com/",
-   "ranking_position": 75.3,
-   "queries": [
-    {
-     "query": "rate this prompt",
-     "impressions": 55,
-     "clicks": 0,
-     "position": 75.7
-    },
-    {
-     "query": "rate my prompt",
-     "impressions": 2,
-     "clicks": 0,
-     "position": 79.5
-    },
-    {
-     "query": "rate my prompt ai",
-     "impressions": 2,
-     "clicks": 0,
-     "position": 61.5
-    },
-    {
-     "query": "rating prompt",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 99.0
-    }
-   ],
-   "outline": [
-    "Rate this prompt"
-   ],
-   "first_hand": [
-    "Your own experience with this topic in one or two sentences: what you did and what happened",
-    "At least one original photo",
-    "A source you trust for every fact you state; fact-check every sentence before publishing"
-   ],
-   "est_clicks": 0.5,
-   "target": "",
-   "nearest": "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
-   "title": "Rate this prompt",
-   "links_from": [
-    "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
-    "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/",
-    "https://efficientgptprompts.com/mindful-eating-journal-prompts/"
-   ],
-   "links_to": [
-    "https://efficientgptprompts.com/ai-prompts-for-sales-call-scripts-and-objection-handling/",
-    "https://efficientgptprompts.com/25-revenue-focused-ai-prompts/"
-   ],
-   "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
-  }
- ],
+ "briefs": [],
  "drafts": [],
  "drafted_keys": [],
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "no drafts during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
  }
 }

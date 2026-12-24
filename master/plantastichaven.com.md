@@ -1,6 +1,6 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-24 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -18,7 +18,7 @@ _Generated 2026-12-23 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 230 | November 2026 core update: clicks per day fell 87% (11.7→1.6). Self-assess the pages that dropped with Google's helpful-content questions (the engine already co | updates | grouped | open | 2026-12-04 |  |
-| 152 | Stop bulk date changes: 33 of 134 posts (25%) on plantastichaven.com changed their sitemap date on 2026-12-20 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
+| 152 | Stop bulk date changes: 34 of 134 posts (25%) on plantastichaven.com changed their sitemap date on 2026-12-23 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
 | 363 | unpublished or noindexed: confirm the 1 page(s) that left the sitemap are meant to be gone, e.g. https://plantastichaven.com/transform-your-home-with-philodendr | crawler monitor | owner | open | 2026-12-19 |  |
 | 239 | Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content for "philodendron dripping water from leaves". | gsc:declining_page | grouped | open | 2026-12-07 |  |
 | 104 | add internal links to 5 pages that need them (plan: data/links/plantastichaven.com.json) | links | owner | open | 2026-11-30 |  |
@@ -209,7 +209,7 @@ _… 523 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 
-_Checked 2026-12-17. No entity block in sites.yaml: nothing compared._
+_Checked 2026-12-24. No entity block in sites.yaml: nothing compared._
 
 Surfaces: https://plantastichaven.com/, https://plantastichaven.com/about/, https://plantastichaven.com/contact/, https://www.facebook.com/people/Plantastichavencom/100095472306721/
 Organization sameAs: https://www.facebook.com/people/Plantastichavencom/100095472306721/
@@ -241,6 +241,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-21 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -267,7 +268,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-23_
+_Week to 2026-12-24_
 
 ## Docs answerability
 

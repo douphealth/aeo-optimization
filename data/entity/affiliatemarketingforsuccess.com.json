@@ -1,19 +1,16 @@
 {
- "updated": "2026-12-17",
- "surfaces": 5,
+ "updated": "2026-12-24",
+ "surfaces": 4,
  "conflicts": [],
  "variants": {},
  "unchecked": [
-  "https://www.facebook.com/AffiliateMarketingforSuccess",
-  "https://x.com/alexiospap",
-  "https://www.linkedin.com/in/alexios-papaioannou/"
+  "https://www.facebook.com/AffiliateMarketingforSuccess"
  ],
  "canonical": {},
  "canonical_missing": true,
  "same_as": [
   "https://www.facebook.com/AffiliateMarketingforSuccess",
-  "https://x.com/alexiospap",
-  "https://www.linkedin.com/in/alexios-papaioannou/"
+  "https://www.instagram.com/affiliatemarketingforsuccess/"
  ],
  "observed": [
   {
@@ -22,7 +19,7 @@
    "checked": true,
    "name": "Affiliate Marketing for Success",
    "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
-   "founder": "",
+   "founder": "Alexios Papaioannou",
    "founding_year": "2018",
    "logo": "https://affiliatemarketingforsuccess.com/wp-content/uploads/2021/04/Logo-for-Affiliate-Marketing-for-Success1.png"
   },
@@ -32,7 +29,7 @@
    "checked": true,
    "name": "Affiliate Marketing for Success",
    "description": "AffiliateMarketingForSuccess.com offers clear, actionable guides to build and grow profitable affiliate sites. Find step-by-step tutorials on niche selection, SEO, content strategy, email funnels, and monetization, plus tool reviews and case studies. Short, practical lessons help beginners and pros implement proven tactics fast.",
-   "founder": "",
+   "founder": "Alexios Papaioannou",
    "founding_year": "2018",
    "logo": "https://affiliatemarketingforsuccess.com/wp-content/uploads/2021/04/Logo-for-Affiliate-Marketing-for-Success1.png"
   },
@@ -43,16 +40,14 @@
    "status": 400
   },
   {
-   "surface": "profile x.com",
-   "url": "https://x.com/alexiospap",
-   "checked": false,
-   "status": 403
-  },
-  {
-   "surface": "profile linkedin.com",
-   "url": "https://www.linkedin.com/in/alexios-papaioannou/",
-   "checked": false,
-   "status": 999
+   "surface": "profile instagram.com",
+   "url": "https://www.instagram.com/affiliatemarketingforsuccess/",
+   "checked": true,
+   "name": "",
+   "description": "",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
   }
  ],
  "profiles_linking_back": [],

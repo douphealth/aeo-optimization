@@ -99,15 +99,15 @@
   "next": "2026-12-24"
  },
  "https://frenchyfab.com/french-bulldog-overheating-playbook/": {
-  "day": "2026-12-17",
-  "operation_id": "db9597b2ed99f9d9c029eb3db0c5cd5a",
+  "day": "2026-12-24",
+  "operation_id": "c40145054b1acd73149874eadfd3b064",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-24"
+  "next": "2026-12-31"
  },
  "https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/": {
   "day": "2026-12-18",
@@ -174,5 +174,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-30"
+ },
+ "https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/": {
+  "day": "2026-12-24",
+  "operation_id": "0daf602ca4d106736f2d061d283566bf",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2026-12-31"
  }
 }

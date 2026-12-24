@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-20",
-  "end": "2026-12-14"
+  "start": "2026-10-27",
+  "end": "2026-12-21"
  },
  "stats": {
-  "queries": 3345,
-  "topics": 770,
-  "candidates": 81,
+  "queries": 3509,
+  "topics": 796,
+  "candidates": 84,
   "skipped": {
    "top10": 20,
-   "covered": 53
+   "covered": 56
   },
   "fetched": 3,
-  "respelled": 18,
+  "respelled": 20,
   "merged": 4,
   "ai_fanout": 0
  },
@@ -29,26 +29,26 @@
    "key": "demand expand plantastichaven.com/houseplants-for-low-light",
    "type": "expand",
    "head": "low light house plants",
-   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 64.6 (100% of its impressions); its headings hold 71% of the topic's key words",
+   "why": "Google shows https://plantastichaven.com/houseplants-for-low-light/ for it at 65.6 (100% of its impressions); its headings hold 71% of the topic's key words",
    "stems": [
     "hous",
     "light",
     "low",
     "plant"
    ],
-   "impressions": 738,
+   "impressions": 753,
    "clicks": 0,
    "days": 56,
    "best_position": 56.3,
    "best_page": "https://plantastichaven.com/houseplants-for-low-light/",
    "ranking_page": "https://plantastichaven.com/houseplants-for-low-light/",
-   "ranking_position": 64.6,
+   "ranking_position": 65.6,
    "queries": [
     {
      "query": "low light house plants",
-     "impressions": 131,
+     "impressions": 134,
      "clicks": 0,
-     "position": 60.6
+     "position": 60.8
     },
     {
      "query": "good houseplants for dark rooms",
@@ -123,16 +123,16 @@
      "position": 53.1
     },
     {
+     "query": "house plants for low light areas",
+     "impressions": 15,
+     "clicks": 0,
+     "position": 67.3
+    },
+    {
      "query": "best indoor plants for dark rooms",
      "impressions": 15,
      "clicks": 0,
      "position": 48.7
-    },
-    {
-     "query": "house plants for low light areas",
-     "impressions": 14,
-     "clicks": 0,
-     "position": 66.1
     }
    ],
    "outline": [
@@ -178,20 +178,20 @@
    "key": "demand expand plantastichaven.com/mold-on-houseplant-soil",
    "type": "expand",
    "head": "soil mold in house plants",
-   "why": "Google shows https://plantastichaven.com/mold-on-houseplant-soil/ for it at 52.6 (100% of its impressions); its headings hold 62% of the topic's key words",
+   "why": "Google shows https://plantastichaven.com/mold-on-houseplant-soil/ for it at 55.1 (100% of its impressions); its headings hold 61% of the topic's key words",
    "stems": [
     "hous",
     "mold",
     "plant",
     "soil"
    ],
-   "impressions": 64,
+   "impressions": 75,
    "clicks": 0,
    "days": 56,
-   "best_position": 52.6,
+   "best_position": 55.1,
    "best_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
    "ranking_page": "https://plantastichaven.com/mold-on-houseplant-soil/",
-   "ranking_position": 52.6,
+   "ranking_position": 55.1,
    "queries": [
     {
      "query": "soil mold in house plants",
@@ -201,9 +201,9 @@
     },
     {
      "query": "mold on plant soil",
-     "impressions": 12,
+     "impressions": 15,
      "clicks": 0,
-     "position": 56.5
+     "position": 59.3
     },
     {
      "query": "mold on plants soil",
@@ -225,9 +225,15 @@
     },
     {
      "query": "mold in soil of plant",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 53.0
+    },
+    {
+     "query": "mold in house plants",
      "impressions": 2,
      "clicks": 0,
-     "position": 47.0
+     "position": 77.0
     },
     {
      "query": "mold on my plant soil",
@@ -240,6 +246,12 @@
      "impressions": 2,
      "clicks": 0,
      "position": 58.5
+    },
+    {
+     "query": "plant has mold on soil",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 68.0
     },
     {
      "query": "plant soil mold",
@@ -260,28 +272,16 @@
      "position": 57.0
     },
     {
+     "query": "mold in plant soil",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 72.0
+    },
+    {
      "query": "mold in soil plant",
      "impressions": 1,
      "clicks": 0,
      "position": 59.0
-    },
-    {
-     "query": "mold on my plants soil",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 37.0
-    },
-    {
-     "query": "plant mold on soil",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 53.0
-    },
-    {
-     "query": "why does my plant have mold on the soil",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 68.0
     }
    ],
    "outline": [
@@ -296,7 +296,7 @@
     "What you tried that did not work",
     "Your own experience with this topic in one or two sentences: what you did and what happened"
    ],
-   "est_clicks": 0.6,
+   "est_clicks": 0.7,
    "target": "https://plantastichaven.com/mold-on-houseplant-soil/",
    "existing_h2": [
     "What that white fuzz on your soil actually is",
@@ -321,56 +321,103 @@
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
   },
   {
-   "key": "demand expand plantastichaven.com/easy-indoor-plants-for-beginners",
+   "key": "demand new curio-rowleyanus",
+   "type": "new",
+   "head": "curio rowleyanus",
+   "why": "no page holds the topic (nearest https://plantastichaven.com/string-of-pearls-plant-care/, 0% of its key words)",
+   "stems": [
+    "curio",
+    "rowleyanus"
+   ],
+   "impressions": 62,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 12.0,
+   "best_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "ranking_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "ranking_position": 12.0,
+   "queries": [
+    {
+     "query": "curio rowleyanus",
+     "impressions": 61,
+     "clicks": 0,
+     "position": 11.2
+    },
+    {
+     "query": "curio rowleyanus care",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 62.0
+    }
+   ],
+   "outline": [
+    "Curio rowleyanus"
+   ],
+   "first_hand": [
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo",
+    "A source you trust for every fact you state; fact-check every sentence before publishing"
+   ],
+   "est_clicks": 0.6,
+   "target": "",
+   "nearest": "https://plantastichaven.com/string-of-pearls-plant-care/",
+   "title": "Curio rowleyanus",
+   "links_from": [],
+   "links_to": [],
+   "status": "held",
+   "held": "no new asks during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
+  },
+  {
+   "key": "demand expand plantastichaven.com/indoor-plant-care",
    "type": "expand",
    "head": "indoor plant tips for beginners",
-   "why": "Google shows https://plantastichaven.com/easy-indoor-plants-for-beginners/ for it at 67.5 (60% of its impressions); its headings hold 61% of the topic's key words",
+   "why": "Google shows https://plantastichaven.com/indoor-plant-care/ for it at 83.4 (55% of its impressions); its headings hold 61% of the topic's key words",
    "stems": [
     "beginner",
     "indoor",
     "plant",
     "tip"
    ],
-   "impressions": 57,
+   "impressions": 62,
    "clicks": 0,
    "days": 56,
-   "best_position": 67.5,
+   "best_position": 65.1,
    "best_page": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
-   "ranking_page": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
-   "ranking_position": 67.5,
+   "ranking_page": "https://plantastichaven.com/indoor-plant-care/",
+   "ranking_position": 83.4,
    "queries": [
     {
      "query": "indoor plant tips for beginners",
-     "impressions": 23,
+     "impressions": 34,
      "clicks": 0,
-     "position": 74.2
+     "position": 83.4
     },
     {
      "query": "beginner indoor plants",
-     "impressions": 14,
+     "impressions": 9,
      "clicks": 0,
-     "position": 74.9
+     "position": 72.1
     },
     {
      "query": "easy indoor plants for beginners",
-     "impressions": 9,
+     "impressions": 8,
      "clicks": 0,
-     "position": 61.7
+     "position": 59.9
     },
     {
      "query": "indoor plants for beginners",
-     "impressions": 7,
+     "impressions": 6,
      "clicks": 0,
-     "position": 56.6
+     "position": 53.7
     },
     {
      "query": "easy beginner indoor plants",
-     "impressions": 2,
+     "impressions": 3,
      "clicks": 0,
-     "position": 71.5
+     "position": 73.3
     },
     {
      "query": "easy indoor plant for beginners",
@@ -393,77 +440,37 @@
     "At least one original photo",
     "A source you trust for every fact you state; fact-check every sentence before publishing"
    ],
-   "est_clicks": 0.5,
-   "target": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "est_clicks": 0.6,
+   "target": "https://plantastichaven.com/indoor-plant-care/",
    "existing_h2": [
-    "Choose your first plant in three practical steps",
-    "The 5 beginner houseplants compared",
-    "1. Spider plant: the safest starting point for pet households",
-    "2. Golden pothos: the gold standard for trailing vines",
-    "3. Snake plant: built for infrequent waterers",
-    "4. ZZ plant: glossy, durable, and low-demand",
-    "5. Peace lily: for attentive caregivers who love checking soil",
-    "Essential supplies to start—and what you can safely skip",
+    "Before day one: choosing your first plant wisely",
+    "Your first-month chronological checklist",
+    "Step 1: Identify — know the exact botanical entity",
+    "Step 2: Place — match light before decorative styling",
+    "Read your home’s light in five minutes",
+    "Step 3: Check moisture — learn the pot, not the calendar",
+    "Overwatering vs. underwatering: how to tell them apart",
+    "Humidity and temperature: the beginner basics",
+    "Step 4: Inspect — look for causes before applying cures",
+    "Step 5: Adjust — change one variable at a time",
+    "Keep a 60-second plant care log",
+    "Seven mistakes almost every beginner makes",
+    "Beginner troubleshooting cheat sheet",
+    "When your plant needs more help than this guide",
     "Frequently asked questions",
-    "Authoritative sources and your next steps"
+    "Authoritative sources and next steps",
+    "Editorial note"
    ],
    "h2_read": true,
    "section": "Indoor plant tips for beginners",
    "links_from": [
-    "https://plantastichaven.com/air-purifying-houseplants/",
-    "https://plantastichaven.com/blue-house-plants/"
+    "https://plantastichaven.com/how-to-start-a-philodendron/",
+    "https://plantastichaven.com/air-purifying-houseplants/"
    ],
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
-  },
-  {
-   "key": "demand new curio-rowleyanus",
-   "type": "new",
-   "head": "curio rowleyanus",
-   "why": "no page holds the topic (nearest https://plantastichaven.com/string-of-pearls-plant-care/, 0% of its key words)",
-   "stems": [
-    "curio",
-    "rowleyanus"
-   ],
-   "impressions": 53,
-   "clicks": 0,
-   "days": 56,
-   "best_position": 12.9,
-   "best_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "ranking_page": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "ranking_position": 12.9,
-   "queries": [
-    {
-     "query": "curio rowleyanus",
-     "impressions": 52,
-     "clicks": 0,
-     "position": 11.9
-    },
-    {
-     "query": "curio rowleyanus care",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 62.0
-    }
-   ],
-   "outline": [
-    "Curio rowleyanus"
-   ],
-   "first_hand": [
-    "Your own experience with this topic in one or two sentences: what you did and what happened",
-    "At least one original photo",
-    "A source you trust for every fact you state; fact-check every sentence before publishing"
-   ],
-   "est_clicks": 0.5,
-   "target": "",
-   "nearest": "https://plantastichaven.com/string-of-pearls-plant-care/",
-   "title": "Curio rowleyanus",
-   "links_from": [],
-   "links_to": [],
-   "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
   }
  ],
  "drafts": [],
@@ -471,6 +478,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "demand_draft is off or this run does not write"
  }
 }

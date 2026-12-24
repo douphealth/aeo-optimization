@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-20",
-  "end": "2026-12-14"
+  "start": "2026-10-27",
+  "end": "2026-12-21"
  },
  "stats": {
-  "queries": 170,
-  "topics": 81,
+  "queries": 189,
+  "topics": 92,
   "candidates": 6,
   "skipped": {
    "covered": 5
   },
   "fetched": 2,
-  "respelled": 1,
+  "respelled": 2,
   "merged": 0,
   "ai_fanout": 0
  },
@@ -28,26 +28,26 @@
    "key": "demand expand outdoormisting.com/future-trends-outdoor-cooling-solutions",
    "type": "expand",
    "head": "sustainable cooling for leisure activities",
-   "why": "Google shows https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/ for it at 84.9 (99% of its impressions); its headings hold 34% of the topic's key words",
+   "why": "Google shows https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/ for it at 84.4 (84% of its impressions); its headings hold 34% of the topic's key words",
    "stems": [
     "activity",
     "cool",
     "leisur",
     "sustainabl"
    ],
-   "impressions": 78,
+   "impressions": 80,
    "clicks": 0,
    "days": 56,
-   "best_position": 84.9,
-   "best_page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "best_position": 76.9,
+   "best_page": "https://www.outdoormisting.com/environmental-impact-outdoor-cooling/",
    "ranking_page": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
-   "ranking_position": 84.9,
+   "ranking_position": 84.4,
    "queries": [
     {
      "query": "sustainable cooling for leisure activities",
-     "impressions": 78,
+     "impressions": 80,
      "clicks": 0,
-     "position": 10.0,
+     "position": 76.9,
      "searched_as": [
       "sustainble cooling for leisure activities"
      ]
@@ -82,7 +82,7 @@
    "links_to": [],
    "title": "",
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
   }
  ],
  "drafts": [],
@@ -90,6 +90,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "no drafts during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
  }
 }

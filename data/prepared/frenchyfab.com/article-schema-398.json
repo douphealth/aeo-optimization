@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-24",
+ "row": 398,
+ "patches": [
+  {
+   "url": "https://frenchyfab.com/french-bulldog-training-hub/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://frenchyfab.com/french-bulldog-training-hub/#article",
+    "mainEntityOfPage": "https://frenchyfab.com/french-bulldog-training-hub/",
+    "headline": "French Bulldog Training & Behavior Hub",
+    "publisher": {
+     "@id": "https://frenchyfab.com/#organization"
+    },
+    "datePublished": "2026-06-10",
+    "dateModified": "2026-12-23",
+    "image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-product-hub/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://frenchyfab.com/french-bulldog-product-hub/#article",
+    "mainEntityOfPage": "https://frenchyfab.com/french-bulldog-product-hub/",
+    "headline": "French Bulldog Gear & Reviews",
+    "publisher": {
+     "@id": "https://frenchyfab.com/#organization"
+    },
+    "datePublished": "2026-06-10",
+    "dateModified": "2026-11-27",
+    "image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-24"
+  }
+ ]
+}

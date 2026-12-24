@@ -1,6 +1,6 @@
 {
  "domain": "efficientgptprompts.com",
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -56,9 +56,9 @@
     "posts_edited_by_both_3d": 3,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 141,
-      "they_duplicated_us": 245,
-      "same_day": 105
+      "we_duplicated_them": 230,
+      "they_duplicated_us": 173,
+      "same_day": 88
      },
      "inspected_by_both_7d": {
       "we_duplicated_them": 16,
@@ -75,9 +75,9 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 141,
-    "they_duplicated_us": 245,
-    "same_day": 105
+    "we_duplicated_them": 230,
+    "they_duplicated_us": 173,
+    "same_day": 88
    },
    "inspected_by_both_7d": {
     "we_duplicated_them": 16,
@@ -93,9 +93,9 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 140,
-    "they_duplicated_us": 222,
-    "same_day": 99
+    "we_duplicated_them": 229,
+    "they_duplicated_us": 152,
+    "same_day": 83
    },
    "inspected_by_both_7d": {
     "we_duplicated_them": 16,

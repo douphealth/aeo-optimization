@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17",
- "surfaces": 5,
+ "updated": "2026-12-24",
+ "surfaces": 6,
  "conflicts": [],
  "variants": {},
  "unchecked": [
@@ -10,7 +10,8 @@
  "canonical_missing": true,
  "same_as": [
   "https://facebook.com/gearuptogrow",
-  "https://pinterest.com/GearUpto_Grow/"
+  "https://pinterest.com/GearUpto_Grow/",
+  "https://www.instagram.com/gear.up.to.grow/"
  ],
  "observed": [
   {
@@ -55,6 +56,16 @@
    "checked": true,
    "name": "",
    "description": "Gear Up to Grow | Focus & Productivity | Practical focus and productivity guides: beat procrastination, build habits that stick, plan your week and get more done in less time. Free guides at gearuptogrow.com ⏱️",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
+  },
+  {
+   "surface": "profile instagram.com",
+   "url": "https://www.instagram.com/gear.up.to.grow/",
+   "checked": true,
+   "name": "",
+   "description": "",
    "founder": "",
    "founding_year": "",
    "logo": ""

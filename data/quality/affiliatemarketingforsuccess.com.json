@@ -1,5 +1,5 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-10",
-    "modified": 1,
-    "share": 0.014,
-    "engine": 0
-   },
    {
     "date": "2026-12-11",
     "modified": 1,
@@ -85,6 +79,12 @@
     "modified": 22,
     "share": 0.306,
     "engine": 0
+   },
+   {
+    "date": "2026-12-23",
+    "modified": 1,
+    "share": 0.014,
+    "engine": 0
    }
   ],
   "max_share": 0.306,
@@ -95,10 +95,9 @@
    "owner_modified": 22,
    "engine": 0,
    "posts": 72,
-   "visible": 22,
+   "visible": 21,
    "clicks_28d": 0,
    "urls": [
-    "https://affiliatemarketingforsuccess.com/blog/",
     "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
     "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
     "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
@@ -148,7 +147,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "year": 2026,
   "audited": 88,
   "wordpress_day": "2026-12-16",

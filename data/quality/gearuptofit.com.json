@@ -1,5 +1,5 @@
 {
- "day": "2026-12-23",
+ "day": "2026-12-24",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-10",
-    "modified": 18,
-    "share": 0.044,
-    "engine": 1
-   },
    {
     "date": "2026-12-11",
     "modified": 4,
@@ -76,8 +70,8 @@
    },
    {
     "date": "2026-12-23",
-    "modified": 1,
-    "share": 0.002,
+    "modified": 8,
+    "share": 0.02,
     "engine": 0
    }
   ],
@@ -89,7 +83,7 @@
    "owner_modified": 257,
    "engine": 0,
    "posts": 405,
-   "visible": 52,
+   "visible": 49,
    "clicks_28d": 0,
    "urls": [
     "https://gearuptofit.com/review/garmin-forerunner-70/",
@@ -114,13 +108,11 @@
     "https://gearuptofit.com/fitness/low-impact-workout/",
     "https://gearuptofit.com/review/suunto-race-2/",
     "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
-    "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
     "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
     "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
     "https://gearuptofit.com/review/best-fitness-trackers/",
     "https://gearuptofit.com/running/when-was-running-invented/",
     "https://gearuptofit.com/fitness/hiit-for-mental-health/",
-    "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
     "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
     "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
     "https://gearuptofit.com/review/best-running-shoes-for-women/",
@@ -133,7 +125,6 @@
     "https://gearuptofit.com/review/galaxy-watch-ultra/",
     "https://gearuptofit.com/running/master-proper-running-form/",
     "https://gearuptofit.com/review/amazfit-t-rex-3/",
-    "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
     "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
     "https://gearuptofit.com/review/asics-novablast-4/",
     "https://gearuptofit.com/review/garmin-venu-x1/",
@@ -141,7 +132,9 @@
     "https://gearuptofit.com/review/adidas-hyperboost-edge/",
     "https://gearuptofit.com/review/puma-deviate-elite-4/",
     "https://gearuptofit.com/nutrition/36-hour-fasting/",
-    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/"
+    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
+    "https://gearuptofit.com/health/athletes-with-asthma/",
+    "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/"
    ]
   }
  },
@@ -154,7 +147,7 @@
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 62,
+   "affiliate_links": 50,
    "clicks_28d": 0
   },
   {
@@ -2151,7 +2144,7 @@
   },
   {
    "url": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
-   "title": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? - Gear Up to Fit",
+   "title": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? | GearUpToFit",
    "intent": "alternatives",
    "missing": [
     "first_hand",
@@ -2541,7 +2534,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "year": 2026,
   "audited": 526,
   "wordpress_day": "2026-12-16",

@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "start": "2026-11-23",
-  "end": "2026-12-20",
-  "prior_start": "2026-10-26",
-  "prior_end": "2026-11-22",
+  "start": "2026-11-24",
+  "end": "2026-12-21",
+  "prior_start": "2026-10-27",
+  "prior_end": "2026-11-23",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "260509481"
   ],
   "streams": "primary",
-  "start": "2026-11-18",
-  "end": "2026-12-22",
+  "start": "2026-11-19",
+  "end": "2026-12-23",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,7 +26,7 @@
  "bing": {
   "source": "api",
   "site_url": "https://affiliatemarketingforsuccess.com/",
-  "pulled": "2026-12-23",
+  "pulled": "2026-12-24",
   "weeks": 4,
   "start": "2026-11-20",
   "end": "2026-12-17",
@@ -34,7 +34,7 @@
   "pages_all_end": "2026-12-17",
   "pages_all_weeks": 67,
   "daily_end": "2026-12-20",
-  "crawl_end": "2026-12-22",
+  "crawl_end": "2026-12-23",
   "crawl_ok": true,
   "site_clicks_in_window": 11,
   "page_clicks_in_window": 11,
@@ -47,22 +47,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-23"
+  "pulled": "2026-12-24"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-23",
-  "crawl_end": "2026-12-22"
+  "pulled": "2026-12-24",
+  "crawl_end": "2026-12-23"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "start": "2026-08-23",
-  "end": "2026-12-20",
-  "pulled": "2026-12-23",
-  "settled_through": "2026-12-18",
+  "start": "2026-08-24",
+  "end": "2026-12-21",
+  "pulled": "2026-12-24",
+  "settled_through": "2026-12-19",
   "days_fetched": 3,
-  "rows": 66
+  "rows": 65
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "260509481",
-  "start": "2026-11-25",
-  "end": "2026-12-22",
-  "pulled": "2026-12-23",
+  "start": "2026-11-26",
+  "end": "2026-12-23",
+  "pulled": "2026-12-24",
   "outbound_clicks": 1,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "260509481",
-  "start": "2026-11-23",
-  "end": "2026-12-20",
-  "pulled": "2026-12-23",
+  "start": "2026-11-24",
+  "end": "2026-12-21",
+  "pulled": "2026-12-24",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "260509481": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-23",
+   "checked": "2026-12-24",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-22"
+    "end": "2026-12-23"
    },
    "fetched": {
-    "start": "2026-12-19",
-    "end": "2026-12-22"
+    "start": "2026-12-20",
+    "end": "2026-12-23"
    },
    "sessions_fetched": 1,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "260509481"
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
  },
  "history_16m": {
   "source": "api",
@@ -138,7 +138,7 @@
  "index": {
   "source": "api",
   "property": "sc-domain:affiliatemarketingforsuccess.com",
-  "inspected": "2026-12-22",
+  "inspected": "2026-12-24",
   "count": 123
  }
 }

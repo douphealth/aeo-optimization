@@ -64,7 +64,7 @@
  },
  "335": {
   "handler": "prepare.og_image",
-  "day": "2026-12-16",
+  "day": "2026-12-24",
   "status": "partial",
   "summary": "og:image proposed for 0 of 1 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/mysticaldigits.com/og-image-335.json",
@@ -72,7 +72,7 @@
   "covered": 1,
   "of": 1,
   "prepared_items": 0,
-  "batch_seconds": 1.202775,
+  "batch_seconds": 0.001787,
   "batch_rows": 1
  },
  "259": {

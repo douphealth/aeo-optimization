@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "row": 27,
  "proposals": [
   {
@@ -2031,6 +2031,271 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/signs-youre-overdoing-cardio/ \"title=Signs of Cardio Overtraining\"",
    "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
+   "current": "7-Day Slim-Down Guide to Lose Weight Fast This Summer | GearUpToFit",
+   "title": "7-Day Slim-Down Guide to Lose Weight Fast This Summer",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/",
+    "decision": "set",
+    "note": "{\"title\": \"7-Day Slim-Down Guide to Lose Weight Fast This Summer\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/ways-to-lose-weight-for-summer/ \"title=7-Day Slim-Down Guide to Lose Weight Fast This Summer\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+   "current": "Endomorph Body Type Secrets for Rapid Weight Loss Success | GearUpToFit",
+   "title": "Endomorph Body Type Secrets for Rapid Weight Loss Success",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
+    "decision": "set",
+    "note": "{\"title\": \"Endomorph Body Type Secrets for Rapid Weight Loss Success\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/ \"title=Endomorph Body Type Secrets for Rapid Weight Loss Success\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/why-are-you-running/",
+   "current": "7 Proven Strategies to Overcome Running Challenges & Boost Motivation | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/tapering-strategies/",
+   "current": "7 Proven Tapering Strategies to Maximize Race Day Performance | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-stress-management/",
+   "current": "Running for Stress Management: Mental Health Benefits | GearUpToFit",
+   "title": "Running for Stress Management: Mental Health Benefits",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-stress-management/",
+    "decision": "set",
+    "note": "{\"title\": \"Running for Stress Management: Mental Health Benefits\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-stress-management/ \"title=Running for Stress Management: Mental Health Benefits\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-outside-for-beginners/",
+   "current": "Beginner Running Plan: Nutrition Secrets for New Runners | GearUpToFit",
+   "title": "Beginner Running Plan: Nutrition Secrets for New Runners",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-outside-for-beginners/",
+    "decision": "set",
+    "note": "{\"title\": \"Beginner Running Plan: Nutrition Secrets for New Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-outside-for-beginners/ \"title=Beginner Running Plan: Nutrition Secrets for New Runners\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-form-drills/",
+   "current": "Secret Running Economy Drills to Improve Speed Instantly | GearUpToFit",
+   "title": "Secret Running Economy Drills to Improve Speed Instantly",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-form-drills/",
+    "decision": "set",
+    "note": "{\"title\": \"Secret Running Economy Drills to Improve Speed Instantly\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-form-drills/ \"title=Secret Running Economy Drills to Improve Speed Instantly\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention/",
+   "current": "Shocking Running Form Secrets to Boost Speed & Prevent Injuries | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-before-or-after-a-workout/",
+   "current": "Best Time to Run for Maximum Results: When Should You Hit the Pavement? | GearUpToFit",
+   "title": "Best Time to Run for Maximum Results",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-before-or-after-a-workout/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Time to Run for Maximum Results\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-before-or-after-a-workout/ \"title=Best Time to Run for Maximum Results\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-2-miles-a-day/",
+   "current": "Benefits of a Daily Running Routine for Your Health and Wellness | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+   "current": "Strength Training for Runners: Unlock Proven Injury Prevention Tips | GearUpToFit",
+   "title": "Strength Training for Runners",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/risks-of-running-as-a-beginner/",
+    "decision": "set",
+    "note": "{\"title\": \"Strength Training for Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/risks-of-running-as-a-beginner/ \"title=Strength Training for Runners\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/improve-your-running-technique/",
+   "current": "Perfect Running Technique: Secrets for Injury-Free Running | GearUpToFit",
+   "title": "Perfect Running Technique: Secrets for Injury-Free Running",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/improve-your-running-technique/",
+    "decision": "set",
+    "note": "{\"title\": \"Perfect Running Technique: Secrets for Injury-Free Running\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/improve-your-running-technique/ \"title=Perfect Running Technique: Secrets for Injury-Free Running\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+   "current": "Weather Effects on Running Performance: Secrets for Better Marathons | GearUpToFit",
+   "title": "Weather Effects on Running Performance",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/",
+    "decision": "set",
+    "note": "{\"title\": \"Weather Effects on Running Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/impact-of-weather-conditions-on-running-performance/ \"title=Weather Effects on Running Performance\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/hill-training-for-runners/",
+   "current": "Proven Hill Sprints Techniques to Boost Running Speed | GearUpToFit",
+   "title": "Proven Hill Sprints Techniques to Boost Running Speed",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/hill-training-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Proven Hill Sprints Techniques to Boost Running Speed\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/hill-training-for-runners/ \"title=Proven Hill Sprints Techniques to Boost Running Speed\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/running/heart-rate-training-for-runners/",
+   "current": "Unlock the Power of Heart Rate Zones for Better Running Performance | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+   "current": "Garmin Instinct 3 Crossover AMOLED: Rugged Outdoor GPS Watch Review | GearUpToFit",
+   "title": "Garmin Instinct 3 Crossover AMOLED",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Instinct 3 Crossover AMOLED\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/ \"title=Garmin Instinct 3 Crossover AMOLED\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/review/coros-pace-pro/",
+   "current": "COROS Pace Pro Review: AMOLED Display and Battery Test | GearUpToFit",
+   "title": "COROS Pace Pro Review: AMOLED Display and Battery Test",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/coros-pace-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"COROS Pace Pro Review: AMOLED Display and Battery Test\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/coros-pace-pro/ \"title=COROS Pace Pro Review: AMOLED Display and Battery Test\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-sonicblast/",
+   "current": "ASICS Sonicblast: Long Runs Supertrainer, Tempo - Marathon | GearUpToFit",
+   "title": "ASICS Sonicblast: Long Runs Supertrainer, Tempo - Marathon",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-sonicblast/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Sonicblast: Long Runs Supertrainer, Tempo - Marathon\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-sonicblast/ \"title=ASICS Sonicblast: Long Runs Supertrainer, Tempo - Marathon\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-novablast-5/",
+   "current": "ASICS Novablast 5 Review: Ride, Fit and Daily-Training Value | GearUpToFit",
+   "title": "ASICS Novablast 5 Review: Ride, Fit and Daily-Training Value",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-novablast-5/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Novablast 5 Review: Ride, Fit and Daily-Training Value\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-novablast-5/ \"title=ASICS Novablast 5 Review: Ride, Fit and Daily-Training Value\"",
+   "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-3/",
+   "current": "Apple Watch Ultra 3 2025 Review and Survival Test Insights | GearUpToFit",
+   "title": "Apple Watch Ultra 3 2025 Review and Survival Test Insights",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/apple-watch-ultra-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Apple Watch Ultra 3 2025 Review and Survival Test Insights\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-ultra-3/ \"title=Apple Watch Ultra 3 2025 Review and Survival Test Insights\"",
+   "checked": "2026-12-24"
   }
  ]
 }

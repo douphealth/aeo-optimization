@@ -1,25 +1,26 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-24",
  "coverage": {
   "days": 56,
   "windows": 2,
-  "start": "2026-10-20",
-  "end": "2026-12-14"
+  "start": "2026-10-27",
+  "end": "2026-12-21"
  },
  "stats": {
-  "queries": 725,
-  "topics": 190,
-  "candidates": 9,
+  "queries": 1014,
+  "topics": 234,
+  "candidates": 13,
   "skipped": {
-   "covered": 8
+   "covered": 10,
+   "top10": 1
   },
   "fetched": 3,
-  "respelled": 2,
+  "respelled": 3,
   "merged": 0,
   "ai_fanout": 0
  },
  "counts": {
-  "new": 0,
+  "new": 1,
   "expand": 1,
   "asked": 0
  },
@@ -28,49 +29,61 @@
    "key": "demand expand micegoneguide.com/how-to-get-rid-of-mice-in-walls",
    "type": "expand",
    "head": "how to get mice out of the walls",
-   "why": "Google shows https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/ for it at 86.3 (96% of its impressions); its headings hold 53% of the topic's key words",
+   "why": "Google shows https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/ for it at 85.1 (97% of its impressions); its headings hold 53% of the topic's key words",
    "stems": [
     "mous",
     "out",
     "wall"
    ],
-   "impressions": 55,
+   "impressions": 77,
    "clicks": 0,
    "days": 56,
-   "best_position": 86.3,
+   "best_position": 85.1,
    "best_page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
    "ranking_page": "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
-   "ranking_position": 86.3,
+   "ranking_position": 85.1,
    "queries": [
     {
      "query": "how to get mice out of the walls",
-     "impressions": 23,
+     "impressions": 30,
      "clicks": 0,
-     "position": 90.1
+     "position": 88.5
     },
     {
      "query": "how to get mice out of walls",
-     "impressions": 14,
+     "impressions": 17,
      "clicks": 0,
-     "position": 76.9
+     "position": 75.2
     },
     {
      "query": "how to get mouse out of wall",
-     "impressions": 3,
+     "impressions": 5,
      "clicks": 0,
-     "position": 77.7
+     "position": 81.4
     },
     {
      "query": "get mice out of walls",
-     "impressions": 2,
+     "impressions": 4,
      "clicks": 0,
-     "position": 90.0
+     "position": 92.8
     },
     {
-     "query": "how to get a mouse out of my wall",
+     "query": "get mouse out of wall",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 89.3
+    },
+    {
+     "query": "how to get a mouse out of your wall",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 62.3
+    },
+    {
+     "query": "how to get a mouse out of the wall",
      "impressions": 2,
      "clicks": 0,
-     "position": 93.5
+     "position": 86.5
     },
     {
      "query": "how to get mice out of attic and walls",
@@ -91,40 +104,34 @@
      "position": 98.0
     },
     {
+     "query": "how do i get mice out of my walls",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 98.0
+    },
+    {
+     "query": "how do you get a mouse out of your wall",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 100.0
+    },
+    {
      "query": "how to get a mouse out of a wall",
      "impressions": 1,
      "clicks": 0,
      "position": 95.0
     },
     {
-     "query": "how to get a mouse out of the wall",
+     "query": "how to get mice out of my walls",
      "impressions": 1,
      "clicks": 0,
-     "position": 82.0
-    },
-    {
-     "query": "how to get a mouse out of your wall",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 93.0
+     "position": 99.0
     },
     {
      "query": "how to get mice out of the wall",
      "impressions": 1,
      "clicks": 0,
      "position": 89.0
-    },
-    {
-     "query": "how to get mice out of wall",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 92.0
-    },
-    {
-     "query": "how to get mice out of walls in house",
-     "impressions": 1,
-     "clicks": 0,
-     "position": 94.0
     }
    ],
    "outline": [
@@ -138,11 +145,11 @@
     "At least one original photo",
     "A source you trust for every fact you state; fact-check every sentence before publishing"
    ],
-   "est_clicks": 0.5,
+   "est_clicks": 0,
    "target": "https://micegoneguide.com/how-to-get-rid-of-mice-in-walls/",
    "existing_h2": [
-    "Need mice gone fast? Choose DIY control or professional help before activity spreads.",
     "How can you tell if the noise is a mouse in the wall?",
+    "Need mice gone fast? Choose DIY control or professional help before activity spreads.",
     "Where wall cavities connect to the rest of the house",
     "How to remove mice from walls without unnecessary demolition",
     "What if a mouse dies inside the wall?",
@@ -157,13 +164,149 @@
    "h2_read": true,
    "section": "How to get mice out of the walls?",
    "links_from": [
-    "https://micegoneguide.com/where-to-place-mouse-traps/",
-    "https://micegoneguide.com/how-to-get-rid-of-mice-in-attic-under-insulation/"
+    "https://micegoneguide.com/can-mice-climb-walls/",
+    "https://micegoneguide.com/where-to-place-mouse-traps/"
    ],
    "links_to": [],
    "title": "",
+   "status": "covered",
+   "covered_by": "#373 seo:questions"
+  },
+  {
+   "key": "demand new mous-poop",
+   "type": "new",
+   "head": "mouse poop",
+   "why": "no page holds the topic (nearest https://micegoneguide.com/mouse-droppings/, 21% of its key words)",
+   "stems": [
+    "mous",
+    "poop"
+   ],
+   "impressions": 62,
+   "clicks": 0,
+   "days": 56,
+   "best_position": 18.9,
+   "best_page": "https://micegoneguide.com/diseases-from-mice/",
+   "ranking_page": "https://micegoneguide.com/mouse-droppings/",
+   "ranking_position": 42.4,
+   "queries": [
+    {
+     "query": "mouse poop",
+     "impressions": 13,
+     "clicks": 0,
+     "position": 14.4
+    },
+    {
+     "query": "mice poop",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 9.4
+    },
+    {
+     "query": "mouse poop allergy",
+     "impressions": 7,
+     "clicks": 0,
+     "position": 73.0
+    },
+    {
+     "query": "what does mouse poop look like",
+     "impressions": 5,
+     "clicks": 0,
+     "position": 49.2
+    },
+    {
+     "query": "is mice poop toxic",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 8.3
+    },
+    {
+     "query": "mouse poop images",
+     "impressions": 3,
+     "clicks": 0,
+     "position": 84.7
+    },
+    {
+     "query": "is mice poop dangerous",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 8.0
+    },
+    {
+     "query": "mice poop cleanup",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 88.5
+    },
+    {
+     "query": "mice poop look like",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 86.5
+    },
+    {
+     "query": "vacuum mouse poop",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 77.5
+    },
+    {
+     "query": "what do mice poop look like",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 78.0
+    },
+    {
+     "query": "what happens if you touch mouse poop",
+     "impressions": 2,
+     "clicks": 0,
+     "position": 49.0
+    },
+    {
+     "query": "can you die from mouse poop",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 5.0
+    },
+    {
+     "query": "can you vacuum mouse poop after disinfecting",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 86.0
+    },
+    {
+     "query": "how big is mouse poop",
+     "impressions": 1,
+     "clicks": 0,
+     "position": 81.0
+    }
+   ],
+   "outline": [
+    "Mouse poop"
+   ],
+   "first_hand": [
+    "The numbers you measured yourself, with the tool or method you used",
+    "Your own log or schedule (dates, amounts) if you have one",
+    "Step-by-step photos of you doing it",
+    "What you did differently from the usual advice, and what happened",
+    "Mistakes you made the first time",
+    "Your own experience with this topic in one or two sentences: what you did and what happened",
+    "At least one original photo"
+   ],
+   "est_clicks": 0.6,
+   "target": "",
+   "nearest": "https://micegoneguide.com/mouse-droppings/",
+   "title": "Mouse poop",
+   "links_from": [
+    "https://micegoneguide.com/mouse-droppings/",
+    "https://micegoneguide.com/mice-allergy-risks/",
+    "https://micegoneguide.com/how-to-remove-mice-droppings-safely/"
+   ],
+   "links_to": [
+    "https://micegoneguide.com/mouse-droppings/",
+    "https://micegoneguide.com/mice-allergy-risks/"
+   ],
    "status": "held",
-   "held": "no new asks during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+   "held": "no new asks during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
   }
  ],
  "drafts": [],
@@ -171,6 +314,6 @@
  "last_new_page": "",
  "new_topics": [],
  "draft_status": {
-  "skipped": "no drafts during a Google update: December 2026 core update rolling out: held until Search Console has 7 days of data after it ends"
+  "skipped": "no drafts during a Google update: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)"
  }
 }

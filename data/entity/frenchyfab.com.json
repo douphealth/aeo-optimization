@@ -1,15 +1,17 @@
 {
- "updated": "2026-12-17",
- "surfaces": 3,
+ "updated": "2026-12-24",
+ "surfaces": 5,
  "conflicts": [],
  "variants": {},
  "unchecked": [
-  "https://www.instagram.com/frenchyfab1/"
+  "https://www.facebook.com/frenchyfab/"
  ],
  "canonical": {},
  "canonical_missing": true,
  "same_as": [
-  "https://www.instagram.com/frenchyfab1/"
+  "https://www.instagram.com/frenchyfab1/",
+  "https://www.facebook.com/frenchyfab/",
+  "https://www.pinterest.com/myfrenchyfab/"
  ],
  "observed": [
   {
@@ -17,7 +19,7 @@
    "url": "https://frenchyfab.com/",
    "checked": true,
    "name": "Frenchy Fab",
-   "description": "Breed-specific French Bulldog care guides covering breathing and heat safety, feeding, training, puppy care and gear. Educational, not veterinary advice.",
+   "description": "Frenchy Fab (frenchyfab.com) is an independent website about French Bulldog care: health, nutrition, training and puppy guides for owners, founded by Alexios Papaioannou.",
    "founder": "",
    "founding_year": "",
    "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp"
@@ -27,7 +29,7 @@
    "url": "https://frenchyfab.com/about-us/",
    "checked": true,
    "name": "Frenchy Fab",
-   "description": "Discover the ins and outs of French Bulldogs on our informative blog. From care tips to breed history, we’ve got you covered. Woof!",
+   "description": "Frenchy Fab (frenchyfab.com) is an independent website about French Bulldog care: health, nutrition, training and puppy guides for owners, founded by Alexios Papaioannou.",
    "founder": "",
    "founding_year": "",
    "logo": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp"
@@ -35,10 +37,32 @@
   {
    "surface": "profile instagram.com",
    "url": "https://www.instagram.com/frenchyfab1/",
+   "checked": true,
+   "name": "",
+   "description": "",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
+  },
+  {
+   "surface": "profile facebook.com",
+   "url": "https://www.facebook.com/frenchyfab/",
    "checked": false,
-   "status": 429
+   "status": 400
+  },
+  {
+   "surface": "profile pinterest.com",
+   "url": "https://www.pinterest.com/myfrenchyfab/",
+   "checked": true,
+   "name": "",
+   "description": "FrenchyFab | French Bulldog Care | French Bulldog care made simple: health, food, training and everyday Frenchie life. Practical tips for new and experienced owners, plus free guides at frenchyfab.com 🐾",
+   "founder": "",
+   "founding_year": "",
+   "logo": ""
   }
  ],
- "profiles_linking_back": [],
+ "profiles_linking_back": [
+  "https://www.pinterest.com/myfrenchyfab/"
+ ],
  "note": "no entity block in sites.yaml: nothing is compared until the canonical facts are set"
 }

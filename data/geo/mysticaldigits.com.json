@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-23",
-   "end": "2026-12-20",
+   "start": "2026-11-24",
+   "end": "2026-12-21",
    "age_days": 3,
-   "queries": 211,
+   "queries": 200,
    "pages": 52,
    "stale": false
   },
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 6,
+   "age_days": 7,
    "page_queries": 99,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-18",
-   "end": "2026-12-22",
+   "start": "2026-11-19",
+   "end": "2026-12-23",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 149,
    "important": 17,
    "checked_oldest": "2026-12-21",
-   "checked_newest": "2026-12-23",
-   "age_days": 2,
+   "checked_newest": "2026-12-24",
+   "age_days": 3,
    "v2_rows": 149,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-17",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 22,
+   "age_days": 23,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
-   "updated": "2026-12-16",
-   "age_days": 7,
+   "updated": "2026-12-23",
+   "age_days": 1,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-23"
+   "updated": "2026-12-24"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-18",
-   "end": "2026-12-22"
+   "start": "2026-11-19",
+   "end": "2026-12-23"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 0,
@@ -127,7 +127,7 @@
     {
      "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
      "clicks": 0,
-     "impressions": 87
+     "impressions": 85
     },
     {
      "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
@@ -263,7 +263,7 @@
    },
    {
     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 87,
+    "impressions": 85,
     "clicks": 0,
     "queries": 47,
     "intents": {
@@ -389,13 +389,13 @@
    },
    {
     "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "impressions": 51,
+    "impressions": 46,
     "clicks": 0,
     "queries": 10,
     "intents": {
      "tool": {
       "queries": 8,
-      "impressions": 25
+      "impressions": 24
      },
      "core": {
       "queries": 2,
@@ -411,38 +411,6 @@
       "intent": "tool",
       "impressions": 2,
       "position": 68.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 2,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://mysticaldigits.com/life-path-number-6-traits-compatibility-and-more/",
-    "impressions": 36,
-    "clicks": 0,
-    "queries": 15,
-    "intents": {
-     "core": {
-      "queries": 7,
-      "impressions": 15
-     },
-     "what": {
-      "queries": 8,
-      "impressions": 11
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 7,
-    "not_seen": [
-     {
-      "q": "who should number 6 marry?",
-      "intent": "what",
-      "impressions": 2,
-      "position": 5.5,
       "seen": false
      }
     ],
@@ -480,6 +448,30 @@
     ],
     "not_seen_total": 1,
     "not_seen_impressions": 1,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/life-path-number-7/",
+    "impressions": 33,
+    "clicks": 0,
+    "queries": 12,
+    "intents": {
+     "core": {
+      "queries": 11,
+      "impressions": 26
+     },
+     "what": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -588,7 +580,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-17",
-  "age_days": 6,
+  "age_days": 7,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -727,18 +719,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-23",
+  "crawled": "2026-12-24",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-25",
-   "end": "2026-12-22"
+   "start": "2026-11-26",
+   "end": "2026-12-23"
   },
   "prior": {
-   "start": "2026-10-28",
-   "end": "2026-11-24"
+   "start": "2026-10-29",
+   "end": "2026-11-25"
   },
   "sessions": 0,
   "prior_sessions": 5,
@@ -759,8 +751,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-20 now)",
-  "updated": "2026-12-23"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
+  "updated": "2026-12-24"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",

@@ -11523,7 +11523,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -11646,7 +11649,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -11670,14 +11676,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/underwater-horror-story-ideas": {
    "url": "https://efficientgptprompts.com/underwater-horror-story-ideas/",
@@ -11703,7 +11712,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -11727,14 +11739,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/dark-fantasy-and-horror-prompts": {
    "url": "https://efficientgptprompts.com/dark-fantasy-and-horror-prompts/",
@@ -13029,7 +13044,10 @@
       },
       "14": {
        "due": "2026-12-24",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-07",
@@ -13084,14 +13102,17 @@
     },
     "14": {
      "due": "2026-12-24",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-07",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/magical-artifacts-and-their-powers": {
    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
