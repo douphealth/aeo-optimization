@@ -1,3 +1,10 @@
+- 2026-12-24 GSC inspection of https://micegoneguide.com/identifying-mouse-nests-in-your-home/: indexed
+- 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: indexed
+- 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: indexed
+- 2026-12-24 rechecked https://micegoneguide.com/editorial-policy-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-24 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-24 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-24 rechecked https://micegoneguide.com/safety-disclaimer-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-23 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24
 - 2026-12-23 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC inspection queued for 2026-12-24; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-22 published https://micegoneguide.com/identifying-mouse-nests-in-your-home/; indexing: GSC inspection queued for 2026-12-24

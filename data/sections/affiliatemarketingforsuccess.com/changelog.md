@@ -1,3 +1,31 @@
+- 2026-12-24 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-24 published https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-24 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-24 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/: Crawled - currently not indexed
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/: Crawled - currently not indexed
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/originality-ai-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/privacy-policy/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/blogify-ai-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/clickfunnels/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/copy-ai-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/marketmuse-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/pictory-ai-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/quillbot-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/scalenut-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/review/spreadsimple-review/: URL is unknown to Google
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/start-here/: Crawled - currently not indexed
+- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/: URL is unknown to Google
+- 2026-12-24 rechecked https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; re-check of an open row; fixes: add to the sitemap
 - 2026-12-23 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: GSC inspection queued for 2026-12-24; fixes: shorten the title (68 chars)
 - 2026-12-23 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-25
 - 2026-12-23 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: GSC inspection queued for 2026-12-24
