@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "version": 1,
  "site": "plantastichaven.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-24",
-   "end": "2026-12-21",
+   "start": "2026-11-25",
+   "end": "2026-12-22",
    "age_days": 3,
-   "queries": 2969,
+   "queries": 3028,
    "pages": 169,
    "stale": false
   },
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 128,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-19",
-   "end": "2026-12-23",
+   "start": "2026-11-20",
+   "end": "2026-12-24",
    "age_days": 1,
    "stale": false
   },
@@ -34,29 +34,29 @@
    "pages": 161,
    "important": 27,
    "checked_oldest": "2026-12-19",
-   "checked_newest": "2026-12-24",
-   "age_days": 5,
+   "checked_newest": "2026-12-25",
+   "age_days": 6,
    "v2_rows": 161,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
-   "updated": "2026-12-17",
-   "age_days": 7,
+   "updated": "2026-12-24",
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 23,
+   "age_days": 24,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-24"
+   "updated": "2026-12-25"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-19",
-   "end": "2026-12-23"
+   "start": "2026-11-20",
+   "end": "2026-12-24"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 6,
@@ -151,7 +151,7 @@
     {
      "url": "https://plantastichaven.com/houseplants-for-low-light/",
      "clicks": 0,
-     "impressions": 1583
+     "impressions": 1568
     },
     {
      "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
@@ -160,31 +160,31 @@
     },
     {
      "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-     "clicks": 5,
-     "impressions": 385
+     "clicks": 4,
+     "impressions": 370
     },
     {
      "url": "https://plantastichaven.com/yellow-house-plants/",
      "clicks": 4,
-     "impressions": 345
-    },
-    {
-     "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-     "clicks": 0,
-     "impressions": 388
+     "impressions": 337
     },
     {
      "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
      "clicks": 0,
-     "impressions": 380
+     "impressions": 386
+    },
+    {
+     "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "clicks": 0,
+     "impressions": 378
     },
     {
      "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
      "clicks": 4,
-     "impressions": 212
+     "impressions": 214
     },
     {
-     "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
+     "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
      "clicks": 0,
      "impressions": 367
     }
@@ -210,21 +210,21 @@
   "pages": [
    {
     "url": "https://plantastichaven.com/houseplants-for-low-light/",
-    "impressions": 1583,
+    "impressions": 1568,
     "clicks": 0,
-    "queries": 152,
+    "queries": 150,
     "intents": {
      "core": {
-      "queries": 93,
-      "impressions": 999
+      "queries": 91,
+      "impressions": 984
      },
      "for_audience": {
       "queries": 32,
-      "impressions": 347
+      "impressions": 348
      },
      "best": {
       "queries": 27,
-      "impressions": 184
+      "impressions": 183
      }
     },
     "coverage": "lead+faq",
@@ -262,7 +262,7 @@
      }
     ],
     "not_seen_total": 18,
-    "not_seen_impressions": 163,
+    "not_seen_impressions": 164,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -295,85 +295,14 @@
     "unknown_impressions": 519
    },
    {
-    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-    "impressions": 388,
-    "clicks": 0,
-    "queries": 7,
-    "intents": {
-     "how": {
-      "queries": 4,
-      "impressions": 153
-     },
-     "when": {
-      "queries": 1,
-      "impressions": 116
-     },
-     "core": {
-      "queries": 2,
-      "impressions": 26
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 5,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-    "impressions": 385,
-    "clicks": 5,
-    "queries": 14,
-    "intents": {
-     "core": {
-      "queries": 9,
-      "impressions": 32
-     },
-     "why": {
-      "queries": 4,
-      "impressions": 6
-     },
-     "troubleshoot": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 3,
-    "not_seen": [
-     {
-      "q": "philodendron drooping leaves",
-      "intent": "troubleshoot",
-      "impressions": 1,
-      "position": 46.0,
-      "seen": false
-     },
-     {
-      "q": "why is it leaking?",
-      "intent": "why",
-      "impressions": 1,
-      "position": 2.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 2,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-    "impressions": 380,
+    "impressions": 386,
     "clicks": 0,
     "queries": 76,
     "intents": {
      "core": {
       "queries": 74,
-      "impressions": 258
+      "impressions": 263
      },
      "examples": {
       "queries": 2,
@@ -398,18 +327,151 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-    "impressions": 367,
+    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
+    "impressions": 378,
     "clicks": 0,
-    "queries": 83,
+    "queries": 7,
     "intents": {
-     "yes_no": {
-      "queries": 39,
-      "impressions": 169
+     "how": {
+      "queries": 4,
+      "impressions": 149
+     },
+     "when": {
+      "queries": 1,
+      "impressions": 116
      },
      "core": {
-      "queries": 44,
-      "impressions": 154
+      "queries": 2,
+      "impressions": 26
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 5,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+    "impressions": 370,
+    "clicks": 4,
+    "queries": 12,
+    "intents": {
+     "core": {
+      "queries": 9,
+      "impressions": 32
+     },
+     "why": {
+      "queries": 2,
+      "impressions": 3
+     },
+     "troubleshoot": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 2,
+    "not_seen": [
+     {
+      "q": "philodendron drooping leaves",
+      "intent": "troubleshoot",
+      "impressions": 1,
+      "position": 46.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
+    "impressions": 367,
+    "clicks": 0,
+    "queries": 113,
+    "intents": {
+     "core": {
+      "queries": 97,
+      "impressions": 226
+     },
+     "how": {
+      "queries": 6,
+      "impressions": 8
+     },
+     "why": {
+      "queries": 6,
+      "impressions": 8
+     },
+     "best": {
+      "queries": 2,
+      "impressions": 3
+     },
+     "yes_no": {
+      "queries": 1,
+      "impressions": 1
+     },
+     "troubleshoot": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 7,
+    "not_seen": [
+     {
+      "q": "how to get rid of mold in houseplant soil",
+      "intent": "how",
+      "impressions": 2,
+      "position": 59.0,
+      "seen": false
+     },
+     {
+      "q": "how to get rid of mold in soil",
+      "intent": "how",
+      "impressions": 1,
+      "position": 62.0,
+      "seen": false
+     },
+     {
+      "q": "how to get rid of mold on plant soil",
+      "intent": "how",
+      "impressions": 1,
+      "position": 68.0,
+      "seen": false
+     },
+     {
+      "q": "how to get rid of mold on plants soil",
+      "intent": "how",
+      "impressions": 1,
+      "position": 72.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 9,
+    "not_seen_impressions": 10,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
+    "impressions": 364,
+    "clicks": 0,
+    "queries": 81,
+    "intents": {
+     "yes_no": {
+      "queries": 38,
+      "impressions": 166
+     },
+     "core": {
+      "queries": 43,
+      "impressions": 153
      }
     },
     "coverage": "lead+faq",
@@ -445,24 +507,24 @@
       "seen": false
      }
     ],
-    "not_seen_total": 20,
-    "not_seen_impressions": 66,
+    "not_seen_total": 19,
+    "not_seen_impressions": 64,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://plantastichaven.com/monstera-care-guide/",
-    "impressions": 353,
+    "impressions": 358,
     "clicks": 0,
-    "queries": 20,
+    "queries": 19,
     "intents": {
      "how": {
       "queries": 3,
-      "impressions": 286
+      "impressions": 293
      },
      "core": {
-      "queries": 17,
-      "impressions": 28
+      "queries": 16,
+      "impressions": 25
      }
     },
     "coverage": "lead+faq",
@@ -471,59 +533,6 @@
     "not_seen": [],
     "not_seen_total": 0,
     "not_seen_impressions": 0,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/yellow-house-plants/",
-    "impressions": 345,
-    "clicks": 4,
-    "queries": 39,
-    "intents": {
-     "troubleshoot": {
-      "queries": 33,
-      "impressions": 132
-     },
-     "core": {
-      "queries": 6,
-      "impressions": 6
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 0,
-    "not_seen": [
-     {
-      "q": "yellow indoor plants",
-      "intent": "troubleshoot",
-      "impressions": 45,
-      "position": 23.7,
-      "seen": false
-     },
-     {
-      "q": "yellow house plants",
-      "intent": "troubleshoot",
-      "impressions": 28,
-      "position": 23.2,
-      "seen": false
-     },
-     {
-      "q": "yellow flower indoor plant",
-      "intent": "troubleshoot",
-      "impressions": 5,
-      "position": 11.6,
-      "seen": false
-     },
-     {
-      "q": "house plants with yellow flowers",
-      "intent": "troubleshoot",
-      "impressions": 4,
-      "position": 35.8,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 33,
-    "not_seen_impressions": 132,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -630,40 +639,40 @@
     {
      "q": "difference between fish tank and houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 86,
+     "impressions": 81,
      "position": 7.2
-    },
-    {
-     "q": "fish tank vs houseplant",
-     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 63,
-     "position": 7.3
     },
     {
      "q": "houseplant vs fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 63,
-     "position": 8.5
+     "impressions": 58,
+     "position": 8.4
+    },
+    {
+     "q": "fish tank vs houseplant",
+     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+     "impressions": 56,
+     "position": 7.1
     },
     {
      "q": "difference between houseplant and fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 53,
-     "position": 8.4
+     "impressions": 49,
+     "position": 8.3
     },
     {
      "q": "spider plant vs dracaena",
      "page": "https://plantastichaven.com/spider-plant-vs-dracaena/#spider-plant-vs-dracaena-at-a-glance",
-     "impressions": 34,
-     "position": 4.5
+     "impressions": 35,
+     "position": 4.7
     }
    ]
   }
  },
  "entity_consistency": {
   "status": "measured",
-  "updated": "2026-12-17",
-  "age_days": 7,
+  "updated": "2026-12-24",
+  "age_days": 1,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -690,7 +699,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 338,
+    "impressions": 318,
     "missing": [
      "first_hand",
      "own_images"
@@ -704,7 +713,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 290,
+    "impressions": 294,
     "missing": [
      "first_hand",
      "author"
@@ -718,7 +727,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 1,
-    "impressions": 154,
+    "impressions": 161,
     "missing": [
      "first_hand",
      "own_images"
@@ -728,11 +737,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://plantastichaven.com/split-leaf-philodendron-care/",
+    "url": "https://plantastichaven.com/pothos-care-guide/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 183,
+    "impressions": 193,
     "missing": [
      "first_hand",
      "own_images"
@@ -853,18 +862,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-24",
+  "crawled": "2026-12-25",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-26",
-   "end": "2026-12-23"
+   "start": "2026-11-27",
+   "end": "2026-12-24"
   },
   "prior": {
-   "start": "2026-10-29",
-   "end": "2026-11-25"
+   "start": "2026-10-30",
+   "end": "2026-11-26"
   },
   "sessions": 5,
   "prior_sessions": 1,
@@ -928,8 +937,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
-  "updated": "2026-12-24"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-22 now)",
+  "updated": "2026-12-25"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -978,10 +987,10 @@
    "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 2/5 terms of \"Why Is My Philodendron Dripping Water? Guttation or a Problem?\"); 0 of 6 FAQ answers do not answer first; 385 impressions, 5 clicks",
+   "evidence": "lead: partly (first 70 words cover 2/5 terms of \"Why Is My Philodendron Dripping Water? Guttation or a Problem?\"); 0 of 6 FAQ answers do not answer first; 370 impressions, 4 clicks",
    "metric": "impressions",
-   "value": 385,
-   "est": "est. 385 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 370,
+   "est": "est. 370 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -994,10 +1003,10 @@
    "page": "https://plantastichaven.com/monstera-care-guide/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 353 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 358 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 353,
-   "est": "est. 353 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 358,
+   "est": "est. 358 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1010,10 +1019,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 338 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 318 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 338,
-   "est": "est. 338 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 318,
+   "est": "est. 318 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1026,10 +1035,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 338 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 318 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 338,
-   "est": "est. 338 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 318,
+   "est": "est. 318 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1042,14 +1051,30 @@
    "page": "https://plantastichaven.com/plant-light-requirements/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, author; 290 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, author; 294 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 290,
-   "est": "est. 290 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 294,
+   "est": "est. 294 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:plantastichaven.com/pothos-care-guide",
+   "kind": "original_evidence",
+   "action": "on /pothos-care-guide/, add what you tested, measured or photographed yourself",
+   "page": "https://plantastichaven.com/pothos-care-guide/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 193 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 193,
+   "est": "est. 193 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
   },
   {
    "key": "geo:answer_extraction:plantastichaven.com/houseplants-for-air-conditioning",
@@ -1058,26 +1083,10 @@
    "page": "https://plantastichaven.com/houseplants-for-air-conditioning/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 183 impressions, 2 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 188 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 183,
-   "est": "est. 183 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 6
-  },
-  {
-   "key": "geo:original_evidence:plantastichaven.com/split-leaf-philodendron-care",
-   "kind": "original_evidence",
-   "action": "on /split-leaf-philodendron-care/, add what you tested, measured or photographed yourself",
-   "page": "https://plantastichaven.com/split-leaf-philodendron-care/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 183 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 183,
-   "est": "est. 183 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 188,
+   "est": "est. 188 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1106,10 +1115,10 @@
    "page": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: no (first 70 words cover 2/7 terms of \"Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes\"); 0 of 4 FAQ answers do not answer first; 154 impressions, 1 clicks",
+   "evidence": "lead: no (first 70 words cover 2/7 terms of \"Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes\"); 0 of 4 FAQ answers do not answer first; 161 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 154,
-   "est": "est. 154 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 161,
+   "est": "est. 161 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1122,10 +1131,10 @@
    "page": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 154 impressions, 1 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 161 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 154,
-   "est": "est. 154 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 161,
+   "est": "est. 161 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

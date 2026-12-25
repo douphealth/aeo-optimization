@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-11",
-    "modified": 55,
-    "share": 0.44,
-    "engine": 0
-   },
    {
     "date": "2026-12-13",
     "modified": 1,
@@ -55,6 +49,18 @@
     "modified": 5,
     "share": 0.04,
     "engine": 0
+   },
+   {
+    "date": "2026-12-24",
+    "modified": 5,
+    "share": 0.04,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-25",
+    "modified": 9,
+    "share": 0.072,
+    "engine": 0
    }
   ],
   "max_share": 0.672,
@@ -65,26 +71,20 @@
    "owner_modified": 40,
    "engine": 0,
    "posts": 125,
-   "visible": 40,
+   "visible": 32,
    "clicks_28d": 0,
    "urls": [
-    "https://mysticaldigits.com/decoding-the-mystery-of-31-numerology/",
     "https://mysticaldigits.com/discovering-the-true-essence-of-life-path-number-13/",
-    "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
     "https://mysticaldigits.com/compatibility-analysis-life-path-numbers-3-and-7-explained/",
     "https://mysticaldigits.com/decoding-the-power-of-life-path-number-30/",
     "https://mysticaldigits.com/unlocking-compatibility-between-life-paths-1-and-11/",
     "https://mysticaldigits.com/exploring-compatibility-with-life-path-number-33/",
     "https://mysticaldigits.com/discover-compatibility-between-life-path-3-and-11/",
-    "https://mysticaldigits.com/compatibility-guide-life-path-number-5-marriage/",
-    "https://mysticaldigits.com/navigating-lifes-journey-personal-year-6-numerology/",
     "https://mysticaldigits.com/embrace-the-journey-life-path-number-fourteen/",
     "https://mysticaldigits.com/the-essence-of-life-path-number-eighteen/",
     "https://mysticaldigits.com/compatibility-of-life-path-1-and-5/",
-    "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
     "https://mysticaldigits.com/street-address-residence-number-compatibility-calculator/",
     "https://mysticaldigits.com/numerology-in-art-and-creative-expressions/",
-    "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
     "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
     "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
     "https://mysticaldigits.com/numerology-quantum-consciousness/",
@@ -95,12 +95,10 @@
     "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
     "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
     "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
-    "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
     "https://mysticaldigits.com/soul-urge-personal-profiles/",
     "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
     "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
     "https://mysticaldigits.com/why-astrology-is-nonsense/",
-    "https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/",
     "https://mysticaldigits.com/exploring-the-magic-of-life-path-number-32-in-numerology/",
     "https://mysticaldigits.com/life-path-number-4/",
     "https://mysticaldigits.com/life-path-number-8-mastery/",
@@ -224,7 +222,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "year": 2026,
   "audited": 149,
   "wordpress_day": "2026-12-23",

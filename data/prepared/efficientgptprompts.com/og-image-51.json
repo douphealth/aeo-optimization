@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "row": 51,
  "patches": [
   {
@@ -15,13 +15,6 @@
    "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-mystery-and-thriller-writing-prompts.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-19"
-  },
-  {
-   "url": "https://efficientgptprompts.com/fantasy-quests-for-young-adventurers/",
-   "current_og_image": "https://c4.wallpaperflare.com/wallpaper/499/445/301/adventure-board-dragons-dungeons-wallpaper-thumb.jpg",
-   "proposed_og_image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-cover-childrens-story-writing-prompts.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-22"
   }
  ]
 }

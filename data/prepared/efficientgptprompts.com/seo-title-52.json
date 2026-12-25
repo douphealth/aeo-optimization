@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "row": 52,
  "proposals": [
   {
@@ -33,49 +33,19 @@
    "checked": "2026-12-11"
   },
   {
-   "url": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
-   "current": "Twist of Fate: Unexpected Plot Twist Prompts | EfficientGPTPrompts",
-   "title": "Twist of Fate: Unexpected Plot Twist Prompts",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "url": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
+   "current": "War and Conflict Writing Prompts: 50 Battle and Moral Choice Ideas",
+   "title": "War and Conflict Writing Prompts",
+   "how": "the current title's leading part",
    "ymyl_or_product": false,
    "decision": {
     "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/",
+    "target": "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/",
     "decision": "set",
-    "note": "{\"title\": \"Twist of Fate: Unexpected Plot Twist Prompts\"}"
+    "note": "{\"title\": \"War and Conflict Writing Prompts\"}"
    },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/twist-of-fate-unexpected-plot-twist-prompts/ \"title=Twist of Fate: Unexpected Plot Twist Prompts\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
-   "current": "Love and Sacrifice: Heart-Wrenching Decisions | EfficientGPTPrompts",
-   "title": "Love and Sacrifice: Heart-Wrenching Decisions",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/",
-    "decision": "set",
-    "note": "{\"title\": \"Love and Sacrifice: Heart-Wrenching Decisions\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/love-and-sacrifice-heart-wrenching-decisions/ \"title=Love and Sacrifice: Heart-Wrenching Decisions\"",
-   "checked": "2026-12-11"
-  },
-  {
-   "url": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
-   "current": "Inner Demons: Psychological Thriller Prompts | EfficientGPTPrompts",
-   "title": "Inner Demons: Psychological Thriller Prompts",
-   "how": "brand suffix dropped: the title fits 60 characters without it",
-   "ymyl_or_product": false,
-   "decision": {
-    "kind": "seo_meta",
-    "target": "https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/",
-    "decision": "set",
-    "note": "{\"title\": \"Inner Demons: Psychological Thriller Prompts\"}"
-   },
-   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/inner-demons-psychological-thriller-prompts/ \"title=Inner Demons: Psychological Thriller Prompts\"",
-   "checked": "2026-12-19"
+   "command": "python -m aeo decide seo_meta https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/ \"title=War and Conflict Writing Prompts\"",
+   "checked": "2026-12-25"
   }
  ]
 }

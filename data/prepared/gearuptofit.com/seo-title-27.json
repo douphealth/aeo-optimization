@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "row": 27,
  "proposals": [
   {
@@ -2296,6 +2296,285 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-ultra-3/ \"title=Apple Watch Ultra 3 2025 Review and Survival Test Insights\"",
    "checked": "2026-12-24"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
+   "current": "Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss | GearUpToFit",
+   "title": "Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/",
+    "decision": "set",
+    "note": "{\"title\": \"Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/the-physician-weight-loss-diet-plan/ \"title=Ultimate 2025 Calorie-Controlled Diet for Rapid Weight Loss\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
+   "current": "Top Celebrity Diet Plans in 2025: What You Need to Know | GearUpToFit",
+   "title": "Top Celebrity Diet Plans in 2025: What You Need to Know",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/celebrity-diet-plans/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Celebrity Diet Plans in 2025: What You Need to Know\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/celebrity-diet-plans/ \"title=Top Celebrity Diet Plans in 2025: What You Need to Know\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/running/master-proper-running-form/",
+   "current": "Shocking Running Form Secrets to Boost Speed & Prevent Injuries | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/running/interval-training-for-runners/",
+   "current": "Boost Running Speed Fast: Effective Tips & Training Strategies | GearUpToFit",
+   "title": "Boost Running Speed Fast",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/interval-training-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Boost Running Speed Fast\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/interval-training-for-runners/ \"title=Boost Running Speed Fast\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
+   "current": "How to Train for a Mile Run Faster in 2025: Expert Tips | GearUpToFit",
+   "title": "How to Train for a Mile Run Faster in 2025: Expert Tips",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/",
+    "decision": "set",
+    "note": "{\"title\": \"How to Train for a Mile Run Faster in 2025: Expert Tips\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/how-long-does-it-take-to-run-a-mile/ \"title=How to Train for a Mile Run Faster in 2025: Expert Tips\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/running/does-running-give-you-abs/",
+   "current": "Best Running Tips for Abs That Can Help You Get a Six-Pack in 2025 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/running/best-running-routes/",
+   "current": "Top Urban Running Destinations 2025: Experience Unmatched Views | GearUpToFit",
+   "title": "Top Urban Running Destinations 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/best-running-routes/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Urban Running Destinations 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/best-running-routes/ \"title=Top Urban Running Destinations 2025\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+   "current": "Best Smartwatches for Weightlifting and Strength Training | GearUpToFit",
+   "title": "Best Smartwatches for Weightlifting and Strength Training",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Smartwatches for Weightlifting and Strength Training\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-smartwatches-for-weightlifters/ \"title=Best Smartwatches for Weightlifting and Strength Training\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-kids/",
+   "current": "Top 6 Kids Smartwatches 2026: Safe & GPS-Enabled Models | GearUpToFit",
+   "title": "Top 6 Kids Smartwatches 2026: Safe & GPS-Enabled Models",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-smartwatches-for-kids/",
+    "decision": "set",
+    "note": "{\"title\": \"Top 6 Kids Smartwatches 2026: Safe & GPS-Enabled Models\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-smartwatches-for-kids/ \"title=Top 6 Kids Smartwatches 2026: Safe & GPS-Enabled Models\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-racquetball-glove/",
+   "current": "Top 10 Durable Racquetball Gloves for 2025: Expert Reviews | GearUpToFit",
+   "title": "Top 10 Durable Racquetball Gloves for 2025: Expert Reviews",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-racquetball-glove/",
+    "decision": "set",
+    "note": "{\"title\": \"Top 10 Durable Racquetball Gloves for 2025: Expert Reviews\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-racquetball-glove/ \"title=Top 10 Durable Racquetball Gloves for 2025: Expert Reviews\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
+   "current": "Fitness Trackers for Weight Loss 2026: Pick by Habit | GearUpToFit",
+   "title": "Fitness Trackers for Weight Loss 2026: Pick by Habit",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Fitness Trackers for Weight Loss 2026: Pick by Habit\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/ \"title=Fitness Trackers for Weight Loss 2026: Pick by Habit\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+   "current": "Best Budget Smartwatches for Fitness Tracking: 6 Picks | GearUpToFit",
+   "title": "Best Budget Smartwatches for Fitness Tracking: 6 Picks",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Budget Smartwatches for Fitness Tracking: 6 Picks\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-budget-smartwatches-for-fitness-tracking/ \"title=Best Budget Smartwatches for Fitness Tracking: 6 Picks\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
+   "current": "Vegan Diet for Fitness: The Ultimate Plant-Based Athlete Guide | GearUpToFit",
+   "title": "Vegan Diet for Fitness",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/vegan-diet-for-fitness/",
+    "decision": "set",
+    "note": "{\"title\": \"Vegan Diet for Fitness\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/vegan-diet-for-fitness/ \"title=Vegan Diet for Fitness\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
+   "current": "Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options | GearUpToFit",
+   "title": "Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
+    "decision": "set",
+    "note": "{\"title\": \"Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/ \"title=Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-multivitamins-for-women/",
+   "current": "Top Women’s Multivitamins for 2026: Boost Energy & Overall Health | GearUpToFit",
+   "title": "Top Women’s Multivitamins for 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-multivitamins-for-women/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Women\\u2019s Multivitamins for 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-multivitamins-for-women/ \"title=Top Women’s Multivitamins for 2026\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
+   "current": "Hydration Tips for Half Marathon: Optimize Your Performance | GearUpToFit",
+   "title": "Hydration Tips for Half Marathon: Optimize Your Performance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/",
+    "decision": "set",
+    "note": "{\"title\": \"Hydration Tips for Half Marathon: Optimize Your Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/nutrition-plan-for-half-marathon/ \"title=Hydration Tips for Half Marathon: Optimize Your Performance\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/low-carb-diet/",
+   "current": "Low Carb Diet Benefits: How to Achieve Ketosis Fast and Safely | GearUpToFit",
+   "title": "Low Carb Diet Benefits",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/low-carb-diet/",
+    "decision": "set",
+    "note": "{\"title\": \"Low Carb Diet Benefits\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/low-carb-diet/ \"title=Low Carb Diet Benefits\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/",
+   "current": "Keto Diet for Endurance Sports: Boost Performance and Fuel Efficiently | GearUpToFit",
+   "title": "Keto Diet for Endurance Sports",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/",
+    "decision": "set",
+    "note": "{\"title\": \"Keto Diet for Endurance Sports\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/keto-diet-in-endurance-sports/ \"title=Keto Diet for Endurance Sports\"",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
+   "current": "2025 Intermittent Fasting Tips for Women to Boost Weight Loss | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/",
+   "current": "7 High Protein Breakfast Ideas for Weight Loss Success | GearUpToFit",
+   "title": "7 High Protein Breakfast Ideas for Weight Loss Success",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/",
+    "decision": "set",
+    "note": "{\"title\": \"7 High Protein Breakfast Ideas for Weight Loss Success\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/ \"title=7 High Protein Breakfast Ideas for Weight Loss Success\"",
+   "checked": "2026-12-25"
   }
  ]
 }

@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "version": 1,
  "site": "mysticaldigits.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-24",
-   "end": "2026-12-21",
+   "start": "2026-11-25",
+   "end": "2026-12-22",
    "age_days": 3,
-   "queries": 200,
-   "pages": 52,
+   "queries": 183,
+   "pages": 49,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-20",
    "end": "2026-12-17",
-   "age_days": 7,
+   "age_days": 8,
    "page_queries": 99,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-19",
-   "end": "2026-12-23",
+   "start": "2026-11-20",
+   "end": "2026-12-24",
    "age_days": 1,
    "stale": false
   },
@@ -33,30 +33,30 @@
    "status": "ok",
    "pages": 149,
    "important": 17,
-   "checked_oldest": "2026-12-21",
-   "checked_newest": "2026-12-24",
-   "age_days": 3,
+   "checked_oldest": "2026-12-25",
+   "checked_newest": "2026-12-25",
+   "age_days": 0,
    "v2_rows": 149,
    "full_text": false,
    "stale": false
   },
   "entity": {
    "status": "ok",
-   "updated": "2026-12-17",
-   "age_days": 7,
+   "updated": "2026-12-24",
+   "age_days": 1,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 23,
+   "age_days": 24,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-24"
+   "updated": "2026-12-25"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-19",
-   "end": "2026-12-23"
+   "start": "2026-11-20",
+   "end": "2026-12-24"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 0,
@@ -97,7 +97,7 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 126,
+   "count": 125,
    "pages": [
     {
      "url": "https://mysticaldigits.com/the-enigmatic-life-path-17-8/",
@@ -112,7 +112,7 @@
     {
      "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
      "clicks": 5,
-     "impressions": 84
+     "impressions": 82
     },
     {
      "url": "https://mysticaldigits.com/chaldean-numerology-calculator/",
@@ -125,14 +125,14 @@
      "impressions": 13
     },
     {
-     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-     "clicks": 0,
-     "impressions": 85
-    },
-    {
      "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
      "clicks": 2,
      "impressions": 5
+    },
+    {
+     "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
+     "clicks": 0,
+     "impressions": 81
     },
     {
      "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
@@ -262,69 +262,8 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
-    "impressions": 85,
-    "clicks": 0,
-    "queries": 47,
-    "intents": {
-     "core": {
-      "queries": 21,
-      "impressions": 30
-     },
-     "tool": {
-      "queries": 17,
-      "impressions": 25
-     },
-     "how": {
-      "queries": 5,
-      "impressions": 14
-     },
-     "what": {
-      "queries": 4,
-      "impressions": 9
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 12,
-    "not_seen": [
-     {
-      "q": "how to calculate my destiny number",
-      "intent": "how",
-      "impressions": 3,
-      "position": 73.0,
-      "seen": false
-     },
-     {
-      "q": "fate number calculator",
-      "intent": "tool",
-      "impressions": 2,
-      "position": 70.0,
-      "seen": false
-     },
-     {
-      "q": "how to calculate destiny number",
-      "intent": "how",
-      "impressions": 2,
-      "position": 75.5,
-      "seen": false
-     },
-     {
-      "q": "life destiny number calculator",
-      "intent": "tool",
-      "impressions": 2,
-      "position": 71.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 14,
-    "not_seen_impressions": 21,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://mysticaldigits.com/the-zodiac-signs-in-other-cultures/",
-    "impressions": 84,
+    "impressions": 82,
     "clicks": 5,
     "queries": 10,
     "intents": {
@@ -388,66 +327,63 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "impressions": 46,
+    "url": "https://mysticaldigits.com/calculate-destiny-number-by-name/",
+    "impressions": 81,
     "clicks": 0,
-    "queries": 10,
+    "queries": 47,
     "intents": {
-     "tool": {
-      "queries": 8,
-      "impressions": 24
+     "core": {
+      "queries": 21,
+      "impressions": 30
      },
-     "core": {
-      "queries": 2,
-      "impressions": 2
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 7,
-    "not_seen": [
-     {
-      "q": "soul path calculator",
-      "intent": "tool",
-      "impressions": 2,
-      "position": 68.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 2,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://mysticaldigits.com/angel-number-999-meaning/",
-    "impressions": 34,
-    "clicks": 0,
-    "queries": 17,
-    "intents": {
-     "core": {
-      "queries": 7,
-      "impressions": 16
+     "tool": {
+      "queries": 17,
+      "impressions": 23
+     },
+     "how": {
+      "queries": 5,
+      "impressions": 14
      },
      "what": {
-      "queries": 10,
-      "impressions": 14
+      "queries": 4,
+      "impressions": 9
      }
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 9,
+    "seen": 12,
     "not_seen": [
      {
-      "q": "999 meaning spiritual",
-      "intent": "what",
-      "impressions": 1,
-      "position": 31.0,
+      "q": "how to calculate my destiny number",
+      "intent": "how",
+      "impressions": 3,
+      "position": 73.0,
+      "seen": false
+     },
+     {
+      "q": "fate number calculator",
+      "intent": "tool",
+      "impressions": 2,
+      "position": 70.0,
+      "seen": false
+     },
+     {
+      "q": "how to calculate destiny number",
+      "intent": "how",
+      "impressions": 2,
+      "position": 75.5,
+      "seen": false
+     },
+     {
+      "q": "life destiny number calculator",
+      "intent": "tool",
+      "impressions": 2,
+      "position": 71.0,
       "seen": false
      }
     ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 1,
+    "not_seen_total": 14,
+    "not_seen_impressions": 21,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -472,6 +408,66 @@
     "not_seen": [],
     "not_seen_total": 0,
     "not_seen_impressions": 0,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/angel-number-999-meaning/",
+    "impressions": 31,
+    "clicks": 0,
+    "queries": 16,
+    "intents": {
+     "core": {
+      "queries": 7,
+      "impressions": 15
+     },
+     "what": {
+      "queries": 9,
+      "impressions": 12
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 8,
+    "not_seen": [
+     {
+      "q": "999 meaning spiritual",
+      "intent": "what",
+      "impressions": 1,
+      "position": 31.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://mysticaldigits.com/life-path-number-calculator/",
+    "impressions": 31,
+    "clicks": 0,
+    "queries": 8,
+    "intents": {
+     "tool": {
+      "queries": 8,
+      "impressions": 19
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 7,
+    "not_seen": [
+     {
+      "q": "soul path calculator",
+      "intent": "tool",
+      "impressions": 2,
+      "position": 68.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -579,8 +575,8 @@
  },
  "entity_consistency": {
   "status": "measured",
-  "updated": "2026-12-17",
-  "age_days": 7,
+  "updated": "2026-12-24",
+  "age_days": 1,
   "surfaces": 1,
   "conflicts": 0,
   "by_owner": {},
@@ -651,8 +647,8 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 16,
   "lead": {
-   "yes": 14,
-   "partly": 2,
+   "yes": 16,
+   "partly": 0,
    "no": 0,
    "unknown": 0
   },
@@ -681,32 +677,6 @@
     ],
     "faq_weak_total": 1,
     "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/life-path-number-calculator/",
-    "question": "life path number calculator",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "first 70 words state no answer",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 7,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
-   },
-   {
-    "url": "https://mysticaldigits.com/personality-number-33-6-in-numerology/",
-    "question": "Personality Number 33/6: Master Healer Traits",
-    "question_source": "title",
-    "lead": "partly",
-    "why": "opens with filler (\"Did you know that the Personality…\")",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 5,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
    }
   ],
   "pages_more": 0
@@ -719,18 +689,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-24",
+  "crawled": "2026-12-25",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-26",
-   "end": "2026-12-23"
+   "start": "2026-11-27",
+   "end": "2026-12-24"
   },
   "prior": {
-   "start": "2026-10-29",
-   "end": "2026-11-25"
+   "start": "2026-10-30",
+   "end": "2026-11-26"
   },
   "sessions": 0,
   "prior_sessions": 5,
@@ -738,9 +708,9 @@
   "pages": [],
   "eligible": {
    "checked": 17,
-   "eligible": 6,
+   "eligible": 7,
    "index_and_crawl": 7,
-   "answer_first": 15
+   "answer_first": 17
   },
   "bing_ai": {
    "status": "missing",
@@ -751,8 +721,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
-  "updated": "2026-12-24"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-22 now)",
+  "updated": "2026-12-25"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",

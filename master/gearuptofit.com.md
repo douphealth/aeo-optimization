@@ -1,10 +1,10 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-24 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 78/100 over 501 articles
+- AEO page score: 79/100 over 501 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 526 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -17,7 +17,7 @@ _Generated 2026-12-24 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 257 of 398 posts (65%) on gearuptofit.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-01 |  |
+| 151 | Stop bulk date changes: 50 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-24 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 393 new/updated page(s), e.g. /weight-loss/the-physician-weight-loss-diet-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 345 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 291 | put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 | crawler monitor | owner | open | 2026-12-10 |  |
@@ -320,6 +320,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-22 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -347,7 +348,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-24_
+_Week to 2026-12-25_
 
 ## Docs answerability
 

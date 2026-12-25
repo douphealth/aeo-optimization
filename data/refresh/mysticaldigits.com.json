@@ -44,7 +44,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "ok": true,
     "against": "public rendered page",
     "applied": 1,
@@ -61,7 +61,7 @@
    "site": "mysticaldigits.com",
    "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
    "post_id": 6534,
-   "status": "drafted",
+   "status": "stale",
    "created": "2026-12-11",
    "source": "tier a claims",
    "based_on_modified": "2026-11-28T08:06:14",
@@ -104,6 +104,11 @@
      "date": "2026-12-11",
      "event": "drafted",
      "detail": "tier a claims"
+    },
+    {
+     "date": "2026-12-25",
+     "event": "stale",
+     "detail": "edit 1 (remove_sentences): the paragraph is not on the post as the draft read it (edited since?): 'Look, I spent 14 years and $127,453.21 chasing numerology se'"
     }
    ],
    "requires": {
@@ -112,15 +117,11 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-24",
-    "ok": true,
+    "date": "2026-12-25",
+    "ok": false,
     "against": "public rendered page",
-    "applied": 2,
-    "skipped": [],
-    "words_before": 3378,
-    "words_after": 3347,
-    "added_headings": [],
-    "removed_headings": []
+    "stale": true,
+    "error": "edit 1 (remove_sentences): the paragraph is not on the post as the draft read it (edited since?): 'Look, I spent 14 years and $127,453.21 chasing numerology se'"
    },
    "preview_file": "reports/2026-12-11/previews/r-mysticaldigits-6534-20261211.html"
   },
@@ -196,7 +197,7 @@
    },
    "manual": [],
    "preview": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "ok": true,
     "against": "public rendered page",
     "applied": 3,

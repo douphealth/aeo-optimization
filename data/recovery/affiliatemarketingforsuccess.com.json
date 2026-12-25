@@ -7773,15 +7773,15 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -7800,15 +7800,15 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -7817,7 +7817,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/monetize-your-blog-proven-strategies/",
@@ -8458,7 +8458,10 @@
       },
       "14": {
        "due": "2026-12-25",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-08",
@@ -8511,15 +8514,15 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -8538,15 +8541,15 @@
    "checks": {
     "7": {
      "due": "2026-12-17",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-24",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -8555,7 +8558,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/",
@@ -8678,7 +8681,10 @@
       },
       "14": {
        "due": "2026-12-25",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-08",
@@ -8746,7 +8752,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing": {
    "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
@@ -8772,7 +8778,10 @@
       },
       "14": {
        "due": "2026-12-25",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-08",
@@ -12468,15 +12477,15 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-17",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -12512,7 +12521,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/marketmuse-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
@@ -12695,15 +12704,15 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-17",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -12722,15 +12731,15 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-17",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -12739,7 +12748,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
@@ -13108,8 +13117,8 @@
      "checks": {
       "7": {
        "due": "2026-12-22",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -13132,8 +13141,8 @@
    "checks": {
     "7": {
      "due": "2026-12-22",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -13146,7 +13155,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/tools/affiliate-link-generator": {
    "url": "https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/",
@@ -13228,8 +13237,8 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -13252,8 +13261,8 @@
    "checks": {
     "7": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -13266,7 +13275,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/faq": {
    "url": "https://affiliatemarketingforsuccess.com/faq/",
@@ -13408,8 +13417,8 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -13432,8 +13441,8 @@
    "checks": {
     "7": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -13446,7 +13455,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-affiliate-marketing-niches-2025/",

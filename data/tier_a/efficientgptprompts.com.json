@@ -1,7 +1,11 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "picked": [],
  "skipped": [
+  {
+   "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+   "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
   {
    "url": "https://efficientgptprompts.com/the-disguised-heirs-revenge/",
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
@@ -51,10 +55,6 @@
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
-   "url": "https://efficientgptprompts.com/historical-drama-inspirations/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
    "url": "https://efficientgptprompts.com/isolated-island-mystery/",
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
@@ -65,10 +65,6 @@
   {
    "url": "https://efficientgptprompts.com/love-across-cultures/",
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/love-in-the-digital-age/",
-   "reason": "summary: the title asks no question (not read)"
   },
   {
    "url": "https://efficientgptprompts.com/opening-scene-hooks/",
@@ -107,24 +103,8 @@
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
-   "url": "https://efficientgptprompts.com/the-disappearance-on-the-orient-express/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
    "url": "https://efficientgptprompts.com/the-lost-treasure-of-the-deep/",
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-politicians-deadly-secret/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-roaring-twenties-jazz-and-rebellion/",
-   "reason": "summary: the title asks no question (not read)"
-  },
-  {
-   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
-   "reason": "summary: the title asks no question (not read)"
   },
   {
    "url": "https://efficientgptprompts.com/the-spys-last-mission/",
@@ -152,7 +132,7 @@
   }
  ],
  "owner": [],
- "candidates": 37,
+ "candidates": 32,
  "claims_remembered": 1,
  "ymyl_pages": 1,
  "counts": {
@@ -164,6 +144,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.8
+  "seconds": 0.9
  }
 }

@@ -1,9 +1,9 @@
 {
  "property": "250003756",
- "start": "2026-11-24",
- "end": "2026-12-21",
+ "start": "2026-11-25",
+ "end": "2026-12-22",
  "aligned_with": "gsc",
- "pulled": "2026-12-24",
+ "pulled": "2026-12-25",
  "currency": "USD",
  "time_zone": "America/Los_Angeles",
  "attribution": "GA4 session default channel group, property reporting attribution model",
@@ -19,7 +19,7 @@
  "channels": [
   {
    "channel": "Direct",
-   "sessions": 9139,
+   "sessions": 8999,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -28,7 +28,7 @@
   },
   {
    "channel": "Organic Search",
-   "sessions": 1053,
+   "sessions": 1021,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -37,7 +37,7 @@
   },
   {
    "channel": "Organic Social",
-   "sessions": 526,
+   "sessions": 528,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -46,7 +46,7 @@
   },
   {
    "channel": "Unassigned",
-   "sessions": 228,
+   "sessions": 212,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,
@@ -64,7 +64,7 @@
   },
   {
    "channel": "Referral",
-   "sessions": 16,
+   "sessions": 17,
    "total_revenue": 0.0,
    "purchase_revenue": 0.0,
    "ad_revenue": 0.0,

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -58,8 +58,14 @@
    },
    {
     "date": "2026-12-23",
-    "modified": 34,
-    "share": 0.254,
+    "modified": 36,
+    "share": 0.269,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-24",
+    "modified": 6,
+    "share": 0.045,
     "engine": 0
    }
   ],
@@ -68,10 +74,10 @@
   "posts": 134,
   "bulk": {
    "date": "2026-12-23",
-   "owner_modified": 34,
+   "owner_modified": 36,
    "engine": 0,
    "posts": 134,
-   "visible": 34,
+   "visible": 36,
    "clicks_28d": 1,
    "urls": [
     "https://plantastichaven.com/snake-plant-light-requirements/",
@@ -107,7 +113,9 @@
     "https://plantastichaven.com/how-to-stake-philodendron/",
     "https://plantastichaven.com/how-to-propagate-a-philodendron-birkin/",
     "https://plantastichaven.com/how-to-propagate-philodendron-selloum/",
-    "https://plantastichaven.com/where-to-buy-a-philodendron/"
+    "https://plantastichaven.com/where-to-buy-a-philodendron/",
+    "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+    "https://plantastichaven.com/terrarium-building-for-beginners/"
    ]
   }
  },
@@ -121,7 +129,7 @@
     "methodology"
    ],
    "affiliate_links": 2,
-   "clicks_28d": 5
+   "clicks_28d": 4
   },
   {
    "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
@@ -282,8 +290,8 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
-   "title": "Spider Plant Pot Size: Best Pot, Size Chart & When to Repot",
+   "url": "https://plantastichaven.com/houseplants-for-low-light/",
+   "title": "9 Best Low-Light Houseplants for Dim Rooms & North Windows",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -293,14 +301,14 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://plantastichaven.com/houseplants-for-low-light/",
-   "title": "9 Best Low-Light Houseplants for Dim Rooms & North Windows",
+   "url": "https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/",
+   "title": "Spider Plant Pot Size: Best Pot, Size Chart & When to Repot",
    "intent": "best",
    "missing": [
     "first_hand",
     "methodology"
    ],
-   "affiliate_links": 6,
+   "affiliate_links": 4,
    "clicks_28d": 0
   },
   {
@@ -352,7 +360,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-18",

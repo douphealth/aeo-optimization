@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -15,7 +15,7 @@
    "reason": "other writers re-dated 452 of 471 posts on this site in 7 days (96% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   }
  ],
- "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-21 now)",
+ "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-22 now)",
  "candidates": 2,
  "stats": {
   "seo_title_candidates": 1,
@@ -25,8 +25,8 @@
   "pages": 2,
   "suffix": "",
   "site_clicks": 1,
-  "site_expected": 14.0,
-  "ratio": 0.617,
+  "site_expected": 13.4,
+  "ratio": 0.629,
   "ctr_suppressed": true
  },
  "counts": {

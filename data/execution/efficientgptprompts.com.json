@@ -43,15 +43,15 @@
  },
  "51": {
   "handler": "prepare.og_image",
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "status": "done",
-  "summary": "og:image proposed for 3 of 3 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 2 of 2 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/efficientgptprompts.com/og-image-51.json",
   "closed": false,
-  "covered": 3,
-  "of": 3,
-  "prepared_items": 3,
-  "batch_seconds": 0.015581,
+  "covered": 2,
+  "of": 2,
+  "prepared_items": 2,
+  "batch_seconds": 0.002617,
   "batch_rows": 1
  },
  "229": {
@@ -69,15 +69,15 @@
  },
  "52": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-23",
+  "day": "2026-12-25",
   "status": "done",
-  "summary": "5 of 5 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "3 of 3 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/efficientgptprompts.com/seo-title-52.json",
   "closed": false,
-  "covered": 5,
-  "of": 5,
-  "prepared_items": 5,
-  "batch_seconds": 0.000697,
+  "covered": 3,
+  "of": 3,
+  "prepared_items": 3,
+  "batch_seconds": 0.21974,
   "batch_rows": 1
  },
  "324": {

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-11",
-    "modified": 11,
-    "share": 0.088,
-    "engine": 0
-   },
    {
     "date": "2026-12-13",
     "modified": 1,
@@ -55,50 +49,66 @@
     "modified": 9,
     "share": 0.072,
     "engine": 0
+   },
+   {
+    "date": "2026-12-24",
+    "modified": 41,
+    "share": 0.328,
+    "engine": 0
    }
   ],
-  "max_share": 0.248,
+  "max_share": 0.328,
   "alert": true,
   "posts": 125,
   "bulk": {
-   "date": "2026-12-22",
-   "owner_modified": 31,
+   "date": "2026-12-24",
+   "owner_modified": 41,
    "engine": 0,
    "posts": 125,
-   "visible": 31,
+   "visible": 41,
    "clicks_28d": 0,
    "urls": [
-    "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
-    "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
     "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
-    "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
-    "https://frenchyfab.com/french-bulldog-boundary-training/",
-    "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
-    "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
-    "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
-    "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
-    "https://frenchyfab.com/stop-french-bulldog-jumping-guide/",
-    "https://frenchyfab.com/calm-whiny-french-bulldog/",
-    "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
-    "https://frenchyfab.com/french-bulldog-family-integration-protocol/",
-    "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
-    "https://frenchyfab.com/territorial-french-bulldog-fix/",
-    "https://frenchyfab.com/french-bulldog-hiking/",
     "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
-    "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
-    "https://frenchyfab.com/recognizing-and-managing-arthritis-in-french-bulldogs/",
-    "https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/",
-    "https://frenchyfab.com/french-bulldog-vet-check-ups-guide/",
-    "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
-    "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
-    "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
-    "https://frenchyfab.com/french-bulldog-training-tips/",
-    "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
-    "https://frenchyfab.com/food-aggression-in-french-bulldogs/",
-    "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-instagram-stars/",
-    "https://frenchyfab.com/french-bulldog-body-language-and-communication-style/"
+    "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
+    "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+    "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+    "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
+    "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+    "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+    "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+    "https://frenchyfab.com/french-bulldog-vs-pug/",
+    "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+    "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+    "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
+    "https://frenchyfab.com/stop-french-bulldog-barking/",
+    "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+    "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+    "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
+    "https://frenchyfab.com/creating-safe-environment-french-bulldog/",
+    "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+    "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+    "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+    "https://frenchyfab.com/french-bulldog-hydration-tips/",
+    "https://frenchyfab.com/french-bulldog-c-section-guide/",
+    "https://frenchyfab.com/french-bulldog-weight-guide/",
+    "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+    "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+    "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
+    "https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/",
+    "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-behavior-modification/",
+    "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
+    "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+    "https://frenchyfab.com/stop-french-bulldog-jumping-guide/",
+    "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+    "https://frenchyfab.com/leash-training-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-apartment-living/",
+    "https://frenchyfab.com/french-bulldog-mixes-guide/",
+    "https://frenchyfab.com/french-bulldog-instagram-stars/"
    ]
   }
  },
@@ -108,7 +118,6 @@
    "title": "Best Cooling Mats for French Bulldogs",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology"
    ],
    "affiliate_links": 12,
@@ -119,7 +128,6 @@
    "title": "Best Grooming Tools for French Bulldogs",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology"
    ],
    "affiliate_links": 10,
@@ -164,7 +172,6 @@
    "title": "Best Wipes for French Bulldog Skin Folds",
    "intent": "vs",
    "missing": [
-    "first_hand",
     "methodology"
    ],
    "affiliate_links": 9,
@@ -203,6 +210,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
+   "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
    "title": "Best Hypoallergenic Dog Food for French Bulldogs",
    "intent": "best",
@@ -212,30 +229,19 @@
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
-   "title": "Best Harness for a French Bulldog That Pulls: Fit, Airway Comfort, and Training",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 6,
-   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "year": 2026,
   "audited": 140,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 150,
   "wordpress_complete": true,
-  "stale_year_pages": 9,
+  "stale_year_pages": 8,
   "claim_pages": 0,
   "refreshable_pages": 8,
-  "info_only_pages": 1,
+  "info_only_pages": 0,
   "pages": [
    {
     "url": "https://frenchyfab.com/stop-french-bulldog-barking/",
@@ -380,22 +386,6 @@
     ],
     "claims": [],
     "refreshable": true
-   },
-   {
-    "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
-    "title": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
-    "source": "audit",
-    "stale_years": [
-     {
-      "where": "title",
-      "year": 2025,
-      "text": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": false,
-    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
    }
   ]
  }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "row": 217,
  "patches": [
   {
@@ -345,6 +345,42 @@
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/10/french-bulldog-hypoallergenic-featured.jpg",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-24"
+  },
+  {
+   "url": "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/02/Noise-Fear-in-French-Bulldogs.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-hydration-tips/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/01/French-Bulldog-Hydration-Tips.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/what-to-expect-when-your-french-bulldog-is-in-heat_702.png",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": null,
+   "why": "no featured image readable: the owner picks one",
+   "failed": "media 401",
+   "checked": "2026-12-25"
+  },
+  {
+   "url": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-22.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-25"
   }
  ]
 }

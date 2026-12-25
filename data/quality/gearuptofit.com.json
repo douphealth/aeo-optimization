@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-11",
-    "modified": 4,
-    "share": 0.01,
-    "engine": 0
-   },
    {
     "date": "2026-12-12",
     "modified": 9,
@@ -73,68 +67,81 @@
     "modified": 8,
     "share": 0.02,
     "engine": 0
+   },
+   {
+    "date": "2026-12-24",
+    "modified": 50,
+    "share": 0.123,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-25",
+    "modified": 37,
+    "share": 0.091,
+    "engine": 0
    }
   ],
   "max_share": 0.635,
   "alert": true,
   "posts": 405,
   "bulk": {
-   "date": "2026-12-18",
-   "owner_modified": 257,
+   "date": "2026-12-24",
+   "owner_modified": 50,
    "engine": 0,
    "posts": 405,
-   "visible": 49,
+   "visible": 50,
    "clicks_28d": 0,
    "urls": [
-    "https://gearuptofit.com/review/garmin-forerunner-70/",
-    "https://gearuptofit.com/nutrition/the-best-times-to-drink-water-throughout-the-day/",
-    "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
-    "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
-    "https://gearuptofit.com/review/asics-gel-nimbus-27/",
-    "https://gearuptofit.com/review/best-treadmills-for-home/",
-    "https://gearuptofit.com/review/best-running-shoes-for-heavy-runners/",
-    "https://gearuptofit.com/review/best-running-shoes-without-a-carbon-plate/",
-    "https://gearuptofit.com/review/adidas-adizero-dropset-pro/",
-    "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
-    "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
-    "https://gearuptofit.com/review/brooks-glycerin-flex/",
-    "https://gearuptofit.com/review/oura-ring-5/",
-    "https://gearuptofit.com/review/hoka-clifton-10/",
-    "https://gearuptofit.com/review/best-compression-boots/",
-    "https://gearuptofit.com/review/nike-pegasus-trail-5/",
-    "https://gearuptofit.com/running/zone-2-running-calculator/",
-    "https://gearuptofit.com/fitness-and-health-calculators/fat-loss-protein-calculator/",
-    "https://gearuptofit.com/review/best-walking-shoes/",
-    "https://gearuptofit.com/fitness/low-impact-workout/",
-    "https://gearuptofit.com/review/suunto-race-2/",
-    "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
-    "https://gearuptofit.com/fitness-and-health-calculators/calorie-counter-and-meal-planner/",
-    "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
-    "https://gearuptofit.com/review/best-fitness-trackers/",
-    "https://gearuptofit.com/running/when-was-running-invented/",
-    "https://gearuptofit.com/fitness/hiit-for-mental-health/",
-    "https://gearuptofit.com/review/best-dumbbells-for-home-workouts/",
-    "https://gearuptofit.com/review/best-running-shoes-for-wide-feet/",
-    "https://gearuptofit.com/review/best-running-shoes-for-women/",
-    "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
-    "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
-    "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
-    "https://gearuptofit.com/review/amazfit-active-max/",
-    "https://gearuptofit.com/review/garmin-fenix-8/",
-    "https://gearuptofit.com/review/fitbit-sense-2-review/",
-    "https://gearuptofit.com/review/galaxy-watch-ultra/",
-    "https://gearuptofit.com/running/master-proper-running-form/",
-    "https://gearuptofit.com/review/amazfit-t-rex-3/",
+    "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
+    "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
+    "https://gearuptofit.com/health/how-long-does-it-take-for-your-stomach-to-shrink/",
+    "https://gearuptofit.com/nutrition/stop-eating-refined-carbs/",
+    "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
+    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
+    "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
+    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+    "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+    "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
+    "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
+    "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
+    "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
+    "https://gearuptofit.com/nutrition/glycogen-metabolism/",
+    "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
+    "https://gearuptofit.com/health/easy-exercises-to-help-you-relieve-from-tinnitus-and-vertigo/",
+    "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
+    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
+    "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
+    "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+    "https://gearuptofit.com/running/return-to-running-after-injury/",
+    "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
+    "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
+    "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
     "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
-    "https://gearuptofit.com/review/asics-novablast-4/",
-    "https://gearuptofit.com/review/garmin-venu-x1/",
-    "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
-    "https://gearuptofit.com/review/adidas-hyperboost-edge/",
-    "https://gearuptofit.com/review/puma-deviate-elite-4/",
-    "https://gearuptofit.com/nutrition/36-hour-fasting/",
-    "https://gearuptofit.com/weight-loss/best-waist-trainer-for-weight-loss/",
-    "https://gearuptofit.com/health/athletes-with-asthma/",
-    "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/"
+    "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+    "https://gearuptofit.com/fitness/video-workout/the-best-abs-workout/",
+    "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
+    "https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/",
+    "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
+    "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
+    "https://gearuptofit.com/review/amazfit-t-rex-ultra-2/",
+    "https://gearuptofit.com/running/garmin-enduro-3/",
+    "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
+    "https://gearuptofit.com/fitness/low-impact-workout/",
+    "https://gearuptofit.com/review/saucony-endorphin-azura/",
+    "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
+    "https://gearuptofit.com/review/suunto-core/",
+    "https://gearuptofit.com/running/running-shoe-trends/",
+    "https://gearuptofit.com/fitness/breathwork-athletic-performance/",
+    "https://gearuptofit.com/review/nike-pegasus-41/",
+    "https://gearuptofit.com/review/suunto-run/",
+    "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+    "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
+    "https://gearuptofit.com/review/adidas-takumi-sen-11/",
+    "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
+    "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+    "https://gearuptofit.com/running/does-running-give-you-abs/",
+    "https://gearuptofit.com/fitness/fascia-release-methods/",
+    "https://gearuptofit.com/review/fitbit-sense-2-review/"
    ]
   }
  },
@@ -207,17 +214,6 @@
     "citations"
    ],
    "affiliate_links": 30,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
-   "title": "Top 5 Pills to Lose Belly Fat Fast in 2025 You Can Trust | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 29,
    "clicks_28d": 0
   },
   {
@@ -317,7 +313,6 @@
    "title": "Best Spirulina Supplements 2024: Top Natural Boost for Wellness | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -387,8 +382,8 @@
    "title": "Amazfit T-Rex Ultra 2 Review 2026:The Toughest Outdoor GPS Watch Under $400? | GearUpToFit",
    "intent": "review",
    "missing": [
-    "methodology",
-    "citations"
+    "first_hand",
+    "methodology"
    ],
    "affiliate_links": 18,
    "clicks_28d": 0
@@ -516,6 +511,16 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
+   "title": "Top 5 Pills to Lose Belly Fat Fast in 2025 You Can Trust | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "methodology"
+   ],
+   "affiliate_links": 15,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/garmin-hrm-600/",
    "title": "Garmin HRM 600 Review 2026: Best Premium Chest Strap for Garmin Runners? | GearUpToFit",
    "intent": "review",
@@ -568,8 +573,7 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 14,
    "clicks_28d": 0
@@ -697,8 +701,8 @@
    "title": "Top Tasting Protein Powders 2025: Secrets to Great Flavors | GearUpToFit",
    "intent": "best",
    "missing": [
-    "methodology",
-    "citations"
+    "first_hand",
+    "methodology"
    ],
    "affiliate_links": 12,
    "clicks_28d": 0
@@ -767,10 +771,8 @@
    "title": "Garmin Venu 4 Review: Features, ECG, Flashlight and Battery | GearUpToFit",
    "intent": "review",
    "missing": [
-    "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 12,
    "clicks_28d": 0
@@ -964,19 +966,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
-   "title": "7 Natural Energy Boosters That Work Instantly for Better Focus | GearUpToFit",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos",
-    "citations"
-   ],
-   "affiliate_links": 8,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
    "title": "Apple Watch Series 11 Review for Runners (2026): Worth It? | GearUpToFit",
    "intent": "review",
@@ -1105,13 +1094,22 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
+   "title": "7 Natural Energy Boosters That Work Instantly for Better Focus | GearUpToFit",
+   "intent": "best",
+   "missing": [
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
    "title": "Best Stevia Sweeteners: Brands Compared by Ingredients | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
@@ -1190,8 +1188,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
@@ -1202,6 +1199,7 @@
    "intent": "list",
    "missing": [
     "first_hand",
+    "methodology",
     "own_photos"
    ],
    "affiliate_links": 6,
@@ -1212,7 +1210,6 @@
    "title": "How to Release Fascia: Methods, Routine & Limits | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology"
    ],
    "affiliate_links": 6,
@@ -1223,7 +1220,6 @@
    "title": "Supplements for Muscle After 60: Evidence, Safety and Priorities | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology",
     "own_photos"
    ],
@@ -1316,8 +1312,7 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -1373,8 +1368,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -1442,8 +1436,7 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 5,
    "clicks_28d": 0
@@ -1475,7 +1468,8 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "methodology"
+    "methodology",
+    "citations"
    ],
    "affiliate_links": 5,
    "clicks_28d": 0
@@ -1518,7 +1512,8 @@
    "title": "Top 5 Sports Watches for Interval Training in 2025 | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand"
+    "first_hand",
+    "methodology"
    ],
    "affiliate_links": 5,
    "clicks_28d": 0
@@ -1669,8 +1664,7 @@
    "intent": "list",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -1764,10 +1758,8 @@
    "title": "Top Superfoods for Immunity in 2025: Boost Your Long-Term Health | GearUpToFit",
    "intent": "best",
    "missing": [
-    "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -1940,8 +1932,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 4,
    "clicks_28d": 0
@@ -1950,18 +1941,6 @@
    "url": "https://gearuptofit.com/review/smartwatch/amazfit-gts-2-mini-review/",
    "title": "Amazfit GTS 2 Mini Review: 7-Day Battery Life & Key Features | GearUpToFit",
    "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "own_photos"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/sports-watch/carbinox-x-ranger-watch-review/",
-   "title": "Carbinox Reviews: Discover the Top-Rated X-Ranger Watch Today | GearUpToFit",
-   "intent": "review",
    "missing": [
     "first_hand",
     "methodology",
@@ -2125,8 +2104,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 3,
    "clicks_28d": 0
@@ -2149,8 +2127,7 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 3,
    "clicks_28d": 0
@@ -2162,8 +2139,7 @@
    "missing": [
     "first_hand",
     "methodology",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 3,
    "clicks_28d": 0
@@ -2266,8 +2242,7 @@
    "intent": "list",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 2,
    "clicks_28d": 0
@@ -2347,8 +2322,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "methodology",
-    "citations"
+    "methodology"
    ],
    "affiliate_links": 2,
    "clicks_28d": 0
@@ -2503,8 +2477,7 @@
    "intent": "review",
    "missing": [
     "first_hand",
-    "own_photos",
-    "citations"
+    "own_photos"
    ],
    "affiliate_links": 1,
    "clicks_28d": 0
@@ -2531,18 +2504,30 @@
    ],
    "affiliate_links": 1,
    "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/sports-watch/carbinox-x-ranger-watch-review/",
+   "title": "Carbinox Reviews: Discover the Top-Rated X-Ranger Watch Today | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 1,
+   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "year": 2026,
   "audited": 526,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 1350,
   "wordpress_complete": true,
-  "stale_year_pages": 186,
+  "stale_year_pages": 187,
   "claim_pages": 64,
-  "refreshable_pages": 163,
+  "refreshable_pages": 164,
   "info_only_pages": 72,
   "pages": [
    {
@@ -4232,45 +4217,6 @@
     "refreshable": true
    },
    {
-    "url": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
-    "title": "Best Smartwatches for Weightlifting 2026: Top Strength Picks",
-    "source": "audit+wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Apple Watch Ultra 2: A Deep Dive for Fitness Enthusiasts (2025)",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "COROS Vertix 2: A Deep Dive for Weightlifters (2025)",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Fitbit Sense 2: Strengths & Considerations for Weightlifters (2025)",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Garmin Fenix 7 Pro: A Deep Dive for Weightlifters (2025)",
-      "source": "wordpress"
-     },
-     {
-      "where": "intro",
-      "year": 2025,
-      "text": "Key Takeaways The Garmin Instinct 2X leads in durability and battery for long weightlifting sessions in 2025.",
-      "source": "audit"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
     "url": "https://gearuptofit.com/fitness/stay-active-during-pandemics/",
     "title": "Stay Active During Pandemics: 7 Safe Fitness Tips (2026)",
     "source": "wordpress",
@@ -4330,6 +4276,39 @@
       "where": "h2",
       "year": 2025,
       "text": "What Key Findings From the 2025 MooDFOOD Project Validate the Food and Mood Connection?",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
+    "title": "Best Smartwatches for Weightlifting 2026: Top Strength Picks",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Apple Watch Ultra 2: A Deep Dive for Fitness Enthusiasts (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "COROS Vertix 2: A Deep Dive for Weightlifters (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Fitbit Sense 2: Strengths & Considerations for Weightlifters (2025)",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Garmin Fenix 7 Pro: A Deep Dive for Weightlifters (2025)",
       "source": "wordpress"
      }
     ],
@@ -5420,6 +5399,21 @@
       "year": 2024,
       "text": "The Hidden Costs of Generic Training Plans Generic training plans seem convenient until you realize they're costing you time, progress, and sometimes even your health. I had a client who followed a po",
       "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
+    "title": "Mixed Surfaces for Runners: Maximize Speed & Reduce Injury Risk | GearUpToFit",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2024,
+      "text": "But no surface has been proven to prevent injuries ( review, 2024 ).",
+      "source": "audit"
      }
     ],
     "claims": [],

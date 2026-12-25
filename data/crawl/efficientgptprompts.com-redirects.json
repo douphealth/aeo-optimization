@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "links": [
   {
    "source": "https://efficientgptprompts.com/",
@@ -135,69 +135,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-23"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/author/alexios/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/about/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/additional-prompts-and-ideas-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/creative-writing-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/experimental-and-unconventional-storytelling-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/creative-writing-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/general-writing-prompts-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/creative-writing-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/self-reflection-and-personal-growth-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/journaling-and-personal-reflection-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/worldbuilding-and-speculative-fiction-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/fantasy-and-science-fiction-writing-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://efficientgptprompts.com/family-drama-ya-writing-prompts/",
-   "href": "https://efficientgptprompts.com/category/writing-for-specific-audiences-writing-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/category/creative-writing-prompts/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
   },
   {
    "source": "https://efficientgptprompts.com/fantasy-kingdom-story-ideas/",
@@ -345,15 +282,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
-   "href": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://efficientgptprompts.com/science-and-discovery-writing-prompts/",
    "href": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
    "status": 301,
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",

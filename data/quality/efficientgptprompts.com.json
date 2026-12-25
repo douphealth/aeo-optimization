@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-11",
-    "modified": 375,
-    "share": 0.847,
-    "engine": 0
-   },
    {
     "date": "2026-12-13",
     "modified": 1,
@@ -78,7 +72,7 @@
    "engine": 0,
    "posts": 443,
    "visible": 391,
-   "clicks_28d": 7,
+   "clicks_28d": 8,
    "urls": [
     "https://efficientgptprompts.com/the-evolution-of-education/",
     "https://efficientgptprompts.com/overcoming-fear-journal-prompts/",
@@ -148,7 +142,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "year": 2026,
   "audited": 467,
   "wordpress_day": "2026-12-23",

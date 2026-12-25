@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "start": "2026-11-24",
-  "end": "2026-12-21",
-  "prior_start": "2026-10-27",
-  "prior_end": "2026-11-23",
+  "start": "2026-11-25",
+  "end": "2026-12-22",
+  "prior_start": "2026-10-28",
+  "prior_end": "2026-11-24",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "300847192"
   ],
   "streams": "primary",
-  "start": "2026-11-19",
-  "end": "2026-12-23",
+  "start": "2026-11-20",
+  "end": "2026-12-24",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,15 +26,15 @@
  "bing": {
   "source": "api",
   "site_url": "https://gearuptogrow.com/",
-  "pulled": "2026-12-24",
+  "pulled": "2026-12-25",
   "weeks": 4,
   "start": "2026-11-20",
   "end": "2026-12-17",
   "pages_all_start": "2025-09-05",
   "pages_all_end": "2026-12-17",
   "pages_all_weeks": 67,
-  "daily_end": "2026-12-20",
-  "crawl_end": "2026-12-23",
+  "daily_end": "2026-12-23",
+  "crawl_end": "2026-12-24",
   "crawl_ok": true,
   "site_clicks_in_window": 10,
   "page_clicks_in_window": 6,
@@ -47,22 +47,22 @@
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-24"
+  "pulled": "2026-12-25"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-24",
-  "crawl_end": "2026-12-23"
+  "pulled": "2026-12-25",
+  "crawl_end": "2026-12-24"
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "start": "2026-08-24",
-  "end": "2026-12-21",
-  "pulled": "2026-12-24",
-  "settled_through": "2026-12-19",
+  "start": "2026-08-25",
+  "end": "2026-12-22",
+  "pulled": "2026-12-25",
+  "settled_through": "2026-12-20",
   "days_fetched": 3,
-  "rows": 1321
+  "rows": 1337
  },
  "brand": {
   "status": "unsupported",
@@ -73,18 +73,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "300847192",
-  "start": "2026-11-26",
-  "end": "2026-12-23",
-  "pulled": "2026-12-24",
+  "start": "2026-11-27",
+  "end": "2026-12-24",
+  "pulled": "2026-12-25",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "300847192",
-  "start": "2026-11-24",
-  "end": "2026-12-21",
-  "pulled": "2026-12-24",
+  "start": "2026-11-25",
+  "end": "2026-12-22",
+  "pulled": "2026-12-25",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -92,14 +92,14 @@
   "300847192": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-23"
+    "end": "2026-12-24"
    },
    "fetched": {
-    "start": "2026-12-20",
-    "end": "2026-12-23"
+    "start": "2026-12-21",
+    "end": "2026-12-24"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -110,7 +110,7 @@
   "properties": [
    "300847192"
   ],
-  "updated": "2026-12-24"
+  "updated": "2026-12-25"
  },
  "history_16m": {
   "source": "api",
@@ -138,7 +138,7 @@
  "index": {
   "source": "api",
   "property": "sc-domain:gearuptogrow.com",
-  "inspected": "2026-12-21",
+  "inspected": "2026-12-25",
   "count": 109
  }
 }

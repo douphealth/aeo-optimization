@@ -1,5 +1,5 @@
 {
- "day": "2026-12-24",
+ "day": "2026-12-25",
  "picked": [],
  "skipped": [
   {
@@ -17,14 +17,10 @@
   {
    "url": "https://micegoneguide.com/safely-remove-mice/",
    "reason": "other writers re-dated 26 of 50 posts on this site in 7 days (52% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
-  },
-  {
-   "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
-   "reason": "other writers re-dated 26 of 50 posts on this site in 7 days (52% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   }
  ],
  "owner": [],
- "candidates": 5,
+ "candidates": 4,
  "ymyl_pages": 2,
  "counts": {},
  "timing": {
@@ -33,6 +29,6 @@
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 0,
-  "seconds": 0.8
+  "seconds": 0.9
  }
 }

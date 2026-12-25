@@ -12,15 +12,15 @@
  },
  "217": {
   "handler": "prepare.og_image",
-  "day": "2026-12-24",
+  "day": "2026-12-25",
   "status": "done",
-  "summary": "og:image proposed for 45 of 49 page(s) from the featured image; set it in the SEO plugin's social image field; 49 of 50 page(s) covered so far, 1 next run",
+  "summary": "og:image proposed for 49 of 54 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
   "closed": false,
-  "covered": 49,
-  "of": 50,
-  "prepared_items": 45,
-  "batch_seconds": 17.438074,
+  "covered": 54,
+  "of": 54,
+  "prepared_items": 49,
+  "batch_seconds": 4.272544,
   "batch_rows": 1
  },
  "222": {

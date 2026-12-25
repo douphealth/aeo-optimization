@@ -12849,8 +12849,8 @@
       },
       "14": {
        "due": "2026-12-15",
-       "state": "Excluded by ‘noindex’ tag",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -12876,8 +12876,8 @@
     },
     "14": {
      "due": "2026-12-15",
-     "state": "Excluded by ‘noindex’ tag",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -13078,7 +13078,10 @@
       },
       "14": {
        "due": "2026-12-25",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-08",
@@ -13373,8 +13376,8 @@
      "checks": {
       "7": {
        "due": "2026-12-22",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -13405,8 +13408,8 @@
      "checks": {
       "7": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-25",
        "changed": null,
        "direction": "unknown"
       },
@@ -13429,8 +13432,8 @@
    "checks": {
     "7": {
      "due": "2026-12-22",
-     "state": null,
-     "inspected": null,
+     "state": "Discovered - currently not indexed",
+     "inspected": "2026-12-25",
      "changed": null,
      "direction": "unknown"
     },
@@ -13443,7 +13446,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/middle-school-debate-topics": {
    "url": "https://efficientgptprompts.com/middle-school-debate-topics/",
