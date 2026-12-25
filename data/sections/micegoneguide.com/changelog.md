@@ -1,3 +1,7 @@
+- 2026-12-25 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-25 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)
+- 2026-12-25 rechecked https://micegoneguide.com/contact-us/; re-check of an open row; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection
+- 2026-12-25 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-24 GSC inspection of https://micegoneguide.com/identifying-mouse-nests-in-your-home/: indexed
 - 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: indexed
 - 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: indexed

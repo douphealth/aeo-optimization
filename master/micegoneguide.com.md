@@ -20,11 +20,11 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 | 209 | Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 37 | shorten the title on 3 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 362 | shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | watch | open | 2026-12-18 |  |
+| 37 | shorten the title on 3 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /about-alexios-papaioannou-founder-of-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | watch | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
-| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | agent | open | 2026-12-23 |  |
+| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /about-alexios-papaioannou-founder-of-micegoneguide/ | publish-to-index | agent | open | 2026-12-23 |  |
 | 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
 | 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get rid of mice in the walls"; " | seo:questions | grouped | open | 2026-12-21 |  |
@@ -118,6 +118,10 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 
 ## Changelog
 
+- 2026-12-25 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-25 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)
+- 2026-12-25 rechecked https://micegoneguide.com/contact-us/; re-check of an open row; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection
+- 2026-12-25 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-24 GSC inspection of https://micegoneguide.com/identifying-mouse-nests-in-your-home/: indexed
 - 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-cleanup-safety/: indexed
 - 2026-12-24 GSC inspection of https://micegoneguide.com/mouse-elimination-plan/: indexed
@@ -194,11 +198,7 @@ Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after co
 - 2026-12-19 published https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://micegoneguide.com/mouse-elimination-plan/; indexing: GSC inspection queued for 2026-12-20; fixes: add Article/BlogPosting schema; set an og:image
 - 2026-12-18 published https://micegoneguide.com/can-mice-climb-walls/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/snap-traps-for-mice/; indexing: GSC URL is unknown to Google
-- 2026-12-18 published https://micegoneguide.com/best-bait-for-mouse-traps/; indexing: GSC Crawled - currently not indexed
-- 2026-12-18 published https://micegoneguide.com/how-small-a-hole-can-a-mouse-fit-through/; indexing: GSC indexed
-- 2026-12-18 published https://micegoneguide.com/mouse-droppings/; indexing: GSC indexed
-_… 219 older lines in data/sections/micegoneguide.com/_
+_… 223 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

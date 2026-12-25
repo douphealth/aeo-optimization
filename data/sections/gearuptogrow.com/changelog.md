@@ -1,3 +1,7 @@
+- 2026-12-25 published https://gearuptogrow.com/blog/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://gearuptogrow.com/productivity/best-habit-tracker-apps/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://gearuptogrow.com/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://gearuptogrow.com/habits/; indexing: GSC inspection queued for 2026-12-27
 - 2026-12-23 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-23 rechecked https://gearuptogrow.com/growth-plan/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-22 GSC inspection of https://gearuptogrow.com/blog/: indexed

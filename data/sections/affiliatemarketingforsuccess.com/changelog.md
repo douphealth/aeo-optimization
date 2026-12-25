@@ -1,3 +1,23 @@
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-26
+- 2026-12-25 published https://affiliatemarketingforsuccess.com/faq/; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the title (92 chars)
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/; re-check of an open row; fixes: shorten the title (87 chars)
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-a-landing-page-for-affiliate-marketing/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (77 chars); serve GPTBot the full page (25881 chars); add to the sitemap
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (97 chars); serve GPTBot the full page (30621 chars); add to the sitemap
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-ai-2026/; re-check of an open row; fixes: shorten the title (92 chars); shorten the meta description (209 chars)
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/roi-profitability-benchmarks/; re-check of an open row; fixes: shorten the title (78 chars)
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/disclaimer/; re-check of an open row; fixes: shorten the meta description (169 chars)
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/review/seowriting-ai-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (72 chars); serve GPTBot the full page (20813 chars); add to the sitemap
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/review/writesonic-review/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (73 chars); serve GPTBot the full page (20377 chars); add to the sitemap
+- 2026-12-25 rechecked https://affiliatemarketingforsuccess.com/seo/programmatic-seo/; re-check of an open row; fixes: remove noindex; make the canonical self-referencing; shorten the title (67 chars); serve GPTBot the full page (20177 chars); add to the sitemap
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: GSC inspection queued for 2026-12-26
