@@ -1,3 +1,23 @@
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-28
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-27
+- 2026-12-26 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/: URL is unknown to Google
+- 2026-12-26 GSC inspection of https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/: URL is unknown to Google
+- 2026-12-26 GSC inspection of https://affiliatemarketingforsuccess.com/tools/affiliate-link-generator/: URL is unknown to Google
+- 2026-12-26 GSC inspection of https://affiliatemarketingforsuccess.com/tools/content-idea-generator/: Crawled - currently not indexed
+- 2026-12-26 GSC inspection of https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/: Crawled - currently not indexed
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/review/spreadsimple-review/; re-check of an open row; fixes: shorten the title (83 chars); shorten the meta description (336 chars)
+- 2026-12-26 rechecked https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/; re-check of an open row; fixes: shorten the title (70 chars)
 - 2026-12-25 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-27
 - 2026-12-25 published https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-25 published https://affiliatemarketingforsuccess.com/tools/content-idea-generator/; indexing: GSC inspection queued for 2026-12-26

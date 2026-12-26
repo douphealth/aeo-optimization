@@ -1,3 +1,4 @@
+- 2026-12-26 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-25 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-25 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)
 - 2026-12-25 rechecked https://micegoneguide.com/contact-us/; re-check of an open row; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection
