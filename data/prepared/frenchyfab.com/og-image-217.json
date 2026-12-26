@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "row": 217,
  "patches": [
   {
@@ -381,6 +381,146 @@
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-22.jpg",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-25"
+  },
+  {
+   "url": "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/10/Why-do-French-Bulldogs-fart-so-much.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/stop-french-bulldog-barking/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/do-french-bulldogs-bark-a-lot-and-how-to-reduce-barking_830.png",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-69.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/leash-training-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": null,
+   "why": "post not found in the public REST API",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/10/How-much-should-French-Bulldogs-eat.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-weight-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/04/2026-French-Bulldog-Behavior-Training-Stop-Begging.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vs-pug/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/04/French-Bulldog-vs-Pug-1.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/02/French-Bulldog-Vegan-Diet.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2025/03/high-quality-realistic-photo-of-the-ultimate-puppy-shopping-list-for-french-bulldog-owners-professional-quality-detailed-excellent-lighting-clear-composition-67d8609f8de2c.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-overheating-playbook/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/08/french-bulldog-heat-safety-shade-pool.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/11/How-do-French-Bulldogs-give-birth.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/signs-your-french-bulldog-may-have-hip-dysplasia_558.png",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-7.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-c-section-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2025/11/french-bulldog-nutrition-image-1.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/02/French-Bulldog-Behavior-Modification.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/02/French-Bulldog-Behavior-Issues.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/04/french-bulldog-apartment-living.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-frenchyfab-63.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-26"
   }
  ]
 }

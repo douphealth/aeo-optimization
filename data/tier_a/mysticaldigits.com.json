@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "picked": [],
  "skipped": [
   {
@@ -8,23 +8,23 @@
   },
   {
    "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
-   "reason": "other writers re-dated 161 of 589 posts on this site in 7 days (27% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
    "url": "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-   "reason": "other writers re-dated 161 of 589 posts on this site in 7 days (27% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
   },
   {
    "url": "https://mysticaldigits.com/deciphering-the-significance-of-67-in-numerology/",
-   "reason": "other writers re-dated 161 of 589 posts on this site in 7 days (27% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-   "reason": "other writers re-dated 161 of 589 posts on this site in 7 days (27% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "this engine wrote the page with internal_links on 2026-12-15: one kind per page for 28 days keeps both measurable (until 2027-01-13, C36.F)"
   },
   {
    "url": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
-   "reason": "other writers re-dated 161 of 589 posts on this site in 7 days (27% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
@@ -32,14 +32,15 @@
  "claims_remembered": 31,
  "ymyl_pages": 2,
  "counts": {
-  "tier_a_claims_remembered": 31
+  "tier_a_claims_remembered": 31,
+  "tier_a_quick_answer_tried": 2
  },
  "timing": {
   "select": 0.1,
-  "reads": 0.0,
-  "plan": 0.0,
+  "reads": 2.1,
+  "plan": 0.2,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 0.5
+  "posts_read": 4,
+  "seconds": 4.8
  }
 }

@@ -1,34 +1,38 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "picked": [],
  "skipped": [
   {
    "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-22 (box_updated); tried again on a later run"
+   "reason": "in the content_tier_a holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)"
   },
   {
    "url": "https://micegoneguide.com/can-mice-climb-walls/",
-   "reason": "other writers re-dated 26 of 50 posts on this site in 7 days (52% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+  },
+  {
+   "url": "https://micegoneguide.com/natural-mouse-repellents/",
+   "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
   },
   {
    "url": "https://micegoneguide.com/diseases-from-mice/",
-   "reason": "held for sibling: amazon-optimization saved this post on 2026-12-22 (box_updated); tried again on a later run"
+   "reason": "this engine wrote the page with faq_schema on 2026-11-30: one kind per page for 28 days keeps both measurable (until 2026-12-29, C36.F)"
   },
   {
    "url": "https://micegoneguide.com/safely-remove-mice/",
-   "reason": "other writers re-dated 26 of 50 posts on this site in 7 days (52% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
   }
  ],
  "owner": [],
- "candidates": 4,
+ "candidates": 5,
  "ymyl_pages": 2,
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 0.0,
+  "reads": 0.5,
   "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 0.9
+  "posts_read": 1,
+  "seconds": 2.8
  }
 }

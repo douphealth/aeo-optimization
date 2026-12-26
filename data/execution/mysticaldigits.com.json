@@ -1,13 +1,13 @@
 {
  "315": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "found on the site: no canonical fact; About page https://mysticaldigits.com/about/; still missing: description, founder, foundingDate, sameAs",
+  "summary": "found on the site: no canonical fact; About page https://mysticaldigits.com/about/; still missing: description, founder, foundingDate, sameAs (read 2026-12-18, within 28 days)",
   "prepared": "data/prepared/mysticaldigits.com/entity-facts.json",
   "closed": false,
   "prepared_items": 1,
-  "batch_seconds": 0.527791,
+  "batch_seconds": 7.8e-05,
   "batch_rows": 1
  },
  "50": {
@@ -33,12 +33,12 @@
  },
  "286": {
   "handler": "research.sitemap_drops",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "11 URL(s) out of the sitemap, 11 fetched this run; causes: 11 noindex. Most demand: /what-are-my-astrology-houses (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 18 sessions (90 d)); /the-mystical-meaning-of-number-9-in-numerology (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 11 sessions (90 d)); /marriage-compatibility-life-path-number-seven (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 8 sessions (90 d))",
+  "summary": "9 URL(s) out of the sitemap, 0 fetched this run, 9 answered by a look of the last 28 days; causes: 9 noindex. Most demand: /what-are-my-astrology-houses (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 15 sessions (90 d)); /the-mystical-meaning-of-number-9-in-numerology (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 10 sessions (90 d)); /love-compatibility-life-path-one-and-seven (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 7 sessions (90 d))",
   "prepared": "data/research/mysticaldigits.com/sitemap-drops.json",
   "closed": false,
-  "batch_seconds": 14.034942,
+  "batch_seconds": 0.01217,
   "batch_rows": 1
  },
  "225": {

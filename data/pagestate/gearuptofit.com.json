@@ -2,7 +2,7 @@
  "pages": {
   "https://gearuptofit.com/about-me/about-us-inspire-motivate-empower-healthy-lifestyle/": {
    "url": "https://gearuptofit.com/about-me/about-us-inspire-motivate-empower-healthy-lifestyle/",
-   "day": "2026-12-18",
+   "day": "2026-12-26",
    "state": "redirect",
    "status": 301,
    "final": "https://gearuptofit.com/about-us/",
@@ -25,7 +25,7 @@
   },
   "https://gearuptofit.com/about-us/alexios-papaioannou/": {
    "url": "https://gearuptofit.com/about-us/alexios-papaioannou/",
-   "day": "2026-12-18",
+   "day": "2026-12-26",
    "state": "redirect",
    "status": 301,
    "final": "https://gearuptofit.com/about/alexios-papaioannou/",
@@ -76,7 +76,7 @@
   },
   "https://gearuptofit.com/disclaimer/": {
    "url": "https://gearuptofit.com/disclaimer/",
-   "day": "2026-12-18",
+   "day": "2026-12-26",
    "state": "redirect",
    "status": 301,
    "final": "https://gearuptofit.com/medical-disclaimer/",
@@ -129,7 +129,7 @@
   },
   "https://gearuptofit.com/privacy-policy/privacy-policy/": {
    "url": "https://gearuptofit.com/privacy-policy/privacy-policy/",
-   "day": "2026-12-18",
+   "day": "2026-12-26",
    "state": "redirect",
    "status": 301,
    "final": "https://gearuptofit.com/privacy-policy/",

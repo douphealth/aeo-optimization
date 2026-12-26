@@ -16417,7 +16417,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -16678,7 +16681,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/nutrition/ranking-the-best-stevia": {
    "url": "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
@@ -17421,7 +17424,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17445,14 +17451,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/nutrition/trail-running-nutrition-guide": {
    "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
@@ -17480,7 +17489,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17504,14 +17516,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/coros-pace-4": {
    "url": "https://gearuptofit.com/review/coros-pace-4/",
@@ -17539,7 +17554,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17563,14 +17581,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type": {
    "url": "https://gearuptofit.com/weight-loss/eating-right-for-an-endomorphic-body-type/",
@@ -17598,7 +17619,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17622,14 +17646,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/apple-watch-ultra-4": {
    "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
@@ -17657,7 +17684,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17681,14 +17711,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/fitness/benefits-of-fasted-training": {
    "url": "https://gearuptofit.com/fitness/benefits-of-fasted-training/",
@@ -17716,7 +17749,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17740,14 +17776,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/best-compression-boots": {
    "url": "https://gearuptofit.com/review/best-compression-boots/",
@@ -17775,7 +17814,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17799,14 +17841,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/suunto-vertical-2-2": {
    "url": "https://gearuptofit.com/review/suunto-vertical-2-2/",
@@ -17834,7 +17879,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17858,14 +17906,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/best-electrolyte-powders-for-runners": {
    "url": "https://gearuptofit.com/review/best-electrolyte-powders-for-runners/",
@@ -17893,7 +17944,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17917,14 +17971,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/fitness/walking-to-reduce-belly-fat": {
    "url": "https://gearuptofit.com/fitness/walking-to-reduce-belly-fat/",
@@ -17952,7 +18009,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -17976,14 +18036,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/best-sports-watches-for-triathletes": {
    "url": "https://gearuptofit.com/review/best-sports-watches-for-triathletes/",
@@ -18011,7 +18074,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -18035,14 +18101,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptofit.com/review/brooks-ghost-17": {
    "url": "https://gearuptofit.com/review/brooks-ghost-17/",
@@ -18397,7 +18466,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/zone-2-running-calculator": {
    "url": "https://gearuptofit.com/running/zone-2-running-calculator/",
@@ -18457,7 +18526,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/how-to-choose-the-right-running-shoes": {
    "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
@@ -18517,7 +18586,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/saucony-endorphin-speed-5": {
    "url": "https://gearuptofit.com/review/saucony-endorphin-speed-5/",
@@ -18577,7 +18646,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/pistol-squats-exercise": {
    "url": "https://gearuptofit.com/fitness/pistol-squats-exercise/",
@@ -18637,7 +18706,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/hoka-clifton-pro": {
    "url": "https://gearuptofit.com/review/hoka-clifton-pro/",
@@ -18697,7 +18766,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/running/running-stress-management": {
    "url": "https://gearuptofit.com/running/running-stress-management/",
@@ -18757,7 +18826,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator": {
    "url": "https://gearuptofit.com/fitness-and-health-calculators/lean-body-mass-calculator/",
@@ -18817,7 +18886,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/how-to-set-fitness-goals": {
    "url": "https://gearuptofit.com/fitness/how-to-set-fitness-goals/",
@@ -18877,7 +18946,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/fitness/how-to-track-your-fitness-progress": {
    "url": "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
@@ -18937,7 +19006,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/bowflex-selecttech-552": {
    "url": "https://gearuptofit.com/review/bowflex-selecttech-552/",
@@ -18997,7 +19066,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/best-running-shoes-for-supination-high-arches": {
    "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
@@ -19057,7 +19126,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptofit.com/review/adidas-dropset-pro-hybrid": {
    "url": "https://gearuptofit.com/review/adidas-dropset-pro-hybrid/",
@@ -19176,7 +19245,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   }
  }
 }

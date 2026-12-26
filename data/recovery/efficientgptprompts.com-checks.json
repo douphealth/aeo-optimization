@@ -132,25 +132,25 @@
   "next": "2027-01-01"
  },
  "https://efficientgptprompts.com/magical-school-ya-story-prompts/": {
-  "day": "2026-12-19",
-  "operation_id": "285b49885ab8dedb4709d161d5e63a2a",
+  "day": "2026-12-26",
+  "operation_id": "e71430449e113e5570d151b313934c15",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-26"
+  "next": "2027-01-02"
  },
  "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts/": {
-  "day": "2026-12-19",
-  "operation_id": "d57e281fe2599a6aca78262e7fb9fb65",
+  "day": "2026-12-26",
+  "operation_id": "8f40f6dcb729bb6173d1f7a3556a49f1",
   "owner": null,
-  "before": 200,
+  "before": 301,
   "http": 301,
   "state": "blocked",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-26"
+  "next": "2027-01-02"
  }
 }

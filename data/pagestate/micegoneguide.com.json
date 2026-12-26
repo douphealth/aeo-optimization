@@ -107,10 +107,17 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://micegoneguide.com/can-mice-climb-walls/": {
+   "url": "https://micegoneguide.com/can-mice-climb-walls/",
+   "day": "2026-12-26",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "links": 0,
   "pages": 0,
   "sources": 0,

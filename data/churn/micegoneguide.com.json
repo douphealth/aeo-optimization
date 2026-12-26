@@ -1,18 +1,16 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "source": "corpus",
  "window_days": 7,
  "total": 50,
- "redated": 26,
- "by_others": 26,
- "share": 0.52,
+ "redated": 3,
+ "by_others": 3,
+ "share": 0.06,
  "threshold": 0.2,
- "over": true,
+ "over": false,
  "examples": [
-  "https://micegoneguide.com/can-mice-climb-walls/",
-  "https://micegoneguide.com/snap-traps-for-mice/",
-  "https://micegoneguide.com/best-bait-for-mouse-traps/",
-  "https://micegoneguide.com/mouse-droppings/",
-  "https://micegoneguide.com/identifying-mouse-nests-in-your-home/"
+  "https://micegoneguide.com/identifying-mouse-nests-in-your-home/",
+  "https://micegoneguide.com/mouse-cleanup-safety/",
+  "https://micegoneguide.com/mouse-elimination-plan/"
  ]
 }

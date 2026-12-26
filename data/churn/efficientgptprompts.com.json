@@ -1,18 +1,18 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "source": "corpus",
  "window_days": 7,
  "total": 471,
- "redated": 452,
- "by_others": 452,
- "share": 0.96,
+ "redated": 434,
+ "by_others": 434,
+ "share": 0.921,
  "threshold": 0.2,
  "over": true,
  "examples": [
-  "https://efficientgptprompts.com/ai-prompt-framework-youtube-script-retention-hooks/",
-  "https://efficientgptprompts.com/claude-project-instructions-legal-contract-redlining/",
-  "https://efficientgptprompts.com/chatgpt-system-prompt-ecommerce-product-description-bulk-generation/",
-  "https://efficientgptprompts.com/perplexity-prompt-competitive-landscape-mapping-swot/",
-  "https://efficientgptprompts.com/ai-workflow-saas-churn-prediction-retention-emails/"
+  "https://efficientgptprompts.com/ai-prompt-templates-for-ecommerce-brands-2026-guide/",
+  "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
+  "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
+  "https://efficientgptprompts.com/cta-copy-prompt/",
+  "https://efficientgptprompts.com/outreach-email-prompt/"
  ]
 }

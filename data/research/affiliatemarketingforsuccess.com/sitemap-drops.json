@@ -1,43 +1,100 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "urls": [
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review",
-   "day": "2026-12-18",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tips-for-beginners",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "robots": "",
+   "canonical": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
    "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 22.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 20.0
+    "gsc_impressions": 39.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 27.0
    }
   },
   {
-   "url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai",
-   "day": "2026-12-18",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
+   "robots": "",
+   "canonical": "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
    "walled": false,
+   "failed": false,
    "wp_status": "publish",
-   "cause": "noindex",
+   "cause": "redirects to /affiliate-marketing/building-an-affiliate-marketing-website/",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 15.0,
+    "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 17.0
+    "ga4_sessions": 39.0
+   }
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "robots": "",
+   "canonical": "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "redirects to /affiliate-marketing/beginners-guide/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 3.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "robots": "",
+   "canonical": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "redirects to /web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/web-hosting/web-hosting-comparison",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "robots": "",
+   "canonical": "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "redirects to /web-hosting/best-wordpress-hosting-affiliate-sites/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
    }
   }
  ],
  "causes": {
-  "noindex": 2
+  "unpublished in WordPress (draft)": 1,
+  "redirects": 4
  },
  "demand_sources": {
   "gsc_16m": true,

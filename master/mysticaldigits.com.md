@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -29,9 +29,9 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | grouped | open | 2026-11-28 |  |
 | 278 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 88 | concentrate: Google indexes 42 of 139 URLs (30%). Merge or noindex the weakest 6 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
-| 89 | 48 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
-| 109 | add internal links to 24 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
-| 115 | 3 pages Google last crawled with noindex or an error (2026-06-16 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | watch | open | 2026-11-30 |  |
+| 89 | 48 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 109 | add internal links to 24 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 115 | 3 pages Google last crawled with noindex or an error (2026-06-16 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
 | 122 | Bing indexes 3,496 URLs but the sitemap lists 139: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 259 | 445 of 560 published posts (80%) are live outside the sitemap; 16 of 20 sampled answer noindex (est. 356 noindexed, medium confidence): decide per group in the  | index:noindex_live | grouped | open | 2026-12-07 |  |
 | 268 | 301-merge 29 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-07 |  |

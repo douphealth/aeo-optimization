@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-26",
  "row": 356,
  "patches": [
   {
@@ -7,13 +7,6 @@
    "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/transplanting-spider-plants-repotting-guide.webp",
    "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/transplanting-spider-plants-repotting-guide.webp",
    "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2025/02/Philodendron-Leaves-turning-Brown.avif",
-   "proposed_og_image": null,
-   "why": "no featured image readable: the owner picks one",
    "checked": "2026-12-17"
   },
   {
@@ -84,13 +77,6 @@
    "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-healthy-houseplants-nursery-guide.webp",
    "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-healthy-houseplants-nursery-guide.webp",
    "why": "the post's featured image (REST read)",
-   "checked": "2026-12-21"
-  },
-  {
-   "url": "https://plantastichaven.com/how-to-make-spider-plant-bushier/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2025/03/lush-spider-plant-7-secrets-to-bushier-growth-1742057635.jpg",
-   "proposed_og_image": null,
-   "why": "no featured image readable: the owner picks one",
    "checked": "2026-12-21"
   },
   {

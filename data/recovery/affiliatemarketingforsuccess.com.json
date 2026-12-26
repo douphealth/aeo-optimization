@@ -7562,7 +7562,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
@@ -8259,15 +8259,15 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-24",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-26",
        "changed": null,
        "direction": "unknown"
       },
@@ -8300,8 +8300,8 @@
       },
       "14": {
        "due": "2026-12-15",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -8327,8 +8327,8 @@
     },
     "14": {
      "due": "2026-12-15",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -8337,7 +8337,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact": {
    "url": "https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/",
@@ -8810,7 +8810,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -10723,7 +10726,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -12769,15 +12775,15 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-26",
        "changed": null,
        "direction": "unknown"
       },
@@ -12796,15 +12802,15 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-26",
      "changed": null,
      "direction": "unknown"
     },
@@ -12813,7 +12819,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
@@ -12899,15 +12905,15 @@
      "checks": {
       "7": {
        "due": "2026-12-16",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-18",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-23",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-26",
        "changed": null,
        "direction": "unknown"
       },
@@ -12926,15 +12932,15 @@
    "checks": {
     "7": {
      "due": "2026-12-16",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-18",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-23",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-26",
      "changed": null,
      "direction": "unknown"
     },
@@ -12943,7 +12949,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-youtube-for-affiliate-marketing/",
@@ -13003,7 +13009,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
@@ -13215,7 +13221,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/quillbot-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/quillbot-review/",

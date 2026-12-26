@@ -1,13 +1,13 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 86/100 over 133 articles
+- AEO page score: 86/100 over 134 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 140 sitemap URLs · AI tokens blocked in robots.txt: Applebot-Extended · llms.txt 200
+- Crawlers: 141 sitemap URLs · AI tokens blocked in robots.txt: Applebot-Extended · llms.txt 200
 - Open actions: 14
 - Google index: 33/140 sitemap URLs indexed (24%) · 34 crawled-not-indexed · 42 discovered · 29 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 0 clicks · 40 impressions · position 31.4 · 0 findings (period-over-period (api))
@@ -17,9 +17,9 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 157 | Stop bulk date changes: 41 of 125 posts (33%) on frenchyfab.com changed their sitemap date on 2026-12-24 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
-| 284 | put the URLs back in the sitemap on 14 page(s), e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness | crawler monitor | owner | open | 2026-12-08 |  |
-| 231 | robots.txt on frenchyfab.com opts Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding | crawler monitor:robots | owner | open | 2026-12-04 |  |
+| 157 | Stop bulk date changes: 16 of 126 posts (13%) on frenchyfab.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's date only with  | quality | grouped | open | 2026-12-01 |  |
+| 284 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness ( | crawler monitor | owner | open | 2026-12-08 |  |
+| 231 | robots.txt on frenchyfab.com opts Applebot-Extended (141 of 141 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding | crawler monitor:robots | owner | open | 2026-12-04 |  |
 | 314 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 217 | set an og:image from the page, not the site logo on 75 new/updated page(s), e.g. /why-french-bulldogs-fart-so-much/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 149 | shorten the title on 3 new/updated page(s), e.g. /best-harness-for-french-bulldog-that-pulls/ | publish-to-index | owner | open | 2026-12-01 |  |
@@ -34,7 +34,7 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 | 108 | add internal links to 23 pages that need them (plan: data/links/frenchyfab.com.json) | links | owner | open | 2026-11-30 |  |
 | 303 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com | group:monetization | owner | open | 2026-12-10 |  |
 | 330 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 365 | Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-25, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
+| 365 | Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-26, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
 | 376 | 2 pages Google last crawled with noindex or an error (2026-12-13 to 2026-12-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-12-21 |  |
 | 377 | 15 of 140 published posts (11%) are live outside the sitemap; 4 of 15 sampled answer noindex (est. 4 noindexed, medium confidence): decide per group in the tria | index:noindex_live | grouped | open | 2026-12-21 |  |
 | 380 | lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |

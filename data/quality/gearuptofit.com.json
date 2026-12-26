@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-12",
-    "modified": 9,
-    "share": 0.022,
-    "engine": 0
-   },
    {
     "date": "2026-12-13",
     "modified": 2,
@@ -76,8 +70,8 @@
    },
    {
     "date": "2026-12-25",
-    "modified": 37,
-    "share": 0.091,
+    "modified": 48,
+    "share": 0.119,
     "engine": 0
    }
   ],
@@ -85,63 +79,61 @@
   "alert": true,
   "posts": 405,
   "bulk": {
-   "date": "2026-12-24",
-   "owner_modified": 50,
+   "date": "2026-12-25",
+   "owner_modified": 48,
    "engine": 0,
    "posts": 405,
-   "visible": 50,
+   "visible": 48,
    "clicks_28d": 0,
    "urls": [
-    "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
-    "https://gearuptofit.com/review/best-fitness-trackers-for-weight-loss/",
-    "https://gearuptofit.com/health/how-long-does-it-take-for-your-stomach-to-shrink/",
-    "https://gearuptofit.com/nutrition/stop-eating-refined-carbs/",
-    "https://gearuptofit.com/nutrition/ranking-the-best-superfoods/",
-    "https://gearuptofit.com/health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/",
-    "https://gearuptofit.com/fitness/12-week-crossfit-program-for-beginners/",
-    "https://gearuptofit.com/health/supplements/ranking-the-best-pills-to-lose-belly-fat/",
-    "https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/",
-    "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
-    "https://gearuptofit.com/nutrition/ranking-the-best-stevia/",
-    "https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/",
-    "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
-    "https://gearuptofit.com/nutrition/glycogen-metabolism/",
-    "https://gearuptofit.com/nutrition/difference-between-dieting-and-healthy-eating/",
-    "https://gearuptofit.com/health/easy-exercises-to-help-you-relieve-from-tinnitus-and-vertigo/",
-    "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
-    "https://gearuptofit.com/nutrition/intermittent-fasting-for-women/",
-    "https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/",
-    "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
-    "https://gearuptofit.com/running/return-to-running-after-injury/",
-    "https://gearuptofit.com/health/supplements/best-supplements-for-increasing-muscle-mass-after-60/",
-    "https://gearuptofit.com/fitness/negative-side-effects-of-rebounding/",
-    "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
-    "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
-    "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
-    "https://gearuptofit.com/fitness/video-workout/the-best-abs-workout/",
-    "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
-    "https://gearuptofit.com/review/puma-deviate-nitro-elite-2-review/",
-    "https://gearuptofit.com/running/cool-down-stretches-outdoor-running/",
-    "https://gearuptofit.com/fitness/how-to-track-your-fitness-progress/",
-    "https://gearuptofit.com/review/amazfit-t-rex-ultra-2/",
-    "https://gearuptofit.com/running/garmin-enduro-3/",
-    "https://gearuptofit.com/review/adizero-adios-pro-4-vs-metaspeed-sky-edge-paris/",
-    "https://gearuptofit.com/fitness/low-impact-workout/",
-    "https://gearuptofit.com/review/saucony-endorphin-azura/",
-    "https://gearuptofit.com/fitness/10-health-benefits-of-wearing-a-fitness-tracker/",
-    "https://gearuptofit.com/review/suunto-core/",
-    "https://gearuptofit.com/running/running-shoe-trends/",
-    "https://gearuptofit.com/fitness/breathwork-athletic-performance/",
-    "https://gearuptofit.com/review/nike-pegasus-41/",
-    "https://gearuptofit.com/review/suunto-run/",
-    "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
-    "https://gearuptofit.com/fitness/paleotraining-an-effective-training-method/",
-    "https://gearuptofit.com/review/adidas-takumi-sen-11/",
-    "https://gearuptofit.com/review/best-sports-watches-for-interval-training/",
-    "https://gearuptofit.com/review/best-smartwatches-for-weightlifters/",
-    "https://gearuptofit.com/running/does-running-give-you-abs/",
-    "https://gearuptofit.com/fitness/fascia-release-methods/",
-    "https://gearuptofit.com/review/fitbit-sense-2-review/"
+    "https://gearuptofit.com/fitness/personalized-workout-plan/",
+    "https://gearuptofit.com/fitness/breathing-exercises-for-runners/",
+    "https://gearuptofit.com/running/how-should-trail-running-shoes-fit/",
+    "https://gearuptofit.com/review/sports-watch/garmin-forerunner-55-review/",
+    "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+    "https://gearuptofit.com/running/hiit-running/",
+    "https://gearuptofit.com/review/amazfit-band-7/",
+    "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+    "https://gearuptofit.com/review/garmin-venu-2-plus-review/",
+    "https://gearuptofit.com/fitness/mobility-flow-routines/",
+    "https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/",
+    "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+    "https://gearuptofit.com/review/puma-deviate-nitro-4/",
+    "https://gearuptofit.com/review/garmin-forerunner-970/",
+    "https://gearuptofit.com/review/hoka-speedgoat-7/",
+    "https://gearuptofit.com/review/garmin-forerunner-965-review/",
+    "https://gearuptofit.com/review/running-shoes/asics-mens-gel-kayano-32/",
+    "https://gearuptofit.com/review/samsung-galaxy-watch-8-classic/",
+    "https://gearuptofit.com/review/coros-pace-4/",
+    "https://gearuptofit.com/review/garmin-venu-4/",
+    "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
+    "https://gearuptofit.com/review/amazfit-balance-2/",
+    "https://gearuptofit.com/review/on-cloudsurfer-2/",
+    "https://gearuptofit.com/review/nike-acg-pegasus-trail/",
+    "https://gearuptofit.com/review/coros-pace-3-review/",
+    "https://gearuptofit.com/review/nike-pegasus-trail-5/",
+    "https://gearuptofit.com/review/sports-watch/carbinox-x-ranger-watch-review/",
+    "https://gearuptofit.com/review/airpods-pro-3/",
+    "https://gearuptofit.com/review/nike-vomero-18/",
+    "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+    "https://gearuptofit.com/review/new-balance-fresh-foam-x-more-v6/",
+    "https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/",
+    "https://gearuptofit.com/review/apple-watch-ultra-3/",
+    "https://gearuptofit.com/review/adidas-hyperboost-edge/",
+    "https://gearuptofit.com/review/polar-pacer-pro-gps-watch/",
+    "https://gearuptofit.com/review/apple-watch-ultra-2/",
+    "https://gearuptofit.com/review/asics-gel-nimbus-28/",
+    "https://gearuptofit.com/running/dynamic-warmup-routines-outdoor-running/",
+    "https://gearuptofit.com/weight-loss/how-many-hours-of-fasting-should-i-do/",
+    "https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/",
+    "https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/",
+    "https://gearuptofit.com/weight-loss/cortisol-belly-fat/",
+    "https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/",
+    "https://gearuptofit.com/health/what-is-your-metabolic-age/",
+    "https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/",
+    "https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/",
+    "https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/",
+    "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/"
    ]
   }
  },
@@ -169,12 +161,309 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-wide/",
+   "title": "Best Road Running Shoes for Half Marathon: Neutral + Wide Feet",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 39,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-wide/",
+   "title": "Best Road Running Shoes for Marathon: Neutral + Wide Feet",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 39,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-wide/",
+   "title": "Best Road Running Shoes for Marathon: Overpronation + Wide Feet",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 39,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-high-arch/",
+   "title": "Best Road Running Shoes for Half Marathon: Neutral + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 37,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Half Marathon: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 37,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-high-arch/",
+   "title": "Best Road Running Shoes for Half Marathon: Underpronation + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 37,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Half Marathon: Underpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 37,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-high-arch/",
+   "title": "Best Road Running Shoes for Marathon: Neutral + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Marathon: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/overpronation-half-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Half Marathon: Overpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Marathon: Overpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-high-arch/",
+   "title": "Best Road Running Shoes for Marathon: Underpronation + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-neutral/",
+   "title": "Best Road Running Shoes for Marathon: Underpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 36,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "title": "Best Trail Running Shoes for Half Marathon: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 34,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "title": "Best Trail Running Shoes for Ultra: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 34,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-wide/",
+   "title": "Best Road Running Shoes for 10K: Neutral + Wide Feet",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 33,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-wide/",
+   "title": "Best Trail Running Shoes for 10K: Neutral + Wide Feet",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 33,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "title": "Best Trail Running Shoes for Marathon: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 33,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-calcium-supplement-for-women/",
    "title": "Best Calcium Supplements for Women: Rankings and Buying Guide | GearUpToFit",
    "intent": "best",
    "missing": [
     "first_hand",
     "methodology",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-high-arch/",
+   "title": "Best Road Running Shoes for 10K: Neutral + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-5k-road-neutral/",
+   "title": "Best Road Running Shoes for 5K: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-high-arch/",
+   "title": "Best Track Running Shoes for 5K: Neutral + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-neutral/",
+   "title": "Best Track Running Shoes for 5K: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-mixed-mixed-neutral/",
+   "title": "Best Mixed-Surface Running Shoes for Any Distance: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/overpronation-10k-road-neutral/",
+   "title": "Best Road Running Shoes for 10K: Overpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/overpronation-5k-road-neutral/",
+   "title": "Best Road Running Shoes for 5K: Overpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-high-arch/",
+   "title": "Best Road Running Shoes for 10K: Underpronation + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 31,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-neutral/",
+   "title": "Best Road Running Shoes for 10K: Underpronation",
+   "intent": "best",
+   "missing": [
+    "first_hand",
     "own_photos"
    ],
    "affiliate_links": 31,
@@ -214,6 +503,28 @@
     "citations"
    ],
    "affiliate_links": 30,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-high-arch/",
+   "title": "Best Trail Running Shoes for 10K: Neutral + High Arch",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 29,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/results/neutral-5k-trail-neutral/",
+   "title": "Best Trail Running Shoes for 5K: Neutral",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 29,
    "clicks_28d": 0
   },
   {
@@ -263,6 +574,45 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/new-balance/",
+   "title": "Best New Balance Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 24,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/daily-trainer/",
+   "title": "Best Daily Trainer Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 24,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/stability/",
+   "title": "Best Stability Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 24,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/health/ranking-the-best-cough-drops/",
    "title": "Top 10 Best Cough Drops for Fast Relief in 2025 | GearUpToFit",
    "intent": "best",
@@ -298,6 +648,58 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/altra/",
+   "title": "Best Altra Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 23,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/nike/",
+   "title": "Best Nike Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 23,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/on/",
+   "title": "Best On Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 23,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/budget/",
+   "title": "Best Budget Running Shoes Under $120 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 23,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
    "title": "Best Walking Pads for Weight Loss: Ranked by Real Fat-Loss Use | GearUpToFit",
    "intent": "best",
@@ -309,12 +711,77 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/hoka/",
+   "title": "Best Hoka Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 22,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/mizuno/",
+   "title": "Best Mizuno Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 22,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/max-cushion/",
+   "title": "Best Max-Cushion Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 22,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/nutrition/best-spirulina-supplements/",
    "title": "Best Spirulina Supplements 2024: Top Natural Boost for Wellness | GearUpToFit",
    "intent": "best",
    "missing": [
     "methodology",
     "own_photos"
+   ],
+   "affiliate_links": 21,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/asics/",
+   "title": "Best Asics Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 21,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/trail/",
+   "title": "Best Trail Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 21,
    "clicks_28d": 0
@@ -362,6 +829,32 @@
    "missing": [
     "first_hand",
     "own_photos"
+   ],
+   "affiliate_links": 20,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/brooks/",
+   "title": "Best Brooks Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 20,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/saucony/",
+   "title": "Best Saucony Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 20,
    "clicks_28d": 0
@@ -446,6 +939,19 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/brand/adidas/",
+   "title": "Best Adidas Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 18,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/nutrition/ranking-the-best-nuts-for-keto/",
    "title": "Top 10 Nuts for Keto in 2025: Healthy Low-Carb Snack Options | GearUpToFit",
    "intent": "best",
@@ -495,6 +1001,19 @@
    "missing": [
     "first_hand",
     "methodology"
+   ],
+   "affiliate_links": 16,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/best-running-shoes/marathon/",
+   "title": "Best Marathon Running Shoes 2026 | Shoe Finder",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 16,
    "clicks_28d": 0
@@ -800,6 +1319,18 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
+   "title": "adidas Adizero Evo SL EXO: Differences, Fit and Buying Guide | GearUpToFit",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "citations"
+   ],
+   "affiliate_links": 11,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/review/best-racquetball-glove/",
    "title": "Top 10 Durable Racquetball Gloves for 2025: Expert Reviews | GearUpToFit",
    "intent": "best",
@@ -1094,6 +1625,253 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://gearuptofit.com/shoe-finder/compare/asics-gel-kayano-32-vs-asics-gel-kayano-33/",
+   "title": "Asics Gel-Kayano 32 vs 33: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/asics-gel-kayano-32-vs-brooks-adrenaline-gts-25/",
+   "title": "Asics Gel-Kayano 32 vs Brooks Adrenaline GTS 25",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/asics-novablast-5-vs-asics-novablast-4/",
+   "title": "Asics Novablast 5 vs 4: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/asics-novablast-5-vs-asics-novablast-6/",
+   "title": "Asics Novablast 5 vs 6: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/brooks-ghost-17-vs-asics-gel-nimbus-28/",
+   "title": "Brooks Ghost 17 vs Asics Gel-Nimbus 28: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/brooks-ghost-17-vs-brooks-ghost-18/",
+   "title": "Brooks Ghost 17 vs 18: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/brooks-ghost-18-vs-brooks-glycerin-23/",
+   "title": "Brooks Ghost 18 vs Glycerin 23: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-asics-gel-nimbus-28/",
+   "title": "Hoka Bondi 9 vs Asics Gel-Nimbus 28: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-hoka-clifton-10/",
+   "title": "Hoka Bondi 9 vs Clifton 10: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-mach-6-vs-hoka-mach-7/",
+   "title": "Hoka Mach 6 vs 7: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-speedgoat-6-vs-brooks-cascadia-20/",
+   "title": "Hoka Speedgoat 6 vs Brooks Cascadia 20: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nb-1080-v14-vs-hoka-bondi-9/",
+   "title": "New Balance 1080 v14 vs Hoka Bondi 9: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nb-1080-v14-vs-nb-1080-v15/",
+   "title": "New Balance 1080 v14 vs v15: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-asics-novablast-5/",
+   "title": "Nike Pegasus 41 vs Asics Novablast 5: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-brooks-ghost-17/",
+   "title": "Nike Pegasus 41 vs Brooks Ghost 17: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-nike-pegasus-42/",
+   "title": "Nike Pegasus 41 vs 42: Is the New One Worth It?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/on-cloudsurfer-2-vs-nike-pegasus-41/",
+   "title": "On Cloudsurfer 2 vs Nike Pegasus 41: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/salomon-speedcross-6-vs-hoka-speedgoat-6/",
+   "title": "Salomon Speedcross 6 vs Hoka Speedgoat 6: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/saucony-ride-19-vs-brooks-ghost-17/",
+   "title": "Saucony Ride 19 vs Brooks Ghost 17: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 8,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
    "title": "7 Natural Energy Boosters That Work Instantly for Better Focus | GearUpToFit",
    "intent": "best",
@@ -1110,18 +1888,6 @@
    "intent": "best",
    "missing": [
     "methodology"
-   ],
-   "affiliate_links": 7,
-   "clicks_28d": 0
-  },
-  {
-   "url": "https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/",
-   "title": "adidas Adizero Evo SL EXO: Differences, Fit and Buying Guide | GearUpToFit",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology",
-    "citations"
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
@@ -1189,6 +1955,58 @@
    "missing": [
     "first_hand",
     "methodology"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/asics-superblast-3-vs-hoka-mach-6/",
+   "title": "Asics Superblast 3 vs Hoka Mach 6: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-brooks-glycerin-max-2/",
+   "title": "Hoka Bondi 9 vs Brooks Glycerin Max 2: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/hoka-mach-6-vs-saucony-kinvara-15/",
+   "title": "Hoka Mach 6 vs Saucony Kinvara 15: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 7,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-nike-pegasus-premium/",
+   "title": "Nike Pegasus 41 vs Pegasus Premium: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
@@ -1402,6 +2220,97 @@
    "intent": "review",
    "missing": [
     "first_hand"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/adidas-adios-pro-4-vs-asics-superblast-3/",
+   "title": "Adidas Adios Pro 4 vs Asics Superblast 3: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/adidas-boston-13-vs-adidas-adios-pro-4/",
+   "title": "Adidas Boston 13 vs Adios Pro 4: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/adidas-boston-13-vs-adidas-evo-sl/",
+   "title": "Adidas Boston 13 vs EVO SL: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-alphafly-3-vs-nike-vaporfly-3/",
+   "title": "Nike Alphafly 3 vs Vaporfly 3: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-vaporfly-3-vs-adidas-adios-pro-4/",
+   "title": "Nike Vaporfly 3 vs Adidas Adios Pro 4: Which One to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/nike-vaporfly-4-vs-nike-alphafly-3/",
+   "title": "Nike Vaporfly 4 vs Alphafly 3: Which One Should You Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
+   ],
+   "affiliate_links": 6,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/shoe-finder/compare/saucony-endorphin-pro-4-vs-nike-vaporfly-3/",
+   "title": "Saucony Endorphin Pro 4 vs Nike Vaporfly 3: Which to Buy?",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology",
+    "own_photos",
+    "citations"
    ],
    "affiliate_links": 6,
    "clicks_28d": 0
@@ -2519,16 +3428,16 @@
   }
  ],
  "content": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "year": 2026,
-  "audited": 526,
+  "audited": 638,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 1350,
   "wordpress_complete": true,
-  "stale_year_pages": 187,
+  "stale_year_pages": 194,
   "claim_pages": 64,
-  "refreshable_pages": 164,
-  "info_only_pages": 72,
+  "refreshable_pages": 168,
+  "info_only_pages": 75,
   "pages": [
    {
     "url": "https://gearuptofit.com/fitness/what-exercise-activates-fat-metabolism/",
@@ -5510,6 +6419,66 @@
     "refreshable": true
    },
    {
+    "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+    "title": "Amazfit Active 2 vs Active Max: Which Should You Buy?",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Skip to main content What is really different These are two different lines from Amazfit, not an old and a new version of one watch: the Active 2 (2025) and the Amazfit Active Max (2025).",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+    "title": "Apple Watch Series 10 vs Ultra 3: Which Should You Buy?",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2024,
+      "text": "Skip to main content What is really different These are two different lines from Apple, not an old and a new version of one watch: the Apple Watch Series 10 (2024) and the Apple Watch Ultra 3 (2025).",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+    "title": "Apple Watch Series 11 vs Ultra 2: Which Should You Buy?",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "Skip to main content What is really different These are two different lines from Apple, not an old and a new version of one watch: the Apple Watch Series 11 (2025) and the Apple Watch Ultra 2 (2024).",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+    "title": "Coros Pace 3 vs PACE Pro: Which Should You Buy?",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "intro",
+      "year": 2023,
+      "text": "Skip to main content What is really different These are two different lines from Coros, not an old and a new version of one watch: the Coros Pace 3 (2023) and the Coros PACE Pro (2024).",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
     "url": "https://gearuptofit.com/weight-loss/10-signs-you-eat-few-calories-and-dont-lose-weight/",
     "title": "10 Signs You Eat Too Little to Lose Weight & How to Fix It",
     "source": "wordpress",
@@ -6744,6 +7713,54 @@
       "where": "title",
       "year": 2025,
       "text": "Maximize Your VO2 Max in 2025: Proven Tips to Boost Endurance | GearUpToFit",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/shoe-finder/shoes/asics-novablast-5/",
+    "title": "Asics Novablast 5 Specs & Who It Suits (2025) | Shoe Finder",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Asics Novablast 5 Specs & Who It Suits (2025) | Shoe Finder",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/shoe-finder/shoes/brooks-ghost-17/",
+    "title": "Brooks Ghost 17 Specs & Who It Suits (2025) | Shoe Finder",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Brooks Ghost 17 Specs & Who It Suits (2025) | Shoe Finder",
+      "source": "audit"
+     }
+    ],
+    "claims": [],
+    "refreshable": false,
+    "info": "the past year is only in the post title or H1, which a content refresh cannot change: change it in WordPress together with a real update of the page"
+   },
+   {
+    "url": "https://gearuptofit.com/shoe-finder/shoes/hoka-bondi-9/",
+    "title": "Hoka Bondi 9 Specs & Who It Suits (2025) | Shoe Finder",
+    "source": "audit",
+    "stale_years": [
+     {
+      "where": "title",
+      "year": 2025,
+      "text": "Hoka Bondi 9 Specs & Who It Suits (2025) | Shoe Finder",
       "source": "audit"
      }
     ],

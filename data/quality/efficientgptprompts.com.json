@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -61,6 +61,12 @@
     "modified": 30,
     "share": 0.068,
     "engine": 0
+   },
+   {
+    "date": "2026-12-25",
+    "modified": 11,
+    "share": 0.025,
+    "engine": 0
    }
   ],
   "max_share": 0.977,
@@ -71,7 +77,7 @@
    "owner_modified": 391,
    "engine": 0,
    "posts": 443,
-   "visible": 391,
+   "visible": 382,
    "clicks_28d": 8,
    "urls": [
     "https://efficientgptprompts.com/the-evolution-of-education/",
@@ -138,11 +144,11 @@
     "citations"
    ],
    "affiliate_links": 3,
-   "clicks_28d": 2
+   "clicks_28d": 1
   }
  ],
  "content": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "year": 2026,
   "audited": 467,
   "wordpress_day": "2026-12-23",

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -17,13 +17,13 @@
    {
     "date": "2026-12-15",
     "modified": 11,
-    "share": 0.088,
+    "share": 0.087,
     "engine": 0
    },
    {
     "date": "2026-12-16",
     "modified": 8,
-    "share": 0.064,
+    "share": 0.063,
     "engine": 0
    },
    {
@@ -41,74 +41,55 @@
    {
     "date": "2026-12-22",
     "modified": 31,
-    "share": 0.248,
+    "share": 0.246,
     "engine": 0
    },
    {
     "date": "2026-12-23",
     "modified": 9,
-    "share": 0.072,
+    "share": 0.071,
     "engine": 0
    },
    {
     "date": "2026-12-24",
     "modified": 41,
-    "share": 0.328,
+    "share": 0.325,
+    "engine": 0
+   },
+   {
+    "date": "2026-12-25",
+    "modified": 16,
+    "share": 0.127,
     "engine": 0
    }
   ],
-  "max_share": 0.328,
+  "max_share": 0.325,
   "alert": true,
-  "posts": 125,
+  "posts": 126,
   "bulk": {
-   "date": "2026-12-24",
-   "owner_modified": 41,
+   "date": "2026-12-25",
+   "owner_modified": 16,
    "engine": 0,
-   "posts": 125,
-   "visible": 41,
+   "posts": 126,
+   "visible": 16,
    "clicks_28d": 0,
    "urls": [
-    "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
-    "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
-    "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
-    "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
-    "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+    "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+    "https://frenchyfab.com/french-bulldog-life-jacket-guide/",
+    "https://frenchyfab.com/french-bulldog-care-guide/",
+    "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
     "https://frenchyfab.com/common-french-bulldog-breathing-issues/",
-    "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
-    "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
-    "https://frenchyfab.com/why-french-bulldogs-fart-so-much/",
-    "https://frenchyfab.com/french-bulldog-vs-pug/",
-    "https://frenchyfab.com/french-bulldog-sleeping-habits/",
-    "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
-    "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
-    "https://frenchyfab.com/stop-french-bulldog-barking/",
-    "https://frenchyfab.com/french-bulldog-hip-dysplasia-prevention-mastery/",
-    "https://frenchyfab.com/preventing-joint-issues-in-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
-    "https://frenchyfab.com/french-bulldog-vegan-diet-brutal-truth/",
-    "https://frenchyfab.com/creating-safe-environment-french-bulldog/",
-    "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
-    "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
-    "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-overheating-playbook/",
-    "https://frenchyfab.com/french-bulldog-hydration-tips/",
-    "https://frenchyfab.com/french-bulldog-c-section-guide/",
-    "https://frenchyfab.com/french-bulldog-weight-guide/",
-    "https://frenchyfab.com/best-harness-for-french-bulldog-that-pulls/",
     "https://frenchyfab.com/french-bulldog-puppy-nutrition/",
-    "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
-    "https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/",
-    "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-behavior-modification/",
-    "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
-    "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
-    "https://frenchyfab.com/stop-french-bulldog-jumping-guide/",
-    "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
-    "https://frenchyfab.com/leash-training-french-bulldogs/",
-    "https://frenchyfab.com/french-bulldog-apartment-living/",
-    "https://frenchyfab.com/french-bulldog-mixes-guide/",
-    "https://frenchyfab.com/french-bulldog-instagram-stars/"
+    "https://frenchyfab.com/french-bulldog-heat-cycle-guide/",
+    "https://frenchyfab.com/french-bulldog-hydration-tips/",
+    "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
+    "https://frenchyfab.com/french-bulldog-dry-nose/",
+    "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+    "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+    "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+    "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+    "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+    "https://frenchyfab.com/french-bulldog-rescue-and-adoption/"
    ]
   }
  },
@@ -179,7 +160,7 @@
   },
   {
    "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
-   "title": "Best Mental Stimulation Toys for French Bulldogs: Puzzle",
+   "title": "Best Mental Stimulation Toys for French Bulldogs",
    "intent": "best",
    "missing": [
     "first_hand",
@@ -232,9 +213,9 @@
   }
  ],
  "content": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "year": 2026,
-  "audited": 140,
+  "audited": 141,
   "wordpress_day": "2026-12-16",
   "wordpress_posts": 150,
   "wordpress_complete": true,

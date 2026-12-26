@@ -1,13 +1,13 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 79/100 over 501 articles
+- AEO page score: 78/100 over 561 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
-- Crawlers: 526 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
+- Crawlers: 638 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 22
 - Google index: 1/723 sitemap URLs indexed (0%) · 56 crawled-not-indexed · 0 discovered · 666 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 3 clicks · 22 impressions · position 16.4 · 0 findings (period-over-period (api))
@@ -17,7 +17,7 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 151 | Stop bulk date changes: 50 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-24 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
+| 151 | Stop bulk date changes: 48 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 399 new/updated page(s), e.g. /weight-loss/leptitox-review-boost-weight-loss/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 345 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
 | 291 | put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 | crawler monitor | owner | open | 2026-12-10 |  |

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "row": 130,
  "pages": [
   {
@@ -53,9 +53,10 @@
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 268.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 76.0
-   }
+    "bing_clicks": 1.0,
+    "ga4_sessions": 125.0
+   },
+   "checked": "2026-12-18"
   },
   {
    "url": "https://efficientgptprompts.com/promptgrade/",
@@ -91,8 +92,9 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 135.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 2.0
-   }
+    "ga4_sessions": 4.0
+   },
+   "checked": "2026-12-18"
   }
  ],
  "overlap": 0.12,

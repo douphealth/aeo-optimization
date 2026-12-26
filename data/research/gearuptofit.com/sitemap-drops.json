@@ -1,6 +1,60 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "urls": [
+  {
+   "url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/nutrition/nutrition-plan-for-an-athlete",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 376.0,
+    "ga4_sessions": 171.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/review/best-running-shoes/",
+   "robots": "",
+   "canonical": "https://gearuptofit.com/review/best-running-shoes/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 623.0,
+    "bing_clicks": 77.0,
+    "ga4_sessions": 137.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 3.0,
+    "bing_clicks": 60.0,
+    "ga4_sessions": 37.0
+   }
+  },
   {
    "url": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements",
    "day": "2026-12-18",
@@ -15,7 +69,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 90.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 198.0
+    "ga4_sessions": 181.0
    }
   },
   {
@@ -32,7 +86,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 11.0,
-    "ga4_sessions": 58.0
+    "ga4_sessions": 54.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 10.0,
+    "ga4_sessions": 57.0
    }
   },
   {
@@ -49,7 +121,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 4.0,
-    "ga4_sessions": 108.0
+    "ga4_sessions": 106.0
    }
   },
   {
@@ -65,8 +137,8 @@
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 91.0,
-    "bing_clicks": 12.0,
-    "ga4_sessions": 14.0
+    "bing_clicks": 11.0,
+    "ga4_sessions": 15.0
    }
   },
   {
@@ -83,7 +155,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 161.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 105.0
+    "ga4_sessions": 98.0
    }
   },
   {
@@ -100,7 +172,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 48.0,
     "bing_clicks": 7.0,
-    "ga4_sessions": 35.0
+    "ga4_sessions": 37.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-outside-for-beginners",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/running-outside-for-beginners",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 53.0
    }
   },
   {
@@ -116,6 +206,40 @@
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 96.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 69.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 20.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 66.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
     "bing_clicks": 1.0,
     "ga4_sessions": 72.0
    }
@@ -134,24 +258,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 239.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 66.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/benefits-of-stretching-before-bed/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions": 79.0
+    "ga4_sessions": 57.0
    }
   },
   {
@@ -168,75 +275,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 79.0
+    "ga4_sessions": 75.0
    }
   },
   {
-   "url": "https://gearuptofit.com/running/how-to-increase-running-cadence",
-   "day": "2026-12-18",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-beginners",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://gearuptofit.com/running/how-to-increase-running-cadence/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 25.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 70.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "final_url": "https://gearuptofit.com/review/best-running-shoes/",
    "robots": "",
-   "canonical": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "canonical": "https://gearuptofit.com/review/best-running-shoes/",
    "walled": false,
-   "wp_status": "not found by slug",
-   "cause": "redirects to /running/what-does-running-do-to-your-body/",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions": 42.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 109.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 41.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 20.0,
+    "gsc_impressions": 444.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 68.0
+    "ga4_sessions": 26.0
    }
   },
   {
@@ -257,6 +314,41 @@
    }
   },
   {
+   "url": "https://gearuptofit.com/fitness/how-carbs-can-impact-performance",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/fitness/how-carbs-can-impact-performance",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 38.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-for-weight-loss",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 28.0
+   }
+  },
+  {
    "url": "https://gearuptofit.com/running/the-best-running-sneakers-for-achilles-tendonitis",
    "day": "2026-12-18",
    "http": 200,
@@ -270,24 +362,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 179.0,
     "bing_clicks": 1.0,
-    "ga4_sessions": 40.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 4.0,
-    "ga4_sessions": 27.0
+    "ga4_sessions": 38.0
    }
   },
   {
@@ -304,14 +379,14 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 67.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 40.0
+    "ga4_sessions": 38.0
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running",
+   "url": "https://gearuptofit.com/running/how-to-increase-running-cadence",
    "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running/",
+   "final_url": "https://gearuptofit.com/running/how-to-increase-running-cadence/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
@@ -319,21 +394,21 @@
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 92.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 37.0
+    "gsc_impressions": 25.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 62.0
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat",
+   "url": "https://gearuptofit.com/running/what-does-running-do-to-your-body-by-a-medical-doctor",
    "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "robots": "",
+   "canonical": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
    "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
+   "wp_status": "not found by slug",
+   "cause": "redirects to /running/what-does-running-do-to-your-body/",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
@@ -342,10 +417,10 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men",
+   "url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out",
    "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men/",
+   "final_url": "https://gearuptofit.com/fitness/how-to-avoid-injuries-while-working-out/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
@@ -354,8 +429,8 @@
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 3.0,
-    "ga4_sessions": 33.0
+    "bing_clicks": 4.0,
+    "ga4_sessions": 23.0
    }
   },
   {
@@ -372,14 +447,14 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 5.0,
-    "ga4_sessions": 12.0
+    "ga4_sessions": 11.0
    }
   },
   {
-   "url": "https://gearuptofit.com/running/running-for-weight-loss",
+   "url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running",
    "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://gearuptofit.com/running/running-for-weight-loss/",
+   "final_url": "https://gearuptofit.com/fitness/walking-on-an-incline-vs-running/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
@@ -387,16 +462,16 @@
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 3.0,
+    "gsc_impressions": 92.0,
+    "bing_clicks": 2.0,
     "ga4_sessions": 31.0
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/power-lifting-exercises",
+   "url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men",
    "day": "2026-12-18",
    "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/power-lifting-exercises/",
+   "final_url": "https://gearuptofit.com/fitness/benefits-of-squats-for-men/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
@@ -406,7 +481,24 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 3.0,
-    "ga4_sessions": 29.0
+    "ga4_sessions": 28.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/exercises-to-get-rid-of-back-fat/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 28.0
    }
   },
   {
@@ -423,7 +515,41 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions": 49.0
+    "ga4_sessions": 47.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 109.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/power-lifting-exercises",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/power-lifting-exercises/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 26.0
    }
   },
   {
@@ -440,7 +566,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 37.0
+    "ga4_sessions": 35.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-2-miles-a-day",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/running-2-miles-a-day",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 15.0
    }
   },
   {
@@ -491,7 +635,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 3.0,
-    "ga4_sessions": 22.0
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-overpronation",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "robots": "",
+   "canonical": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 234.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 29.0
    }
   },
   {
@@ -508,7 +670,25 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 4.0,
-    "ga4_sessions": 10.0
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/fitness/how-to-do-hiit-on-rowing-machine",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 3.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 27.0
    }
   },
   {
@@ -525,7 +705,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 29.0
+    "ga4_sessions": 27.0
    }
   },
   {
@@ -542,7 +722,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 190.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 27.0
+    "ga4_sessions": 26.0
    }
   },
   {
@@ -563,37 +743,21 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/crossfit-vs-pilates",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/fitness/crossfit-vs-pilates/",
+   "url": "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/running-biomechanics-and-injury-prevention",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
-    "gsc_clicks": 0.0,
+    "gsc_clicks": 1.0,
     "gsc_impressions": 77.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions": 26.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/running/half-marathon-training-guide",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/running/half-marathon-training-guide/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 1.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 41.0
+    "ga4_sessions": 25.0
    }
   },
   {
@@ -614,6 +778,112 @@
    }
   },
   {
+   "url": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/fitness/how-good-are-hiit-workouts",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 20.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 29.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-protein-powders-for-muscle-gain",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/best-tasting-protein-powders/",
+   "robots": "",
+   "canonical": "https://gearuptofit.com/nutrition/best-tasting-protein-powders/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 60.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 35.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-pilates",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/crossfit-vs-pilates/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 77.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/best-running-shoes-outdoor-workouts",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 216.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 186.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/half-marathon-training-guide",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/half-marathon-training-guide/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 1.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 38.0
+   }
+  },
+  {
    "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells",
    "day": "2026-12-18",
    "http": 200,
@@ -627,53 +897,38 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 18.0
+    "ga4_sessions": 15.0
    }
   },
   {
-   "url": "https://gearuptofit.com/weight-loss/24-hour-fast",
-   "day": "2026-12-18",
+   "url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+   "final_url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started/",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
+   "failed": false,
    "wp_status": "publish",
    "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 38.0
+    "ga4_sessions": 35.0
    }
   },
   {
-   "url": "https://gearuptofit.com/nutrition/meal-planning-for-athletes",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/nutrition/meal-planning-for-athletes/",
+   "url": "https://gearuptofit.com/running/running-uphill",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/running-uphill",
    "robots": "noindex",
    "canonical": "",
    "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 7.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 15.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
@@ -699,18 +954,32 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/running/new-to-running-here-are-11-tips-to-help-you-get-started",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 34.0
+    "bing_clicks": 1.0,
+    "ga4_sessions": 23.0
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/beginners-guide-to-pilates",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/weight-loss/24-hour-fast",
+   "day": "2026-12-18",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/weight-loss/24-hour-fast/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
@@ -719,8 +988,16 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/maximizing-small-space-workouts",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/fitness/beginners-guide-to-pilates",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/beginners-guide-to-pilates/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
@@ -729,8 +1006,70 @@
    }
   },
   {
+   "url": "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/fitness/cardio-workout-for-fat-loss",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-fenix-8",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-fenix-8",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-fenix-8",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 32.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 79.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
    "url": "https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/the-beginners-guide-to-the-gym/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 102.0,
@@ -739,18 +1078,34 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/fitness/excuses-for-not-exercising",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/excuses-for-not-exercising/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 79.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions": 13.0
+    "gsc_impressions": 4.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 10.0
    }
   },
   {
    "url": "https://gearuptofit.com/running/running-economy",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-economy/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
@@ -759,43 +1114,291 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/excuses-for-not-exercising",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/running/running-mental-training",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/running/running-mental-training/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 4.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-garmin-fenix-8",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-garmin-fenix-8",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-garmin-fenix-8",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 30.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/get-out-of-shape",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/fitness/get-out-of-shape",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
     "ga4_sessions": 9.0
    }
   },
   {
-   "url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight",
-   "cause": "not checked yet (cap of 40 fetches a run)",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 11.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions": 18.0
-   }
-  },
-  {
-   "url": "https://gearuptofit.com/running/running-mental-training",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "url": "https://gearuptofit.com/fitness/maximizing-small-space-workouts",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/fitness/maximizing-small-space-workouts/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 1.0,
-    "ga4_sessions": 19.0
+    "bing_clicks": 0.0,
+    "ga4_sessions": 29.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/huawei-watch-fit-3",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/watch/huawei-watch-fit-3",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/watch/huawei-watch-fit-3",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 29.0
    }
   },
   {
    "url": "https://gearuptofit.com/review/calisthenics-bars",
-   "cause": "not checked yet (cap of 40 fetches a run)",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/review/calisthenics-bars/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 1.0,
     "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/long-run-nutrition",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/long-run-nutrition",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 28.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-outside-weather-conditions",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/running-outside-weather-conditions",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-965",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-965",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-965",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 28.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-fenix-9-pro",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/watch/garmin-fenix-9-pro",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/watch/garmin-fenix-9-pro",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 28.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/weight-loss/what-to-wear-in-a-sauna-to-lose-weight/",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 11.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-11",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-11",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-11",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3-amoled",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3-amoled",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3-amoled",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-3",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-3",
+   "robots": "noindex",
+   "canonical": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-3",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 27.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-increase-stamina-for-running",
+   "day": "2026-12-26",
+   "http": 404,
+   "final_url": "https://gearuptofit.com/running/how-to-increase-stamina-for-running",
+   "robots": "noindex",
+   "canonical": "",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 139.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
    }
   },
   {
@@ -805,7 +1408,67 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 27.0
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-good-is-hiit-for-weight-loss",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-pace-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 26.0
    }
   },
   {
@@ -816,6 +1479,46 @@
     "gsc_impressions": 123.0,
     "bing_clicks": 0.0,
     "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/body-fat-calculator",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 11.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 25.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-balance-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 25.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 25.0
    }
   },
   {
@@ -839,6 +1542,66 @@
    }
   },
   {
+   "url": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-gtr-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-3-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-series-10",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-pace-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/huawei-watch-ultimate",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 24.0
+   }
+  },
+  {
    "url": "https://gearuptofit.com/fitness/hiit-for-endurance-athletes",
    "cause": "not checked yet (cap of 40 fetches a run)",
    "demand": {
@@ -846,6 +1609,226 @@
     "gsc_impressions": 54.0,
     "bing_clicks": 0.0,
     "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-apex-4-46mm-vs-suunto-vertical-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-bip-5",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-bip-6",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/casio-gshock-gbd-h2000",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-apex-4-46mm",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-pace-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/huawei-watch-gt-5-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/xiaomi-watch-s3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 23.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-active-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-pace-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-970",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 22.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-970",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-pace-4-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-vertix-2s",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-165",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-9-peak-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 21.0
    }
   },
   {
@@ -859,13 +1842,313 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/crossfit-for-endurance",
+   "url": "https://gearuptofit.com/fitness/how-effective-is-20-minutes-of-hiit",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 123.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-cheetah-2-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-apex-2-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-55",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 20.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/hiit-training-guide-losing-weight-in-a-short-time-is-possible",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-fenix-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-coros-vertix-2s",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-fenix-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-vivoactive-6",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 19.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-metabolism-reset-diet",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/how-to-stay-motivated-to-work-out",
    "cause": "not checked yet (cap of 40 fetches a run)",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 2.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
     "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-lily-2-active",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/oneplus-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-vertical-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/xiaomi-smart-band-9",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 18.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-fenix-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-suunto-race-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-dual-solar",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/coros-nomad",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 17.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/lose-20-pounds-in-a-month-diet-plan-free",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-keto-diet-for-a-beginner",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 7.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
    }
   },
   {
@@ -879,7 +2162,617 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery",
+   "url": "https://gearuptofit.com/fitness/crossfit-for-endurance",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-965",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-series-12",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/fitbit-air",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-race-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 16.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-vs-bmr",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-cheetah-2-ultra-vs-garmin-forerunner-970",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-enduro-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-965",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-instinct-e-45mm",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-tactix-7-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 15.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/bmi-and-metabolic-health",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-fenix-9-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-cheetah-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-ultra-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-70",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 14.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/calories-unveiled-mastering-daily-calorie-needs-and-meal-planning",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-amoled-vs-garmin-instinct-crossover-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/suunto-race-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-se-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-ultra-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss-guide",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 13.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-ultra-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-ultra-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-venu-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/mobvoi-ticwatch-pro-5",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-run-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-series-10",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-apple-watch-ultra-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-vertix-2s",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-forerunner-265",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-suunto-run-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-active-max",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/amazfit-t-rex-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-fenix-7-pro-sapphire-solar",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/withings-scanwatch-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/top-10-fitness-trends",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 57.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-garmin-forerunner-165",
    "cause": "not checked yet (cap of 40 fetches a run)",
    "demand": {
     "gsc_clicks": 0.0,
@@ -889,7 +2782,387 @@
    }
   },
   {
-   "url": "https://gearuptofit.com/health/metabolism-slow-symptoms",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-970",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-venu-4-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-instinct-crossover-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/withings-scanwatch-nova",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 10.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/find-your-ideal-weight",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/essential-oils-in-sports-recovery",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-bip-5-vs-fitbit-charge-6",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-amazfit-t-rex-dual-solar",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/huawei-watch-fit-3-vs-whoop-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-ultra-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-se-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-forerunner-170-music",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-venu-sq-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/samsung-galaxy-watch-8-classic",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/beginner-running-guide",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-garmin-forerunner-965",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/apple-watch-series-11",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 8.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/whoop-4",
    "cause": "not checked yet (cap of 40 fetches a run)",
    "demand": {
     "gsc_clicks": 0.0,
@@ -909,15 +3182,706 @@
    }
   },
   {
+   "url": "https://gearuptofit.com/health/metabolism-slow-symptoms",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-bip-5-vs-amazfit-bip-6",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/fitbit-charge-6-vs-whoop-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/fitbit-charge-6",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-forerunner-970",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/fitbit-charge-6-vs-xiaomi-smart-band-9",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/google-pixel-watch-5",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/polar-pacer-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-12-vs-google-pixel-watch-5",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-pro-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-instinct-3-amoled",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/fitbit-charge-6-vs-huawei-watch-fit-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-970-vs-garmin-instinct-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-amoled-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/polar-vantage-v3-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/fitbit-sense-2",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/polar-street-x",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/wahoo-elemnt-rival",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 5.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-forerunner-965",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-70-vs-polar-street-x",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-amoled-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-polar-vantage-v3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/fitbit-versa-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-epix-pro-gen2-47",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/polar-grit-x2-pro",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/polar-ignite-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-garmin-forerunner-570",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-amoled-vs-suunto-vertical",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-ultra-2025",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-5-vs-samsung-galaxy-watch-8",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/polar-vantage-v3-vs-suunto-race",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-se-2-vs-samsung-galaxy-watch-7",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-google-pixel-watch-4",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-ultra",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/fitbit-inspire-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/garmin-vivoactive-5",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/watch/google-pixel-watch-3",
+   "cause": "not checked yet (cap of 40 fetches a run)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
    "url": "https://gearuptofit.com/running/running-calorie-calculator",
    "cause": "not checked yet (cap of 40 fetches a run)",
    "demand": {}
   }
  ],
  "causes": {
-  "noindex": 40,
+  "unpublished in WordPress (draft)": 22,
+  "noindex": 57,
   "redirects": 1,
-  "not checked yet (cap of 40 fetches a run)": 22
+  "not checked yet (cap of 40 fetches a run)": 248
  },
  "demand_sources": {
   "gsc_16m": true,

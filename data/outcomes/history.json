@@ -489,5 +489,38 @@
     "aeo.pagestate": 1
    }
   }
+ },
+ {
+  "day": "2026-12-26",
+  "open": 212,
+  "owner": 78,
+  "unrouted": 0,
+  "rate": 0.368,
+  "by_execution": {
+   "HUMAN_APPROVAL_REQUIRED": 160,
+   "MONITOR": 40,
+   "AUTO_EXECUTE": 11,
+   "AUTO_PREPARE": 1
+  },
+  "closed_7d": {
+   "engine": 1,
+   "owner": 0,
+   "unknown": 9,
+   "housekeeping": 0,
+   "other_writer": 12,
+   "autonomous_rate": 1.0,
+   "autonomous_rate_label": "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it",
+   "attributed": 13,
+   "attribution_coverage": 0.591,
+   "attribution_label": "13 of 22 non-housekeeping closes say who did the work",
+   "recorded_closer": 22,
+   "unknown_by_module": {
+    "seo": 3,
+    "triage": 3,
+    "monetization": 1,
+    "aeo.modules.publish_index": 1,
+    "aeo.pagestate": 1
+   }
+  }
  }
 ]

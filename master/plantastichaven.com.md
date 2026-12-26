@@ -1,10 +1,10 @@
 # PlantasticHaven — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/plantastichaven.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 88/100 over 155 articles
+- AEO page score: 89/100 over 155 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 161 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -18,7 +18,7 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 230 | November 2026 core update: clicks per day fell 87% (11.7→1.6). Self-assess the pages that dropped with Google's helpful-content questions (the engine already co | updates | grouped | open | 2026-12-04 |  |
-| 152 | Stop bulk date changes: 36 of 134 posts (27%) on plantastichaven.com changed their sitemap date on 2026-12-23 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
+| 152 | Stop bulk date changes: 87 of 134 posts (65%) on plantastichaven.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's date only  | quality | grouped | open | 2026-12-01 |  |
 | 363 | unpublished or noindexed: confirm the 1 page(s) that left the sitemap are meant to be gone, e.g. https://plantastichaven.com/transform-your-home-with-philodendr | crawler monitor | owner | open | 2026-12-19 |  |
 | 239 | Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content for "philodendron dripping water from leaves". | gsc:declining_page | grouped | open | 2026-12-07 |  |
 | 104 | add internal links to 5 pages that need them (plan: data/links/plantastichaven.com.json) | links | owner | open | 2026-11-30 |  |

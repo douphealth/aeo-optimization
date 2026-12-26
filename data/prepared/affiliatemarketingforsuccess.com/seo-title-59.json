@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-26",
  "row": 59,
  "proposals": [
   {
@@ -191,6 +191,21 @@
    },
    "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ \"title=NameHero Hosting Review\"",
    "checked": "2026-12-24"
+  },
+  {
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "current": "Affiliate Marketing FAQ: 28 Most Common Questions Answered - Affiliate Marketing for Success",
+   "title": "Affiliate Marketing FAQ: 28 Most Common Questions Answered",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://affiliatemarketingforsuccess.com/faq/",
+    "decision": "set",
+    "note": "{\"title\": \"Affiliate Marketing FAQ: 28 Most Common Questions Answered\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://affiliatemarketingforsuccess.com/faq/ \"title=Affiliate Marketing FAQ: 28 Most Common Questions Answered\"",
+   "checked": "2026-12-26"
   }
  ]
 }

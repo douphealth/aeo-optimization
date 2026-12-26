@@ -1,7 +1,64 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "row": 64,
  "pages": [
+  {
+   "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
+   "title": "Philodendron Care Guide: Light, Water, Soil & Propagation",
+   "h1": "Philodendron Care: Varieties, Light, Watering, Soil & Propagation",
+   "terms": [
+    "actual",
+    "before",
+    "build",
+    "buy",
+    "calendar",
+    "care",
+    "choose",
+    "common",
+    "counts",
+    "diagnose",
+    "drive",
+    "editorial",
+    "faq",
+    "four",
+    "glance",
+    "growth",
+    "guide",
+    "healthy",
+    "here",
+    "light",
+    "note",
+    "path",
+    "philodendron",
+    "plan",
+    "problems",
+    "propagate",
+    "propagation",
+    "right",
+    "room",
+    "rushing",
+    "seasonal",
+    "soil",
+    "sources",
+    "start",
+    "supplies",
+    "that",
+    "types",
+    "variables",
+    "varieties",
+    "water",
+    "watering",
+    "without",
+    "you"
+   ],
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 173.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 7.0
+   },
+   "checked": "2026-12-26"
+  },
   {
    "url": "https://plantastichaven.com/philodendron-propagation-methods-guide/",
    "title": "Philodendron Propagation Methods: Water, Soil, and Air Layering",
@@ -110,8 +167,9 @@
     "gsc_clicks": 1.0,
     "gsc_impressions": 1000.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 17.0
-   }
+    "ga4_sessions": 20.0
+   },
+   "checked": "2026-12-18"
   },
   {
    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
@@ -157,12 +215,13 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 1352.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 0.0
-   }
+    "ga4_sessions": 1.0
+   },
+   "checked": "2026-12-18"
   }
  ],
- "overlap": 0.11,
- "verdict": "different intents (title/heading overlap 11%): no redirect; sharpen each page's angle",
+ "overlap": 0.08,
+ "verdict": "different intents (title/heading overlap 8%): no redirect; sharpen each page's angle",
  "redirect_map": [],
  "note": "proposal only: the engine redirects nothing; a merge goes through consolidate's gates or the owner"
 }

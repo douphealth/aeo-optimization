@@ -1,43 +1,262 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "urls": [
   {
-   "url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection",
-   "day": "2026-12-18",
+   "url": "https://frenchyfab.com/french-bulldog-dietary-supplements-guide",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
    "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 32.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-feeding-guide",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 8.0,
+    "ga4_sessions": 9.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-training-essentials",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-training-tips/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-training-tips/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 2.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions": 11.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
+    "bing_clicks": 4.0,
     "ga4_sessions": 3.0
    }
   },
   {
-   "url": "https://frenchyfab.com/french-bulldog-names-2025-guide",
-   "day": "2026-12-18",
+   "url": "https://frenchyfab.com/stopping-french-bulldog-destruction",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://frenchyfab.com/french-bulldog-names-2025-guide/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-behavior-modification/",
    "walled": false,
+   "failed": false,
    "wp_status": "publish",
-   "cause": "noindex",
+   "cause": "redirects to /french-bulldog-behavior-modification/",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
+    "bing_clicks": 4.0,
     "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-social-interaction-training",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-socialization-guide/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-socialization-guide/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 1.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-exercise-needs-and-activities",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-exercise-requirements-and-tips/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-stress-signs-fixes",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "not found by slug",
+   "cause": "redirects to /teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 3.0,
+    "bing_clicks": 3.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-sleeping-habits/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 4.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/addressing-french-bulldog-stubbornness",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "redirects to /french-bulldog-behavior-modification/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-health-and-wellness",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 6.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 1.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-off-leash-training",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "redirects to /recall-training-teaching-your-french-bulldog-to-come-when-called/",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 2.0
+   }
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-health-101-guide",
+   "day": "2026-12-26",
+   "http": 200,
+   "final_url": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "robots": "",
+   "canonical": "https://frenchyfab.com/french-bulldog-health-problems-guide/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 24.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 6.0
    }
   }
  ],
  "causes": {
-  "noindex": 2
+  "unpublished in WordPress (draft)": 10,
+  "redirects": 4
  },
  "demand_sources": {
   "gsc_16m": true,

@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "version": 1,
  "site": "plantastichaven.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-25",
-   "end": "2026-12-22",
+   "start": "2026-11-26",
+   "end": "2026-12-23",
    "age_days": 3,
-   "queries": 3028,
-   "pages": 169,
+   "queries": 3082,
+   "pages": 174,
    "stale": false
   },
   "bing": {
    "status": "ok",
-   "start": "2026-11-20",
-   "end": "2026-12-17",
-   "age_days": 8,
-   "page_queries": 128,
+   "start": "2026-11-27",
+   "end": "2026-12-24",
+   "age_days": 2,
+   "page_queries": 167,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-20",
-   "end": "2026-12-24",
+   "start": "2026-11-21",
+   "end": "2026-12-25",
    "age_days": 1,
    "stale": false
   },
@@ -33,9 +33,9 @@
    "status": "ok",
    "pages": 161,
    "important": 27,
-   "checked_oldest": "2026-12-19",
-   "checked_newest": "2026-12-25",
-   "age_days": 6,
+   "checked_oldest": "2026-12-24",
+   "checked_newest": "2026-12-26",
+   "age_days": 2,
    "v2_rows": 161,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 24,
+   "age_days": 25,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-25"
+   "updated": "2026-12-26"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-20",
-   "end": "2026-12-24"
+   "start": "2026-11-21",
+   "end": "2026-12-25"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 6,
@@ -146,12 +146,12 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 172,
+   "count": 175,
    "pages": [
     {
      "url": "https://plantastichaven.com/houseplants-for-low-light/",
      "clicks": 0,
-     "impressions": 1568
+     "impressions": 1553
     },
     {
      "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
@@ -159,34 +159,34 @@
      "impressions": 736
     },
     {
-     "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-     "clicks": 4,
-     "impressions": 370
-    },
-    {
      "url": "https://plantastichaven.com/yellow-house-plants/",
      "clicks": 4,
-     "impressions": 337
+     "impressions": 333
     },
     {
-     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-     "clicks": 0,
-     "impressions": 386
-    },
-    {
-     "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-     "clicks": 0,
-     "impressions": 378
-    },
-    {
-     "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
-     "clicks": 4,
-     "impressions": 214
+     "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+     "clicks": 3,
+     "impressions": 363
     },
     {
      "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
      "clicks": 0,
-     "impressions": 367
+     "impressions": 420
+    },
+    {
+     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
+     "clicks": 0,
+     "impressions": 388
+    },
+    {
+     "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
+     "clicks": 0,
+     "impressions": 373
+    },
+    {
+     "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
+     "clicks": 4,
+     "impressions": 211
     }
    ]
   },
@@ -210,21 +210,21 @@
   "pages": [
    {
     "url": "https://plantastichaven.com/houseplants-for-low-light/",
-    "impressions": 1568,
+    "impressions": 1553,
     "clicks": 0,
-    "queries": 150,
+    "queries": 151,
     "intents": {
      "core": {
-      "queries": 91,
-      "impressions": 984
+      "queries": 92,
+      "impressions": 972
      },
      "for_audience": {
       "queries": 32,
-      "impressions": 348
+      "impressions": 347
      },
      "best": {
       "queries": 27,
-      "impressions": 183
+      "impressions": 181
      }
     },
     "coverage": "lead+faq",
@@ -247,22 +247,22 @@
       "seen": false
      },
      {
-      "q": "houseplants for darker rooms",
-      "intent": "for_audience",
-      "impressions": 13,
-      "position": 56.5,
-      "seen": false
-     },
-     {
       "q": "indoor plants for darker rooms",
       "intent": "for_audience",
       "impressions": 13,
       "position": 53.1,
       "seen": false
+     },
+     {
+      "q": "low-light plants for bedrooms",
+      "intent": "for_audience",
+      "impressions": 13,
+      "position": 75.6,
+      "seen": false
      }
     ],
     "not_seen_total": 18,
-    "not_seen_impressions": 164,
+    "not_seen_impressions": 163,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -295,110 +295,14 @@
     "unknown_impressions": 519
    },
    {
-    "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-    "impressions": 386,
-    "clicks": 0,
-    "queries": 76,
-    "intents": {
-     "core": {
-      "queries": 74,
-      "impressions": 263
-     },
-     "examples": {
-      "queries": 2,
-      "impressions": 4
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 1,
-    "not_seen": [
-     {
-      "q": "purple leaf plant names and pictures",
-      "intent": "examples",
-      "impressions": 1,
-      "position": 54.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 1,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-    "impressions": 378,
-    "clicks": 0,
-    "queries": 7,
-    "intents": {
-     "how": {
-      "queries": 4,
-      "impressions": 149
-     },
-     "when": {
-      "queries": 1,
-      "impressions": 116
-     },
-     "core": {
-      "queries": 2,
-      "impressions": 26
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 5,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-    "impressions": 370,
-    "clicks": 4,
-    "queries": 12,
-    "intents": {
-     "core": {
-      "queries": 9,
-      "impressions": 32
-     },
-     "why": {
-      "queries": 2,
-      "impressions": 3
-     },
-     "troubleshoot": {
-      "queries": 1,
-      "impressions": 1
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 2,
-    "not_seen": [
-     {
-      "q": "philodendron drooping leaves",
-      "intent": "troubleshoot",
-      "impressions": 1,
-      "position": 46.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 1,
-    "not_seen_impressions": 1,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
-    "impressions": 367,
+    "impressions": 420,
     "clicks": 0,
-    "queries": 113,
+    "queries": 117,
     "intents": {
      "core": {
-      "queries": 97,
-      "impressions": 226
+      "queries": 101,
+      "impressions": 260
      },
      "how": {
       "queries": 6,
@@ -460,18 +364,150 @@
     "unknown_impressions": 0
    },
    {
+    "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
+    "impressions": 388,
+    "clicks": 0,
+    "queries": 79,
+    "intents": {
+     "core": {
+      "queries": 77,
+      "impressions": 267
+     },
+     "examples": {
+      "queries": 2,
+      "impressions": 4
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [
+     {
+      "q": "purple leaf plant names and pictures",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 54.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
+    "impressions": 373,
+    "clicks": 0,
+    "queries": 7,
+    "intents": {
+     "how": {
+      "queries": 4,
+      "impressions": 147
+     },
+     "when": {
+      "queries": 1,
+      "impressions": 115
+     },
+     "core": {
+      "queries": 2,
+      "impressions": 26
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 5,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+    "impressions": 363,
+    "clicks": 3,
+    "queries": 13,
+    "intents": {
+     "core": {
+      "queries": 10,
+      "impressions": 34
+     },
+     "why": {
+      "queries": 2,
+      "impressions": 4
+     },
+     "troubleshoot": {
+      "queries": 1,
+      "impressions": 1
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 2,
+    "not_seen": [
+     {
+      "q": "philodendron drooping leaves",
+      "intent": "troubleshoot",
+      "impressions": 1,
+      "position": 46.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 1,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/monstera-care-guide/",
+    "impressions": 360,
+    "clicks": 0,
+    "queries": 20,
+    "intents": {
+     "how": {
+      "queries": 3,
+      "impressions": 295
+     },
+     "core": {
+      "queries": 16,
+      "impressions": 25
+     },
+     "cost": {
+      "queries": 1,
+      "impressions": 2
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 3,
+    "not_seen": [
+     {
+      "q": "how much light does a split leaf philodendron monstera deliciosa",
+      "intent": "cost",
+      "impressions": 2,
+      "position": 2.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 1,
+    "not_seen_impressions": 2,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
     "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-    "impressions": 364,
+    "impressions": 353,
     "clicks": 0,
     "queries": 81,
     "intents": {
      "yes_no": {
       "queries": 38,
-      "impressions": 166
+      "impressions": 160
      },
      "core": {
       "queries": 43,
-      "impressions": 153
+      "impressions": 149
      }
     },
     "coverage": "lead+faq",
@@ -488,8 +524,8 @@
      {
       "q": "are spider plants poisonous to cats",
       "intent": "yes_no",
-      "impressions": 11,
-      "position": 63.9,
+      "impressions": 10,
+      "position": 62.8,
       "seen": false
      },
      {
@@ -508,31 +544,7 @@
      }
     ],
     "not_seen_total": 19,
-    "not_seen_impressions": 64,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/monstera-care-guide/",
-    "impressions": 358,
-    "clicks": 0,
-    "queries": 19,
-    "intents": {
-     "how": {
-      "queries": 3,
-      "impressions": 293
-     },
-     "core": {
-      "queries": 16,
-      "impressions": 25
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 3,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
+    "not_seen_impressions": 62,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -634,37 +646,37 @@
   "reason": "no comparison-monitor or citation-hunt output for this site; both are built from tracked AI answers and none were collected in 30 days",
   "comparison_queries": {
    "source": "Search Console + Bing queries with a vs/alternatives modifier: demand, not AI evidence",
-   "count": 56,
+   "count": 57,
    "top": [
     {
      "q": "difference between fish tank and houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 81,
+     "impressions": 75,
      "position": 7.2
     },
     {
      "q": "houseplant vs fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 58,
+     "impressions": 55,
      "position": 8.4
     },
     {
      "q": "fish tank vs houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 56,
-     "position": 7.1
+     "impressions": 50,
+     "position": 7.0
     },
     {
      "q": "difference between houseplant and fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 49,
-     "position": 8.3
+     "impressions": 45,
+     "position": 8.2
     },
     {
-     "q": "spider plant vs dracaena",
-     "page": "https://plantastichaven.com/spider-plant-vs-dracaena/#spider-plant-vs-dracaena-at-a-glance",
-     "impressions": 35,
-     "position": 4.7
+     "q": "airplane plant vs spider plant",
+     "page": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
+     "impressions": 36,
+     "position": 5.7
     }
    ]
   }
@@ -672,7 +684,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 1,
+  "age_days": 2,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -699,7 +711,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 318,
+    "impressions": 299,
     "missing": [
      "first_hand",
      "own_images"
@@ -723,11 +735,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
+    "url": "https://plantastichaven.com/philodendron-red-emerald-care/",
     "intent": "",
     "ai_sessions": 0,
-    "clicks": 1,
-    "impressions": 161,
+    "clicks": 0,
+    "impressions": 239,
     "missing": [
      "first_hand",
      "own_images"
@@ -741,7 +753,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 193,
+    "impressions": 206,
     "missing": [
      "first_hand",
      "own_images"
@@ -757,15 +769,15 @@
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
   "checked": 26,
   "lead": {
-   "yes": 22,
+   "yes": 23,
    "partly": 3,
-   "no": 1,
+   "no": 0,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 20,
+   "yes": 21,
    "partly": 3,
-   "no": 1
+   "no": 0
   },
   "faq_weak_pages": 0,
   "lead_issues": {
@@ -837,19 +849,6 @@
     "faq_weak": [],
     "faq_weak_total": 0,
     "draft": false
-   },
-   {
-    "url": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
-    "question": "Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes",
-    "question_source": "h1",
-    "lead": "no",
-    "why": "first 70 words cover 2/7 terms of \"Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes\"",
-    "lead_issue": null,
-    "lead_issue_detail": null,
-    "faq_pairs": 4,
-    "faq_weak": [],
-    "faq_weak_total": 0,
-    "draft": false
    }
   ],
   "pages_more": 0
@@ -862,18 +861,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-25",
+  "crawled": "2026-12-26",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-27",
-   "end": "2026-12-24"
+   "start": "2026-11-28",
+   "end": "2026-12-25"
   },
   "prior": {
-   "start": "2026-10-30",
-   "end": "2026-11-26"
+   "start": "2026-10-31",
+   "end": "2026-11-27"
   },
   "sessions": 5,
   "prior_sessions": 1,
@@ -924,9 +923,9 @@
   ],
   "eligible": {
    "checked": 27,
-   "eligible": 19,
+   "eligible": 20,
    "index_and_crawl": 26,
-   "answer_first": 20
+   "answer_first": 21
   },
   "bing_ai": {
    "status": "missing",
@@ -937,8 +936,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-22 now)",
-  "updated": "2026-12-25"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-23 now)",
+  "updated": "2026-12-26"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -987,10 +986,10 @@
    "page": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words cover 2/5 terms of \"Why Is My Philodendron Dripping Water? Guttation or a Problem?\"); 0 of 6 FAQ answers do not answer first; 370 impressions, 4 clicks",
+   "evidence": "lead: partly (first 70 words cover 2/5 terms of \"Why Is My Philodendron Dripping Water? Guttation or a Problem?\"); 0 of 6 FAQ answers do not answer first; 363 impressions, 3 clicks",
    "metric": "impressions",
-   "value": 370,
-   "est": "est. 370 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 363,
+   "est": "est. 363 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1003,10 +1002,10 @@
    "page": "https://plantastichaven.com/monstera-care-guide/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 358 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 360 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 358,
-   "est": "est. 358 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 360,
+   "est": "est. 360 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1019,10 +1018,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 318 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 299 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 318,
-   "est": "est. 318 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 299,
+   "est": "est. 299 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1035,10 +1034,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 318 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 299 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 318,
-   "est": "est. 318 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 299,
+   "est": "est. 299 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1061,20 +1060,36 @@
    "rank": 5
   },
   {
+   "key": "geo:original_evidence:plantastichaven.com/philodendron-red-emerald-care",
+   "kind": "original_evidence",
+   "action": "on /philodendron-red-emerald-care/, add what you tested, measured or photographed yourself",
+   "page": "https://plantastichaven.com/philodendron-red-emerald-care/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 239 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 239,
+   "est": "est. 239 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 6
+  },
+  {
    "key": "geo:original_evidence:plantastichaven.com/pothos-care-guide",
    "kind": "original_evidence",
    "action": "on /pothos-care-guide/, add what you tested, measured or photographed yourself",
    "page": "https://plantastichaven.com/pothos-care-guide/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 193 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 206 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 193,
-   "est": "est. 193 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 206,
+   "est": "est. 206 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 6
+   "rank": 7
   },
   {
    "key": "geo:answer_extraction:plantastichaven.com/houseplants-for-air-conditioning",
@@ -1083,14 +1098,14 @@
    "page": "https://plantastichaven.com/houseplants-for-air-conditioning/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 188 impressions, 2 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 190 impressions, 2 clicks",
    "metric": "impressions",
-   "value": 188,
-   "est": "est. 188 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 190,
+   "est": "est. 190 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 7
+   "rank": 8
   },
   {
    "key": "geo:answer_extraction:plantastichaven.com/houseplants-with-colorful-foliage",
@@ -1099,48 +1114,16 @@
    "page": "https://plantastichaven.com/houseplants-with-colorful-foliage/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1 AI-assistant session (GA4); 176 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1 AI-assistant session (GA4); 178 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 176,
-   "est": "est. 176 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 8
-  },
-  {
-   "key": "geo:answer_extraction:plantastichaven.com/why-is-philodendron-turning-yellow",
-   "kind": "answer_extraction",
-   "action": "answer \"Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes\" in the opening sentences of /why-is-philodendron-turning-yellow/",
-   "page": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
-   "owner": "agent",
-   "effort": "S",
-   "evidence": "lead: no (first 70 words cover 2/7 terms of \"Why Is My Philodendron Turning Yellow? Causes, Diagnosis, and Fast Fixes\"); 0 of 4 FAQ answers do not answer first; 161 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 161,
-   "est": "est. 161 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 178,
+   "est": "est. 178 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 9
-  },
-  {
-   "key": "geo:original_evidence:plantastichaven.com/why-is-philodendron-turning-yellow",
-   "kind": "original_evidence",
-   "action": "on /why-is-philodendron-turning-yellow/, add what you tested, measured or photographed yourself",
-   "page": "https://plantastichaven.com/why-is-philodendron-turning-yellow/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 161 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 161,
-   "est": "est. 161 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 10
   }
  ],
- "actions_total": 10,
- "actions_new": 10
+ "actions_total": 9,
+ "actions_new": 9
 }

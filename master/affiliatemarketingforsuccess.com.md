@@ -1,10 +1,10 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
-- AEO page score: 87/100 over 87 articles
+- AEO page score: 88/100 over 87 articles
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 88 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
@@ -17,8 +17,8 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
-| 155 | Stop bulk date changes: 22 of 72 posts (31%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-22 without an engine save. Change a page' | quality | grouped | open | 2026-12-01 |  |
-| 285 | put the URLs back in the sitemap on 4 page(s), e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business | crawler monitor | owner | open | 2026-12-08 |  |
+| 155 | Stop bulk date changes: 8 of 72 posts (11%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
+| 285 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/bu | crawler monitor | owner | open | 2026-12-08 |  |
 | 59 | shorten the title on 16 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 70 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 92 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |

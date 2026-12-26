@@ -1,60 +1,27 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "urls": [
   {
-   "url": "https://gearuptogrow.com/mental-wellness/chronic-stress",
-   "day": "2026-12-18",
+   "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent",
+   "day": "2026-12-26",
    "http": 200,
-   "final_url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
-   "robots": "noindex",
-   "canonical": "",
+   "final_url": "https://gearuptogrow.com/productivity/task-priority/",
+   "robots": "",
+   "canonical": "https://gearuptogrow.com/productivity/task-priority/",
    "walled": false,
-   "wp_status": "not found by slug",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 1.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 9.0
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/mental-wellness/gratitude-power",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptogrow.com/mental-wellness/gratitude-power/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "not found by slug",
-   "cause": "noindex",
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 7.0
-   }
-  },
-  {
-   "url": "https://gearuptogrow.com/personal-development/self-improvement",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://gearuptogrow.com/personal-development/self-improvement/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 2.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 4.0
+    "ga4_sessions": 20.0
    }
   }
  ],
  "causes": {
-  "noindex": 3
+  "unpublished in WordPress (draft)": 1
  },
  "demand_sources": {
   "gsc_16m": true,

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-12",
-    "modified": 1,
-    "share": 0.014,
-    "engine": 0
-   },
    {
     "date": "2026-12-13",
     "modified": 1,
@@ -85,40 +79,33 @@
     "modified": 7,
     "share": 0.097,
     "engine": 0
+   },
+   {
+    "date": "2026-12-25",
+    "modified": 8,
+    "share": 0.111,
+    "engine": 0
    }
   ],
   "max_share": 0.306,
   "alert": true,
   "posts": 72,
   "bulk": {
-   "date": "2026-12-22",
-   "owner_modified": 22,
+   "date": "2026-12-25",
+   "owner_modified": 8,
    "engine": 0,
    "posts": 72,
-   "visible": 21,
+   "visible": 8,
    "clicks_28d": 0,
    "urls": [
-    "https://affiliatemarketingforsuccess.com/review/scalenut-review/",
-    "https://affiliatemarketingforsuccess.com/review/clickfunnels/",
-    "https://affiliatemarketingforsuccess.com/review/copy-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/pictory-ai-review/",
-    "https://affiliatemarketingforsuccess.com/review/marketmuse-review/",
-    "https://affiliatemarketingforsuccess.com/ai/originality-ai-review/",
-    "https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/",
-    "https://affiliatemarketingforsuccess.com/review/quillbot-review/",
-    "https://affiliatemarketingforsuccess.com/review/blogify-ai-review/",
-    "https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/",
-    "https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/",
+    "https://affiliatemarketingforsuccess.com/blog/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/",
-    "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
-    "https://affiliatemarketingforsuccess.com/review/spreadsimple-review/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
-    "https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/",
-    "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/"
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+    "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/"
    ]
   }
  },
@@ -147,7 +134,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "year": 2026,
   "audited": 88,
   "wordpress_day": "2026-12-16",

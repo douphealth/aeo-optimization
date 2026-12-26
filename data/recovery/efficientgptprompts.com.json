@@ -11846,7 +11846,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/shadows-and-secrets-mystery-prompts": {
    "url": "https://efficientgptprompts.com/shadows-and-secrets-mystery-prompts/",
@@ -13143,7 +13143,10 @@
       },
       "14": {
        "due": "2026-12-26",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-09",
@@ -13167,14 +13170,17 @@
     },
     "14": {
      "due": "2026-12-26",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-09",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/journey-through-time-prompts": {
    "url": "https://efficientgptprompts.com/journey-through-time-prompts/",
@@ -13234,7 +13240,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/victorian-era-horror-writing-prompts": {
    "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
@@ -13294,7 +13300,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-influence-of-celebrity-culture-on-society": {
    "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
@@ -13354,7 +13360,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings": {
    "url": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
@@ -13506,7 +13512,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-mystery-of-the-night-sky": {
    "url": "https://efficientgptprompts.com/the-mystery-of-the-night-sky/",
@@ -13566,7 +13572,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/pirate-adventure-writing-prompts": {
    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
@@ -13626,7 +13632,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/the-art-of-letting-go": {
    "url": "https://efficientgptprompts.com/the-art-of-letting-go/",

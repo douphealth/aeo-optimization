@@ -1,47 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-12-02,active recall,usa,0,1
-2026-12-02,active recall and spaced repetition,col,0,1
-2026-12-02,active recall method,aus,0,1
-2026-12-02,active recalling,aus,0,1
-2026-12-02,adhd time blocking,gbr,0,1
-2026-12-02,best apps for checklists,usa,0,1
-2026-12-02,best checklist apps,usa,0,1
-2026-12-02,best do list app,usa,0,2
-2026-12-02,best habit tracking app,usa,0,1
-2026-12-02,best habit tracking apps,usa,0,1
-2026-12-02,best time for weekly review,can,0,1
-2026-12-02,best to do app,usa,0,2
-2026-12-02,best to do list,gbr,0,1
-2026-12-02,best to do list app,usa,0,4
-2026-12-02,best to do list app 2018,usa,0,1
-2026-12-02,best to do list apps,usa,0,3
-2026-12-02,best todo app,usa,0,1
-2026-12-02,content switching productivity solutions,gbr,0,1
-2026-12-02,content switching productivity solutions,usa,0,1
-2026-12-02,context switching,usa,0,3
-2026-12-02,context switching in communication,gbr,0,1
-2026-12-02,context-switching,usa,0,1
-2026-12-02,growth plan,sgp,0,1
-2026-12-02,habit tracking apps,usa,0,2
-2026-12-02,pomodoro vs deep work,ind,0,1
-2026-12-02,reduce context switching slack,usa,0,1
-2026-12-02,reduce context switching slack teams,deu,0,2
-2026-12-02,reduce context switching slack teams,usa,0,5
-2026-12-02,spaced repetition schedule,usa,0,2
-2026-12-02,stress and burnout,deu,0,1
-2026-12-02,time block schedule,usa,0,2
-2026-12-02,time blocking,deu,0,2
-2026-12-02,time blocking app for adhd,usa,0,1
-2026-12-02,to do list extension,usa,0,1
-2026-12-02,todo apps,usa,0,2
-2026-12-02,weekly mission review framework,can,0,3
-2026-12-02,weekly review,usa,0,3
-2026-12-02,weekly review commitments,can,0,2
-2026-12-02,weekly review schedule,can,0,1
-2026-12-02,weekly review template,usa,0,1
-2026-12-02,what's the best habit tracker app?,usa,0,1
-2026-12-02,when to do a weekly review,can,0,1
 2026-12-03,active recall vs retrieval practice,usa,0,1
 2026-12-03,best app for to do list,usa,0,1
 2026-12-03,best habit app,gbr,0,1
@@ -1040,3 +998,67 @@ date,query,country,clicks,impressions
 2026-12-22,weekly review questions,gbr,0,1
 2026-12-22,weekly review routine,usa,0,1
 2026-12-22,what is dysfunctional stacking,irl,0,1
+2026-12-23,accidental spacing review,ury,0,1
+2026-12-23,best free habit tracker app,can,0,1
+2026-12-23,best free habit tracker app,gbr,0,1
+2026-12-23,burnout vs stress,can,0,1
+2026-12-23,burnout vs stress,ind,0,1
+2026-12-23,content review checklist,deu,0,1
+2026-12-23,content switching productivity solutions,deu,0,2
+2026-12-23,content switching productivity solutions,gbr,0,1
+2026-12-23,content switching productivity solutions,usa,0,1
+2026-12-23,context switching,can,0,1
+2026-12-23,context switching,usa,0,4
+2026-12-23,context switching in communication,deu,0,1
+2026-12-23,context switching in communication,gbr,0,1
+2026-12-23,context switching in communication,usa,0,1
+2026-12-23,context-switching,usa,0,1
+2026-12-23,cost of context switching,gbr,0,1
+2026-12-23,cost of context switching,usa,0,2
+2026-12-23,doubtful spacing review,zaf,0,1
+2026-12-23,early spacing review,kwt,0,1
+2026-12-23,follow-up queue routine,usa,0,1
+2026-12-23,goal achieved,can,0,1
+2026-12-23,gtd weekly review checklist,ind,0,1
+2026-12-23,habit formation,bgr,0,32
+2026-12-23,habit formation,cyp,0,15
+2026-12-23,habit formation,cze,0,3
+2026-12-23,habit formation,deu,0,5
+2026-12-23,habit formation,egy,0,2
+2026-12-23,habit formation,grc,0,20
+2026-12-23,habit formation,hrv,0,7
+2026-12-23,habit formation,hun,0,5
+2026-12-23,habit formation,ind,0,8
+2026-12-23,habit formation,ita,0,4
+2026-12-23,habit formation,ltu,0,3
+2026-12-23,habit formation,lva,0,3
+2026-12-23,habit formation,mar,0,1
+2026-12-23,habit formation,mex,0,18
+2026-12-23,habit formation,mlt,0,2
+2026-12-23,habit formation,pol,0,43
+2026-12-23,habit formation,rou,0,2
+2026-12-23,habit formation,svk,0,4
+2026-12-23,habit formation,svn,0,10
+2026-12-23,habit formation,tur,0,7
+2026-12-23,habit forming software market,usa,0,1
+2026-12-23,habit tracking apps,usa,0,3
+2026-12-23,habits formation,irl,0,1
+2026-12-23,habitual recorder review,arg,0,1
+2026-12-23,habitual recorder review,bra,0,1
+2026-12-23,how to summarize attainment,col,0,1
+2026-12-23,memory techniques,usa,0,1
+2026-12-23,personal growth plan,usa,0,1
+2026-12-23,productivity hub,bel,0,2
+2026-12-23,productivity templates,usa,0,3
+2026-12-23,reduce context switching sales,usa,0,1
+2026-12-23,reduce context switching slack teams,deu,0,1
+2026-12-23,reduce context switching slack teams,gbr,0,1
+2026-12-23,reduce context switching slack teams,usa,0,1
+2026-12-23,spaced repetition intervals,usa,0,1
+2026-12-23,spurious repeat review,pry,0,1
+2026-12-23,time blocking,ind,0,1
+2026-12-23,time blocking,usa,0,4
+2026-12-23,weekly review,usa,0,3
+2026-12-23,weekly review template,usa,0,1
+2026-12-23,what is dysfunctional stack,pak,0,1
+2026-12-23,what is dysfunctional stacking,bra,0,1

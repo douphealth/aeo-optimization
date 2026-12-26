@@ -127,12 +127,26 @@
    "status": 200,
    "by": "header+meta",
    "source": "live look"
+  },
+  "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/": {
+   "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
+   "day": "2026-12-26",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/deciphering-the-significance-of-67-in-numerology/": {
+   "url": "https://mysticaldigits.com/deciphering-the-significance-of-67-in-numerology/",
+   "day": "2026-12-26",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-25",
-  "links": 10,
-  "pages": 3,
+  "day": "2026-12-26",
+  "links": 9,
+  "pages": 2,
   "sources": 9,
   "top": [
    [
@@ -142,10 +156,6 @@
    [
     "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",
     2
-   ],
-   [
-    "https://mysticaldigits.com/embrace-new-beginnings-with-numerology-1-a-fresh-start",
-    1
    ]
   ]
  }

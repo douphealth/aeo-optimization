@@ -1,5 +1,5 @@
 {
- "day": "2026-12-25",
+ "day": "2026-12-26",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -89,7 +89,7 @@
   },
   {
    "url": "https://micegoneguide.com/diy-mouse-traps/",
-   "title": "Homemade Mouse Traps: DIY Designs, Risks & Safer Alternatives",
+   "title": "Homemade Mouse Traps: 5 DIY Traps That Actually Catch Mice",
    "intent": "alternatives",
    "missing": [
     "first_hand"
@@ -150,7 +150,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "year": 2026,
   "audited": 47,
   "wordpress_day": "2026-12-23",

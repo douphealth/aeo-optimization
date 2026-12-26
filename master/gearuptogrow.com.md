@@ -1,6 +1,6 @@
 # Gear Up to Grow — AEO master doc
 
-_Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptogrow.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -18,7 +18,7 @@ _Generated 2026-12-25 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 154 | Stop bulk date changes: 25 of 56 posts (45%) on gearuptogrow.com changed their sitemap date on 2026-12-20 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
-| 283 | put the URLs back in the sitemap on 1 page(s), e.g. https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent | crawler monitor | owner | open | 2026-12-08 |  |
+| 283 | unpublished or noindexed: confirm the 1 page(s) that left the sitemap are meant to be gone, e.g. https://gearuptogrow.com/productivity/how-to-prioritize-tasks-w | crawler monitor | owner | open | 2026-12-08 |  |
 | 367 | Push "time blocking" from position 9.18 onto page 1: expand /productivity/time-blocking-guide/ and add internal links. | gsc:page1_opportunity | grouped | open | 2026-12-21 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-11-30 |  |
 | 312 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |

@@ -22,23 +22,23 @@
  },
  "130": {
   "handler": "prepare.cannibalization",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
   "summary": "different intents (title/heading overlap 12%): no redirect; sharpen each page's angle",
   "prepared": "data/prepared/efficientgptprompts.com/cannibalization-130.json",
   "closed": false,
-  "batch_seconds": 0.52259,
+  "batch_seconds": 0.019757,
   "batch_rows": 1
  },
  "317": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "found on the site: description; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate, sameAs",
+  "summary": "found on the site: description; About page https://efficientgptprompts.com/about/; still missing: founder, foundingDate, sameAs (read 2026-12-18, within 28 days)",
   "prepared": "data/prepared/efficientgptprompts.com/entity-facts.json",
   "closed": false,
   "prepared_items": 2,
-  "batch_seconds": 0.616748,
+  "batch_seconds": 8.6e-05,
   "batch_rows": 1
  },
  "51": {

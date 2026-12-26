@@ -14,13 +14,13 @@
  },
  "311": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "found on the site: description; About page https://micegoneguide.com/about/; still missing: founder, foundingDate, sameAs",
+  "summary": "found on the site: description; About page https://micegoneguide.com/about/; still missing: founder, foundingDate, sameAs (read 2026-12-18, within 28 days)",
   "prepared": "data/prepared/micegoneguide.com/entity-facts.json",
   "closed": false,
   "prepared_items": 2,
-  "batch_seconds": 1.793844,
+  "batch_seconds": 0.000123,
   "batch_rows": 1
  },
  "212": {
@@ -59,7 +59,7 @@
  },
  "399": {
   "handler": "prepare.og_image",
-  "day": "2026-12-25",
+  "day": "2026-12-26",
   "status": "partial",
   "summary": "og:image proposed for 0 of 4 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/micegoneguide.com/og-image-399.json",
@@ -67,7 +67,7 @@
   "covered": 4,
   "of": 4,
   "prepared_items": 0,
-  "batch_seconds": 0.008505,
+  "batch_seconds": 0.000487,
   "batch_rows": 1
  }
 }

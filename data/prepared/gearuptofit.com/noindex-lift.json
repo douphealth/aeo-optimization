@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "proposals": [
-  {
-   "url": "https://gearuptofit.com/review/adidas-dropset-pro-hybrid/",
-   "noindex_served": false,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record)",
-   "triage_noindex": null,
-   "inlinks": 0,
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 8.0,
-    "ga4_sessions": 146.0
-   },
-   "proposal": "no noindex is served on /review/adidas-dropset-pro-hybrid/: list it in the sitemap only",
-   "decision": "one per URL (never bulk); the engine changes nothing"
-  },
   {
    "url": "https://gearuptofit.com/review/brooks-ghost-17/",
    "noindex_served": true,
@@ -28,42 +12,191 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 90.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 147.0
+    "ga4_sessions": 136.0
    },
    "proposal": "lift noindex on /review/brooks-ghost-17/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing"
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-18"
   },
   {
-   "url": "https://gearuptofit.com/fitness/crossfit-or-weight-training/",
+   "url": "https://gearuptofit.com/fitness/why-back-and-biceps-workouts-are-effective/",
    "noindex_served": true,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
    "triage_noindex": null,
    "inlinks": 0,
    "demand": {
     "gsc_clicks": 0.0,
-    "gsc_impressions": 34.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 38.0
+    "gsc_impressions": 20.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 66.0
    },
-   "proposal": "lift noindex on /fitness/crossfit-or-weight-training/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing"
+   "proposal": "lift noindex on /fitness/why-back-and-biceps-workouts-are-effective/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
   },
   {
-   "url": "https://gearuptofit.com/nutrition/the-essential-guide-to-nutrition-for-fitness-training/",
+   "url": "https://gearuptofit.com/running/running-for-weight-loss/",
    "noindex_served": true,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": true,
+   "inlinks": 2,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 28.0
+   },
+   "proposal": "lift noindex on /running/running-for-weight-loss/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-almonds/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 67.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 38.0
+   },
+   "proposal": "lift noindex on /nutrition/best-almonds/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/roller-skating-vs-running-which-is-better-for-your-health/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 109.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 26.0
+   },
+   "proposal": "lift noindex on /fitness/roller-skating-vs-running-which-is-better-for-your-health/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 1,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 12.0,
+    "bing_clicks": 4.0,
+    "ga4_sessions": 12.0
+   },
+   "proposal": "lift noindex on /health/ranking-the-best-vitamins-for-energy-and-tiredness/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/does-calisthenics-burn-fat/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
    "triage_noindex": null,
    "inlinks": 0,
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 26.0
+    "bing_clicks": 3.0,
+    "ga4_sessions": 23.0
    },
-   "proposal": "lift noindex on /nutrition/the-essential-guide-to-nutrition-for-fitness-training/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing"
+   "proposal": "lift noindex on /fitness/does-calisthenics-burn-fat/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/advanced-fitness-techniques/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 27.0
+   },
+   "proposal": "lift noindex on /fitness/advanced-fitness-techniques/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/crossfit-vs-pilates/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 77.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 22.0
+   },
+   "proposal": "lift noindex on /fitness/crossfit-vs-pilates/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/health/how-to-speed-up-metabolism-after-60/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 23.0
+   },
+   "proposal": "lift noindex on /health/how-to-speed-up-metabolism-after-60/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
+  },
+  {
+   "url": "https://gearuptofit.com/review/calisthenics-bars/",
+   "noindex_served": true,
+   "seo_plugin_field": "noindex",
+   "set_by": "the SEO plugin's field (Yoast); not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 18.0
+   },
+   "proposal": "lift noindex on /review/calisthenics-bars/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-26",
+   "robots_field": false
   },
   {
    "url": "https://gearuptofit.com/weight-loss/fat-protein-efficient-diet/",
@@ -79,7 +212,8 @@
     "ga4_sessions": 7.0
    },
    "proposal": "lift noindex on /weight-loss/fat-protein-efficient-diet/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing"
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-18"
   },
   {
    "url": "https://gearuptofit.com/review/5k-training-plan/",
@@ -92,10 +226,11 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 22.0
+    "ga4_sessions": 21.0
    },
    "proposal": "lift noindex on /review/5k-training-plan/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing"
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-18"
   }
  ],
  "note": "",

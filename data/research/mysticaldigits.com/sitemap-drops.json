@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-26",
  "urls": [
   {
    "url": "https://mysticaldigits.com/what-are-my-astrology-houses",
@@ -15,7 +15,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 18.0
+    "ga4_sessions": 15.0
    }
   },
   {
@@ -32,24 +32,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 11.0
-   }
-  },
-  {
-   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 8.0
+    "ga4_sessions": 10.0
    }
   },
   {
@@ -138,23 +121,6 @@
    }
   },
   {
-   "url": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology",
-   "day": "2026-12-18",
-   "http": 200,
-   "final_url": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
-   "robots": "noindex",
-   "canonical": "",
-   "walled": false,
-   "wp_status": "publish",
-   "cause": "noindex",
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 5.0
-   }
-  },
-  {
    "url": "https://mysticaldigits.com/discover-your-unique-personality-with-personality-number-22",
    "day": "2026-12-18",
    "http": 200,
@@ -190,7 +156,7 @@
   }
  ],
  "causes": {
-  "noindex": 11
+  "noindex": 9
  },
  "demand_sources": {
   "gsc_16m": true,

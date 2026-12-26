@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "row": 27,
  "proposals": [
   {
@@ -2575,6 +2575,278 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/ \"title=7 High Protein Breakfast Ideas for Weight Loss Success\"",
    "checked": "2026-12-25"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
+   "current": "Shocking Secret: 5 Proven Organic Weight Loss Strategies | GearUpToFit",
+   "title": "Shocking Secret: 5 Proven Organic Weight Loss Strategies",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Shocking Secret: 5 Proven Organic Weight Loss Strategies\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/leptitox-review-boost-weight-loss/ \"title=Shocking Secret: 5 Proven Organic Weight Loss Strategies\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/cortisol-belly-fat/",
+   "current": "7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025 | GearUpToFit",
+   "title": "7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/cortisol-belly-fat/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/cortisol-belly-fat/ \"title=7 Proven Secrets to Reduce Cortisol Belly Fat Fast in 2025\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
+   "current": "Walking vs HIIT: Which Boosts Fat Loss Faster in 2025? | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-motivation/",
+   "current": "Running Motivation: 12 Science-Backed Strategies (2026 Guide) | GearUpToFit",
+   "title": "Running Motivation: 12 Science-Backed Strategies",
+   "how": "the current title's leading part",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-motivation/",
+    "decision": "set",
+    "note": "{\"title\": \"Running Motivation: 12 Science-Backed Strategies\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-motivation/ \"title=Running Motivation: 12 Science-Backed Strategies\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-breathe-while-running/",
+   "current": "Master Breathing & Improve Running Performance with Proven Techniques | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/running/hiit-running/",
+   "current": "Effective HIIT Running Workouts to Boost Speed & Burn Fat | GearUpToFit",
+   "title": "Effective HIIT Running Workouts to Boost Speed & Burn Fat",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/hiit-running/",
+    "decision": "set",
+    "note": "{\"title\": \"Effective HIIT Running Workouts to Boost Speed & Burn Fat\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/hiit-running/ \"title=Effective HIIT Running Workouts to Boost Speed & Burn Fat\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/running/exploring-cross-training-how-running-and-cycling-complement-each-other/",
+   "current": "Benefits of Cross-Training Plans for Faster Weight Loss in 2025 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
+   "current": "NordicTrack Treadmill Buying Guide: Models and Specs | GearUpToFit",
+   "title": "NordicTrack Treadmill Buying Guide: Models and Specs",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"NordicTrack Treadmill Buying Guide: Models and Specs\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nordictrack-treadmill-the-ultimate-buying-guide/ \"title=NordicTrack Treadmill Buying Guide: Models and Specs\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
+   "current": "Bone Conduction Headphones Review: Safe & Comfortable Listening | GearUpToFit",
+   "title": "Bone Conduction Headphones Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Bone Conduction Headphones Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/headphones/aftershokz-trekz-air-review/ \"title=Bone Conduction Headphones Review\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-265/",
+   "current": "Garmin Forerunner 265 Review: Uncover Expert Tips & Features | GearUpToFit",
+   "title": "Garmin Forerunner 265 Review: Uncover Expert Tips & Features",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-forerunner-265/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 265 Review: Uncover Expert Tips & Features\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-forerunner-265/ \"title=Garmin Forerunner 265 Review: Uncover Expert Tips & Features\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-7x-review/",
+   "current": "Garmin Fenix 7X Pro Solar Review: Power & Durability Insights | GearUpToFit",
+   "title": "Garmin Fenix 7X Pro Solar Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-fenix-7x-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Fenix 7X Pro Solar Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-7x-review/ \"title=Garmin Fenix 7X Pro Solar Review\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-stratos-3/",
+   "current": "Amazfit Stratos 3 Review: Specs, Battery and Alternatives | GearUpToFit",
+   "title": "Amazfit Stratos 3 Review: Specs, Battery and Alternatives",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/amazfit-stratos-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Amazfit Stratos 3 Review: Specs, Battery and Alternatives\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/amazfit-stratos-3/ \"title=Amazfit Stratos 3 Review: Specs, Battery and Alternatives\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/review-methodology/",
+   "current": "Review Methodology | How GearUpToFit Reviews Running Shoes & Fitness Gear",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "current": "The Ultimate Fueling Guide for Runners: How to Fuel Your Body | GearUpToFit",
+   "title": "The Ultimate Fueling Guide for Runners",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+    "decision": "set",
+    "note": "{\"title\": \"The Ultimate Fueling Guide for Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/ \"title=The Ultimate Fueling Guide for Runners\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
+   "current": "How Glycogen Energy Storage Impacts Athletic Performance | GearUpToFit",
+   "title": "How Glycogen Energy Storage Impacts Athletic Performance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/",
+    "decision": "set",
+    "note": "{\"title\": \"How Glycogen Energy Storage Impacts Athletic Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/what-is-the-role-of-glycogen/ \"title=How Glycogen Energy Storage Impacts Athletic Performance\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+   "current": "Trail Running Nutrition Guide: Fueling, Gels and Gut Training | GearUpToFit",
+   "title": "Trail Running Nutrition Guide",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/trail-running-nutrition-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"Trail Running Nutrition Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/trail-running-nutrition-guide/ \"title=Trail Running Nutrition Guide\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+   "current": "Top Science-Based Fat Burners for 2026: Effective & Safe Choices | GearUpToFit",
+   "title": "Top Science-Based Fat Burners for 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Science-Based Fat Burners for 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/top-10-fat-burners-of-2025/ \"title=Top Science-Based Fat Burners for 2026\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
+   "current": "Reduce Inflammation with Exercise: 2025 Proven Strategies | GearUpToFit",
+   "title": "Reduce Inflammation with Exercise: 2025 Proven Strategies",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/",
+    "decision": "set",
+    "note": "{\"title\": \"Reduce Inflammation with Exercise: 2025 Proven Strategies\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/how-to-enhance-your-immune-system/ \"title=Reduce Inflammation with Exercise: 2025 Proven Strategies\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/high-calorie-breakfast-for-weight-gain/",
+   "current": "7 High Calorie Breakfast Secrets for Rapid Weight Gain | GearUpToFit",
+   "title": "7 High Calorie Breakfast Secrets for Rapid Weight Gain",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/high-calorie-breakfast-for-weight-gain/",
+    "decision": "set",
+    "note": "{\"title\": \"7 High Calorie Breakfast Secrets for Rapid Weight Gain\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/high-calorie-breakfast-for-weight-gain/ \"title=7 High Calorie Breakfast Secrets for Rapid Weight Gain\"",
+   "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
+   "current": "Cycling Nutrition Tips for Peak Performance and Endurance | GearUpToFit",
+   "title": "Cycling Nutrition Tips for Peak Performance and Endurance",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/",
+    "decision": "set",
+    "note": "{\"title\": \"Cycling Nutrition Tips for Peak Performance and Endurance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/ \"title=Cycling Nutrition Tips for Peak Performance and Endurance\"",
+   "checked": "2026-12-26"
   }
  ]
 }

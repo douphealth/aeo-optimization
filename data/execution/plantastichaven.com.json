@@ -1,36 +1,36 @@
 {
  "64": {
   "handler": "prepare.cannibalization",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "different intents (title/heading overlap 11%): no redirect; sharpen each page's angle",
+  "summary": "different intents (title/heading overlap 8%): no redirect; sharpen each page's angle",
   "prepared": "data/prepared/plantastichaven.com/cannibalization-64.json",
   "closed": false,
-  "batch_seconds": 0.680771,
+  "batch_seconds": 0.173076,
   "batch_rows": 1
  },
  "310": {
   "handler": "prepare.entity_facts",
-  "day": "2026-12-18",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate",
+  "summary": "found on the site: description, sameAs; About page https://plantastichaven.com/about/; still missing: founder, foundingDate (read 2026-12-18, within 28 days)",
   "prepared": "data/prepared/plantastichaven.com/entity-facts.json",
   "closed": false,
   "prepared_items": 3,
-  "batch_seconds": 0.468747,
+  "batch_seconds": 9.4e-05,
   "batch_rows": 1
  },
  "356": {
   "handler": "prepare.og_image",
-  "day": "2026-12-21",
+  "day": "2026-12-26",
   "status": "done",
-  "summary": "og:image proposed for 13 of 16 page(s) from the featured image; set it in the SEO plugin's social image field",
+  "summary": "og:image proposed for 13 of 14 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/plantastichaven.com/og-image-356.json",
   "closed": false,
-  "covered": 16,
-  "of": 16,
+  "covered": 14,
+  "of": 14,
   "prepared_items": 13,
-  "batch_seconds": 4.238107,
+  "batch_seconds": 0.000594,
   "batch_rows": 1
  },
  "357": {

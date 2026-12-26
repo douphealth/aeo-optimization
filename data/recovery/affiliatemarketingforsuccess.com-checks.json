@@ -121,15 +121,15 @@
   "next": "2027-01-01"
  },
  "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-strategies/": {
-  "day": "2026-12-18",
-  "operation_id": "0bd2e8edcea25b0f913064bdd9d77d6b",
+  "day": "2026-12-26",
+  "operation_id": "73be1fd6133ca9e55dca739c5be5c06e",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-25"
+  "next": "2027-01-02"
  },
  "https://affiliatemarketingforsuccess.com/contact-us/": {
   "day": "2026-12-19",
@@ -143,7 +143,7 @@
   "next": "2026-12-26"
  },
  "http://affiliatemarketingforsuccess.com/affiliate-marketing": {
-  "day": "2026-12-19",
+  "day": "2026-12-26",
   "operation_id": "85bc9ac1a8fd6c49bec12f6d78f95c69",
   "owner": null,
   "before": 301,
@@ -151,7 +151,7 @@
   "state": "blocked",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-26"
+  "next": "2027-01-02"
  },
  "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-guide/": {
   "day": "2026-12-25",

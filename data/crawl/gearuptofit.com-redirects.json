@@ -1,24 +1,6 @@
 {
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "links": [
-  {
-   "source": "https://gearuptofit.com/calculators/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/calculators/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
   {
    "source": "https://gearuptofit.com/fitness-and-health-calculators/basal-metabolic-rate-calculation-tool/",
    "href": "https://gearuptofit.com/about/",
@@ -398,33 +380,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/fitness/beginner-tips-surviving-your-first-time-at-the-gym/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -525,42 +480,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/hiit-for-mental-health/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
-   "href": "https://gearuptofit.com/category/fitness/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/fitness/how-effective-are-short-hiit-workouts/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -786,42 +705,6 @@
   },
   {
    "source": "https://gearuptofit.com/fitness/video-workout/abs-workout-challenge/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/health/athletes-with-asthma/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/athletes-with-asthma/",
-   "href": "https://gearuptofit.com/category/health/",
-   "status": 301,
-   "location": "https://gearuptofit.com/health/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/athletes-with-asthma/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/health/athletes-with-asthma/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -1200,42 +1083,6 @@
   },
   {
    "source": "https://gearuptofit.com/review/amazfit-t-rex-3/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/apple-watch-series-11-for-runners/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
@@ -2261,42 +2108,6 @@
    "checked": "2026-12-11"
   },
   {
-   "source": "https://gearuptofit.com/review/suunto-race-2/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-race-2/",
-   "href": "https://gearuptofit.com/category/review/",
-   "status": 301,
-   "location": "https://gearuptofit.com/reviews/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-race-2/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/review/suunto-race-2/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
    "source": "https://gearuptofit.com/review/suunto-race-titanium/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2412,150 +2223,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/running-injury-prevention/",
-   "href": "https://gearuptofit.com/cross-training-for-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/cross-training-for-runners/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-injury-prevention/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-injury-prevention/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running-injury-prevention/",
-   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-17"
-  },
-  {
-   "source": "https://gearuptofit.com/running-injury-prevention/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/running-nutrition-guide/",
-   "href": "https://gearuptofit.com/cross-training-for-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/cross-training-for-runners/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-nutrition-guide/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-nutrition-guide/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running-nutrition-guide/",
-   "href": "https://gearuptofit.com/review/best-daily-running-shoes-2026-everyday-trainers/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-daily-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-17"
-  },
-  {
-   "source": "https://gearuptofit.com/running-nutrition-guide/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/running-shoe-decision-guide/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-shoe-decision-guide/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/running-training-plans/",
-   "href": "https://gearuptofit.com/cross-training-for-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/cross-training-for-runners/",
-   "final_status": 200,
-   "final_canonical_self": null,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-training-plans/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running-training-plans/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running-training-plans/",
-   "href": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
-   "status": 301,
-   "location": "https://gearuptofit.com/review/best-running-shoes/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-19"
   },
   {
    "source": "https://gearuptofit.com/running/",
@@ -2691,51 +2358,6 @@
    "final_status": 200,
    "final_canonical_self": true,
    "checked": "2026-12-19"
-  },
-  {
-   "source": "https://gearuptofit.com/running/master-proper-running-form/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/master-proper-running-form/",
-   "href": "https://gearuptofit.com/category/running/",
-   "status": 301,
-   "location": "https://gearuptofit.com/running/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/master-proper-running-form/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/running/master-proper-running-form/",
-   "href": "https://gearuptofit.com/fitness/core-exercises-for-beginners-routine-runners/",
-   "status": 301,
-   "location": "https://gearuptofit.com/fitness/video-workout/10-min-abs-workout-for-beginners/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-06"
-  },
-  {
-   "source": "https://gearuptofit.com/running/master-proper-running-form/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
   },
   {
    "source": "https://gearuptofit.com/running/new-technologies-in-running-shoes/",
@@ -2883,69 +2505,6 @@
   },
   {
    "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/methodology",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/methodology/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/asics-gel-pulse-17",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/asics-gel-pulse-17/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/asics-metaspeed-edge-tokyo",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/asics-metaspeed-edge-tokyo/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/hoka-challenger-8",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/hoka-challenger-8/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-24"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/nb-880-v15",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/nb-880-v15/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/nb-supercomp-trainer-v3",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/nb-supercomp-trainer-v3/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
-   "href": "/shoe-finder/shoes/nike-structure-plus",
-   "status": 307,
-   "location": "https://gearuptofit.com/shoe-finder/shoes/nike-structure-plus/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-23"
-  },
-  {
-   "source": "https://gearuptofit.com/shoe-finder/",
    "href": "https://gearuptofit.com/review/best-running-shoes-for-beginners/",
    "status": 301,
    "location": "https://gearuptofit.com/review/best-running-shoes/",
@@ -2963,6 +2522,825 @@
    "checked": "2026-12-19"
   },
   {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-wide/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-road-wide/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-high-arch/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-high-arch/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-wide/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-wide/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-wide/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-10k-trail-wide/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-track-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-trail-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-trail-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-trail-neutral/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-5k-trail-neutral/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-wide/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-wide/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-road-wide/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-half-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-wide/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-wide/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-road-wide/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-marathon-trail-neutral/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-mixed-mixed-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-mixed-mixed-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "href": "https://gearuptofit.com/running/start-trail-running/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/neutral-ultra-trail-neutral/",
+   "href": "https://gearuptofit.com/running/trail-running-terrains/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/trail-running-adventures-discovering-the-thrill-of-off-road-paths/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-10k-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-10k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-20"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-10k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-5k-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-5k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-20"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-5k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-20"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-20"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-wide/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-wide/",
+   "href": "https://gearuptofit.com/review/best-running-shoes-for-overpronation/",
+   "status": 301,
+   "location": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-20"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-wide/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/overpronation-marathon-road-wide/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-10k-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/nutrition/what-to-eat-before-a-half-marathon/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-half-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-high-arch/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/fitness-plan/",
+   "status": 301,
+   "location": "https://fitness-plan.gearuptofit.com/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-05"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/review/best-running-socks-for-blister-prevention/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/running-socks-blister-prevention/",
+   "final_status": 200,
+   "final_canonical_self": null,
+   "checked": "2026-12-26"
+  },
+  {
+   "source": "https://gearuptofit.com/shoe-finder/results/underpronation-marathon-road-neutral/",
+   "href": "https://gearuptofit.com/running/long-run-nutrition/",
+   "status": 301,
+   "location": "https://gearuptofit.com/running/fueling-tips-for-every-runner/",
+   "final_status": 200,
+   "final_canonical_self": true,
+   "checked": "2026-12-26"
+  },
+  {
    "source": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
    "href": "https://gearuptofit.com/about/",
    "status": 301,
@@ -2991,42 +3369,6 @@
   },
   {
    "source": "https://gearuptofit.com/weight-loss/a-guide-to-calorie-cycling-for-weight-loss/",
-   "href": "https://gearuptofit.com/gearuptofit/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-11"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
-   "href": "https://gearuptofit.com/about/",
-   "status": 301,
-   "location": "https://gearuptofit.com/about-us/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
-   "href": "https://gearuptofit.com/category/weight-loss/",
-   "status": 301,
-   "location": "https://gearuptofit.com/weight-loss/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
-   "href": "https://gearuptofit.com/fitness-plan/",
-   "status": 301,
-   "location": "https://fitness-plan.gearuptofit.com/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-05"
-  },
-  {
-   "source": "https://gearuptofit.com/weight-loss/a-long-walk-or-a-short-hiit-workout/",
    "href": "https://gearuptofit.com/gearuptofit/",
    "status": 301,
    "location": "https://gearuptofit.com/about-us/",
