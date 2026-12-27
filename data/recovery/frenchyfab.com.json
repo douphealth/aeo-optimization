@@ -6761,7 +6761,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/probiotics-french-bulldogs-guide": {
    "url": "https://frenchyfab.com/probiotics-french-bulldogs-guide/",
@@ -7016,7 +7016,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-diet-for-seniors": {
    "url": "https://frenchyfab.com/french-bulldog-diet-for-seniors/",
@@ -7113,7 +7113,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog": {
    "url": "https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/",
@@ -7936,7 +7936,10 @@
       },
       "14": {
        "due": "2026-12-27",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-10",
@@ -8035,7 +8038,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "frenchyfab.com/french-bulldog-drooling-guide": {
    "url": "https://frenchyfab.com/french-bulldog-drooling-guide/",
@@ -8391,7 +8394,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-labor-whelping-guide": {
    "url": "https://frenchyfab.com/french-bulldog-labor-whelping-guide/",
@@ -8585,7 +8588,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-winter-care-bible": {
    "url": "https://frenchyfab.com/french-bulldog-winter-care-bible/",
@@ -9949,7 +9952,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-eye-care-protocol": {
    "url": "https://frenchyfab.com/french-bulldog-eye-care-protocol/",
@@ -10816,7 +10819,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs": {
    "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
@@ -11180,7 +11183,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/french-bulldog-digestive-problems": {
    "url": "https://frenchyfab.com/french-bulldog-digestive-problems/",
@@ -11272,7 +11275,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies": {
    "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
@@ -11512,7 +11515,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   }
  }
 }

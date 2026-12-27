@@ -12,15 +12,15 @@
  },
  "217": {
   "handler": "prepare.og_image",
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "status": "done",
-  "summary": "og:image proposed for 68 of 74 page(s) from the featured image; set it in the SEO plugin's social image field; 74 of 75 page(s) covered so far, 1 next run",
+  "summary": "og:image proposed for 75 of 82 page(s) from the featured image; set it in the SEO plugin's social image field",
   "prepared": "data/prepared/frenchyfab.com/og-image-217.json",
   "closed": false,
-  "covered": 74,
-  "of": 75,
-  "prepared_items": 68,
-  "batch_seconds": 14.311818,
+  "covered": 82,
+  "of": 82,
+  "prepared_items": 75,
+  "batch_seconds": 8.649101,
   "batch_rows": 1
  },
  "222": {
@@ -38,15 +38,15 @@
  },
  "149": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-23",
+  "day": "2026-12-27",
   "status": "done",
-  "summary": "3 of 3 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
+  "summary": "4 of 4 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/frenchyfab.com/seo-title-149.json",
   "closed": false,
-  "covered": 3,
-  "of": 3,
-  "prepared_items": 3,
-  "batch_seconds": 0.000293,
+  "covered": 4,
+  "of": 4,
+  "prepared_items": 4,
+  "batch_seconds": 0.15819,
   "batch_rows": 1
  },
  "284": {

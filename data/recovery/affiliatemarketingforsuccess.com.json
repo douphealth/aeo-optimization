@@ -8941,7 +8941,10 @@
       },
       "14": {
        "due": "2026-12-27",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-10",
@@ -8965,14 +8968,17 @@
     },
     "14": {
      "due": "2026-12-27",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-10",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-disclosure-examples/",
@@ -8998,7 +9004,10 @@
       },
       "14": {
        "due": "2026-12-27",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-10",
@@ -9022,14 +9031,17 @@
     },
     "14": {
      "due": "2026-12-27",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-10",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
@@ -9485,7 +9497,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/tools/email-marketing-template-generator": {
    "url": "https://affiliatemarketingforsuccess.com/tools/email-marketing-template-generator/",
@@ -10429,8 +10441,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -10658,8 +10670,8 @@
       },
       "14": {
        "due": "2026-12-20",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -10719,15 +10731,15 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-26",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-27",
        "changed": null,
        "direction": "unknown"
       },
@@ -10763,7 +10775,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
@@ -10993,7 +11005,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/ai/agility-writer-review": {
    "url": "https://affiliatemarketingforsuccess.com/ai/agility-writer-review/",
@@ -11124,7 +11136,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-affiliate-niches/",
@@ -11254,7 +11266,10 @@
       },
       "14": {
        "due": "2026-12-27",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-10",
@@ -11774,8 +11789,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -11833,8 +11848,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-20",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -11843,7 +11858,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/namehero-hosting-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/",
@@ -12230,7 +12245,10 @@
       },
       "14": {
        "due": "2026-12-27",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-10",
@@ -12264,7 +12282,7 @@
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/",
@@ -12689,7 +12707,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
@@ -12884,7 +12902,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog": {
    "url": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog/",
@@ -13101,7 +13119,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
@@ -13341,7 +13359,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/seo/generative-engine-optimization": {
    "url": "https://affiliatemarketingforsuccess.com/seo/generative-engine-optimization/",
@@ -13401,7 +13419,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/seo/answer-engine-optimization": {
    "url": "https://affiliatemarketingforsuccess.com/seo/answer-engine-optimization/",
@@ -13521,7 +13539,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers": {
    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/best-email-marketing-tools-affiliate-marketers/",
@@ -13581,7 +13599,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "affiliatemarketingforsuccess.com/review/neuronwriter-review": {
    "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
@@ -13641,7 +13659,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-27",
  "row": 391,
  "patches": [
   {
@@ -55,6 +55,24 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-22"
+  },
+  {
+   "url": "https://plantastichaven.com/yellow-leaves-on-houseplants/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/yellow-leaves-on-houseplants/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/yellow-leaves-on-houseplants/",
+    "headline": "Yellow Leaves on Houseplants — Diagnosis and Fixes",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://m.media-amazon.com/images/I/41mlI5wUjCL._SL160_.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-27"
   }
  ]
 }

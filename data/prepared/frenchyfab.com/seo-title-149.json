@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-27",
  "row": 149,
  "proposals": [
   {
@@ -46,6 +46,21 @@
    },
    "command": "python -m aeo decide seo_meta https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/ \"title=French Bulldog Genetic Testing\"",
    "checked": "2026-12-18"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-dry-nose/",
+   "current": "French Bulldog Dry Nose: Normal, or Time for the Vet? | Frenchy Fab",
+   "title": "French Bulldog Dry Nose",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://frenchyfab.com/french-bulldog-dry-nose/",
+    "decision": "set",
+    "note": "{\"title\": \"French Bulldog Dry Nose\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://frenchyfab.com/french-bulldog-dry-nose/ \"title=French Bulldog Dry Nose\"",
+   "checked": "2026-12-27"
   }
  ]
 }

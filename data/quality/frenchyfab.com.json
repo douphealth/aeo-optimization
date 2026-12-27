@@ -1,5 +1,5 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-13",
-    "modified": 1,
-    "share": 0.008,
-    "engine": 0
-   },
    {
     "date": "2026-12-15",
     "modified": 11,
@@ -149,6 +143,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
+   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
+   "intent": "best",
+   "missing": [
+    "first_hand",
+    "own_photos"
+   ],
+   "affiliate_links": 9,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
    "title": "Best Wipes for French Bulldog Skin Folds",
    "intent": "vs",
@@ -199,21 +204,10 @@
    ],
    "affiliate_links": 7,
    "clicks_28d": 0
-  },
-  {
-   "url": "https://frenchyfab.com/best-hypoallergenic-dog-food-french-bulldogs/",
-   "title": "Best Hypoallergenic Dog Food for French Bulldogs",
-   "intent": "best",
-   "missing": [
-    "first_hand",
-    "own_photos"
-   ],
-   "affiliate_links": 7,
-   "clicks_28d": 0
   }
  ],
  "content": {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "year": 2026,
   "audited": 141,
   "wordpress_day": "2026-12-16",

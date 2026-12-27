@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -34,7 +34,7 @@ _Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change 
 | 108 | add internal links to 23 pages that need them (plan: data/links/frenchyfab.com.json) | links | owner | open | 2026-11-30 |  |
 | 303 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com | group:monetization | owner | open | 2026-12-10 |  |
 | 330 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 365 | Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-26, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
+| 365 | Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-27, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
 | 376 | 2 pages Google last crawled with noindex or an error (2026-12-13 to 2026-12-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-12-21 |  |
 | 377 | 15 of 140 published posts (11%) are live outside the sitemap; 4 of 15 sampled answer noindex (est. 4 noindexed, medium confidence): decide per group in the tria | index:noindex_live | grouped | open | 2026-12-21 |  |
 | 380 | lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |

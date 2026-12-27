@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "row": 356,
  "patches": [
   {
@@ -24,79 +24,9 @@
    "checked": "2026-12-17"
   },
   {
-   "url": "https://plantastichaven.com/kitchen-houseplants/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-kitchen-houseplants-counter-window.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-kitchen-houseplants-counter-window.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/house-plants-with-white-flowers/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/white-flowering-houseplants-blooming-indoors.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/white-flowering-houseplants-blooming-indoors.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/house-plants-in-fish-tank/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplants-in-fish-tank-aquarium-roots.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplants-in-fish-tank-aquarium-roots.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/fertilizing-philodendron-plants-for-optimal-growth/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/fertilizing-philodendron-plants-optimal-growth.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/fertilizing-philodendron-plants-optimal-growth.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/best-environment-for-philodendron-care/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-environment-for-philodendron-care-setup.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-environment-for-philodendron-care-setup.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-17"
-  },
-  {
-   "url": "https://plantastichaven.com/solid-green-spider-plants/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/solid-green-spider-plants-care-identification.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/solid-green-spider-plants-care-identification.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-20"
-  },
-  {
-   "url": "https://plantastichaven.com/philodendron-gloriosum/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/philodendron-gloriosum-care-soil-light.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/philodendron-gloriosum-care-soil-light.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-20"
-  },
-  {
    "url": "https://plantastichaven.com/plant-house-nursery/",
    "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-healthy-houseplants-nursery-guide.webp",
    "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/choosing-healthy-houseplants-nursery-guide.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-21"
-  },
-  {
-   "url": "https://plantastichaven.com/house-plant-appreciation-day/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplant-appreciation-day-care-checklist.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/houseplant-appreciation-day-care-checklist.webp",
-   "why": "the post's featured image (REST read)",
-   "checked": "2026-12-21"
-  },
-  {
-   "url": "https://plantastichaven.com/heart-shaped-leaves/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2024/09/Brick-Planter-in-Front-of-House-The-No-Nonsense-Guide-2.webp",
-   "proposed_og_image": null,
-   "why": "no featured image readable: the owner picks one",
-   "checked": "2026-12-21"
-  },
-  {
-   "url": "https://plantastichaven.com/california-house-plants/",
-   "current_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-indoor-plants-california-homes.webp",
-   "proposed_og_image": "https://plantastichaven.com/wp-content/uploads/2026/08/best-indoor-plants-california-homes.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-21"
   }

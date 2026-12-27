@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -24,7 +24,7 @@ _Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change 
 | 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | agent | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
-| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | agent | open | 2026-12-23 |  |
+| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | open | 2026-12-23 |  |
 | 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
 | 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get rid of mice in the walls"; " | seo:questions | grouped | open | 2026-12-21 |  |

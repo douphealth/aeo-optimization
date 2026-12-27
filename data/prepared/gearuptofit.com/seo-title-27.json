@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "row": 27,
  "proposals": [
   {
@@ -2847,6 +2847,299 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/cycling-nutrition-and-hydration-tips/ \"title=Cycling Nutrition Tips for Peak Performance and Endurance\"",
    "checked": "2026-12-26"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+   "current": "7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast | GearUpToFit",
+   "title": "7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/the-best-meal-plan-for-losing-belly-fat/ \"title=7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/the-beginners-guide-to-keto/",
+   "current": "Beginner's Guide to Keto: Fast Fat Loss & Top Recipes | GearUpToFit",
+   "title": "Beginner's Guide to Keto: Fast Fat Loss & Top Recipes",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/the-beginners-guide-to-keto/",
+    "decision": "set",
+    "note": "{\"title\": \"Beginner's Guide to Keto: Fast Fat Loss & Top Recipes\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/the-beginners-guide-to-keto/ \"title=Beginner's Guide to Keto: Fast Fat Loss & Top Recipes\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/most-effective-fitness-tips-for-working-women/",
+   "current": "7 Fitness Tips for Working Women With Busy Schedules | GearUpToFit",
+   "title": "7 Fitness Tips for Working Women With Busy Schedules",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/most-effective-fitness-tips-for-working-women/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Fitness Tips for Working Women With Busy Schedules\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/most-effective-fitness-tips-for-working-women/ \"title=7 Fitness Tips for Working Women With Busy Schedules\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/healthy-recipes-with-chicken-for-weight-loss/",
+   "current": "7 Healthy Chicken Meals for Rapid Weight Loss and Fitness | GearUpToFit",
+   "title": "7 Healthy Chicken Meals for Rapid Weight Loss and Fitness",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/healthy-recipes-with-chicken-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Healthy Chicken Meals for Rapid Weight Loss and Fitness\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/healthy-recipes-with-chicken-for-weight-loss/ \"title=7 Healthy Chicken Meals for Rapid Weight Loss and Fitness\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
+   "current": "7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast | GearUpToFit",
+   "title": "7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/best-foods-to-lose-belly-fat/ \"title=7 Fiber-Rich Foods That Can Help You Lose Belly Fat Fast\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/strength-training-hub/",
+   "current": "Strength Training Hub: Workouts, Equipment & Biomechanics | GearUpToFit",
+   "title": "Strength Training Hub: Workouts, Equipment & Biomechanics",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/strength-training-hub/",
+    "decision": "set",
+    "note": "{\"title\": \"Strength Training Hub: Workouts, Equipment & Biomechanics\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/strength-training-hub/ \"title=Strength Training Hub: Workouts, Equipment & Biomechanics\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+   "current": "Cross-Training for Runners: Weekly Plan, Strength Work & Injury-Safe Cardio | GearUpToFit",
+   "title": "Cross-Training for Runners",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Cross-Training for Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-training-for-runners/ \"title=Cross-Training for Runners\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running/master-proper-running-technique/",
+   "current": "7 Proven Ways to Improve Running Form and Prevent Injuries | GearUpToFit",
+   "title": "7 Proven Ways to Improve Running Form and Prevent Injuries",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/master-proper-running-technique/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Proven Ways to Improve Running Form and Prevent Injuries\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/master-proper-running-technique/ \"title=7 Proven Ways to Improve Running Form and Prevent Injuries\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-increase-stamina-for-running/",
+   "current": "Proper Running Form Tips to Improve Technique Instantly in 2026 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
+   "current": "Running and Metabolism: Burn Fat Faster with These Tips | GearUpToFit",
+   "title": "Running and Metabolism: Burn Fat Faster with These Tips",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/does-running-make-you-lose-weight/",
+    "decision": "set",
+    "note": "{\"title\": \"Running and Metabolism: Burn Fat Faster with These Tips\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/does-running-make-you-lose-weight/ \"title=Running and Metabolism: Burn Fat Faster with These Tips\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running-training-plans/",
+   "current": "2026 Running Training Plans: 5K, 10K & Marathon Guide | GearUpToFit",
+   "title": "2026 Running Training Plans: 5K, 10K & Marathon Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running-training-plans/",
+    "decision": "set",
+    "note": "{\"title\": \"2026 Running Training Plans: 5K, 10K & Marathon Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running-training-plans/ \"title=2026 Running Training Plans: 5K, 10K & Marathon Guide\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running-nutrition-guide/",
+   "current": "Running Nutrition Strategy: 2026 Fueling & Recovery Hub | GearUpToFit",
+   "title": "Running Nutrition Strategy: 2026 Fueling & Recovery Hub",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running-nutrition-guide/",
+    "decision": "set",
+    "note": "{\"title\": \"Running Nutrition Strategy: 2026 Fueling & Recovery Hub\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running-nutrition-guide/ \"title=Running Nutrition Strategy: 2026 Fueling & Recovery Hub\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running-injury-prevention/",
+   "current": "Running Injury Prevention: Form, Strength & Recovery Guide | GearUpToFit",
+   "title": "Running Injury Prevention: Form, Strength & Recovery Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running-injury-prevention/",
+    "decision": "set",
+    "note": "{\"title\": \"Running Injury Prevention: Form, Strength & Recovery Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running-injury-prevention/ \"title=Running Injury Prevention: Form, Strength & Recovery Guide\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
+   "current": "Polar Grit X Pro vs Garmin Fenix 2025: Which Multisport GPS Watch Is Better? | GearUpToFit",
+   "title": "Polar Grit X Pro vs Garmin Fenix 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/polar-grit-x-pro-premium/",
+    "decision": "set",
+    "note": "{\"title\": \"Polar Grit X Pro vs Garmin Fenix 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/polar-grit-x-pro-premium/ \"title=Polar Grit X Pro vs Garmin Fenix 2025\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/mizuno-wave-rider-30/",
+   "current": "Mizuno Wave Rider 30 Review: Specs, Ride and Weak Points | GearUpToFit",
+   "title": "Mizuno Wave Rider 30 Review: Specs, Ride and Weak Points",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/mizuno-wave-rider-30/",
+    "decision": "set",
+    "note": "{\"title\": \"Mizuno Wave Rider 30 Review: Specs, Ride and Weak Points\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/mizuno-wave-rider-30/ \"title=Mizuno Wave Rider 30 Review: Specs, Ride and Weak Points\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+   "current": "Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits | GearUpToFit",
+   "title": "Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/li-ning-feidian-6-elite/",
+    "decision": "set",
+    "note": "{\"title\": \"Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/li-ning-feidian-6-elite/ \"title=Li-Ning Feidian 6 Elite Review: Specs, Fit and Who It Suits\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/galaxy-watch-ultra/",
+   "current": "Samsung Watch Ultra Tips: Maximize Your Device’s Features | GearUpToFit",
+   "title": "Samsung Watch Ultra Tips: Maximize Your Device’s Features",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/galaxy-watch-ultra/",
+    "decision": "set",
+    "note": "{\"title\": \"Samsung Watch Ultra Tips: Maximize Your Device\\u2019s Features\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/galaxy-watch-ultra/ \"title=Samsung Watch Ultra Tips: Maximize Your Device’s Features\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+   "current": "Apple Watch vs Garmin 2026: Key Fitness Differences Explored | GearUpToFit",
+   "title": "Apple Watch vs Garmin 2026: Key Fitness Differences Explored",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/apple-watch-vs-garmin/",
+    "decision": "set",
+    "note": "{\"title\": \"Apple Watch vs Garmin 2026: Key Fitness Differences Explored\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-vs-garmin/ \"title=Apple Watch vs Garmin 2026: Key Fitness Differences Explored\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-active-max/",
+   "current": "Amazfit Active Max Review: Large AMOLED Watch With Long Battery Life | GearUpToFit",
+   "title": "Amazfit Active Max Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/amazfit-active-max/",
+    "decision": "set",
+    "note": "{\"title\": \"Amazfit Active Max Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/amazfit-active-max/ \"title=Amazfit Active Max Review\"",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
+   "current": "Top Bone Broth Brands of 2025 for Ultimate Nutrition | GearUpToFit",
+   "title": "Top Bone Broth Brands of 2025 for Ultimate Nutrition",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Bone Broth Brands of 2025 for Ultimate Nutrition\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/ \"title=Top Bone Broth Brands of 2025 for Ultimate Nutrition\"",
+   "checked": "2026-12-27"
   }
  ]
 }

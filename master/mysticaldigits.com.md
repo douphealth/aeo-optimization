@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 149 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 16
+- Open actions: 17
 - Google index: 42/139 sitemap URLs indexed (30%) · 46 crawled-not-indexed · 37 discovered · 11 unknown (inspected 2026-12-21)
 - Search Console 2026-11-21..2026-12-18: 1 clicks · 511 impressions · position 52.1 · 0 findings (period-over-period (api))
 - 90-day plan: +1300 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -42,6 +42,7 @@ _Generated 2026-12-26 from data/ by the AEO engine. Do not edit by hand: change 
 | 379 | 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | grouped | open | 2026-12-21 |  |
 | 382 | lift noindex (and list in the sitemap) on the 50 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
 | 394 | lift noindex (and list in the sitemap) on the 50 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-22 |  |
+| 402 | 3 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://mysticaldigits.com | fix | owner | open | 2026-12-27 |  |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | owner | done | 2026-12-14 | 2026-12-21 |
 | 224 | shorten the meta description on 1 new/updated page(s), e.g. /numerology-house-number-1-meaning/ | publish-to-index | watch | done | 2026-12-03 | 2026-12-18 |
 | 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | done | 2026-11-30 | 2026-12-14 |

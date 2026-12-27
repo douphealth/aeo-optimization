@@ -1,6 +1,6 @@
 {
  "https://frenchyfab.com/french-bulldog-behavior-issues-guide/": {
-  "day": "2026-12-20",
+  "day": "2026-12-27",
   "operation_id": "73663e6f18aa33ca877d3b8d97b260d7",
   "owner": null,
   "before": 200,
@@ -8,7 +8,7 @@
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-27"
+  "next": "2027-01-03"
  },
  "https://frenchyfab.com/french-bulldog-care-guide/": {
   "day": "2026-12-20",
@@ -185,5 +185,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2026-12-31"
+ },
+ "https://frenchyfab.com/french-bulldog-drooling-guide/": {
+  "day": "2026-12-27",
+  "operation_id": "96b5a75b1768855744b6351e447fce65",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2027-01-03"
  }
 }

@@ -141,10 +141,35 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://mysticaldigits.com/decode-your-personality-birth-number-7/": {
+   "url": "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
+   "day": "2026-12-27",
+   "state": "noindex",
+   "status": 200,
+   "by": "meta",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/attitude-number-insights/": {
+   "url": "https://mysticaldigits.com/attitude-number-insights/",
+   "day": "2026-12-27",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/": {
+   "url": "https://mysticaldigits.com/decoding-the-essence-of-birth-number-2-personality/",
+   "day": "2026-12-27",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
+   "hop": "permanent",
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "links": 9,
   "pages": 2,
   "sources": 9,

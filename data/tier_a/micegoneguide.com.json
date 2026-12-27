@@ -1,15 +1,7 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "picked": [],
  "skipped": [
-  {
-   "url": "https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/",
-   "reason": "in the content_tier_a holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)"
-  },
-  {
-   "url": "https://micegoneguide.com/can-mice-climb-walls/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
   {
    "url": "https://micegoneguide.com/natural-mouse-repellents/",
    "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
@@ -24,15 +16,15 @@
   }
  ],
  "owner": [],
- "candidates": 5,
- "ymyl_pages": 2,
+ "candidates": 3,
+ "ymyl_pages": 1,
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 0.5,
+  "reads": 0.0,
   "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 1,
-  "seconds": 2.8
+  "posts_read": 0,
+  "seconds": 0.7
  }
 }

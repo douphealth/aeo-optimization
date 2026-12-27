@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-27",
  "row": 395,
  "patches": [
   {
@@ -19,6 +19,42 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-23"
+  },
+  {
+   "url": "https://gearuptofit.com/strength-training-hub/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/strength-training-hub/#article",
+    "mainEntityOfPage": "https://gearuptofit.com/strength-training-hub/",
+    "headline": "Strength Training Hub: Workouts, Equipment & Biomechanics",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-09-14",
+    "dateModified": "2026-12-24",
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/running-shoe-decision-guide/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/running-shoe-decision-guide/#article",
+    "mainEntityOfPage": "https://gearuptofit.com/running-shoe-decision-guide/",
+    "headline": "Running Shoe Decision Guide",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-09-21",
+    "dateModified": "2026-12-18",
+    "image": "https://gearuptofit.com/wp-content/uploads/2026/09/gearuptofit-com-running-shoe-decision-guide.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-27"
   }
  ]
 }

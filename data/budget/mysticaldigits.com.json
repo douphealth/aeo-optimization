@@ -1,10 +1,11 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
-  "internal_404": 1
+  "internal_404": 1,
+  "internal_links": 2
  },
  "used": {},
  "done": [
@@ -21,7 +22,55 @@
    "value": 0.0,
    "basis": "reserved for broken links the link pass finds",
    "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
+   "value": 0.33,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
+   "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
+   "value": 0.05,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
+   "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/angel-number-666-meaning/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/angel-number-666-meaning/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "granted": false
   }
  ],
- "bids_total": 1
+ "bids_total": 7
 }

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "picked": [],
  "skipped": [
   {
@@ -7,40 +7,23 @@
    "reason": "the page is noindexed (header+meta; live look, 2026-12-24): no write, link or inspection (C36.C)"
   },
   {
-   "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: no sentence of the page's own prose answers the title"
-  },
-  {
-   "url": "https://mysticaldigits.com/deciphering-the-significance-of-67-in-numerology/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
    "reason": "this engine wrote the page with internal_links on 2026-12-15: one kind per page for 28 days keeps both measurable (until 2027-01-13, C36.F)"
-  },
-  {
-   "url": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   }
  ],
  "owner": [],
- "candidates": 6,
+ "candidates": 2,
  "claims_remembered": 31,
- "ymyl_pages": 2,
+ "ymyl_pages": 0,
  "counts": {
-  "tier_a_claims_remembered": 31,
-  "tier_a_quick_answer_tried": 2
+  "tier_a_claims_remembered": 31
  },
  "timing": {
   "select": 0.1,
-  "reads": 2.1,
-  "plan": 0.2,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 4,
-  "seconds": 4.8
+  "posts_read": 0,
+  "seconds": 0.4
  }
 }

@@ -10,11 +10,9 @@
   },
   "https://micegoneguide.com/about-us/": {
    "url": "https://micegoneguide.com/about-us/",
-   "day": "2026-12-18",
-   "state": "noindex",
+   "day": "2026-12-27",
+   "state": "ok",
    "status": 200,
-   "by": "header",
-   "meta_index": true,
    "source": "live look"
   },
   "https://micegoneguide.com/affiliate-disclosure": {
@@ -114,10 +112,33 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/": {
+   "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
+   "day": "2026-12-27",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "meta_index": true,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/": {
+   "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+   "day": "2026-12-27",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://micegoneguide.com/mouse-removal/": {
+   "url": "https://micegoneguide.com/mouse-removal/",
+   "day": "2026-12-27",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "links": 0,
   "pages": 0,
   "sources": 0,

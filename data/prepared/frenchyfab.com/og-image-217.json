@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "row": 217,
  "patches": [
   {
@@ -521,6 +521,63 @@
    "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-square-logo.webp",
    "why": "the post's featured image (REST read)",
    "checked": "2026-12-26"
+  },
+  {
+   "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/the-origins-of-the-french-bulldog-breed_689.png",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2023/09/French-Bulldog-frenchyfab-38.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/06/homemade-dog-treat-recipes-french-bulldogs.jpg",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-mixes-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2024/04/2026-French-Bulldog-Behavior-Training-Stop-Begging.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-life-jacket-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2025/11/french-bulldog-nutrition-image-1.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-dry-nose/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/12/french-bulldog-dry-nose.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/french-bulldog-care-guide/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": null,
+   "why": "no featured image readable: the owner picks one",
+   "failed": "media 401",
+   "checked": "2026-12-27"
+  },
+  {
+   "url": "https://frenchyfab.com/best-grooming-tools-for-french-bulldogs/",
+   "current_og_image": "https://frenchyfab.com/wp-content/uploads/2026/06/frenchyfab-brand-logo-wide.webp",
+   "proposed_og_image": "https://frenchyfab.com/wp-content/uploads/2026/08/french-bulldog-brushing-grooming-routine.webp",
+   "why": "the post's featured image (REST read)",
+   "checked": "2026-12-27"
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "day": "2026-12-26",
+ "day": "2026-12-27",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-13",
-    "modified": 5,
-    "share": 0.037,
-    "engine": 0
-   },
    {
     "date": "2026-12-15",
     "modified": 10,
@@ -78,7 +72,7 @@
    "engine": 0,
    "posts": 134,
    "visible": 87,
-   "clicks_28d": 12,
+   "clicks_28d": 8,
    "urls": [
     "https://plantastichaven.com/philodendron-soil-mix/",
     "https://plantastichaven.com/spider-plant-vs-dracaena/",
@@ -135,17 +129,6 @@
  },
  "exposed": [
   {
-   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
-   "title": "Philodendron Dripping Water? Guttation vs. Overwatering",
-   "intent": "vs",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 2,
-   "clicks_28d": 3
-  },
-  {
    "url": "https://plantastichaven.com/houseplants-for-air-conditioning/",
    "title": "Best Houseplants for Air-Conditioned Rooms That Handle Dry Air",
    "intent": "best",
@@ -153,7 +136,7 @@
     "methodology"
    ],
    "affiliate_links": 14,
-   "clicks_28d": 2
+   "clicks_28d": 1
   },
   {
    "url": "https://plantastichaven.com/houseplant-subscription-boxes/",
@@ -362,6 +345,17 @@
    "clicks_28d": 0
   },
   {
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "title": "Philodendron Dripping Water? Guttation vs. Overwatering",
+   "intent": "vs",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 2,
+   "clicks_28d": 0
+  },
+  {
    "url": "https://plantastichaven.com/houseplants-with-colorful-foliage/",
    "title": "17 Colorful Houseplants to Brighten Any Space [2026 Update]",
    "intent": "list",
@@ -374,7 +368,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "year": 2026,
   "audited": 161,
   "wordpress_day": "2026-12-18",

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "links": [
   {
    "source": "https://efficientgptprompts.com/",
@@ -12,33 +12,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/biographical-story-ideas/",
-   "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/character-conflict-scenarios/",
-   "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/crime-and-law-enforcement-plots/",
-   "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/culturally-diverse-narratives/",
    "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
    "status": 301,
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",

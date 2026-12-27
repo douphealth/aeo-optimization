@@ -583,5 +583,37 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-27",
+  "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
+  "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "not saved: the page is noindexed (header+meta; live look, 2026-12-27): no write, link or inspection (C36.C)",
+  "anchors_sig": "44a4e1c9bf",
+  "anchor": "Do Ultrasonic Mouse Repellents Work for Mice?",
+  "how": "related"
+ },
+ {
+  "date": "2026-12-27",
+  "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-27",
+  "url": "https://micegoneguide.com/mouse-removal/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-27",
+  "url": "https://micegoneguide.com/about-us/",
+  "fix": "meta_trim",
+  "result": "skipped",
+  "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
  }
 ]

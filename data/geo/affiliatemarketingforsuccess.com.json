@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "version": 1,
  "site": "affiliatemarketingforsuccess.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-26",
-   "end": "2026-12-23",
+   "start": "2026-11-27",
+   "end": "2026-12-24",
    "age_days": 3,
    "queries": 1,
    "pages": 1,
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-27",
    "end": "2026-12-24",
-   "age_days": 2,
+   "age_days": 3,
    "page_queries": 78,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-21",
-   "end": "2026-12-25",
+   "start": "2026-11-22",
+   "end": "2026-12-26",
    "age_days": 1,
    "stale": false
   },
@@ -33,8 +33,8 @@
    "status": "ok",
    "pages": 88,
    "important": 20,
-   "checked_oldest": "2026-12-20",
-   "checked_newest": "2026-12-26",
+   "checked_oldest": "2026-12-21",
+   "checked_newest": "2026-12-27",
    "age_days": 6,
    "v2_rows": 88,
    "full_text": false,
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 25,
+   "age_days": 26,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-26"
+   "updated": "2026-12-27"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,12 +80,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-21",
-   "end": "2026-12-25"
+   "start": "2026-11-22",
+   "end": "2026-12-26"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 10,
-  "pages_with_sessions": 7,
+  "sessions": 8,
+  "pages_with_sessions": 6,
   "unattributed_sessions": 0,
   "pages": [
    {
@@ -99,18 +99,6 @@
      "l.meta.ai": 3
     },
     "google_index": "URL is unknown to Google"
-   },
-   {
-    "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/the-ultimate-guide-to-affiliate-marketing",
-    "sessions": 2,
-    "key_events": 0,
-    "assistant_channel": 2,
-    "first": "2026-11-21",
-    "last": "2026-11-21",
-    "sources": {
-     "chatgpt.com": 2
-    },
-    "google_index": null
    },
    {
     "url": "https://affiliatemarketingforsuccess.com/",
@@ -178,7 +166,7 @@
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
    "inspected": 5,
    "not_indexed": 4,
-   "not_inspected": 2
+   "not_inspected": 1
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
@@ -696,7 +684,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 2,
+  "age_days": 3,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -890,18 +878,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-26",
+  "crawled": "2026-12-27",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-28",
-   "end": "2026-12-25"
+   "start": "2026-11-29",
+   "end": "2026-12-26"
   },
   "prior": {
-   "start": "2026-10-31",
-   "end": "2026-11-27"
+   "start": "2026-11-01",
+   "end": "2026-11-28"
   },
   "sessions": 5,
   "prior_sessions": 15,
@@ -999,8 +987,8 @@
   },
   "losses": [],
   "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-23 now)",
-  "updated": "2026-12-26"
+  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-24 now)",
+  "updated": "2026-12-27"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1161,7 +1149,7 @@
    "page": "https://affiliatemarketingforsuccess.com/blogging/best-topics-on-your-digital-marketing-blog",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-28..2026-12-25: 1 AI-assistant session (perplexity.ai); URL Inspection: Crawled - currently not indexed",
+   "evidence": "GA4 2026-11-29..2026-12-26: 1 AI-assistant session (perplexity.ai); URL Inspection: Crawled - currently not indexed",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -1177,7 +1165,7 @@
    "page": "https://affiliatemarketingforsuccess.com/contact-us",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-28..2026-12-25: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-29..2026-12-26: 1 AI-assistant session (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -1193,7 +1181,7 @@
    "page": "https://affiliatemarketingforsuccess.com/review/systeme-io-affiliate-program-review",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-28..2026-12-25: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-11-29..2026-12-26: 1 AI-assistant session (perplexity); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 1,
    "est": "est. 1 ai sessions at stake (measured demand on this page, not a forecast)",
