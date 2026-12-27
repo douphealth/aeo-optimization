@@ -148,6 +148,9 @@ Non-overlapping estimate: **+1219 organic clicks a month** across 17 pages after
 
 ## Changelog
 
+- 2026-12-27 GSC inspection of https://gearuptogrow.com/blog/: indexed
+- 2026-12-27 GSC inspection of https://gearuptogrow.com/habits/: indexed
+- 2026-12-27 GSC inspection of https://gearuptogrow.com/productivity/best-habit-tracker-apps/: indexed
 - 2026-12-26 GSC inspection of https://gearuptogrow.com/: indexed
 - 2026-12-26 rechecked https://gearuptogrow.com/focus-habit-reset/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-26 rechecked https://gearuptogrow.com/growth-plan/; re-check of an open row; fixes: add Article/BlogPosting schema
@@ -225,10 +228,7 @@ Non-overlapping estimate: **+1219 organic clicks a month** across 17 pages after
 - 2026-12-20 published https://gearuptogrow.com/focus-habit-reset/; indexing: GSC inspection queued for 2026-12-22; fixes: add Article/BlogPosting schema
 - 2026-12-20 published https://gearuptogrow.com/guides/; indexing: GSC inspection queued for 2026-12-22
 - 2026-12-20 published https://gearuptogrow.com/growth-plan/; indexing: GSC inspection queued for 2026-12-22; fixes: add Article/BlogPosting schema
-- 2026-12-20 GSC inspection of https://gearuptogrow.com/personal-development/success-habits/: Crawled - currently not indexed
-- 2026-12-20 GSC inspection of https://gearuptogrow.com/productivity/productivity-extensions/: indexed
-- 2026-12-20 GSC inspection of https://gearuptogrow.com/focus/: indexed
-_… 225 older lines in data/sections/gearuptogrow.com/_
+_… 228 older lines in data/sections/gearuptogrow.com/_
 
 ## Entity audit
 

@@ -1,3 +1,14 @@
+- 2026-12-27 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-29
+- 2026-12-27 published https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/; indexing: GSC inspection queued for 2026-12-28
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/: indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/faq/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/: Crawled - currently not indexed
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-28
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; indexing: GSC inspection queued for 2026-12-27
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-27

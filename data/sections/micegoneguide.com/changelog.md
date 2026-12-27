@@ -1,3 +1,7 @@
+- 2026-12-27 rechecked https://micegoneguide.com/editorial-policy-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-27 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-27 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
+- 2026-12-27 rechecked https://micegoneguide.com/safety-disclaimer-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-26 rechecked https://micegoneguide.com/mouse-elimination-plan/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-25 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-25 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)

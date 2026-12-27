@@ -1,3 +1,20 @@
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-dry-nose/: Discovered - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/are-french-bulldogs-hypoallergenic/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/common-french-bulldog-breathing-issues/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/digging-deterrents-for-french-bulldogs/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-behavior-issues-guide/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-care-guide/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-heat-cycle-guide/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-hydration-tips/: Discovered - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-life-jacket-guide/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-puppy-nutrition/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-rescue-and-adoption/: Discovered - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/: Discovered - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/homemade-dog-treat-recipes-french-bulldogs/: Discovered - currently not indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/supplements-for-french-bulldogs-what-you-need-to-know/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/: indexed
+- 2026-12-27 GSC inspection of https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/: Crawled - currently not indexed
+- 2026-12-27 rechecked https://frenchyfab.com/french-bulldog-genetic-testing-complete-guide/; re-check of an open row; fixes: shorten the title (82 chars); set an og:image from the page, not the site logo
 - 2026-12-26 published https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/; indexing: GSC inspection queued for 2026-12-27; fixes: set an og:image from the page, not the site logo
 - 2026-12-26 published https://frenchyfab.com/french-bulldog-mixes-guide/; indexing: GSC Crawled - currently not indexed; fixes: set an og:image from the page, not the site logo
 - 2026-12-26 published https://frenchyfab.com/care-plan-quiz/; indexing: GSC Discovered - currently not indexed

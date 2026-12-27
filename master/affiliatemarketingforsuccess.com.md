@@ -155,6 +155,17 @@ Non-overlapping estimate: **+3277 organic clicks a month** across 42 pages after
 
 ## Changelog
 
+- 2026-12-27 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-29
+- 2026-12-27 published https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/; indexing: GSC inspection queued for 2026-12-28
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/: indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/: Crawled - currently not indexed
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/faq/: URL is unknown to Google
+- 2026-12-27 GSC inspection of https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/: Crawled - currently not indexed
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-28
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/; indexing: GSC inspection queued for 2026-12-27
 - 2026-12-26 published https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/; indexing: GSC inspection queued for 2026-12-27
@@ -224,18 +235,7 @@ Non-overlapping estimate: **+3277 organic clicks a month** across 42 pages after
 - 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/: URL is unknown to Google
 - 2026-12-24 rechecked https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog/; re-check of an open row; fixes: add to the sitemap
 - 2026-12-23 published https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; indexing: GSC inspection queued for 2026-12-24; fixes: shorten the title (68 chars)
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-25
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/scalenut-review/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/clickfunnels/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/copy-ai-review/; indexing: GSC inspection queued for 2026-12-24; fixes: shorten the title (77 chars)
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/pictory-ai-review/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/marketmuse-review/; indexing: GSC inspection queued for 2026-12-24; fixes: shorten the title (94 chars)
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/ai/originality-ai-review/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/review/quillbot-review/; indexing: GSC inspection queued for 2026-12-24
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/; indexing: GSC inspection queued for 2026-12-24; fixes: set an og:image from the page, not the site logo
-- 2026-12-23 published https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/; indexing: GSC inspection queued for 2026-12-24; fixes: shorten the title (70 chars)
-_… 293 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 304 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 
