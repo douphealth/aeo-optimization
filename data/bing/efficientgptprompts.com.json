@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-21",
- "sitemap_urls": 470,
+ "updated": "2026-12-28",
+ "sitemap_urls": 467,
  "source": "api",
- "pulled": "2026-12-21",
- "crawl_end": "2026-12-20",
- "in_index": 573,
- "in_index_28d_ago": 535,
- "crawled_7d": 1791,
+ "pulled": "2026-12-28",
+ "crawl_end": "2026-12-27",
+ "in_index": 586,
+ "in_index_28d_ago": 550,
+ "crawled_7d": 1583,
  "code_5xx": 2,
- "code_4xx": 9,
- "blocked_by_robots": 45,
+ "code_4xx": 19,
+ "blocked_by_robots": 51,
  "code_5xx_7d_ago": 2,
  "code_5xx_28d_ago": 2,
- "crawled_per_day": 256,
+ "crawled_per_day": 226,
  "in_index_trend": [
-  {
-   "date": "2026-09-27",
-   "in_index": 401
-  },
   {
    "date": "2026-10-04",
    "in_index": 457
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-20",
    "in_index": 573
+  },
+  {
+   "date": "2026-12-27",
+   "in_index": 586
   }
  ],
  "issue_urls": 0,
@@ -74,9 +74,9 @@
  "sitemap_redirects": [],
  "bing_pages_outside_sitemap": [
   {
-   "url": "https://efficientgptprompts.com/journey-through-time-prompts/",
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
    "clicks": 1.0,
-   "impressions": 2.0
+   "impressions": 11.0
   },
   {
    "url": "https://efficientgptprompts.com/category/young-adult-ya-writing-prompts/",
@@ -85,13 +85,13 @@
   }
  ],
  "traffic": {
-  "end": "2026-12-19",
-  "clicks": 43,
-  "clicks_prior": 36,
-  "impressions": 4292,
-  "impressions_prior": 4542
+  "end": "2026-12-26",
+  "clicks": 37,
+  "clicks_prior": 35,
+  "impressions": 4021,
+  "impressions_prior": 4261
  },
- "submitted_7d": 384,
+ "submitted_7d": 439,
  "submitted_total": 491,
  "findings": [],
  "evaluated": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -21,9 +21,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -177,9 +177,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-06",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -281,9 +281,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -359,9 +359,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -411,9 +411,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -437,9 +437,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -463,9 +463,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -645,9 +645,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -671,9 +671,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -697,9 +697,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -879,9 +879,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -931,9 +931,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -983,9 +983,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1009,9 +1009,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1061,9 +1061,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1087,9 +1087,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1231,6 +1231,15 @@
    "to": "\"Marketing Success\" → https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-success/; confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-11",
+   "early": {
+    "label": "early",
+    "window": "2026-11-20..2026-12-03 vs 2026-12-05..2026-12-18",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-27",
@@ -1248,6 +1257,15 @@
    "to": "meta description cut from 161 to 120 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1265,12 +1283,21 @@
    "to": "meta description cut from 164 to 125 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1282,6 +1309,15 @@
    "to": "meta description cut from 164 to 139 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1299,6 +1335,15 @@
    "to": "meta description cut from 170 to 88 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1316,12 +1361,21 @@
    "to": "meta description cut from 188 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1333,12 +1387,21 @@
    "to": "meta description cut from 185 to 110 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1350,6 +1413,15 @@
    "to": "meta description cut from 172 to 123 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1367,6 +1439,15 @@
    "to": "meta description cut from 187 to 100 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1384,6 +1465,15 @@
    "to": "meta description cut from 195 to 108 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1401,6 +1491,15 @@
    "to": "meta description cut from 168 to 94 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1418,6 +1517,15 @@
    "to": "meta description cut from 207 to 120 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1435,6 +1543,15 @@
    "to": "meta description cut from 168 to 152 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1452,12 +1569,21 @@
    "to": "meta description cut from 174 to 96 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1469,12 +1595,21 @@
    "to": "meta description cut from 162 to 76 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1486,6 +1621,15 @@
    "to": "10 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1503,12 +1647,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1520,6 +1673,15 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1537,12 +1699,21 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-27",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-27",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1554,12 +1725,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1571,12 +1751,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1588,12 +1777,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1604,7 +1802,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1613,7 +1820,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1622,7 +1838,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1631,7 +1856,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1640,7 +1874,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1649,7 +1892,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-05",
@@ -1658,7 +1910,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-12"
+   "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-06",
@@ -1668,6 +1929,15 @@
    "to": "meta description cut from 188 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1685,6 +1955,15 @@
    "to": "meta description cut from 198 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1702,12 +1981,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1719,6 +2007,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -1735,7 +2032,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-13"
+   "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-06",
@@ -1744,7 +2050,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-13"
+   "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-06",
@@ -1753,7 +2068,16 @@
    "from": "",
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-13"
+   "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-01",
@@ -1775,9 +2099,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1801,9 +2125,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1889,9 +2213,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1915,9 +2239,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1932,9 +2256,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1994,9 +2318,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2037,9 +2361,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2054,9 +2378,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2088,9 +2412,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2131,9 +2455,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-06-23",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2210,9 +2534,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2227,9 +2551,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2244,9 +2568,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2329,9 +2653,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2346,9 +2670,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2363,9 +2687,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2414,9 +2738,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2465,9 +2789,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2585,9 +2909,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-15",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -2621,9 +2945,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2706,7 +3030,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-10",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -2724,7 +3048,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-10",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4038,7 +4362,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4056,7 +4380,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4074,7 +4398,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4290,7 +4614,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-25",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4308,7 +4632,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-25",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4326,7 +4650,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-25",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4344,7 +4668,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4362,7 +4686,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -4380,7 +4704,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-15",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -5067,6 +5391,402 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
+   "type": "edit:title",
+   "from": "Affiliate SEO: Rank Helpful Content in 2026",
+   "to": "Affiliate SEO: Indexation, Rankings & AI Visibility",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
+   "type": "edit:h1",
+   "from": "Affiliate SEO: A Practical System for Helpful Rankings",
+   "to": "Affiliate SEO: Indexation, Rankings & AI Visibility",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-use-seo-for-affiliate-marketing/",
+   "type": "edit:meta",
+   "from": "Build affiliate SEO around crawlability, intent, evidence, entities, internal links, mobile UX, disclosure, AI extraction, and qualified conversion tracking.",
+   "to": "Diagnose affiliate SEO issues with URL inspection, crawl and canonical checks, intent mapping, useful content and measurable AI search visibility.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "type": "edit:title",
+   "from": "ConvertKit Pricing: The $1,440 Mistake You're Making",
+   "to": "ConvertKit (Kit) Pricing 2026: Free, Creator and Pro Plans",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "type": "edit:h1",
+   "from": "ConvertKit Pricing: Plans, Hidden Costs & Savings",
+   "to": "ConvertKit (Kit) Pricing: Plans, Limits & Real Costs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/",
+   "type": "edit:meta",
+   "from": "Uncover ConvertKit pricing secrets. See when to upgrade, top features, & how to save $1,440/year—based on real data from 500+ creators.",
+   "to": "ConvertKit is now Kit. Free covers up to 10,000 subscribers, Creator starts at $39/month and Pro at $79/month. See the price tiers and billing rules.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/automate-your-blog-with-artificial-intelligence/",
+   "type": "edit:meta",
+   "from": "Discover how to automate your blog with AI in 2025. Save time, boost content output, and enhance quality effortlessly. Start your AI blogging journey today!",
+   "to": "How to automate your blog with AI step by step: what it really means, workflows to try, a tool comparison and no-code setup.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-17",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
+   "type": "edit:title",
+   "from": "Best Affiliate Marketing Tools 2026: Lean Stack by Stage",
+   "to": "Best Affiliate Marketing Tools: Lean Stack by Stage",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-17",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-tools/",
+   "type": "edit:h1",
+   "from": "Best Affiliate Marketing Tools 2026: The Lean Stack by Stage",
+   "to": "Best Affiliate Marketing Tools: The Lean Stack by Stage",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "type": "edit:title",
+   "from": "NeuronWriter Review 2026: NLP Content Scoring, Pricing & Alternatives",
+   "to": "NeuronWriter Review: NLP Content Scoring, Pricing & Alternatives",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/review/neuronwriter-review/",
+   "type": "edit:meta",
+   "from": "A 2026 NeuronWriter review covering NLP content scoring, plan limits and quotas, workflow, pricing, limitations, and honest alternatives.",
+   "to": "A hands-on NeuronWriter review covering NLP content scoring, plan limits and quotas, workflow, pricing, limitations, and honest alternatives.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/",
+   "type": "edit:meta",
+   "from": "Discover the essentials of Zero-Click Affiliate Marketing and adapt your strategy to thrive in a no-click search world.",
+   "to": "Zero-click affiliate marketing: influence purchases inside snippets and AI answers when searches end without a click. Dated data, honest limits, practical steps",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
+   "type": "edit:meta",
+   "from": "Learn how to add affiliate links on Pinterest safely, choose a compliant Pin strategy, create useful content, track sales and calculate your expected profit.",
+   "to": "How to earn money on Pinterest with affiliate links: check your program allows it, where to paste the link, what to disclose, plus an earnings calculator.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
+   "type": "edit:meta",
+   "from": "Learn how to start Instagram affiliate marketing, use eligible links and disclosures, create useful Reels and Stories, and track real commissions.",
+   "to": "Affiliate marketing strategies for Instagram: which Reels, carousels and Stories to make, where links can be tapped, how to disclose and track real sales.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing Timeline: 73% Fail Before This",
+   "to": "How Long to Succeed in Affiliate Marketing: Realistic Timeline",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/",
+   "type": "edit:meta",
+   "from": "Learn how to become an affiliate marketer in 2025 with actionable steps. Discover timelines, niche selection, and traffic strategies. Start earning today!",
+   "to": "How long does affiliate marketing take? What decides the timeline, a 90-day starter plan, common myths, and which numbers to check first.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-27",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-promote-affiliate-products-without-a-website/",
+   "type": "edit:meta",
+   "from": "Discover 7 proven methods to succeed in affiliate marketing without a website. Leverage Instagram, email, and more to earn passive income in 2025. Start now!",
+   "to": "9 ways to promote affiliate products without a website: YouTube, short video, Pinterest, email, communities, podcasts and more.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/",
+   "type": "edit:meta",
+   "from": "Rank higher in 2025! Follow our step-by-step guide to write SEO-optimized blog posts that drive more traffic. Start writing today!",
+   "to": "Write blog posts that can rank: intent matching, keyword research, structure, on-page SEO, promotion and measurement. Practical workflow, honest limits.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/",
+   "type": "edit:meta",
+   "from": "Discover proven strategies to make money with ClickBank in 2025. Learn how to find profitable products, avoid common pitfalls, and start earning fast.",
+   "to": "How to make money with ClickBank: choose products, build bridge pages and avoid the old strategies that no longer work.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/",
+   "type": "edit:meta",
+   "from": "Discover the best affiliate networks of 2025, handpicked for beginners & intermediate marketers.",
+   "to": "How to choose and join an affiliate network: compare the main platforms, how they pay and which ones suit beginners.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-20",
+   "url": "https://affiliatemarketingforsuccess.com/faq/",
+   "type": "edit:title",
+   "from": "Affiliate Marketing FAQ: 28 Most Common Questions Answered - Affiliate Marketing",
+   "to": "Affiliate Marketing FAQ: 28 Most Common Questions Answered - Affiliate Marketing for Success",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://affiliatemarketingforsuccess.com/recommended-tools-for-affiliate-site-builders/",
+   "type": "edit:title",
+   "from": "Best Affiliate Marketing Tools for Beginners (2026)",
+   "to": "Best Affiliate Marketing Tools for Beginners",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -5086,7 +5806,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 7
+   "early": 8
   },
   "fix:meta_trim": {
    "changes": 16,
@@ -5095,7 +5815,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 16
   },
   "fix:internal_redirect": {
    "changes": 31,
@@ -5104,7 +5824,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 19
   },
   "action:docs pass": {
    "changes": 2,
@@ -5116,7 +5836,7 @@
    "early": 2
   },
   "edit:title": {
-   "changes": 41,
+   "changes": 48,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -5125,7 +5845,7 @@
    "early": 0
   },
   "edit:h1": {
-   "changes": 61,
+   "changes": 64,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -5134,7 +5854,7 @@
    "early": 0
   },
   "edit:meta": {
-   "changes": 13,
+   "changes": 25,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -5166,13 +5886,13 @@
    "units": 37,
    "mixed": 27,
    "confounded": 10,
-   "waiting": 10,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 9,
+    "waiting": 4,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 3,
+    "confounded": 8,
     "mixed": 25,
     "crawl": {
      "n": 0,
@@ -5214,19 +5934,19 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (10 still in their window, 27 mixed with other changes, 10 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 27 mixed with other changes, 10 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 26,
    "mixed": 13,
    "confounded": 13,
-   "waiting": 13,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 4,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 9,
+    "confounded": 13,
     "mixed": 13,
     "crawl": {
      "n": 0,
@@ -5268,19 +5988,19 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (13 still in their window, 13 mixed with other changes, 13 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 13 mixed with other changes, 13 overlap a Google update)"
   },
   "internal_404": {
    "units": 17,
    "mixed": 9,
    "confounded": 8,
-   "waiting": 8,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 8,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 8,
     "mixed": 9,
     "crawl": {
      "n": 0,
@@ -5322,7 +6042,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (8 still in their window, 9 mixed with other changes, 8 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 8 overlap a Google update)"
   },
   "meta_trim": {
    "units": 16,
@@ -5437,7 +6157,7 @@
    "units": 40,
    "mixed": 31,
    "confounded": 9,
-   "waiting": 9,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -5485,7 +6205,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (9 still in their window, 31 mixed with other changes, 9 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 31 mixed with other changes, 9 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -5553,13 +6273,13 @@
    "units": 3,
    "mixed": 1,
    "confounded": 2,
-   "waiting": 2,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 2,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 2,
     "mixed": 1,
     "crawl": {
      "n": 0,
@@ -5601,7 +6321,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 1 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 2 overlap a Google update)"
   },
   "consolidate": {
    "units": 0,
@@ -5721,7 +6441,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -5737,91 +6457,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5845,6 +6483,66 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -5858,6 +6556,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5881,9 +6613,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -5894,6 +6634,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5917,6 +6691,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -5932,6 +6714,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

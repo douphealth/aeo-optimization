@@ -51,7 +51,7 @@
  },
  "334": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-20",
+  "day": "2026-12-28",
   "status": "done",
   "summary": "Article JSON-LD prepared for 5 of 5 page(s)",
   "prepared": "data/prepared/mysticaldigits.com/article-schema-334.json",
@@ -59,7 +59,7 @@
   "covered": 5,
   "of": 5,
   "prepared_items": 5,
-  "batch_seconds": 0.616142,
+  "batch_seconds": 0.000987,
   "batch_rows": 1
  },
  "335": {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -102,7 +102,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -180,7 +180,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -206,7 +206,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -232,7 +232,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -284,7 +284,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -307,9 +307,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-05",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -321,6 +321,15 @@
    "to": "\"evidence limits\" → https://micegoneguide.com/natural-mouse-repellents/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-02",
@@ -338,13 +347,22 @@
    "to": "\"removes mice\" → https://micegoneguide.com/safely-remove-mice/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -355,6 +373,15 @@
    "to": "\"Related: Natural Mouse Repellents: Evidence, Limits, and Safer Next Steps\" → https://micegoneguide.com/natural-mouse-repellents/ (no anchor phrase in any post)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-02",
@@ -372,13 +399,22 @@
    "to": "\"Related: How to Remove Mice Safely: Step-by-Step Control Without Making the Problem Worse\" → https://micegoneguide.com/safely-remove-mice/ (no anchor phrase in",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -392,7 +428,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -428,7 +464,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-26",
+    "before_crawl": "2026-12-16",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -462,7 +498,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 4
   },
   "edit:h1": {
    "changes": 3,
@@ -750,7 +786,7 @@
    "units": 10,
    "mixed": 9,
    "confounded": 1,
-   "waiting": 1,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -798,7 +834,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (1 still in their window, 9 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 1 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -1034,7 +1070,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -1050,91 +1086,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -1158,6 +1112,66 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -1171,6 +1185,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -1194,9 +1242,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -1207,6 +1263,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -1230,6 +1320,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -1245,6 +1343,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

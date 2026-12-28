@@ -1,6 +1,6 @@
 {
  "domain": "plantastichaven.com",
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -56,14 +56,14 @@
     "posts_edited_by_both_3d": 41,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 130,
-      "they_duplicated_us": 27,
-      "same_day": 5
+      "we_duplicated_them": 134,
+      "they_duplicated_us": 24,
+      "same_day": 4
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 58,
-      "they_duplicated_us": 23,
-      "same_day": 39
+      "we_duplicated_them": 78,
+      "they_duplicated_us": 10,
+      "same_day": 32
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 40,
@@ -75,14 +75,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 130,
-    "they_duplicated_us": 27,
-    "same_day": 5
+    "we_duplicated_them": 134,
+    "they_duplicated_us": 24,
+    "same_day": 4
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 58,
-    "they_duplicated_us": 23,
-    "same_day": 39
+    "we_duplicated_them": 78,
+    "they_duplicated_us": 10,
+    "same_day": 32
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 40,
@@ -93,14 +93,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 130,
-    "they_duplicated_us": 17,
-    "same_day": 5
+    "we_duplicated_them": 134,
+    "they_duplicated_us": 14,
+    "same_day": 4
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 58,
-    "they_duplicated_us": 23,
-    "same_day": 39
+    "we_duplicated_them": 78,
+    "they_duplicated_us": 10,
+    "same_day": 32
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -110,8 +110,10 @@
   }
  },
  "inspect_today": {
-  "left": 1750,
-  "used": {},
+  "left": 1732,
+  "used": {
+   "douphealth/aeo-optimization": 18
+  },
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

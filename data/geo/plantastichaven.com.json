@@ -1,41 +1,41 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "version": 1,
  "site": "plantastichaven.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-27",
-   "end": "2026-12-24",
+   "start": "2026-11-28",
+   "end": "2026-12-25",
    "age_days": 3,
-   "queries": 3101,
-   "pages": 174,
+   "queries": 3132,
+   "pages": 173,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-27",
    "end": "2026-12-24",
-   "age_days": 3,
+   "age_days": 4,
    "page_queries": 167,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-22",
-   "end": "2026-12-26",
+   "start": "2026-11-23",
+   "end": "2026-12-27",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 161,
-   "important": 26,
+   "important": 27,
    "checked_oldest": "2026-12-24",
-   "checked_newest": "2026-12-27",
-   "age_days": 3,
+   "checked_newest": "2026-12-28",
+   "age_days": 4,
    "v2_rows": 161,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 26,
+   "age_days": 27,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-27"
+   "updated": "2026-12-28"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-22",
-   "end": "2026-12-26"
+   "start": "2026-11-23",
+   "end": "2026-12-27"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 6,
@@ -146,47 +146,47 @@
   },
   "top_search_pages_without": {
    "note": "search pages with no AI-assistant session measured in the period (not proof that no AI answer cites them)",
-   "count": 175,
+   "count": 174,
    "pages": [
     {
      "url": "https://plantastichaven.com/houseplants-for-low-light/",
      "clicks": 0,
-     "impressions": 1437
+     "impressions": 1265
     },
     {
      "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
      "clicks": 0,
-     "impressions": 736
+     "impressions": 733
     },
     {
      "url": "https://plantastichaven.com/yellow-house-plants/",
      "clicks": 5,
-     "impressions": 333
+     "impressions": 336
     },
     {
      "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
      "clicks": 0,
-     "impressions": 434
+     "impressions": 438
     },
     {
-     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-     "clicks": 0,
-     "impressions": 382
+     "url": "https://plantastichaven.com/monstera-care-guide/",
+     "clicks": 1,
+     "impressions": 367
     },
     {
      "url": "https://plantastichaven.com/terrarium-building-for-beginners/",
      "clicks": 4,
-     "impressions": 215
+     "impressions": 231
+    },
+    {
+     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
+     "clicks": 0,
+     "impressions": 381
     },
     {
      "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
      "clicks": 0,
-     "impressions": 363
-    },
-    {
-     "url": "https://plantastichaven.com/monstera-care-guide/",
-     "clicks": 0,
-     "impressions": 363
+     "impressions": 341
     }
    ]
   },
@@ -210,21 +210,21 @@
   "pages": [
    {
     "url": "https://plantastichaven.com/houseplants-for-low-light/",
-    "impressions": 1437,
+    "impressions": 1265,
     "clicks": 0,
-    "queries": 150,
+    "queries": 151,
     "intents": {
      "core": {
       "queries": 92,
-      "impressions": 858
+      "impressions": 692
      },
      "for_audience": {
       "queries": 32,
-      "impressions": 343
+      "impressions": 340
      },
      "best": {
-      "queries": 26,
-      "impressions": 181
+      "queries": 27,
+      "impressions": 177
      }
     },
     "coverage": "lead+faq",
@@ -261,28 +261,24 @@
       "seen": false
      }
     ],
-    "not_seen_total": 17,
-    "not_seen_impressions": 162,
+    "not_seen_total": 18,
+    "not_seen_impressions": 161,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
    {
     "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
-    "impressions": 736,
+    "impressions": 733,
     "clicks": 0,
-    "queries": 8,
+    "queries": 7,
     "intents": {
      "how": {
       "queries": 3,
-      "impressions": 518
+      "impressions": 516
      },
      "core": {
       "queries": 4,
       "impressions": 208
-     },
-     "when": {
-      "queries": 1,
-      "impressions": 1
      }
     },
     "coverage": "unknown",
@@ -291,17 +287,17 @@
     "not_seen": [],
     "not_seen_total": 0,
     "not_seen_impressions": 0,
-    "unknown_total": 4,
-    "unknown_impressions": 519
+    "unknown_total": 3,
+    "unknown_impressions": 516
    },
    {
     "url": "https://plantastichaven.com/mold-on-houseplant-soil/",
-    "impressions": 434,
+    "impressions": 438,
     "clicks": 0,
-    "queries": 121,
+    "queries": 125,
     "intents": {
      "core": {
-      "queries": 101,
+      "queries": 104,
       "impressions": 266
      },
      "how": {
@@ -309,8 +305,8 @@
       "impressions": 10
      },
      "why": {
-      "queries": 7,
-      "impressions": 9
+      "queries": 8,
+      "impressions": 10
      },
      "best": {
       "queries": 3,
@@ -327,7 +323,7 @@
     },
     "coverage": "lead+faq",
     "coverage_confidence": "low",
-    "seen": 8,
+    "seen": 9,
     "not_seen": [
      {
       "q": "how to get rid of mold in houseplant soil",
@@ -365,13 +361,13 @@
    },
    {
     "url": "https://plantastichaven.com/house-plants-with-purple-leaves/",
-    "impressions": 382,
+    "impressions": 381,
     "clicks": 0,
-    "queries": 78,
+    "queries": 79,
     "intents": {
      "core": {
-      "queries": 76,
-      "impressions": 264
+      "queries": 77,
+      "impressions": 261
      },
      "examples": {
       "queries": 2,
@@ -396,42 +392,14 @@
     "unknown_impressions": 0
    },
    {
-    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
-    "impressions": 363,
-    "clicks": 0,
-    "queries": 7,
-    "intents": {
-     "how": {
-      "queries": 4,
-      "impressions": 139
-     },
-     "when": {
-      "queries": 1,
-      "impressions": 115
-     },
-     "core": {
-      "queries": 2,
-      "impressions": 26
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 5,
-    "not_seen": [],
-    "not_seen_total": 0,
-    "not_seen_impressions": 0,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
     "url": "https://plantastichaven.com/monstera-care-guide/",
-    "impressions": 363,
-    "clicks": 0,
+    "impressions": 367,
+    "clicks": 1,
     "queries": 19,
     "intents": {
      "how": {
       "queries": 3,
-      "impressions": 299
+      "impressions": 306
      },
      "core": {
       "queries": 15,
@@ -460,18 +428,99 @@
     "unknown_impressions": 0
    },
    {
+    "url": "https://plantastichaven.com/how-to-start-a-philodendron/",
+    "impressions": 341,
+    "clicks": 0,
+    "queries": 7,
+    "intents": {
+     "how": {
+      "queries": 4,
+      "impressions": 133
+     },
+     "when": {
+      "queries": 1,
+      "impressions": 114
+     },
+     "core": {
+      "queries": 2,
+      "impressions": 26
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 5,
+    "not_seen": [],
+    "not_seen_total": 0,
+    "not_seen_impressions": 0,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
+    "url": "https://plantastichaven.com/yellow-house-plants/",
+    "impressions": 336,
+    "clicks": 5,
+    "queries": 47,
+    "intents": {
+     "troubleshoot": {
+      "queries": 40,
+      "impressions": 128
+     },
+     "core": {
+      "queries": 7,
+      "impressions": 7
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 0,
+    "not_seen": [
+     {
+      "q": "yellow indoor plants",
+      "intent": "troubleshoot",
+      "impressions": 39,
+      "position": 26.9,
+      "seen": false
+     },
+     {
+      "q": "yellow house plants",
+      "intent": "troubleshoot",
+      "impressions": 25,
+      "position": 30.0,
+      "seen": false
+     },
+     {
+      "q": "house plants with yellow flowers",
+      "intent": "troubleshoot",
+      "impressions": 5,
+      "position": 37.4,
+      "seen": false
+     },
+     {
+      "q": "yellow flower house plant",
+      "intent": "troubleshoot",
+      "impressions": 5,
+      "position": 29.6,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 40,
+    "not_seen_impressions": 128,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
     "url": "https://plantastichaven.com/are-spider-plants-toxic-to-cats/",
-    "impressions": 339,
+    "impressions": 327,
     "clicks": 0,
     "queries": 80,
     "intents": {
      "yes_no": {
       "queries": 38,
-      "impressions": 155
+      "impressions": 151
      },
      "core": {
       "queries": 42,
-      "impressions": 142
+      "impressions": 134
      }
     },
     "coverage": "lead+faq",
@@ -488,8 +537,8 @@
      {
       "q": "are spider plants poisonous to cats",
       "intent": "yes_no",
-      "impressions": 9,
-      "position": 61.4,
+      "impressions": 8,
+      "position": 60.2,
       "seen": false
      },
      {
@@ -508,60 +557,7 @@
      }
     ],
     "not_seen_total": 19,
-    "not_seen_impressions": 61,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://plantastichaven.com/yellow-house-plants/",
-    "impressions": 333,
-    "clicks": 5,
-    "queries": 48,
-    "intents": {
-     "troubleshoot": {
-      "queries": 41,
-      "impressions": 132
-     },
-     "core": {
-      "queries": 7,
-      "impressions": 7
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 0,
-    "not_seen": [
-     {
-      "q": "yellow indoor plants",
-      "intent": "troubleshoot",
-      "impressions": 42,
-      "position": 26.4,
-      "seen": false
-     },
-     {
-      "q": "yellow house plants",
-      "intent": "troubleshoot",
-      "impressions": 25,
-      "position": 27.6,
-      "seen": false
-     },
-     {
-      "q": "yellow flower house plant",
-      "intent": "troubleshoot",
-      "impressions": 5,
-      "position": 29.6,
-      "seen": false
-     },
-     {
-      "q": "house plants with yellow flowers",
-      "intent": "troubleshoot",
-      "impressions": 4,
-      "position": 35.8,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 41,
-    "not_seen_impressions": 132,
+    "not_seen_impressions": 60,
     "unknown_total": 0,
     "unknown_impressions": 0
    }
@@ -668,32 +664,32 @@
     {
      "q": "difference between fish tank and houseplant",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 67,
-     "position": 7.1
+     "impressions": 60,
+     "position": 7.0
     },
     {
      "q": "houseplant vs fish tank",
      "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 53,
-     "position": 8.4
-    },
-    {
-     "q": "fish tank vs houseplant",
-     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 45,
-     "position": 6.9
-    },
-    {
-     "q": "difference between houseplant and fish tank",
-     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
-     "impressions": 40,
-     "position": 7.9
+     "impressions": 47,
+     "position": 8.5
     },
     {
      "q": "airplane plant vs spider plant",
      "page": "https://plantastichaven.com/airplane-plant-vs-spider-plant/",
      "impressions": 37,
      "position": 5.7
+    },
+    {
+     "q": "difference between houseplant and fish tank",
+     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+     "impressions": 37,
+     "position": 7.8
+    },
+    {
+     "q": "fish tank vs houseplant",
+     "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
+     "impressions": 37,
+     "position": 7.0
     }
    ]
   }
@@ -701,7 +697,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 3,
+  "age_days": 4,
   "surfaces": 4,
   "conflicts": 0,
   "by_owner": {},
@@ -715,10 +711,10 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 25,
+  "checked": 26,
   "listed": 4,
   "unknown_rows": 0,
-  "known": 25,
+  "known": 26,
   "listed_known": 4,
   "first_hand_unknown": 0,
   "no_byline": 1,
@@ -728,7 +724,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 294,
+    "impressions": 290,
     "missing": [
      "first_hand",
      "author"
@@ -742,21 +738,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 277,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
-   },
-   {
-    "url": "https://plantastichaven.com/philodendron-red-emerald-care/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 0,
-    "impressions": 240,
+    "impressions": 254,
     "missing": [
      "first_hand",
      "own_images"
@@ -770,7 +752,21 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 220,
+    "impressions": 239,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://plantastichaven.com/philodendron-red-emerald-care/",
+    "intent": "",
+    "ai_sessions": 0,
+    "clicks": 0,
+    "impressions": 234,
     "missing": [
      "first_hand",
      "own_images"
@@ -784,15 +780,15 @@
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 25,
+  "checked": 26,
   "lead": {
-   "yes": 23,
+   "yes": 24,
    "partly": 2,
    "no": 0,
    "unknown": 0
   },
   "lead_measured": {
-   "yes": 21,
+   "yes": 22,
    "partly": 2,
    "no": 0
   },
@@ -804,7 +800,7 @@
   "pages": [
    {
     "url": "https://plantastichaven.com/houseplants-with-colorful-foliage/",
-    "question": "colorful indoor plants",
+    "question": "foliage house plants identification",
     "question_source": "title",
     "lead": "yes",
     "why": "answers in the first 70 words",
@@ -859,24 +855,24 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 27,
-  "ok": 27,
+  "checked": 28,
+  "ok": 28,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-27",
+  "crawled": "2026-12-28",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-11-29",
-   "end": "2026-12-26"
+   "start": "2026-11-30",
+   "end": "2026-12-27"
   },
   "prior": {
-   "start": "2026-11-01",
-   "end": "2026-11-28"
+   "start": "2026-11-02",
+   "end": "2026-11-29"
   },
   "sessions": 5,
   "prior_sessions": 1,
@@ -926,10 +922,10 @@
    }
   ],
   "eligible": {
-   "checked": 26,
-   "eligible": 20,
-   "index_and_crawl": 25,
-   "answer_first": 21
+   "checked": 27,
+   "eligible": 21,
+   "index_and_crawl": 26,
+   "answer_first": 22
   },
   "bing_ai": {
    "status": "missing",
@@ -939,9 +935,9 @@
    "queries": []
   },
   "losses": [],
-  "losses_status": "held",
-  "losses_reason": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-24 now)",
-  "updated": "2026-12-27"
+  "losses_status": "evaluated",
+  "losses_reason": null,
+  "updated": "2026-12-28"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -990,10 +986,10 @@
    "page": "https://plantastichaven.com/monstera-care-guide/",
    "owner": "agent",
    "effort": "S",
-   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 363 impressions, 0 clicks",
+   "evidence": "lead: partly (first 70 words state no answer); 0 of 7 FAQ answers do not answer first; 367 impressions, 1 clicks",
    "metric": "impressions",
-   "value": 363,
-   "est": "est. 363 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 367,
+   "est": "est. 367 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1006,10 +1002,10 @@
    "page": "https://plantastichaven.com/plant-light-requirements/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, author; 294 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, author; 290 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 294,
-   "est": "est. 294 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 290,
+   "est": "est. 290 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1022,10 +1018,10 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 277 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 254 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 277,
-   "est": "est. 277 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 254,
+   "est": "est. 254 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1038,30 +1034,14 @@
    "page": "https://plantastichaven.com/house-plants-in-fish-tank/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 277 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 254 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 277,
-   "est": "est. 277 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 254,
+   "est": "est. 254 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
    "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:plantastichaven.com/philodendron-red-emerald-care",
-   "kind": "original_evidence",
-   "action": "on /philodendron-red-emerald-care/, add what you tested, measured or photographed yourself",
-   "page": "https://plantastichaven.com/philodendron-red-emerald-care/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 240 impressions, 0 clicks",
-   "metric": "impressions",
-   "value": 240,
-   "est": "est. 240 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 5
   },
   {
    "key": "geo:original_evidence:plantastichaven.com/pothos-care-guide",
@@ -1070,10 +1050,26 @@
    "page": "https://plantastichaven.com/pothos-care-guide/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 220 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 239 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 220,
-   "est": "est. 220 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 239,
+   "est": "est. 239 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 5
+  },
+  {
+   "key": "geo:original_evidence:plantastichaven.com/philodendron-red-emerald-care",
+   "kind": "original_evidence",
+   "action": "on /philodendron-red-emerald-care/, add what you tested, measured or photographed yourself",
+   "page": "https://plantastichaven.com/philodendron-red-emerald-care/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 234 impressions, 0 clicks",
+   "metric": "impressions",
+   "value": 234,
+   "est": "est. 234 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1102,10 +1098,10 @@
    "page": "https://plantastichaven.com/houseplants-with-colorful-foliage/",
    "owner": "owner",
    "effort": "S",
-   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1 AI-assistant session (GA4); 186 impressions, 0 clicks",
+   "evidence": "heuristic: the first 70 words open with a product box or disclosure (\"a product box above the first paragraph\"); 1 AI-assistant session (GA4); 185 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 186,
-   "est": "est. 186 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 185,
+   "est": "est. 185 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

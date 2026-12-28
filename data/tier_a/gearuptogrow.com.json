@@ -1,22 +1,22 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "picked": [],
  "skipped": [
   {
    "url": "https://gearuptogrow.com/focus/",
-   "reason": "other writers re-dated 35 of 110 posts on this site in 7 days (32% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
   },
   {
    "url": "https://gearuptogrow.com/learning/",
-   "reason": "other writers re-dated 35 of 110 posts on this site in 7 days (32% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://gearuptogrow.com/productivity/end-procrastination/",
-   "reason": "other writers re-dated 35 of 110 posts on this site in 7 days (32% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
-   "reason": "other writers re-dated 35 of 110 posts on this site in 7 days (32% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "in the content_tier_a holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)"
   }
  ],
  "owner": [],
@@ -25,10 +25,10 @@
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 0.0,
-  "plan": 0.0,
+  "reads": 2.0,
+  "plan": 0.1,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 0.7
+  "posts_read": 2,
+  "seconds": 4.5
  }
 }

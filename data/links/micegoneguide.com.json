@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "suggestions": [
-  {
-   "target": "https://micegoneguide.com/natural-mouse-repellents/",
-   "title": "Natural Mouse Repellents: What Helps and What Fails",
-   "reason": "not indexed (crawled)",
-   "how": "related",
-   "est_clicks": 0.1,
-   "anchors": [
-    "Natural Mouse Repellents"
-   ],
-   "context": {},
-   "sources": [
-    {
-     "url": "https://micegoneguide.com/mouse-proofing/",
-     "title": "Mouse Proofing: Find and Seal Entry Gaps",
-     "relevance": 0.42,
-     "strength": 6.6,
-     "pagerank": 0.999,
-     "score": 3.216
-    }
-   ]
-  },
   {
    "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
    "title": "Do Ultrasonic Mouse Repellents Work for Mice?",
@@ -29,6 +8,10 @@
    "how": "related",
    "est_clicks": 0.0,
    "anchors": [
+    "do ultrasonic mouse repellents work",
+    "do electronic mice repellers work",
+    "do electronic mice repellents work",
+    "do ultrasonic mice repellers work",
     "Do Ultrasonic Mouse Repellents Work for Mice?"
    ],
    "context": {},
@@ -36,15 +19,15 @@
     {
      "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
      "title": "Mouse Control Tools & Safety Gear",
-     "relevance": 0.4,
+     "relevance": 0.38,
      "strength": 0.0,
      "pagerank": 0.0,
-     "score": 0.401
+     "score": 0.385
     }
    ]
   }
  ],
- "targets": 21,
+ "targets": 8,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -98,13 +81,13 @@
   {
    "url": "https://micegoneguide.com/natural-mouse-repellents/",
    "pagerank": 0.9995,
-   "inlinks": 35
+   "inlinks": 46
   }
  ],
  "corpus": 39,
- "checked": 17,
- "no_anchor": 15,
+ "checked": 7,
+ "no_anchor": 6,
  "anchor": 0,
- "related": 2,
+ "related": 1,
  "cap": 40
 }

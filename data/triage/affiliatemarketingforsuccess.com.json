@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-21",
- "urls": 947,
+ "updated": "2026-12-28",
+ "urls": 941,
  "counts": {
   "server-error": 35,
-  "indexable-not-indexed": 91,
+  "indexable-not-indexed": 88,
   "robots-blocked": 1,
-  "unclassified": 19,
+  "unclassified": 16,
   "redirect": 717,
   "missing-no-known-value": 82,
   "healthy-indexed": 1,
@@ -13,15 +13,16 @@
  },
  "risk": {
   "critical": 35,
-  "high": 26,
-  "medium": 884,
+  "high": 27,
+  "medium": 877,
   "low": 2
  },
  "status_sources": {
   "bing-last-crawl": 785,
-  "crawl": 92,
-  "none": 20,
-  "live": 50
+  "crawl": 88,
+  "none": 17,
+  "live": 50,
+  "google-inspection": 1
  },
  "live_checked": 50,
  "confirmed_5xx_count": 0,
@@ -538,12 +539,12 @@
   "outside": 238,
   "groups": {
    "lift_noindex": {
-    "count": 19,
+    "count": 13,
     "urls": [
      {
       "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-vs-grammarly/",
       "inlinks": 0,
-      "search_value": 0.3,
+      "search_value": 0.4,
       "noindex": null
      },
      {
@@ -553,58 +554,22 @@
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": true
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-publisher-tax-records-documentation/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/enhance-your-affiliate-marketing-content/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-create-an-affiliate-marketing-strategy/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-make-money-with-amazon-affiliate-marketing/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2025/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/ai/chatgpt-same-answers/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
-     },
-     {
       "url": "https://affiliatemarketingforsuccess.com/blogging/why-do-blogs-fail/",
       "inlinks": 0,
       "search_value": 0.1,
       "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/tools/commission-calculator/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-reviews/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-vs-dropshipping/",
@@ -614,12 +579,6 @@
      },
      {
       "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/amazon-associates-approval-checklist/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/earn-generous-commissions-with-walmart-affiliate-program/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
@@ -637,7 +596,13 @@
       "noindex": null
      },
      {
-      "url": "https://affiliatemarketingforsuccess.com/ai/turnitin-read-images/",
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-do-affiliate-marketing-on-shopify/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://affiliatemarketingforsuccess.com/affiliate-marketing/why-is-affiliate-marketing-so-hard/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
@@ -657,11 +622,20 @@
     ]
    },
    "merge_301": {
-    "count": 0,
-    "urls": []
+    "count": 1,
+    "urls": [
+     {
+      "url": "https://affiliatemarketingforsuccess.com/ai/ai-affiliate-marketing-strategies-2025/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://affiliatemarketingforsuccess.com/affiliate-marketing/ai-affiliate-marketing-2026/",
+      "similarity": 0.75
+     }
+    ]
    },
    "gone_410": {
-    "count": 219,
+    "count": 224,
     "urls": [
      {
       "url": "https://affiliatemarketingforsuccess.com/ai/large-language-models-comparison/",

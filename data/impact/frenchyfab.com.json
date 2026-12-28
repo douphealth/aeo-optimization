@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -21,9 +21,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-20",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -47,9 +47,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -73,9 +73,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -102,7 +102,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -177,9 +177,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-13",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -281,9 +281,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -307,9 +307,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -385,9 +385,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-07-18",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -411,9 +411,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -463,9 +463,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -489,9 +489,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -518,7 +518,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -544,7 +544,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -593,9 +593,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -619,9 +619,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -671,9 +671,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -697,9 +697,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -723,9 +723,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -749,9 +749,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -804,7 +804,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -827,9 +827,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -931,9 +931,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -960,7 +960,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -983,9 +983,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-12",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1009,9 +1009,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1116,7 +1116,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1165,9 +1165,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1191,9 +1191,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1257,12 +1257,21 @@
    "to": "meta description cut from 175 to 147 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1274,6 +1283,15 @@
    "to": "meta description cut from 170 to 82 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -1291,6 +1309,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1320,9 +1347,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1346,9 +1373,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1386,6 +1413,15 @@
    "to": "\"Frenchie sleeps\" → https://frenchyfab.com/french-bulldog-sleeping-habits/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1403,12 +1439,21 @@
    "to": "\"Related: Probiotics for French Bulldogs: What the Evidence Shows\" → https://frenchyfab.com/probiotics-french-bulldogs-guide/ (no anchor phrase in any post); no",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1420,12 +1465,21 @@
    "to": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1437,6 +1491,15 @@
    "to": "\"Related: French Bulldog Hydration Tips: Vet-Informed Guide\" → https://frenchyfab.com/french-bulldog-hydration-tips/ (no anchor phrase in any post); not visible",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1454,6 +1517,15 @@
    "to": "\"Related: Senior French Bulldog Nutrition: Step-by-Step Guide\" → https://frenchyfab.com/french-bulldog-diet-for-seniors/ (no anchor phrase in any post); not vis",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1471,12 +1543,21 @@
    "to": "\"Related: Safe Human Foods for French Bulldogs: List\" → https://frenchyfab.com/safe-human-foods-to-feed-your-french-bulldog/ (no anchor phrase in any post); not",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1488,6 +1569,15 @@
    "to": "\"Bulldog alone\" → https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1505,12 +1595,21 @@
    "to": "\"Related: French Bulldog Boundary Training: Limits, Doorways, Furniture, and Calm Practice\" → https://frenchyfab.com/french-bulldog-boundary-training/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1522,6 +1621,15 @@
    "to": "\"Related: French Bulldog Alone Time: Safe Duration & Tips\" → https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/ (no anchor phrase in any post); ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1539,6 +1647,15 @@
    "to": "\"Related: Why French Bulldogs Fart So Much: Food, Fast Eating, Allergies, and Red Flags\" → https://frenchyfab.com/why-french-bulldogs-fart-so-much/ (no anchor p",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1556,6 +1673,15 @@
    "to": "\"Related: French Bulldog Supplements: What the Evidence Supports and What to Skip\" → https://frenchyfab.com/french-bulldog-dietary-supplements-guide/ (no anchor",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1573,6 +1699,15 @@
    "to": "\"Related: French Bulldog Social Interaction Training - Confident Happy Frenchies\" → https://frenchyfab.com/french-bulldog-social-interaction-training/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1590,6 +1725,15 @@
    "to": "\"allergy relief\" → https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1607,12 +1751,21 @@
    "to": "\"Related: French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags\" → https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1624,6 +1777,15 @@
    "to": "\"Related: French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help\" → https://frenchyfab.com/training-against-french-bulldog-guarding/ (",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1641,6 +1803,15 @@
    "to": "\"Related: French Bulldog Supplements: What the Evidence Supports and What to Skip\" → https://frenchyfab.com/french-bulldog-dietary-supplements-guide/ (no anchor",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1658,6 +1829,15 @@
    "to": "\"Related: French Bulldog Skin Allergies: Relief Tips\" → https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/ (no anchor phrase in any post); ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1675,12 +1855,21 @@
    "to": "\"Related: French Bulldog Tail Pocket: Cleaning, Infection Signs & Vet Red Flags\" → https://frenchyfab.com/french-bulldog-tail-pocket-infections-guide/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1692,6 +1881,15 @@
    "to": "\"Related: French Bulldog Resource Guarding: Signs, Safety, Training, and Professional Help\" → https://frenchyfab.com/training-against-french-bulldog-guarding/ (",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1709,6 +1907,15 @@
    "to": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-30",
@@ -1803,8 +2010,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "discovered",
-    "before_crawl": "",
+    "before": "indexed",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1822,7 +2029,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-19",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -2566,6 +2773,1680 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "type": "edit:title",
+   "from": "2026 French Bulldog Breeder Guide",
+   "to": "How to Choose a French Bulldog Breeder: Questions, Red Flags",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
+   "type": "edit:meta",
+   "from": "Choosing a French Bulldog breeder? Avoid puppy mills! Learn how to find a responsible breeder, health testing, & more. Get your free checklist now!",
+   "to": "How to choose a French Bulldog breeder: the first questions to ask, health tests to see, red flags that end the conversation, and when to walk away.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/french-bulldog-celebrities/",
+   "type": "edit:title",
+   "from": "Celebrity French Bulldogs: Famous Owners and Lessons",
+   "to": "Celebrities With French Bulldogs and What It Did to the Breed",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/french-bulldog-celebrities/",
+   "type": "edit:meta",
+   "from": "Read our guide to celebrity french bulldogs: famous owners & care tips (2025).",
+   "to": "Which famous owners helped make French Bulldogs popular, how image compares with real ownership, and what to weigh before popularity makes the choice for you.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+   "type": "edit:title",
+   "from": "French Bulldog Reverse Sneezing vs Choking: Sounds",
+   "to": "Reverse Sneezing vs Choking in French Bulldogs: How to Tell",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-reverse-sneezing-vs-choking/",
+   "type": "edit:meta",
+   "from": "Quick answer: Reverse sneezing and choking sound similar to untrained ears but are fundamentally different in cause, urgency, and response. Reverse",
+   "to": "How to tell reverse sneezing from choking in a French Bulldog: sound, posture and gum colour compared, what to do in each case, and when it is an emergency.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "type": "edit:title",
+   "from": "French Bulldog Apartment Living Guide: 2025 Expert Blueprint",
+   "to": "French Bulldogs in Apartments: Is It a Good Fit?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/french-bulldog-apartment-living/",
+   "type": "edit:meta",
+   "from": "Expert guide to French Bulldog apartment living in 2025. Learn potty training, exercise tips, and health care for a happy Frenchie in small spaces.",
+   "to": "Why French Bulldogs often suit apartments, the real pressure points (heat, noise, stairs, toilet trips), and how to set up a small home that works.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
+   "type": "edit:title",
+   "from": "Grain-Free Diet for French Bulldogs: Benefits, Risks",
+   "to": "Grain-Free Food for French Bulldogs: Safe or Risky?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/grain-free-diet-french-bulldogs-safe-deadly/",
+   "type": "edit:meta",
+   "from": "Want to explore grain-free? Learn the benefits & considerations. Click to discover the truth + free diet plan!",
+   "to": "Is grain-free food safe for French Bulldogs? What is known about grain-free diets and heart disease, who might need one, and what to ask your vet first.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
+   "type": "edit:title",
+   "from": "How to Bond With Your French Bulldog Puppy Faster",
+   "to": "How to Bond With Your French Bulldog Puppy",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-06-01",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://frenchyfab.com/french-bulldog-puppy-bond-guide/",
+   "type": "edit:meta",
+   "from": "Building a Bond with Your French Bulldog Puppy: Tips for Strengthening your Relationship",
+   "to": "How to bond with a French Bulldog puppy: a calm first 48 hours, small daily routines, gentle handling, reading stress signals, and mistakes that slow trust.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-06-01",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
+   "type": "edit:title",
+   "from": "French Bulldog Ownership: 7 Legal Facts You Need to Know",
+   "to": "French Bulldog Ownership Laws: Licences, Liability, Travel",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/legal-considerations-for-french-bulldog-ownership/",
+   "type": "edit:meta",
+   "from": "French bulldog ownership got you frustrated? Discover crucial legal facts & avoid penalties. Proven guide unlocks responsible ownership. Learn how today!",
+   "to": "Legal points to check before owning a French Bulldog: licences, microchips, breed restrictions, liability, breeding rules, import and travel. Rules vary by area",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-17",
+   "url": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+   "type": "edit:title",
+   "from": "French Bulldog Puppy Health: Essential Care Guide [2025]",
+   "to": "French Bulldog Puppy Health Check: What to Look For",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-17",
+   "url": "https://frenchyfab.com/french-bulldog-puppy-health-check/",
+   "type": "edit:meta",
+   "from": "Is your French Bulldog puppy healthy? Learn essential health checks, common issues, and when to see a vet. Get our expert guide for a happy, healthy Frenchie!",
+   "to": "How to check a French Bulldog puppy's health: common problems, first vet visit, vaccines, weight and growth, and the illness signs that need a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+   "type": "edit:title",
+   "from": "French Bulldog Licking Paws at Night: Allergy, Yeast, Pain",
+   "to": "Why Does My French Bulldog Lick Its Paws at Night?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-licking-paws-at-night/",
+   "type": "edit:meta",
+   "from": "Quick answer: Night paw licking in French Bulldogs is usually a sign of itch, discomfort, or irritation — and less often a simple habit. Common triggers",
+   "to": "Night paw licking in French Bulldogs usually means itch, yeast, allergy or pain. How to tell which, what to check at home, and when to call the vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-potty-training/",
+   "type": "edit:title",
+   "from": "French Bulldog Potty Training: A Practical Schedule, Setup",
+   "to": "How to Potty Train a French Bulldog: Schedule and Setup",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-potty-training/",
+   "type": "edit:meta",
+   "from": "Struggling with French Bulldog potty training? Follow this 7-step expert guide for a clean home & stress-free routine. Includes breed-specific tips!",
+   "to": "How to potty train a French Bulldog: a first-week routine, when to go out, pads versus outside, cold and wet days, and how to handle accidents.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+   "type": "edit:title",
+   "from": "French Bulldog Territorial Behavior: Triggers, Management",
+   "to": "Territorial French Bulldog? Why It Happens and What Helps",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/territorial-french-bulldog-fix/",
+   "type": "edit:meta",
+   "from": "French Bulldog territorial issues? Discover proven solutions & training tips. Stop the barking, unlock peace of mind, & see how today! Expert-approved.",
+   "to": "Why French Bulldogs guard doors, windows and people, how to find the trigger, manage the space, retrain with rewards, and when to call a behavior professional.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
+   "type": "edit:title",
+   "from": "French Bulldog Begging: Food Boundaries, Training Steps",
+   "to": "How to Stop a French Bulldog Begging for Food",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/begging-deterrence-in-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Tired of begging? Learn effective training for mealtime. Click to discover our proven tips + 5 minute read!",
+   "to": "Why French Bulldogs beg and how to stop it: fixed mealtimes, a mat cue, no table scraps, family rules, and a simple log to see whether it is working.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "type": "edit:title",
+   "from": "French Bulldog Physical Traits: Size & Breed Standards",
+   "to": "French Bulldog Size: Height, Weight and Growth",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-size-and-appearance-characteristics/",
+   "type": "edit:meta",
+   "from": "Discover the average height, weight, and physical traits of French Bulldog, making you a better judge of whether they are the right breed for you.",
+   "to": "How big French Bulldogs get: height, weight, growth stages and breed-standard traits, how males and females differ, and signs of growth worth a vet check.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+   "type": "edit:title",
+   "from": "French Bulldog Boundary Training: Limits, Doorways",
+   "to": "French Bulldog Boundary Training: Doors, Rooms, Furniture",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://frenchyfab.com/french-bulldog-boundary-training/",
+   "type": "edit:meta",
+   "from": "Learn expert-approved French Bulldog boundary training techniques to prevent unwanted behaviors & strengthen your bond. Get actionable tips for success!",
+   "to": "How to teach a French Bulldog boundaries at doors, rooms and furniture with gates, simple cues and rewards, and what to do when they push the limits.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-17",
+   "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "type": "edit:title",
+   "from": "French Bulldog Rescue And Adoption",
+   "to": "French Bulldog Rescue and Adoption: Process, Fees, Checks",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-17",
+   "url": "https://frenchyfab.com/french-bulldog-rescue-and-adoption/",
+   "type": "edit:meta",
+   "from": "Want to give a Frenchie a home? Learn about rescue organizations & adoption. Click to discover the truth + free adoption checklist!",
+   "to": "How to adopt a French Bulldog: finding a legitimate rescue, the usual steps, what fees cover, why Frenchies are rehomed, and how to prepare your home.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+   "type": "edit:title",
+   "from": "Are French Bulldogs Protective? Temperament, Guarding",
+   "to": "Are French Bulldogs Protective? Guarding and Temperament",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
+   "type": "edit:meta",
+   "from": "Quick Answer This guide provides the direct, breed-specific answer first, then detailed care steps and safety notes. Last reviewed: 2026-02-20. Hey, Alex f",
+   "to": "Are French Bulldogs protective of their owners? What alert barking means, why they make poor guard dogs, and how to tell normal watchfulness from guarding.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+   "type": "edit:title",
+   "from": "French Bulldog Instagram Guide: Safer Photo Ideas",
+   "to": "How to Photograph a French Bulldog for Instagram, Safely",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-instagram-stars/",
+   "type": "edit:meta",
+   "from": "Learn expert tips for making your Frenchie an Instagram star! From photo tricks to engagement strategies, this 2025 guide covers everything you need to boost yo",
+   "to": "How to photograph your French Bulldog for Instagram without stressing them: safe settings, short sessions, simple content ideas, and how to grow an account.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/training-against-french-bulldog-guarding/",
+   "type": "edit:meta",
+   "from": "How to spot resource guarding in a French Bulldog, what to do in the moment, and a step-by-step plan (trades, drop cue, approach-and-add) based on research.",
+   "to": "How to spot resource guarding in a French Bulldog, what to do in the moment, how to manage it, and a reward-based training plan with trades and a drop cue.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-behavior-modification/",
+   "type": "edit:meta",
+   "from": "Struggling with French Bulldog behavior problems? Discover expert-backed fixes for biting, potty training & more. Get actionable tips today!",
+   "to": "Common French Bulldog behavior problems and what to do about each: the likely trigger, a reward-based training step, and when to call a professional.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/noise-fear-in-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Noise fear in French Bulldogs got you frustrated? Discover proven tips & desensitization. Solution: Calm Frenchie! See how to unlock peace today!",
+   "to": "How to help a French Bulldog scared of fireworks, thunder or loud noise: a safe space, what to do during the noise, what to avoid, and training between events.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/agility-training-for-active-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Discover how to train your French Bulldog to navigate an agility course, fostering their physical fitness and mental stimulation.",
+   "to": "How to try agility safely with a French Bulldog: vet check first, low obstacles, short sessions, basic cues, and the breathing signs that mean stop.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/french-bulldog-puppy-care/",
+   "type": "edit:meta",
+   "from": "Discover essential French Bulldog Puppy Care tips to ensure your new furry friend thrives. Perfect for future Frenchie owners!",
+   "to": "French Bulldog puppy care from the first 72 hours through the first year: daily routine, feeding, toilet training, handling, heat safety and vet questions.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+   "type": "edit:title",
+   "from": "How Much Should French Bulldogs Eat? Feeding Chart",
+   "to": "How Much Should a French Bulldog Eat? Feeding Chart by Age",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/how-much-should-french-bulldogs-eat/",
+   "type": "edit:meta",
+   "from": "Read our guide to how much should french bulldogs eat? the exact formula, feeding schedule & red flags 98 % of owners miss.",
+   "to": "How much to feed a French Bulldog, with a chart by age, a way to work out portions, meal frequency, treat limits, and signs of feeding too much or too little.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "type": "edit:title",
+   "from": "French Bulldog Alone Time: Safe Duration & Tips",
+   "to": "How Long Can a French Bulldog Be Left Alone?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/how-long-can-french-bulldogs-be-left-alone/",
+   "type": "edit:meta",
+   "from": "Read our guide to french bulldog alone time: safe duration & tips [2025].",
+   "to": "How long a French Bulldog can be left alone by age, how to build up alone time, signs of separation anxiety, and when to ask for professional help.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/french-bulldog-training-tips/",
+   "type": "edit:title",
+   "from": "French Bulldog Training Tips That Actually Work",
+   "to": "French Bulldog Training Tips: Short, Reward-Based Steps",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/french-bulldog-training-tips/",
+   "type": "edit:meta",
+   "from": "Struggling with French Bulldog training? Learn 5 proven steps for obedience, crate training & behavior fixes. Expert-backed methods for quick results!",
+   "to": "Practical French Bulldog training tips: the first three cues, food rewards without bribing, very short sessions, no more jumping up, and clear timing.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+   "type": "edit:title",
+   "from": "Senior French Bulldog Care: Health, Diet, and Happiness Tips",
+   "to": "Senior French Bulldog Care Checklist: Daily Signs to Watch",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/senior-french-bulldog-care-guide/",
+   "type": "edit:meta",
+   "from": "Read our guide to senior french bulldog care: health, diet, and happiness tips.",
+   "to": "A daily checklist for older French Bulldogs: mobility, weight, breathing, food and medication, comfort at home, and changes that mean call the vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+   "type": "edit:h1",
+   "from": "Best Cooling Mats for French Bulldogs: Safe Heat-Risk Prevention and Sizing Guide",
+   "to": "Best Cooling Mats for French Bulldogs: Comfort, Sizing and Gel Safety",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/best-cooling-mat-for-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Quick picks Helpful picks for French Bulldog Cooling Mats As an Amazon Associate, FrenchyFab earns from qualifying purchases. Thickened Cooling Mat for",
+   "to": "Quick picks Helpful picks for French Bulldog Cooling Mats As an Amazon Associate, FrenchyFab earns from qualifying purchases. Spark Paws Dog Cooling",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
+   "type": "edit:title",
+   "from": "Best Mental Stimulation Toys for French Bulldogs: Puzzle",
+   "to": "Best Mental Stimulation Toys for French Bulldogs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-08",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/french-bulldog-mental-stimulation-toys/",
+   "type": "edit:meta",
+   "from": "Discover the 17 vet-approved toys that stop destructive chewing, calm anxiety & burn calories fast—without overheating your Frenchie.",
+   "to": "How to choose puzzle feeders, lick mats and snuffle toys for a French Bulldog: difficulty, size, supervision, and which types to skip.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-08",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-life-jacket-guide/",
+   "type": "edit:meta",
+   "from": "Keep your Frenchie safe in water! Expert tips on choosing, fitting, and using a French Bulldog life jacket. Prevent drowning with our 2025 guide.",
+   "to": "How to choose a life jacket for a French Bulldog: chest fit, buoyancy, handle and visibility, what to skip, and why a jacket never replaces supervision.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
+   "type": "edit:title",
+   "from": "French Bulldog Recall: Step-by-Step Guide",
+   "to": "How to Teach a French Bulldog to Come When Called",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/recall-training-teaching-your-french-bulldog-to-come-when-called/",
+   "type": "edit:meta",
+   "from": "Learn how to train your French Bulldog to reliably return to you on command, ensuring their safety and reducing the risk of lost pets.",
+   "to": "How to teach a French Bulldog recall: start indoors, reward every return, use a long line, add distractions slowly, and fix a recall that has stopped working.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "type": "edit:title",
+   "from": "French Bulldog Skin Allergies: Relief Tips",
+   "to": "French Bulldog Skin Allergies: Symptoms, Triggers, Treatment",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Discover the causes and symptoms of skin allergies in French Bulldogs and learn how to manage them with these helpful tips.",
+   "to": "Skin allergies in French Bulldogs: symptoms, common triggers, how vets diagnose them, treatment options, home care, and when to book a visit.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+   "type": "edit:title",
+   "from": "French Bulldog Food Sensitivities: Diagnosis and Diet",
+   "to": "French Bulldog Food Allergies and Sensitivities: Signs, Diet",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-food-sensitivities-definitive-guide/",
+   "type": "edit:meta",
+   "from": "Read our guide to french bulldog food sensitivities: the ultimate 2025 definitive guide to diagnosis, diet & lifelong relief.",
+   "to": "Signs of food sensitivity in French Bulldogs, how an elimination diet works with your vet, how to choose a diet, and what to do when symptoms come back.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/calm-whiny-french-bulldog/",
+   "type": "edit:title",
+   "from": "Calm Whiny French Bulldog: Step-by-Step Guide",
+   "to": "Why Is My French Bulldog Whining? Causes and Calm Fixes",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/calm-whiny-french-bulldog/",
+   "type": "edit:meta",
+   "from": "Read our guide to calm whiny french bulldog: 2026 step-by-step guide.",
+   "to": "Why French Bulldogs whine and cry, how to tell pain from boredom or separation stress, a calm routine for each trigger, and when whining needs a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
+   "type": "edit:title",
+   "from": "French Bulldog Nail Trimming: Safe Step-by-Step Guide",
+   "to": "How to Cut French Bulldog Nails Safely at Home",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-21",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
+   "type": "edit:meta",
+   "from": "Learn the safest way to trim your French Bulldog’s nails at home. Follow our step-by-step guide to avoid common mistakes & keep your Frenchie comfortable.",
+   "to": "How to trim a French Bulldog's nails at home: tools, small safe cuts, how to avoid the quick, what to do if it bleeds, and when to use a groomer or vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-09-21",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/high-protein-diet-french-bulldogs-muscle-fat-energy/",
+   "type": "edit:meta",
+   "from": "Boost your Frenchie's health with a high-protein diet! Learn how it improves muscle, energy, & longevity. Discover expert tips & best dog food choices.",
+   "to": "When a higher-protein diet can suit a French Bulldog, when it does not, how to read the label, and which health conditions need your vet's advice first.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+   "type": "edit:title",
+   "from": "French Bulldog Mental Stimulation: 7 Expert-Backed Tips",
+   "to": "Mental Stimulation for French Bulldogs: Games and Signs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+   "type": "edit:h1",
+   "from": "French Bulldog Mental Stimulation: 7 Expert-Backed Tips",
+   "to": "French Bulldog Mental Stimulation: Practical Tips and Games",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/promoting-mental-stimulation-for-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "French Bulldog bored? Proven tricks & toys boost stimulation & prevent destructive behavior. Unlock happiness with expert tips. Learn how today!",
+   "to": "Signs a French Bulldog is bored and easy ways to help: scent games, puzzle toys, new tricks and calm outings, without overheating a flat-faced dog.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/",
+   "type": "edit:title",
+   "from": "French Bulldog Fiber: 7 Key Benefits for Optimal Health",
+   "to": "Fiber for French Bulldogs: Constipation, Stools and Weight",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/the-role-of-fiber-in-your-french-bulldogs-diet/",
+   "type": "edit:meta",
+   "from": "Is your French Bulldog's diet lacking fiber? Learn how fiber improves digestion, prevents allergies, and boosts overall health. Expert-backed tips inside!",
+   "to": "What fiber does for a French Bulldog's stools and weight, the main types and food sources, how to add it slowly, and when digestive signs need a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
+   "type": "edit:title",
+   "from": "Grooming Your French Bulldog: Complete Care Guide (2026)",
+   "to": "How to Groom a French Bulldog: Folds, Bath, Nails and Ears",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/grooming-your-french-bulldog-complete-guide/",
+   "type": "edit:meta",
+   "from": "A practical French Bulldog grooming guide covering skin folds, coat brushing, nail trimming, ear checks, bathing frequency, skin warning signs, and vet care.",
+   "to": "How to groom a French Bulldog at home: skin folds, brushing, how often to bathe, nails and ears, plus the skin changes that need a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+   "type": "edit:title",
+   "from": "2026 French Bulldog Training: 7 Fun Games & Tips",
+   "to": "Training Games for French Bulldog Puppies",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/training-games-and-activities-for-french-bulldog-puppies/",
+   "type": "edit:meta",
+   "from": "Training Games and Activities for French Bulldog Puppies: Fun Ways to Teach Basic Commands",
+   "to": "Training games for French Bulldog puppies that teach name, recall, sit and settle in short, cool sessions, with a weekly rotation and mistakes to avoid.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+   "type": "edit:title",
+   "from": "How to Stop French Bulldog Digging: Triggers, Enrichment",
+   "to": "How to Stop a French Bulldog From Digging",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/digging-deterrents-for-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "French Bulldog digging a problem? Discover proven solutions to stop digging behavior & reclaim your yard! Frustrated? See how today! Expert-approved.",
+   "to": "Why French Bulldogs dig, how to match the fix to the cause (boredom, heat, prey, escape), safe ways to protect the yard, and how to stop it coming back.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-13",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/creating-safe-environment-french-bulldog/",
+   "type": "edit:h1",
+   "from": "Creating A Safe Environment For Your French Bulldog: My 15-Step System",
+   "to": "Creating a Safe Environment for Your French Bulldog",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/french-bulldog-family-integration-protocol/",
+   "type": "edit:meta",
+   "from": "Read our guide to the 7-week french bulldog integration protocol: babies, cats & other dogs.",
+   "to": "How to introduce a French Bulldog to a baby, a cat or another dog in stages: barriers first, short supervised meetings, stress signs, and when to go back a step",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/puppy-proofing-your-home-a-french-bulldog-owners-checklist/",
+   "type": "edit:meta",
+   "from": "Puppy proofing your home? Protect your French Bulldog from hidden dangers. Frustrated? Solution: a safe home! Guaranteed peace of mind. Learn how today!",
+   "to": "A room-by-room checklist to puppy-proof your home for a French Bulldog: cords, toxic foods and plants, medicines, choking hazards, stairs and a safe space.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+   "type": "edit:title",
+   "from": "Positive Reinforcement for French Bulldogs: Rewards, Timing",
+   "to": "Positive Reinforcement Training for French Bulldogs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/positive-reinforcement-techniques-for-training-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Discover how to use positive reinforcement techniques to train your French Bulldog in a way that is both rewarding and enjoyable for both of you.",
+   "to": "How to train a French Bulldog with rewards: timing, treat choice, the first week, core cues, common setbacks, and safe adjustments for hot weather.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+   "type": "edit:title",
+   "from": "Managing French Bulldog Hyperactivity",
+   "to": "Hyper French Bulldog? Zoomies, Causes and How to Calm Them",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-18",
+   "url": "https://frenchyfab.com/managing-french-bulldog-hyperactivity/",
+   "type": "edit:meta",
+   "from": "Struggling with a hyperactive Frenchie? Discover expert-backed methods to calm your French Bulldog, from exercise routines to mental stimulation. Start today!",
+   "to": "Is your French Bulldog hyper or just playing? Energy by age, what sets off zoomies, calm-down steps, safe exercise, and when behavior needs a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/french-bulldog-socialization-guide/",
+   "type": "edit:meta",
+   "from": "Socializing your French Bulldog is hard? Unlock a friendly pup with our proven guide. Problem solved! See how to transform your Frenchie today!",
+   "to": "How to socialize a French Bulldog safely: distance, duration and difficulty, a step-by-step exposure plan, examples by situation, and common mistakes.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/owning-a-french-bulldog-guide/",
+   "type": "edit:meta",
+   "from": "Your French Bulldog care questions answered! Discover essential tips & health insights. Transform your pup's life with our proven guide. See how now!",
+   "to": "What French Bulldogs are like to live with: temperament, exercise, health risks and costs, plus a decision guide to check whether the breed suits your home.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-15",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/the-ultimate-puppy-shopping-list-for-french-bulldog-owners/",
+   "type": "edit:meta",
+   "from": "The Ultimate Puppy Shopping List for French Bulldog Owners",
+   "to": "What to buy before a French Bulldog puppy comes home: first-week essentials, harness and travel gear, grooming and health items, and what not to buy yet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/crate-training-french-bulldog-guide/",
+   "type": "edit:meta",
+   "from": "Discover how to crate train your French Bulldog effectively, creating a safe haven for them and promoting their well-being.",
+   "to": "How to crate train a French Bulldog: choosing the crate and spot, the first three days, building time without fear, and what to do when crating is not enough.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "type": "edit:title",
+   "from": "Are French Bulldogs Hypoallergenic? The Honest Answer | Frenchy Fab",
+   "to": "Are French Bulldogs Hypoallergenic? Shedding and Allergies",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/are-french-bulldogs-hypoallergenic/",
+   "type": "edit:meta",
+   "from": "The American Kennel Club states that no dog breed is 100% hypoallergenic.",
+   "to": "No, French Bulldogs are not hypoallergenic. Why they shed and trigger allergies, how they compare with other breeds, and practical ways to cut allergens at home",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "type": "edit:title",
+   "from": "Calm French Bulldog Training: Relaxation Cues, Routines",
+   "to": "How to Calm a French Bulldog: Cues, Routine and Relaxation",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://frenchyfab.com/teaching-calmness-and-relaxation-to-your-energetic-french-bulldog/",
+   "type": "edit:meta",
+   "from": "Is your French Bulldog hyperactive? Learn expert relaxation techniques & tricks to help your energetic Frenchie unwind and de-stress. Proven tips for a calmer",
+   "to": "How to help an energetic French Bulldog settle: stress signs, a calm space, a steady routine, reward-based settle cues, puzzles and gentle massage.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+   "type": "edit:title",
+   "from": "French Bulldog Nutrition for Picky Eaters: Food Toppers",
+   "to": "Food Toppers for Picky French Bulldogs: What to Add",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-22",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://frenchyfab.com/nutritious-dog-food-toppers-french-bulldogs/",
+   "type": "edit:meta",
+   "from": "Discover the 6 best nutritious dog food toppers for French Bulldogs. Enhance your Frenchie's meals with flavor & essential nutrients. Try them today!",
+   "to": "Food toppers for a picky French Bulldog: how to compare them, simple additions, how much is too much, and when a poor appetite needs a vet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-22",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/about-us/",
+   "type": "edit:meta",
+   "from": "Discover the ins and outs of French Bulldogs on our informative blog. From care tips to breed history, we’ve got you covered. Woof!",
+   "to": "Who runs Frenchy Fab, what the French Bulldog guides cover, how they are written and corrected, and what the site does not do: no vet care, no product testing.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-17",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://frenchyfab.com/terms-and-conditions/",
+   "type": "edit:meta",
+   "from": "Discover our Terms and Conditions to understand our guidelines and agreements for using our services.",
+   "to": "Terms for using Frenchy Fab: information only, limits of liability, copyright, affiliate links, third-party links, comments, and how to contact us.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-08-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -2585,7 +4466,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 1
+   "early": 20
   },
   "fix:meta_trim": {
    "changes": 2,
@@ -2594,7 +4475,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 2
   },
   "fix:internal_redirect": {
    "changes": 1,
@@ -2603,7 +4484,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 1
   },
   "action:publish-to-index": {
    "changes": 2,
@@ -2630,10 +4511,10 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 1
   },
   "edit:h1": {
-   "changes": 7,
+   "changes": 10,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2642,7 +4523,7 @@
    "early": 0
   },
   "edit:title": {
-   "changes": 4,
+   "changes": 41,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2651,7 +4532,7 @@
    "early": 0
   },
   "edit:meta": {
-   "changes": 5,
+   "changes": 58,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2663,16 +4544,16 @@
  "works": {
   "internal_links": {
    "units": 32,
-   "mixed": 27,
-   "confounded": 5,
-   "waiting": 5,
+   "mixed": 30,
+   "confounded": 2,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 4,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 1,
-    "mixed": 27,
+    "confounded": 2,
+    "mixed": 30,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -2713,13 +4594,13 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (5 still in their window, 27 mixed with other changes, 5 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 30 mixed with other changes, 2 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 1,
-   "mixed": 0,
-   "confounded": 1,
-   "waiting": 1,
+   "mixed": 1,
+   "confounded": 0,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -2767,7 +4648,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (1 still in their window, 0 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 0 overlap a Google update)"
   },
   "internal_404": {
    "units": 0,
@@ -2825,9 +4706,9 @@
   },
   "meta_trim": {
    "units": 2,
-   "mixed": 0,
-   "confounded": 2,
-   "waiting": 2,
+   "mixed": 1,
+   "confounded": 1,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -2875,7 +4756,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 0 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 1 mixed with other changes, 1 overlap a Google update)"
   },
   "affiliate_rel": {
    "units": 0,
@@ -2934,9 +4815,9 @@
   },
   "faq_schema": {
    "units": 47,
-   "mixed": 30,
-   "confounded": 17,
-   "waiting": 17,
+   "mixed": 35,
+   "confounded": 12,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -2984,7 +4865,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (17 still in their window, 30 mixed with other changes, 17 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 35 mixed with other changes, 12 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -3274,7 +5155,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -3290,109 +5171,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_description": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3416,6 +5197,92 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -3429,6 +5296,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3452,9 +5353,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -3465,6 +5374,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3488,6 +5431,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -3503,6 +5454,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

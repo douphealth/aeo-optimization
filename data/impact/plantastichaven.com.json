@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -24,7 +24,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -50,7 +50,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -76,7 +76,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -102,7 +102,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -128,7 +128,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -151,9 +151,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-11",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -177,9 +177,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -203,9 +203,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-12",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -232,7 +232,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -258,7 +258,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -281,9 +281,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-05",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -333,9 +333,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -362,7 +362,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -385,9 +385,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -411,9 +411,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -466,7 +466,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -492,7 +492,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -541,9 +541,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -593,9 +593,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -700,7 +700,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -723,9 +723,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-05",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -778,7 +778,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -804,7 +804,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -827,9 +827,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-05",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -853,9 +853,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-11",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -908,7 +908,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -931,9 +931,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -960,7 +960,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -983,9 +983,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-29",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1009,9 +1009,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-05",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1038,7 +1038,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1061,9 +1061,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1090,7 +1090,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1142,7 +1142,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1168,7 +1168,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1220,7 +1220,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1243,9 +1243,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-11",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1269,9 +1269,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-10-11",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1295,9 +1295,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1321,9 +1321,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-30",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1373,9 +1373,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1425,9 +1425,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1451,9 +1451,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1465,12 +1465,21 @@
    "to": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in an",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-10-20",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1482,12 +1491,21 @@
    "to": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any pos",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-08-19",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-10",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1499,12 +1517,21 @@
    "to": "\"Related: How to Grow a Philodendron: Beginner Setup, Light, Soil & Watering\" → https://plantastichaven.com/how-to-start-a-philodendron/ (no anchor phrase in an",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-10-20",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-08",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1516,12 +1543,21 @@
    "to": "\"Related: Prince of Orange Philodendron Care: Expert Tips for Success\" → https://plantastichaven.com/prince-of-orange-philodendron/ (no anchor phrase in any pos",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-08-19",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-10",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1533,6 +1569,15 @@
    "to": "\"Related: Philodendron Melanochrysum Care: Expert Tips for Lush Growth\" → https://plantastichaven.com/philodendron-melanochrysum/ (no anchor phrase in any post)",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-09-02",
@@ -1550,6 +1595,15 @@
    "to": "\"fuzzy petioles\" → https://plantastichaven.com/fuzzy-petiole-philodendron-care/; live page answered a bot challenge (HTTP 403), not checked; the public page is ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
@@ -1567,6 +1621,15 @@
    "to": "\"Brown tips\" → https://plantastichaven.com/why-is-my-philodendron-turning-brown/; live page answered a bot challenge (HTTP 403), not checked; the public page is",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-08-19",
@@ -1584,12 +1647,21 @@
    "to": "\"White Princess\" → https://plantastichaven.com/white-princess-philodendron-care/; live page answered a bot challenge (HTTP 403), not checked; the public page is",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-07-18",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-16",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1601,6 +1673,15 @@
    "to": "\"Related: Fuzzy Petiole Philodendron Care: Complete Guide\" → https://plantastichaven.com/fuzzy-petiole-philodendron-care/ (no anchor phrase in any post); live p",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
@@ -1618,6 +1699,15 @@
    "to": "\"Brown tips\" → https://plantastichaven.com/why-is-my-philodendron-turning-brown/; live page answered a bot challenge (HTTP 403), not checked; confirmed in WordP",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-08-19",
@@ -1635,12 +1725,21 @@
    "to": "\"White Princess\" → https://plantastichaven.com/white-princess-philodendron-care/; live page answered a bot challenge (HTTP 403), not checked; confirmed in WordP",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-07-18",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-16",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1655,9 +1754,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-17",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1760,7 +1859,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -1774,9 +1873,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-10-16",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-16",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1842,9 +1941,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-22",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1859,7 +1958,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-06",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1877,7 +1976,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1895,7 +1994,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1913,7 +2012,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1985,7 +2084,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -2003,7 +2102,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -2021,7 +2120,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-11",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -2161,6 +2260,438 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "type": "edit:title",
+   "from": "How Cold Can a Philodendron Tolerate? Temps & Cold Rescue",
+   "to": "Philodendron Cold Tolerance: Lowest Safe Temperature by Type",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "type": "edit:h1",
+   "from": "How Cold Can a Philodendron Tolerate? Temperature & Winter Rescue",
+   "to": "How Cold Can a Philodendron Tolerate? Lowest Safe Temperature by Type",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "type": "edit:meta",
+   "from": "Keep philodendrons above 59°F (15°C); 65–85°F (18–29°C) is ideal. Check your cold risk, prevent winter chill indoors and rescue a cold-damaged plant.",
+   "to": "Keep potted philodendrons above 59°F (15°C). See cold tolerance by type, from heartleaf to split-leaf selloum, plus a risk checker and cold-damage rescue.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/plants-that-look-like-spider-plants/",
+   "type": "edit:meta",
+   "from": "Striped dracaena, lucky bamboo, lilyturf, sedges and more: tell a true spider plant from its lookalikes by crown, runners and flowers. Quick ID check.",
+   "to": "Looks like a spider plant but isn't? Indoors it is often a striped dracaena, outdoors lilyturf or a sedge. Check the base, runners and flowers to be sure.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/can-spider-plants-live-outside/",
+   "type": "edit:meta",
+   "from": "Yes, in the warm season: move spider plants out once nights stay above 50°F (10°C), keep them in bright shade, and bring them in before nights hit 45°F.",
+   "to": "Yes: in summer once nights stay above 50°F (10°C), and all year in USDA zones 9–11. See the temperature chart, the right shade, and when to bring them in.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/blue-house-plants/",
+   "type": "edit:title",
+   "from": "Blue House Plants: The Best Blue-Toned Indoor Plants",
+   "to": "Blue House Plants: 8 Real Ones and the Fakes to Avoid",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/blue-house-plants/",
+   "type": "edit:h1",
+   "from": "Blue House Plants: Best Blue-Toned Indoor Plants and How to Choose One",
+   "to": "Blue House Plants: 8 Real Blue Indoor Plants, and the Fakes to Avoid",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/blue-house-plants/",
+   "type": "edit:meta",
+   "from": "Blue house plants that actually exist indoors: Cebu Blue pothos, blue star fern, blue-green snake plants, and how to keep their color.",
+   "to": "Real blue indoor plants: Cebu Blue pothos, blue star fern, peacock moss, blue echeveria and African violet. See how blue each one is, its light and pet safety.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-18",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://plantastichaven.com/spider-cactus-plant/",
+   "type": "edit:title",
+   "from": "Spider Cactus Plant Care: What It Is and How to Grow It Indoors",
+   "to": "Spider Cactus: What It Is, How to Identify It, and Care",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://plantastichaven.com/spider-cactus-plant/",
+   "type": "edit:h1",
+   "from": "Spider Cactus Plant Care: What It Is and How to Grow It Indoors",
+   "to": "Spider Cactus (Gymnocalycium): How to Identify It and Care for It",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-16",
+   "url": "https://plantastichaven.com/spider-cactus-plant/",
+   "type": "edit:meta",
+   "from": "Unlike a standard botanical name, \"spider cactus plant\" can refer to several different plants with narrow or trailing growth.",
+   "to": "Spider cactus is Gymnocalycium, a small round cactus with curved spines that lie flat like spider legs. Tell three species apart and get the care right.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-11",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+   "type": "edit:title",
+   "from": "Philodendron Pests & Diseases: ID, Treat & Prevent Every Invader",
+   "to": "Philodendron Pests and Diseases: Identify and Treat",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+   "type": "edit:h1",
+   "from": "Philodendron Pests: Definitive Expert-Backed Guide to Eliminating Every Invader",
+   "to": "Philodendron Pests and Diseases: Identify the Mark, Then Treat It",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/philodendron-plants-pests-and-diseases/",
+   "type": "edit:meta",
+   "from": "Identify philodendron pests and diseases fast: spider mites, thrips, mealybugs, scale and leaf spot — plus safe treatments and prevention that works.",
+   "to": "Match the mark on your philodendron: pale dots, cottony tufts, silver streaks, brown bumps, sticky leaves or wet spots. Then use the treatment that works.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/pink-spider-plant/",
+   "type": "edit:title",
+   "from": "Pink Spider Plant: What It Is and How to Identify Yours",
+   "to": "Pink Spider Plant: Is It Real? How to Identify Yours",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/pink-spider-plant/",
+   "type": "edit:h1",
+   "from": "Pink Spider Plant Care: Identification, Light, and Common Confusion",
+   "to": "Pink Spider Plant: Is It Real? How to Identify Yours",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/pink-spider-plant/",
+   "type": "edit:meta",
+   "from": "“Pink spider plant” is usually a seller's label, not a species. How to tell what you bought, including Fire Flash look-alikes, and the care it needs.",
+   "to": "There is no spider plant with pink leaves. See which plant you have by its stalk and leaves (Fire Flash, Nanouk or Pink Panther), then how to care for it.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-18",
+   "url": "https://plantastichaven.com/orange-spider-plant/",
+   "type": "edit:meta",
+   "from": "The \"orange\" is usually in the stems or petioles rather than the leaf blade.",
+   "to": "Orange spider plant care: what this orange-stemmed Chlorophytum is, how to identify it, and the light, water, soil and warmth it needs indoors.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-14",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "type": "edit:title",
+   "from": "Purple Spider Plant: What It Is, Lookalikes & Care (Tradescantia)",
+   "to": "Purple Spider Plant: What It Really Is + ID Chart",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "type": "edit:h1",
+   "from": "Purple Spider Plant: Is It Real? Identification, Lookalikes and Care",
+   "to": "Purple Spider Plant: What It Really Is and How to Identify Yours",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-20",
+   "url": "https://plantastichaven.com/purple-spider-plant/",
+   "type": "edit:meta",
+   "from": "The purple spider plant is really Purple Heart (Tradescantia pallida). Side-by-side ID vs true spider plants, care, light, and pet-safety differences.",
+   "to": "Spider plants do not have purple leaves. Yours is most likely Purple Heart, Tradescantia zebrina or purple passion. Compare them in one chart, with pet safety.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-20",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/yellow-house-plants/",
+   "type": "edit:title",
+   "from": "Yellow House Plants: 10 Golden Indoor Plants and Their Light",
+   "to": "Yellow House Plants: 14 With Yellow Leaves or Flowers",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/yellow-house-plants/",
+   "type": "edit:h1",
+   "from": "Yellow House Plants: Best Golden and Yellow Indoor Plants",
+   "to": "Yellow House Plants: 14 Indoor Plants With Yellow Leaves or Flowers",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://plantastichaven.com/yellow-house-plants/",
+   "type": "edit:meta",
+   "from": "Golden pothos, croton, lemon-lime philodendron and 7 more yellow indoor plants — the exact light each needs to keep its color instead of fading green.",
+   "to": "14 yellow indoor plants compared: golden pothos, croton, Lemon Lime philodendron, kalanchoe and more, with the light each needs and which are safe for pets.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-12-16",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -2189,7 +2720,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 5
+   "early": 16
   },
   "fix:seo_title": {
    "changes": 5,
@@ -2219,7 +2750,7 @@
    "early": 0
   },
   "edit:h1": {
-   "changes": 5,
+   "changes": 12,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2228,7 +2759,7 @@
    "early": 0
   },
   "edit:title": {
-   "changes": 4,
+   "changes": 11,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2237,7 +2768,7 @@
    "early": 0
   },
   "edit:meta": {
-   "changes": 4,
+   "changes": 14,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -2529,9 +3060,9 @@
   },
   "faq_schema": {
    "units": 49,
-   "mixed": 43,
-   "confounded": 6,
-   "waiting": 6,
+   "mixed": 44,
+   "confounded": 5,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -2579,7 +3110,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (6 still in their window, 43 mixed with other changes, 6 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 44 mixed with other changes, 5 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -2923,7 +3454,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -2939,127 +3470,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_title": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_description": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3083,6 +3496,118 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_title": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -3096,6 +3621,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3119,9 +3678,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -3132,6 +3699,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -3155,6 +3756,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -3170,6 +3779,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

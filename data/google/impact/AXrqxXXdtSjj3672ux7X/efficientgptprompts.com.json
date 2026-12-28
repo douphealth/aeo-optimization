@@ -1,0 +1,41 @@
+{
+ "site": "efficientgptprompts.com",
+ "update": "December 2026 core update",
+ "pre": {
+  "start": "2026-11-25",
+  "end": "2026-12-07",
+  "clicks": 10,
+  "impressions": 856
+ },
+ "post": {
+  "start": "2026-12-19",
+  "end": "2026-12-25",
+  "clicks": 2,
+  "impressions": 263
+ },
+ "change_pct": -62.9,
+ "pages": [
+  {
+   "url": "https://efficientgptprompts.com/cozy-mystery-story-prompts/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://efficientgptprompts.com/historical-events-report-prompts/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://efficientgptprompts.com/nature-and-environment-journal-prompts/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  }
+ ],
+ "note": "Clicks per day, 13 days before the rollout vs 7 days after it ended (Search Console web search, all countries). The change coincides with the update window; it is not proof the update caused it. It includes the December 2026 spam update: those rollouts fall between the two windows, so they are measured here once, not separately.",
+ "includes": [
+  "December 2026 spam update"
+ ]
+}

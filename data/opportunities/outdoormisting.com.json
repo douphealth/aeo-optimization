@@ -1,6 +1,54 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "items": [
+  {
+   "type": "questions",
+   "page": "https://www.outdoormisting.com/popular-outdoor-cooling-brands/",
+   "query": "what outdoor cooling devices are most energy efficient for my backyard?",
+   "queries": [
+    "what outdoor cooling devices are most energy efficient for my backyard?",
+    "best outdoor cooling",
+    "best outdoor patio air cooler",
+    "what are good cooling options for large open spaces and outdoor patios",
+    "best natural cooler",
+    "best outdoor patio cooling system",
+    "best portable cooling products summer",
+    "we need outdoor cooling devices that are easy to store. what options are available?",
+    "cooling options for outdoor events with limited power",
+    "top home cooling gadgets for summer",
+    "what are the best cooling solutions for a residential space during hot summers?",
+    "best portable cooling for a baseball dugout during august games"
+   ],
+   "clicks": 0,
+   "impressions": 76.0,
+   "position": 7.7,
+   "action": "add a specific answer for these 12 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: \"what outdoor cooling devices are most energy efficient for my backyard?\"; \"best outdoor cooling\"; \"best outdoor patio air cooler\" and 9 more",
+   "impact": 4.0
+  },
+  {
+   "type": "questions",
+   "page": "https://www.outdoormisting.com/how-evaporative-coolers-work/",
+   "query": "how do evaporative coolers work",
+   "queries": [
+    "how do evaporative coolers work",
+    "how does evaporative cooling work",
+    "how does an evaporative cooler work",
+    "how do evaporative cooling systems work",
+    "evaporative air cooler how it works",
+    "how evaporative air cooler works",
+    "what is an evaporator cooler",
+    "how do swamp cooler related to physics",
+    "best way to use evaporative cooling",
+    "does evaporative cooling use gas",
+    "evaporative air conditioning how it works",
+    "evaporative air cooler how does it work"
+   ],
+   "clicks": 0,
+   "impressions": 66.0,
+   "position": 67.9,
+   "action": "add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover them: \"how do evaporative coolers work\"; \"how does evaporative cooling work\"; \"how does an evaporative cooler work\" and 9 more",
+   "impact": 1.2
+  },
   {
    "type": "template",
    "page": "",

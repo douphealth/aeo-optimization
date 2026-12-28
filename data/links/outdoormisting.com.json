@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "suggestions": [
   {
    "target": "https://www.outdoormisting.com/case-studies-outdoor-cooling-solutions/",
@@ -56,21 +56,10 @@
    "sources": []
   },
   {
-   "target": "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies/",
-   "title": "Outdoor Cooling: 9 Surprising Tech Solutions Revealed! - outdoormisting.com",
-   "reason": "recovery: not_discovered (confirmed)",
-   "est_clicks": 1010.0,
-   "anchors": [
-    "Comparing Outdoor Cooling Technologies"
-   ],
-   "context": {},
-   "sources": []
-  },
-  {
    "target": "https://www.outdoormisting.com/choosing-right-outdoor-cooling-solution/",
    "title": "Outdoor Cooling: 5 Secret Solutions for Summer [2024] - outdoormisting.com",
    "reason": "not indexed (discovered)",
-   "est_clicks": 0.1,
+   "est_clicks": 0.9,
    "anchors": [
     "Tipping-Point Year for Backyard Comfort"
    ],
@@ -80,8 +69,8 @@
   {
    "target": "https://www.outdoormisting.com/benefits-outdoor-cooling-solutions/",
    "title": "Outdoor Cooling Benefits in 2025: Beat Heat, Save Energy & Enjoy Your Patio - outdoormisting.com",
-   "reason": "not indexed (unknown)",
-   "est_clicks": 0.1,
+   "reason": "not indexed (discovered)",
+   "est_clicks": 0.9,
    "anchors": [
     "Outdoor Cooling Benefits in 2025",
     "Outdoor Cooling Benefits",
@@ -104,7 +93,7 @@
    "sources": []
   }
  ],
- "targets": 12,
+ "targets": 10,
  "orphans": 1,
  "suppressed": false,
  "stopped": 0,

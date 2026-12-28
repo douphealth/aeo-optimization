@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-28",
  "urls": [
   {
    "url": "https://efficientgptprompts.com/lost-in-nature-wilderness-prompts",
@@ -17,6 +17,24 @@
     "gsc_impressions": 328.0,
     "bing_clicks": 6.0,
     "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/fantasy-adventure-quests",
+   "day": "2026-12-28",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 184.0,
+    "bing_clicks": 5.0,
+    "ga4_sessions": 5.0
    }
   },
   {
@@ -71,6 +89,24 @@
     "gsc_impressions": 67.0,
     "bing_clicks": 1.0,
     "ga4_sessions": 0.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/lost-civilization-adventure-prompts",
+   "day": "2026-12-28",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 1.0,
+    "gsc_impressions": 14.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 1.0
    }
   },
   {
@@ -159,6 +195,42 @@
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
     "ga4_sessions": 3.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/shop",
+   "day": "2026-12-28",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/shop/",
+   "robots": "noindex",
+   "canonical": "https://efficientgptprompts.com/shop/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "publish",
+   "cause": "noindex",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 17.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 1.0
+   }
+  },
+  {
+   "url": "https://efficientgptprompts.com/technology-and-society-essay-prompts",
+   "day": "2026-12-28",
+   "http": 200,
+   "final_url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+   "robots": "",
+   "canonical": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
+   "walled": false,
+   "failed": false,
+   "wp_status": "draft",
+   "cause": "unpublished in WordPress (draft)",
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 1.0
    }
   },
   {
@@ -354,9 +426,10 @@
   }
  ],
  "causes": {
-  "unpublished in WordPress (draft)": 19,
+  "unpublished in WordPress (draft)": 22,
   "unpublished in WordPress (trash)": 1,
-  "redirects": 1
+  "redirects": 1,
+  "noindex": 1
  },
  "demand_sources": {
   "gsc_16m": true,

@@ -1,30 +1,6 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "items": [
-  {
-   "type": "questions",
-   "page": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
-   "query": "best habit tracker app",
-   "queries": [
-    "best habit tracker app",
-    "best habit tracker",
-    "best habit tracker apps",
-    "best apps for habit tracking",
-    "where can i purchase a subscription for a phone-based reflection and habit tracker?",
-    "best habit app",
-    "i want to start a subscription for a guided reflection and habit tracking service today.",
-    "what's the best habit tracker app?",
-    "best healthy habit tracking apps for adults",
-    "cheapest task app goal habit tracking",
-    "best habit tracking apps",
-    "best habit tracking apps 2025 reviews"
-   ],
-   "clicks": 0,
-   "impressions": 121.0,
-   "position": 11.5,
-   "action": "add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: \"best habit tracker app\"; \"best habit tracker\"; \"best habit tracker apps\" and 9 more",
-   "impact": 7.4
-  },
   {
    "type": "questions",
    "page": "https://gearuptogrow.com/productivity/best-todo-list-apps/",
@@ -35,43 +11,84 @@
     "best to do list apps",
     "best todo list app",
     "best online to do list",
+    "best task list app",
     "best todo app",
     "best todo apps",
-    "best task list app",
     "best iphone todo list app",
     "best to do list",
-    "best to-do lists apps",
-    "best checklist app"
+    "best checklist app",
+    "best to-do lists apps"
    ],
    "clicks": 0,
-   "impressions": 331.0,
-   "position": 27.9,
+   "impressions": 361.0,
+   "position": 28.6,
    "action": "add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that cover them: \"best to do list app\"; \"best to do app\"; \"best to do list apps\" and 9 more",
-   "impact": 6.8
+   "impact": 7.6
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptogrow.com/productivity/best-habit-tracker-apps/",
+   "query": "best habit tracker",
+   "queries": [
+    "best habit tracker",
+    "best habit tracker app",
+    "best habit tracker apps",
+    "best apps for habit tracking",
+    "best habit app",
+    "what's the best habit tracker app?",
+    "best healthy habit tracking apps for adults",
+    "cheapest task app goal habit tracking",
+    "habitual recorder review",
+    "i want to start a subscription for a guided reflection and habit tracking service today.",
+    "where can i purchase a subscription for a phone-based reflection and habit tracker?",
+    "best free habit tracker app"
+   ],
+   "clicks": 0,
+   "impressions": 119.0,
+   "position": 12.8,
+   "action": "add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections that cover them: \"best habit tracker\"; \"best habit tracker app\"; \"best habit tracker apps\" and 9 more",
+   "impact": 7.1
   },
   {
    "type": "questions",
    "page": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
-   "query": "weekly review checklist",
+   "query": "weekly review template",
    "queries": [
-    "weekly review checklist",
-    "weekly mission review framework",
     "weekly review template",
+    "weekly review checklist",
     "how to do weekly review",
+    "weekly mission review framework",
+    "what is a weekly review",
     "weekly review productivity",
+    "gtd weekly review checklist",
+    "personal weekly review",
+    "weekly review checklist template",
     "weekly review document",
     "weekly review guide",
-    "weekly review checklist template",
-    "weekly review list",
-    "weekly review process",
-    "what is a weekly review",
-    "personal weekly review"
+    "weekly review process"
    ],
    "clicks": 0,
-   "impressions": 210.0,
-   "position": 45.4,
-   "action": "add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections that cover them: \"weekly review checklist\"; \"weekly mission review framework\"; \"weekly review template\" and 9 more",
-   "impact": 5.3
+   "impressions": 252.0,
+   "position": 49.3,
+   "action": "add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections that cover them: \"weekly review template\"; \"weekly review checklist\"; \"how to do weekly review\" and 9 more",
+   "impact": 6.1
+  },
+  {
+   "type": "questions",
+   "page": "https://gearuptogrow.com/productivity/context-switching/",
+   "query": "cost of context switching",
+   "queries": [
+    "cost of context switching",
+    "how to reduce context switching",
+    "context switching cost",
+    "how do you reduce context switching for traders and portfolio managers?",
+    "how to vanish context"
+   ],
+   "clicks": 0,
+   "impressions": 41.0,
+   "position": 67.3,
+   "action": "add a specific answer for these 5 questions to /productivity/context-switching/, inside the sections that cover them: \"cost of context switching\"; \"how to reduce context switching\"; \"context switching cost\" and 2 more",
+   "impact": 0.7
   }
  ],
  "last_new_page": "",

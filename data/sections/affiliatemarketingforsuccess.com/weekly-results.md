@@ -1,3 +1,4 @@
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 18.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 15.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 25.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 2.0, 'nonbrand': None, 'impressions': 27.0}

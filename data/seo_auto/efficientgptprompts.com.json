@@ -1,5 +1,5 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -8,14 +8,13 @@
  "skipped": [
   {
    "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
-   "reason": "other writers re-dated 434 of 471 posts on this site in 7 days (92% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
    "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
-   "reason": "other writers re-dated 434 of 471 posts on this site in 7 days (92% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   }
  ],
- "update_hold": "December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-24 now)",
  "candidates": 2,
  "stats": {
   "seo_title_candidates": 1,
@@ -25,8 +24,8 @@
   "pages": 2,
   "suffix": "",
   "site_clicks": 1,
-  "site_expected": 12.9,
-  "ratio": 0.639,
+  "site_expected": 12.8,
+  "ratio": 0.64,
   "ctr_suppressed": true
  },
  "counts": {

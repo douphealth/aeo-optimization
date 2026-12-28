@@ -1,5 +1,5 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "free": 3,
  "code": "",
  "frees_on": null,
@@ -7,7 +7,9 @@
   "internal_404": 1,
   "internal_links": 2
  },
- "used": {},
+ "used": {
+  "internal_links": 1
+ },
  "done": [
   "fix",
   "prune",
@@ -26,7 +28,7 @@
   {
    "kind": "internal_links",
    "url": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
-   "value": 0.33,
+   "value": 0.5,
    "basis": "planned fix",
    "target": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
    "granted": true
@@ -41,10 +43,10 @@
   },
   {
    "kind": "internal_links",
-   "url": "https://mysticaldigits.com/angel-number-666-meaning/",
-   "value": 0.0,
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "value": 0.03,
    "basis": "planned fix",
-   "target": "https://mysticaldigits.com/angel-number-666-meaning/",
+   "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
    "granted": false
   },
   {
@@ -54,23 +56,7 @@
    "basis": "planned fix",
    "target": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
    "granted": false
-  },
-  {
-   "kind": "internal_links",
-   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-   "value": 0.0,
-   "basis": "planned fix",
-   "target": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
-   "granted": false
-  },
-  {
-   "kind": "internal_links",
-   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
-   "value": 0.0,
-   "basis": "planned fix",
-   "target": "https://mysticaldigits.com/numerology-quantum-consciousness/",
-   "granted": false
   }
  ],
- "bids_total": 7
+ "bids_total": 5
 }

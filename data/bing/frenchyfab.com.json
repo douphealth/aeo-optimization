@@ -1,23 +1,19 @@
 {
- "updated": "2026-12-21",
- "sitemap_urls": 140,
+ "updated": "2026-12-28",
+ "sitemap_urls": 141,
  "source": "api",
- "pulled": "2026-12-21",
- "crawl_end": "2026-12-20",
- "in_index": 407,
- "in_index_28d_ago": 456,
- "crawled_7d": 7700,
- "code_5xx": 5,
- "code_4xx": 13,
- "blocked_by_robots": 52,
- "code_5xx_7d_ago": 7,
+ "pulled": "2026-12-28",
+ "crawl_end": "2026-12-27",
+ "in_index": 397,
+ "in_index_28d_ago": 440,
+ "crawled_7d": 6220,
+ "code_5xx": 3,
+ "code_4xx": 8,
+ "blocked_by_robots": 70,
+ "code_5xx_7d_ago": 5,
  "code_5xx_28d_ago": 8,
- "crawled_per_day": 1100,
+ "crawled_per_day": 889,
  "in_index_trend": [
-  {
-   "date": "2026-09-27",
-   "in_index": 489
-  },
   {
    "date": "2026-10-04",
    "in_index": 481
@@ -65,6 +61,10 @@
   {
    "date": "2026-12-20",
    "in_index": 407
+  },
+  {
+   "date": "2026-12-27",
+   "in_index": 397
   }
  ],
  "issue_urls": 0,
@@ -85,14 +85,14 @@
   }
  ],
  "traffic": {
-  "end": "2026-12-19",
-  "clicks": 91,
-  "clicks_prior": 108,
-  "impressions": 11994,
-  "impressions_prior": 13253
+  "end": "2026-12-26",
+  "clicks": 83,
+  "clicks_prior": 102,
+  "impressions": 9777,
+  "impressions_prior": 14973
  },
- "submitted_7d": 25,
- "submitted_total": 161,
+ "submitted_7d": 74,
+ "submitted_total": 162,
  "findings": [],
  "evaluated": [
   "bing_5xx",

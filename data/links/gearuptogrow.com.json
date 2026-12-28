@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "suggestions": [
   {
    "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
@@ -18,7 +18,7 @@
      "relevance": 0.21,
      "strength": 0.3,
      "pagerank": 0.2143,
-     "score": 0.284
+     "score": 0.283
     }
    ]
   },
@@ -38,17 +38,17 @@
      "url": "https://gearuptogrow.com/personal-development/development-plan/",
      "title": "How to Create a Personal Development Plan You Will Actually Use",
      "relevance": 0.29,
-     "strength": 3.1,
-     "pagerank": 0.1263,
-     "score": 1.203
+     "strength": 2.6,
+     "pagerank": 0.1262,
+     "score": 1.054
     },
     {
      "url": "https://gearuptogrow.com/productivity/",
      "title": "Productivity Tips and Systems: The Complete Practical Hub",
-     "relevance": 0.24,
-     "strength": 11.0,
+     "relevance": 0.23,
+     "strength": 11.3,
      "pagerank": 0.9955,
-     "score": 2.829
+     "score": 2.892
     }
    ]
   },
@@ -70,7 +70,7 @@
      "relevance": 0.21,
      "strength": 0.2,
      "pagerank": 0.1167,
-     "score": 0.246
+     "score": 0.245
     },
     {
      "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
@@ -78,15 +78,53 @@
      "relevance": 0.21,
      "strength": 0.2,
      "pagerank": 0.1144,
-     "score": 0.241
+     "score": 0.24
     },
     {
      "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
      "title": "Mental Clarity Guide: Daily Habits That Reduce Overload",
      "relevance": 0.16,
      "strength": 0.3,
-     "pagerank": 0.198,
-     "score": 0.205
+     "pagerank": 0.1891,
+     "score": 0.202
+    }
+   ]
+  },
+  {
+   "target": "https://gearuptogrow.com/habits/",
+   "title": "Habit Formation: Guides to Build and Break Habits",
+   "reason": "rising query: \"habit formation\"",
+   "how": "anchor",
+   "est_clicks": 7.5,
+   "anchors": [
+    "habit formation",
+    "habits formation"
+   ],
+   "context": {},
+   "sources": [
+    {
+     "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+     "title": "Self-Improvement Steps: 30-Day Plan for Personal Growth",
+     "relevance": 0.22,
+     "strength": 0.2,
+     "pagerank": 0.1144,
+     "score": 0.255
+    },
+    {
+     "url": "https://gearuptogrow.com/personal-development/mini-habits/",
+     "title": "Mini Habits: How Tiny Actions Build Consistency",
+     "relevance": 0.17,
+     "strength": 3.3,
+     "pagerank": 0.2376,
+     "score": 0.744
+    },
+    {
+     "url": "https://gearuptogrow.com/productivity/neuroplastic-micro-habits-stress-focus/",
+     "title": "60-Second Micro-Habits for Stress and Focus",
+     "relevance": 0.14,
+     "strength": 0.0,
+     "pagerank": 0.0,
+     "score": 0.14
     }
    ]
   },
@@ -95,7 +133,7 @@
    "title": "Morning Routine: Realistic Guide | Gear Up to Grow",
    "reason": "not indexed (discovered)",
    "how": "anchor",
-   "est_clicks": 0.1,
+   "est_clicks": 0.2,
    "anchors": [
     "Morning Routine"
    ],
@@ -104,10 +142,10 @@
     {
      "url": "https://gearuptogrow.com/productivity/time-management/",
      "title": "Time Management: Practical Weekly System",
-     "relevance": 0.2,
+     "relevance": 0.19,
      "strength": 0.3,
      "pagerank": 0.2143,
-     "score": 0.258
+     "score": 0.257
     }
    ]
   },
@@ -126,9 +164,9 @@
      "url": "https://gearuptogrow.com/personal-development/development-plan/",
      "title": "How to Create a Personal Development Plan You Will Actually Use",
      "relevance": 0.31,
-     "strength": 3.1,
-     "pagerank": 0.1263,
-     "score": 1.282
+     "strength": 2.6,
+     "pagerank": 0.1262,
+     "score": 1.123
     }
    ]
   },
@@ -152,12 +190,12 @@
      "relevance": 0.31,
      "strength": 3.2,
      "pagerank": 0.1099,
-     "score": 1.283
+     "score": 1.28
     }
    ]
   }
  ],
- "targets": 41,
+ "targets": 42,
  "orphans": 0,
  "suppressed": false,
  "stopped": 0,
@@ -214,12 +252,10 @@
    "inlinks": 79
   }
  ],
- "corpus": 100,
- "checked": 34,
- "no_anchor": 28,
- "anchor": 4,
+ "corpus": 99,
+ "checked": 37,
+ "no_anchor": 30,
+ "anchor": 5,
  "related": 2,
- "cap": 150,
- "low_share": true,
- "expanded": 0
+ "cap": 40
 }

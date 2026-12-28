@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -9,9 +9,9 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 47 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 10
-- Google index: 26/47 sitemap URLs indexed (55%) · 14 crawled-not-indexed · 1 discovered · 3 unknown (inspected 2026-12-21)
-- Search Console 2026-11-21..2026-12-18: 1 clicks · 2670 impressions · position 46.5 · 2 findings (period-over-period (api))
-- 90-day plan: +1 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Google index: 39/47 sitemap URLs indexed (83%) · 6 crawled-not-indexed · 0 discovered · 1 unknown (inspected 2026-12-28)
+- Search Console 2026-11-28..2026-12-25: 0 clicks · 4698 impressions · position 49.2 · 1 findings (period-over-period (api))
+- 90-day plan: +2 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -25,16 +25,17 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 | 362 | shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | agent | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
 | 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-12-23 |  |
-| 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | grouped | open | 2026-12-21 |  |
-| 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "are mice | seo:questions | grouped | open | 2026-12-07 |  |
-| 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get rid of mice in the walls"; " | seo:questions | grouped | open | 2026-12-21 |  |
-| 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 374 | 3 pages Google last crawled with noindex or an error (2026-11-28 to 2026-12-14) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-12-21 |  |
-| 105 | add internal links to 2 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 119 | Bing indexes 1,011 URLs but the sitemap lists 47: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
-| 298 | Content that needs first-hand facts: 3 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
+| 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "can mous | seo:questions | grouped | open | 2026-12-07 |  |
+| 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get mice out of the walls"; "how | seo:questions | grouped | open | 2026-12-21 |  |
+| 408 | Build on momentum for "mouse control": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-12-28 |  |
+| 273 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | owner | open | 2026-12-07 |  |
+| 374 | 1 pages Google last crawled with noindex or an error (2026-11-28 to 2026-11-28) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-12-21 |  |
+| 105 | add internal links to 1 pages that need them (plan: data/links/micegoneguide.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 119 | Bing indexes 1,013 URLs but the sitemap lists 47: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
+| 298 | Content that needs first-hand facts: 4 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the engine cannot write e | group:content | owner | open | 2026-12-10 |  |
 | 327 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 390 | Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on micegoneguide.com | group:monetization | owner | open | 2026-12-21 |  |
+| 387 | put the top pick next to the answer on /mouse-droppings/ | monetization | owner | done | 2026-12-21 | 2026-12-28 |
+| 390 | Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on micegoneguide.com | group:monetization | owner | done | 2026-12-21 | 2026-12-28 |
 | 212 | set an og:image on 2 new/updated page(s), e.g. /mouse-elimination-plan/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-22 |
 | 360 | Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; this engine does not ch | pages:trust_noindex | owner | done | 2026-12-18 | 2026-12-22 |
 | 246 | add a specific answer for these 12 questions to /foods-that-attract-mice/, inside the sections that cover them: "what food do mice like"; "what can mice not eat | seo:questions | owner | done | 2026-12-07 | 2026-12-21 |
@@ -62,37 +63,32 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+1 organic clicks a month** across 10 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+2 organic clicks a month** across 3 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /natural-mouse-repellents/ from /mouse-proofing/)
-- Scope and baseline the indexation work so month 3 starts from evidence (driver: add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages:)
-  - link /natural-mouse-repellents/ from /mouse-proofing/ · +0/mo adj. · 35% conf. · 1w
-  - Bing indexes 1,011 URLs but the sitemap lists 47: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or ke · +0/mo adj. · 50% conf. · 1w
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /electronic-and-ultrasonic-pest-repellers/ from /verified-mouse-control-tools-safety-gear/)
+  - Bing indexes 1,013 URLs but the sitemap lists 47: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or ke · +0/mo adj. · 50% conf. · 1w
   - link /electronic-and-ultrasonic-pest-repellers/ from /verified-mouse-control-tools-safety-gear/ · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
 - Expand near-page-1 pages with what the top results have and they lack (driver: answer "how to exterminate mice" directly in the section that covers it (its first one or two sentences))
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 1 pages Google last crawled with noindex or an error (2026-11-28 to 2026-11-28) are indexable now: get them re)
   - answer "how to exterminate mice" directly in the section that covers it (its first one or two sentences) · +1/mo adj. · 35% conf. · 2w
+  - Build on momentum for "mouse control": strengthen the ranking page or create a dedicated page. · +1/mo adj. · 35% conf. · 2w
   - answer "how to get rid of mice" directly in the section that covers it (its first one or two sentences) · +1/mo adj. · 35% conf. · 2w
-  - 3 pages Google last crawled with noindex or an error (2026-11-28 to 2026-12-14) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
+  - 1 pages Google last crawled with noindex or an error (2026-11-28 to 2026-11-28) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages:)
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /prevent-mice-in-kitchen/ · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /mouse-cleanup-safety/ · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /natural-mouse-repellents/ · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /rodent-infestation-cleanup-p · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #346 owner: review /safety-disclaimer-micegoneguide/ (suppressed-historical): review indexability conflict · P3 · est. +0 clicks/28d, None conf.
-- #347 owner: review /editorial-policy-micegoneguide/ (suppressed-historical): review indexability conflict · P3 · est. +0 clicks/28d, None conf.
-- #360 owner: Decide whether 2 trust page(s) on micegoneguide.com should be indexed: /about-us/, /review-methodology/ are noindexed by another writer; thi · P1 · est. 2 pages, None conf.
+- #298 owner: Content that needs first-hand facts: 4 pages on micegoneguide.com (questions, rising queries, striking distance, video, own evidence); the e · P2 · est. +44 clicks/28d, None conf.
+- #390 owner: Monetization: 2 page ideas to decide (an affiliate pick, ads or an opt-in) on micegoneguide.com · P3 · unvalued
+- #38 owner: add Article/BlogPosting schema on 5 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ · P4 · est. 5 pages, None conf.
 
 **Search hygiene** (not valued in clicks)
-- #212 owner: set an og:image on 4 new/updated page(s), e.g. /mouse-elimination-plan/ · P4 · est. 4 pages, None conf.
-- #37 owner: shorten the title on 3 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ · P4 · est. 3 pages, None conf.
-- #364 agent: fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ · P4 · est. 1 pages, None conf.
+- #399 owner: set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ · P4 · est. 4 pages, None conf.
+- #37 owner: shorten the title on 3 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ · P4 · est. 3 pages, None conf.
+- #362 agent: shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ · P4 · est. 2 pages, None conf.
 
 ## Crawler change history
 
@@ -219,6 +215,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Weekly results
 
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 4698.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 2670.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 2259.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 1799.0}
@@ -232,6 +229,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -260,7 +258,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-25_
+_Week to 2026-12-28_
 
 ## Docs answerability
 

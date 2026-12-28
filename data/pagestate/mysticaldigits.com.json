@@ -166,17 +166,42 @@
    "final": "https://mysticaldigits.com/dive-into-the-enigmatic-world-of-number-2-in-numerology/",
    "hop": "permanent",
    "source": "live look"
+  },
+  "https://mysticaldigits.com/decoding-the-symbolism-behind-number-3-in-numerology/": {
+   "url": "https://mysticaldigits.com/decoding-the-symbolism-behind-number-3-in-numerology/",
+   "day": "2026-12-28",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://mysticaldigits.com/number-3-numerology-complete-symbolism-guide/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/": {
+   "url": "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
+   "day": "2026-12-28",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-27",
-  "links": 9,
-  "pages": 2,
-  "sources": 9,
+  "day": "2026-12-28",
+  "links": 45,
+  "pages": 4,
+  "sources": 18,
   "top": [
+   [
+    "https://mysticaldigits.com/attitude-number-insights/",
+    32
+   ],
    [
     "https://mysticaldigits.com/daily-numerology-insights/",
     7
+   ],
+   [
+    "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
+    4
    ],
    [
     "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",

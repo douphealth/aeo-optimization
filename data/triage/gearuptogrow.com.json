@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-21",
- "urls": 476,
+ "updated": "2026-12-28",
+ "urls": 472,
  "counts": {
-  "indexable-not-indexed": 41,
+  "indexable-not-indexed": 38,
   "robots-blocked": 1,
-  "unclassified": 7,
+  "unclassified": 3,
   "redirect": 246,
   "missing-no-known-value": 142,
-  "healthy-indexed": 39
+  "healthy-indexed": 42
  },
  "risk": {
-  "high": 14,
-  "medium": 423,
-  "low": 39
+  "high": 13,
+  "medium": 417,
+  "low": 42
  },
  "status_sources": {
   "crawl": 80,
-  "none": 8,
+  "none": 4,
   "bing-last-crawl": 338,
   "live": 50
  },
@@ -45,7 +45,7 @@
   "outside": 29,
   "groups": {
    "lift_noindex": {
-    "count": 3,
+    "count": 2,
     "urls": [
      {
       "url": "https://gearuptogrow.com/personal-development/comfort-zone/",
@@ -58,12 +58,6 @@
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": false
-     },
-     {
-      "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null
      }
     ]
    },
@@ -81,7 +75,7 @@
     ]
    },
    "gone_410": {
-    "count": 25,
+    "count": 26,
     "urls": [
      {
       "url": "https://gearuptogrow.com/learning-development/assertiveness-training/",
@@ -216,6 +210,12 @@
       "noindex": null
      },
      {
+      "url": "https://gearuptogrow.com/productivity/productivity-secrets/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
       "url": "https://gearuptogrow.com/health/mental-health-sleep/",
       "inlinks": 0,
       "search_value": 0.0,
@@ -223,12 +223,6 @@
      },
      {
       "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null
-     },
-     {
-      "url": "https://gearuptogrow.com/mental-wellness/mental-evolution/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null

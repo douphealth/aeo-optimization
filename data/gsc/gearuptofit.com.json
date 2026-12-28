@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "mode": "period-over-period (api)",
  "property": "https://gearuptofit.com/",
  "window": [
-  "2026-11-21",
-  "2026-12-18"
+  "2026-11-28",
+  "2026-12-25"
  ],
  "prior": [
-  "2026-10-24",
-  "2026-11-20"
+  "2026-10-31",
+  "2026-11-27"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 3,
+  "clicks": 4,
   "clicks_prior": 2,
-  "impressions": 22,
-  "impressions_prior": 48,
-  "position": 16.41,
-  "position_prior": 5.88,
+  "impressions": 24,
+  "impressions_prior": 35,
+  "position": 6.63,
+  "position_prior": 13.14,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -58,19 +58,6 @@
    "note": ""
   },
   {
-   "query": "gear running store",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 74.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
    "query": "gear up",
    "clicks": 0,
    "devices": {
@@ -95,8 +82,21 @@
    },
    "countries": [],
    "note": ""
+  },
+  {
+   "query": "site:gearuptofit.com",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 1.0
+    }
+   },
+   "countries": [],
+   "note": ""
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+ "held": ""
 }

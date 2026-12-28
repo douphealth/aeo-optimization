@@ -1,11 +1,11 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "source": "corpus",
  "window_days": 7,
  "total": 471,
- "redated": 434,
- "by_others": 434,
- "share": 0.921,
+ "redated": 426,
+ "by_others": 426,
+ "share": 0.904,
  "threshold": 0.2,
  "over": true,
  "examples": [

@@ -1,0 +1,35 @@
+{
+ "site": "outdoormisting.com",
+ "update": "December 2026 core update",
+ "pre": {
+  "start": "2026-11-25",
+  "end": "2026-12-07",
+  "clicks": 6,
+  "impressions": 1198
+ },
+ "post": {
+  "start": "2026-12-19",
+  "end": "2026-12-25",
+  "clicks": 0,
+  "impressions": 767
+ },
+ "change_pct": -100.0,
+ "pages": [
+  {
+   "url": "https://www.outdoormisting.com/future-trends-outdoor-cooling-solutions/",
+   "pre_clicks": 3,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://www.outdoormisting.com/outdoor-cooling-solutions-humid-climates/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  }
+ ],
+ "note": "Clicks per day, 13 days before the rollout vs 7 days after it ended (Search Console web search, all countries). The change coincides with the update window; it is not proof the update caused it. It includes the December 2026 spam update: those rollouts fall between the two windows, so they are measured here once, not separately.",
+ "includes": [
+  "December 2026 spam update"
+ ]
+}

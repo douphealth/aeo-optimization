@@ -5279,8 +5279,8 @@
      "checks": {
       "7": {
        "due": "2026-12-17",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -5320,8 +5320,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -5347,8 +5347,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-20",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -5357,7 +5357,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/mental-wellness/chronic-stress": {
    "url": "https://gearuptogrow.com/mental-wellness/chronic-stress/",
@@ -5483,7 +5483,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent": {
    "url": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/",
@@ -5613,7 +5613,10 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -5640,10 +5643,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/learning-development/self-expression": {
    "url": "https://gearuptogrow.com/learning-development/self-expression/",
@@ -5678,7 +5684,10 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     },
@@ -5739,10 +5748,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/ditch-todo-lists": {
    "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
@@ -5777,7 +5789,10 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -5804,10 +5819,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/productivity/deep-work-schedule-examples": {
    "url": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
@@ -6095,8 +6113,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -6122,8 +6140,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-20",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },

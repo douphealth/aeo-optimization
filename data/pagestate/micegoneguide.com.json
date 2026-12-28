@@ -138,10 +138,15 @@
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-27",
-  "links": 0,
-  "pages": 0,
-  "sources": 0,
-  "top": []
+  "day": "2026-12-28",
+  "links": 2,
+  "pages": 1,
+  "sources": 2,
+  "top": [
+   [
+    "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
+    2
+   ]
+  ]
  }
 }

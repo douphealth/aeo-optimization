@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "row": 395,
  "patches": [
   {
@@ -55,6 +55,89 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/data",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/data#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/data",
+    "headline": "Fitness Watch & Smartwatch Specifications Dataset",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-265",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-265#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-265",
+    "headline": "Garmin Forerunner 165 vs Forerunner 265",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3",
+    "headline": "Apple Watch Ultra 2 vs Ultra 3",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/video-workout/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/video-workout/#article",
+    "mainEntityOfPage": "https://gearuptofit.com/video-workout/",
+    "headline": "VIDEO WORKOUT",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2022-04-12",
+    "dateModified": "2026-10-04",
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-28"
   }
  ]
 }

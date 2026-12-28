@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "summary": {
-  "pages": 140,
-  "monetized": 140,
+  "pages": 141,
+  "monetized": 141,
   "affiliate_pages": 79,
   "ad_pages": 3,
-  "email_capture_pages": 140,
-  "email_only_pages": 61,
+  "email_capture_pages": 141,
+  "email_only_pages": 62,
   "multi_channel_pages": 79,
   "no_channel_pages": 0,
   "no_disclosure": 0
@@ -16,13 +16,13 @@
    "url": "https://frenchyfab.com/cost-of-owning-a-french-bulldog/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.7
+   "impact": 3.2
   },
   {
    "url": "https://frenchyfab.com/review-methodology/",
    "issue": "commercial intent, no affiliate links",
    "action": "add 2-3 recommended products (with rel=\"sponsored\" links) near the answer",
-   "impact": 3.1
+   "impact": 3.2
   },
   {
    "url": "https://frenchyfab.com/best-pet-insurance-for-french-bulldogs/",
@@ -33,21 +33,31 @@
  ],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-23",
-  "end": "2026-12-20",
+  "start": "2026-11-30",
+  "end": "2026-12-27",
   "tracked": true,
-  "outbound_clicks": 8,
-  "clicks": 6,
-  "sessions": 609,
-  "amazon_clicks": 6,
+  "outbound_clicks": 12,
+  "clicks": 10,
+  "sessions": 607,
+  "amazon_clicks": 10,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [
    {
     "url": "https://frenchyfab.com/complete-guide-french-bulldog-nutrition/",
-    "clicks": 2,
-    "sessions": 15,
-    "ctr": 0.133,
+    "clicks": 3,
+    "sessions": 17,
+    "ctr": 0.176,
     "affiliate_links": 4,
+    "link_domains": {
+     "amazon.com": 3
+    }
+   },
+   {
+    "url": "https://frenchyfab.com/how-to-cut-french-bulldog-nails/",
+    "clicks": 2,
+    "sessions": 10,
+    "ctr": 0.2,
+    "affiliate_links": 6,
     "link_domains": {
      "amazon.com": 2
     }
@@ -55,8 +65,8 @@
    {
     "url": "https://frenchyfab.com/french-bulldog-behavior-issues-guide/",
     "clicks": 2,
-    "sessions": 12,
-    "ctr": 0.167,
+    "sessions": 8,
+    "ctr": 0.25,
     "affiliate_links": 11,
     "link_domains": {
      "amazon.com": 2
@@ -65,8 +75,8 @@
    {
     "url": "https://frenchyfab.com/best-wipes-for-french-bulldog-skin-folds/",
     "clicks": 1,
-    "sessions": 10,
-    "ctr": 0.1,
+    "sessions": 11,
+    "ctr": 0.091,
     "affiliate_links": 9,
     "link_domains": {
      "amazon.com": 1
@@ -75,9 +85,19 @@
    {
     "url": "https://frenchyfab.com/omega-3-supplements-french-bulldogs/",
     "clicks": 1,
-    "sessions": 5,
-    "ctr": 0.2,
+    "sessions": 6,
+    "ctr": 0.167,
     "affiliate_links": 2,
+    "link_domains": {
+     "amazon.com": 1
+    }
+   },
+   {
+    "url": "https://frenchyfab.com/best-slow-feeder-bowl-for-french-bulldogs/",
+    "clicks": 1,
+    "sessions": 3,
+    "ctr": 0.333,
+    "affiliate_links": 10,
     "link_domains": {
      "amazon.com": 1
     }
@@ -89,8 +109,8 @@
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "6 clicks on Amazon links in GA4 (2026-11-23 to 2026-12-20)",
+  "amazon_links": "10 clicks on Amazon links in GA4 (2026-11-30 to 2026-12-27)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-21"
+  "checked": "2026-12-28"
  }
 }

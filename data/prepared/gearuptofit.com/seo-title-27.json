@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "row": 27,
  "proposals": [
   {
@@ -3140,6 +3140,278 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-bone-broth/ \"title=Top Bone Broth Brands of 2025 for Ultimate Nutrition\"",
    "checked": "2026-12-27"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/maximum-weight-loss-in-a-month/",
+   "current": "Achieve Weight Loss Goals Fast in 2025 with Proven Strategies | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
+   "current": "Ultimate Guide on How To Get Rid Of A Pooch Stomach Fast | GearUpToFit",
+   "title": "Ultimate Guide on How To Get Rid Of A Pooch Stomach Fast",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/",
+    "decision": "set",
+    "note": "{\"title\": \"Ultimate Guide on How To Get Rid Of A Pooch Stomach Fast\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/how-to-get-rid-of-a-pooch-stomach/ \"title=Ultimate Guide on How To Get Rid Of A Pooch Stomach Fast\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
+   "current": "Billie Eilish Weight Loss: What She Has Actually Said | GearUpToFit",
+   "title": "Billie Eilish Weight Loss: What She Has Actually Said",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Billie Eilish Weight Loss: What She Has Actually Said\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/billie-eilish-weight-loss/ \"title=Billie Eilish Weight Loss: What She Has Actually Said\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/weight-loss/",
+   "current": "Weight Loss for Active People: Sustainable Plans, Calories & Training | GearUpToFit",
+   "title": "Weight Loss for Active People",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Weight Loss for Active People\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/weight-loss/ \"title=Weight Loss for Active People\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/data",
+   "current": "Fitness Watch Specifications Dataset (88 Models, CSV Download) — GearUpToFit",
+   "title": "Fitness Watch Specifications Dataset",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/watch-match/data",
+    "decision": "set",
+    "note": "{\"title\": \"Fitness Watch Specifications Dataset\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/watch-match/data \"title=Fitness Watch Specifications Dataset\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/video-workout/",
+   "current": "Effective Abs Workout for 2026 to Achieve Six-Pack Goals | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+   "current": "What Does Running Do to Your Body? Benefits and Risks | GearUpToFit",
+   "title": "What Does Running Do to Your Body? Benefits and Risks",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": false,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/what-does-running-do-to-your-body/",
+    "decision": "set",
+    "note": "{\"title\": \"What Does Running Do to Your Body? Benefits and Risks\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/what-does-running-do-to-your-body/ \"title=What Does Running Do to Your Body? Benefits and Risks\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/",
+   "current": "Benefits of a Daily Running Routine for Your Health and Wellness | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/running-outside-weather-conditions/",
+   "current": "Weather Effects on Running Performance: Secrets for Better Marathons | GearUpToFit",
+   "title": "Weather Effects on Running Performance",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/running-outside-weather-conditions/",
+    "decision": "set",
+    "note": "{\"title\": \"Weather Effects on Running Performance\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/running-outside-weather-conditions/ \"title=Weather Effects on Running Performance\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-get-better-at-running/",
+   "current": "Proper Running Form Tips to Improve Technique Instantly in 2026 | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+   "current": "Best Running Shoes 2026: Fit-First Picks by Runner Type and Budget | GearUpToFit",
+   "title": "Best Running Shoes 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/how-to-choose-the-right-running-shoes/ \"title=Best Running Shoes 2026\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/running/beginner-outdoor-running-plan/",
+   "current": "Beginner Running Plan: Nutrition Secrets for New Runners | GearUpToFit",
+   "title": "Beginner Running Plan: Nutrition Secrets for New Runners",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/beginner-outdoor-running-plan/",
+    "decision": "set",
+    "note": "{\"title\": \"Beginner Running Plan: Nutrition Secrets for New Runners\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/beginner-outdoor-running-plan/ \"title=Beginner Running Plan: Nutrition Secrets for New Runners\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
+   "current": "Best Smartwatches for Runners 2026: Garmin, Apple, COROS and Suunto | GearUpToFit",
+   "title": "Best Smartwatches for Runners 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-smartwatches-for-runners/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Smartwatches for Runners 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-smartwatches-for-runners/ \"title=Best Smartwatches for Runners 2026\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+   "current": "Best Running Shoes for Flat Feet in 2026: Stability Picks That Actually Help | GearUpToFit",
+   "title": "Best Running Shoes for Flat Feet in 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-running-shoes-for-flat-feet/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Running Shoes for Flat Feet in 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-running-shoes-for-flat-feet/ \"title=Best Running Shoes for Flat Feet in 2026\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-balance-2/",
+   "current": "Amazfit Balance 2 Review: Battery, GPS, Maps and Real Limitations | GearUpToFit",
+   "title": "Amazfit Balance 2 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/amazfit-balance-2/",
+    "decision": "set",
+    "note": "{\"title\": \"Amazfit Balance 2 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/amazfit-balance-2/ \"title=Amazfit Balance 2 Review\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-ultraboost-19-review/",
+   "current": "Adidas UltraBoost 19 Review: Discover Built-in Performance Secrets | GearUpToFit",
+   "title": "Adidas UltraBoost 19 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-ultraboost-19-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas UltraBoost 19 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-ultraboost-19-review/ \"title=Adidas UltraBoost 19 Review\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
+   "current": "Adidas Adizero Boston 13 Review: Fit, Sizing and Ride | GearUpToFit",
+   "title": "Adidas Adizero Boston 13 Review: Fit, Sizing and Ride",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-adizero-boston-13/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas Adizero Boston 13 Review: Fit, Sizing and Ride\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-adizero-boston-13/ \"title=Adidas Adizero Boston 13 Review: Fit, Sizing and Ride\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/",
+   "current": "Macronutrients Secrets: Boost Energy with Healthy Carbohydrates | GearUpToFit",
+   "title": "Macronutrients Secrets",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/",
+    "decision": "set",
+    "note": "{\"title\": \"Macronutrients Secrets\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/ \"title=Macronutrients Secrets\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-lecithin-supplements/",
+   "current": "Best Lecithin Supplements: Rankings and Buying Guide | GearUpToFit",
+   "title": "Best Lecithin Supplements: Rankings and Buying Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/ranking-the-best-lecithin-supplements/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Lecithin Supplements: Rankings and Buying Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/ranking-the-best-lecithin-supplements/ \"title=Best Lecithin Supplements: Rankings and Buying Guide\"",
+   "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+   "current": "High-Calorie Nutrient-Dense Foods for Healthy Weight Gain | GearUpToFit",
+   "title": "High-Calorie Nutrient-Dense Foods for Healthy Weight Gain",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/",
+    "decision": "set",
+    "note": "{\"title\": \"High-Calorie Nutrient-Dense Foods for Healthy Weight Gain\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/ \"title=High-Calorie Nutrient-Dense Foods for Healthy Weight Gain\"",
+   "checked": "2026-12-28"
   }
  ]
 }

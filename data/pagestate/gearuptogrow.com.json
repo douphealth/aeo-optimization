@@ -104,10 +104,17 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://gearuptogrow.com/learning/": {
+   "url": "https://gearuptogrow.com/learning/",
+   "day": "2026-12-28",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-27",
+  "day": "2026-12-28",
   "links": 6,
   "pages": 1,
   "sources": 4,

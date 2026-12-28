@@ -1,17 +1,17 @@
 query,device,clicks,impressions,position
 airplane plant vs spider plant,MOBILE,1,21,8.14
 airplane plant vs spider plant,TABLET,1,3,7.67
-dracaena vs spider plant,MOBILE,1,18,5.83
+dracaena vs spider plant,MOBILE,1,19,5.89
 is this plant poisonous to dogs?,MOBILE,1,1,3
 philodendron selloum propagation,DESKTOP,1,4,27.25
-pink spider plant,MOBILE,1,38,14
-plant similar to spider plant,MOBILE,1,12,3.25
-plants similar to spider plant,DESKTOP,1,10,11.3
+pink spider plant,MOBILE,1,37,14.16
+plant similar to spider plant,MOBILE,1,13,3.08
+plants similar to spider plant,DESKTOP,1,9,11.67
 plants that look like spider plants,MOBILE,1,17,9
 qual é essa planta?,MOBILE,1,1,4
-similar to spider plant,MOBILE,1,3,1.33
+similar to spider plant,MOBILE,1,4,3.25
 spider plant look alike,DESKTOP,1,3,11
-spider plant look alike,MOBILE,1,17,6.06
+spider plant look alike,MOBILE,1,18,5.78
 spider plant vs dracaena,MOBILE,1,14,5.29
 """plantastichaven"" -site:plantastichaven.com",DESKTOP,0,2,1
 +low light houseplants,DESKTOP,0,1,39
@@ -25,7 +25,7 @@ air filtering houseplants,DESKTOP,0,1,82
 air layering philodendron,DESKTOP,0,2,39
 air plane plant,DESKTOP,0,1,68
 air purification indoor plants,DESKTOP,0,1,53
-air purifier houseplants,DESKTOP,0,1,62
+air purifier houseplants,DESKTOP,0,2,64.5
 air purifier indoor plants for home,DESKTOP,0,1,69
 air purifier plant,DESKTOP,0,1,97
 air purifier plant for indoor,DESKTOP,0,1,68
@@ -37,8 +37,9 @@ air purifying houseplant,DESKTOP,0,1,68
 air purifying houseplants,DESKTOP,0,3,64.33
 air purifying indoor plants,DESKTOP,0,2,70
 air purifying plants,DESKTOP,0,1,80
+air purifying plants indoor low light,DESKTOP,0,1,66
 airplane plant,DESKTOP,0,8,59.62
-airplane plant spider plant,DESKTOP,0,5,57
+airplane plant spider plant,DESKTOP,0,4,56
 airplane plant vs spider plant,DESKTOP,0,10,21.2
 airplane plants,DESKTOP,0,5,66.6
 airplane plants outdoors,DESKTOP,0,3,69.67
@@ -72,7 +73,7 @@ are pothos poisonous,DESKTOP,0,1,71
 are pothos poisonous to dogs,DESKTOP,0,1,82
 are pothos safe for dogs,DESKTOP,0,1,63
 are pothos toxic,DESKTOP,0,1,71
-are pothos toxic to cats,DESKTOP,0,8,54.25
+are pothos toxic to cats,DESKTOP,0,7,52.14
 are pothos toxic to cats,MOBILE,0,3,41.67
 are pothos toxic to dogs,DESKTOP,0,5,38.4
 are pothos toxic to dogs,MOBILE,0,3,39.33
@@ -84,6 +85,7 @@ are snake plant toxic to dogs,DESKTOP,0,2,67
 are snake plants bad for dogs,DESKTOP,0,1,84
 are snake plants cat safe,DESKTOP,0,1,85
 are snake plants dangerous to cats,DESKTOP,0,1,90
+are snake plants harmful to cats,DESKTOP,0,1,93
 are snake plants ok for cats,DESKTOP,0,1,85
 are snake plants pet safe,DESKTOP,0,1,88
 are snake plants poisonous,DESKTOP,0,1,87
@@ -92,7 +94,7 @@ are snake plants poisonous to dogs,DESKTOP,0,2,73
 are snake plants safe for cats,DESKTOP,0,4,80.5
 are snake plants safe for dogs,DESKTOP,0,2,85
 are snake plants safe for pets,DESKTOP,0,1,77
-are snake plants toxic to cats,DESKTOP,0,7,74.43
+are snake plants toxic to cats,DESKTOP,0,13,76.62
 are snake plants toxic to cats,MOBILE,0,6,89.83
 are snake plants toxic to cats and dogs,DESKTOP,0,1,77
 are snake plants toxic to dogs,DESKTOP,0,5,75.2
@@ -110,14 +112,14 @@ are spider plants okay for cats,DESKTOP,0,2,41
 are spider plants poison to cats,DESKTOP,0,1,70
 are spider plants poisonous,DESKTOP,0,1,69
 are spider plants poisonous for cats,DESKTOP,0,2,66
-are spider plants poisonous to cats,DESKTOP,0,9,61.44
+are spider plants poisonous to cats,DESKTOP,0,8,60.25
 are spider plants poisonous to humans,DESKTOP,0,1,66
-are spider plants safe for cats,DESKTOP,0,6,61
+are spider plants safe for cats,DESKTOP,0,5,59.6
 are spider plants toxic,DESKTOP,0,2,66
 are spider plants toxic for cats,DESKTOP,0,2,71.5
 are spider plants toxic to animals,DESKTOP,0,3,11.67
-are spider plants toxic to cats,DESKTOP,0,14,64.14
-are spider plants toxic to cats,MOBILE,0,28,71.96
+are spider plants toxic to cats,DESKTOP,0,13,63.62
+are spider plants toxic to cats,MOBILE,0,27,71.67
 are spider plants toxic to cats and dogs,DESKTOP,0,4,66.5
 are spider plants toxic to cats and dogs,MOBILE,0,1,12
 are terracotta pots good for indoor plants,DESKTOP,0,2,61
@@ -125,12 +127,14 @@ are terracotta pots good for plants,DESKTOP,0,1,65
 are terracotta pots good for plants?,DESKTOP,0,2,11
 are there pink spiders,DESKTOP,0,2,40.5
 aroid mix for philodendron,DESKTOP,0,1,44
-aromatic house plants,DESKTOP,0,3,77.33
+aromatic house plants,DESKTOP,0,1,77
 aromatic house plants,MOBILE,0,1,26
 aromatic houseplants,DESKTOP,0,3,69
 baby birkin plant,DESKTOP,0,4,45
 baby pink spider,MOBILE,0,1,32
 basic name,MOBILE,0,1,7
+bathroom houseplants,DESKTOP,0,1,82
+bathroom loving plants,DESKTOP,0,1,79
 bathroom plants that absorb moisture,DESKTOP,0,5,59.8
 bathroom plants that absorb moisture and mold,MOBILE,0,1,49
 beat office plants,DESKTOP,0,1,12
@@ -142,7 +146,7 @@ bedroom plants,DESKTOP,0,11,87.45
 bedroom plants low light,DESKTOP,0,1,81
 beginner friendly house plants,MOBILE,0,1,80
 beginner house plants,DESKTOP,0,4,77.25
-beginner houseplants,DESKTOP,0,6,68.33
+beginner houseplants,DESKTOP,0,5,76
 beginner houseplants,MOBILE,0,5,83.2
 beginner indoor plants,DESKTOP,0,2,72.5
 beginner indoor plants,MOBILE,0,1,80
@@ -156,7 +160,7 @@ best air purifying house plants,DESKTOP,0,1,89
 best air purifying plants,DESKTOP,0,2,23
 best alternatives to ambius for office plants,DESKTOP,0,3,9.67
 best bedroom plant,DESKTOP,0,1,94
-best bedroom plants,DESKTOP,0,11,78.91
+best bedroom plants,DESKTOP,0,12,79.92
 best bedroom plants low light,DESKTOP,0,1,67
 best beginner terrarium 2025,DESKTOP,0,1,1
 best desk plants,DESKTOP,0,2,9
@@ -176,7 +180,6 @@ best houseplants for dark rooms,DESKTOP,0,12,55.08
 best houseplants for dark rooms,MOBILE,0,3,69
 best houseplants for dark rooms,TABLET,0,2,73
 best houseplants for low light,DESKTOP,0,5,64
-best houseplants for low light,MOBILE,0,2,83
 best houseplants for low light rooms,MOBILE,0,1,34
 best houseplants for office,DESKTOP,0,2,64
 best houseplants low light,DESKTOP,0,2,38.5
@@ -187,13 +190,12 @@ best indoor houseplants for low light,DESKTOP,0,4,69.5
 best indoor office plants,DESKTOP,0,2,37.5
 best indoor plant for bedroom,DESKTOP,0,1,86
 best indoor plant for office,DESKTOP,0,1,96
-best indoor plants for bedroom,DESKTOP,0,1,100
+best indoor plants for bedroom,DESKTOP,0,6,88.33
 best indoor plants for dark rooms,DESKTOP,0,15,48.73
-best indoor plants for low light,DESKTOP,0,21,68.38
-best indoor plants for low light,MOBILE,0,2,18
+best indoor plants for low light,DESKTOP,0,20,71.75
 best indoor plants for mental health,DESKTOP,0,1,83
 best indoor plants for office,DESKTOP,0,1,100
-best kitchen plants,DESKTOP,0,28,84.43
+best kitchen plants,DESKTOP,0,28,84.71
 best light for pothos,DESKTOP,0,1,70
 best lighting for snake plant,DESKTOP,0,1,56
 best live plants for fish tank,DESKTOP,0,1,4
@@ -201,16 +203,16 @@ best low light house plants,DESKTOP,0,1,69
 best low light houseplants,DESKTOP,0,4,72
 best low light indoor plants,DESKTOP,0,2,67
 best low light plants,DESKTOP,0,4,55.25
+best low light plants for bedroom,DESKTOP,0,1,68
 best monthly plant subscription,DESKTOP,0,4,53.25
 best monthly plant subscription,MOBILE,0,1,76
 best office indoor plants,DESKTOP,0,1,74
-best office plants,DESKTOP,0,12,21.5
+best office plants,DESKTOP,0,11,14.82
 best office plants,MOBILE,0,1,10
 best plant for a dark room,DESKTOP,0,5,44.6
 best plant for a dark room,MOBILE,0,2,74.5
 best plant for bedroom,DESKTOP,0,2,95.5
-best plant for bedroom,MOBILE,0,1,87
-best plant for dark room,DESKTOP,0,7,52.57
+best plant for dark room,DESKTOP,0,7,55
 best plant for dark room,MOBILE,0,4,64.75
 best plant for indoor office,DESKTOP,0,1,87
 best plant for office,DESKTOP,0,2,49
@@ -223,14 +225,14 @@ best plant subscription box,DESKTOP,0,2,35.5
 best plant subscription boxes,DESKTOP,0,5,41.8
 best plant subscription boxes,MOBILE,0,1,82
 best plant to keep in bedroom,DESKTOP,0,2,88
-best plants for air conditioned offices,DESKTOP,0,7,85.43
+best plants for air conditioned offices,DESKTOP,0,6,85.83
 best plants for air purification,DESKTOP,0,1,85
 best plants for an office,DESKTOP,0,2,19
 best plants for bathroom,DESKTOP,0,2,31
-best plants for bathroom,MOBILE,0,2,53
+best plants for bathroom,MOBILE,0,1,95
 best plants for bathroom low light high humidity,MOBILE,0,1,55
 best plants for bathrooms,DESKTOP,0,3,71.33
-best plants for bedroom,DESKTOP,0,6,86.5
+best plants for bedroom,DESKTOP,0,7,86.86
 best plants for bedrooms,DESKTOP,0,1,96
 best plants for dark room,DESKTOP,0,11,48.09
 best plants for dark room,MOBILE,0,2,56.5
@@ -244,6 +246,7 @@ best plants for darker rooms,MOBILE,0,1,72
 best plants for darker rooms,TABLET,0,2,63
 best plants for fish tank,DESKTOP,0,1,8
 best plants for home office,DESKTOP,0,1,8
+best plants for humid bathroom,DESKTOP,0,1,57
 best plants for humidity,DESKTOP,0,1,40
 best plants for kitchen,DESKTOP,0,1,82
 best plants for low light rooms,DESKTOP,0,3,69.67
@@ -256,9 +259,11 @@ best plants for office cubicle,DESKTOP,0,3,15.33
 best plants for office environment,DESKTOP,0,2,7
 best plants for office space,DESKTOP,0,3,33
 best plants for office with windows,DESKTOP,0,1,72
+best plants for steamy bathrooms,DESKTOP,0,1,69
 best plants for the office,DESKTOP,0,1,18
 best plants to have in your bedroom,DESKTOP,0,1,82
-best pot for spider plant,DESKTOP,0,2,55.5
+best pot for philodendron birkin,DESKTOP,0,1,1
+best pot for spider plant,DESKTOP,0,1,53
 best pot for spider plant,MOBILE,0,1,3
 best pot for spider plant indoors,DESKTOP,0,2,59.5
 best pot size for spider plant,MOBILE,0,1,32
@@ -273,8 +278,8 @@ best smelling houseplants,DESKTOP,0,1,69
 best smelling indoor flowers,DESKTOP,0,1,70
 best smelling plants for indoors,DESKTOP,0,1,65
 best soil for indoor succulents,DESKTOP,0,1,6
-best soil for philodendron,DESKTOP,0,2,43
-best soil for string of pearls,DESKTOP,0,686,7.4
+best soil for philodendron,DESKTOP,0,3,51.33
+best soil for string of pearls,DESKTOP,0,755,7.1
 best soil for succulents indoors,DESKTOP,0,1,4
 best soil mix for philodendron,DESKTOP,0,1,58
 best way to propagate pothos,DESKTOP,0,1,86
@@ -285,18 +290,19 @@ birkin care,DESKTOP,0,1,76
 birkin houseplant,DESKTOP,0,1,17
 birkin philodendron,DESKTOP,0,3,91.67
 birkin philodendron care,DESKTOP,0,4,52
-birkin plant,DESKTOP,0,7,73.14
-birkin plant care,DESKTOP,0,2,76.5
-birkins plants,DESKTOP,0,3,29.67
+birkin plant,DESKTOP,0,10,76.1
+birkin plant benefits,DESKTOP,0,1,94
+birkin plant care,DESKTOP,0,3,78
+birkin plant propagation,DESKTOP,0,1,61
+birkins plants,DESKTOP,0,2,40.5
 black mold on soil,DESKTOP,0,1,64
 black spots on philodendron leaves,DESKTOP,0,1,46
 blinds vs fish tank,DESKTOP,0,1,6
 blue green plants,DESKTOP,0,1,73
 blue house plant,MOBILE,0,1,1
 blue house plants,DESKTOP,0,10,40.1
-blue house plants,MOBILE,0,30,8.87
-blue houseplant,DESKTOP,0,2,31.5
-blue houseplants,MOBILE,0,18,11.61
+blue house plants,MOBILE,0,31,8.94
+blue houseplants,MOBILE,0,19,11.63
 blue indoor house plants,MOBILE,0,1,5
 blue indoor plant,MOBILE,0,1,1
 blue indoor plants,DESKTOP,0,2,1
@@ -313,7 +319,7 @@ blueprint terrarium,MOBILE,0,1,95
 boardroom plants,DESKTOP,0,3,15.67
 bonnie curly spider plant care,DESKTOP,0,1,10
 bonnie curly spider plant care,MOBILE,0,1,17
-bonnie spider plant,DESKTOP,0,13,59.62
+bonnie spider plant,DESKTOP,0,14,60.64
 bonnie spider plant,MOBILE,0,1,19
 bonnie spider plant care,DESKTOP,0,2,58
 brick planter box drainage,DESKTOP,0,1,18
@@ -325,12 +331,12 @@ brick planters in front of house,DESKTOP,0,3,18.67
 brown leaves on indoor plants,DESKTOP,0,1,9
 brown marks on leaves,DESKTOP,0,3,6.67
 brown patches on houseplant leaves,DESKTOP,0,3,70.67
-brown spot on leaf,DESKTOP,0,8,40
+brown spot on leaf,DESKTOP,0,9,43.89
 brown spot on leaves,DESKTOP,0,4,24.75
 brown spots leaves,DESKTOP,0,4,39.75
 brown spots on houseplant leaves,DESKTOP,0,2,93.5
 brown spots on houseplants,DESKTOP,0,4,58
-brown spots on indoor plant leaves,DESKTOP,0,1,84
+brown spots on indoor plant leaves,DESKTOP,0,2,78.5
 brown spots on leaf,DESKTOP,0,2,76
 brown spots on leaves,DESKTOP,0,6,67
 brown spots on leaves indoor plants pictures,DESKTOP,0,1,63
@@ -342,14 +348,14 @@ brown spots on plants,DESKTOP,0,3,53.67
 brown spots on underside of leaves,DESKTOP,0,6,20.67
 brown spots under leaves,DESKTOP,0,3,10.33
 burle marx philo,MOBILE,0,1,60
-burle marx philodendron,DESKTOP,0,7,56.43
+burle marx philodendron,DESKTOP,0,6,57.67
 burle marx philodendron care,DESKTOP,0,1,48
 burle marx plant,DESKTOP,0,3,26.67
 burle marx plant,MOBILE,0,11,12
 burly max,MOBILE,0,1,10
 burly plant review,MOBILE,0,1,11
 buy office plants,DESKTOP,0,1,28
-cactus spider,DESKTOP,0,2,29
+cactus spider,DESKTOP,0,1,12
 cahaya garden tahap 1,DESKTOP,0,2,76
 calathea maranta,DESKTOP,0,1,78
 calathea maranta cura,MOBILE,0,2,84
@@ -358,7 +364,7 @@ calathea vs maranta,DESKTOP,0,2,57.5
 california native indoor plants,DESKTOP,0,2,78.5
 calming indoor plants,DESKTOP,0,2,74
 calming plants for home,DESKTOP,0,1,18
-can a spider plant survive outside,DESKTOP,0,2,44
+can a spider plant survive outside,DESKTOP,0,1,48
 can cats be around spider plants,DESKTOP,0,1,61
 can cats eat pothos,DESKTOP,0,1,68
 can cats eat snake plants,DESKTOP,0,1,75
@@ -375,7 +381,7 @@ can spider plants be planted outside,DESKTOP,0,2,51
 can spider plants go outside,DESKTOP,0,2,25.5
 can spider plants grow outside,DESKTOP,0,1,44
 can spider plants live outdoors,DESKTOP,0,3,54
-can spider plants live outside,DESKTOP,0,12,47.67
+can spider plants live outside,DESKTOP,0,13,48.31
 can spider plants live outside uk,DESKTOP,0,2,75
 can spider plants survive outside,DESKTOP,0,2,45.5
 can spider plants survive outside uk,DESKTOP,0,1,48
@@ -383,30 +389,27 @@ can spider plants survive outside?,DESKTOP,0,1,5
 can spider plants take full sun,DESKTOP,0,3,81
 can yellow snake plant leaves turn green again,DESKTOP,0,1,6
 can yellow snake plant leaves turn green again,MOBILE,0,1,1
-can you grow spider plants outside,DESKTOP,0,1,46
 can you plant a spider plant outside,DESKTOP,0,1,56
 can you plant spider plants outside,DESKTOP,0,3,55
 can you propagate selloum from a leaf,MOBILE,0,4,10
 can you put a spider plant outside,DESKTOP,0,1,48
-can you put spider plants outside,DESKTOP,0,4,56.75
+can you put spider plants outside,DESKTOP,0,3,57.33
 can you tell me what kind of plant this is?,MOBILE,0,1,1
+care,MOBILE,0,1,2
 care for pothos,DESKTOP,0,1,90
 care for split leaf philodendron,DESKTOP,0,3,37.67
 care help,MOBILE,0,1,2
 care of plant,MOBILE,0,1,74
 care of pothos,DESKTOP,0,1,92
-care of this plant,DESKTOP,0,1,61
 caring for houseplants indoor plants,DESKTOP,0,1,48
 caring for pothos plants,DESKTOP,0,1,86
 caring for string of pearls,DESKTOP,0,1,90
 caring of indoor plants,DESKTOP,0,1,61
 cat and spider plant,DESKTOP,0,1,72
 cat ate my spider plant,MOBILE,0,1,18
-cat ate pothos plant,DESKTOP,0,1,28
 cat ate spider plant,DESKTOP,0,1,64
 cat palm low light,DESKTOP,0,1,87
 cat spider plant,DESKTOP,0,3,64.67
-cats and pothos,DESKTOP,0,1,52
 cats and spider plants,DESKTOP,0,10,33.7
 cats and spider plants,MOBILE,0,1,20
 cats eat spider plants,DESKTOP,0,1,59
@@ -417,7 +420,7 @@ cebu blue pothos toxic to cats,DESKTOP,0,2,38.5
 cheese plant leaf gone yellow,MOBILE,0,2,66.5
 chlorophytum bonnie,DESKTOP,0,4,18
 chlorophytum bonnie,MOBILE,0,1,7
-chlorophytum comosum bonnie,DESKTOP,0,4,57.25
+chlorophytum comosum bonnie,DESKTOP,0,6,67.5
 chlorophytum comosum bonnie,MOBILE,0,1,16
 chlorophytum comosum bonnie curly spider plant,MOBILE,0,1,24
 chlorophytum comosum bonnie spider plant,MOBILE,0,1,23
@@ -432,16 +435,16 @@ cold tolerance?,MOBILE,0,1,2
 color trim plant option,MOBILE,0,1,3
 colored indoor plants,DESKTOP,0,3,57.33
 colored leaves plant,DESKTOP,0,1,60
-colorful foliage houseplants,DESKTOP,0,7,48.71
+colorful foliage houseplants,DESKTOP,0,8,49.38
 colorful foliage plants,DESKTOP,0,1,58
 colorful house plant,DESKTOP,0,1,61
 colorful houseplant,DESKTOP,0,2,57
 colorful houseplants,DESKTOP,0,6,57.33
 colorful indoor house plants,DESKTOP,0,1,56
 colorful indoor plants,DESKTOP,0,8,53.25
-colorful indoor plants,MOBILE,0,1,25
 colorful leaf plant,DESKTOP,0,1,67
 colorful leaves houseplant,DESKTOP,0,2,50.5
+colorful plant review,MOBILE,0,1,8
 colorful plants indoor,DESKTOP,0,2,65.5
 coloured indoor plants,DESKTOP,0,2,62
 colourful house plant,DESKTOP,0,1,65
@@ -450,7 +453,6 @@ colourful indoor plants,DESKTOP,0,3,57.67
 comfort room plants,MOBILE,0,1,62
 commercial office plants,DESKTOP,0,1,9
 commercial office plants,MOBILE,0,1,18
-common indoor office plants,DESKTOP,0,1,5
 cool office plants,DESKTOP,0,3,22.67
 cordatum,DESKTOP,0,1,98
 cordatum care,MOBILE,0,2,26.5
@@ -473,7 +475,7 @@ cut leaf philodendron care,DESKTOP,0,2,43
 cut leaf philodendron care,MOBILE,0,4,27.5
 cutleaf philodendron,DESKTOP,0,1,8
 cutting back philodendron,DESKTOP,0,3,55
-cutting back split leaf philodendron,DESKTOP,0,1,60
+cutting back split leaf philodendron,DESKTOP,0,2,62.5
 cutting pothos plant,DESKTOP,0,1,86
 cuttings from pothos,DESKTOP,0,1,81
 cómo distinguirlas,MOBILE,0,1,1
@@ -488,17 +490,18 @@ dark room plants,DESKTOP,0,12,51.67
 dark room plants,MOBILE,0,5,59
 dark room plants,TABLET,0,1,60
 dehumidifier plant,DESKTOP,0,1,1
+dehumidifying plants for bathroom,DESKTOP,0,1,67
 deliciousa,MOBILE,0,1,2
 deve tabanı cicegi,MOBILE,0,1,8
 difference between calathea and maranta,DESKTOP,0,1,11
-difference between fish tank and houseplant,DESKTOP,0,67,7.1
+difference between fish tank and houseplant,DESKTOP,0,60,7.02
 difference between fish tank and tomato plant,DESKTOP,0,2,6.5
-difference between houseplant and fish tank,DESKTOP,0,40,7.92
+difference between houseplant and fish tank,DESKTOP,0,37,7.84
 difference between houseplant and vitamin d,DESKTOP,0,2,7.5
 difference between pothos and philodendron,DESKTOP,0,2,79.5
 difference pothos philodendron,DESKTOP,0,1,79
 divide spider plant,DESKTOP,0,1,65
-dividing and rooting snake plant in soil,DESKTOP,0,5,61
+dividing and rooting snake plant in soil,DESKTOP,0,4,61.25
 dividing spider plant,DESKTOP,0,1,58
 dividing spider plants,DESKTOP,0,3,63
 diy brick planter,DESKTOP,0,2,48
@@ -525,6 +528,7 @@ does a snake plant need sunlight,DESKTOP,0,1,69
 does monstera need a lot of light,DESKTOP,0,3,49.67
 does monstera need light,DESKTOP,0,2,55
 does monstera need sunlight,DESKTOP,0,1,48
+does pothos need a lot of light,DESKTOP,0,1,56
 does pothos purify air,DESKTOP,0,1,67
 does snake plant need light,DESKTOP,0,4,73.25
 does spider plant like humidity,DESKTOP,0,1,42
@@ -540,13 +544,13 @@ dying spider,DESKTOP,0,1,24
 dying spider plant,DESKTOP,0,5,34.2
 easiest house plant,DESKTOP,0,1,79
 easiest house plants,DESKTOP,0,5,38.2
-easiest house plants,MOBILE,0,9,29.56
+easiest house plants,MOBILE,0,8,30.62
 easiest houseplants,DESKTOP,0,1,91
 easiest indoor plants,MOBILE,0,2,68.5
-easiest low light indoor plants,DESKTOP,0,1,5
 easy beginner indoor plants,DESKTOP,0,2,82
 easy beginner plants,DESKTOP,0,1,78
 easy colorful indoor plants,DESKTOP,0,2,60
+easy house plant,DESKTOP,0,1,78
 easy houseplants,DESKTOP,0,2,86
 easy houseplants,MOBILE,0,5,34.8
 easy houseplants for beginners,DESKTOP,0,7,64.14
@@ -575,7 +579,7 @@ fish tank vs espresso machine,DESKTOP,0,1,9
 fish tank vs fire pit,DESKTOP,0,1,11
 fish tank vs fishing rod,DESKTOP,0,1,8
 fish tank vs garden hose,DESKTOP,0,2,5
-fish tank vs houseplant,DESKTOP,0,46,6.83
+fish tank vs houseplant,DESKTOP,0,38,7
 fish tank vs tomato plant,DESKTOP,0,1,10
 flax lily vs spider plant,DESKTOP,0,1,10
 floor plant for bedroom,DESKTOP,0,1,95
@@ -586,7 +590,7 @@ flowers that smell good indoor,DESKTOP,0,2,76.5
 flowers with heart shaped leaves,DESKTOP,0,1,61
 folded over spider plant leaves,MOBILE,0,1,16
 foliage house plants,DESKTOP,0,3,73.67
-foliage house plants identification,DESKTOP,0,8,68.75
+foliage house plants identification,DESKTOP,0,9,68.89
 foliage houseplants,DESKTOP,0,3,75.67
 foliage houseplants,MOBILE,0,2,76.5
 foliage indoor plants,DESKTOP,0,4,79.75
@@ -600,7 +604,6 @@ fragrant leaf plants,DESKTOP,0,1,85
 fragrant plants for indoors,DESKTOP,0,1,54
 fragrant plants indoor,DESKTOP,0,1,55
 free plant care guide,DESKTOP,0,1,86
-fungal leaf spot philodendron,DESKTOP,0,1,48
 fungi on plant soil,DESKTOP,0,1,66
 fungus in houseplant soil,DESKTOP,0,1,67
 fungus in plant soil,DESKTOP,0,2,65.5
@@ -643,7 +646,7 @@ good houseplants for dark rooms,DESKTOP,0,19,49.74
 good houseplants for dark rooms,MOBILE,0,3,70.67
 good houseplants for dark rooms,TABLET,0,1,71
 good office plant,DESKTOP,0,1,95
-good office plants,DESKTOP,0,4,76.25
+good office plants,DESKTOP,0,5,79.4
 good plants for a bedroom,DESKTOP,0,4,79.5
 good plants for bedroom,DESKTOP,0,1,85
 good plants for dark rooms,DESKTOP,0,6,52.33
@@ -658,21 +661,22 @@ great houseplants for low light,DESKTOP,0,4,80.75
 great low light indoor plants,DESKTOP,0,1,78
 green and white leaves indoor plant,DESKTOP,0,1,59
 green and white spider plant,DESKTOP,0,2,69
-green bonnie spider plant,DESKTOP,0,2,35.5
+green bonnie spider plant,DESKTOP,0,3,25.33
 green foliage house plants,MOBILE,0,1,38
 green heart plant,MOBILE,0,1,36
 green mold on soil,DESKTOP,0,1,62
-green plant with heart shaped leaves,DESKTOP,0,2,45
+green plant with heart shaped leaves,DESKTOP,0,1,37
 green shamrock spider plant,DESKTOP,0,1,82
-green spider plant,DESKTOP,0,11,95.27
+green spider plant,DESKTOP,0,10,95.3
 green spider plants,DESKTOP,0,2,84
-grow light for pink princess philodendron,DESKTOP,0,3,37.33
+grow light for pink princess philodendron,DESKTOP,0,4,41.5
 grow light for snake plant,DESKTOP,0,2,57.5
 grow light requirements,MOBILE,0,1,89
 grow lights for snake plants,DESKTOP,0,5,51
 growing philodendron,DESKTOP,0,4,84
 growing pothos from cuttings,DESKTOP,0,2,81
-growing spider plants outdoors,DESKTOP,0,1,76
+growing pothos indoors,DESKTOP,0,1,93
+growing spider plants outdoors,DESKTOP,0,2,71
 growing spider plants outdoors,MOBILE,0,1,52
 growing spider plants outside,DESKTOP,0,2,59.5
 guide terrarium,DESKTOP,0,3,91.33
@@ -695,27 +699,26 @@ heart shape plant leaves,MOBILE,0,1,26
 heart shape plant name,MOBILE,0,1,35
 heart shaped house plants,DESKTOP,0,2,51.5
 heart shaped indoor plant,DESKTOP,0,1,67
-heart shaped leaf,DESKTOP,0,3,53.33
+heart shaped leaf,DESKTOP,0,2,65
 heart shaped leaf houseplant,DESKTOP,0,2,53
 heart shaped leaf indoor plant,DESKTOP,0,1,50
 heart shaped leaf name,DESKTOP,0,3,31.33
-heart shaped leaf plant,DESKTOP,0,7,41.14
+heart shaped leaf plant,DESKTOP,0,5,39.4
 heart shaped leaf plant name,DESKTOP,0,2,41
 heart shaped leaf succulent,DESKTOP,0,1,78
-heart shaped leaves,DESKTOP,0,4,49.5
-heart shaped leaves,MOBILE,0,1,50
+heart shaped leaves,DESKTOP,0,3,48.67
 heart shaped leaves houseplant,DESKTOP,0,2,52.5
 heart shaped leaves indoor plant,DESKTOP,0,3,48.67
 heart shaped leaves nude,MOBILE,0,1,4
-heart shaped leaves plant,DESKTOP,0,3,37
+heart shaped leaves plant,DESKTOP,0,2,31
 heart shaped plant,DESKTOP,0,3,47.33
-heart shaped plant leaves,DESKTOP,0,2,40
+heart shaped plant leaves,DESKTOP,0,1,33
 heart shaped plants,DESKTOP,0,1,54
 heart shaped pothos,DESKTOP,0,1,50
 heart-shaped leaf name,DESKTOP,0,1,31
 heart-shaped leaf name,MOBILE,0,2,19
 heart-shaped leaf plant name,DESKTOP,0,3,39.67
-heart-shaped leaves,DESKTOP,0,3,53.67
+heart-shaped leaves,DESKTOP,0,2,55.5
 heart-shaped plant,DESKTOP,0,2,57
 heart-shaped plants,DESKTOP,0,1,52
 heartleaf philodendron,MOBILE,0,1,2
@@ -725,15 +728,15 @@ heartleaf philodendron pests,DESKTOP,0,1,16
 heartleaf philodendron pruning,DESKTOP,0,1,63
 heartleaf philodendron vs pothos,DESKTOP,0,2,75.5
 heartleaf philodendron yellow leaves,DESKTOP,0,4,42.75
-high humidity houseplants,DESKTOP,0,1,62
+high humidity houseplants,DESKTOP,0,2,63.5
 high humidity low light plants,DESKTOP,0,3,57.67
 high humidity plants,DESKTOP,0,5,70
 high humidity plants,MOBILE,0,3,71.33
+high humidity plants for bathroom,DESKTOP,0,1,65
 home office plant,DESKTOP,0,1,79
 house plant air purifier,DESKTOP,0,1,72
 house plant care,DESKTOP,0,2,37.5
 house plant care,MOBILE,0,2,10.5
-house plant care tips,DESKTOP,0,1,66
 house plant dark room,DESKTOP,0,14,49.14
 house plant dark room,MOBILE,0,3,68
 house plant dirt mold,DESKTOP,0,2,56
@@ -748,14 +751,13 @@ house plant purple flowers,DESKTOP,0,1,53
 house plant room,DESKTOP,0,1,58
 house plant soil mold,DESKTOP,0,1,72
 house plant subscription box,DESKTOP,0,2,33
-house plant that needs little light,DESKTOP,0,1,43
 house plant with long leaves and purple flowers,DESKTOP,0,3,64.33
 house plant with orange flowers,DESKTOP,0,11,50.91
 house plant with orange flowers,MOBILE,0,3,70
 house plant with purple and green leaves,DESKTOP,0,3,46.67
 house plant with purple flowers,DESKTOP,0,1,60
 house plant with purple leaves,DESKTOP,0,3,40.67
-house plants aquarium,DESKTOP,0,2,29.5
+house plants aquarium,DESKTOP,0,3,36.67
 house plants care guide,DESKTOP,0,1,59
 house plants colorful,DESKTOP,0,1,53
 house plants dark room,DESKTOP,0,9,52.67
@@ -763,37 +765,40 @@ house plants dark room,MOBILE,0,1,58
 house plants dark room,TABLET,0,1,67
 house plants for aquarium,DESKTOP,0,4,55.75
 house plants for bathrooms,DESKTOP,0,1,87
+house plants for beginners,DESKTOP,0,1,72
 house plants for beginners,MOBILE,0,3,10.67
 house plants for dark rooms,DESKTOP,0,20,62.7
 house plants for dark rooms,TABLET,0,1,80
-house plants for darker rooms,DESKTOP,0,5,59.4
+house plants for darker rooms,DESKTOP,0,4,52.5
 house plants for darker rooms,MOBILE,0,2,71
 house plants for fish tank,DESKTOP,0,1,54
 house plants for fish tanks,DESKTOP,0,1,50
 house plants for low light areas,DESKTOP,0,10,58.3
-house plants for low light areas,MOBILE,0,4,98.75
+house plants for low light areas,MOBILE,0,3,97.33
 house plants for office,DESKTOP,0,2,47
 house plants green and purple leaves,MOBILE,0,1,14
 house plants heart shaped leaves,DESKTOP,0,4,53.5
 house plants in aquarium,DESKTOP,0,7,39.14
 house plants in bedroom,DESKTOP,0,1,85
 house plants in fish tank,DESKTOP,0,3,34.67
+house plants japan,DESKTOP,0,1,50
 house plants light requirements,DESKTOP,0,3,75.67
-house plants low light,DESKTOP,0,10,61.4
+house plants low light,DESKTOP,0,8,65.12
 house plants mold on soil,DESKTOP,0,1,56
 house plants pest control,DESKTOP,0,1,4
 house plants purple,DESKTOP,0,2,47
+house plants that like humidity,DESKTOP,0,1,63
 house plants that require low light,DESKTOP,0,1,89
 house plants that tolerate low light,DESKTOP,0,2,76
 house plants very low light,DESKTOP,0,1,50
 house plants with color,DESKTOP,0,1,54
 house plants with green and yellow leaves,DESKTOP,0,2,26
 house plants with heart shaped leaves,DESKTOP,0,3,52.33
+house plants with low light requirements,DESKTOP,0,1,93
 house plants with purple,DESKTOP,0,2,46.5
 house plants with purple flowers,DESKTOP,0,1,53
 house plants with purple leaves,DESKTOP,0,5,46.4
-house plants with yellow flowers,DESKTOP,0,4,35.75
-house plants with yellow leaves,DESKTOP,0,1,86
+house plants with yellow flowers,DESKTOP,0,5,37.4
 houseplant care,DESKTOP,0,6,57
 houseplant care,MOBILE,0,2,38.5
 houseplant care basics,DESKTOP,0,1,91
@@ -804,7 +809,7 @@ houseplant for bathroom,DESKTOP,0,1,35
 houseplant for beginners,DESKTOP,0,1,68
 houseplant for dark room,DESKTOP,0,12,57.58
 houseplant for dark room,MOBILE,0,2,58.5
-houseplant for home office 2024,DESKTOP,0,7,5
+houseplant for home office 2024,DESKTOP,0,5,5
 houseplant for home office 2025,DESKTOP,0,2,5.5
 houseplant for low light,DESKTOP,0,1,45
 houseplant for low light room,DESKTOP,0,1,73
@@ -827,7 +832,7 @@ houseplant soil fungus,DESKTOP,0,2,57.5
 houseplant soil mold,DESKTOP,0,3,56.33
 houseplant subscription box,DESKTOP,0,2,30.5
 houseplant subscription box,MOBILE,0,2,32
-houseplant vs fish tank,DESKTOP,0,53,8.45
+houseplant vs fish tank,DESKTOP,0,47,8.49
 houseplant with colorful leaves,DESKTOP,0,2,49
 houseplant with green and purple leaves,DESKTOP,0,1,32
 houseplant with heart shaped leaves,DESKTOP,0,3,53.33
@@ -847,23 +852,23 @@ houseplants for bedrooms,DESKTOP,0,1,92
 houseplants for bedrooms,MOBILE,0,3,84.33
 houseplants for beginners,DESKTOP,0,4,68.5
 houseplants for beginners,MOBILE,0,2,89.5
-houseplants for dark rooms,DESKTOP,0,12,50.83
+houseplants for dark rooms,DESKTOP,0,11,50.18
 houseplants for dark rooms,MOBILE,0,2,70.5
 houseplants for dark spaces,DESKTOP,0,13,58.62
 houseplants for dark spaces,MOBILE,0,4,71.5
 houseplants for dark spaces,TABLET,0,1,69
-houseplants for darker rooms,DESKTOP,0,11,56.45
+houseplants for darker rooms,DESKTOP,0,10,56.1
 houseplants for darker rooms,MOBILE,0,1,68
-houseplants for low light,DESKTOP,0,76,57.92
+houseplants for low light,DESKTOP,0,74,57.77
 houseplants for low light,MOBILE,0,8,102.62
-houseplants for low light,TABLET,0,4,101.5
+houseplants for low light,TABLET,0,3,99.33
 houseplants for low light rooms,DESKTOP,0,1,65
 houseplants for low-light spaces,DESKTOP,0,71,67.92
 houseplants for low-light spaces,MOBILE,0,11,101.64
 houseplants for low-light spaces,TABLET,0,1,97
 houseplants for offices,MOBILE,0,1,99
 houseplants for the bathroom,DESKTOP,0,1,100
-houseplants for the bedroom,DESKTOP,0,3,72.67
+houseplants for the bedroom,DESKTOP,0,2,77.5
 houseplants in aquarium,DESKTOP,0,1,2
 houseplants low light,DESKTOP,0,1,45
 houseplants that clean air,DESKTOP,0,1,71
@@ -871,6 +876,7 @@ houseplants that clean the air,DESKTOP,0,1,100
 houseplants that do well in low light,DESKTOP,0,1,78
 houseplants that grow in low light,DESKTOP,0,1,76
 houseplants that need low light,DESKTOP,0,1,78
+houseplants that require low light,DESKTOP,0,1,84
 houseplants that smell good,DESKTOP,0,1,67
 houseplants that thrive in low light,DESKTOP,0,1,90
 houseplants to clean air,DESKTOP,0,1,78
@@ -891,6 +897,7 @@ how do i repot a spider plant,DESKTOP,0,2,90.5
 how do you fix yellow leaves on monstera?,DESKTOP,0,1,86
 how do you propagate a philodendron,DESKTOP,0,1,72
 how do you propagate a pothos,DESKTOP,0,1,86
+how do you propagate philodendron,DESKTOP,0,1,76
 how do you set up a terrarium,DESKTOP,0,2,80.5
 how long do spider plants live,DESKTOP,0,2,11
 how long for philodendron to root in water,MOBILE,0,1,9
@@ -908,7 +915,7 @@ how much light do snake plant needs,DESKTOP,0,2,79.5
 how much light do snake plants need,DESKTOP,0,3,76
 how much light does a monstera deliciosa need,DESKTOP,0,1,53
 how much light does a monstera deliciosa need,MOBILE,0,1,22
-how much light does a monstera need,DESKTOP,0,4,50.25
+how much light does a monstera need,DESKTOP,0,3,49.67
 how much light does a monstera plant need,DESKTOP,0,2,57.5
 how much light does a philodendron need,DESKTOP,0,2,70
 how much light does a philodendron plant need,DESKTOP,0,1,56
@@ -930,7 +937,7 @@ how much sun does a monstera need,DESKTOP,0,1,47
 how much sun does a philodendron need,DESKTOP,0,2,63
 how much sun for snake plant,DESKTOP,0,1,76
 how much sunlight do houseplants need,MOBILE,0,1,34
-how much sunlight do snake plants need,DESKTOP,0,3,77.67
+how much sunlight do snake plants need,DESKTOP,0,1,68
 how much sunlight does a monstera need,DESKTOP,0,3,55.33
 how much sunlight does a philodendron need,DESKTOP,0,1,61
 how much sunlight does a snake plant need,DESKTOP,0,2,63.5
@@ -947,19 +954,17 @@ how much water for monstera,DESKTOP,0,1,72
 how much water for snake plant,DESKTOP,0,2,75
 how often do i water pothos,DESKTOP,0,1,69
 how often do pothos need to be watered,DESKTOP,0,3,77.67
-how often do you water a houseplant,DESKTOP,0,1,8
 how often do you water a pothos,DESKTOP,0,2,78.5
 how often do you water indoor plants,DESKTOP,0,1,77
 how often do you water plants indoor,DESKTOP,0,1,77
 how often should houseplants be watered,DESKTOP,0,1,89
 how often should i water a pothos,DESKTOP,0,1,63
-how often should i water houseplants,DESKTOP,0,1,10
 how often should i water indoor plants,DESKTOP,0,2,83.5
 how often should i water my houseplants,DESKTOP,0,1,91
 how often should i water my indoor plants,DESKTOP,0,1,82
 how often should i water my pothos plant,DESKTOP,0,1,68
 how often should i water pothos,DESKTOP,0,1,62
-how often should indoor plants be watered,DESKTOP,0,5,66.2
+how often should indoor plants be watered,DESKTOP,0,3,80.33
 how often should pothos be watered,DESKTOP,0,2,64.5
 how often should you water a pothos,DESKTOP,0,2,74.5
 how often should you water a pothos plant,DESKTOP,0,1,68
@@ -982,7 +987,6 @@ how often to water pothos indoors,DESKTOP,0,1,75
 how often to water pothos plant,DESKTOP,0,2,67
 how often to water pothos plant indoors,DESKTOP,0,1,64
 how often to water pothos plants,DESKTOP,0,1,63
-how often to water split leaf philodendron,DESKTOP,0,1,9
 how often to water tropical plants,DESKTOP,0,1,85
 how often water indoor plants,DESKTOP,0,1,89
 how often water pothos,DESKTOP,0,1,63
@@ -994,24 +998,25 @@ how to build a brick planter,DESKTOP,0,4,31.5
 how to care for a foliage plant,DESKTOP,0,1,8
 how to care for a pothos,DESKTOP,0,1,84
 how to care for a pothos plant,DESKTOP,0,2,96
+how to care for a snake plant indoors,DESKTOP,0,1,85
 how to care for a split leaf philodendron,DESKTOP,0,1,58
 how to care for a string of pearls plant,DESKTOP,0,1,91
 how to care for an indoor plant,DESKTOP,0,1,99
 how to care for houseplants,DESKTOP,0,19,7.74
-how to care for monstera,DESKTOP,0,294,4.72
+how to care for monstera,DESKTOP,0,301,4.68
 how to care for monstera plant,DESKTOP,0,3,41.67
-how to care for philodendron,DESKTOP,0,13,7.31
-how to care for philodendron birkin,DESKTOP,0,1,73
+how to care for philodendron,DESKTOP,0,12,7.83
+how to care for philodendron birkin,DESKTOP,0,2,77
 how to care for plants indoors,DESKTOP,0,1,100
-how to care for pothos,DESKTOP,0,140,9.08
+how to care for pothos,DESKTOP,0,142,9.08
 how to care for pothos,MOBILE,0,1,9
 how to care for pothos plants,DESKTOP,0,1,97
-how to care for split leaf philodendron,DESKTOP,0,3,48
-how to care for string of pearls,DESKTOP,0,1315,6.13
+how to care for split leaf philodendron,DESKTOP,0,4,47.5
+how to care for string of pearls,DESKTOP,0,1339,6.08
 how to care for this plant indoors,DESKTOP,0,1,96
 how to cut a philodendron,DESKTOP,0,1,67
 how to cut a philodendron plant,DESKTOP,0,1,71
-how to cut a pothos for propagation,DESKTOP,0,1,86
+how to cut a pothos for propagation,DESKTOP,0,2,87
 how to cut back a large philodendron,DESKTOP,0,1,61
 how to cut back philodendron,DESKTOP,0,1,60
 how to cut philodendron,DESKTOP,0,1,73
@@ -1028,11 +1033,14 @@ how to get rid of mold on plants soil,DESKTOP,0,1,72
 how to get rid of potting soil smell in house,MOBILE,0,1,4
 how to grow brick,MOBILE,0,1,8
 how to grow monstera,DESKTOP,0,2,5.5
-how to grow philodendron,DESKTOP,0,622,8.2
+how to grow philodendron,DESKTOP,0,618,8.19
 how to grow philodendrons,DESKTOP,0,1,91
 how to grow pothos,DESKTOP,0,5,7.8
+how to grow pothos cuttings,DESKTOP,0,1,82
 how to grow pothos from cuttings,DESKTOP,0,1,85
+how to grow pothos indoors,DESKTOP,0,1,95
 how to grow terrarium plants,DESKTOP,0,1,97
+how to maintain snake plant indoor,DESKTOP,0,1,83
 how to measure light intensity for plants,DESKTOP,0,2,75.5
 how to plant a terrarium,DESKTOP,0,4,93
 how to plant philodendron,DESKTOP,0,2,77.5
@@ -1046,27 +1054,28 @@ how to propagate a philodendron,DESKTOP,0,1,78
 how to propagate a pothos,DESKTOP,0,1,82
 how to propagate a white knight philodendron,MOBILE,0,1,9
 how to propagate golden pothos,DESKTOP,0,3,84.33
-how to propagate philodendron,DESKTOP,0,11,78
-how to propagate philodendron,MOBILE,0,4,84.75
+how to propagate philodendron,DESKTOP,0,8,77.5
+how to propagate philodendron,MOBILE,0,5,85.2
 how to propagate philodendron birkin,DESKTOP,0,2,43
 how to propagate philodendron in water,DESKTOP,0,3,69.67
 how to propagate philodendron plant,DESKTOP,0,2,81.5
 how to propagate philodendron selloum,DESKTOP,0,2,2
 how to propagate philodendron selloum,MOBILE,0,2,6
-how to propagate pothos,DESKTOP,0,3,83.33
+how to propagate pothos,DESKTOP,0,4,82.5
 how to propagate pothos,MOBILE,0,1,93
-how to propagate selloum,MOBILE,0,10,9
-how to propagate selloum from cuttings,MOBILE,0,6,27.33
+how to propagate selloum,MOBILE,0,9,8.89
+how to propagate selloum from cuttings,MOBILE,0,7,25
 how to propagate snake plant in soil,DESKTOP,0,2,68.5
 how to propagate string of buttons,DESKTOP,0,1,75
 how to propegate,MOBILE,0,1,13
 how to propegate pothos,DESKTOP,0,1,86
+how to propogate a pothos,DESKTOP,0,1,93
 how to prune a philodendron,DESKTOP,0,1,60
 how to prune a spider plant,DESKTOP,0,4,62.5
 how to prune a split leaf philodendron,DESKTOP,0,2,46.5
 how to prune leggy spider plant,MOBILE,0,2,41.5
 how to prune philodendron,DESKTOP,0,5,57
-how to prune spider plant,DESKTOP,0,4,57.75
+how to prune spider plant,DESKTOP,0,3,59
 how to prune spider plants,DESKTOP,0,1,62
 how to prune spiderwort,DESKTOP,0,1,67
 how to prune split leaf philodendron,DESKTOP,0,3,62
@@ -1076,17 +1085,17 @@ how to replant philodendron,DESKTOP,0,1,62
 how to repot a house plant,DESKTOP,0,1,95
 how to repot a houseplant,DESKTOP,0,1,99
 how to repot a philodendron plant,DESKTOP,0,1,61
-how to repot a spider plant,DESKTOP,0,8,79.75
+how to repot a spider plant,DESKTOP,0,7,81.43
 how to repot an indoor plant,DESKTOP,0,1,97
 how to repot indoor plants,DESKTOP,0,1,90
 how to repot pink princess philodendron,DESKTOP,0,1,9
 how to repot pothos cuttings,DESKTOP,0,1,74
-how to repot spider plant,DESKTOP,0,6,70.33
+how to repot spider plant,DESKTOP,0,5,71.8
 how to repot spider plants,DESKTOP,0,3,58.33
-how to revive a spider plant,DESKTOP,0,9,18.33
+how to revive a spider plant,DESKTOP,0,7,17.86
 how to revive a spider plant indoors,DESKTOP,0,1,33
 how to revive overwatered spider plant,MOBILE,0,2,32
-how to revive spider plant,DESKTOP,0,3,26.67
+how to revive spider plant,DESKTOP,0,2,21.5
 how to root a philodendron,DESKTOP,0,1,68
 how to root a philodendron cutting,DESKTOP,0,1,77
 how to root philodendron,DESKTOP,0,1,75
@@ -1098,6 +1107,7 @@ how to save a dying split leaf philodendron,DESKTOP,0,1,1
 how to save a spider plant,DESKTOP,0,1,38
 how to set up a small terrarium,MOBILE,0,1,74
 how to set up a terrarium,DESKTOP,0,4,90.5
+how to set up terrarium,DESKTOP,0,1,86
 how to stake,MOBILE,0,2,4
 how to stake a philodendron,DESKTOP,0,1,37
 how to start a new philodendron plant,DESKTOP,0,1,79
@@ -1107,11 +1117,12 @@ how to take care indoor plants at home,MOBILE,0,1,86
 how to take care of a pothos plant,DESKTOP,0,1,97
 how to take care of a string of pearls plant,DESKTOP,0,2,72.5
 how to take care of indoor plants for beginners,DESKTOP,0,1,81
+how to take care of pothos plant,DESKTOP,0,1,98
 how to take care of split leaf philodendron,DESKTOP,0,3,36.33
 how to take care of string of pearls plant,DESKTOP,0,1,88
 how to take care of this plant,DESKTOP,0,1,4
 how to take cuttings from pothos,DESKTOP,0,1,87
-how to transplant a spider plant,DESKTOP,0,1,70
+how to transplant a spider plant,DESKTOP,0,2,70.5
 how to transplant spider plants,DESKTOP,0,1,80
 how to treat brown spots on leaves,DESKTOP,0,1,21
 how to treat brown spots on leaves indoor plants,DESKTOP,0,1,70
@@ -1128,15 +1139,15 @@ how to water a monstera,DESKTOP,0,2,72.5
 how to water a pothos plant,DESKTOP,0,1,75
 how to water a snake plant,DESKTOP,0,6,75.67
 how to water a snake plant indoors,DESKTOP,0,2,76
-how to water monstera,DESKTOP,0,4,70
-how to water pothos,DESKTOP,0,2,66.5
+how to water monstera,DESKTOP,0,3,68
+how to water pothos,DESKTOP,0,3,70
 how to water pothos plant,DESKTOP,0,1,64
 how to water pothos plant indoors,DESKTOP,0,1,64
 how to water pothos plant indoors,MOBILE,0,2,77.5
-how to water pothos properly,DESKTOP,0,1,74
-how to water snake plant,DESKTOP,0,11,74.18
+how to water snake plant,DESKTOP,0,10,74.3
 how to water snake plant from bottom,DESKTOP,0,1,61
 how to water snake plant indoor,DESKTOP,0,1,79
+how to water snake plants,DESKTOP,0,1,79
 how to water snake plants indoors,MOBILE,0,1,68
 how to water string of pearls,DESKTOP,0,1,4
 how to watering snake plant,DESKTOP,0,1,75
@@ -1145,6 +1156,7 @@ how toxic are snake plants to cats,DESKTOP,0,1,75
 how toxic is pothos to cats,DESKTOP,0,1,67
 humid loving plants,DESKTOP,0,1,64
 humid plants,DESKTOP,0,1,54
+humidity loving houseplants,DESKTOP,0,1,66
 humidity loving houseplants,MOBILE,0,1,37
 humidity loving plants,DESKTOP,0,4,63.25
 humidity loving plants for bathroom,DESKTOP,0,2,79
@@ -1157,7 +1169,7 @@ image maladie,MOBILE,0,1,3
 imagenes,MOBILE,0,1,2
 imperial green philodendron care,DESKTOP,0,1,11
 imperial philodendron,DESKTOP,0,4,10.5
-imperial red philodendron,DESKTOP,0,17,38.18
+imperial red philodendron,DESKTOP,0,17,38.71
 imperial red philodendron care,DESKTOP,0,2,40.5
 imperial red philodendron plant,DESKTOP,0,3,31.33
 imágenes?,MOBILE,0,1,1
@@ -1165,7 +1177,6 @@ in office plant,DESKTOP,0,1,35
 indian beads plant care,DESKTOP,0,1,69
 indoor ac plants,MOBILE,0,1,54
 indoor air purify plants,DESKTOP,0,1,60
-indoor bathroom plants,MOBILE,0,1,20
 indoor bedroom plants,DESKTOP,0,1,88
 indoor care,DESKTOP,0,2,86.5
 indoor care,MOBILE,0,1,96
@@ -1180,7 +1191,7 @@ indoor house plants low light,DESKTOP,0,1,55
 indoor houseplants for beginners,DESKTOP,0,5,80.8
 indoor houseplants for low light,DESKTOP,0,1,87
 indoor houseplants low light,DESKTOP,0,14,70.57
-indoor japanese plants,MOBILE,0,2,10.5
+indoor japanese plants,MOBILE,0,3,10.67
 indoor kitchen plants,DESKTOP,0,1,86
 indoor low light,DESKTOP,0,1,87
 indoor low light houseplants,DESKTOP,0,1,55
@@ -1190,16 +1201,16 @@ indoor pink spider plant,MOBILE,0,1,10
 indoor plan,DESKTOP,0,3,6.67
 indoor plan,MOBILE,0,4,9.75
 indoor plant aquarium,DESKTOP,0,1,11
-indoor plant care,DESKTOP,0,24,87.79
-indoor plant care,MOBILE,0,3,91.67
-indoor plant care guide,DESKTOP,0,4,66.5
+indoor plant care,DESKTOP,0,25,87.8
+indoor plant care,MOBILE,0,3,92
+indoor plant care guide,DESKTOP,0,3,73.67
 indoor plant care tips,DESKTOP,0,2,98
 indoor plant dark room,DESKTOP,0,11,55.73
 indoor plant dark room,MOBILE,0,3,63.33
 indoor plant for dark room,DESKTOP,0,15,56.07
 indoor plant for dark room,MOBILE,0,2,67
 indoor plant for dark room,TABLET,0,1,73
-indoor plant for low light,DESKTOP,0,12,65.25
+indoor plant for low light,DESKTOP,0,9,74
 indoor plant for low light,MOBILE,0,4,102.25
 indoor plant for low light,TABLET,0,5,104.6
 indoor plant guide,MOBILE,0,3,26.33
@@ -1207,7 +1218,7 @@ indoor plant heart shaped leaves,DESKTOP,0,3,55.33
 indoor plant leaves curling,DESKTOP,0,1,11
 indoor plant light requirements chart,DESKTOP,0,1,83
 indoor plant lighting requirements,DESKTOP,0,1,86
-indoor plant maintenance,DESKTOP,0,5,74
+indoor plant maintenance,DESKTOP,0,4,69.75
 indoor plant mold,DESKTOP,0,1,80
 indoor plant mold on soil,DESKTOP,0,3,54.33
 indoor plant mold soil,DESKTOP,0,4,54.75
@@ -1219,14 +1230,14 @@ indoor plant soil fungus,DESKTOP,0,3,58.33
 indoor plant soil mold,DESKTOP,0,2,61.5
 indoor plant soil mould,DESKTOP,0,3,57
 indoor plant subscription box,DESKTOP,0,1,9
-indoor plant tips for beginners,DESKTOP,0,30,92.1
+indoor plant tips for beginners,DESKTOP,0,30,92.23
 indoor plant variegated leaves,DESKTOP,0,1,69
 indoor plant with colorful leaves,DESKTOP,0,2,50.5
 indoor plant with green and purple leaves,DESKTOP,0,2,41.5
 indoor plant with heart shaped leaves,DESKTOP,0,3,59
 indoor plant with heart shaped leaves,MOBILE,0,1,26
 indoor plant with heart-shaped leaves,DESKTOP,0,3,58.67
-indoor plant with orange flowers,DESKTOP,0,6,67.5
+indoor plant with orange flowers,DESKTOP,0,7,67.43
 indoor plant with purple and green leaves,DESKTOP,0,2,49
 indoor plant with purple flowers,DESKTOP,0,1,52
 indoor plant with purple leaves,DESKTOP,0,1,45
@@ -1247,7 +1258,7 @@ indoor plants dark rooms,DESKTOP,0,5,53.8
 indoor plants dark rooms,MOBILE,0,2,71
 indoor plants for a dark room,DESKTOP,0,7,55
 indoor plants for a dark room,MOBILE,0,2,72.5
-indoor plants for aircon room,DESKTOP,0,27,68.07
+indoor plants for aircon room,DESKTOP,0,27,68.96
 indoor plants for bedroom,DESKTOP,0,5,81.2
 indoor plants for beginners,DESKTOP,0,1,78
 indoor plants for dark areas,DESKTOP,0,4,54
@@ -1263,7 +1274,6 @@ indoor plants for fragrance,DESKTOP,0,1,92
 indoor plants for good smell,DESKTOP,0,1,54
 indoor plants for kitchen,DESKTOP,0,1,91
 indoor plants for low light,MOBILE,0,3,84
-indoor plants for no light,DESKTOP,0,1,24
 indoor plants for office,DESKTOP,0,7,76.29
 indoor plants for office,MOBILE,0,1,54
 indoor plants for office decoration,DESKTOP,0,1,12
@@ -1275,28 +1285,30 @@ indoor plants for the office,DESKTOP,0,2,96.5
 indoor plants for work desk,MOBILE,0,1,18
 indoor plants heart shaped leaves,DESKTOP,0,2,56
 indoor plants how to take care,DESKTOP,0,1,95
+indoor plants in bathroom,DESKTOP,0,1,84
 indoor plants in bedroom,DESKTOP,0,1,92
 indoor plants in office,DESKTOP,0,1,37
 indoor plants kitchen,DESKTOP,0,1,95
 indoor plants kitchen,MOBILE,0,1,97
 indoor plants light requirements,MOBILE,0,1,96
-indoor plants low light,DESKTOP,0,159,4.42
+indoor plants low light,DESKTOP,0,8,12.88
 indoor plants maintenance,DESKTOP,0,5,59.6
 indoor plants minimal light,DESKTOP,0,1,1
 indoor plants mold on soil,DESKTOP,0,3,65.67
 indoor plants purple leaves,DESKTOP,0,5,49.2
 indoor plants that clean air,DESKTOP,0,1,97
-indoor plants that clean air low light,DESKTOP,0,1,62
+indoor plants that clean air low light,DESKTOP,0,2,63
 indoor plants that clean the air,DESKTOP,0,2,41.5
 indoor plants that grow in dark rooms,DESKTOP,0,14,50.43
 indoor plants that grow in dark rooms,MOBILE,0,4,62.75
 indoor plants that like dark rooms,DESKTOP,0,14,57
 indoor plants that like dark rooms,MOBILE,0,3,71
 indoor plants that like dark rooms,TABLET,0,2,70
+indoor plants that like humidity,DESKTOP,0,1,67
 indoor plants that need little light,DESKTOP,0,1,40
 indoor plants that tolerate low light,DESKTOP,0,2,73.5
 indoor plants variegated leaves,DESKTOP,0,1,78
-indoor plants with color,DESKTOP,0,5,56.2
+indoor plants with color,DESKTOP,0,4,56.25
 indoor plants with colorful foliage,DESKTOP,0,3,49.33
 indoor plants with colorful leaves,DESKTOP,0,3,50.33
 indoor plants with heart shaped leaves,DESKTOP,0,2,58
@@ -1305,10 +1317,10 @@ indoor plants with purple leaves,DESKTOP,0,3,36.67
 indoor plants with variegated leaves,DESKTOP,0,1,70
 indoor plants with yellow flowers,DESKTOP,0,1,36
 indoor purple house plants,DESKTOP,0,2,50.5
-indoor purple leaf plant,DESKTOP,0,2,29.5
+indoor purple leaf plant,DESKTOP,0,3,42.67
 indoor purple plant,DESKTOP,0,2,61
 indoor purple plants,DESKTOP,0,5,44.8
-indoor purple plants,MOBILE,0,20,61.05
+indoor purple plants,MOBILE,0,20,61.3
 indoor purple plants,TABLET,0,8,62.38
 indoor scented plants,MOBILE,0,1,46
 indoor split leaf philodendron,DESKTOP,0,1,62
@@ -1349,10 +1361,9 @@ is pothos plant toxic to dogs,DESKTOP,0,1,62
 is pothos poisonous,DESKTOP,0,1,68
 is pothos poisonous to cats,DESKTOP,0,1,72
 is pothos poisonous to dogs,DESKTOP,0,3,13.33
-is pothos safe for cats,DESKTOP,0,1,64
 is pothos toxic,DESKTOP,0,1,74
 is pothos toxic to cats,DESKTOP,0,4,53.5
-is pothos toxic to cats,MOBILE,0,8,26.12
+is pothos toxic to cats,MOBILE,0,7,25.71
 is pothos toxic to dogs,DESKTOP,0,2,40
 is rattlesnake plant toxic to cats,DESKTOP,0,1,87
 is sansevieria poisonous to cats,DESKTOP,0,4,82.75
@@ -1364,12 +1375,13 @@ is snake plant cat safe,DESKTOP,0,1,70
 is snake plant poisonous to dogs,DESKTOP,0,1,76
 is snake plant safe for cats,DESKTOP,0,1,91
 is snake plant safe for dogs,DESKTOP,0,1,70
-is snake plant toxic to cats,DESKTOP,0,10,67.3
-is snake plant toxic to cats,MOBILE,0,4,81.75
+is snake plant toxic to cats,DESKTOP,0,12,69.5
+is snake plant toxic to cats,MOBILE,0,5,82.2
 is snake plant toxic to dogs,DESKTOP,0,10,75.6
 is snake plant toxic to touch,DESKTOP,0,1,88
 is snake plants toxic to cats,DESKTOP,0,1,79
 is snake plants toxic to dogs,DESKTOP,0,2,69
+is spider plant indoor or outdoor,DESKTOP,0,2,83
 is spider plant poisonous,DESKTOP,0,2,75.5
 is spider plant poisonous to cats,DESKTOP,0,5,76.8
 is spider plant safe for cats,DESKTOP,0,4,67.75
@@ -1378,32 +1390,31 @@ is spider plant toxic to cats,DESKTOP,0,9,64.44
 is spider plants poisonous to cats,DESKTOP,0,1,71
 is spider plants toxic to cats,DESKTOP,0,2,38
 is spiderwort toxic to cats,DESKTOP,0,2,76
-is sunlight needed for monstera plant,MOBILE,0,6,50.67
+is sunlight needed for monstera plant,MOBILE,0,7,51
 is the snake plant poisonous to cats,DESKTOP,0,1,79
 is the snake plant poisonous to dogs,DESKTOP,0,2,76.5
 is the spider plant toxic to cats?,DESKTOP,0,2,84
 is this a spider plant?,MOBILE,0,2,3
 its none of those,DESKTOP,0,1,7
-ixora prince of orange plant,DESKTOP,0,1,47
+ixora prince of orange plant,DESKTOP,0,2,28
 jade pothos light requirements,DESKTOP,0,1,73
 jade pothos vs philodendron,DESKTOP,0,1,71
 jade pothos vs philodendron,MOBILE,0,1,76
 japanese house plants,DESKTOP,0,1,45
-japanese house plants,MOBILE,0,3,25
+japanese house plants,MOBILE,0,4,22.75
 japanese indoor plants,DESKTOP,0,3,15.33
-japanese indoor plants,MOBILE,0,5,15.6
+japanese indoor plants,MOBILE,0,6,14.83
 japanese plants indoor,MOBILE,0,1,11
 kamerplant met oranje bloemen,DESKTOP,0,2,2
 ke,MOBILE,0,1,6
 keeping plants in bedroom,DESKTOP,0,1,97
 kitchen house plants,DESKTOP,0,1,70
-kitchen plants,DESKTOP,0,16,79.38
+kitchen plants,DESKTOP,0,16,80.25
 l,MOBILE,0,1,5
 lacy tree philodendron care,DESKTOP,0,1,10
 large brown spots on leaves,DESKTOP,0,1,57
 large indoor plants for dark rooms,DESKTOP,0,4,53.25
 large indoor plants for dark rooms,MOBILE,0,2,68
-large indoor plants for office,DESKTOP,0,2,90
 large pink spider,DESKTOP,0,2,49
 large plants for office,DESKTOP,0,1,10
 large purple leaf indoor plant,DESKTOP,0,2,41.5
@@ -1419,7 +1430,7 @@ lemon lime philodendron,MOBILE,0,1,7
 lemon lime philodendron care,DESKTOP,0,1,62
 lemon lime philodendron care,MOBILE,0,1,5
 lemon lime philodendron plant,DESKTOP,0,6,58.5
-light for snake plant,DESKTOP,0,1,72
+light for snake plant,DESKTOP,0,2,68.5
 light intensity for plants,DESKTOP,0,1,94
 light pink spider,DESKTOP,0,1,32
 light requirement,DESKTOP,0,2,84.5
@@ -1434,10 +1445,11 @@ lights for plants in dark rooms,DESKTOP,0,1,84
 lime philodendron,DESKTOP,0,1,10
 live office plants,DESKTOP,0,4,21
 low light bedroom plants,DESKTOP,0,1,78
+low light high humidity plants,DESKTOP,0,2,54
 low light high humidity plants for bathroom,DESKTOP,0,1,63
 low light house,DESKTOP,0,2,91.5
 low light house plant,DESKTOP,0,1,82
-low light house plants,DESKTOP,0,76,63.68
+low light house plants,DESKTOP,0,77,64.06
 low light house plants,MOBILE,0,4,106.75
 low light house plants,TABLET,0,2,107.5
 low light houseplants,DESKTOP,0,24,75.92
@@ -1446,7 +1458,7 @@ low light houseplants indoor,DESKTOP,0,1,83
 low light indoor,DESKTOP,0,2,82
 low light indoor house plants,DESKTOP,0,12,76.33
 low light indoor houseplants,DESKTOP,0,4,83.5
-low light indoor plants,DESKTOP,0,7,57.71
+low light indoor plants,DESKTOP,0,5,60.6
 low light indoor plants,MOBILE,0,2,67.5
 low light indoors,MOBILE,0,1,23
 low light living room plants,DESKTOP,0,4,50
@@ -1454,9 +1466,9 @@ low light living room plants,TABLET,0,1,95
 low light low maintenance house plants,DESKTOP,0,1,88
 low light philodendron,DESKTOP,0,1,58
 low light plant indoor,DESKTOP,0,3,65
-low light plants,DESKTOP,0,3,39
+low light plants,DESKTOP,0,2,41.5
 low light plants indoor,DESKTOP,0,1,18
-low light pothos,DESKTOP,0,1,52
+low light pothos,DESKTOP,0,3,63.67
 low light tolerant house plants,MOBILE,0,1,33
 low light tolerant houseplants,DESKTOP,0,1,81
 low light tropical houseplants,DESKTOP,0,3,84.33
@@ -1473,7 +1485,6 @@ low-maintenance plants for dark rooms,MOBILE,0,5,76.6
 low-maintenance plants for dark rooms,TABLET,0,1,68
 lower light houseplants,DESKTOP,0,1,45
 lowest light houseplants,DESKTOP,0,2,81.5
-lowest light indoor plants,DESKTOP,0,3,41.67
 lowest temp,MOBILE,0,3,4.33
 lowest temperature for spider plant,DESKTOP,0,3,30.67
 lux requirements,MOBILE,0,1,3
@@ -1493,7 +1504,7 @@ micans,DESKTOP,0,3,37
 micans care,DESKTOP,0,1,16
 micans philodendron,DESKTOP,0,4,49.25
 micans philodendron care,DESKTOP,0,2,54
-micans plant,DESKTOP,0,1,9
+micans plant,DESKTOP,0,2,9.5
 micromoles for plants,DESKTOP,0,2,82.5
 mini monstera light requirements,DESKTOP,0,1,77
 mix succulent soil,DESKTOP,0,1,74
@@ -1517,8 +1528,9 @@ mold in houseplants,DESKTOP,0,3,69
 mold in indoor plant soil,DESKTOP,0,2,63
 mold in my plant soil,DESKTOP,0,3,58
 mold in plant,DESKTOP,0,2,65
-mold in plant dirt,DESKTOP,0,3,63.33
+mold in plant dirt,DESKTOP,0,2,66
 mold in plant dirt,MOBILE,0,2,67.5
+mold in plant pot,DESKTOP,0,1,74
 mold in plant soil,DESKTOP,0,1,72
 mold in plant soil harmful to humans,DESKTOP,0,3,78.67
 mold in pot plant soil,DESKTOP,0,1,76
@@ -1538,15 +1550,15 @@ mold on dirt in potted plant,DESKTOP,0,2,61
 mold on houseplant soil,DESKTOP,0,8,61.75
 mold on houseplant soil,MOBILE,0,8,61.38
 mold on houseplants,DESKTOP,0,1,77
-mold on indoor plant soil,DESKTOP,0,7,61.14
+mold on indoor plant soil,DESKTOP,0,9,62.33
 mold on my plant soil,DESKTOP,0,1,62
 mold on plant roots,DESKTOP,0,1,60
-mold on plant soil,DESKTOP,0,7,63.71
-mold on plant soil,MOBILE,0,2,82.5
+mold on plant soil,DESKTOP,0,7,60.86
+mold on plant soil,MOBILE,0,3,84
 mold on plant soil indoor,MOBILE,0,1,28
-mold on plants soil,DESKTOP,0,6,59.17
+mold on plants soil,DESKTOP,0,5,59.2
 mold on potted plant soil,DESKTOP,0,3,64.67
-mold on potting soil,DESKTOP,0,3,57.33
+mold on potting soil,DESKTOP,0,2,59
 mold on soil,DESKTOP,0,8,59.25
 mold on soil,MOBILE,0,2,66
 mold on soil indoor plant,DESKTOP,0,1,72
@@ -1554,10 +1566,11 @@ mold on soil of indoor plants,DESKTOP,0,1,64
 mold on the ground,DESKTOP,0,1,54
 mold on top of plant soil,DESKTOP,0,2,58.5
 mold soil,DESKTOP,0,2,36
-moldy dirt,DESKTOP,0,3,60.67
+moldy dirt,DESKTOP,0,2,63
 moldy dirt review,MOBILE,0,1,11
 moldy house plant soil,DESKTOP,0,3,57.67
 moldy plant soil,DESKTOP,0,1,68
+moldy potting soil,DESKTOP,0,1,55
 moldy soil,DESKTOP,0,6,62.33
 moldy soil houseplant,DESKTOP,0,1,70
 moldy soul review,MOBILE,0,1,11
@@ -1574,7 +1587,6 @@ monstera deliciosa light needs,DESKTOP,0,1,66
 monstera deliciosa light requirements,DESKTOP,0,1,50
 monstera deliciosa low light,DESKTOP,0,1,61
 monstera deliciosa plant,MOBILE,0,1,1
-monstera deliciosa yellow leaves,DESKTOP,0,1,68
 monstera deliciosa yellow leaves,MOBILE,0,1,77
 monstera going yellow,DESKTOP,0,2,72.5
 monstera how much light,DESKTOP,0,1,52
@@ -1585,8 +1597,8 @@ monstera leaf not splitting,DESKTOP,0,2,56.5
 monstera leaf splits,DESKTOP,0,1,51
 monstera leaf turning yellow,MOBILE,0,2,77
 monstera leaf yellow,DESKTOP,0,2,59.5
-monstera leaves not splitting,DESKTOP,0,5,59.8
-monstera leaves turning yellow,DESKTOP,0,9,69.89
+monstera leaves not splitting,DESKTOP,0,5,61.8
+monstera leaves turning yellow,DESKTOP,0,8,70.75
 monstera leaves turning yellow,MOBILE,0,2,84.5
 monstera leaves yellow,DESKTOP,0,3,70.67
 monstera leaves yellowing,DESKTOP,0,2,76
@@ -1594,15 +1606,16 @@ monstera lichtbedarf,DESKTOP,0,1,97
 monstera light,DESKTOP,0,4,58
 monstera light needs,DESKTOP,0,4,52.25
 monstera light needs,MOBILE,0,8,57.25
-monstera light requirements,DESKTOP,0,6,57.17
+monstera light requirements,DESKTOP,0,7,59.43
 monstera light requirements,MOBILE,0,3,64.67
 monstera light requirements ppfd,MOBILE,0,3,38.67
 monstera low light,DESKTOP,0,1,60
 monstera monkey mask yellow leaves,DESKTOP,0,1,56
+monstera need sunlight,DESKTOP,0,1,52
 monstera no fenestration,DESKTOP,0,3,31.67
 monstera no fenestrations,DESKTOP,0,2,35
 monstera no split leaves,DESKTOP,0,2,55
-monstera not splitting,DESKTOP,0,3,59
+monstera not splitting,DESKTOP,0,1,65
 monstera philodendron care,DESKTOP,0,1,74
 monstera plant care,DESKTOP,0,1,5
 monstera plant care light,DESKTOP,0,1,60
@@ -1623,16 +1636,16 @@ monstera stem turning yellow,DESKTOP,0,1,64
 monstera sunlight needs,DESKTOP,0,1,60
 monstera sunlight requirements,DESKTOP,0,1,47
 monstera swiss cheese,MOBILE,0,1,3
-monstera turning yellow,DESKTOP,0,3,74.67
+monstera turning yellow,DESKTOP,0,4,76
 monstera vs pothos,DESKTOP,0,2,40.5
-monstera water,DESKTOP,0,1,85
+monstera water,DESKTOP,0,2,81
 monstera watering,DESKTOP,0,1,85
 monstera watering guide,DESKTOP,0,1,1
 monstera watering needs,DESKTOP,0,1,78
 monstera watering schedule,MOBILE,0,1,1
 monstera yellow,DESKTOP,0,1,59
 monstera yellow edges,DESKTOP,0,2,70.5
-monstera yellow leaves,DESKTOP,0,3,67.33
+monstera yellow leaves,DESKTOP,0,1,52
 monstera yellow leaves,MOBILE,0,3,88
 monstera?,MOBILE,0,1,5
 more indoor,MOBILE,0,1,11
@@ -1642,7 +1655,7 @@ mother in law tongue toxic to cats,DESKTOP,0,1,85
 mother in law's tongue leaves curling,DESKTOP,0,2,41
 mother of pearl plant,DESKTOP,0,1,19
 mother of pearl plant care,DESKTOP,0,1,81
-mould growing on plant soil,DESKTOP,0,1,69
+mould growing on plant soil,DESKTOP,0,2,69
 mould growing on soil,DESKTOP,0,2,53
 mould in soil,DESKTOP,0,1,63
 mould on houseplant soil,DESKTOP,0,3,59.33
@@ -1655,7 +1668,7 @@ mouldy soil,DESKTOP,0,3,59
 multicolor leaf plant,MOBILE,0,1,52
 mushy leaves,DESKTOP,0,1,56
 mushy leaves meaning,MOBILE,0,1,41
-mushy snake plant,DESKTOP,0,11,50.36
+mushy snake plant,DESKTOP,0,10,50.7
 mushy snake plant,MOBILE,0,1,14
 muéstramelo con imágenes,MOBILE,0,1,7
 my monstera is turning yellow,DESKTOP,0,2,65
@@ -1665,28 +1678,28 @@ my philodendron is turning yellow,DESKTOP,0,2,44
 my philodendron leaves are turning yellow,DESKTOP,0,1,25
 my snake plant is turning yellow,DESKTOP,0,1,55
 my spider plant is dying,DESKTOP,0,3,49.33
-my spider plant is dying,MOBILE,0,1,13
 name of this plant,MOBILE,0,1,1
 name of this plant in english,MOBILE,0,1,1
 name this plant,MOBILE,0,1,1
 names for spider plants,DESKTOP,0,2,65.5
 neon pothos cutting,DESKTOP,0,1,67
+never never plant propagation,DESKTOP,0,1,74
 nice office plants,DESKTOP,0,4,3.5
 niche houseplants,DESKTOP,0,1,1
 niche houseplants,MOBILE,0,1,1
 nightstand plants,DESKTOP,0,1,81
 node where to cut philodendron selloum for propagation,DESKTOP,0,1,41
-non variegated spider plant,DESKTOP,0,10,65.2
+non variegated spider plant,DESKTOP,0,8,67
 not circular,MOBILE,0,1,1
 office floor plants,DESKTOP,0,9,57.56
 office indoor plants,DESKTOP,0,2,67
 office interior plants,DESKTOP,0,1,85
 office plant,MOBILE,0,2,34
-office plants,DESKTOP,0,29,52.34
-office plants,MOBILE,0,14,62.07
+office plants,DESKTOP,0,37,61.05
+office plants,MOBILE,0,11,58.18
 office plants indoor,DESKTOP,0,2,50.5
 office space plants,DESKTOP,0,1,80
-office+planets,DESKTOP,0,9,3.89
+office+planets,DESKTOP,0,10,4.2
 orange blühende zimmerpflanzen,DESKTOP,0,2,47
 orange blüte zimmerpflanze,DESKTOP,0,1,32
 orange flower house plant,DESKTOP,0,1,73
@@ -1716,6 +1729,7 @@ parlor palm low light,DESKTOP,0,1,69
 pasty zona tanaman,DESKTOP,0,2,76.5
 pathos and cats,DESKTOP,0,7,75
 pathos root,DESKTOP,0,1,58
+pdf again,MOBILE,0,1,1
 pearl plant,DESKTOP,0,2,32
 pearl plant care,DESKTOP,0,2,50.5
 pearls plant,DESKTOP,0,1,21
@@ -1729,24 +1743,26 @@ pet safe trailing plants,DESKTOP,0,1,67
 philo birkin,DESKTOP,0,1,92
 philo birkin care,DESKTOP,0,1,84
 philo birkin plant,DESKTOP,0,1,52
+philo mayoi,DESKTOP,0,1,100
 philo red emerald,DESKTOP,0,3,31.33
 philo red emerald,MOBILE,0,2,7
 philo silver sword,DESKTOP,0,1,95
 philo silver sword,MOBILE,0,1,96
 philo splendid,DESKTOP,0,1,19
 philo splendid,MOBILE,0,2,9.5
+philo white princess,DESKTOP,0,1,7
 philodendron,DESKTOP,0,2,3
 philodendron,MOBILE,0,1,5
+philodendron 'birkin',DESKTOP,0,1,97
 philodendron 'imperial red',DESKTOP,0,2,32.5
 philodendron 'white knight',DESKTOP,0,2,78.5
 philodendron aerial roots propagation,DESKTOP,0,1,1
 philodendron and pothos,DESKTOP,0,3,82.33
 philodendron aquarium,DESKTOP,0,1,12
 philodendron arten,MOBILE,0,3,8
-philodendron bipinnatifidum care,DESKTOP,0,1,25
-philodendron birkin,DESKTOP,0,52,65.13
+philodendron birkin,DESKTOP,0,53,65.43
 philodendron birkin,MOBILE,0,1,98
-philodendron birkin care,DESKTOP,0,14,73.43
+philodendron birkin care,DESKTOP,0,14,73.57
 philodendron birkin care,MOBILE,0,2,47
 philodendron birkin care guide,DESKTOP,0,1,74
 philodendron birkin care instructions,MOBILE,0,2,76.5
@@ -1757,8 +1773,9 @@ philodendron birkin node,MOBILE,0,1,43
 philodendron birkin plant,DESKTOP,0,2,56.5
 philodendron birkin plant benefits,MOBILE,0,1,23
 philodendron birkin plant care,DESKTOP,0,4,79.25
-philodendron birkin propagation,DESKTOP,0,4,48.75
+philodendron birkin propagation,DESKTOP,0,5,46.4
 philodendron birkin propagation,MOBILE,0,1,11
+philodendron birkin reverting,DESKTOP,0,1,18
 philodendron birkin soil mix,DESKTOP,0,1,10
 philodendron birkin spider mites,MOBILE,0,2,20
 philodendron birkin variegated,DESKTOP,0,2,28.5
@@ -1768,24 +1785,23 @@ philodendron birkin yellow leaves,DESKTOP,0,2,37
 philodendron brasil yellow leaves,DESKTOP,0,1,28
 philodendron brown leaves,DESKTOP,0,1,42
 philodendron brown spots on leaves,DESKTOP,0,1,44
-philodendron burle marx,DESKTOP,0,17,34.82
-philodendron burle marx,MOBILE,0,3,25.33
+philodendron burle marx,DESKTOP,0,16,33.62
+philodendron burle marx,MOBILE,0,2,10.5
 philodendron burle marx albo,DESKTOP,0,1,74
 philodendron burle marx benefits,DESKTOP,0,1,54
 philodendron burle marx care,DESKTOP,0,1,49
 philodendron burle marx climbing,DESKTOP,0,1,39
 philodendron burle marx moss pole,DESKTOP,0,2,33
-philodendron burle marx plant,DESKTOP,0,11,41.55
+philodendron burle marx plant,DESKTOP,0,9,38.22
 philodendron burle marx plant care,MOBILE,0,2,39.5
 philodendron burle marx scientific name,DESKTOP,0,2,60
-philodendron burle marx variegated care,DESKTOP,0,1,52
-philodendron burle marxii,DESKTOP,0,2,61
+philodendron burle marx variegated care,DESKTOP,0,2,49.5
+philodendron burle marxii,DESKTOP,0,1,66
 philodendron care light,DESKTOP,0,3,58.33
 philodendron care yellow leaves,DESKTOP,0,2,60
 philodendron climbing,DESKTOP,0,2,69
 philodendron cold tolerance,DESKTOP,0,3,24
-philodendron cordatum,DESKTOP,0,27,81.78
-philodendron cordatum,MOBILE,0,1,92
+philodendron cordatum,DESKTOP,0,25,81.36
 philodendron cordatum care,DESKTOP,0,1,62
 philodendron cordatum heartleaf,DESKTOP,0,1,93
 philodendron cordatum houseplant,DESKTOP,0,1,100
@@ -1798,7 +1814,7 @@ philodendron drooping leaves,DESKTOP,0,2,35
 philodendron drooping yellow leaves,DESKTOP,0,1,9
 philodendron droopy leaves,DESKTOP,0,6,21.5
 philodendron emerald,DESKTOP,0,4,41.25
-philodendron emerald red,DESKTOP,0,4,55.5
+philodendron emerald red,DESKTOP,0,4,59.5
 philodendron emerald red,MOBILE,0,1,7
 philodendron erubescens,DESKTOP,0,1,7
 philodendron erubescens imperial red,MOBILE,0,1,28
@@ -1808,14 +1824,12 @@ philodendron erubescens red emerald,DESKTOP,0,1,49
 philodendron feuille jaune,DESKTOP,0,2,60.5
 philodendron feuilles jaunes,DESKTOP,0,2,63
 philodendron foglie gialle,DESKTOP,0,1,38
-philodendron fuzzy petiole,DESKTOP,0,19,57.68
+philodendron fuzzy petiole,DESKTOP,0,20,58.8
 philodendron getting leggy,MOBILE,0,1,30
-philodendron growing guide,DESKTOP,0,221,8.31
-philodendron guttation,DESKTOP,0,1,1
-philodendron guttation,MOBILE,0,1,2
+philodendron growing guide,DESKTOP,0,218,8.4
 philodendron hastatum care,DESKTOP,0,2,62.5
 philodendron hastatum silver sword care,DESKTOP,0,3,66.33
-philodendron hederaceum lemon lime,DESKTOP,0,2,30
+philodendron hederaceum lemon lime,DESKTOP,0,1,41
 philodendron hederaceum micans,DESKTOP,0,1,28
 philodendron how to propagate,DESKTOP,0,1,77
 philodendron identification,DESKTOP,0,2,66
@@ -1823,8 +1837,8 @@ philodendron identifier,DESKTOP,0,3,55.33
 philodendron imperial,DESKTOP,0,1,13
 philodendron imperial green yellow leaves,DESKTOP,0,6,39.83
 philodendron imperial green yellow spots,DESKTOP,0,2,39
-philodendron imperial red,DESKTOP,0,11,16.73
-philodendron imperial red,MOBILE,0,2,37.5
+philodendron imperial red,DESKTOP,0,10,17.3
+philodendron imperial red,MOBILE,0,1,6
 philodendron imperial red care,DESKTOP,0,1,34
 philodendron imperial red plant,DESKTOP,0,2,7
 philodendron indoor care,DESKTOP,0,204,8.82
@@ -1839,8 +1853,7 @@ philodendron leaves turning yellow and brown,DESKTOP,0,1,49
 philodendron leaves yellow,DESKTOP,0,4,39.75
 philodendron leaves yellowing,DESKTOP,0,2,49
 philodendron lemon,DESKTOP,0,2,8
-philodendron lemon lime,DESKTOP,0,17,24.24
-philodendron lemon lime,MOBILE,0,7,12.14
+philodendron lemon lime,DESKTOP,0,14,24.93
 philodendron lemon lime care,DESKTOP,0,1,65
 philodendron lemon twist,DESKTOP,0,1,96
 philodendron light,DESKTOP,0,6,63.17
@@ -1852,7 +1865,7 @@ philodendron lighting,MOBILE,0,1,27
 philodendron lime,DESKTOP,0,4,6.5
 philodendron lowest temperature,MOBILE,0,1,4
 philodendron mamei care,DESKTOP,0,2,47
-philodendron mayoi,DESKTOP,0,64,56.42
+philodendron mayoi,DESKTOP,0,64,56.38
 philodendron mayoi care,DESKTOP,0,1,56
 philodendron mayoi mature,DESKTOP,0,3,81
 philodendron mayoi tahiti,DESKTOP,0,3,86.67
@@ -1860,10 +1873,10 @@ philodendron mayoii,DESKTOP,0,1,90
 philodendron melanochrysum,DESKTOP,0,1,22
 philodendron melanochrysum,MOBILE,0,1,12
 philodendron mican,DESKTOP,0,3,27.67
-philodendron mican,MOBILE,0,2,24
+philodendron mican,MOBILE,0,1,14
 philodendron mican care,DESKTOP,0,4,62
 philodendron mican plant,DESKTOP,0,2,44.5
-philodendron micans,DESKTOP,0,18,23
+philodendron micans,DESKTOP,0,19,23.47
 philodendron micans,MOBILE,0,3,68.33
 philodendron micans benefits,DESKTOP,0,1,60
 philodendron micans care,DESKTOP,0,6,49.5
@@ -1877,7 +1890,7 @@ philodendron mushy leaves,DESKTOP,0,2,40
 philodendron neon care,DESKTOP,0,1,76
 philodendron neon cordatum,DESKTOP,0,1,93
 philodendron node,DESKTOP,0,1,64
-philodendron or pothos,DESKTOP,0,3,86.33
+philodendron or pothos,DESKTOP,0,2,86
 philodendron peach fuzz,DESKTOP,0,1,60
 philodendron pests,MOBILE,0,1,1
 philodendron pink,DESKTOP,0,5,34.8
@@ -1896,21 +1909,21 @@ philodendron plant yellow leaves,DESKTOP,0,1,38
 philodendron pothos,DESKTOP,0,2,69.5
 philodendron potting mix,DESKTOP,0,4,39.25
 philodendron potting soil,DESKTOP,0,2,45.5
-philodendron prince of orange,DESKTOP,0,14,42.5
+philodendron prince of orange,DESKTOP,0,17,38.71
 philodendron prince of orange,MOBILE,0,2,50
 philodendron prince of orange care,DESKTOP,0,1,60
 philodendron prince of orange plant care,DESKTOP,0,1,57
 philodendron problems,DESKTOP,0,1,57
 philodendron propagate,DESKTOP,0,3,67
-philodendron propagation,DESKTOP,0,15,66.73
-philodendron propagation,MOBILE,0,2,68.5
+philodendron propagation,DESKTOP,0,14,66.79
+philodendron propagation,MOBILE,0,1,68
 philodendron propagation in soil,DESKTOP,0,1,12
 philodendron propagation in water,DESKTOP,0,1,65
 philodendron pruning,DESKTOP,0,4,48.5
 philodendron rare,DESKTOP,0,1,65
 philodendron rare varieties,MOBILE,0,1,9
-philodendron red emerald,DESKTOP,0,164,49.65
-philodendron red emerald,MOBILE,0,3,39.33
+philodendron red emerald,DESKTOP,0,162,48.83
+philodendron red emerald,MOBILE,0,1,6
 philodendron red emerald care,DESKTOP,0,1,38
 philodendron red emerald care,MOBILE,0,2,34
 philodendron red emerald plant,MOBILE,0,2,19
@@ -1925,19 +1938,19 @@ philodendron selloum propagation,MOBILE,0,8,6.12
 philodendron selloum pruning,DESKTOP,0,5,67.6
 philodendron selloum seeds,DESKTOP,0,1,72
 philodendron selloum yellow leaves,DESKTOP,0,1,38
-philodendron shangri la,DESKTOP,0,9,31.89
+philodendron shangri la,DESKTOP,0,8,30.88
 philodendron shangri la,MOBILE,0,3,28
 philodendron shangri la care,DESKTOP,0,2,5.5
 philodendron shangri la care,MOBILE,0,1,8
-philodendron shangri-la,DESKTOP,0,10,27.8
+philodendron shangri-la,DESKTOP,0,9,26.78
 philodendron shangri-la,MOBILE,0,1,20
-philodendron silver,DESKTOP,0,1,85
+philodendron silver,DESKTOP,0,2,87
 philodendron silver streak,DESKTOP,0,1,74
 philodendron silver streak,MOBILE,0,1,10
-philodendron silver stripe,DESKTOP,0,4,32.25
+philodendron silver stripe,DESKTOP,0,2,26.5
 philodendron silver stripe care,DESKTOP,0,3,31.67
 philodendron silver stripe care,MOBILE,0,2,11
-philodendron silver sword,DESKTOP,0,7,70.57
+philodendron silver sword,DESKTOP,0,9,71.33
 philodendron silver sword yellow leaves,DESKTOP,0,2,34
 philodendron soil,DESKTOP,0,8,52.5
 philodendron soil,MOBILE,0,1,55
@@ -1945,9 +1958,9 @@ philodendron soil mix,DESKTOP,0,1,44
 philodendron soil mix,MOBILE,0,1,1
 philodendron soil mix ratio,MOBILE,0,1,1
 philodendron soil mix recipe,DESKTOP,0,2,37
-philodendron soil mix recipe,MOBILE,0,3,4
+philodendron soil mix recipe,MOBILE,0,4,5.25
 philodendron soil type,DESKTOP,0,1,58
-philodendron splendid,DESKTOP,0,18,34
+philodendron splendid,DESKTOP,0,20,32.7
 philodendron splendid,MOBILE,0,8,19.38
 philodendron splendid care,MOBILE,0,4,20
 philodendron splendid variegated,DESKTOP,0,2,56
@@ -1969,11 +1982,11 @@ philodendron temperature tolerance,MOBILE,0,3,1
 philodendron too much light,DESKTOP,0,3,30.67
 philodendron trellis,DESKTOP,0,2,55
 philodendron turning yellow,DESKTOP,0,3,43.67
-philodendron types,DESKTOP,0,8,74.5
+philodendron types,DESKTOP,0,7,72.86
 philodendron types chart,DESKTOP,0,6,42.83
 philodendron uses by humans 15 ways,MOBILE,0,1,98
 philodendron varieties,DESKTOP,0,1,71
-philodendron verrucosum,DESKTOP,0,20,52.1
+philodendron verrucosum,DESKTOP,0,20,49.4
 philodendron verrucosum,MOBILE,0,10,17.7
 philodendron verrucosum care,DESKTOP,0,5,46.2
 philodendron verrucosum dark form,MOBILE,0,2,37.5
@@ -1984,8 +1997,7 @@ philodendron vs money plant,DESKTOP,0,1,69
 philodendron vs pothos,DESKTOP,0,6,85
 philodendron vs pothos pictures,DESKTOP,0,1,74
 philodendron water,DESKTOP,0,7,53.57
-philodendron white knight,DESKTOP,0,6,76.5
-philodendron white knight,MOBILE,0,2,17.5
+philodendron white knight,DESKTOP,0,5,74.6
 philodendron white knight care,DESKTOP,0,1,70
 philodendron white knight mature,DESKTOP,0,1,7
 philodendron white night,DESKTOP,0,1,93
@@ -1996,7 +2008,7 @@ philodendron white princess mature,DESKTOP,0,1,69
 philodendron white wave care,DESKTOP,0,1,72
 philodendron xanadu yellow leaves,DESKTOP,0,1,49
 philodendron yellow flame,DESKTOP,0,1,58
-philodendron yellow leaves,DESKTOP,0,10,27.9
+philodendron yellow leaves,DESKTOP,0,9,27
 philodendron yellow leaves,MOBILE,0,3,29.33
 philodendron yellow leaves brown tips,DESKTOP,0,1,40
 philodendron yellowing leaves,DESKTOP,0,3,18.33
@@ -2006,7 +2018,7 @@ pink philodendren,MOBILE,0,1,7
 pink philodendron,DESKTOP,0,4,24.75
 pink princess care,DESKTOP,0,2,79
 pink princess light requirements,DESKTOP,0,1,53
-pink princess philodendron,DESKTOP,0,5,28.6
+pink princess philodendron,DESKTOP,0,6,31.33
 pink princess philodendron,MOBILE,0,1,1
 pink princess philodendron care,DESKTOP,0,6,49.17
 pink princess philodendron care,MOBILE,0,1,84
@@ -2014,9 +2026,9 @@ pink princess philodendron care guide,DESKTOP,0,1,68
 pink princess philodendron leaves turning yellow,DESKTOP,0,1,40
 pink princess philodendron lifespan,DESKTOP,0,1,11
 pink princess philodendron soil,DESKTOP,0,2,30.5
-pink spider,DESKTOP,0,7,60.29
+pink spider,DESKTOP,0,6,59.17
 pink spider,MOBILE,0,5,46.2
-pink spider plant,DESKTOP,0,57,43.81
+pink spider plant,DESKTOP,0,56,43.66
 pink spider plant,TABLET,0,1,5
 pink spider plant care,MOBILE,0,2,1
 pink spider plants,DESKTOP,0,2,45
@@ -2027,7 +2039,7 @@ pitcure,DESKTOP,0,1,4
 pixie punk plant,DESKTOP,0,1,97
 pixie punk spider plant,DESKTOP,0,4,86.5
 pixie punk spider plant,MOBILE,0,1,71
-plain green spider plant,DESKTOP,0,4,90.75
+plain green spider plant,DESKTOP,0,3,89.67
 plant a heart,DESKTOP,0,2,60
 plant air purifier,DESKTOP,0,1,71
 plant bedroom,DESKTOP,0,1,61
@@ -2069,26 +2081,27 @@ plant light requirements chart fc,MOBILE,0,1,56
 plant lighting guide,DESKTOP,0,1,79
 plant like spider plant,DESKTOP,0,1,55
 plant like spider plant,MOBILE,0,8,6.38
-plant low light indoor,DESKTOP,0,2,49
+plant low light indoor,DESKTOP,0,1,47
 plant mold on soil,DESKTOP,0,1,53
 plant purple green leaves,DESKTOP,0,1,42
 plant room,DESKTOP,0,2,5.5
 plant room building,DESKTOP,0,1,46
-plant room design,DESKTOP,0,7,47.86
-plant room design,MOBILE,0,3,48.67
+plant room design,DESKTOP,0,6,47.33
+plant room design,MOBILE,0,2,48.5
 plant room design and build,DESKTOP,0,1,23
-plant room faults,DESKTOP,0,40,78.62
+plant room faults,DESKTOP,0,43,79.63
 plant room halle,MOBILE,0,1,88
 plant room ideas,DESKTOP,0,2,8.5
 plant room in house,DESKTOP,0,3,49.67
 plant room size,DESKTOP,0,1,70
 plant rooms,DESKTOP,0,2,36
 plant rooms in houses,DESKTOP,0,3,46.67
+plant similar to snake plant,DESKTOP,0,1,58
 plant soil fungus,DESKTOP,0,1,59
 plant soil growing mold,DESKTOP,0,2,66
-plant soil mold,DESKTOP,0,2,72
+plant soil mold,DESKTOP,0,1,76
 plant soil molding,DESKTOP,0,1,64
-plant soil moldy,DESKTOP,0,2,67.5
+plant soil moldy,DESKTOP,0,1,75
 plant split leaf philodendron,DESKTOP,0,1,41
 plant style,DESKTOP,0,4,40
 plant style,MOBILE,0,1,7
@@ -2100,17 +2113,16 @@ plant that looks like a spider plant,DESKTOP,0,1,1
 plant that looks like a spider plant but isn t,DESKTOP,0,3,9
 plant that looks like a spider plant but isn t,MOBILE,0,14,3.29
 plant that looks like a spider plant but isn t,TABLET,0,1,3
+plant that looks like spider legs,MOBILE,0,1,25
 plant that looks like spider plant,DESKTOP,0,1,32
 plant that looks like spider plant,MOBILE,0,6,5.83
 plant that purifies air,DESKTOP,0,2,70.5
 plant to absorb moisture in bathroom,MOBILE,0,1,50
 plant variegated leaves,DESKTOP,0,1,84
 plant with colorful leaves,DESKTOP,0,1,82
-plant with heart shaped leaves,DESKTOP,0,1,56
 plant with heart-shaped leaves,DESKTOP,0,1,49
 plant with multicolored leaves,DESKTOP,0,1,68
 plant with orange flowers,DESKTOP,0,2,32.5
-plant with purple and green leaves,DESKTOP,0,1,33
 plant with purple and green leaves indoor,DESKTOP,0,2,42
 plant with purple leaves,DESKTOP,0,2,45.5
 plant with purple leaves underneath,DESKTOP,0,2,36.5
@@ -2138,12 +2150,14 @@ plants for a bathroom,DESKTOP,0,1,7
 plants for a bedroom,DESKTOP,0,2,95.5
 plants for a dark room,MOBILE,0,1,76
 plants for air purification indoor,DESKTOP,0,1,76
-plants for bedroom,DESKTOP,0,6,88.33
+plants for bathroom humidity,DESKTOP,0,2,66
+plants for bedroom,DESKTOP,0,7,89.43
 plants for bedrooms,DESKTOP,0,2,86.5
 plants for bedrooms with low light,DESKTOP,0,16,60.88
 plants for bedrooms with low light,MOBILE,0,8,82
 plants for bedrooms with low light,TABLET,0,2,82
 plants for beginners indoor,DESKTOP,0,1,84
+plants for cold bathrooms,DESKTOP,0,1,68
 plants for damp rooms,MOBILE,0,1,39
 plants for dark apartments,DESKTOP,0,2,58
 plants for dark apartments,MOBILE,0,2,62
@@ -2153,7 +2167,7 @@ plants for dark rooms,DESKTOP,0,6,51.17
 plants for darker rooms,DESKTOP,0,7,52
 plants for darker rooms,MOBILE,0,1,70
 plants for darker rooms,TABLET,0,2,65
-plants for dim rooms,DESKTOP,0,12,46.33
+plants for dim rooms,DESKTOP,0,11,47.18
 plants for dim rooms,MOBILE,0,2,67.5
 plants for dim rooms,TABLET,0,1,64
 plants for high humidity,DESKTOP,0,1,59
@@ -2163,8 +2177,8 @@ plants for interior office,DESKTOP,0,2,91
 plants for kitchen,DESKTOP,0,2,91
 plants for kitchen,MOBILE,0,1,99
 plants for mental health,DESKTOP,0,2,34
-plants for office,DESKTOP,0,6,75.33
-plants for office,MOBILE,0,3,20.33
+plants for office,DESKTOP,0,5,70.8
+plants for office,MOBILE,0,2,10
 plants for office entrance,DESKTOP,0,2,1.5
 plants for office room,DESKTOP,0,1,91
 plants for office space,DESKTOP,0,2,58.5
@@ -2173,7 +2187,6 @@ plants for the bedroom,DESKTOP,0,1,98
 plants for the bedroom,MOBILE,0,1,99
 plants for the kitchen,DESKTOP,0,1,82
 plants for the kitchen,MOBILE,0,1,94
-plants for the office,DESKTOP,0,1,31
 plants for very dark rooms,DESKTOP,0,2,50.5
 plants for very dark rooms,MOBILE,0,2,62
 plants good for dark rooms,DESKTOP,0,4,51.75
@@ -2193,16 +2206,21 @@ plants like spider plant,MOBILE,0,4,3
 plants like spider plants,DESKTOP,0,2,32.5
 plants office,DESKTOP,0,5,48.8
 plants office,MOBILE,0,1,100
+plants purple leaves,DESKTOP,0,3,61.67
 plants similar to snake plant,DESKTOP,0,1,84
-plants similar to spider plant,MOBILE,0,33,5.27
+plants similar to spider plant,MOBILE,0,31,4.87
+plants that absorb moisture in bathroom,DESKTOP,0,1,70
 plants that grow well in offices,DESKTOP,0,1,95
 plants that like dark rooms,DESKTOP,0,4,53
 plants that like dark rooms,MOBILE,0,6,72
 plants that like dark rooms,TABLET,0,1,71
 plants that like humidity,DESKTOP,0,3,63.33
 plants that like humidity,MOBILE,0,4,77
+plants that like humidity and low light,DESKTOP,0,1,57
+plants that like low light and high humidity,DESKTOP,0,1,49
 plants that look like spider plant,MOBILE,0,5,4.4
-plants that look like spider plants,DESKTOP,0,32,10.72
+plants that look like spider plants,DESKTOP,0,33,11.3
+plants that love humidity,DESKTOP,0,1,60
 plants that smell good,MOBILE,0,1,9
 plants that thrive in dark rooms,DESKTOP,0,1,72
 plants that tolerate low light,DESKTOP,0,1,71
@@ -2220,7 +2238,7 @@ plants with heart-shaped leaves,DESKTOP,0,1,36
 plants with heart-shaped leaves,MOBILE,0,2,62
 plants with orange flowers,DESKTOP,0,1,26
 plants with purple leaves,DESKTOP,0,2,57.5
-plants with variegated foliage,DESKTOP,0,2,66.5
+plants with variegated foliage,DESKTOP,0,3,70
 plants with variegated leaves,DESKTOP,0,5,64.8
 plants with variegated leaves,MOBILE,0,5,91.2
 plants with waxy leaves list,DESKTOP,0,1,72
@@ -2231,37 +2249,35 @@ porque se ponen así,MOBILE,0,1,1
 pot for spider plant,DESKTOP,0,2,59.5
 pot mix for succulents,DESKTOP,0,2,16
 pot plant care,DESKTOP,0,1,1
-pot size for spider plant,DESKTOP,0,1,25
+pot size for spider plant,DESKTOP,0,3,28.67
 pot size for spider plant,MOBILE,0,5,10
 pothos air purifying,DESKTOP,0,1,67
 pothos and cats,DESKTOP,0,2,71.5
 pothos and dogs,DESKTOP,0,1,70
 pothos and philodendron,DESKTOP,0,5,85
 pothos bad for cats,DESKTOP,0,1,65
-pothos care,DESKTOP,0,1,29
+pothos care,DESKTOP,0,3,71
 pothos care,MOBILE,0,4,27.75
-pothos care indoors,DESKTOP,0,2,91.5
+pothos care indoors,DESKTOP,0,3,94.33
 pothos care instructions,DESKTOP,0,1,100
 pothos care tips,DESKTOP,0,1,84
 pothos cat friendly,DESKTOP,0,1,75
 pothos cat safe,DESKTOP,0,1,62
 pothos cat toxicity,DESKTOP,0,1,70
-pothos cats,DESKTOP,0,4,52.5
-pothos cats toxic,DESKTOP,0,2,66
-pothos cats treatment,DESKTOP,0,1,45
+pothos cats,DESKTOP,0,2,42
 pothos chat,DESKTOP,0,2,81
 pothos clipping,DESKTOP,0,2,90
-pothos cuttings,DESKTOP,0,5,76.6
+pothos cuttings,DESKTOP,0,6,76.67
 pothos dog safe,DESKTOP,0,1,62
 pothos dogs,DESKTOP,0,3,34
 pothos growing guide,DESKTOP,0,2,28
 pothos houseplant care,DESKTOP,0,2,93
 pothos how often to water,DESKTOP,0,2,69.5
 pothos indoor,DESKTOP,0,1,32
-pothos indoor care,DESKTOP,0,22,8.59
+pothos indoor care,DESKTOP,0,27,8.74
 pothos indoor plant care,DESKTOP,0,1,95
 pothos light,DESKTOP,0,1,68
-pothos light needs,DESKTOP,0,2,38
+pothos light needs,DESKTOP,0,2,65.5
 pothos light requirements,DESKTOP,0,6,64.83
 pothos light requirements,MOBILE,0,1,9
 pothos low light,DESKTOP,0,2,58
@@ -2278,7 +2294,6 @@ pothos plant care indoor,DESKTOP,0,1,89
 pothos plant care indoors,DESKTOP,0,1,96
 pothos plant cat,DESKTOP,0,1,72
 pothos plant cat safe,DESKTOP,0,1,68
-pothos plant cats,DESKTOP,0,2,60.5
 pothos plant cutting,DESKTOP,0,2,69
 pothos plant dogs,DESKTOP,0,1,57
 pothos plant how often to water,DESKTOP,0,1,75
@@ -2288,19 +2303,18 @@ pothos plant poisonous to dogs,DESKTOP,0,1,55
 pothos plant propagation,DESKTOP,0,2,90
 pothos plant safe for cats,DESKTOP,0,1,75
 pothos plant sunlight,DESKTOP,0,1,69
-pothos plant toxic to cats,DESKTOP,0,2,69.5
+pothos plant toxic to cats,DESKTOP,0,1,74
 pothos plant toxic to dogs,DESKTOP,0,1,58
 pothos plant vs philodendron,DESKTOP,0,3,88.33
 pothos plant watering,DESKTOP,0,3,82.33
 pothos plants and cats,DESKTOP,0,1,64
-pothos plants toxic to cats,DESKTOP,0,1,63
 pothos plants toxic to dogs,DESKTOP,0,1,59
 pothos poisonous,DESKTOP,0,1,62
 pothos poisonous to cats,DESKTOP,0,3,46.67
-pothos propagation,DESKTOP,0,4,88.5
+pothos propagation,DESKTOP,0,5,89
 pothos propogate,DESKTOP,0,1,92
 pothos root,DESKTOP,0,1,59
-pothos roots,DESKTOP,0,2,68
+pothos roots,DESKTOP,0,3,68
 pothos safe for cats,DESKTOP,0,2,65.5
 pothos safe for dogs,DESKTOP,0,1,34
 pothos sprout,DESKTOP,0,3,73.33
@@ -2308,31 +2322,34 @@ pothos stem cutting,DESKTOP,0,1,85
 pothos stem propagation,DESKTOP,0,1,79
 pothos toxic,DESKTOP,0,3,67
 pothos toxic to animals,MOBILE,0,1,81
-pothos toxic to cats,DESKTOP,0,5,57
+pothos toxic to cats,DESKTOP,0,4,52.75
 pothos toxic to pets,DESKTOP,0,2,52.5
 pothos toxicity,DESKTOP,0,1,65
 pothos trimmings,DESKTOP,0,3,76
 pothos vs heartleaf philodendron,DESKTOP,0,1,73
 pothos vs monstera,DESKTOP,0,1,52
-pothos vs philodendron,DESKTOP,0,8,83
+pothos vs philodendron,DESKTOP,0,7,84.14
+pothos vs philodendron care,DESKTOP,0,1,66
 pothos vs philodendron care,MOBILE,0,1,82
 pothos vs philodendron leaves,DESKTOP,0,2,79.5
 pothos vs philodendron plant,DESKTOP,0,4,78.75
 pothos water requirements,DESKTOP,0,1,73
 pothos watering,DESKTOP,0,6,72.5
 pothos watering schedule,DESKTOP,0,1,60
-pots for spider plants,DESKTOP,0,2,45.5
 potted plant dirt mold,DESKTOP,0,3,64.67
+potted plants low light,DESKTOP,0,1,11
 potting medium for succulents,DESKTOP,0,1,67
 potting mix for philodendron,DESKTOP,0,2,40
+potting pothos cuttings,DESKTOP,0,1,77
 potting soil mix for succulents,DESKTOP,0,1,12
+potting soil mold,DESKTOP,0,1,65
 ppfd requirements for houseplants,MOBILE,0,1,64
 prince of orange care,DESKTOP,0,1,64
-prince of orange philodendron,DESKTOP,0,4,44.75
-propagate a philodendron,DESKTOP,0,1,56
+prince of orange philodendron,DESKTOP,0,5,52.4
+propagate a philodendron,DESKTOP,0,2,65
 propagate a pothos,DESKTOP,0,1,89
 propagate golden pothos,DESKTOP,0,1,83
-propagate philodendron,DESKTOP,0,4,74
+propagate philodendron,DESKTOP,0,3,73.67
 propagate philodendron birkin,DESKTOP,0,4,46.25
 propagate pothos,DESKTOP,0,4,87.75
 propagate pothos where to cut,DESKTOP,0,1,76
@@ -2340,41 +2357,41 @@ propagate snake plant in soil,DESKTOP,0,3,63
 propagated philodendron,MOBILE,0,1,55
 propagating a philodendron,DESKTOP,0,2,73
 propagating golden pothos,DESKTOP,0,1,96
-propagating philodendron,DESKTOP,0,5,77.4
+propagating philodendron,DESKTOP,0,4,78.5
 propagating philodendron birkin,DESKTOP,0,2,48
 propagating philodendron birkin,MOBILE,0,2,54
 propagating philodendron in water,DESKTOP,0,3,49
-propagating pothos,DESKTOP,0,5,88
+propagating pothos,DESKTOP,0,6,87.5
 propagating snake plant in soil,DESKTOP,0,3,65.33
 propagation pothos,DESKTOP,0,1,86
 prune a spider plant,DESKTOP,0,1,67
 prune philodendron,DESKTOP,0,1,49
 prune spider plant,DESKTOP,0,2,59.5
-pruning a philodendron,DESKTOP,0,1,40
+pruning a philodendron,DESKTOP,0,2,52
 pruning philodendron,DESKTOP,0,3,56.67
 pruning spider plant,DESKTOP,0,5,58.4
 pruning spider plants,DESKTOP,0,1,55
 pruning spiderwort,DESKTOP,0,2,70.5
 punk princess philodendron,DESKTOP,0,1,82
-purple and green houseplant,DESKTOP,0,4,44.75
+purple and green houseplant,DESKTOP,0,2,42.5
 purple and green plant indoor,DESKTOP,0,1,46
 purple big leaf plant,DESKTOP,0,1,55
 purple colored house plants,DESKTOP,0,1,50
-purple flowered house plant,DESKTOP,0,6,55.83
+purple flowered house plant,DESKTOP,0,1,58
 purple flowering indoor plants,DESKTOP,0,3,51.67
 purple foliage house plants,DESKTOP,0,2,43
 purple green plant,DESKTOP,0,1,46
 purple house plant,DESKTOP,0,8,51.38
-purple house plants,DESKTOP,0,30,46.1
+purple house plants,DESKTOP,0,30,46.2
 purple houseplant,DESKTOP,0,5,47.4
 purple houseplants,DESKTOP,0,2,36.5
-purple indoor plants,DESKTOP,0,17,44.12
+purple indoor plants,DESKTOP,0,15,43.93
 purple indoor plants names,DESKTOP,0,3,42.67
 purple leaf hanging plant,DESKTOP,0,1,59
 purple leaf house plant,DESKTOP,0,1,54
 purple leaf houseplant,DESKTOP,0,4,51.5
-purple leaf indoor plant,DESKTOP,0,11,43
-purple leaf plant,DESKTOP,0,23,56.7
+purple leaf indoor plant,DESKTOP,0,10,42.5
+purple leaf plant,DESKTOP,0,24,56.88
 purple leaf plant identification,DESKTOP,0,2,46.5
 purple leaf plant indoor,DESKTOP,0,1,44
 purple leaf plant name,DESKTOP,0,1,35
@@ -2382,47 +2399,49 @@ purple leaf plant names and pictures,MOBILE,0,1,54
 purple leaf tropical plant,DESKTOP,0,1,49
 purple leaf vine plant,DESKTOP,0,1,71
 purple leaved house plant,DESKTOP,0,3,58.33
-purple leaves plant,DESKTOP,0,2,35.5
+purple leaves plant,DESKTOP,0,3,46.67
 purple plant house,DESKTOP,0,1,37
 purple plant indoor,DESKTOP,0,3,44.33
 purple plant leaves,DESKTOP,0,4,64
 purple plants indoor,DESKTOP,0,7,35.14
 purple spider,DESKTOP,0,1,48
 purple spider plant,DESKTOP,0,11,21.09
-purple spider plant,MOBILE,0,17,6.82
+purple spider plant,MOBILE,0,18,7.06
 purple spider plant,TABLET,0,1,9
 purple spider plant varieties,DESKTOP,0,2,21.5
 purple spider plant varieties,MOBILE,0,1,8
 purple spiderwort,DESKTOP,0,3,96
-purple spiderwort plant,DESKTOP,0,4,96.25
+purple spiderwort plant,DESKTOP,0,3,95.67
 purple vine house plant,MOBILE,0,1,46
 purple vine houseplant,MOBILE,0,1,51
+purple vine plant indoor,DESKTOP,0,2,67
 purple wort,DESKTOP,0,1,100
 qual a diferença,MOBILE,0,1,4
 que tiene mi planta,MOBILE,0,1,1
 quiet houseplant ideas,DESKTOP,0,6,10.5
-rare philodendron,DESKTOP,0,4,69.25
+rare philodendron,DESKTOP,0,9,67.22
 rare philodendron plants,DESKTOP,0,3,70
 rare philodendron species,DESKTOP,0,1,62
 rare philodendron types,DESKTOP,0,2,64
 rare philodendron varieties,DESKTOP,0,2,65
 recommended office plants,DESKTOP,0,2,92.5
 red bristle philodendron care,DESKTOP,0,1,95
-red emerald philodendron,DESKTOP,0,6,43.5
-red emerald plant,DESKTOP,0,1,4
-red imperial philodendron,DESKTOP,0,3,23
-red leaf philodendron,DESKTOP,0,2,34
+red emerald philodendron,DESKTOP,0,5,41.6
+red emerald plant,DESKTOP,0,2,39
+red imperial philodendron,DESKTOP,0,4,20.5
+red leaf philodendron,DESKTOP,0,1,46
 red leaf philodendron,MOBILE,0,1,6
 red philodendron,DESKTOP,0,2,29
 repot a spider plant,DESKTOP,0,1,81
 repot philodendron,DESKTOP,0,1,59
 repot spider plant,DESKTOP,0,3,79.33
-repotting a spider plant,DESKTOP,0,4,78.5
+repotting a spider plant,DESKTOP,0,4,77.75
+repotting pothos cuttings,DESKTOP,0,1,76
 repotting root bound spider plant,MOBILE,0,1,40
-repotting spider plant,DESKTOP,0,9,76.44
+repotting spider plant,DESKTOP,0,8,77
 repotting spider plant in winter,DESKTOP,0,1,64
 repotting spider plant in winter,MOBILE,0,2,61
-repotting spider plants,DESKTOP,0,3,78.33
+repotting spider plants,DESKTOP,0,2,84.5
 ribbon plant vs spider plant,DESKTOP,0,2,41
 room for plants,DESKTOP,0,1,41
 root pathos,DESKTOP,0,2,53
@@ -2432,14 +2451,14 @@ root rot spider plant,DESKTOP,0,1,4
 rooting philodendron cuttings,DESKTOP,0,1,70
 rooting philodendron in water,DESKTOP,0,1,63
 sansevieria cats,DESKTOP,0,1,81
-sansevieria leaves turning yellow,DESKTOP,0,1,59
+sansevieria leaves turning yellow,DESKTOP,0,3,40.33
 sansevieria light requirements,DESKTOP,0,1,82
 sansevieria lighting,DESKTOP,0,1,44
 sansevieria pet safe,DESKTOP,0,1,83
 sansevieria plant cat,DESKTOP,0,5,72.8
 sansevieria plant safe for cats,DESKTOP,0,1,83
 sansevieria plant toxic to cats,DESKTOP,0,1,99
-sansevieria poisonous to cats,DESKTOP,0,2,80.5
+sansevieria poisonous to cats,DESKTOP,0,3,80
 sansevieria safe for cats,DESKTOP,0,2,68
 sansevieria toxic to cats,DESKTOP,0,1,82
 sansevieria toxic to dogs,DESKTOP,0,2,80.5
@@ -2462,7 +2481,7 @@ setting up a terrarium,DESKTOP,0,2,89
 shade house plants,DESKTOP,0,1,64
 shade indoor house plants,DESKTOP,0,1,69
 shamrock green spider plant,DESKTOP,0,1,79
-shangri la philodendron,DESKTOP,0,43,41.16
+shangri la philodendron,DESKTOP,0,45,39.67
 shangri la pothos care,DESKTOP,0,1,73
 shop succulents spider plant,DESKTOP,0,1,68
 show examples,MOBILE,0,1,1
@@ -2473,7 +2492,7 @@ silver splash philodendron,DESKTOP,0,1,70
 silver streak philodendron,DESKTOP,0,2,68.5
 silver stripe philodendron,MOBILE,0,1,95
 silver stripe plant,DESKTOP,0,2,86
-silver sword philodendron,DESKTOP,0,13,88.46
+silver sword philodendron,DESKTOP,0,15,88
 silver sword philodendron,MOBILE,0,1,89
 silver sword philodendron mature,DESKTOP,0,1,65
 silver sword philodendron mature,MOBILE,0,1,67
@@ -2496,6 +2515,7 @@ small plants for dark rooms,DESKTOP,0,9,58
 small plants for dark rooms,MOBILE,0,3,69
 small plants for dark rooms,TABLET,0,1,71
 small plants for kitchen,DESKTOP,0,1,64
+small plants that like humidity,DESKTOP,0,1,60
 small purple leaf plant,DESKTOP,0,1,55
 small purple leaf plant identification,DESKTOP,0,1,47
 snake plant and cats,DESKTOP,0,4,73
@@ -2514,34 +2534,34 @@ snake plant curled leaves,DESKTOP,0,3,36.33
 snake plant curling,DESKTOP,0,13,29.85
 snake plant curling inward,DESKTOP,0,2,31
 snake plant curling inward,MOBILE,0,1,1
-snake plant curling leaves,DESKTOP,0,5,46.6
+snake plant curling leaves,DESKTOP,0,4,46.5
 snake plant cuttings in soil,DESKTOP,0,1,56
 snake plant dogs,DESKTOP,0,3,76.67
 snake plant good for cats,DESKTOP,0,1,72
 snake plant grow light,DESKTOP,0,6,54
 snake plant growing guide,DESKTOP,0,5,4.2
+snake plant how to water,DESKTOP,0,1,84
 snake plant is yellowing,DESKTOP,0,1,58
 snake plant leaf curling,DESKTOP,0,4,39.25
 snake plant leaf curling,MOBILE,0,1,7
-snake plant leaf turning yellow,DESKTOP,0,2,63
+snake plant leaf turning yellow,DESKTOP,0,1,61
 snake plant leaf turning yellow and soft,MOBILE,0,3,39.33
-snake plant leaves curling,DESKTOP,0,36,41.92
+snake plant leaves curling,DESKTOP,0,32,41.56
 snake plant leaves curling inward,DESKTOP,0,1,31
 snake plant leaves curling outward,DESKTOP,0,1,31
 snake plant leaves curling outward,MOBILE,0,1,39
 snake plant leaves folding in half,DESKTOP,0,1,35
-snake plant leaves turning yellow,DESKTOP,0,15,65.27
+snake plant leaves turning yellow,DESKTOP,0,13,65.15
 snake plant leaves turning yellow and soft,MOBILE,0,8,1
 snake plant leaves twisting,DESKTOP,0,1,38
 snake plant leaves yellow,DESKTOP,0,1,61
 snake plant light,DESKTOP,0,6,73.83
-snake plant light needs,DESKTOP,0,4,75
-snake plant light requirement,DESKTOP,0,2,66.5
-snake plant light requirements,DESKTOP,0,24,68.12
-snake plant light temperature humidity,DESKTOP,0,7,83
-snake plant lighting,DESKTOP,0,3,64
-snake plant lighting needs,DESKTOP,0,2,63.5
-snake plant lighting requirements,DESKTOP,0,1,65
+snake plant light needs,DESKTOP,0,3,77
+snake plant light requirement,DESKTOP,0,1,74
+snake plant light requirements,DESKTOP,0,22,66.95
+snake plant light temperature humidity,DESKTOP,0,6,81.83
+snake plant lighting,DESKTOP,0,4,68.5
+snake plant lighting needs,DESKTOP,0,1,65
 snake plant mushy leaves,DESKTOP,0,3,34
 snake plant mushy leaves,MOBILE,0,2,29.5
 snake plant need sunlight,DESKTOP,0,1,65
@@ -2553,10 +2573,12 @@ snake plant poisonous for cats,DESKTOP,0,4,83.75
 snake plant poisonous to cats,DESKTOP,0,4,72.75
 snake plant poisonous to dogs,DESKTOP,0,3,76
 snake plant propagation in soil,DESKTOP,0,1,56
+snake plant safe for cat,DESKTOP,0,1,86
 snake plant safe for cats,DESKTOP,0,5,80
+snake plant safe for cats and dogs,DESKTOP,0,1,85
 snake plant safe for pets,DESKTOP,0,1,80
 snake plant soft leaves,DESKTOP,0,1,53
-snake plant soggy leaf,DESKTOP,0,11,47.27
+snake plant soggy leaf,DESKTOP,0,10,47.5
 snake plant sun requirements,DESKTOP,0,1,71
 snake plant sunlight requirements,DESKTOP,0,1,68
 snake plant toxic,DESKTOP,0,2,78
@@ -2564,7 +2586,7 @@ snake plant toxic for cats,DESKTOP,0,6,85
 snake plant toxic to cats,DESKTOP,0,6,74
 snake plant toxic to cats,MOBILE,0,3,81
 snake plant toxic to cats and dogs,DESKTOP,0,1,68
-snake plant toxic to dogs,DESKTOP,0,4,78
+snake plant toxic to dogs,DESKTOP,0,5,78.4
 snake plant toxic to pets,DESKTOP,0,1,84
 snake plant toxicity,DESKTOP,0,1,95
 snake plant toxicity cats,DESKTOP,0,1,62
@@ -2572,24 +2594,24 @@ snake plant toxicity dogs,DESKTOP,0,1,73
 snake plant toxicity to cats,DESKTOP,0,1,60
 snake plant turned yellow,DESKTOP,0,3,60.67
 snake plant turning yellow,DESKTOP,0,9,65.89
-snake plant turning yellow,MOBILE,0,2,8.5
+snake plant turning yellow,MOBILE,0,1,1
 snake plant turning yellow and crispy,DESKTOP,0,1,59
 snake plant turning yellow and soft,DESKTOP,0,1,53
 snake plant turning yellow and soft,MOBILE,0,1,1
 snake plant twisting leaves,DESKTOP,0,2,39
 snake plant vs spider plant,DESKTOP,0,1,44
 snake plant vs spider plant,MOBILE,0,3,1
-snake plant water,DESKTOP,0,3,86.67
+snake plant water,DESKTOP,0,2,89.5
 snake plant water propagation,DESKTOP,0,2,72
 snake plant water requirements,DESKTOP,0,1,72
 snake plant watering,DESKTOP,0,11,83.64
 snake plant watering tips,MOBILE,0,1,47
 snake plant with yellow,DESKTOP,0,1,67
-snake plant wrinkled leaves,DESKTOP,0,9,45.89
+snake plant wrinkled leaves,DESKTOP,0,8,44.62
 snake plant yellow,DESKTOP,0,4,67.75
 snake plant yellow at base,DESKTOP,0,1,50
 snake plant yellow edges,DESKTOP,0,3,62.67
-snake plant yellow leaves,DESKTOP,0,7,58.29
+snake plant yellow leaves,DESKTOP,0,6,57.83
 snake plant yellow leaves causes,DESKTOP,0,1,5
 snake plant yellow leaves causes,MOBILE,0,1,34
 snake plant yellow tips,MOBILE,0,2,63.5
@@ -2597,28 +2619,29 @@ snake plant yellowing,DESKTOP,0,5,62.6
 snake plant yellowing at base,DESKTOP,0,1,54
 snake plant yellowing leaves,DESKTOP,0,1,32
 snake plants and cats,DESKTOP,0,3,65
-snake plants and dogs,DESKTOP,0,3,69.33
+snake plants and dogs,DESKTOP,0,4,70.75
 snake plants bad for dogs,DESKTOP,0,1,87
+snake plants cat friendly,DESKTOP,0,1,91
 snake plants cats,DESKTOP,0,3,68.67
 snake plants leaves curling,DESKTOP,0,3,51.33
-snake plants light,DESKTOP,0,4,67.75
+snake plants light,DESKTOP,0,3,64.67
 snake plants light requirements,DESKTOP,0,2,69.5
 snake plants need sunlight,DESKTOP,0,1,63
 snake plants poisonous to dogs,DESKTOP,0,1,74
-snake plants safe for cats,DESKTOP,0,2,82.5
+snake plants safe for cats,DESKTOP,0,3,86.67
 snake plants safe for dogs,DESKTOP,0,2,75
 snake plants toxic,DESKTOP,0,1,93
 snake plants toxic to cats,DESKTOP,0,3,78
 snake plants toxic to cats,MOBILE,0,3,86.67
-snake plants toxic to dogs,DESKTOP,0,2,79
-snake plants watering,DESKTOP,0,3,79.33
+snake plants toxic to dogs,DESKTOP,0,3,80.67
+snake plants watering,DESKTOP,0,4,79.75
 soft snake plant leaves,MOBILE,0,1,14
 soil for philodendron,DESKTOP,0,2,39.5
 soil for succulents indoors,DESKTOP,0,1,66
 soil growing mold,DESKTOP,0,1,59
 soil mix for philodendron,DESKTOP,0,1,40
 soil mold,DESKTOP,0,1,53
-soil mold in house plants,DESKTOP,0,7,56
+soil mold in house plants,DESKTOP,0,6,55.83
 soil mold treatment,DESKTOP,0,1,63
 soil molding,DESKTOP,0,6,63.83
 soil moldy,MOBILE,0,1,33
@@ -2633,14 +2656,14 @@ spider cacti,MOBILE,0,2,11
 spider cactus,DESKTOP,0,7,36.86
 spider cactus,MOBILE,0,12,10.58
 spider cactus plant,DESKTOP,0,2,37
-spider cactus plant,MOBILE,0,3,6.33
+spider cactus plant,MOBILE,0,2,4.5
 spider like plant,MOBILE,0,2,11
 spider like plants,DESKTOP,0,1,49
 spider like plants,MOBILE,0,1,7
 spider lily lookalike,MOBILE,0,1,9
 spider looking plant,DESKTOP,0,1,54
 spider mites on philodendron,MOBILE,0,1,33
-spider plane,DESKTOP,0,1,61
+spider plane,DESKTOP,0,2,64.5
 spider plant,MOBILE,0,1,4
 spider plant all green leaves,DESKTOP,0,1,40
 spider plant and cats,DESKTOP,0,3,74
@@ -2651,22 +2674,20 @@ spider plant bending leaves,MOBILE,0,1,11
 spider plant bent leaves,DESKTOP,0,4,30.25
 spider plant bonnie,DESKTOP,0,3,40
 spider plant care in winter outdoor,MOBILE,0,1,65
-spider plant care indoors,MOBILE,0,1,19
 spider plant care outdoor,DESKTOP,0,1,75
 spider plant care outdoors,DESKTOP,0,3,72
-spider plant care outside,DESKTOP,0,5,67.8
+spider plant care outside,DESKTOP,0,6,67.33
 spider plant care outside,MOBILE,0,1,56
 spider plant cat,DESKTOP,0,2,73
 spider plant cat friendly,DESKTOP,0,1,66
 spider plant cat safe,DESKTOP,0,1,58
 spider plant cat toxicity,DESKTOP,0,3,48
-spider plant cats,DESKTOP,0,10,52.9
-spider plant cats,MOBILE,0,4,48.25
+spider plant cats,DESKTOP,0,8,49.25
+spider plant cats,MOBILE,0,2,30
 spider plant cats toxic,DESKTOP,0,1,70
 spider plant chlorophytum comosum safe for cats,MOBILE,0,1,26
 spider plant companion plants,DESKTOP,0,2,48.5
 spider plant container,DESKTOP,0,1,56
-spider plant containers,DESKTOP,0,1,49
 spider plant curling,DESKTOP,0,2,24
 spider plant curly leaves,DESKTOP,0,4,29.75
 spider plant dangerous to cats,DESKTOP,0,1,74
@@ -2675,14 +2696,13 @@ spider plant disadvantages,DESKTOP,0,2,56
 spider plant disadvantages,MOBILE,0,1,95
 spider plant drooping,DESKTOP,0,1,22
 spider plant dying,DESKTOP,0,6,49.67
-spider plant dying,MOBILE,0,1,18
 spider plant falling over,DESKTOP,0,7,24
 spider plant for cats,DESKTOP,0,1,62
 spider plant freeze tolerance,MOBILE,0,1,30
-spider plant green,DESKTOP,0,5,77.6
+spider plant green,DESKTOP,0,4,75.75
 spider plant humidity,DESKTOP,0,3,7
 spider plant humidity,MOBILE,0,1,10
-spider plant identification,DESKTOP,0,4,66.25
+spider plant identification,DESKTOP,0,3,64.67
 spider plant indoor care,DESKTOP,0,4,7.25
 spider plant indoor or outdoor,DESKTOP,0,2,64
 spider plant inside or outside,DESKTOP,0,1,60
@@ -2690,13 +2710,13 @@ spider plant inside or outside,MOBILE,0,2,53
 spider plant is dying,DESKTOP,0,3,35.67
 spider plant leaf,DESKTOP,0,1,83
 spider plant leaves,DESKTOP,0,1,8
-spider plant leaves bending,DESKTOP,0,11,19.82
+spider plant leaves bending,DESKTOP,0,13,22.69
 spider plant leaves bending,MOBILE,0,2,6
 spider plant leaves breaking,DESKTOP,0,1,34
 spider plant leaves closing,DESKTOP,0,1,41
 spider plant leaves curling,DESKTOP,0,21,33.67
 spider plant leaves curling,MOBILE,0,1,9
-spider plant leaves curling inward,DESKTOP,0,10,42.5
+spider plant leaves curling inward,DESKTOP,0,9,41.89
 spider plant leaves curling inward,MOBILE,0,1,24
 spider plant leaves drooping,DESKTOP,0,1,7
 spider plant leaves dying,DESKTOP,0,1,44
@@ -2704,7 +2724,6 @@ spider plant leaves folding,DESKTOP,0,14,25.5
 spider plant leaves folding in half,DESKTOP,0,4,25.75
 spider plant like plants,DESKTOP,0,8,12.75
 spider plant like plants,MOBILE,0,9,3.33
-spider plant look alikes,DESKTOP,0,1,16
 spider plant losing color,DESKTOP,0,2,33
 spider plant losing leaves,DESKTOP,0,1,8
 spider plant names,DESKTOP,0,2,48.5
@@ -2714,7 +2733,7 @@ spider plant ok for cats,DESKTOP,0,2,82.5
 spider plant okay for cats,DESKTOP,0,1,55
 spider plant outdoor,DESKTOP,0,1,61
 spider plant outdoor care,DESKTOP,0,1,54
-spider plant outdoors,DESKTOP,0,19,47.95
+spider plant outdoors,DESKTOP,0,18,47.39
 spider plant outside,DESKTOP,0,12,64.17
 spider plant outside uk,DESKTOP,0,1,61
 spider plant pink,DESKTOP,0,1,60
@@ -2731,7 +2750,7 @@ spider plant pots indoor,MOBILE,0,1,29
 spider plant pruning,DESKTOP,0,4,61.5
 spider plant purple,DESKTOP,0,5,17.4
 spider plant purple,MOBILE,0,4,7.75
-spider plant repotting,DESKTOP,0,6,68.33
+spider plant repotting,DESKTOP,0,5,68.8
 spider plant root,DESKTOP,0,1,68
 spider plant root rot,DESKTOP,0,5,37.8
 spider plant root rot treatment,DESKTOP,0,2,53.5
@@ -2741,28 +2760,25 @@ spider plant safe for cats,DESKTOP,0,4,64.75
 spider plant similar,DESKTOP,0,2,22.5
 spider plant similar,MOBILE,0,1,1
 spider plant similar plants,DESKTOP,0,1,1
-spider plant similar plants,MOBILE,0,10,5.5
-spider plant solid green,DESKTOP,0,1,68
-spider plant species,DESKTOP,0,1,59
+spider plant similar plants,MOBILE,0,11,5.64
 spider plant temperature,DESKTOP,0,5,66
 spider plant temperature range,DESKTOP,0,2,66
-spider plant temperature tolerance,DESKTOP,0,1,56
 spider plant thick leaves,DESKTOP,0,1,15
 spider plant toxic,DESKTOP,0,2,63.5
-spider plant toxic to cats,DESKTOP,0,7,61.43
+spider plant toxic to cats,DESKTOP,0,6,60.5
 spider plant toxicity,DESKTOP,0,2,63.5
 spider plant trimming,DESKTOP,0,1,55
 spider plant vs airplane plant,DESKTOP,0,1,44
-spider plant vs airplane plant,MOBILE,0,2,8.5
+spider plant vs airplane plant,MOBILE,0,1,10
 spider plant vs dracaena,DESKTOP,0,9,3.78
 spider plant wilting,DESKTOP,0,3,8.67
 spider plant with purple flowers,DESKTOP,0,1,40
 spider plant yellow and droopy,DESKTOP,0,1,64
 spider plant?,MOBILE,0,1,8
-spider plants and cats,DESKTOP,0,9,72.11
+spider plants and cats,DESKTOP,0,7,73.29
 spider plants bad for cats,DESKTOP,0,5,60.4
 spider plants cat,DESKTOP,0,1,67
-spider plants cats,DESKTOP,0,7,70.71
+spider plants cats,DESKTOP,0,6,72
 spider plants cats poisonous,DESKTOP,0,9,70.78
 spider plants dangerous to cats,DESKTOP,0,3,61.33
 spider plants humidity,DESKTOP,0,3,39.67
@@ -2776,7 +2792,7 @@ spider plants outside uk,DESKTOP,0,1,67
 spider plants poisonous,DESKTOP,0,2,64
 spider plants poisonous to cats,DESKTOP,0,2,73.5
 spider plants repotting,DESKTOP,0,2,74.5
-spider plants temperature tolerance,DESKTOP,0,3,48.33
+spider plants temperature tolerance,DESKTOP,0,2,46
 spider plants toxic,DESKTOP,0,1,69
 spider plants toxic for cats,DESKTOP,0,3,68.33
 spider plants toxic to cats,DESKTOP,0,7,62.43
@@ -2793,8 +2809,7 @@ splendid leaf,MOBILE,0,3,9.33
 splendid leaf review,MOBILE,0,2,9
 splendid plant,DESKTOP,0,1,62
 splendid soil,MOBILE,0,2,6
-splendid soil review,MOBILE,0,3,10
-split leaf,DESKTOP,0,1,15
+splendid soil review,MOBILE,0,4,9.5
 split leaf philodendron,DESKTOP,0,11,27.18
 split leaf philodendron care,DESKTOP,0,16,39.38
 split leaf philodendron care,MOBILE,0,10,41.1
@@ -2818,23 +2833,20 @@ split leaf plant,DESKTOP,0,1,11
 split philodendron,DESKTOP,0,5,48.4
 split-leaf philodendron,DESKTOP,0,1,57
 split-leaf philodendron care,DESKTOP,0,1,45
-splitleaf philodendron,DESKTOP,0,1,42
-splitleaf philodendron,MOBILE,0,1,62
 squami philodendron,DESKTOP,0,2,9
-squamiferous,DESKTOP,0,1,10
 squamiferum,DESKTOP,0,1,64
 starter philodendron,DESKTOP,0,22,20.14
 starter terrarium,DESKTOP,0,1,71
 starting a terrarium,DESKTOP,0,3,92
 std green,MOBILE,0,1,9
-string of beads plant care,DESKTOP,0,5,85.6
+string of beads plant care,DESKTOP,0,3,80.33
 string of pearl plant,DESKTOP,0,1,60
 string of pearls,MOBILE,0,1,13
 string of pearls care,DESKTOP,0,5,54
 string of pearls care,MOBILE,0,1,6
 string of pearls growing guide,DESKTOP,0,115,4.33
 string of pearls houseplant,DESKTOP,0,1,96
-string of pearls indoor care,DESKTOP,0,412,8.56
+string of pearls indoor care,DESKTOP,0,421,8.55
 string of pearls indoors,DESKTOP,0,2,74
 string of pearls plant,MOBILE,0,2,39.5
 string of pearls plant care,DESKTOP,0,4,62.25
@@ -2844,7 +2856,6 @@ string of raindrops care,DESKTOP,0,1,73
 string pearls plant care,DESKTOP,0,1,88
 styling plants,DESKTOP,0,1,28
 succulent mix,MOBILE,0,2,20
-succulent mix potting soil,DESKTOP,0,1,52
 succulent plant potting mix,DESKTOP,0,1,63
 succulent plant soil mix,DESKTOP,0,1,65
 succulent plant soil mixture,DESKTOP,0,1,65
@@ -2859,7 +2870,6 @@ tanaman hias daun kuning,DESKTOP,0,1,25
 tanaman hias palem kuning,DESKTOP,0,1,77
 tanaman melano,DESKTOP,0,1,36
 tanaman puring kuning,DESKTOP,0,1,77
-tarantula cactus,DESKTOP,0,1,17
 temp for spider plants,DESKTOP,0,1,63
 temperature for spider plant,DESKTOP,0,1,76
 terracotta pot for spider plant,DESKTOP,0,1,38
@@ -2883,18 +2893,19 @@ trailing variegated plants,DESKTOP,0,3,81.67
 transplant spider plant,DESKTOP,0,2,66.5
 transplanting pothos cuttings,MOBILE,0,1,71
 transplanting spider plant,DESKTOP,0,2,76
-transplanting spider plants,DESKTOP,0,4,69.5
-tree philodendron care,DESKTOP,0,4,53.25
+transplanting spider plants,DESKTOP,0,4,70.25
+tree philodendron care,DESKTOP,0,3,62
 tree philodendron propagation,DESKTOP,0,5,67.4
 tree philodendron yellow leaves,DESKTOP,0,1,35
 trellis for philodendron,DESKTOP,0,1,49
+trim spider plant,DESKTOP,0,2,69.5
 trimming a spider plant,DESKTOP,0,2,65
 trimming a spider plant,MOBILE,0,1,1
 trimming philodendron,DESKTOP,0,1,62
 trimming spider plant,DESKTOP,0,3,60.67
 trimming spider plant,MOBILE,0,1,1
 trimming spider plants,DESKTOP,0,3,69
-types of philodendron,DESKTOP,0,4,78
+types of philodendron,DESKTOP,0,3,75.33
 types of philodendron plants,DESKTOP,0,1,82
 underwatered spider plant,DESKTOP,0,2,51.5
 uvb lighting requirements for plants,DESKTOP,0,1,62
@@ -2902,10 +2913,11 @@ variegated heart leaf,DESKTOP,0,1,66
 variegated house plants,DESKTOP,0,3,70
 variegated house plants photos,MOBILE,0,1,70
 variegated houseplant,MOBILE,0,1,66
-variegated houseplants,DESKTOP,0,5,75
+variegated houseplants,DESKTOP,0,4,72
 variegated indoor plants,DESKTOP,0,6,79.67
 variegated leaf plant,DESKTOP,0,1,90
 variegated leaf plants,DESKTOP,0,2,84
+variegated leaves examples,DESKTOP,0,1,84
 variegated leaves houseplant,MOBILE,0,1,31
 variegated leaves plants,DESKTOP,0,1,81
 variegated ornamental plants,MOBILE,0,2,73.5
@@ -2915,8 +2927,8 @@ variegated philodendrons,MOBILE,0,1,11
 variegated pink princess philodendron,DESKTOP,0,1,68
 variegated plant,DESKTOP,0,3,80.67
 variegated plant leaves,DESKTOP,0,4,84.75
-variegated plants,DESKTOP,0,42,84.43
-variegated plants,MOBILE,0,6,95.5
+variegated plants,DESKTOP,0,42,84.67
+variegated plants,MOBILE,0,5,95
 variegated purple spider plant,DESKTOP,0,3,49
 variegated split leaf philodendron,DESKTOP,0,2,46
 variegated trailing plant,DESKTOP,0,1,78
@@ -2926,26 +2938,28 @@ velvet leaf philodendron care,DESKTOP,0,2,31.5
 verrucossum,DESKTOP,0,3,92
 verrucosum philodendron,DESKTOP,0,5,36.8
 verrucosum plant,DESKTOP,0,1,13
-very low light indoor plants,DESKTOP,0,3,10
+very low light indoor plants,DESKTOP,0,2,6
 vibrant house plants,MOBILE,0,1,38
 visual comparisons,MOBILE,0,1,3
 water philodendron,DESKTOP,0,1,61
 water pothos,DESKTOP,0,1,52
 water snake plant,DESKTOP,0,1,81
+watering a pothos,DESKTOP,0,1,74
 watering a snake plant,DESKTOP,0,1,90
 watering pothos,DESKTOP,0,1,72
 watering snake plant,DESKTOP,0,2,85
-watering snake plants,DESKTOP,0,2,86
+watering snake plants,DESKTOP,0,1,86
 ways to propagate pothos,MOBILE,0,1,81
 well drained potting mix for succulents,DESKTOP,0,2,3
 well draining potting mix for succulents,DESKTOP,0,3,28.67
 well draining potting mix for succulents,MOBILE,0,2,48.5
-well draining soil for succulents,DESKTOP,0,1,4
+well draining soil for succulents,DESKTOP,0,2,2.5
 well draining succulent soil mix,DESKTOP,0,1,90
 wet stick propagation pothos,MOBILE,0,1,60
 what about this one?,MOBILE,0,1,1
 what about this plant?,MOBILE,0,1,5
 what are common pests that affect philodendron imperial red?,DESKTOP,0,1,1
+what are good office plants,DESKTOP,0,1,99
 what are some easy-care houseplants for beginners?,DESKTOP,0,1,46
 what are the benefits of having a philodendron cordatum in my home?,DESKTOP,0,1,1
 what are the best indoor plants for low light,DESKTOP,0,1,80
@@ -2953,7 +2967,7 @@ what are the best plants for a fish tank?,DESKTOP,0,2,8
 what are the care requirements for pearls plants?,DESKTOP,0,1,10
 what are these?,MOBILE,0,1,1
 what causes brown spots on leaves of plants,DESKTOP,0,1,81
-what causes brown spots on plants,DESKTOP,0,1,71
+what causes brown spots on plants,DESKTOP,0,2,74.5
 what do spider plants like,DESKTOP,0,1,82
 what does a philodendron look like,DESKTOP,0,4,78.25
 what does brown spots on leaves mean,DESKTOP,0,1,81
@@ -2964,29 +2978,34 @@ what houseplants can i put in my fish tank,DESKTOP,0,1,3
 what is a plant room in a house,DESKTOP,0,1,89
 what is fuzzy patio,MOBILE,0,3,7.33
 what is medium light for plants,DESKTOP,0,1,88
+what is splendid growth,MOBILE,0,1,10
 what is splendid plant,MOBILE,0,1,10
 what is splendid soil,MOBILE,0,2,10
 what is succulent soil,DESKTOP,0,1,32
 what is the best indoor plant for a dark room,DESKTOP,0,8,49.25
 what is the best indoor plant for a dark room,MOBILE,0,1,68
-what is the difference between a philodendron pink princess and a white princess and which one is easier to maintain indoors in an australian climate?,DESKTOP,0,6,2.67
+what is the difference between a philodendron pink princess and a white princess and which one is easier to maintain indoors in an australian climate?,DESKTOP,0,7,3
 what is the difference between a pothos and a philodendron,DESKTOP,0,1,79
 what is the difference between pothos and philodendron,DESKTOP,0,1,84
 what is the ideal lighting for a silver sword philodendron?,DESKTOP,0,1,10
 what is the name of this plant,MOBILE,0,1,1
 what is the rarest philodendron,MOBILE,0,1,11
 what is this,MOBILE,0,1,3
+what is this plant,MOBILE,0,1,1
 what is this?,MOBILE,0,1,1
 what is wrong with my spider plant,DESKTOP,0,1,59
 what kind of light does a snake plant need,DESKTOP,0,1,65
 what kind of plant is this,MOBILE,0,2,3.5
 what kind of plant is this?,MOBILE,0,1,7
+what kinda plant is this?,MOBILE,0,1,1
 what plant has a heart shaped leaf,DESKTOP,0,2,55
 what plant has heart shaped leaves,DESKTOP,0,1,58
 what plant has heart-shaped leaves,DESKTOP,0,1,57
+what plant is this,MOBILE,0,2,1
 what plant is this.,MOBILE,0,1,1
 what plant is this?,MOBILE,0,1,1
 what plants like humidity,DESKTOP,0,1,65
+what plants should not be in terracotta pots?,DESKTOP,0,1,1
 what should i watch out for with terracotta pots?,DESKTOP,0,1,8
 what size pot for spider plant,DESKTOP,0,3,27
 what temperature can spider plants tolerate,DESKTOP,0,1,39
@@ -2999,10 +3018,10 @@ what's the best way to get rid of pests on indoor plants?,DESKTOP,0,1,4
 what's the difference between pothos and philodendron,DESKTOP,0,2,90
 what's wrong with my spider plant,DESKTOP,0,2,60
 whats the name of this plant,MOBILE,0,1,1
-when to plant philodendron,DESKTOP,0,116,5.54
+when to plant philodendron,DESKTOP,0,114,5.62
 when to plant pothos,DESKTOP,0,1,10
 when to plant spider plant,DESKTOP,0,1,1
-when to plant string of pearls,DESKTOP,0,137,5.57
+when to plant string of pearls,DESKTOP,0,136,5.55
 when to repot a spider plant,DESKTOP,0,4,52.75
 when to repot philodendron,DESKTOP,0,1,56
 when to repot spider plant,DESKTOP,0,7,56.57
@@ -3018,7 +3037,7 @@ where to cut a pothos plant to propagate,MOBILE,0,1,47
 where to cut philodendron for propagation,DESKTOP,0,1,68
 where to cut philodendron to propagate,DESKTOP,0,2,64
 where to cut pothos for new growth,DESKTOP,0,2,62
-where to cut pothos for propagation,DESKTOP,0,1,80
+where to cut pothos for propagation,DESKTOP,0,2,77
 where to cut pothos plant to propagate,DESKTOP,0,1,70
 where to cut pothos to propagate,DESKTOP,0,3,72.67
 where to cut pothos to propagate in water,DESKTOP,0,1,80
@@ -3030,14 +3049,13 @@ which plant it is,MOBILE,0,1,8
 which plants thrive in office air conditioning?,DESKTOP,0,1,20
 white knight,DESKTOP,0,2,1
 white knight philo,MOBILE,0,3,1.33
-white knight philodendron,DESKTOP,0,11,55.64
+white knight philodendron,DESKTOP,0,10,52.8
 white knight philodendron,MOBILE,0,3,1
-white knight philodendron care,MOBILE,0,2,71.5
 white knight philodendron propagation,DESKTOP,0,2,5.5
 white knight plant,DESKTOP,0,3,49.33
 white knight plant care,MOBILE,0,2,44
 white philodendron,DESKTOP,0,1,7
-white princess philodendron,DESKTOP,0,25,75.04
+white princess philodendron,DESKTOP,0,27,71.96
 white princess philodendron,MOBILE,0,1,96
 white princess philodendron care,DESKTOP,0,1,59
 white princess plant,DESKTOP,0,2,53
@@ -3049,13 +3067,13 @@ why are my monstera leaves turning yellow,DESKTOP,0,3,61.67
 why are my monstera leaves yellow,DESKTOP,0,1,70
 why are my monstera leaves yellowing,DESKTOP,0,1,70
 why are my philodendron leaves curling,DESKTOP,0,3,34.33
-why are my philodendron leaves turning yellow,DESKTOP,0,2,37.5
+why are my philodendron leaves turning yellow,DESKTOP,0,1,36
 why are my plants leaves curling,DESKTOP,0,1,10
 why are my snake plant leaves curling,DESKTOP,0,1,32
 why are my snake plant leaves turning yellow,DESKTOP,0,1,66
 why are my snake plants leaves curling,DESKTOP,0,1,47
 why are my spider plant leaves drooping,DESKTOP,0,3,5
-why are my spider plant leaves folding,DESKTOP,0,5,11.8
+why are my spider plant leaves folding,DESKTOP,0,4,14.25
 why are spider plants called spider plants,DESKTOP,0,2,86
 why are the leaves on my monstera turning yellow,DESKTOP,0,2,73
 why are the leaves on my philodendron turning yellow,DESKTOP,0,1,36
@@ -3069,10 +3087,11 @@ why does my monstera have yellow leaves,DESKTOP,0,1,77
 why does my philodendron have water droplets on leaves,MOBILE,0,4,1
 why does my plant have mold on the soil,DESKTOP,0,1,68
 why is it dripping water,MOBILE,0,1,1
-why is my monstera leaves turning yellow,DESKTOP,0,3,77.67
-why is my monstera turning yellow,DESKTOP,0,4,74
+why is my monstera leaves turning yellow,DESKTOP,0,2,83.5
+why is my monstera turning yellow,DESKTOP,0,3,74.33
 why is my monstera turning yellow,MOBILE,0,4,78
 why is my monstera yellowing,DESKTOP,0,1,73
+why is my philodendron dripping water,DESKTOP,0,2,1
 why is my philodendron dripping water,MOBILE,0,2,1
 why is my philodendron drooping,DESKTOP,0,1,36
 why is my philodendron leaves turning yellow,DESKTOP,0,1,36
@@ -3082,21 +3101,21 @@ why is my philodendron turning yellow and brown,DESKTOP,0,1,40
 why is my plant growing mold,DESKTOP,0,1,74
 why is my plant soil molding,DESKTOP,0,1,64
 why is my potting soil molding,DESKTOP,0,1,62
-why is my snake plant curling,DESKTOP,0,4,25.25
+why is my snake plant curling,DESKTOP,0,5,29.8
 why is my snake plant getting mushy,MOBILE,0,1,8
 why is my snake plant leaves curling,DESKTOP,0,2,28
 why is my snake plant leaves curling,MOBILE,0,1,20
 why is my snake plant leaves turning yellow,DESKTOP,0,2,58.5
-why is my snake plant turning yellow,DESKTOP,0,9,61.11
+why is my snake plant turning yellow,DESKTOP,0,8,61.38
 why is my snake plant yellow,DESKTOP,0,2,43.5
 why is my snake plant yellowing,DESKTOP,0,1,54
 why is my soil growing mold,DESKTOP,0,1,72
 why is my soil molding,DESKTOP,0,2,70
+why is my soil moldy,DESKTOP,0,1,71
 why is my spider plant curling,DESKTOP,0,1,48
 why is my spider plant drooping,DESKTOP,0,3,8.33
 why is my spider plant droopy,DESKTOP,0,1,7
 why is my spider plant dying,DESKTOP,0,17,25
-why is my spider plant dying,MOBILE,0,1,18
 why is my split leaf philodendron dying,DESKTOP,0,1,1
 why is my split leaf philodendron turning yellow,DESKTOP,0,2,32
 why is snake plant turning yellow,DESKTOP,0,1,66
@@ -3108,7 +3127,7 @@ wild plants with heart-shaped leaves,DESKTOP,0,1,41
 wild spider plant in nature,DESKTOP,0,1,86
 will spider plants grow outside,DESKTOP,0,1,47
 with yellow,MOBILE,0,1,4
-wrinkled snake plant leaves,DESKTOP,0,2,46.5
+wrinkled snake plant leaves,DESKTOP,0,1,41
 yellow and green leaf plant,DESKTOP,0,1,55
 yellow and green leaves plant,DESKTOP,0,1,55
 yellow flower house plant,DESKTOP,0,4,35
@@ -3121,14 +3140,14 @@ yellow greenery,DESKTOP,0,1,79
 yellow house heritage perennials,MOBILE,0,2,58
 yellow house perennials,DESKTOP,0,1,37
 yellow house plant,MOBILE,0,1,6
-yellow house plants,DESKTOP,0,19,27.16
-yellow house plants,MOBILE,0,6,28.83
+yellow house plants,DESKTOP,0,20,29.85
+yellow house plants,MOBILE,0,5,30.4
 yellow houseplant,MOBILE,0,2,7
 yellow indoor flowers,DESKTOP,0,1,27
 yellow indoor plant,DESKTOP,0,1,26
 yellow indoor plant,MOBILE,0,1,11
-yellow indoor plants,DESKTOP,0,25,26.48
-yellow indoor plants,MOBILE,0,17,26.29
+yellow indoor plants,DESKTOP,0,24,26.46
+yellow indoor plants,MOBILE,0,15,27.47
 yellow leaf monstera,DESKTOP,0,2,67
 yellow leaf plant name,DESKTOP,0,1,46
 yellow leaf plant name,MOBILE,0,1,12
@@ -3139,12 +3158,11 @@ yellow leaves on philodendron,DESKTOP,0,3,41.67
 yellow leaves on snake plant,DESKTOP,0,2,61
 yellow leaves philodendron,DESKTOP,0,2,47.5
 yellow leaves plant name,DESKTOP,0,1,66
-yellow leaves plant name,MOBILE,0,3,11.33
+yellow leaves plant name,MOBILE,0,2,10.5
 yellow leaves plant names,DESKTOP,0,3,48.67
 yellow leaves snake plant,DESKTOP,0,1,57
 yellow mold in houseplant soil,DESKTOP,0,1,52
 yellow monstera,DESKTOP,0,2,68.5
-yellow monstera leaves,DESKTOP,0,1,62
 yellow monstera plant,MOBILE,0,1,73
 yellow philodendron,DESKTOP,0,1,37
 yellow philodendron leaves,DESKTOP,0,3,33.33

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -99,9 +99,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -177,9 +177,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -203,9 +203,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -229,9 +229,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -255,9 +255,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -296,12 +296,21 @@
    "to": "New Balance 1080 v14 Review (2026) | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-09-12",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-12",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -314,12 +323,21 @@
    "to": "New Balance 1080 v14 review: Fresh Foam X comfort, 360g weight, 6mm drop, and whether it",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-09-12",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-09-12",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -332,12 +350,21 @@
    "to": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-03",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-03",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -350,12 +377,21 @@
    "to": "Nike Alphafly 4 Review (2026): Is It Worth the Upgrade?",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-03",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-03",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -368,12 +404,21 @@
    "to": "Nike Alphafly 4 review: independent lab results, fit, wet grip, durability and Alphafly 3 vs 4. Find out if the $280 marathon racer suits you.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-03",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-03",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -386,12 +431,21 @@
    "to": "12 Best Fitness Trackers for Weight Loss 2026: Accuracy Compared",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -404,12 +458,21 @@
    "to": "In-depth Garmin Forerunner 970 review for runners: AMOLED display, maps, training tools, battery life, price, and whether it is worth upgrading from the 965 or ",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-06-18",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -422,12 +485,21 @@
    "to": "Best Treadmills for Home 2026: Compared & Reviewed | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -440,12 +512,21 @@
    "to": "Best Treadmill for Home Running 2026: Top Picks Compared",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -458,12 +539,21 @@
    "to": "Find the best home treadmill for your gym. Read our evaluation methodology and compare deck cushioning, noise and features of the top folding and running treadm",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -476,6 +566,15 @@
    "to": "Best Running Sunglasses in 2026: For Road, Trail & Budget | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -494,6 +593,15 @@
    "to": "Best running sunglasses in 2026: 6 picks for road, trail & budget runners. Expert lens & fit advice to help you buy the right pair.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -512,6 +620,15 @@
    "to": "2024 plantar fasciitis shoe recommendations. Choose from our recommended running shoes for maximum comfort and support. Feel great on every run!",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -530,12 +647,21 @@
    "to": "Best Running Shoes for Heavy Runners 2026: Stable, Cushioned Picks | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -548,12 +674,21 @@
    "to": "The best running shoes for heavy runners over 200 lbs, compared for durable cushioning, wide platform stability, and impact protection.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -566,6 +701,15 @@
    "to": "In-depth review of the Suunto Vertical 2 — AMOLED display, multi-day battery, dual-frequency GNSS, offline maps and advanced training metrics. Who should buy it",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -584,6 +728,15 @@
    "to": "Garmin Venu X1 Review: 2-inch AMOLED, Titanium & Topo Maps | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-04-20",
@@ -602,6 +755,15 @@
    "to": "In-depth review of the Puma MagMax 2 — 42g lighter, retuned Nitrofoam, 46mm/8mm stack and a roomier toe box.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -620,12 +782,21 @@
    "to": "COROS Pace 4 Review — AMOLED, Better HR Accuracy & Voice RPE | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -638,12 +809,21 @@
    "to": "In-depth review of the COROS Pace 4: 1500‑nit AMOLED, upgraded wrist HR sensor and algorithms, voice memos/RPE, action button and multi‑band GPS",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -656,6 +836,15 @@
    "to": "6 Best Spirulina Supplements 2026: Purity Guide",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -674,12 +863,21 @@
    "to": "New Balance 1080v15 Review: Plush Daily Trainer | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-10-14",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-10-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -692,6 +890,15 @@
    "to": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -710,6 +917,15 @@
    "to": "In-depth Garmin Forerunner 170 Music review: GPS accuracy, offline Spotify battery drain, Bluetooth audio stability, and Garmin Coach workouts.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -728,12 +944,21 @@
    "to": "Puma Deviate Nitro 4 review: speed, comfort, grip, and why it may be 2026’s top super trainer.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -746,6 +971,15 @@
    "to": "In-depth Pixel Watch 4 review: Wear OS 6 & Gemini AI, dual-frequency GPS, user-replaceable battery/display, and satellite emergency SOS.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-04-23",
@@ -764,6 +998,15 @@
    "to": "Samsung Galaxy Watch 8 Classic Review 2026: For Android Runners | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -782,6 +1025,15 @@
    "to": "Samsung Galaxy Watch 8 Classic review for runners: dual-frequency GPS, rotating bezel usability, optical HR and battery life explained.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -800,12 +1052,21 @@
    "to": "In-depth review of the Garmin Instinct 3 Crossover AMOLED. Uncover the truth about its hybrid design, rugged GPS, and AMOLED display.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -818,12 +1079,21 @@
    "to": "In-depth review of the Amazfit T-Rex 3 Pro rugged outdoor watch with 3000-nit display, offline route generation & dual-LED flashlight.",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -836,12 +1106,21 @@
    "to": "GearUpToFit Evidence Log — What Each Review Is Based On | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -854,12 +1133,21 @@
    "to": "GearUpToFit Evidence Log — What Each Review Is Based On",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -872,12 +1160,21 @@
    "to": "How We Review: Our Review Methodology | GearUpToFit",
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-04-26",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -901,9 +1198,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -927,9 +1224,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -979,9 +1276,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -1005,9 +1302,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1031,9 +1328,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1057,9 +1354,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1161,9 +1458,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1187,9 +1484,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1839,12 +2136,21 @@
    "to": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); m",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1856,6 +2162,15 @@
    "to": "\"Related: Treadmill Workout for Weight Loss: 2026 Fat Burn Guide\" → https://gearuptofit.com/running/treadmill-weight-loss-workout/ (no anchor phrase in any post",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1873,6 +2188,15 @@
    "to": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-traini",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1890,12 +2214,21 @@
    "to": "\"Related: Heart Rate Training for Runners: 2026 Guide to Zones\" → https://gearuptofit.com/running/heart-rate-training-for-runners/ (no anchor phrase in any post",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1907,12 +2240,21 @@
    "to": "\"Related: Does Calisthenics Burn Fat? 2026 Science-Backed Guide\" → https://gearuptofit.com/fitness/does-calisthenics-burn-fat/ (no anchor phrase in any post); m",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1924,6 +2266,15 @@
    "to": "\"Related: Cross-Training & Strength Training for Runners: 2026 Guide\" → https://gearuptofit.com/running/the-ultimate-guide-to-cross-training-and-strength-traini",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -1941,12 +2292,21 @@
    "to": "\"Related: Heart Rate Training for Runners: 2026 Guide to Zones\" → https://gearuptofit.com/running/heart-rate-training-for-runners/ (no anchor phrase in any post",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1958,6 +2318,15 @@
    "to": "\"Related: How to Gain Weight With a Fast Metabolism (2026 Guide)\" → https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/ (no anchor phra",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -2039,9 +2408,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2133,9 +2502,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2163,7 +2532,15 @@
    "from": "",
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-19"
+   "status": "measuring: first full window after the change ends about 2027-01-19",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-12",
@@ -2219,9 +2596,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2406,9 +2783,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-14",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2423,9 +2800,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-14",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2457,9 +2834,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2636,7 +3013,15 @@
    "source": "fixer",
    "intervention_id": "023cec81e9b1ee213596d44d8f6fcccc",
    "workflow_run": "49062864559",
-   "status": "measuring: first full window after the change ends about 2027-01-20"
+   "status": "measuring: first full window after the change ends about 2027-01-20",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-13",
@@ -2852,9 +3237,9 @@
    "index": {
     "before": "crawled",
     "before_crawl": "2026-06-18",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3014,7 +3399,15 @@
    "source": "fixer",
    "intervention_id": "8e5ac91ffefc838d27e6746a4b3f5681",
    "workflow_run": "49203918248",
-   "status": "measuring: first full window after the change ends about 2027-01-21"
+   "status": "measuring: first full window after the change ends about 2027-01-21",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-14",
@@ -3619,7 +4012,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "crawled",
-    "before_crawl": "2026-07-23",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -3763,7 +4156,15 @@
    "workflow_run": "49454827135",
    "request_id": "46ebfb93f8df",
    "op_id": "adbe368dafedf9da",
-   "status": "measuring: first full window after the change ends about 2027-01-22"
+   "status": "measuring: first full window after the change ends about 2027-01-22",
+   "index": {
+    "before": null,
+    "before_crawl": null,
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   },
   {
    "date": "2026-12-15",
@@ -4563,6 +4964,1518 @@
     "crawled_since": null,
     "unreadable": false
    }
+  },
+  {
+   "date": "2026-12-22",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/review/garmin-forerunner-45-review/",
+   "type": "edit:meta",
+   "from": "Read our Garmin Forerunner 45 review! This running watch with heart rate monitor offers smart notifications and workout tracking. See if it",
+   "to": "Read our Garmin Forerunner 45 review! This running watch with heart rate monitor offers smart notifications and workout tracking. See if it's for you!",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-29",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "since": "2026-12-17",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:title",
+   "from": "Nike Alphafly 4 Review: Lab Results, Fit & AF3 Upgrade | GearUpToFit",
+   "to": "Nike Alphafly 4 Review (2026): Lab Data & Tools | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-29",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "since": "2026-12-17",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:h1",
+   "from": "Nike Alphafly 4 Review (2026): Is It Worth the Upgrade?",
+   "to": "Nike Alphafly 4 Review (2026): Lab Data, Fit Tools & AF3 Upgrade Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-29",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "since": "2026-12-17",
+   "url": "https://gearuptofit.com/review/nike-alphafly-4/",
+   "type": "edit:meta",
+   "from": "Nike Alphafly 4 review: independent lab results, fit, wet grip, durability and Alphafly 3 vs 4. Find out if the $280 marathon racer suits you.",
+   "to": "Interactive Nike Alphafly 4 review: $280 price, 190g lab weight, 79.9% energy return, fit recommender, rival comparator, cost-per-mile calculator and FAQ.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-29",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-03",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "since": "2026-12-14",
+   "url": "https://gearuptofit.com/nutrition/is-nutella-healthy/",
+   "type": "edit:meta",
+   "from": "Nutella scores a Nutri-Score E: over half of it is sugar. See the numbers per spoon, why it got that grade, what",
+   "to": "Nutella scores a Nutri-Score E: over half of it is sugar. See the numbers per spoon, why it got that grade, what's in the jar, and lower-sugar swaps.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-29",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/health-and-fitness-calculators/",
+   "type": "edit:title",
+   "from": "Free Health &amp; Fitness Calculators (2026) — BMR, TDEE, BMI &amp; More | GearUpToFit",
+   "to": "Free Health & Fitness Calculators (2026) — BMR, TDEE, BMI & More | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/review/huawei-watch-gt-runner-2/",
+   "type": "edit:title",
+   "from": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? - Gear Up to Fit",
+   "to": "Huawei Watch GT Runner 2 Review: Best Garmin Alternative? | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-ball-of-foot-pain/",
+   "type": "edit:title",
+   "from": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) - Gear Up to Fit",
+   "to": "7 Best Running Shoes for Ball of Foot Pain (2026 Reviews) | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-supination-high-arches/",
+   "type": "edit:title",
+   "from": "7 Best Running Shoes for Supination & High Arches (2026) - Gear Up to Fit",
+   "to": "7 Best Running Shoes for Supination & High Arches (2026) | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/review/best-running-shoes-for-shin-splints/",
+   "type": "edit:title",
+   "from": "Best Running Shoes for Shin Splints 2026: Expert Reviews - Gear Up to Fit",
+   "to": "Best Running Shoes for Shin Splints 2026: Expert Reviews | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/macro-calculator/",
+   "type": "edit:title",
+   "from": "2025 Macro Calculator Secrets for Max Nutrition &amp; Fitness Goals | GearUpToFit",
+   "to": "2025 Macro Calculator Secrets for Max Nutrition & Fitness Goals | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-19",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/",
+   "type": "edit:title",
+   "from": "Digital Blood Pressure Monitors 2025: Key Benefits &amp; Features | GearUpToFit",
+   "to": "Digital Blood Pressure Monitors 2025: Key Benefits & Features | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/unlocking-your-fitness-potential-beyond-bmi-and-body-fat-percentage/",
+   "type": "edit:title",
+   "from": "Unlock Your Fitness Potential with Strength Training &amp; Nutrition | GearUpToFit",
+   "to": "Unlock Your Fitness Potential with Strength Training & Nutrition | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-19",
+   "url": "https://gearuptofit.com/fitness-and-health-calculators/nutritional-value-analyzer/",
+   "type": "edit:title",
+   "from": "Macro &amp; Micronutrient Secrets for Better Health in 2025 | GearUpToFit",
+   "to": "Macro & Micronutrient Secrets for Better Health in 2025 | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/review/best-manuka-honey/",
+   "type": "edit:title",
+   "from": "10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide - Gear Up to Fit",
+   "to": "10 Best Manuka Honey Brands 2026: UMF & MGO Potency Guide | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/running/creatine-for-runners/",
+   "type": "edit:title",
+   "from": "Creatine for Runners: Benefits, Weight Gain & 2026 Guide - Gear Up to Fit",
+   "to": "Creatine for Runners: Benefits, Weight Gain & Dosage (2026) | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/running/creatine-for-runners/",
+   "type": "edit:h1",
+   "from": "Creatine for Runners: Benefits, Weight Gain & 2026 Guide",
+   "to": "Creatine for Runners: Benefits, Weight Gain & Dosage — 2026 Evidence Guide",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/running/creatine-for-runners/",
+   "type": "edit:meta",
+   "from": "Creatine for Runners: Benefits, Weight Gain & 2026 Guide - Gear Up to Fit: practical running guidance with key considerations, buyer signals, safety notes, an",
+   "to": "Should runners take creatine? Evidence-graded guide: repeat-sprint and strength benefits, 0.86 kg water weight, 3–5 g dosage, marathon race-week protocol.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-19",
+   "url": "https://gearuptofit.com/review-methodology/testing-log/",
+   "type": "edit:title",
+   "from": "GearUpToFit Evidence Log — What Each Review Is Based On | GearUpToFit",
+   "to": "GearUpToFit Evidence Log — What Each Review Is Based On",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/supplement-match/",
+   "type": "edit:h1",
+   "from": "Your goals. Your supplement guide.",
+   "to": "Do you need a supplement?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-10-05",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "since": "2026-12-15",
+   "url": "https://gearuptofit.com/review-methodology/",
+   "type": "edit:title",
+   "from": "Review Methodology | How GearUpToFit Reviews Running Shoes & Fitness GearGear Up to Fit",
+   "to": "Review Methodology | How GearUpToFit Reviews Running Shoes & Fitness Gear",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-31",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "type": "edit:title",
+   "from": "Free Running Shoe Finder Quiz: Match Shoes to Your Feet | RunMatch AI",
+   "to": "Free Running Shoe Finder Quiz: Match Shoes to Your Feet | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/shoe-finder/",
+   "type": "edit:meta",
+   "from": "Free running shoe finder quiz. Get shoes matched to your feet, mileage, terrain and budget. 9 questions · ~60 seconds, with the reasons behind every pick. By Ge",
+   "to": "Free running shoe finder quiz. One clear answer for your terrain, the feel you like, your width and budget, with the reasons and what would change it. 10 questi",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-12-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://gearuptofit.com/blog/",
+   "type": "edit:title",
+   "from": "Blog | Gear Up to Fit",
+   "to": "Blog | GearUpToFit",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical",
+   "type": "edit:meta",
+   "from": "Garmin fēnix 8 vs Suunto Vertical: On the numbers we track, Garmin fēnix 8 wins on weight (73 g vs 74 g) and tracked features (7 vs 5); Suunto Vertical wins on ",
+   "to": "For about $600 more than the Suunto Vertical, the Garmin fēnix 8 adds a brighter, sharper AMOLED screen, contactless payments and music stored on the watch.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "type": "edit:title",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 70: Which Should You Buy?",
+   "to": "Garmin Forerunner 165 vs Forerunner 70: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "type": "edit:h1",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 70",
+   "to": "Garmin Forerunner 165 vs Forerunner 70",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 70: On the numbers we track, Garmin Forerunner 165 wins on weight (39 g vs 40 g); Garmin Forerunner 70 wins on batter",
+   "to": "About the same list price: the Forerunner 70 has a daily training-readiness score; the Forerunner 165 has contactless payments.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare",
+   "type": "edit:title",
+   "from": "179 Watch Comparisons: Apple, Garmin, Samsung, Coros, Polar & More",
+   "to": "44 Watch Comparisons: Apple, Garmin, Samsung, Coros, Polar & More",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare",
+   "type": "edit:meta",
+   "from": "Side-by-side comparisons of the most popular fitness watches: battery life, weight, price, features and phone support, with a verdict, who should pick each and ",
+   "to": "Two watches side by side, in plain words: which one to buy and why, what you lose with the cheaper one, what is the same, and who should buy neither.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+   "type": "edit:title",
+   "from": "Amazfit Active 2 vs Amazfit Active Max: Which Should You Buy?",
+   "to": "Amazfit Active 2 vs Active Max: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+   "type": "edit:h1",
+   "from": "Amazfit Active 2 vs Amazfit Active Max",
+   "to": "Amazfit Active 2 vs Active Max",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+   "type": "edit:meta",
+   "from": "Amazfit Active 2 vs Amazfit Active Max: On the numbers we track, Amazfit Active 2 wins on weight (30 g vs 39.5 g) and price ($99 vs $169.99); Amazfit Active Max",
+   "to": "For about $70 more than the Active 2, the Amazfit Active Max adds a longer battery (up to 25 against 10 days) and a bigger screen (1.5 against 1.32 inches).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-garmin-instinct-3",
+   "type": "edit:meta",
+   "from": "Amazfit T-Rex 3 vs Garmin Instinct 3 Solar: On the numbers we track, Amazfit T-Rex 3 wins on battery life (27 days vs 24 days), price ($279 vs $449) and tracked",
+   "to": "For about $120 more than the Amazfit T-Rex 3, the Instinct 3 Solar adds a built-in LED flashlight and solar charging.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11",
+   "type": "edit:title",
+   "from": "Apple Watch Series 10 vs Apple Watch Series 11: Which Should You Buy?",
+   "to": "Apple Watch Series 10 vs Series 11: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11",
+   "type": "edit:h1",
+   "from": "Apple Watch Series 10 vs Apple Watch Series 11",
+   "to": "Apple Watch Series 10 vs Series 11",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11",
+   "type": "edit:meta",
+   "from": "Apple Watch Series 10 vs Apple Watch Series 11: On the numbers we track, Apple Watch Series 10 wins on price ($399 vs $429); Apple Watch Series 11 wins on batte",
+   "to": "For about $30 more, the Apple Watch Series 11 brings glass that Apple says resists scratches twice as well, and up to 24 hours per charge.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+   "type": "edit:title",
+   "from": "Apple Watch Series 10 vs Apple Watch Ultra 3: Which Should You Buy?",
+   "to": "Apple Watch Series 10 vs Ultra 3: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+   "type": "edit:h1",
+   "from": "Apple Watch Series 10 vs Apple Watch Ultra 3",
+   "to": "Apple Watch Series 10 vs Ultra 3",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+   "type": "edit:meta",
+   "from": "Apple Watch Series 10 vs Apple Watch Ultra 3: On the numbers we track, Apple Watch Series 10 wins on weight (36 g vs 61 g) and price ($399 vs $799); Apple Watch",
+   "to": "For about $400 more than the Apple Watch Series 10, the Apple Watch Ultra 3 adds dual-band GPS and a longer battery (up to 42 against 18 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12",
+   "type": "edit:title",
+   "from": "Apple Watch Series 11 vs Apple Watch Series 12: Which Should You Buy?",
+   "to": "Apple Watch Series 11 vs Series 12: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12",
+   "type": "edit:h1",
+   "from": "Apple Watch Series 11 vs Apple Watch Series 12",
+   "to": "Apple Watch Series 11 vs Series 12",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12",
+   "type": "edit:meta",
+   "from": "Apple Watch Series 11 vs Apple Watch Series 12: On the numbers we track, Apple Watch Series 11 wins on battery life (1.5 days vs 1 day), weight (36 g vs 40 g) a",
+   "to": "For about $20 more, the Apple Watch Series 12 brings up to 10 hours of outdoor workout tracking, which Apple says is 25% more, and newer heart sensors.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+   "type": "edit:title",
+   "from": "Apple Watch Series 11 vs Apple Watch Ultra 2: Which Should You Buy?",
+   "to": "Apple Watch Series 11 vs Ultra 2: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+   "type": "edit:h1",
+   "from": "Apple Watch Series 11 vs Apple Watch Ultra 2",
+   "to": "Apple Watch Series 11 vs Ultra 2",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+   "type": "edit:meta",
+   "from": "Apple Watch Series 11 vs Apple Watch Ultra 2: On the numbers we track, Apple Watch Series 11 wins on weight (36 g vs 61 g) and price ($429 vs $799); Apple Watch",
+   "to": "For about $370 more than the Apple Watch Series 11, the Apple Watch Ultra 2 adds dual-band GPS and a longer battery (up to 36 against 24 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-venu-4",
+   "type": "edit:meta",
+   "from": "Apple Watch Series 11 vs Garmin Venu 4: On the numbers we track, Apple Watch Series 11 wins on weight (36 g vs 46 g), price ($429 vs $549) and tracked features ",
+   "to": "For about $120 more than the Apple Watch Series 11, the Garmin Venu 4 adds dual-band GPS and a longer battery (up to 12 days against 24 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3",
+   "type": "edit:title",
+   "from": "Apple Watch Ultra 2 vs Apple Watch Ultra 3: Which Should You Buy?",
+   "to": "Apple Watch Ultra 2 vs Ultra 3: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3",
+   "type": "edit:h1",
+   "from": "Apple Watch Ultra 2 vs Apple Watch Ultra 3",
+   "to": "Apple Watch Ultra 2 vs Ultra 3",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3",
+   "type": "edit:meta",
+   "from": "Apple Watch Ultra 2 vs Apple Watch Ultra 3: On the numbers we track, Apple Watch Ultra 3 wins on battery life (1.7 days vs 1.5 days). Specs, price, who should p",
+   "to": "Apple Watch Ultra 2 or Apple Watch Ultra 3 at about the same list price: the Apple Watch Ultra 3 adds satellite SOS and messages.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-garmin-fenix-8",
+   "type": "edit:meta",
+   "from": "Apple Watch Ultra 2 vs Garmin fēnix 8: On the numbers we track, Apple Watch Ultra 2 wins on weight (61 g vs 73 g), price ($799 vs $1099) and tracked features (9",
+   "to": "For about $300 more than the Apple Watch Ultra 2, the Garmin fēnix 8 adds a longer battery (up to 16 days against 36 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4",
+   "type": "edit:title",
+   "from": "Apple Watch Ultra 3 vs Apple Watch Ultra 4: Which Should You Buy?",
+   "to": "Apple Watch Ultra 3 vs Ultra 4: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4",
+   "type": "edit:h1",
+   "from": "Apple Watch Ultra 3 vs Apple Watch Ultra 4",
+   "to": "Apple Watch Ultra 3 vs Ultra 4",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4",
+   "type": "edit:meta",
+   "from": "Apple Watch Ultra 3 vs Apple Watch Ultra 4: On the numbers we track, Apple Watch Ultra 3 wins on weight (61 g vs 63 g) and tracked features (9 vs 8); Apple Watc",
+   "to": "About the same list price: the Apple Watch Ultra 4 brings up to 50 hours of normal use per charge instead of 42, and newer heart sensors.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-garmin-fenix-8",
+   "type": "edit:meta",
+   "from": "Apple Watch Ultra 3 vs Garmin fēnix 8: On the numbers we track, Apple Watch Ultra 3 wins on weight (61 g vs 73 g), price ($799 vs $1099) and tracked features (9",
+   "to": "For about $300 more than the Apple Watch Ultra 3, the Garmin fēnix 8 adds a longer battery (up to 16 days against 42 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-4-vs-garmin-fenix-9-pro",
+   "type": "edit:meta",
+   "from": "Apple Watch Ultra 4 vs Garmin fēnix 9 Pro: On the numbers we track, Apple Watch Ultra 4 wins on weight (63 g vs 99 g) and price ($774 vs $1299.99); Garmin fēnix",
+   "to": "For about $500 more than the Apple Watch Ultra 4, the fēnix 9 Pro adds a longer battery (up to 31 days against 50 hours).",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4",
+   "type": "edit:title",
+   "from": "Coros Pace 3 vs Coros PACE 4: Which Should You Buy?",
+   "to": "Coros Pace 3 vs PACE 4: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4",
+   "type": "edit:h1",
+   "from": "Coros Pace 3 vs Coros PACE 4",
+   "to": "Coros Pace 3 vs PACE 4",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4",
+   "type": "edit:meta",
+   "from": "Coros Pace 3 vs Coros PACE 4: On the numbers we track, Coros Pace 3 wins on battery life (24 days vs 19 days), weight (30 g vs 33 g) and price ($229 vs $279); C",
+   "to": "For about $20 more than the Coros Pace 3, the Coros PACE 4 adds a brighter, sharper AMOLED screen, maps on the watch and a microphone for voice notes.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+   "type": "edit:title",
+   "from": "Coros Pace 3 vs Coros PACE Pro: Which Should You Buy?",
+   "to": "Coros Pace 3 vs PACE Pro: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+   "type": "edit:h1",
+   "from": "Coros Pace 3 vs Coros PACE Pro",
+   "to": "Coros Pace 3 vs PACE Pro",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+   "type": "edit:meta",
+   "from": "Coros Pace 3 vs Coros PACE Pro: On the numbers we track, Coros Pace 3 wins on battery life (24 days vs 20 days), weight (30 g vs 49 g) and price ($229 vs $349);",
+   "to": "For about $120 more than the Coros Pace 3, the Coros PACE Pro adds a brighter, sharper AMOLED screen and maps on the watch.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-02",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-165",
+   "type": "edit:meta",
+   "from": "Coros Pace 3 vs Garmin Forerunner 165: On the numbers we track, Coros Pace 3 wins on battery life (24 days vs 11 days), weight (30 g vs 39 g) and price ($229 vs",
+   "to": "Coros Pace 3 vs Garmin Forerunner 165: Across the five measurable spec axes, Coros Pace 3 leads on battery life (24 days vs 11 days), weight (30 g vs 39 g) and ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-pro-vs-garmin-forerunner-970",
+   "type": "edit:meta",
+   "from": "Coros PACE 4 Pro vs Garmin Forerunner 970: On the numbers we track, Coros PACE 4 Pro wins on battery life (21 days vs 15 days), weight (51 g vs 56 g) and price ",
+   "to": "Coros PACE 4 Pro vs Garmin Forerunner 970: Across the five measurable spec axes, Coros PACE 4 Pro leads on battery life (21 days vs 15 days), weight (51 g vs 56",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-coros-pace-pro",
+   "type": "edit:meta",
+   "from": "Coros PACE 4 vs Coros PACE Pro: On the numbers we track, Coros PACE 4 wins on weight (33 g vs 49 g), price ($279 vs $349) and tracked features (6 vs 5); Coros P",
+   "to": "Coros PACE 4 vs Coros PACE Pro: Across the five measurable spec axes, Coros PACE 4 leads on weight (33 g vs 49 g), price ($249 vs $349) and tracked features (6 ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-garmin-forerunner-570",
+   "type": "edit:meta",
+   "from": "Coros PACE 4 vs Garmin Forerunner 570: On the numbers we track, Coros PACE 4 wins on battery life (19 days vs 11 days), weight (33 g vs 50 g) and price ($279 vs",
+   "to": "Coros PACE 4 vs Garmin Forerunner 570: Across the five measurable spec axes, Coros PACE 4 leads on battery life (19 days vs 11 days), weight (33 g vs 50 g) and ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-vertical",
+   "type": "edit:meta",
+   "from": "Coros Vertix 2S vs Suunto Vertical: On the numbers we track, Coros Vertix 2S wins on battery life (40 days vs 30 days) and weight (72 g vs 74 g); Suunto Vertica",
+   "to": "Coros Vertix 2S vs Suunto Vertical: Across the five measurable spec axes, Coros Vertix 2S leads on battery life (40 days vs 30 days) and weight (72 g vs 74 g), ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-965",
+   "type": "edit:meta",
+   "from": "Garmin fēnix 8 vs Garmin Forerunner 965: On the numbers we track, Garmin fēnix 8 wins on water rating (10ATM vs 5ATM); Garmin Forerunner 965 wins on battery lif",
+   "to": "Garmin fēnix 8 vs Garmin Forerunner 965: Across the five measurable spec axes, Garmin fēnix 8 leads on tracked features (8 vs 7) and water rating (10ATM vs 5ATM",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-970",
+   "type": "edit:meta",
+   "from": "Garmin fēnix 8 vs Garmin Forerunner 970: On the numbers we track, Garmin fēnix 8 wins on battery life (16 days vs 15 days) and water rating (10ATM vs 5ATM); Gar",
+   "to": "Garmin fēnix 8 vs Garmin Forerunner 970: Across the five measurable spec axes, Garmin fēnix 8 leads on battery life (16 days vs 15 days) and water rating (10ATM",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-265",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 265: On the numbers we track, Garmin Forerunner 165 wins on weight (39 g vs 47 g) and price ($249 vs $449); Garmin Fo",
+   "to": "Garmin Forerunner 165 vs Garmin Forerunner 265: Across the five measurable spec axes, Garmin Forerunner 165 leads on weight (39 g vs 47 g) and price ($249 vs $4",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-570",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 265 vs Garmin Forerunner 570: On the numbers we track, Garmin Forerunner 265 wins on battery life (13 days vs 11 days), weight (47 g vs 50 g) ",
+   "to": "Garmin Forerunner 265 vs Garmin Forerunner 570: Across the five measurable spec axes, Garmin Forerunner 265 leads on battery life (13 days vs 11 days), weight (",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-965",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 265 vs Garmin Forerunner 965: On the numbers we track, Garmin Forerunner 265 wins on weight (47 g vs 53 g) and price ($449 vs $599); Garmin Fo",
+   "to": "Garmin Forerunner 265 vs Garmin Forerunner 965: Across the five measurable spec axes, Garmin Forerunner 265 leads on weight (47 g vs 53 g) and price ($449 vs $5",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 265 vs Garmin Forerunner 970: On the numbers we track, Garmin Forerunner 265 wins on weight (47 g vs 56 g) and price ($449 vs $749); Garmin Fo",
+   "to": "Garmin Forerunner 265 vs Garmin Forerunner 970: Across the five measurable spec axes, Garmin Forerunner 265 leads on weight (47 g vs 56 g) and price ($449 vs $7",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-965",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 570 vs Garmin Forerunner 965: On the numbers we track, Garmin Forerunner 570 wins on weight (50 g vs 53 g) and price ($549 vs $599); Garmin Fo",
+   "to": "Garmin Forerunner 570 vs Garmin Forerunner 965: Across the five measurable spec axes, Garmin Forerunner 570 leads on weight (50 g vs 53 g) and price ($549 vs $5",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-970",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 570 vs Garmin Forerunner 970: On the numbers we track, Garmin Forerunner 570 wins on weight (50 g vs 56 g) and price ($549 vs $749); Garmin Fo",
+   "to": "Garmin Forerunner 570 vs Garmin Forerunner 970: Across the five measurable spec axes, Garmin Forerunner 570 leads on weight (50 g vs 56 g) and price ($549 vs $7",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 965 vs Garmin Forerunner 970: On the numbers we track, Garmin Forerunner 965 wins on battery life (23 days vs 15 days), weight (53 g vs 56 g) ",
+   "to": "Garmin Forerunner 965 vs Garmin Forerunner 970: Across the five measurable spec axes, Garmin Forerunner 965 leads on battery life (23 days vs 15 days), weight (",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-google-pixel-watch-5",
+   "type": "edit:meta",
+   "from": "Google Pixel Watch 4 vs Google Pixel Watch 5: On the numbers we track, Google Pixel Watch 4 wins on price ($379 vs $429.99); Google Pixel Watch 5 wins on batter",
+   "to": "Google Pixel Watch 4 vs Google Pixel Watch 5: Across the five measurable spec axes, Google Pixel Watch 4 leads on price ($379 vs $429.99), whereas Google Pixel ",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra",
+   "type": "edit:meta",
+   "from": "Samsung Galaxy Watch 8 vs Samsung Galaxy Watch Ultra: On the numbers we track, Samsung Galaxy Watch 8 wins on weight (34 g vs 60 g) and price ($329 vs $649); Sa",
+   "to": "Samsung Galaxy Watch 8 vs Samsung Galaxy Watch Ultra: Across the five measurable spec axes, Samsung Galaxy Watch 8 leads on weight (34 g vs 60 g) and price ($32",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-170-music",
+   "type": "edit:title",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 170 Music: Which Should You Buy?",
+   "to": "Garmin Forerunner 165 vs Forerunner 170: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-170-music",
+   "type": "edit:h1",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 170 Music",
+   "to": "Garmin Forerunner 165 vs Forerunner 170",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-170-music",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 165 vs Garmin Forerunner 170 Music: On the numbers we track, Garmin Forerunner 165 wins on battery life (11 days vs 10 days), weight (39 g vs ",
+   "to": "For about $50 more than the Forerunner 165, the Forerunner 170 adds a daily training-readiness score, training load and status and a sleep coach.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-170-music-vs-garmin-forerunner-70",
+   "type": "edit:title",
+   "from": "Garmin Forerunner 170 Music vs Garmin Forerunner 70: Which Should You Buy?",
+   "to": "Garmin Forerunner 170 vs Forerunner 70: Which Should You Buy?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-170-music-vs-garmin-forerunner-70",
+   "type": "edit:h1",
+   "from": "Garmin Forerunner 170 Music vs Garmin Forerunner 70",
+   "to": "Garmin Forerunner 170 vs Forerunner 70",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-170-music-vs-garmin-forerunner-70",
+   "type": "edit:meta",
+   "from": "Garmin Forerunner 170 Music vs Garmin Forerunner 70: On the numbers we track, Garmin Forerunner 70 wins on battery life (13 days vs 10 days) and price ($249 vs ",
+   "to": "For about $50 more than the Forerunner 70, the Forerunner 170 adds contactless payments, a barometric altimeter and open-water swimming.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
@@ -4576,31 +6489,31 @@
    "early": 15
   },
   "edit:title": {
-   "changes": 24,
+   "changes": 53,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 11
   },
   "edit:meta": {
-   "changes": 38,
+   "changes": 78,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 16
   },
   "edit:h1": {
-   "changes": 28,
+   "changes": 43,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 6
   },
   "fix:internal_links": {
    "changes": 30,
@@ -4609,7 +6522,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 2
+   "early": 10
   },
   "fix:unlink": {
    "changes": 1,
@@ -4662,13 +6575,13 @@
    "units": 26,
    "mixed": 21,
    "confounded": 5,
-   "waiting": 5,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 5,
+    "waiting": 4,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 1,
     "mixed": 21,
     "crawl": {
      "n": 0,
@@ -4710,19 +6623,19 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (5 still in their window, 21 mixed with other changes, 5 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 21 mixed with other changes, 5 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 100,
    "mixed": 61,
    "confounded": 39,
-   "waiting": 39,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 39,
+    "waiting": 14,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 25,
     "mixed": 61,
     "crawl": {
      "n": 0,
@@ -4764,7 +6677,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (39 still in their window, 61 mixed with other changes, 39 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 61 mixed with other changes, 39 overlap a Google update)"
   },
   "internal_404": {
    "units": 0,
@@ -4824,13 +6737,13 @@
    "units": 11,
    "mixed": 9,
    "confounded": 2,
-   "waiting": 2,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 2,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 2,
     "mixed": 9,
     "crawl": {
      "n": 0,
@@ -4872,7 +6785,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
   },
   "affiliate_rel": {
    "units": 0,
@@ -4933,7 +6846,7 @@
    "units": 15,
    "mixed": 14,
    "confounded": 1,
-   "waiting": 1,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -4981,7 +6894,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (1 still in their window, 14 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 14 mixed with other changes, 1 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -5271,7 +7184,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -5287,109 +7200,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "unlink": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5413,6 +7226,92 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "unlink": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -5426,6 +7325,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5449,9 +7382,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -5462,6 +7403,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -5485,6 +7460,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -5500,6 +7483,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

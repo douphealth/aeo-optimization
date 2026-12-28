@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "links": [
   {
    "source": "https://efficientgptprompts.com/",
@@ -38,15 +38,6 @@
    "checked": "2026-12-26"
   },
   {
-   "source": "https://efficientgptprompts.com/fantasy-quests-for-young-adventurers/",
-   "href": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
    "source": "https://efficientgptprompts.com/heist-and-conspiracy-plots/",
    "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
    "status": 301,
@@ -57,15 +48,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/holiday-themed-story-prompts/",
-   "href": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/jungle-adventure-writing-ideas/",
    "href": "https://efficientgptprompts.com/lost-civilization-adventure-prompts/",
    "status": 301,
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
@@ -102,15 +84,6 @@
   },
   {
    "source": "https://efficientgptprompts.com/social-issue-exploration/",
-   "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/survival-scenario-challenges/",
    "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
    "status": 301,
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",

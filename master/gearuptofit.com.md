@@ -1,6 +1,6 @@
 # GearUpToFit — AEO master doc
 
-_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/gearuptofit.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,9 +8,9 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 638 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 21
-- Google index: 1/723 sitemap URLs indexed (0%) · 56 crawled-not-indexed · 0 discovered · 666 unknown (inspected 2026-12-21)
-- Search Console 2026-11-21..2026-12-18: 3 clicks · 22 impressions · position 16.4 · 0 findings (period-over-period (api))
+- Open actions: 22
+- Google index: 1/638 sitemap URLs indexed (0%) · 46 crawled-not-indexed · 0 discovered · 591 unknown (inspected 2026-12-28)
+- Search Console 2026-11-28..2026-12-25: 4 clicks · 24 impressions · position 6.6 · 0 findings (period-over-period (api))
 - 90-day plan: +0 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
@@ -19,7 +19,7 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 151 | Stop bulk date changes: 48 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
 | 27 | shorten the title on 437 new/updated page(s), e.g. /weight-loss/maximum-weight-loss-in-a-month/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 345 titles over 65 characters at once) | seo:template | grouped | open | 2026-11-28 |  |
+| 1 | drop "/ GearUpToFit" from the SEO title template (fixes 380 titles over 65 characters at once) | seo:template | grouped | open | 2026-11-28 |  |
 | 291 | put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 | crawler monitor | owner | open | 2026-12-10 |  |
 | 366 | restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/watch-match/compare | crawler monitor | owner | open | 2026-12-21 |  |
 | 385 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70 | monetization | grouped | open | 2026-12-21 |  |
@@ -28,28 +28,29 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 | 309 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 348 | add a relevant affiliate recommendation, display ads or an email opt-in on /fitness/10-health-benefits-of-wearing-a-fitness-tracker/ | monetization | grouped | open | 2026-12-14 |  |
 | 349 | put the top pick next to the answer on /fitness/low-impact-workout/ | monetization | grouped | open | 2026-12-14 |  |
-| 138 | add internal links to 66 pages that need them (plan: data/links/gearuptofit.com.json) | links | owner | open | 2026-12-01 |  |
+| 138 | add internal links to 63 pages that need them (plan: data/links/gearuptofit.com.json) | links | owner | open | 2026-12-01 |  |
 | 30 | fix broken internal link on 1 new/updated page(s), e.g. /running/running-is-the-most-convenient-form-of-exercise/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 395 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /watch-match/data | publish-to-index | owner | open | 2026-12-22 |  |
 | 401 | serve GPTBot the full page on 43 new/updated page(s), e.g. /weight-loss/how-to-get-rid-of-a-pooch-stomach/ | publish-to-index | grouped | open | 2026-12-26 |  |
 | 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | grouped | open | 2026-11-30 |  |
 | 397 | put the URLs back in llms.txt on 48 page(s), e.g. https://gearuptofit.com | crawler monitor | owner | open | 2026-12-23 |  |
+| 404 | find why Google does not index /watch-match ("URL is unknown to Google", inspected 2026-12-21), fix it, then request indexing | lost-citation alert | owner | open | 2026-12-28 |  |
 | 369 | add a specific answer for these 6 questions to /health/supplements/ranking-the-best-over-the-counter-weight-loss-pills/, inside the sections that cover them: "z | seo:questions | watch | open | 2026-12-21 |  |
-| 370 | add a specific answer for these 2 questions to /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, inside the sections that cover them: "garmin  | seo:questions | watch | open | 2026-12-21 |  |
+| 370 | add a specific answer for these 5 questions to /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70, inside the sections that cover them: "garmin  | seo:questions | watch | open | 2026-12-21 |  |
 | 338 | add a specific answer for these 3 questions to /nutrition/glycogen-metabolism/, inside the sections that cover them: "how does glycogen act as an energy source" | seo:questions | watch | open | 2026-12-14 |  |
-| 75 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
+| 75 | drop 6 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-11-30 |  |
 | 271 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 117 | Bing indexes 84,501 URLs but the sitemap lists 747: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | watch | open | 2026-11-30 |  |
-| 254 | 1 of 723 sitemap URLs indexed; Google crawled 6 of them within 30 days; no manual action or security issue as of 2026-12-04. Cause: most likely an algorithmic q | index:site_suppression | watch | open | 2026-12-07 |  |
+| 117 | Bing indexes 81,907 URLs but the sitemap lists 638: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each patter | bing:bing_bloat | watch | open | 2026-11-30 |  |
+| 254 | 1 of 638 sitemap URLs indexed; Google crawled 5 of them within 30 days; no manual action or security issue as of 2026-12-04. Cause: most likely an algorithmic q | index:site_suppression | watch | open | 2026-12-07 |  |
 | 255 | 727 of 1169 published posts (62%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 727 noindexed, medium confidence); 30 sampled indexable pa | index:noindex_live | grouped | open | 2026-12-07 |  |
-| 260 | 11 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | grouped | open | 2026-12-07 |  |
-| 261 | lift noindex (and list in the sitemap) on the 13 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-07 |  |
-| 262 | 301-merge 28 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | grouped | open | 2026-12-07 |  |
-| 263 | decide on 686 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
+| 260 | 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | grouped | open | 2026-12-07 |  |
+| 261 | lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-07 |  |
+| 262 | 301-merge 38 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | grouped | open | 2026-12-07 |  |
+| 263 | decide on 681 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
 | 294 | Monetization: 6 page ideas to decide (an affiliate pick, ads or an opt-in) on gearuptofit.com | group:monetization | owner | open | 2026-12-10 |  |
 | 319 | Canonical brand facts for 9 sites (an entity block in sites.yaml: description, founder, founding_year, sameAs): only you know them; the entity audit compares no | group:entity-facts | owner | open | 2026-12-10 |  |
-| 321 | lift noindex (and list in the sitemap) on the 13 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-10 |  |
+| 321 | lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask f | group:noindex | owner | open | 2026-12-10 |  |
 | 325 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 333 | Revenue tracking in GA4 on 8 sites: GA4 records no revenue (no AdSense / Ad Manager link, no purchase or ad_impression events with value); only you can set this | group:revenue-tracking | owner | open | 2026-12-12 |  |
 | 403 | Low-value asks on gearuptofit.com: 3 rows at P3/P4 with no value the data supports; kept together for reference, the engine decides none of them | group:low-value | owner | open | 2026-12-27 |  |
@@ -88,32 +89,32 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+0 organic clicks a month** across 66 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+0 organic clicks a month** across 63 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /review/amazfit-active-max/ from /review/best-budget-smartwatches-for-fitness-tracking/)
-- Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| GearUpToFit" from the SEO title template (fixes 345 titles over 65 characters at once))
-  - drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
-  - Bing indexes 84,501 URLs but the sitemap lists 747: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
-  - 11 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too · +0/mo adj. · 50% conf. · 1w
-  - link /review/amazfit-active-max/ from /review/best-budget-smartwatches-for-fitness-tracking/ · +0/mo adj. · 35% conf. · 1w
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /supplement-match/faq from /nutrition/ranking-the-best-stevia/)
+- Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| GearUpToFit" from the SEO title template (fixes 380 titles over 65 characters at once))
+  - drop 6 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
+  - Bing indexes 81,907 URLs but the sitemap lists 638: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or  · +0/mo adj. · 50% conf. · 1w
+  - 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too · +0/mo adj. · 50% conf. · 1w
+  - link /supplement-match/faq from /nutrition/ranking-the-best-stevia/ · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 1 of 723 sitemap URLs indexed; Google crawled 6 of them within 30 days; no manual action or security issue as )
-  - 1 of 723 sitemap URLs indexed; Google crawled 6 of them within 30 days; no manual action or security issue as of 2026-12-04. Cause: most lik · +0/mo adj. · 30% conf. · 2w
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 1 of 638 sitemap URLs indexed; Google crawled 5 of them within 30 days; no manual action or security issue as )
+  - 1 of 638 sitemap URLs indexed; Google crawled 5 of them within 30 days; no manual action or security issue as of 2026-12-04. Cause: most lik · +0/mo adj. · 30% conf. · 2w
   - 727 of 1169 published posts (62%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 727 noindexed, medium confidence); 30  · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
 
 **AI visibility** (not valued in clicks)
-- #366 owner: restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/supplement-match/ · P3 · est. +0 clicks/28d, None conf.
-- #291 owner: put the URLs back in the sitemap on 44 page(s), e.g. https://gearuptofit.com/beginner-running-guide · P3 · est. +0 clicks/28d, None conf.
-- #319 owner: Canonical brand facts for 9 sites (an entity block in sites.yaml: description, founder, founding_year, sameAs): only you know them; the enti · P2 · est. +55 ai_sessions/28d, None conf.
+- #366 owner: restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/watch-match/compare · P3 · est. +0 clicks/28d, None conf.
+- #291 owner: put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 · P3 · est. +0 clicks/28d, None conf.
+- #319 owner: Canonical brand facts for 9 sites (an entity block in sites.yaml: description, founder, founding_year, sameAs): only you know them; the enti · P2 · est. +47 ai_sessions/28d, None conf.
 
 **Search hygiene** (not valued in clicks)
-- #27 owner: shorten the title on 381 new/updated page(s), e.g. /weight-loss/what-is-the-best-time-to-eat-flaxseed-for-weight-loss/ · P3 · est. 381 pages, None conf.
-- #232 owner: shorten the meta description on 14 new/updated page(s), e.g. /review/nike-pegasus-trail-5/ · P3 · est. 14 pages, None conf.
-- #30 owner: fix broken internal link on 9 new/updated page(s), e.g. /running/running-is-the-most-convenient-form-of-exercise/ · P4 · est. 9 pages, None conf.
+- #27 owner: shorten the title on 437 new/updated page(s), e.g. /weight-loss/maximum-weight-loss-in-a-month/ · P3 · est. 437 pages, None conf.
+- #232 owner: shorten the meta description on 16 new/updated page(s), e.g. /watch-match/watch · P3 · est. 16 pages, None conf.
+- #30 owner: fix broken internal link on 1 new/updated page(s), e.g. /running/running-is-the-most-convenient-form-of-exercise/ · P4 · est. 1 pages, None conf.
 
 ## Crawler change history
 
@@ -309,6 +310,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Weekly results
 
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 4.0, 'weekday': 3.0, 'nonbrand': None, 'impressions': 24.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 3.0, 'nonbrand': None, 'impressions': 22.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 3.0, 'weekday': 3.0, 'nonbrand': None, 'impressions': 29.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 33.0}
@@ -322,6 +324,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -350,7 +353,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-25_
+_Week to 2026-12-28_
 
 ## Docs answerability
 

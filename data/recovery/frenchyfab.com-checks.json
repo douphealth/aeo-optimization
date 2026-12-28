@@ -22,15 +22,15 @@
   "next": "2026-12-27"
  },
  "https://frenchyfab.com/frenchie-homemade-dog-food-recipes/": {
-  "day": "2026-12-21",
-  "operation_id": "e8a5e237546882455a1b706a423b347c",
+  "day": "2026-12-28",
+  "operation_id": "fceb930f3919b533a24233552bdb4bc8",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-28"
+  "next": "2027-01-04"
  },
  "https://frenchyfab.com/french-bulldog-heat-cycle-guide/": {
   "day": "2026-12-21",
@@ -196,5 +196,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2027-01-03"
+ },
+ "https://frenchyfab.com/senior-french-bulldog-care-guide/": {
+  "day": "2026-12-28",
+  "operation_id": "dafb9a78be72d0aad1c32f1ca58ec657",
+  "owner": null,
+  "before": 200,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2027-01-04"
  }
 }

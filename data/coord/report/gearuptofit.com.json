@@ -1,6 +1,6 @@
 {
  "domain": "gearuptofit.com",
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -44,26 +44,26 @@
  },
  "overlaps": {
   "window_days": 30,
-  "submitted_by_both": 592,
-  "inspected_by_both_7d": 337,
+  "submitted_by_both": 596,
+  "inspected_by_both_7d": 348,
   "posts_edited_by_both": 100,
   "posts_edited_by_both_3d": 35,
   "by_repo": {
    "douphealth/amazon-optimization": {
-    "submitted_by_both": 592,
-    "inspected_by_both_7d": 337,
+    "submitted_by_both": 596,
+    "inspected_by_both_7d": 348,
     "posts_edited_by_both": 100,
     "posts_edited_by_both_3d": 35,
     "direction": {
      "submitted_by_both": {
-      "we_duplicated_them": 292,
-      "they_duplicated_us": 266,
+      "we_duplicated_them": 298,
+      "they_duplicated_us": 264,
       "same_day": 34
      },
      "inspected_by_both_7d": {
-      "we_duplicated_them": 62,
-      "they_duplicated_us": 89,
-      "same_day": 186
+      "we_duplicated_them": 101,
+      "they_duplicated_us": 79,
+      "same_day": 168
      },
      "posts_edited_by_both_3d": {
       "we_duplicated_them": 6,
@@ -75,14 +75,14 @@
   },
   "direction": {
    "submitted_by_both": {
-    "we_duplicated_them": 292,
-    "they_duplicated_us": 266,
+    "we_duplicated_them": 298,
+    "they_duplicated_us": 264,
     "same_day": 34
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 62,
-    "they_duplicated_us": 89,
-    "same_day": 186
+    "we_duplicated_them": 101,
+    "they_duplicated_us": 79,
+    "same_day": 168
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 6,
@@ -93,14 +93,14 @@
   "after_gates": {
    "since": "2026-12-11",
    "submitted_by_both": {
-    "we_duplicated_them": 252,
-    "they_duplicated_us": 197,
+    "we_duplicated_them": 258,
+    "they_duplicated_us": 195,
     "same_day": 14
    },
    "inspected_by_both_7d": {
-    "we_duplicated_them": 62,
-    "they_duplicated_us": 89,
-    "same_day": 181
+    "we_duplicated_them": 101,
+    "they_duplicated_us": 79,
+    "same_day": 163
    },
    "posts_edited_by_both_3d": {
     "we_duplicated_them": 0,
@@ -110,9 +110,9 @@
   }
  },
  "inspect_today": {
-  "left": 1637,
+  "left": 1717,
   "used": {
-   "douphealth/aeo-optimization": 113
+   "douphealth/aeo-optimization": 33
   },
   "unknown": [
    "douphealth/index-engine",

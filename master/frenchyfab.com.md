@@ -1,6 +1,6 @@
 # Frenchy Fab — AEO master doc
 
-_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/frenchyfab.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -9,9 +9,9 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 141 sitemap URLs · AI tokens blocked in robots.txt: Applebot-Extended · llms.txt 200
 - Open actions: 14
-- Google index: 33/140 sitemap URLs indexed (24%) · 34 crawled-not-indexed · 42 discovered · 29 unknown (inspected 2026-12-21)
-- Search Console 2026-11-21..2026-12-18: 0 clicks · 40 impressions · position 31.4 · 0 findings (period-over-period (api))
-- 90-day plan: +3492 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Google index: 49/141 sitemap URLs indexed (35%) · 36 crawled-not-indexed · 31 discovered · 23 unknown (inspected 2026-12-28)
+- Search Console 2026-11-28..2026-12-25: 0 clicks · 51 impressions · position 27.2 · 0 findings (period-over-period (api))
+- 90-day plan: +3334 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -29,12 +29,12 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 | 20 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /cost-of-owning-a-french-bulldog/ | monetization | grouped | open | 2026-11-28 |  |
 | 352 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-pet-insurance-for-french-bulldogs/ | monetization | grouped | open | 2026-12-14 |  |
 | 277 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 84 | concentrate: Google indexes 33 of 140 URLs (24%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
-| 85 | 71 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
-| 108 | add internal links to 23 pages that need them (plan: data/links/frenchyfab.com.json) | links | owner | open | 2026-11-30 |  |
+| 84 | concentrate: Google indexes 49 of 141 URLs (35%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
+| 85 | 54 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
+| 108 | add internal links to 20 pages that need them (plan: data/links/frenchyfab.com.json) | links | owner | open | 2026-11-30 |  |
 | 303 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com | group:monetization | owner | open | 2026-12-10 |  |
 | 330 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 365 | Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-27, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
+| 365 | Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-28, against 19% on 2026-12-07: watch Search Console > Page | index:crawl_resumed | owner | open | 2026-12-21 |  |
 | 376 | 2 pages Google last crawled with noindex or an error (2026-12-13 to 2026-12-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | owner | open | 2026-12-21 |  |
 | 377 | 15 of 140 published posts (11%) are live outside the sitemap; 4 of 15 sampled answer noindex (est. 4 noindexed, medium confidence): decide per group in the tria | index:noindex_live | grouped | open | 2026-12-21 |  |
 | 380 | lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
@@ -61,34 +61,34 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+3492 organic clicks a month** across 23 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+3334 organic clicks a month** across 20 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /frenchie-homemade-dog-food-recipes/ from /french-bulldog-diet-for-seniors/)
-  - link /frenchie-homemade-dog-food-recipes/ from /french-bulldog-diet-for-seniors/ · +787/mo adj. · 35% conf. · 1w
-  - link /french-bulldog-sleeping-habits/ from /french-bulldog-exercise-requirements-and-tips/ · +636/mo adj. · 35% conf. · 1w
-  - link /french-bulldog-genetic-testing-complete-guide/ from /french-bulldog-puppy-care/ · +557/mo adj. · 35% conf. · 1w
-  - link /how-to-cut-french-bulldog-nails/ from /french-bulldog-tantrum-management/ · +521/mo adj. · 35% conf. · 1w
+  - link /frenchie-homemade-dog-food-recipes/ from /french-bulldog-diet-for-seniors/ · +784/mo adj. · 35% conf. · 1w
+  - link /french-bulldog-genetic-testing-complete-guide/ from /french-bulldog-puppy-care/ · +558/mo adj. · 35% conf. · 1w
+  - link /how-to-cut-french-bulldog-nails/ from /french-bulldog-tantrum-management/ · +530/mo adj. · 35% conf. · 1w
+  - link /french-bulldog-hip-dysplasia-prevention-mastery/ from /training-against-french-bulldog-guarding/ · +515/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: Google is crawling the sitemap again: 31% of its URLs crawled within 30 days of inspection on 2026-12-21, agai)
-  - Google is crawling the sitemap again: 31% of its URLs crawled within 30 days of inspection on 2026-12-21, against 19% on 2026-12-07: watch S · +0/mo adj. · 30% conf. · 2w
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-28, agai)
+  - Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-28, against 19% on 2026-12-07: watch S · +0/mo adj. · 30% conf. · 2w
   - 2 pages Google last crawled with noindex or an error (2026-12-13 to 2026-12-13) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
-  - 71 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
+  - 54 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
   - 15 of 140 published posts (11%) are live outside the sitemap; 4 of 15 sampled answer noindex (est. 4 noindexed, medium confidence): decide p · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 33 of 140 URLs (24%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best  · +0/mo adj. · 30% conf. · 4w
+  - concentrate: Google indexes 49 of 141 URLs (35%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best  · +0/mo adj. · 30% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #284 owner: put the URLs back in the sitemap on 14 page(s), e.g. https://frenchyfab.com/addressing-french-bulldog-stubbornness · P3 · est. +0 clicks/28d, None conf.
-- #231 owner: robots.txt on frenchyfab.com opts Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model training (Google-Extended a · P3 · unvalued
+- #284 owner: unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://frenchyfab.com/addressing-french-bu · P3 · est. +0 clicks/28d, None conf.
+- #231 owner: robots.txt on frenchyfab.com opts Applebot-Extended (141 of 141 sitemap paths) out: these tokens govern AI model training (Google-Extended a · P3 · unvalued
 - #303 owner: Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on frenchyfab.com · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #217 owner: set an og:image from the page, not the site logo on 7 new/updated page(s), e.g. /training-against-french-bulldog-guarding/ · P4 · est. 7 pages, None conf.
-- #149 owner: shorten the title on 4 new/updated page(s), e.g. /best-harness-for-french-bulldog-that-pulls/ · P4 · est. 4 pages, None conf.
-- #290 owner: shorten the meta description on 3 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/ · P4 · est. 3 pages, None conf.
+- #217 owner: set an og:image from the page, not the site logo on 82 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ · P3 · est. 82 pages, None conf.
+- #149 owner: shorten the title on 4 new/updated page(s), e.g. /french-bulldog-genetic-testing-complete-guide/ · P4 · est. 4 pages, None conf.
+- #290 owner: shorten the meta description on 2 new/updated page(s), e.g. /what-do-french-bulldogs-usually-die-from/ · P4 · est. 2 pages, None conf.
 
 ## Crawler change history
 
@@ -226,6 +226,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Weekly results
 
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 51.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 40.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 40.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 65.0}
@@ -239,6 +240,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -267,7 +269,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-25_
+_Week to 2026-12-28_
 
 ## Docs answerability
 

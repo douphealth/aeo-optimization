@@ -11,7 +11,7 @@
   "next": "2027-01-03"
  },
  "http://affiliatemarketingforsuccess.com/": {
-  "day": "2026-12-20",
+  "day": "2026-12-28",
   "operation_id": "a6a93bcc88fc3d5279beae3f96565c76",
   "owner": null,
   "before": 301,
@@ -19,18 +19,18 @@
   "state": "blocked",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-27"
+  "next": "2027-01-04"
  },
  "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/": {
-  "day": "2026-12-21",
-  "operation_id": "6a583b22fcb112825c0c346953817ad5",
+  "day": "2026-12-28",
+  "operation_id": "d88f957f15b1f9bc2770a38d85e9202b",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-28"
+  "next": "2027-01-04"
  },
  "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/": {
   "day": "2026-12-21",

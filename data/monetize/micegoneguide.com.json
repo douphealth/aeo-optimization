@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "summary": {
   "pages": 47,
   "monetized": 45,
@@ -11,39 +11,23 @@
   "no_channel_pages": 2,
   "no_disclosure": 0
  },
- "items": [
-  {
-   "url": "https://micegoneguide.com/mouse-droppings/",
-   "issue": "52 sessions, 2 affiliate links, 0 affiliate clicks in 28 days; the engine checked 1 affiliate link(s) on 2026-12-21: 0 answer",
-   "action": "put the top pick next to the answer",
-   "impact": 3.0,
-   "liveness": {
-    "url": "https://micegoneguide.com/mouse-droppings/",
-    "day": "2026-12-21",
-    "checked": 1,
-    "live": 0,
-    "dead": [],
-    "unknown": 1,
-    "links": 1
-   }
-  }
- ],
+ "items": [],
  "affiliate_clicks": {
   "source": "GA4 outbound click events on affiliate hosts",
-  "start": "2026-11-23",
-  "end": "2026-12-20",
+  "start": "2026-11-30",
+  "end": "2026-12-27",
   "tracked": true,
   "outbound_clicks": 6,
   "clicks": 4,
-  "sessions": 926,
+  "sessions": 807,
   "amazon_clicks": 4,
   "ctr_note": "affiliate clicks / sessions on the page",
   "top": [
    {
     "url": "https://micegoneguide.com/how-to-remove-mice-droppings-safely/",
     "clicks": 3,
-    "sessions": 65,
-    "ctr": 0.046,
+    "sessions": 50,
+    "ctr": 0.06,
     "affiliate_links": 10,
     "link_domains": {
      "amazon.com": 3
@@ -52,31 +36,22 @@
    {
     "url": "https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/",
     "clicks": 1,
-    "sessions": 10,
-    "ctr": 0.1,
+    "sessions": 11,
+    "ctr": 0.091,
     "affiliate_links": 6,
     "link_domains": {
      "amazon.com": 1
     }
    }
   ],
-  "zero_click": [
-   {
-    "url": "https://micegoneguide.com/mouse-droppings/",
-    "clicks": 0,
-    "sessions": 52,
-    "ctr": 0.0,
-    "affiliate_links": 2,
-    "link_domains": {}
-   }
-  ],
+  "zero_click": [],
   "redirect_unmeasured_count": 0,
   "redirect_unmeasured": []
  },
  "amazonbot": {
   "robots": "allowed",
-  "amazon_links": "4 clicks on Amazon links in GA4 (2026-11-23 to 2026-12-20)",
+  "amazon_links": "4 clicks on Amazon links in GA4 (2026-11-30 to 2026-12-27)",
   "source": "https://developer.amazon.com/amazonbot",
-  "checked": "2026-12-21"
+  "checked": "2026-12-28"
  }
 }

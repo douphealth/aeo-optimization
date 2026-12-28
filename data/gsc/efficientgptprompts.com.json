@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "mode": "period-over-period (api)",
  "property": "sc-domain:efficientgptprompts.com",
  "window": [
-  "2026-11-21",
-  "2026-12-18"
+  "2026-11-28",
+  "2026-12-25"
  ],
  "prior": [
-  "2026-10-24",
-  "2026-11-20"
+  "2026-10-31",
+  "2026-11-27"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 18,
-  "clicks_prior": 7,
-  "impressions": 2508,
-  "impressions_prior": 1094,
-  "position": 27.98,
-  "position_prior": 31.63,
+  "clicks": 14,
+  "clicks_prior": 11,
+  "impressions": 2232,
+  "impressions_prior": 1486,
+  "position": 30.02,
+  "position_prior": 27.38,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -36,7 +36,7 @@
    "priority": "unrated",
    "est_clicks": 0.2,
    "basis": "est.",
-   "evidence": "2 URLs share 67 impr.: / 57%, /promptgrade/ 36%",
+   "evidence": "2 URLs share 51 impr.: / 67%, /promptgrade/ 29%",
    "action": "Consolidate \"prompt score\" onto /; merge or redirect the competing URLs after an intent check."
   }
  ],
@@ -49,7 +49,7 @@
     "desktop": {
      "clicks": 1,
      "share": 1.0,
-     "position": 3.0
+     "position": 4.0
     }
    },
    "countries": [
@@ -62,13 +62,26 @@
    "note": ""
   },
   {
+   "query": "...",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 8.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
    "query": "absurd writing",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 52.0
+     "position": 66.0
     }
    },
    "countries": [],
@@ -88,31 +101,13 @@
    "note": ""
   },
   {
-   "query": "adventure story ideas",
+   "query": "adventure plot ideas",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 8.0
-    },
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 7.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "aeo prompts short form",
-   "clicks": 0,
-   "devices": {
-    "mobile": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 8.0
+     "position": 5.0
     }
    },
    "countries": [],
@@ -120,5 +115,5 @@
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+ "held": ""
 }

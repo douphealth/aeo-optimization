@@ -1,5 +1,5 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-14",
-    "modified": 4,
-    "share": 0.01,
-    "engine": 0
-   },
    {
     "date": "2026-12-15",
     "modified": 6,
@@ -2742,17 +2736,6 @@
    "clicks_28d": 0
   },
   {
-   "url": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
-   "title": "Garmin Instinct 2X Review: Rugged GPS Smartwatch Durability & Features | GearUpToFit",
-   "intent": "review",
-   "missing": [
-    "first_hand",
-    "methodology"
-   ],
-   "affiliate_links": 4,
-   "clicks_28d": 0
-  },
-  {
    "url": "https://gearuptofit.com/review/garmin-instinct-3/",
    "title": "Garmin Instinct 3 Review: Features, Battery and AMOLED vs MIP | GearUpToFit",
    "intent": "vs",
@@ -3010,6 +2993,17 @@
   {
    "url": "https://gearuptofit.com/review/garmin-forerunner-965-review/",
    "title": "Garmin Forerunner 965 Review: AMOLED Running Watch | GearUpToFit",
+   "intent": "review",
+   "missing": [
+    "first_hand",
+    "methodology"
+   ],
+   "affiliate_links": 3,
+   "clicks_28d": 0
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-2x-review/",
+   "title": "Garmin Instinct 2X Review: Rugged GPS Smartwatch Durability & Features | GearUpToFit",
    "intent": "review",
    "missing": [
     "first_hand",
@@ -3428,7 +3422,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-27",
+  "day": "2026-12-28",
   "year": 2026,
   "audited": 638,
   "wordpress_day": "2026-12-16",

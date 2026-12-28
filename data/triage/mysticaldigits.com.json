@@ -1,20 +1,19 @@
 {
- "updated": "2026-12-21",
- "urls": 195,
+ "updated": "2026-12-28",
+ "urls": 200,
  "counts": {
-  "indexable-not-indexed": 91,
-  "unclassified": 56,
-  "healthy-indexed": 42,
-  "index-unknown": 6
+  "indexable-not-indexed": 103,
+  "unclassified": 51,
+  "healthy-indexed": 46
  },
  "risk": {
-  "high": 33,
+  "high": 40,
   "medium": 114,
-  "low": 48
+  "low": 46
  },
  "status_sources": {
-  "crawl": 139,
-  "none": 56
+  "crawl": 149,
+  "none": 51
  },
  "live_checked": 0,
  "confirmed_5xx_count": 0,
@@ -26,7 +25,7 @@
   "outside": 445,
   "groups": {
    "lift_noindex": {
-    "count": 50,
+    "count": 51,
     "urls": [
      {
       "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
@@ -149,6 +148,12 @@
       "noindex": null
      },
      {
+      "url": "https://mysticaldigits.com/the-intriguing-secrets-behind-1212-numerology/",
+      "inlinks": 0,
+      "search_value": 0.1,
+      "noindex": null
+     },
+     {
       "url": "https://mysticaldigits.com/the-meaning-and-significance-of-master-numbers-in-numerology/",
       "inlinks": 0,
       "search_value": 0.1,
@@ -171,17 +176,11 @@
       "inlinks": 0,
       "search_value": 0.1,
       "noindex": null
-     },
-     {
-      "url": "https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal/",
-      "inlinks": 0,
-      "search_value": 0.1,
-      "noindex": null
      }
     ]
    },
    "merge_301": {
-    "count": 29,
+    "count": 36,
     "urls": [
      {
       "url": "https://mysticaldigits.com/2-22-numerology/",
@@ -192,11 +191,35 @@
       "similarity": 1.0
      },
      {
+      "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
+      "similarity": 1.0
+     },
+     {
       "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-numerology/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null,
       "into": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
       "similarity": 1.0
      },
      {
@@ -224,6 +247,22 @@
       "similarity": 1.0
      },
      {
+      "url": "https://mysticaldigits.com/life-path-number-8-mastery/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": true,
+      "into": "https://mysticaldigits.com/life-path-number-8-mastery/",
+      "similarity": 1.0
+     },
+     {
+      "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+      "similarity": 1.0
+     },
+     {
       "url": "https://mysticaldigits.com/numerology-house-number-51-meaning/",
       "inlinks": 0,
       "search_value": 0.0,
@@ -232,11 +271,11 @@
       "similarity": 1.0
      },
      {
-      "url": "https://mysticaldigits.com/unleashing-your-potential-with-life-path-number-34-and-7/",
+      "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null,
-      "into": "https://mysticaldigits.com/unleashing-the-potential-of-life-path-number-22-4/",
+      "into": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
       "similarity": 1.0
      },
      {
@@ -288,6 +327,22 @@
       "similarity": 0.75
      },
      {
+      "url": "https://mysticaldigits.com/number-7-meaning-in-bible-numerology/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
+      "similarity": 0.75
+     },
+     {
+      "url": "https://mysticaldigits.com/numerology-mastery-number-33-meaning/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null,
+      "into": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
+      "similarity": 0.75
+     },
+     {
       "url": "https://mysticaldigits.com/birthday-number-numerology/",
       "inlinks": 0,
       "search_value": 0.0,
@@ -326,67 +381,11 @@
       "noindex": null,
       "into": "https://mysticaldigits.com/star-signs-impact-numerology-true-impact/",
       "similarity": 0.67
-     },
-     {
-      "url": "https://mysticaldigits.com/the-numerology-of-your-lucky-numbers/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": true,
-      "into": "https://mysticaldigits.com/how-is-number-8-in-numerology/",
-      "similarity": 0.67
-     },
-     {
-      "url": "https://mysticaldigits.com/astrology-numerology-and-life-path-numbers/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/life-path-numbers/",
-      "similarity": 0.6
-     },
-     {
-      "url": "https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/numerology-number-meanings-1-9/",
-      "similarity": 0.6
-     },
-     {
-      "url": "https://mysticaldigits.com/numerology-for-personal-transformation/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
-      "similarity": 0.6
-     },
-     {
-      "url": "https://mysticaldigits.com/numerology-guidance-for-overcoming-challenges/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/overcoming-relationship-challenges-with-numerology/",
-      "similarity": 0.6
-     },
-     {
-      "url": "https://mysticaldigits.com/perfect-match-with-life-path-compatibility/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/compatibility-of-life-path-1-and-5/",
-      "similarity": 0.6
-     },
-     {
-      "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-careers/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": null,
-      "into": "https://mysticaldigits.com/the-zodiac-signs-and-their-compatibility/",
-      "similarity": 0.6
      }
     ]
    },
    "gone_410": {
-    "count": 366,
+    "count": 358,
     "urls": [
      {
       "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-planetary-rulers/",
@@ -414,12 +413,6 @@
      },
      {
       "url": "https://mysticaldigits.com/numerology-life-balance/",
-      "inlinks": 0,
-      "search_value": 0.0,
-      "noindex": true
-     },
-     {
-      "url": "https://mysticaldigits.com/life-path-number-8-mastery/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": true
@@ -527,13 +520,19 @@
       "noindex": null
      },
      {
-      "url": "https://mysticaldigits.com/number-7-meaning-in-bible-numerology/",
+      "url": "https://mysticaldigits.com/your-daily-horoscope-what-the-stars-have-in-store-for-you/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null
      },
      {
-      "url": "https://mysticaldigits.com/your-daily-horoscope-what-the-stars-have-in-store-for-you/",
+      "url": "https://mysticaldigits.com/numerology-ancestral-healing/",
+      "inlinks": 0,
+      "search_value": 0.0,
+      "noindex": null
+     },
+     {
+      "url": "https://mysticaldigits.com/epigenetic-numerology-decode-destiny-dna/",
       "inlinks": 0,
       "search_value": 0.0,
       "noindex": null

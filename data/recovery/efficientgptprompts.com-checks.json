@@ -22,18 +22,18 @@
   "next": "2027-01-03"
  },
  "https://efficientgptprompts.com/philosophical-questions-for-high-schoolers/": {
-  "day": "2026-12-21",
-  "operation_id": "4ad4e98625fa69d58aec8f31ba5ff633",
+  "day": "2026-12-28",
+  "operation_id": "a4b40cd3fa0a732733f92e2621f4ab68",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-28"
+  "next": "2027-01-04"
  },
  "https://efficientgptprompts.com/underwater-horror-story-ideas/": {
-  "day": "2026-12-21",
+  "day": "2026-12-28",
   "operation_id": "45860ae11683dba06299a58d761d8ba3",
   "owner": null,
   "before": 200,
@@ -41,7 +41,7 @@
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-28"
+  "next": "2027-01-04"
  },
  "https://efficientgptprompts.com/body-horror-writing-ideas/": {
   "day": "2026-12-22",

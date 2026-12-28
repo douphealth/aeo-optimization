@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -103,7 +103,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -126,9 +126,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-23",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -204,9 +204,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -230,9 +230,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -334,9 +334,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -360,9 +360,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-23",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -386,9 +386,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -415,7 +415,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -556,6 +556,15 @@
    "to": "meta description cut from 164 to 101 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -573,12 +582,21 @@
    "to": "meta description cut from 161 to 81 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -590,12 +608,21 @@
    "to": "meta description cut from 161 to 130 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-26",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-26",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -607,12 +634,21 @@
    "to": "meta description cut from 161 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-26",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-26",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -624,6 +660,15 @@
    "to": "meta description cut from 164 to 79 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -641,12 +686,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -658,12 +712,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-09",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -675,12 +738,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -692,6 +764,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -709,6 +790,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -726,6 +816,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -743,6 +842,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -760,12 +868,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -777,6 +894,15 @@
    "to": "meta description cut from 165 to 92 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -794,6 +920,15 @@
    "to": "meta description cut from 161 to 133 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -811,12 +946,21 @@
    "to": "meta description cut from 163 to 78 characters at a sentence or clause end; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -828,12 +972,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "technical",
+    "after_crawl": "2026-12-17",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -845,12 +998,21 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -862,6 +1024,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -879,6 +1050,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -896,6 +1076,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -913,6 +1102,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-13",
+   "early": {
+    "label": "early",
+    "window": "2026-11-22..2026-12-05 vs 2026-12-07..2026-12-20",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -930,12 +1128,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -947,6 +1154,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -964,12 +1180,21 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -981,6 +1206,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -998,12 +1232,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-23",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1015,12 +1258,21 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1032,6 +1284,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1049,6 +1310,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-14",
+   "early": {
+    "label": "early",
+    "window": "2026-11-23..2026-12-06 vs 2026-12-08..2026-12-21",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -1104,9 +1374,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -1184,9 +1454,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2570,9 +2840,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-09",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-13",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -2588,9 +2858,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-09",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-13",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3254,9 +3524,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-08",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-25",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -3272,9 +3542,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-08",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-25",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -3290,9 +3560,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-09",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3308,9 +3578,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-09",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3506,9 +3776,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3524,9 +3794,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3542,9 +3812,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3812,9 +4082,9 @@
    "index": {
     "before": "indexed",
     "before_crawl": "2026-12-07",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-13",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -3952,6 +4222,15 @@
    "to": "\"angel numbers mean\" → https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -3969,6 +4248,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -3986,6 +4274,15 @@
    "to": "7 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4003,12 +4300,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4020,6 +4326,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4037,6 +4352,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4054,6 +4378,15 @@
    "to": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -4071,6 +4404,15 @@
    "to": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4088,6 +4430,15 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
@@ -4105,6 +4456,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4122,6 +4482,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4139,6 +4508,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4156,6 +4534,15 @@
    "to": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4172,7 +4559,16 @@
    "from": "",
    "to": "6 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-09",
@@ -4182,6 +4578,15 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -4199,6 +4604,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -4216,6 +4630,15 @@
    "to": "7 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4233,6 +4656,15 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -4250,6 +4682,15 @@
    "to": "7 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4267,6 +4708,15 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4284,6 +4734,15 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -4301,12 +4760,21 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4317,7 +4785,16 @@
    "from": "",
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-09",
@@ -4326,7 +4803,16 @@
    "from": "",
    "to": "6 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-16"
+   "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-09",
@@ -4336,6 +4822,15 @@
    "to": "4 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-30",
@@ -4353,6 +4848,15 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4370,6 +4874,15 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -4387,12 +4900,21 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "technical",
+    "after_crawl": "2026-12-10",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -4404,6 +4926,15 @@
    "to": "2 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4421,6 +4952,15 @@
    "to": "\"Related: Gift Number Calculator: Discover Your 2026 Numerology Talents\" → https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4438,12 +4978,21 @@
    "to": "\"Related: Learn Numerology Free: 7-Step Life Path Guide\" → https://mysticaldigits.com/how-to-learn-numerology-free/ (no anchor phrase in any post); not visible ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4455,6 +5004,15 @@
    "to": "\"Related: Understanding Natal Astrology in 2026: How to Read Your Birth Chart Like…\" → https://mysticaldigits.com/demystifying-natal-astrology-understanding-you",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4472,6 +5030,15 @@
    "to": "\"Related: How Numerology Can Help You Manifest Your Dreams\" → https://mysticaldigits.com/how-numerology-can-help-you-manifest-your-dreams/ (no anchor phrase in ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4489,12 +5056,21 @@
    "to": "\"Related: How To Use Numerology To Make Better Decisions: 2026\" → https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/ (no anchor phrase i",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4506,6 +5082,15 @@
    "to": "\"Related: What Are My Astrology Houses? | Mystical Digits\" → https://mysticaldigits.com/what-are-my-astrology-houses/ (no anchor phrase in any post); not visibl",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4523,6 +5108,15 @@
    "to": "\"names changed\" → https://mysticaldigits.com/numerology-name-change-after-divorce/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4540,12 +5134,21 @@
    "to": "\"Related: Astrology Dream Interpretation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/astrology-and-dream-interpretation/ (no anchor phrase in an",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4557,6 +5160,15 @@
    "to": "\"angel number meaning\" → https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4574,6 +5186,15 @@
    "to": "\"Related: Virgo: 2026 Guide to Sept 12 Zodiac Sign Traits\" → https://mysticaldigits.com/zodiac-12-september-sign/ (no anchor phrase in any post); not visible on",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4591,6 +5212,15 @@
    "to": "\"relationship counseling\" → https://mysticaldigits.com/numerology-in-relationship-counseling/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4608,6 +5238,15 @@
    "to": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manif",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4625,12 +5264,21 @@
    "to": "\"Related: Astrology And Self Discovery Guide (2026 Insights)\" → https://mysticaldigits.com/astrology-and-self-discovery/ (no anchor phrase in any post); not vis",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4642,6 +5290,15 @@
    "to": "\"Chinese Zodiac\" → https://mysticaldigits.com/the-zodiac-signs-and-their-animals/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4659,12 +5316,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4675,7 +5341,16 @@
    "from": "",
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-17"
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-10",
@@ -4685,6 +5360,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-26",
@@ -4701,7 +5385,16 @@
    "from": "",
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-17"
+   "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-10",
@@ -4711,12 +5404,21 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4728,6 +5430,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4745,6 +5456,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4762,12 +5482,21 @@
    "to": "5 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4779,6 +5508,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -4796,6 +5534,15 @@
    "to": "4 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4813,6 +5560,15 @@
    "to": "1 links to a 404 fixed: pointed at the post with the same slug, or unlinked keeping the anchor text; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4830,6 +5586,15 @@
    "to": "\"Related: Gift Number Calculator: Discover Your 2026 Numerology Talents\" → https://mysticaldigits.com/how-to-calculate-your-gift-number-in-numerology/ (no ancho",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4847,12 +5612,21 @@
    "to": "\"Related: Learn Numerology Free: 7-Step Life Path Guide\" → https://mysticaldigits.com/how-to-learn-numerology-free/ (no anchor phrase in any post); not visible ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-11-22",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4864,12 +5638,21 @@
    "to": "\"Related: How To Use Numerology To Make Better Decisions: 2026\" → https://mysticaldigits.com/how-to-use-numerology-to-make-better-decisions/ (no anchor phrase i",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4881,6 +5664,15 @@
    "to": "\"Related: What Are My Astrology Houses? | Mystical Digits\" → https://mysticaldigits.com/what-are-my-astrology-houses/ (no anchor phrase in any post); not visibl",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4898,6 +5690,15 @@
    "to": "\"name changes\" → https://mysticaldigits.com/numerology-name-change-after-divorce/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4915,12 +5716,21 @@
    "to": "\"Related: Astrology Dream Interpretation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/astrology-and-dream-interpretation/ (no anchor phrase in an",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4932,6 +5742,15 @@
    "to": "\"Related: Crystal Numerology Manifestation: 2026 Guide | Mystical Digits\" → https://mysticaldigits.com/the-numerology-of-crystals-how-can-crystals-help-us-manif",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4949,12 +5768,21 @@
    "to": "\"Related: Astrology And Self Discovery Guide (2026 Insights)\" → https://mysticaldigits.com/astrology-and-self-discovery/ (no anchor phrase in any post); not vis",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -4966,6 +5794,15 @@
    "to": "\"Related: Soul Number Calculator: Discover Your True Path in 2026\" → https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/ (no anchor ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -4983,12 +5820,21 @@
    "to": "\"Related: Numerology Event Planning: Align Dates for Success [2026]\" → https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/ ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5000,12 +5846,21 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5017,6 +5872,15 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -5034,6 +5898,15 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5051,6 +5924,15 @@
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5068,6 +5950,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -5085,6 +5976,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5102,6 +6002,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5119,6 +6028,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5136,12 +6054,21 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-25",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-25",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5153,6 +6080,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5170,6 +6106,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5187,6 +6132,15 @@
    "to": "2 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -5203,7 +6157,16 @@
    "from": "",
    "to": "3 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
-   "status": "measuring: first full window after the change ends about 2027-01-18"
+   "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   }
   },
   {
    "date": "2026-12-11",
@@ -5213,6 +6176,15 @@
    "to": "\"Related: Soul Number Calculator: Discover Your True Path in 2026\" → https://mysticaldigits.com/calculate-your-soul-number-with-our-free-calculator/ (no anchor ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -5230,6 +6202,15 @@
    "to": "\"Baby Name Numerology\" → https://mysticaldigits.com/how-to-check-numerology-for-baby-names/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -5247,12 +6228,21 @@
    "to": "\"interpretive tradition\" → https://mysticaldigits.com/exploring-numerological-traditions-within-jewish-culture/; not visible on the live page yet, on a cache-by",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5264,6 +6254,15 @@
    "to": "\"Related: Master Numbers Astrology: 11, 22, 33 Meanings | Mystical Digits\" → https://mysticaldigits.com/astrology-and-master-numbers-meaning/ (no anchor phrase ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -5281,12 +6280,21 @@
    "to": "\"Related: Numerology Stress Management 2026: 7 Proven Steps\" → https://mysticaldigits.com/numerology-stress-management/ (no anchor phrase in any post); confirme",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5298,12 +6306,21 @@
    "to": "\"inner guide\" → https://mysticaldigits.com/dive-into-your-inner-dream-number/; not visible on the live page yet, on a cache-bypassing fetch; not confirmed on a ",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5315,6 +6332,15 @@
    "to": "SEO description written (the page's own first answer sentence); confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-30",
@@ -5332,6 +6358,15 @@
    "to": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-26",
@@ -5349,6 +6384,15 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
@@ -5366,6 +6410,15 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-23",
@@ -5383,12 +6436,21 @@
    "to": "every change confirmed on the live page",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-24",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-24",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5591,9 +6653,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -5625,9 +6687,9 @@
    "index": {
     "before": "unknown",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -6023,7 +7085,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6041,7 +7103,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-13",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6059,7 +7121,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-13",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6077,7 +7139,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-13",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6256,8 +7318,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "crawled",
-    "before_crawl": "2026-06-20",
+    "before": "discovered",
+    "before_crawl": "",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6274,8 +7336,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "crawled",
-    "before_crawl": "2026-06-20",
+    "before": "discovered",
+    "before_crawl": "",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6292,8 +7354,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "crawled",
-    "before_crawl": "2026-06-20",
+    "before": "discovered",
+    "before_crawl": "",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6346,8 +7408,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "crawled",
-    "before_crawl": "2026-12-01",
+    "before": "indexed",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6364,8 +7426,8 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "crawled",
-    "before_crawl": "2026-12-01",
+    "before": "indexed",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6383,7 +7445,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6401,7 +7463,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6419,7 +7481,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6599,7 +7661,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6617,7 +7679,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -6635,7 +7697,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -7661,7 +8723,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -7679,7 +8741,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -7697,7 +8759,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-30",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8507,7 +9569,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8525,7 +9587,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8543,7 +9605,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-09",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8615,7 +9677,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-07",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8633,7 +9695,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-07",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8651,7 +9713,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-07",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8723,7 +9785,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-07",
+    "before_crawl": "2026-12-13",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -8741,7 +9803,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-07",
+    "before_crawl": "2026-12-13",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -9010,7 +10072,7 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "unknown",
+    "before": "discovered",
     "before_crawl": "",
     "after": null,
     "after_crawl": null,
@@ -9028,7 +10090,7 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "unknown",
+    "before": "discovered",
     "before_crawl": "",
     "after": null,
     "after_crawl": null,
@@ -9046,7 +10108,7 @@
    "source": "crawl",
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
-    "before": "unknown",
+    "before": "discovered",
     "before_crawl": "",
     "after": null,
     "after_crawl": null,
@@ -10256,11 +11318,1076 @@
    "request_id": "b5acb51ceafc",
    "op_id": "5d452f4cd28c5dc8",
    "status": "measuring: first full window after the change ends about 2027-01-23"
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "type": "edit:title",
+   "from": "Psychic Number Calculator: Find Your Core Number",
+   "to": "Psychic Number Chart: Find Yours by Birthday",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-06-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "type": "edit:h1",
+   "from": "Psychic Number Calculator: Find Your Core Number",
+   "to": "Psychic Number: Find Yours by Birthday (1–31 Chart)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-06-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "type": "edit:meta",
+   "from": "Uncover your psychic number with our free calculator. Learn its meaning, traits, and how it guides your spiritual journey. Start exploring now!",
+   "to": "Find your psychic number (Moolank) from the day you were born. A chart for days 1 to 31, the planet and traits of each number, and what it cannot tell you.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-06-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/finding-the-perfect-marriage-date-with-numerology/",
+   "type": "edit:meta",
+   "from": "Celebrate your love on a cosmically aligned date! Explore the principles of numerology for wedding planning and find a date that amplifies love and happiness.",
+   "to": "How to calculate a wedding date number, what 1 to 9 are said to mean, and every Saturday in 2027 and 2028 sorted by number. Plus what research found.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-03",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/embrace-the-energy-unlocking-life-path-number-5/",
+   "type": "edit:h1",
+   "from": "Life Path Number 5: Traits, Love and Career",
+   "to": "Life Path Number 5: Meaning, Love, Career and Challenges",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-wisdom-of-chinese-numerology/",
+   "type": "edit:meta",
+   "from": "Chinese numerology explained: why 8 is lucky and 4 is avoided, the sound-based logic behind lucky numbers, and how it differs from Western numerology.",
+   "to": "Chinese numerology explained: why 8 is lucky and 4 is avoided, what 520 and 1314 mean, the Lo Shu square, and how it differs from a Life Path number.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-22",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+   "type": "edit:title",
+   "from": "Soul Urge Personal Profiles: Discover True Desires",
+   "to": "Soul Urge Number Meanings: 1–9, 11, 22 and 33",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+   "type": "edit:h1",
+   "from": "Soul Urge Personal Profiles: Discover True Desires",
+   "to": "Soul Urge Number: Meanings 1–9, 11, 22 and 33",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/soul-urge-personal-profiles/",
+   "type": "edit:meta",
+   "from": "Discover your soul's true desires with Soul Urge Personal Profiles. Learn how numerology reveals inner motivations and spiritual guidance. Explore now.",
+   "to": "What each Soul Urge number means, how to calculate yours from the vowels in your birth name, how to treat Y, and why two calculators can disagree.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+   "type": "edit:title",
+   "from": "Personal Year 7 Numerology: A Year of Reflection",
+   "to": "Personal Year 7 Numerology: Meaning and How to Use It",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+   "type": "edit:h1",
+   "from": "Personal Year 7 Numerology: A Year of Reflection",
+   "to": "Personal Year 7 in Numerology: Meaning, Dates and How to Use It",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/embrace-transformation-personal-year-7-numerology/",
+   "type": "edit:meta",
+   "from": "Ready for a transformation year? Discover the introspective themes, spiritual growth & self-discovery in Personal Year 7. Click to embrace the power of change!",
+   "to": "What a 7 Personal Year means in numerology, how to calculate it, which birthdays enter one in 2027 and 2028, and how to use a quieter year well.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+   "type": "edit:title",
+   "from": "Best Books to Learn Chaldean Numerology",
+   "to": "Best Books to Learn Chaldean Numerology (Real Titles)",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/best-books-to-learn-chaldean-numerology/",
+   "type": "edit:meta",
+   "from": "A guide to the best books for learning Chaldean numerology: what each covers, who it suits, and how Chaldean differs from the Pythagorean system.",
+   "to": "Five real books for learning Chaldean numerology, who each one suits, how to check a title exists before you buy, and a four-week study plan.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "indexed",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+   "type": "edit:title",
+   "from": "Master Numbers Love: Insider Guide to Romantic Dynamics",
+   "to": "Master Numbers in Love: 11, 22 and 33 Compatibility",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+   "type": "edit:h1",
+   "from": "Master Numbers in Love: How 11,22,33 Shape Bonds",
+   "to": "Master Numbers in Love: 11, 22 and 33 in Relationships",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-influence-of-master-numbers-in-love/",
+   "type": "edit:meta",
+   "from": "Curious about master numbers in love? Gain insights into the influence of master numbers on your romantic dynamics. Click to understand your relationships now!",
+   "to": "What Master Numbers 11, 22 and 33 are said to mean in love, which numbers suit them, how often they occur, and what to do when two of them meet.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-01-30",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "since": "2026-12-20",
+   "url": "https://mysticaldigits.com/in-numerology-what-does-11-mean/",
+   "type": "edit:meta",
+   "from": "Master number 11 in numerology: how it's calculated, why it's written 11/2, the intuitive and sensitive traits it describes, and its challenges.",
+   "to": "What 11 means in numerology: why it is a Master Number, when it reduces to 2, where it appears in a chart, and how 11:11 and the year 2027 fit in.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-01",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "type": "edit:title",
+   "from": "9 Ways to Learn Vedic Numerology at Home",
+   "to": "How to Learn Vedic Numerology at Home, Step by Step",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "type": "edit:h1",
+   "from": "9 Ways to Learn Vedic Numerology at Home",
+   "to": "How to Learn Vedic Numerology at Home: A Step-by-Step Start",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/how-to-learn-vedic-numerology-at-home/",
+   "type": "edit:meta",
+   "from": "Discover the ancient wisdom of Vedic Numerology. Learn how to calculate your life path number & gain insights into your destiny. Start your journey today!",
+   "to": "Learn Vedic numerology at home: calculate your Mulank and Bhagyank, match them to the nine planets, practise with examples and choose a real book.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+   "type": "edit:title",
+   "from": "8 Truths Why Astrology Is Nonsense in 2026",
+   "to": "Why Astrology Is Nonsense as Science: What Tests Found",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+   "type": "edit:h1",
+   "from": "8 Truths Why Astrology Is Nonsense in 2026",
+   "to": "Why Astrology Is Nonsense as Science: What the Tests Found",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/why-astrology-is-nonsense/",
+   "type": "edit:meta",
+   "from": "A practical guide to 8 truths why astrology is nonsense in 2026, with symbolic meanings, reflection prompts, planning ideas, and responsible limits for.",
+   "to": "Does astrology work? What Carlson's Nature test, the Barnum effect and a study of 52 students found, why horoscopes feel true, and what is left over.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
+   "type": "edit:title",
+   "from": "Numerology Anniversary Dates 2026: 7-Step Guide",
+   "to": "Anniversary Numerology: Read Your Wedding Date by Year",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
+   "type": "edit:h1",
+   "from": "Numerology Anniversary Dates 2026: 7-Step Guide",
+   "to": "Anniversary Numerology: How to Read Your Wedding Date Each Year",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-and-anniversary-date-selection/",
+   "type": "edit:meta",
+   "from": "A grounded guide to numerology anniversary dates 2026: 7-step guide, with meanings, examples, common mistakes, and reflection-first next steps without.",
+   "to": "Work out your marriage number, the number of your next anniversary and what 1 to 9 suggest for the celebration, with examples for 2027 and 2028.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+   "type": "edit:title",
+   "from": "Zodiac Signs 2026: Guide to Myths & Legends | Mystical Digits",
+   "to": "Zodiac Myths: The Story Behind Each of the 12 Signs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+   "type": "edit:h1",
+   "from": "Zodiac Signs 2026: Guide to Myths & Legends",
+   "to": "Zodiac Myths and Legends: The Story Behind Each of the 12 Signs",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-myths-and-legends-of-the-zodiac-signs/",
+   "type": "edit:meta",
+   "from": "A practical guide to zodiac signs 2026: guide to myths & legends | mystical digits, with symbolic meanings, reflection prompts, planning ideas, and.",
+   "to": "The Greek and Roman myths behind all 12 zodiac signs, from the golden ram of Aries to the two fish of Pisces, with the ancient source for each story.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+   "type": "edit:title",
+   "from": "Prime Numbers in Numerology: 2026 Spiritual Meaning Guide",
+   "to": "Prime Numbers in Numerology: Meaning and Examples",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+   "type": "edit:h1",
+   "from": "Prime Numbers in Numerology: 2026 Spiritual Meaning Guide",
+   "to": "Prime Numbers in Numerology: Meaning, List and Examples",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/the-role-of-prime-numbers-in-numerology/",
+   "type": "edit:meta",
+   "from": "Explore the mystical role of prime numbers in numerology and how they shape spiritual paths.",
+   "to": "What prime numbers mean in numerology, which birthdays and Master Numbers are prime, why 1 is not a prime, and where maths ends and symbolism begins.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "type": "edit:title",
+   "from": "Quantum Numerology Consciousness: Decoding the Universe's Code |…",
+   "to": "Numerology and Quantum Consciousness: What Physics Says",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "type": "edit:h1",
+   "from": "Quantum Numerology Consciousness: Decoding the Universe’s Code |…",
+   "to": "Numerology and Quantum Consciousness: What Physics Does and Does Not Say",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "type": "edit:meta",
+   "from": "Embark on a journey into the depths of consciousness and explore the fascinating relationship between numerology and quantum mechanics. Discover how.",
+   "to": "Does quantum physics support numerology? No. What theories of quantum consciousness really propose, where they are disputed, and what numerology can offer.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-21",
+   "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+   "type": "edit:h1",
+   "from": "Lottery Numbers Numerology: 2026 Guide to Winning Digits",
+   "to": "Lottery Numbers and Numerology: What It Can and Cannot Do",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-07",
+   "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+   "type": "edit:title",
+   "from": "Angel Number 888 Biblical Meaning | Mystical Digits",
+   "to": "888 Biblical Meaning: Is 888 the Number of Jesus?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-07",
+   "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+   "type": "edit:h1",
+   "from": "Angel Number 888 Biblical Meaning | Mystical Digits",
+   "to": "888 Biblical Meaning: Why 888 Is Linked to the Name of Jesus",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-07",
+   "url": "https://mysticaldigits.com/bible-meaning-of-888-angel-number/",
+   "type": "edit:meta",
+   "from": "A grounded guide to angel number 888 biblical meaning | mystical digits, including possible symbolic meanings, reflection prompts, common mistakes, and why.",
+   "to": "The Bible never mentions 888. The link is Greek letter values: the name Jesus adds up to 888. See the sum, 888 vs 777 and 666, and what 888 can mean.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-14",
+   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "type": "edit:title",
+   "from": "Life Path 7 Marriage Compatibility and Challenges",
+   "to": "Life Path 7 Marriage: Best Matches and Challenges",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-14",
+   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "type": "edit:h1",
+   "from": "Life Path 7 Marriage Compatibility and Challenges",
+   "to": "Life Path 7 Marriage: Who Should a 7 Marry?",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-14",
+   "url": "https://mysticaldigits.com/marriage-compatibility-life-path-number-seven/",
+   "type": "edit:meta",
+   "from": "Discover how Life Path 7 influences marriage. Learn about compatibility, challenges, and how to build a fulfilling partnership. Get expert insights now!",
+   "to": "Who should a Life Path 7 marry? Numerology groups 7 with 1 and 5. See every pairing, the usual friction points and questions to ask before marriage.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-24",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
+   "type": "edit:title",
+   "from": "Numerology Number 29 Meaning: Spiritual Insights [2026]",
+   "to": "Number 29 Numerology Meaning: 29/11 Explained",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
+   "type": "edit:h1",
+   "from": "Numerology Number 29 Meaning: Spiritual Insights [2026]",
+   "to": "Number 29 in Numerology: The 29/11 Meaning",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/decoding-the-significance-of-number-29-in-numerology/",
+   "type": "edit:meta",
+   "from": "Uncover the intuitive and imaginative nature of numerology number 29! Explore its connection to dreams, spirituality, and the power of the subconscious mind.",
+   "to": "Number 29 in numerology is read as 29/11: 2 + 9 = 11, a Master Number. See its spiritual meaning, birthday 29, Life Path 29/11 and worked examples.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "discovered",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
+   "type": "edit:title",
+   "from": "Twin Flame Numerology: Reflective Patterns, Limits, and Relationship Safety | Mystical Digits",
+   "to": "Twin Flame Numbers: Reunion Numbers and Meanings",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
+   "type": "edit:h1",
+   "from": "Twin Flame Numerology: Life Path Patterns, Signs & Cautions",
+   "to": "Twin Flame Numbers: 1111, 222 and the “Reunion” Numbers Explained",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-numerology-of-twin-flames-what-your-numbers-reveal-about-your-soulmate/",
+   "type": "edit:meta",
+   "from": "Use twin flame numerology only as reflective language, not proof of destiny or a reason to ignore communication, consent, safety, or therapy.",
+   "to": "Which numbers are linked to twin flames and reunion? 1111, 222, 1212 and more, what they mean, how to compare Life Paths, and what numbers can’t tell you.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-30",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "type": "edit:title",
+   "from": "Zodiac Animals: 12 Signs, Birth Years & Meanings (2026 Guide)",
+   "to": "Zodiac Signs and Their Animals: Western and Chinese",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "type": "edit:h1",
+   "from": "Chinese Zodiac Animals: The 12 Signs and Year Dates",
+   "to": "Zodiac Signs and Their Animals: Western and Chinese",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "type": "edit:meta",
+   "from": "All 12 zodiac animals explained — Western sign animals and Chinese zodiac animals with birth-year charts, symbolism and compatibility between signs.",
+   "to": "What animal is each zodiac sign? All 12 Western signs with their symbols, the 12 Chinese zodiac animals in order, and how to find your animal year.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "unknown",
+    "before_crawl": "",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
+   "type": "edit:title",
+   "from": "What Zodiac Sign Was Jesus? Biblical Astrology Explained",
+   "to": "What Zodiac Sign Was Jesus? Capricorn, Pisces or Aries",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
+   "type": "edit:h1",
+   "from": "What Zodiac Sign Was Jesus? Biblical Astrology Explained",
+   "to": "What Zodiac Sign Was Jesus? What the Evidence Can and Cannot Say",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/what-zodiac-sign-was-jesus/",
+   "type": "edit:meta",
+   "from": "A practical guide to what zodiac sign was jesus? biblical astrology explained, with symbolic meanings, reflection prompts, planning ideas, and responsible.",
+   "to": "Was Jesus a Capricorn, Pisces or Aries? His birth date is not recorded. See the Sun sign for each proposed date, and why Pisces and Leo come up.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-23",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
+   "type": "edit:title",
+   "from": "Biblical Meaning of Number 10: 2026 Guide to Completeness",
+   "to": "Biblical Meaning of Number 10: Verses and Symbolism",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
+   "type": "edit:h1",
+   "from": "Biblical Meaning of Number 10: 2026 Guide to Completeness",
+   "to": "Biblical Meaning of the Number 10: Law, Testing and Completeness",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "since": "2026-12-06",
+   "url": "https://mysticaldigits.com/biblical-meaning-of-number-10-numerology/",
+   "type": "edit:meta",
+   "from": "Biblical meaning of 10 finally unlocked! Struggling to understand? Discover its divine significance & spiritual power. Learn how today!",
+   "to": "What the number 10 means in the Bible: the Ten Commandments, plagues, tithe and ten virgins, with verses, plus 10 in Hebrew and in numerology.",
+   "source": "crawl",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-11-26",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "url": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
+   "type": "fix:internal_links",
+   "from": "",
+   "to": "\"money habits\" → https://mysticaldigits.com/career-best-suited-for-life-path-5/; confirmed on a cache-bypassing fetch",
+   "source": "fixer",
+   "intervention_id": "42c18ceb60010a0e1bb1eeb360acfcf9",
+   "workflow_run": "52214959143",
+   "request_id": "d1bfd66b9735",
+   "op_id": "8d321ed3b18c834d",
+   "status": "measuring: first full window after the change ends about 2027-02-04",
+   "index": {
+    "before": "crawled",
+    "before_crawl": "2026-07-19",
+    "after": null,
+    "after_crawl": null,
+    "crawled_since": null,
+    "unreadable": false
+   }
   }
  ],
  "by_type": {
   "edit:meta": {
-   "changes": 108,
+   "changes": 129,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -10278,13 +12405,13 @@
    "early": 18
   },
   "fix:internal_links": {
-   "changes": 70,
+   "changes": 71,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 2
+   "early": 33
   },
   "fix:meta_trim": {
    "changes": 8,
@@ -10293,7 +12420,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 8
   },
   "fix:internal_redirect": {
    "changes": 110,
@@ -10302,7 +12429,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 60
   },
   "action:docs pass": {
    "changes": 2,
@@ -10323,7 +12450,7 @@
    "early": 1
   },
   "edit:h1": {
-   "changes": 99,
+   "changes": 118,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -10332,7 +12459,7 @@
    "early": 0
   },
   "edit:title": {
-   "changes": 125,
+   "changes": 143,
    "measured": 0,
    "confounded": 0,
    "median_lift": null,
@@ -10347,7 +12474,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 11
   },
   "fix:content_tier_a": {
    "changes": 8,
@@ -10356,7 +12483,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 6
   },
   "fix:seo_description": {
    "changes": 1,
@@ -10365,7 +12492,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 1
   },
   "fix:seo_title": {
    "changes": 1,
@@ -10374,22 +12501,22 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 1
   }
  },
  "works": {
   "internal_links": {
-   "units": 39,
-   "mixed": 36,
-   "confounded": 3,
-   "waiting": 3,
+   "units": 40,
+   "mixed": 38,
+   "confounded": 2,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 3,
+    "waiting": 1,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
-    "mixed": 36,
+    "confounded": 2,
+    "mixed": 37,
     "crawl": {
      "n": 0,
      "clusters": 0,
@@ -10430,19 +12557,19 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (3 still in their window, 36 mixed with other changes, 3 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 38 mixed with other changes, 2 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 93,
    "mixed": 76,
    "confounded": 17,
-   "waiting": 17,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 15,
+    "waiting": 3,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 2,
+    "confounded": 14,
     "mixed": 76,
     "crawl": {
      "n": 0,
@@ -10484,19 +12611,19 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (17 still in their window, 76 mixed with other changes, 17 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 76 mixed with other changes, 17 overlap a Google update)"
   },
   "internal_404": {
    "units": 11,
    "mixed": 9,
    "confounded": 2,
-   "waiting": 2,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 2,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 0,
+    "confounded": 2,
     "mixed": 9,
     "crawl": {
      "n": 0,
@@ -10538,7 +12665,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (2 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 9 mixed with other changes, 2 overlap a Google update)"
   },
   "meta_trim": {
    "units": 8,
@@ -10651,9 +12778,9 @@
   },
   "faq_schema": {
    "units": 18,
-   "mixed": 17,
-   "confounded": 1,
-   "waiting": 1,
+   "mixed": 18,
+   "confounded": 0,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -10701,7 +12828,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (1 still in their window, 17 mixed with other changes, 1 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 18 mixed with other changes, 0 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -11045,7 +13172,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -11061,127 +13188,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_title": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "seo_description": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -11205,6 +13214,118 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_description": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "seo_title": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -11218,6 +13339,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -11241,9 +13396,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -11254,6 +13417,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -11277,6 +13474,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -11292,6 +13497,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null

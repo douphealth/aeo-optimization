@@ -1,12 +1,11 @@
 {
- "day": "2026-12-27",
+ "day": "2026-12-28",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
   "internal_404": 1,
-  "internal_links": 1,
-  "meta_trim": 1
+  "internal_redirect": 2
  },
  "used": {},
  "done": [
@@ -25,28 +24,12 @@
    "granted": true
   },
   {
-   "kind": "internal_links",
-   "url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "value": 1.65,
-   "basis": "planned fix",
-   "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
-   "granted": true
-  },
-  {
-   "kind": "meta_trim",
-   "url": "https://micegoneguide.com/how-to-get-rid-of-mice-in-apartment/",
-   "value": 1.65,
-   "basis": "planned fix",
-   "target": null,
-   "granted": true
-  },
-  {
    "kind": "internal_redirect",
    "url": "https://micegoneguide.com/about-us/",
    "value": 0.0,
    "basis": "planned fix",
    "target": null,
-   "granted": false
+   "granted": true
   },
   {
    "kind": "internal_redirect",
@@ -54,16 +37,8 @@
    "value": 0.0,
    "basis": "planned fix",
    "target": null,
-   "granted": false
-  },
-  {
-   "kind": "meta_trim",
-   "url": "https://micegoneguide.com/about-us/",
-   "value": 0.0,
-   "basis": "planned fix",
-   "target": null,
-   "granted": false
+   "granted": true
   }
  ],
- "bids_total": 6
+ "bids_total": 3
 }

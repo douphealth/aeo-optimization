@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "mode": "period-over-period (api)",
  "property": "sc-domain:frenchyfab.com",
  "window": [
-  "2026-11-21",
-  "2026-12-18"
+  "2026-11-28",
+  "2026-12-25"
  ],
  "prior": [
-  "2026-10-24",
-  "2026-11-20"
+  "2026-10-31",
+  "2026-11-27"
  ],
  "summary": {
   "source": "property totals (--totals)",
   "clicks": 0,
   "clicks_prior": 0,
-  "impressions": 40,
-  "impressions_prior": 115,
-  "position": 31.45,
-  "position_prior": 5.51,
+  "impressions": 51,
+  "impressions_prior": 96,
+  "position": 27.2,
+  "position_prior": 9.12,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -64,20 +64,7 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 29.2
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "best harness for frenchies",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 45.0
+     "position": 26.0
     }
    },
    "countries": [],
@@ -95,8 +82,21 @@
    },
    "countries": [],
    "note": ""
+  },
+  {
+   "query": "french bulldog breathing fast",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 24.5
+    }
+   },
+   "countries": [],
+   "note": ""
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+ "held": ""
 }

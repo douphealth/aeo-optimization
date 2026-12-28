@@ -1,0 +1,35 @@
+{
+ "site": "plantastichaven.com",
+ "update": "December 2026 core update",
+ "pre": {
+  "start": "2026-11-25",
+  "end": "2026-12-07",
+  "clicks": 20,
+  "impressions": 8449
+ },
+ "post": {
+  "start": "2026-12-19",
+  "end": "2026-12-25",
+  "clicks": 12,
+  "impressions": 4333
+ },
+ "change_pct": 11.4,
+ "pages": [
+  {
+   "url": "https://plantastichaven.com/dripping-water-in-philodendron-plants/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  },
+  {
+   "url": "https://plantastichaven.com/how-cold-can-philodendron-tolerate/",
+   "pre_clicks": 2,
+   "post_clicks": 0,
+   "change": -100.0
+  }
+ ],
+ "note": "Clicks per day, 13 days before the rollout vs 7 days after it ended (Search Console web search, all countries). The change coincides with the update window; it is not proof the update caused it. It includes the December 2026 spam update: those rollouts fall between the two windows, so they are measured here once, not separately.",
+ "includes": [
+  "December 2026 spam update"
+ ]
+}

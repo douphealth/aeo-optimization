@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "mode": "period-over-period (api)",
  "property": "sc-domain:mysticaldigits.com",
  "window": [
-  "2026-11-21",
-  "2026-12-18"
+  "2026-11-28",
+  "2026-12-25"
  ],
  "prior": [
-  "2026-10-24",
-  "2026-11-20"
+  "2026-10-31",
+  "2026-11-27"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 1,
-  "clicks_prior": 0,
-  "impressions": 511,
-  "impressions_prior": 34,
-  "position": 52.08,
-  "position_prior": 26.23,
+  "clicks": 0,
+  "clicks_prior": 1,
+  "impressions": 50,
+  "impressions_prior": 495,
+  "position": 19.4,
+  "position_prior": 53.86,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -45,57 +45,52 @@
    "note": ""
   },
   {
-   "query": "0707 angel number meaning",
+   "query": "life path number 3",
    "clicks": 0,
    "devices": {
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 66.0
+     "position": 27.0
     }
    },
    "countries": [],
    "note": ""
   },
   {
-   "query": "0808 angel number meaning",
+   "query": "numerology name calculator with date of birth chaldean",
    "clicks": 0,
    "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 88.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "111 angel number career",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 48.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "111 angel number meaning love",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 58.33
-    },
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 67.0
+     "position": 61.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "sequential numbers meaning",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 96.0
+    }
+   },
+   "countries": [],
+   "note": ""
+  },
+  {
+   "query": "synchronicity numbers meaning",
+   "clicks": 0,
+   "devices": {
+    "desktop": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 70.0
     }
    },
    "countries": [],
@@ -103,5 +98,5 @@
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+ "held": ""
 }

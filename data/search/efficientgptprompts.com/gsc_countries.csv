@@ -1,17 +1,19 @@
 query,country,clicks,impressions,position
-short story writing prompts unusual setting,usa,1,1,3
-absurd writing,usa,0,1,52
+short story writing prompts unusual setting,usa,1,2,4
+...,ind,0,2,8
+absurd writing,usa,0,2,66
 absurdres prompt meaning,mex,0,1,7
 adventure plot ideas,gbr,0,1,5
 adventure story ideas,usa,0,3,7.67
 aeo prompts short form,usa,0,1,8
 ai consultancy project template,gbr,0,9,93.89
 ai prompt libraries for customer service workflows,usa,0,1,93
-ai prompt library for business,usa,0,23,91.74
+ai prompt library for business,usa,0,23,91.87
 ai prompt library for business and process management,nld,0,1,88
-ai prompt services,irl,0,8,65.75
+ai prompt services,gbr,0,1,84
+ai prompt services,irl,0,10,67.4
 ai prompt services,usa,0,11,61.55
-ai prompt templates,usa,0,13,4.77
+ai prompt templates,usa,0,10,3.4
 ai prompts for consultants,arg,0,1,58
 ai prompts for consultants,bra,0,1,41
 ai prompts for consultants,usa,0,2,89
@@ -32,7 +34,7 @@ boarding school writing prompts,kor,0,1,6
 books that break the fourth wall,usa,0,2,7.5
 breaking the fourth wall,irl,0,1,2
 breaking the fourth wall examples,usa,0,2,69
-business ai prompt library,usa,0,4,85.5
+business ai prompt library,usa,0,5,87.6
 business prompt library,usa,0,2,91.5
 can star-crossed lovers ever be together,bgd,0,1,40
 can you give me 10 writing prompts that start with a weird text message and then slowly turns into a mystery,usa,0,2,3.5
@@ -40,7 +42,7 @@ character dialogue prompts,usa,0,1,72
 characters breaking the 4th wall,are,0,2,10.5
 chat gpt prompt library,usa,0,3,87.67
 chat gpt prompts library,usa,0,1,90
-chatgpt prompt library,usa,0,21,91.67
+chatgpt prompt library,usa,0,19,92.11
 chatgpt prompt library.,usa,0,1,93
 chatgpt prompts library,usa,0,4,88.25
 claude for contract review,dza,0,1,79
@@ -54,13 +56,14 @@ common morals of stories,usa,0,1,57
 cool historical events to write about,usa,0,1,57
 create a prompt template for an engagement email,usa,0,3,78.67
 create the sales email prompt template i don't have sales,usa,0,1,79
-creative writing prompt family,usa,0,2,90.5
 creative writing prompts family,usa,0,6,45.17
+cta copy,usa,0,1,100
 dialogue prompts,gbr,0,1,53
 dialogue prompts,ind,0,2,51
-dialogue prompts,usa,0,1,70
+dialogue prompts,usa,0,3,75
 dialogue prompts for writing,usa,0,2,77.5
 dialogue writing prompts,ind,0,1,91
+dialogue writing prompts,usa,0,2,81.5
 drama story ideas,usa,0,2,7
 easy history topics to write about,aus,0,1,57
 email prompt example,usa,0,1,92
@@ -69,23 +72,20 @@ enterprise ai prompts,usa,0,1,4
 enterprise prompt library,usa,0,2,91
 environment prompt,usa,0,3,11.67
 examples of morals in stories,gbr,0,1,82
-examples of morals in stories,usa,0,21,67
+examples of morals in stories,usa,0,22,67.18
 examples of star crossed lovers,gbr,0,1,97
 examples of star crossed lovers,usa,0,2,85.5
 examples of star-crossed lovers,usa,0,2,43
-family conflict drama scripts,ind,0,1,6
 family conflict drama scripts,jpn,0,1,2
 family drama plot examples,usa,0,2,10
 family drama plot ideas,slv,0,1,35
 family drama plot structures,usa,0,1,4
-family drama plot structures,uzb,0,1,9
 family drama script,bra,0,1,3
 family drama storytelling,usa,0,1,8
 family drama storytelling techniques,bgd,0,1,8
 family drama storytelling techniques,pak,0,1,6
 family drama storytelling techniques,usa,0,4,7.5
 family drama storytelling tips,isr,0,1,7
-family drama storytelling tips,per,0,1,4
 family drama themes,ind,0,1,7
 family drama themes,usa,0,4,7.5
 family drama themes and narratives,usa,0,1,3
@@ -106,7 +106,7 @@ fourth wall breaks,nld,0,1,71
 fourth wall breaks,swe,0,1,81
 fun historical events to write about,usa,0,1,44
 futuristic answer,pak,0,1,83
-gemini prompt library,usa,0,29,79.55
+gemini prompt library,usa,0,31,79.68
 good morals for stories,gbr,0,1,80
 good morals for stories,usa,0,3,6
 gpt prompt library,usa,0,3,91.33
@@ -118,8 +118,6 @@ historical prompt review,arg,0,1,9
 historical topics to write about,usa,0,1,51
 history writing prompts for high school,usa,0,1,4
 horror prompt,usa,0,2,4
-horror story prompt,usa,0,1,4
-horror writing prompt,usa,0,1,4
 how to break the fourth wall in writing,usa,0,1,4
 how to create family drama scenes,usa,0,1,4
 how to find the moral of a story,usa,0,1,77
@@ -174,14 +172,14 @@ nature essay topics,gbr,0,1,87
 nature essay topics,usa,0,2,82.5
 nature journal ideas,usa,0,1,93
 nature journal prompts,usa,0,1,91
-nature journaling prompts,ind,0,2,72.5
+nature journaling prompts,ind,0,1,79
 nature journaling prompts,usa,0,1,2
 nature writing prompts,gbr,0,1,2
 nature writing prompts,ind,0,1,84
 outreach email sample,usa,0,1,11
 prompt analyzer,usa,0,4,16
 prompt copy example,usa,0,1,96
-prompt delivery,gbr,0,17,87.65
+prompt delivery,gbr,0,15,87.67
 prompt email,ind,0,1,72
 prompt evaluation meaning,pak,0,1,77
 prompt grader,kor,0,1,4
@@ -192,10 +190,10 @@ prompt library chatgpt,usa,0,2,83
 prompt library for business,usa,0,12,92.33
 prompt library for gemini,phl,0,1,72
 prompt library gpt,usa,0,2,88
-prompt rater,usa,0,8,62.75
+prompt rater,usa,0,7,62.57
 prompt score,ind,0,8,69
-prompt score,ita,0,5,46
-prompt score,usa,0,40,72.15
+prompt score,ita,0,6,45
+prompt score,usa,0,37,71.76
 prompt service delivery,ken,0,1,84
 prompt template library,usa,0,8,93.38
 prompt templates for ai,usa,0,1,2
@@ -204,7 +202,7 @@ prompts hero,deu,0,1,1
 prompts library tg,ssd,0,1,72
 quarter earnings analysis ai prompt,usa,0,1,2
 quest ideas for a story,usa,0,1,72
-rate this prompt,usa,0,16,75.12
+rate this prompt,usa,0,14,74.21
 rating prompt,usa,0,1,99
 scene prompts,ind,0,1,58
 scene writing prompts,usa,0,1,74
@@ -225,7 +223,7 @@ small towns hold big secrets,ind,0,5,4.8
 small towns hold big secrets,npl,0,1,4
 small towns hold big secrets,pak,0,1,7
 small towns hold big secrets,pse,0,1,4
-small towns hold big secrets,usa,0,7,5.57
+small towns hold big secrets,usa,0,6,5.5
 social prompts,usa,0,1,11
 star crossed lovers examples,usa,0,6,18.83
 star-crossed lovers trope,kaz,0,1,70

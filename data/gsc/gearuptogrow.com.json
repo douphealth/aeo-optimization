@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "mode": "period-over-period (api)",
  "property": "sc-domain:gearuptogrow.com",
  "window": [
-  "2026-11-21",
-  "2026-12-18"
+  "2026-11-28",
+  "2026-12-25"
  ],
  "prior": [
-  "2026-10-24",
-  "2026-11-20"
+  "2026-10-31",
+  "2026-11-27"
  ],
  "summary": {
   "source": "property totals (--totals)",
-  "clicks": 4,
+  "clicks": 5,
   "clicks_prior": 5,
-  "impressions": 3248,
-  "impressions_prior": 1095,
-  "position": 31.67,
-  "position_prior": 43.92,
+  "impressions": 3606,
+  "impressions_prior": 1597,
+  "position": 33.96,
+  "position_prior": 34.28,
   "low_volume": true,
   "low_volume_threshold": 1000
  },
@@ -25,63 +25,39 @@
   "critical": 0,
   "high": 0,
   "medium": 0,
-  "unrated": 6
+  "unrated": 4
  },
  "low_volume": true,
  "items": [
   {
-   "type": "page1_opportunity",
-   "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-   "query": "time blocking",
-   "priority": "unrated",
-   "est_clicks": 22.0,
-   "basis": "est.",
-   "evidence": "position 9.18 · 375 impr. · 0 clicks",
-   "action": "Push \"time blocking\" from position 9.18 onto page 1: expand /productivity/time-blocking-guide/ and add internal links."
-  },
-  {
    "type": "rising_query",
-   "page": "https://gearuptogrow.com/productivity/time-blocking-guide/",
-   "query": "time blocking",
+   "page": "https://gearuptogrow.com/habits/",
+   "query": "habit formation",
    "priority": "unrated",
-   "est_clicks": 5.4,
+   "est_clicks": 7.5,
    "basis": "est.",
-   "evidence": "Impr +250%, pos ↓1.2",
-   "action": "Build on momentum for \"time blocking\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+   "evidence": "New this period",
+   "action": "Build on momentum for \"habit formation\": strengthen the ranking page or create a dedicated page."
   },
   {
    "type": "rising_query",
    "page": "https://gearuptogrow.com/productivity/",
    "query": "productivity hub",
    "priority": "unrated",
-   "est_clicks": 0.8,
+   "est_clicks": 0.7,
    "basis": "est.",
-   "evidence": "Impr +968%, pos ↑1.6",
-   "action": "Build on momentum for \"productivity hub\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+   "evidence": "Impr +843%, pos ↓0.3",
+   "action": "Build on momentum for \"productivity hub\": strengthen the ranking page or create a dedicated page."
   },
   {
    "type": "rising_query",
    "page": "https://gearuptogrow.com/productivity/context-switching/",
    "query": "reduce context switching slack teams",
    "priority": "unrated",
-   "est_clicks": 0.2,
+   "est_clicks": 0.3,
    "basis": "est.",
-   "evidence": "Impr +1700%, pos ↑30.9",
-   "action": "Build on momentum for \"reduce context switching slack teams\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
-  },
-  {
-   "type": "rising_query",
-   "page": "https://gearuptogrow.com/productivity/weekly-review-checklist/",
-   "query": "weekly review",
-   "priority": "unrated",
-   "est_clicks": 0.2,
-   "basis": "est.",
-   "evidence": "Impr +300%, pos ↑10.4",
-   "action": "Build on momentum for \"weekly review\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+   "evidence": "Impr +10000%, pos ↑14.8",
+   "action": "Build on momentum for \"reduce context switching slack teams\": strengthen the ranking page or create a dedicated page."
   },
   {
    "type": "rising_query",
@@ -90,9 +66,8 @@
    "priority": "unrated",
    "est_clicks": 0.1,
    "basis": "est.",
-   "evidence": "Impr +107%, pos ↑18.4",
-   "action": "Build on momentum for \"context switching in communication\": strengthen the ranking page or create a dedicated page.",
-   "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+   "evidence": "Impr +75%, pos ↑11.5",
+   "action": "Build on momentum for \"context switching in communication\": strengthen the ranking page or create a dedicated page."
   }
  ],
  "declining_source": "page totals",
@@ -104,12 +79,12 @@
     "desktop": {
      "clicks": 1,
      "share": 1.0,
-     "position": 26.38
+     "position": 32.14
     },
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 24.85
+     "position": 24.9
     }
    },
    "countries": [
@@ -119,6 +94,19 @@
      "share": 1.0
     }
    ],
+   "note": "Desktop pos 32.1 vs mobile 24.9"
+  },
+  {
+   "query": "accidental spacing review",
+   "clicks": 0,
+   "devices": {
+    "mobile": {
+     "clicks": 0,
+     "share": 0.0,
+     "position": 7.0
+    }
+   },
+   "countries": [],
    "note": ""
   },
   {
@@ -128,12 +116,12 @@
     "desktop": {
      "clicks": 0,
      "share": 0.0,
-     "position": 36.25
+     "position": 43.33
     },
     "mobile": {
      "clicks": 0,
      "share": 0.0,
-     "position": 32.5
+     "position": 26.0
     }
    },
    "countries": [],
@@ -147,19 +135,6 @@
      "clicks": 0,
      "share": 0.0,
      "position": 52.0
-    }
-   },
-   "countries": [],
-   "note": ""
-  },
-  {
-   "query": "active recall definition",
-   "clicks": 0,
-   "devices": {
-    "desktop": {
-     "clicks": 0,
-     "share": 0.0,
-     "position": 7.0
     }
    },
    "countries": [],
@@ -180,5 +155,5 @@
   }
  ],
  "not_evaluated": [],
- "held": "held: December 2026 core update settling: held until Search Console data reaches 2026-12-25 (through 2026-12-18 now)"
+ "held": ""
 }

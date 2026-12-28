@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -9,9 +9,9 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 149 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
 - Open actions: 17
-- Google index: 42/139 sitemap URLs indexed (30%) · 46 crawled-not-indexed · 37 discovered · 11 unknown (inspected 2026-12-21)
-- Search Console 2026-11-21..2026-12-18: 1 clicks · 511 impressions · position 52.1 · 0 findings (period-over-period (api))
-- 90-day plan: +1300 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Google index: 46/149 sitemap URLs indexed (31%) · 45 crawled-not-indexed · 40 discovered · 15 unknown (inspected 2026-12-28)
+- Search Console 2026-11-28..2026-12-25: 0 clicks · 50 impressions · position 19.4 · 0 findings (period-over-period (api))
+- 90-day plan: +1717 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
@@ -26,23 +26,24 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 | 226 | fix broken internal link on 4 new/updated page(s), e.g. /how-to-use-astrology-dice/ | publish-to-index | agent | open | 2026-12-03 |  |
 | 335 | fix og:image on 1 new/updated page(s), e.g. /angel-number-222-meaning-in-love-twin-flames-career/ | publish-to-index | owner | open | 2026-12-13 |  |
 | 354 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-zodiac-signs-in-other-cultures/ | monetization | grouped | open | 2026-12-14 |  |
+| 420 | add a relevant affiliate recommendation, display ads or an email opt-in on /chaldean-numerology-calculator/ | monetization | grouped | open | 2026-12-28 |  |
 | 22 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /best-numerology-calculator/ | monetization | grouped | open | 2026-11-28 |  |
 | 278 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
-| 88 | concentrate: Google indexes 42 of 139 URLs (30%). Merge or noindex the weakest 6 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
-| 89 | 48 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
-| 109 | add internal links to 24 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
-| 115 | 3 pages Google last crawled with noindex or an error (2026-06-16 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
-| 122 | Bing indexes 3,496 URLs but the sitemap lists 139: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
+| 88 | concentrate: Google indexes 46 of 149 URLs (31%). Merge or noindex the weakest 6 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | watch | open | 2026-11-30 |  |
+| 89 | 55 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 109 | add internal links to 22 pages that need them (plan: data/links/mysticaldigits.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
+| 115 | 3 pages Google last crawled with noindex or an error (2026-11-24 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed | index:stale_verdicts | agent | open | 2026-11-30 |  |
+| 122 | Bing indexes 3,477 URLs but the sitemap lists 149: list the extra URL patterns (Bing Webmaster > Site Explorer) and decide 410, noindex or keep for each pattern | bing:bing_bloat | watch | open | 2026-11-30 |  |
 | 259 | 445 of 560 published posts (80%) are live outside the sitemap; 16 of 20 sampled answer noindex (est. 356 noindexed, medium confidence): decide per group in the  | index:noindex_live | grouped | open | 2026-12-07 |  |
-| 268 | 301-merge 29 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-07 |  |
-| 269 | decide on 366 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
-| 304 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com | group:monetization | owner | open | 2026-12-10 |  |
+| 268 | 301-merge 36 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-07 |  |
+| 269 | decide on 358 live posts outside the sitemap with no search history, links or twin (scaled or legacy): 410 them, or keep them noindexed | triage:noindex | watch | open | 2026-12-07 |  |
+| 304 | Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com | group:monetization | owner | open | 2026-12-10 |  |
 | 331 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 378 | drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | open | 2026-12-21 |  |
-| 379 | 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | grouped | open | 2026-12-21 |  |
-| 382 | lift noindex (and list in the sitemap) on the 50 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
-| 394 | lift noindex (and list in the sitemap) on the 50 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-22 |  |
+| 382 | lift noindex (and list in the sitemap) on the 51 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
+| 394 | lift noindex (and list in the sitemap) on the 51 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-22 |  |
 | 402 | 3 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://mysticaldigits.com | fix | owner | open | 2026-12-27 |  |
+| 379 | 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | owner | done | 2026-12-21 | 2026-12-28 |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | owner | done | 2026-12-14 | 2026-12-21 |
 | 224 | shorten the meta description on 1 new/updated page(s), e.g. /numerology-house-number-1-meaning/ | publish-to-index | watch | done | 2026-12-03 | 2026-12-18 |
 | 87 | drop 4 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages | index:utility_in_sitemap | watch | done | 2026-11-30 | 2026-12-14 |
@@ -73,23 +74,23 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+1300 organic clicks a month** across 24 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+1717 organic clicks a month** across 22 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
-- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /how-to-pick-lottery-numbers-using-numerology/ from /a-comprehensive-guide-to-understanding-numerology/)
-  - link /how-to-pick-lottery-numbers-using-numerology/ from /a-comprehensive-guide-to-understanding-numerology/ · +474/mo adj. · 35% conf. · 1w
-  - link /calculate-your-birthdays-hidden-secrets-with-numerology/ from /calculate-your-birthdays-hidden-secrets-numerology/ · +416/mo adj. · 35% conf. · 1w
-  - link /career-best-suited-for-life-path-5/ from /angel-number-333-meaning-in-career-and-money/ · +411/mo adj. · 35% conf. · 1w
-  - drop 3 utility URLs (search, archive, legal, contact) from the sitemap; Google will not index them and they dilute crawl of content pages · +0/mo adj. · 50% conf. · 1w
+- Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /how-to-pick-lottery-numbers-using-numerology/ from /the-numerology-of-your-money-how-to-attract-abundanc)
+  - link /how-to-pick-lottery-numbers-using-numerology/ from /the-numerology-of-your-money-how-to-attract-abundance/ · +469/mo adj. · 35% conf. · 1w
+  - link /the-role-of-prime-numbers-in-numerology/ from /revealing-the-mysteries-of-19-numerology/ · +423/mo adj. · 35% conf. · 1w
+  - link /esoteric-numerology-spiritual-pathways/ from /decoding-the-hidden-meanings-of-number-fourteen/ · +414/mo adj. · 35% conf. · 1w
+  - link /career-best-suited-for-life-path-5/ from /angel-number-555-meaning-love-career-money/ · +411/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 48 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link )
-  - 48 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
-  - 3 pages Google last crawled with noindex or an error (2026-06-16 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 3 pages Google last crawled with noindex or an error (2026-11-24 to 2026-12-10) are indexable now: get them re)
+  - 3 pages Google last crawled with noindex or an error (2026-11-24 to 2026-12-10) are indexable now: get them recrawled (fresh sitemap lastmod · +0/mo adj. · 30% conf. · 2w
+  - 55 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
   - 445 of 560 published posts (80%) are live outside the sitemap; 16 of 20 sampled answer noindex (est. 356 noindexed, medium confidence): deci · +0/mo adj. · 30% conf. · 2w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 42 of 139 URLs (30%). Merge or noindex the weakest 6 (thin or low-scoring) and point internal links at the best  · +0/mo adj. · 30% conf. · 4w
+  - concentrate: Google indexes 46 of 149 URLs (31%). Merge or noindex the weakest 6 (thin or low-scoring) and point internal links at the best  · +0/mo adj. · 30% conf. · 4w
 
 **AI visibility** (not valued in clicks)
 - #286 owner: unpublished or noindexed: confirm the 2 page(s) that left the sitemap are meant to be gone, e.g. https://mysticaldigits.com/advanced-techniq · P3 · est. +0 clicks/28d, None conf.
@@ -97,8 +98,8 @@ Non-overlapping estimate: **+1300 organic clicks a month** across 24 pages after
 - #304 owner: Monetization: 4 page ideas to decide (an affiliate pick, ads or an opt-in) on mysticaldigits.com · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #49 owner: shorten the title on 40 new/updated page(s), e.g. /understanding-the-essence-decoding-numerology-6/ · P3 · est. 40 pages, None conf.
-- #226 agent: fix broken internal link on 4 new/updated page(s), e.g. /zodiac-12-september-sign/ · P4 · est. 4 pages, None conf.
+- #49 owner: shorten the title on 39 new/updated page(s), e.g. /numerology-spiritual-practices/ · P3 · est. 39 pages, None conf.
+- #226 agent: fix broken internal link on 4 new/updated page(s), e.g. /how-to-use-astrology-dice/ · P4 · est. 4 pages, None conf.
 - #335 owner: fix og:image on 1 new/updated page(s), e.g. /angel-number-222-meaning-in-love-twin-flames-career/ · P4 · est. 1 pages, None conf.
 
 ## Crawler change history
@@ -266,6 +267,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Weekly results
 
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 0.0, 'weekday': 0.0, 'nonbrand': None, 'impressions': 50.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 511.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 534.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 1.0, 'weekday': 1.0, 'nonbrand': None, 'impressions': 501.0}
@@ -279,6 +281,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -307,7 +310,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-25_
+_Week to 2026-12-28_
 
 ## Docs answerability
 

@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,33 +8,33 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 467 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 12
-- Google index: 147/470 sitemap URLs indexed (31%) · 140 crawled-not-indexed · 47 discovered · 14 unknown (inspected 2026-12-21)
-- Search Console 2026-11-21..2026-12-18: 18 clicks · 2508 impressions · position 28.0 · 1 findings (period-over-period (api))
-- 90-day plan: +1638 organic clicks/month est. (non-overlapping, after confidence haircuts)
+- Open actions: 10
+- Google index: 161/467 sitemap URLs indexed (34%) · 140 crawled-not-indexed · 35 discovered · 12 unknown (inspected 2026-12-28)
+- Search Console 2026-11-28..2026-12-25: 14 clicks · 2232 impressions · position 30.0 · 1 findings (period-over-period (api))
+- 90-day plan: +450 organic clicks/month est. (non-overlapping, after confidence haircuts)
 
 ## Action tracker
 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 323 | Stop bulk date changes: 391 of 443 posts (88%) on efficientgptprompts.com changed their sitemap date on 2026-12-22 without an engine save. Change a page's date  | quality | grouped | open | 2026-12-12 |  |
-| 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 10 titles over 65 characters at once) | seo:template | owner | open | 2026-11-28 |  |
-| 324 | put the URLs back in the sitemap on 3 page(s), e.g. https://efficientgptprompts.com/fantasy-adventure-quests | crawler monitor | owner | open | 2026-12-12 |  |
+| 324 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://efficientgptprompts.com/fantasy-adventure-quests (unpub | crawler monitor | owner | open | 2026-12-12 |  |
 | 51 | fix og:image on 2 new/updated page(s), e.g. /the-secret-society-conspiracy/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 317 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 52 | shorten the title on 3 new/updated page(s), e.g. /offer-positioning-prompt/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 228 | add Article/BlogPosting schema on 11 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 388 | add a relevant affiliate recommendation, display ads or an email opt-in on /boarding-school-ya-story-prompts/ | monetization | grouped | open | 2026-12-21 |  |
 | 389 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /claude-project-instructions-legal-contract-redlining/ | monetization | grouped | open | 2026-12-21 |  |
-| 95 | 61 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
-| 116 | 122 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | watch | open | 2026-11-30 |  |
-| 96 | concentrate: Google indexes 147 of 470 URLs (31%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the best 20 not-indexed pag | index:concentrate | owner | open | 2026-11-30 |  |
-| 110 | add internal links to 74 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
+| 95 | 47 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
+| 116 | 119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | watch | open | 2026-11-30 |  |
+| 96 | concentrate: Google indexes 161 of 467 URLs (34%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the best 20 not-indexed pag | index:concentrate | owner | open | 2026-11-30 |  |
+| 110 | add internal links to 22 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
 | 281 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 130 | Consolidate "prompt score" onto /; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
 | 332 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
-| 375 | fix the errors Search Console reports in /post-sitemap.xml | index:sitemap_errors | watch | open | 2026-12-21 |  |
+| 10 | drop "/ EfficientGPTPrompts" from the SEO title template (fixes 10 titles over 65 characters at once) | seo:template | owner | done | 2026-11-28 | 2026-12-28 |
+| 375 | fix the errors Search Console reports in /post-sitemap.xml | index:sitemap_errors | watch | done | 2026-12-21 | 2026-12-28 |
 | 396 | serve GPTBot the full page on 1 new/updated page(s), e.g. /contact/ | publish-to-index | agent | done | 2026-12-22 | 2026-12-23 |
 | 229 | set an og:image on 2 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ | publish-to-index | owner | done | 2026-12-03 | 2026-12-22 |
 | 26 | add a relevant affiliate recommendation, display ads or an email opt-in on /absurdist-prompts-that-challenge-writers-to-create-bizarre-and-surreal-stories/ | monetization | owner | done | 2026-11-28 | 2026-12-21 |
@@ -63,7 +63,6 @@ _Generated 2026-12-27 from data/ by the AEO engine. Do not edit by hand: change 
 | 100 | remove the noindex if this page should rank, otherwise drop it from the sitemap: /high-stakes-plot-twists/ | index:technical | owner | done | 2026-11-30 | 2026-11-30 |
 | 101 | remove the noindex if this page should rank, otherwise drop it from the sitemap: /feudal-japan-samurai-and-shoguns/ | index:technical | owner | done | 2026-11-30 | 2026-11-30 |
 | 102 | remove the noindex if this page should rank, otherwise drop it from the sitemap: /exploring-idioms-and-phrases-prompts/ | index:technical | owner | done | 2026-11-30 | 2026-11-30 |
-| 103 | remove the noindex if this page should rank, otherwise drop it from the sitemap: /travel-reflection-journal-prompts/ | index:technical | owner | done | 2026-11-30 | 2026-11-30 |
 
 ## Alert log
 
@@ -72,38 +71,36 @@ _Newest first. LOST NAME / LOST CITE / TAKEOVER / WIN / NEW SOURCE from the dail
 
 ## 90-day plan
 
-Non-overlapping estimate: **+1638 organic clicks a month** across 182 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
+Non-overlapping estimate: **+450 organic clicks a month** across 153 pages after confidence haircuts. Arithmetic against a CTR curve, not a forecast.
 
 **Days 1-30: stop the leaks** · Fixes that need no new content and pay back fastest.
 - Add contextual links from strong pages to pages that need crawl and ranking help (driver: link /coming-of-age-story-inspirations/ from /young-adult-fiction-exploring-the-complexities-of-adolescence/)
-- Rewrite titles and descriptions where the position earns more clicks than the page gets (driver: drop "| EfficientGPTPrompts" from the SEO title template (fixes 10 titles over 65 characters at once))
-  - link /coming-of-age-story-inspirations/ from /young-adult-fiction-exploring-the-complexities-of-adolescence/ · +448/mo adj. · 35% conf. · 1w
-  - link /interstellar-exploration-prompts/ from /exploring-the-implications-of-contact-with-an-alien-civilization/ · +398/mo adj. · 35% conf. · 1w
-  - link /persuasive-writing-topics-for-teenagers/ from /inventor-and-innovation-story-prompts/ · +398/mo adj. · 35% conf. · 1w
-  - link /technology-and-society-essay-prompts/ from /high-school-reflective-essay-prompts/ · +394/mo adj. · 35% conf. · 1w
+  - link /coming-of-age-story-inspirations/ from /young-adult-fiction-exploring-the-complexities-of-adolescence/ · +450/mo adj. · 35% conf. · 1w
+  - link /space-opera-drama-prompts/ from /sci-fi-universe-concepts/ · +0/mo adj. · 35% conf. · 1w
+  - link /teen-detective-story-ideas/ from /detective-stories-for-children/ · +0/mo adj. · 35% conf. · 1w
+  - link /current-events-journaling-prompts/ from /philosophical-questions-for-high-schoolers/ · +0/mo adj. · 35% conf. · 1w
 
 **Days 31-60: convert what already ranks** · Refreshes, consolidation and pages Google knows but skips.
-- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 122 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them )
+- Fix technical rejections, keep sitemaps to indexable content, and link not-indexed pages from indexed ones (driver: 119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them )
 - One URL per query: merge split pages and redirect the rest (driver: Consolidate "prompt score" onto /; merge or redirect the competing URLs after an intent check.)
-  - 122 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastm · +0/mo adj. · 30% conf. · 2w
-  - 61 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
+  - 119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them recrawled (fresh sitemap lastm · +0/mo adj. · 30% conf. · 2w
+  - 47 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to  · +0/mo adj. · 30% conf. · 2w
   - Consolidate "prompt score" onto /; merge or redirect the competing URLs after an intent check. · +0/mo adj. · 40% conf. · 3w
 
 **Days 61-90: compound** · Slower work started now so it lands in months 4 to 6.
-  - concentrate: Google indexes 147 of 470 URLs (31%). Merge or noindex the weakest 14 (thin or low-scoring) and point internal links at the bes · +0/mo adj. · 30% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /crafting-compelling-characte · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /flash-fiction-horror-prompts · +0/mo adj. · 25% conf. · 4w
-  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /emotional-healing-journal-pr · +0/mo adj. · 25% conf. · 4w
+  - concentrate: Google indexes 161 of 467 URLs (34%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the bes · +0/mo adj. · 30% conf. · 4w
+  - make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /heroes-and-v · +0/mo adj. · 25% conf. · 4w
+  - make it the best answer on its topic: answer-first intro, specifics only this site has, sources, and links from indexed pages: /the-world-of · +0/mo adj. · 25% conf. · 4w
+  - add what competing results lack (first-hand detail, data, comparison table) and link to it from indexed pages: /career-goals-and-aspirations · +0/mo adj. · 25% conf. · 4w
 
 **AI visibility** (not valued in clicks)
-- #324 owner: put the URLs back in the sitemap on 1 page(s), e.g. https://efficientgptprompts.com/shop · P3 · est. +0 clicks/28d, None conf.
-- #308 owner: Monetization: 5 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com · P3 · unvalued
-- #228 owner: add Article/BlogPosting schema on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ · P4 · est. 7 pages, None conf.
+- #324 owner: unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://efficientgptprompts.com/fantasy-adv · P3 · est. +0 clicks/28d, None conf.
+- #228 owner: add Article/BlogPosting schema on 11 new/updated page(s), e.g. /ai-prompts-for-supply-chain-sustainability-analysis/ · P3 · est. 11 pages, None conf.
+- #308 owner: Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com · P3 · unvalued
 
 **Search hygiene** (not valued in clicks)
-- #51 owner: fix og:image on 22 new/updated page(s), e.g. /the-puzzle-of-identity/ · P3 · est. 22 pages, None conf.
-- #52 owner: shorten the title on 11 new/updated page(s), e.g. /love-and-sacrifice-heart-wrenching-decisions/ · P3 · est. 11 pages, None conf.
-- #229 owner: set an og:image on 7 new/updated page(s), e.g. /ai-prompts-for-sales-call-scripts-and-objection-handling/ · P4 · est. 7 pages, None conf.
+- #52 owner: shorten the title on 3 new/updated page(s), e.g. /offer-positioning-prompt/ · P4 · est. 3 pages, None conf.
+- #51 owner: fix og:image on 2 new/updated page(s), e.g. /the-secret-society-conspiracy/ · P4 · est. 2 pages, None conf.
 
 ## Crawler change history
 
@@ -244,6 +241,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Weekly results
 
+- 2026-12-20–2026-12-26 · engines:  · alerts {} · search {'clicks': 14.0, 'weekday': 8.0, 'nonbrand': None, 'impressions': 2232.0}
 - 2026-12-13–2026-12-19 · engines:  · alerts {} · search {'clicks': 18.0, 'weekday': 13.0, 'nonbrand': None, 'impressions': 2508.0}
 - 2026-12-06–2026-12-12 · engines:  · alerts {} · search {'clicks': 12.0, 'weekday': 9.0, 'nonbrand': None, 'impressions': 2235.0}
 - 2026-11-29–2026-12-05 · engines:  · alerts {} · search {'clicks': 8.0, 'weekday': 8.0, 'nonbrand': None, 'impressions': 1833.0}
@@ -257,6 +255,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-23 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-17 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -285,7 +284,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-25_
+_Week to 2026-12-28_
 
 ## Docs answerability
 

@@ -1,7 +1,7 @@
 {
  "38": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-20",
+  "day": "2026-12-28",
   "status": "done",
   "summary": "Article JSON-LD prepared for 5 of 5 page(s)",
   "prepared": "data/prepared/micegoneguide.com/article-schema-38.json",
@@ -9,7 +9,7 @@
   "covered": 5,
   "of": 5,
   "prepared_items": 5,
-  "batch_seconds": 0.205235,
+  "batch_seconds": 0.000538,
   "batch_rows": 1
  },
  "311": {
@@ -38,7 +38,7 @@
  },
  "37": {
   "handler": "prepare.seo_title",
-  "day": "2026-12-20",
+  "day": "2026-12-28",
   "status": "done",
   "summary": "2 of 3 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision",
   "prepared": "data/prepared/micegoneguide.com/seo-title-37.json",
@@ -46,7 +46,7 @@
   "covered": 3,
   "of": 3,
   "prepared_items": 2,
-  "batch_seconds": 0.218007,
+  "batch_seconds": 0.000437,
   "batch_rows": 1
  },
  "282": {

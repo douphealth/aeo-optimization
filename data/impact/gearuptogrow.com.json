@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "changes": [
   {
    "date": "2026-11-30",
@@ -99,9 +99,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-11-07",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -177,9 +177,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -229,9 +229,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -255,9 +255,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -281,9 +281,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "discovered",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -295,6 +295,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -312,6 +321,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -329,6 +347,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -346,6 +373,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -363,6 +399,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-12-01",
@@ -380,12 +425,21 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-10-02",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-14",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -397,6 +451,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-11-17",
@@ -414,6 +477,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -431,6 +503,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -448,6 +529,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-12",
+   "early": {
+    "label": "early",
+    "window": "2026-11-21..2026-12-04 vs 2026-12-06..2026-12-19",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": null,
     "before_crawl": null,
@@ -532,7 +622,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -607,9 +697,9 @@
    "index": {
     "before": null,
     "before_crawl": null,
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "crawled",
+    "after_crawl": "2026-08-03",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -636,7 +726,7 @@
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
-    "unreadable": false
+    "unreadable": true
    }
   },
   {
@@ -673,6 +763,15 @@
    "to": "\"context switching\" → https://gearuptogrow.com/productivity/context-switching/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-15",
+   "early": {
+    "label": "early",
+    "window": "2026-11-24..2026-12-07 vs 2026-12-09..2026-12-22",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-29",
@@ -690,6 +789,15 @@
    "to": "1 internal links now point at the final address instead of a 301/308 redirect; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-16",
@@ -707,6 +815,15 @@
    "to": "\"context switch\" → https://gearuptogrow.com/productivity/context-switching/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "indexed",
     "before_crawl": "2026-11-29",
@@ -724,6 +841,15 @@
    "to": "\"Related: Growth Mindset: Practical Guide\" → https://gearuptogrow.com/mental-wellness/growth-mindset/ (no anchor phrase in any post); not visible on the live pa",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-16",
+   "early": {
+    "label": "early",
+    "window": "2026-11-25..2026-12-08 vs 2026-12-10..2026-12-23",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -741,12 +867,21 @@
    "to": "\"actually follow\" → https://gearuptogrow.com/personal-development/goal-setting/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "indexed",
+    "after_crawl": "2026-12-18",
+    "crawled_since": true,
     "unreadable": false
    }
   },
@@ -758,6 +893,15 @@
    "to": "\"management system\" → https://gearuptogrow.com/productivity/time-management/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -775,12 +919,21 @@
    "to": "\"Related: Sleep and Mental Health: How Rest Affects Mood, Stress, and Clarity\" → https://gearuptogrow.com/health/mental-health-sleep/ (no anchor phrase in any p",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -792,12 +945,21 @@
    "to": "\"Stress management\" → https://gearuptogrow.com/mental-wellness/chronic-stress/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
-    "after": null,
-    "after_crawl": null,
-    "crawled_since": null,
+    "after": "unknown",
+    "after_crawl": "",
+    "crawled_since": false,
     "unreadable": false
    }
   },
@@ -809,6 +971,15 @@
    "to": "\"cognitive load\" → https://gearuptogrow.com/learning-development/chunking-method/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-17",
+   "early": {
+    "label": "early",
+    "window": "2026-11-26..2026-12-09 vs 2026-12-11..2026-12-24",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "unknown",
     "before_crawl": "",
@@ -826,6 +997,15 @@
    "to": "\"practical weekly\" → https://gearuptogrow.com/productivity/time-management/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "discovered",
     "before_crawl": "",
@@ -843,6 +1023,15 @@
    "to": "\"feel urgent\" → https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent/; confirmed on a cache-bypassing fetch",
    "source": "fixer",
    "status": "measuring: first full window after the change ends about 2027-01-18",
+   "early": {
+    "label": "early",
+    "window": "2026-11-27..2026-12-10 vs 2026-12-12..2026-12-25",
+    "before_clicks": 0,
+    "after_clicks": 0,
+    "page_change": null,
+    "control_change": null,
+    "lift": null
+   },
    "index": {
     "before": "crawled",
     "before_crawl": "2026-07-22",
@@ -863,7 +1052,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-12",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -935,7 +1124,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-17",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -953,7 +1142,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-17",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -971,7 +1160,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-17",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -989,7 +1178,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-01",
+    "before_crawl": "2026-12-16",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1007,7 +1196,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-01",
+    "before_crawl": "2026-12-16",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1025,7 +1214,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-01",
+    "before_crawl": "2026-12-16",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1043,7 +1232,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1061,7 +1250,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1079,7 +1268,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1097,7 +1286,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-02",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1115,7 +1304,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-02",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1133,7 +1322,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-02",
+    "before_crawl": "2026-12-18",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1151,7 +1340,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-21",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1169,7 +1358,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-21",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1187,7 +1376,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-21",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1205,7 +1394,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-19",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1223,7 +1412,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-19",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1241,7 +1430,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-19",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1259,7 +1448,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1277,7 +1466,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1295,7 +1484,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-27",
+    "before_crawl": "2026-12-14",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1421,7 +1610,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-22",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1439,7 +1628,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-22",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1457,7 +1646,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-11-22",
+    "before_crawl": "2026-12-20",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1529,7 +1718,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1547,7 +1736,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1565,7 +1754,7 @@
    "status": "measuring: first full window after the change ends about 2027-01-28",
    "index": {
     "before": "indexed",
-    "before_crawl": "2026-12-13",
+    "before_crawl": "2026-12-17",
     "after": null,
     "after_crawl": null,
     "crawled_since": null,
@@ -1632,7 +1821,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 4
+   "early": 14
   },
   "fix:unlink": {
    "changes": 1,
@@ -1650,7 +1839,7 @@
    "median_lift": null,
    "click_gain": 0.0,
    "lifts": [],
-   "early": 0
+   "early": 11
   },
   "action:seo:striking": {
    "changes": 2,
@@ -1712,13 +1901,13 @@
    "units": 11,
    "mixed": 7,
    "confounded": 4,
-   "waiting": 4,
+   "waiting": 0,
    "index": {
     "days": 14,
-    "waiting": 3,
+    "waiting": 0,
     "unreadable": 0,
     "no_control": 0,
-    "confounded": 1,
+    "confounded": 4,
     "mixed": 7,
     "crawl": {
      "n": 0,
@@ -1760,13 +1949,13 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (4 still in their window, 7 mixed with other changes, 4 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 7 mixed with other changes, 4 overlap a Google update)"
   },
   "internal_redirect": {
    "units": 12,
    "mixed": 8,
    "confounded": 4,
-   "waiting": 4,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -1814,7 +2003,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (4 still in their window, 8 mixed with other changes, 4 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 8 mixed with other changes, 4 overlap a Google update)"
   },
   "internal_404": {
    "units": 0,
@@ -1983,7 +2172,7 @@
    "units": 6,
    "mixed": 3,
    "confounded": 3,
-   "waiting": 3,
+   "waiting": 0,
    "index": {
     "days": 14,
     "waiting": 0,
@@ -2031,7 +2220,7 @@
    "weeks": [],
    "halves": null,
    "verdict": "not enough data",
-   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (3 still in their window, 3 mixed with other changes, 3 overlap a Google update)"
+   "why": "Google impressions: 0 of 20 pages, changed in 0 of 3 distinct weeks, measured over 28 days before and after (0 still in their window, 3 mixed with other changes, 3 overlap a Google update)"
   },
   "duplicate_draft": {
    "units": 0,
@@ -2321,7 +2510,7 @@
   }
  },
  "works_history": {
-  "affiliate_rel": [
+  "consolidate": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -2337,109 +2526,9 @@
     "n": 0,
     "clusters": 0,
     "effect": null
-   }
-  ],
-  "internal_404": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
    },
    {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "demand_draft": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not judged",
-    "primary": null,
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "refresh": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "internal_links": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "meta_trim": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   }
-  ],
-  "unlink": [
-   {
-    "day": "2026-12-14",
-    "verdict": "not enough data",
-    "primary": "impressions",
-    "n": 0,
-    "clusters": 0,
-    "effect": null
-   },
-   {
-    "day": "2026-12-21",
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2463,6 +2552,92 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "unlink": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "meta_trim": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "affiliate_rel": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "content_tier_a": [
@@ -2476,6 +2651,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "refresh": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2499,9 +2708,17 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
-  "consolidate": [
+  "internal_links": [
    {
     "day": "2026-12-14",
     "verdict": "not enough data",
@@ -2512,6 +2729,40 @@
    },
    {
     "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "internal_404": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
     "verdict": "not enough data",
     "primary": "impressions",
     "n": 0,
@@ -2535,6 +2786,14 @@
     "n": 0,
     "clusters": 0,
     "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
    }
   ],
   "duplicate_draft": [
@@ -2550,6 +2809,40 @@
     "day": "2026-12-21",
     "verdict": "not enough data",
     "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not enough data",
+    "primary": "impressions",
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   }
+  ],
+  "demand_draft": [
+   {
+    "day": "2026-12-14",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-21",
+    "verdict": "not judged",
+    "primary": null,
+    "n": 0,
+    "clusters": 0,
+    "effect": null
+   },
+   {
+    "day": "2026-12-28",
+    "verdict": "not judged",
+    "primary": null,
     "n": 0,
     "clusters": 0,
     "effect": null
