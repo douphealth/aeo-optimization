@@ -1501,3 +1501,8 @@
 {"date": "2026-12-28", "module": "refresh", "site": "frenchyfab.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"drafting\": \"not used (owner decision)\"}"}
 {"date": "2026-12-28", "module": "refresh", "site": "outdoormisting.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"drafting\": \"not used (owner decision)\"}"}
 {"date": "2026-12-28", "module": "refresh", "site": "gearuptogrow.com", "summary": "{\"previewed\": 0, \"published\": 0, \"drafted\": 0, \"waiting\": 0, \"errors\": 0, \"tier_a_timing\": {\"select\": 0.0, \"reads\": 2.0, \"plan\": 0.1, \"writes\": 0.0, \"posts_read\": 2, \"seconds\": 4.5}, \"timing\": {\"tier_a\": 4.5}, \"drafting\": \"not used (owner decision)\"}"}
+{"date": "2026-12-28", "module": "publish_index", "site": "frenchyfab.com", "summary": "no public URLs changed"}
+{"date": "2026-12-28", "module": "publish_index", "site": "mysticaldigits.com", "summary": "no public URLs changed"}
+{"date": "2026-12-28", "module": "publish_index", "site": "gearuptogrow.com", "summary": "no public URLs changed"}
+{"date": "2026-12-28", "module": "publish_index", "site": "outdoormisting.com", "summary": "no public URLs changed"}
+{"date": "2026-12-28", "module": "publish_index", "site": "micegoneguide.com", "summary": "no public URLs changed"}

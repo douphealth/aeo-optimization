@@ -41,7 +41,7 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | 328 | GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impression events with value and currency; affiliate com | revenue | grouped | open | 2026-12-12 |  |
 | 359 | 1 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://gearuptogrow.com/m | fix | owner | open | 2026-12-17 |  |
 | 383 | lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
-| 384 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | watch | open | 2026-12-21 |  |
+| 384 | 301-merge 1 live posts outside the sitemap into the sitemap page with the same slug topic, after checking each pair | triage:noindex | agent | open | 2026-12-21 |  |
 | 392 | lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask f | group:noindex | owner | open | 2026-12-22 |  |
 | 126 | Build on momentum for "time blocking": strengthen the ranking page or create a dedicated page. | gsc:rising_query | owner | done | 2026-11-30 | 2026-12-28 |
 | 256 | fix the errors Search Console reports in /feed/ | index:sitemap_errors | watch | done | 2026-12-07 | 2026-12-28 |

@@ -18,12 +18,12 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | # | Action | Source | Owner | Status | Added | Done |
 |---|---|---|---|---|---|---|
 | 151 | Stop bulk date changes: 48 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's date only with | quality | grouped | open | 2026-12-01 |  |
-| 27 | shorten the title on 437 new/updated page(s), e.g. /weight-loss/maximum-weight-loss-in-a-month/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 27 | shorten the title on 438 new/updated page(s), e.g. /watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra | publish-to-index | owner | open | 2026-11-28 |  |
 | 1 | drop "/ GearUpToFit" from the SEO title template (fixes 380 titles over 65 characters at once) | seo:template | grouped | open | 2026-11-28 |  |
 | 291 | put the URLs back in the sitemap on 229 page(s), e.g. https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-apple-watch-se-3 | crawler monitor | owner | open | 2026-12-10 |  |
 | 366 | restore the full HTML on 1 page(s), e.g. https://gearuptofit.com/watch-match/compare | crawler monitor | owner | open | 2026-12-21 |  |
 | 385 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70 | monetization | grouped | open | 2026-12-21 |  |
-| 232 | shorten the meta description on 16 new/updated page(s), e.g. /watch-match/watch | publish-to-index | owner | open | 2026-12-04 |  |
+| 232 | shorten the meta description on 17 new/updated page(s), e.g. /review/best-running-shoes-for-overpronation/ | publish-to-index | owner | open | 2026-12-04 |  |
 | 12 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /running/cool-down-stretches-outdoor-running/ | monetization | grouped | open | 2026-11-28 |  |
 | 309 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 348 | add a relevant affiliate recommendation, display ads or an email opt-in on /fitness/10-health-benefits-of-wearing-a-fitness-tracker/ | monetization | grouped | open | 2026-12-14 |  |
@@ -31,8 +31,8 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | 138 | add internal links to 63 pages that need them (plan: data/links/gearuptofit.com.json) | links | owner | open | 2026-12-01 |  |
 | 30 | fix broken internal link on 1 new/updated page(s), e.g. /running/running-is-the-most-convenient-form-of-exercise/ | publish-to-index | owner | open | 2026-11-28 |  |
 | 233 | add a meta description on 1 new/updated page(s), e.g. /running/running-pace-calculator/ | publish-to-index | owner | open | 2026-12-04 |  |
-| 395 | add Article/BlogPosting schema on 7 new/updated page(s), e.g. /watch-match/data | publish-to-index | owner | open | 2026-12-22 |  |
-| 401 | serve GPTBot the full page on 43 new/updated page(s), e.g. /weight-loss/how-to-get-rid-of-a-pooch-stomach/ | publish-to-index | grouped | open | 2026-12-26 |  |
+| 395 | add Article/BlogPosting schema on 43 new/updated page(s), e.g. /watch-match/compare/suunto-vertical-vs-suunto-vertical-2 | publish-to-index | owner | open | 2026-12-22 |  |
+| 401 | serve GPTBot the full page on 43 new/updated page(s), e.g. /running/treadmill-weight-loss-workout/ | publish-to-index | grouped | open | 2026-12-26 |  |
 | 137 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /fitness/the-best-sports-to-play-for-a-good-workout/ | monetization | grouped | open | 2026-11-30 |  |
 | 397 | put the URLs back in llms.txt on 48 page(s), e.g. https://gearuptofit.com | crawler monitor | owner | open | 2026-12-23 |  |
 | 404 | find why Google does not index /watch-match ("URL is unknown to Google", inspected 2026-12-21), fix it, then request indexing | lost-citation alert | owner | open | 2026-12-28 |  |
@@ -182,86 +182,86 @@ _… 336 older lines in data/sections/gearuptofit.com/_
 
 ## Changelog
 
-- 2026-12-27 published https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/; indexing: GSC not inspected; fixes: shorten the title (76 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/breathwork-athletic-performance/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-12-27 published https://gearuptofit.com/review/amazfit-balance-2/; indexing: GSC URL is unknown to Google; fixes: shorten the title (79 chars); shorten the meta description (179 chars)
-- 2026-12-27 published https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/; indexing: GSC URL is unknown to Google; fixes: shorten the title (78 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness-and-health-calculators/the-effectiveness-of-digital-blood-pressure-monitors/; indexing: GSC inspection queued for 2026-12-28; fixes: shorten the title (75 chars)
-- 2026-12-27 published https://gearuptofit.com/health/building-a-strong-immune-system/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-12-27 published https://gearuptofit.com/nutrition/best-tasting-protein-powders/; indexing: GSC not inspected; fixes: shorten the title (72 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/hiit-training-great-results-in-a-short-time/; indexing: GSC not inspected; fixes: shorten the title (69 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/biggest-fitness-trends/; indexing: GSC not inspected; fixes: shorten the title (77 chars)
-- 2026-12-27 published https://gearuptofit.com/nutrition/high-calorie-healthy-foods/; indexing: GSC not inspected; fixes: shorten the title (71 chars)
-- 2026-12-27 published https://gearuptofit.com/weight-loss/maximum-weight-loss-in-a-month/; indexing: GSC not inspected; fixes: shorten the title (75 chars)
-- 2026-12-27 published https://gearuptofit.com/nutrition/what-is-the-primary-role-of-carbohydrates/; indexing: GSC not inspected; fixes: shorten the title (77 chars)
-- 2026-12-27 published https://gearuptofit.com/review/adidas-ultraboost-19-review/; indexing: GSC not inspected; fixes: shorten the title (80 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/top-fitness-tips-and-advice-for-getting-in-shape-fast/; indexing: GSC not inspected; fixes: shorten the title (70 chars)
-- 2026-12-27 published https://gearuptofit.com/running/the-benefits-of-running-a-mile-a-day/; indexing: GSC not inspected; fixes: shorten the title (78 chars)
-- 2026-12-27 published https://gearuptofit.com/running/how-to-get-better-at-running/; indexing: GSC not inspected; fixes: shorten the title (77 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/gear-up-to-fit/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/review/best-running-shoes-for-flat-feet/; indexing: GSC not inspected; fixes: shorten the title (90 chars); shorten the meta description (174 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/the-ultimate-guide-to-hiit-workout/; indexing: GSC not inspected; fixes: shorten the title (66 chars)
-- 2026-12-27 published https://gearuptofit.com/fitness/rowing-machine-workouts-for-fat-loss/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/nutrition/meal-planning-for-athletes/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/running/beginner-outdoor-running-plan/; indexing: GSC not inspected; fixes: shorten the title (70 chars)
-- 2026-12-27 published https://gearuptofit.com/running/best-outdoor-running-shoes/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/running/hill-running-workouts/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/weight-loss/; indexing: GSC not inspected; fixes: shorten the title (83 chars)
-- 2026-12-27 published https://gearuptofit.com/health/; indexing: GSC not inspected; fixes: shorten the title (77 chars)
-- 2026-12-27 published https://gearuptofit.com/review/adidas-adizero-boston-13/; indexing: GSC not inspected; fixes: shorten the title (67 chars)
-- 2026-12-27 published https://gearuptofit.com/video-workout/; indexing: GSC not inspected; fixes: shorten the title (70 chars); add Article/BlogPosting schema
-- 2026-12-27 published https://gearuptofit.com/fitness-calculators/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/privacy-policy/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/about/alexios-papaioannou/; indexing: GSC not inspected
-- 2026-12-27 published https://gearuptofit.com/watch-match/; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://gearuptofit.com/watch-match/watch; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the meta description (218 chars)
-- 2026-12-27 published https://gearuptofit.com/watch-match/compare; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://gearuptofit.com/watch-match/data; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the title (76 chars); shorten the meta description (225 chars); add Article/BlogPosting schema
-- 2026-12-27 published https://gearuptofit.com/watch-match/methodology; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the meta description (202 chars)
-- 2026-12-27 published https://gearuptofit.com/watch-match/about; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the meta description (179 chars)
-- 2026-12-27 published https://gearuptofit.com/watch-match/affiliate-disclosure; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-apple-watch-ultra-3; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
-- 2026-12-27 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-265; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/coros-pace-4/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/suunto-core/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/suunto-run/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/cool-down-stretches-outdoor-running/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/does-running-give-you-abs/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/garmin-enduro-3/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/impact-of-running-surfaces-and-injury-risk/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/return-to-running-after-injury/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/running-and-strength-training-schedule-for-weight-loss/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/running/running-shoe-trends/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/strength-training-hub/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/weight-loss/getting-into-ketosis-in-24-hours/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness-and-health-calculators/fat-burning-heart-rate-calculator/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/anaerobic-metabolism-workouts/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/breathing-exercises-for-runners/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/exercising-easier-when-you-feel-overwhelmed/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/how-much-cardio-should-i-do-a-day/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/mobility-flow-routines/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/fitness/personalized-workout-plan/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/health/lumen-improve-your-metabolic-flexibility/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/health/what-is-your-metabolic-age/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/nutrition/eating-proteins-for-breakfast/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/adidas-adizero-evo-sl-exo/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/adidas-hyperboost-edge/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/airpods-pro-3/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/amazfit-band-7/: Crawled - currently not indexed
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/amazfit-t-rex-3-pro/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/apple-watch-ultra-2/: Crawled - currently not indexed
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/apple-watch-ultra-3/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/apple-watch-vs-garmin/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/asics-gel-nimbus-28/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/coros-pace-3-review/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-fenix-8-pro/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-forerunner-965-review/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-forerunner-970/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-instinct-3-crossover-amoled/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-venu-2-plus-review/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/garmin-venu-4/: URL is unknown to Google
-- 2026-12-27 GSC inspection of https://gearuptofit.com/review/hoka-speedgoat-7/: URL is unknown to Google
+- 2026-12-28 published https://gearuptofit.com/review/best-crossfit-skipping-rope/; indexing: GSC not inspected; fixes: shorten the title (70 chars)
+- 2026-12-28 published https://gearuptofit.com/review/on-cloudsurfer-2/; indexing: GSC not inspected; fixes: shorten the title (75 chars)
+- 2026-12-28 published https://gearuptofit.com/review/coros-pace-3-review/; indexing: GSC not inspected; fixes: shorten the title (73 chars)
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-coros-pace-pro; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-970; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-8; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-570; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-970; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-garmin-fenix-8; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-965; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-google-pixel-watch-4; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-965; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-google-pixel-watch-5; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the title (67 chars); add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/suunto-vertical-vs-suunto-vertical-2; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-ultra-4-vs-garmin-fenix-9-pro; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-venu-4; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-165; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-965; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-garmin-fenix-8; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-4-pro-vs-garmin-forerunner-970; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-garmin-forerunner-570; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the title (69 chars); add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/suunto-race-vs-suunto-race-2; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-garmin-instinct-3; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-vertical; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-race; indexing: GSC inspection queued for 2026-12-27; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://gearuptofit.com/review/nike-alphafly-4/; indexing: GSC not inspected
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/adidas/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/altra/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/asics/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/brooks/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/hoka/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/mizuno/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/new-balance/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/nike/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/on/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/brand/saucony/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/budget/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/daily-trainer/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/marathon/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/max-cushion/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/stability/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/best-running-shoes/trail/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/adidas-adios-pro-4-vs-asics-superblast-3/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/adidas-boston-13-vs-adidas-adios-pro-4/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/adidas-boston-13-vs-adidas-evo-sl/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/asics-gel-kayano-32-vs-asics-gel-kayano-33/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/asics-gel-kayano-32-vs-brooks-adrenaline-gts-25/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/asics-novablast-5-vs-asics-novablast-4/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/asics-novablast-5-vs-asics-novablast-6/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/asics-superblast-3-vs-hoka-mach-6/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/brooks-ghost-17-vs-asics-gel-nimbus-28/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/brooks-ghost-17-vs-brooks-ghost-18/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/brooks-ghost-18-vs-brooks-glycerin-23/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-asics-gel-nimbus-28/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-brooks-glycerin-max-2/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-bondi-9-vs-hoka-clifton-10/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-mach-6-vs-hoka-mach-7/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-mach-6-vs-saucony-kinvara-15/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/hoka-speedgoat-6-vs-brooks-cascadia-20/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nb-1080-v14-vs-hoka-bondi-9/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nb-1080-v14-vs-nb-1080-v15/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nike-alphafly-3-vs-nike-vaporfly-3/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-asics-novablast-5/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-brooks-ghost-17/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-nike-pegasus-42/: URL is unknown to Google
+- 2026-12-28 GSC inspection of https://gearuptofit.com/shoe-finder/compare/nike-pegasus-41-vs-nike-pegasus-premium/: URL is unknown to Google
 _… 1420 older lines in data/sections/gearuptofit.com/_
 
 ## Entity audit

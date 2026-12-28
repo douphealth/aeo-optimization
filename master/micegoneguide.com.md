@@ -20,11 +20,11 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | 209 | Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 without an engine save. Change a page's date only wit | quality | grouped | open | 2026-12-03 |  |
 | 343 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the sections that cover them: "get rid of mice in 1 n | seo:questions | grouped | open | 2026-12-14 |  |
 | 311 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 37 | shorten the title on 3 new/updated page(s), e.g. /how-to-remove-mice-droppings-safely/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
-| 362 | shorten the meta description on 2 new/updated page(s), e.g. /mouse-removal/ | publish-to-index | agent | open | 2026-12-18 |  |
+| 37 | shorten the title on 3 new/updated page(s), e.g. /the-mouse-life-cycle-from-birth-to-maturity/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 38 | add Article/BlogPosting schema on 5 new/updated page(s), e.g. /about-alexios-papaioannou-founder-of-micegoneguide/ | publish-to-index | owner | open | 2026-11-28 |  |
+| 362 | shorten the meta description on 2 new/updated page(s), e.g. /about-us/ | publish-to-index | agent | open | 2026-12-18 |  |
 | 364 | fix broken internal link on 1 new/updated page(s), e.g. /contact-us/ | publish-to-index | agent | open | 2026-12-19 |  |
-| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /safety-disclaimer-micegoneguide/ | publish-to-index | owner | open | 2026-12-23 |  |
+| 399 | set an og:image from the page, not the site logo on 4 new/updated page(s), e.g. /about-alexios-papaioannou-founder-of-micegoneguide/ | publish-to-index | owner | open | 2026-12-23 |  |
 | 245 | add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: "can mice climb walls"; "can mice climb"; "can mous | seo:questions | grouped | open | 2026-12-07 |  |
 | 373 | add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that cover them: "how to get mice out of the walls"; "how | seo:questions | grouped | open | 2026-12-21 |  |
 | 408 | Build on momentum for "mouse control": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-12-28 |  |
@@ -114,6 +114,10 @@ Non-overlapping estimate: **+2 organic clicks a month** across 3 pages after con
 
 ## Changelog
 
+- 2026-12-28 rechecked https://micegoneguide.com/about-alexios-papaioannou-founder-of-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
+- 2026-12-28 rechecked https://micegoneguide.com/about-us/; re-check of an open row; fixes: shorten the title (69 chars); shorten the meta description (169 chars)
+- 2026-12-28 rechecked https://micegoneguide.com/contact-us/; re-check of an open row; fixes: fix 1 broken internal link(s), e.g. https://micegoneguide.com/cdn-cgi/l/email-protection
+- 2026-12-28 rechecked https://micegoneguide.com/the-mouse-life-cycle-from-birth-to-maturity/; re-check of an open row; fixes: shorten the title (67 chars)
 - 2026-12-27 rechecked https://micegoneguide.com/editorial-policy-micegoneguide/; re-check of an open row; fixes: add Article/BlogPosting schema; set an og:image from the page, not the site logo
 - 2026-12-27 rechecked https://micegoneguide.com/how-to-remove-mice-droppings-safely/; re-check of an open row; fixes: shorten the title (77 chars)
 - 2026-12-27 rechecked https://micegoneguide.com/mouse-removal/; re-check of an open row; fixes: shorten the meta description (167 chars); add Article/BlogPosting schema
@@ -190,11 +194,7 @@ Non-overlapping estimate: **+2 organic clicks a month** across 3 pages after con
 - 2026-12-19 published https://micegoneguide.com/how-to-get-rid-of-mice/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/; indexing: GSC inspection queued for 2026-12-20
 - 2026-12-19 published https://micegoneguide.com/mice-allergy-risks/; indexing: GSC inspection queued for 2026-12-20
-- 2026-12-19 published https://micegoneguide.com/safely-remove-mice/; indexing: GSC inspection queued for 2026-12-20
-- 2026-12-19 published https://micegoneguide.com/peppermint-oil-for-mouse-repellent/; indexing: GSC inspection queued for 2026-12-20
-- 2026-12-19 published https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/; indexing: GSC inspection queued for 2026-12-20
-- 2026-12-19 published https://micegoneguide.com/the-hidden-health-risks-of-a-mouse-infestation/; indexing: GSC inspection queued for 2026-12-20
-_… 228 older lines in data/sections/micegoneguide.com/_
+_… 232 older lines in data/sections/micegoneguide.com/_
 
 ## Entity audit
 

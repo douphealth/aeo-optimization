@@ -1,3 +1,61 @@
+- 2026-12-28 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: GSC not inspected
+- 2026-12-28 published https://plantastichaven.com/philodendron-mayoi/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/spider-plant-leaves-curling/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/pruning-spider-plants/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/care-guides/; indexing: GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/diagnose/; indexing: GSC not inspected
+- 2026-12-28 published https://plantastichaven.com/how-often-to-water-indoor-plants/; indexing: GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/easy-indoor-plants-for-beginners/; indexing: GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/best-indoor-plants/; indexing: GSC not inspected; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/plant-care-plan/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/plant-care-tips/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/plant-care-checklist/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/plant-propagation-guide/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/shop/; indexing: GSC indexed
+- 2026-12-28 published https://plantastichaven.com/plant-care-starter/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
+- 2026-12-28 published https://plantastichaven.com/about/; indexing: GSC not inspected
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-billietiae-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-propagation-methods-guide/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/snake-plant-mushy-leaves/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/overwatered-spider-plant/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/painted-lady-philodendron-care/: Crawled - currently not indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/pet-friendly-houseplants/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-gloriosum/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-imperial-red-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-leaves-curling-and-yellow/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-melanochrysum/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-micans-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-pink-princess-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-plants-pests-and-diseases/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-red-emerald-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-shangri-la/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-silver-stripe-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-soil-mix/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-splendid/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-undulata-cinderella/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-verrucosum/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/philodendron-white-knight-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/plant-house-nursery/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/plant-light-requirements/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/plant-room-in-house/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/plants-that-look-like-spider-plants/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/pothos-and-philodendron-differences/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/pothos-propagation/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/prince-of-orange-philodendron/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/pruning-and-shaping-philodendron-plants/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/rare-houseplants-2025-guide/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/snake-plant-soil-mix/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/solid-green-spider-plants/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/spider-plant-family/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/spider-plant-repotting/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/spider-plant-vs-dracaena/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/split-leaf-philodendron-care/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/succulent-soil-mix/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/terracotta-pots-for-indoor-plants/: indexed
+- 2026-12-28 GSC inspection of https://plantastichaven.com/transplanting-spider-plants/: indexed
+- 2026-12-28 rechecked https://plantastichaven.com/preventing-drooping-leaves-in-philodendrons/; re-check of an open row; fixes: shorten the title (66 chars)
 - 2026-12-27 published https://plantastichaven.com/snake-plant-mushy-leaves/; indexing: GSC inspection queued for 2026-12-27; fixes: shorten the title (68 chars)
 - 2026-12-27 published https://plantastichaven.com/alexios-papaioannou-founder-of-plantastichaven/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
 - 2026-12-27 published https://plantastichaven.com/houseplant-pest-control/; indexing: GSC indexed; fixes: add Article/BlogPosting schema
