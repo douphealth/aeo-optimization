@@ -615,5 +615,16 @@
   "fix": "meta_trim",
   "result": "skipped",
   "detail": "the SEO fields cannot be read here (the AEO helper with seo_meta and Yoast or Rank Math are needed)"
+ },
+ {
+  "date": "2026-12-29",
+  "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
+  "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "not saved: the page is noindexed (header+meta; live look, 2026-12-29): no write, link or inspection (C36.C)",
+  "anchors_sig": "9a545e6f26",
+  "anchor": "Do Ultrasonic Mouse Repellents Work for Mice?",
+  "how": "related"
  }
 ]

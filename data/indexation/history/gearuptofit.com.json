@@ -361,5 +361,21 @@
   "linked_unknown": 32,
   "suppressed": true,
   "source": "weekly"
+ },
+ {
+  "date": "2026-12-29",
+  "inspected": "2026-12-28",
+  "total": 638,
+  "indexed": 1,
+  "counts": {
+   "indexed": 1,
+   "unknown": 590,
+   "crawled": 47
+  },
+  "crawl_recency": 0.009,
+  "crawled_30d": 6,
+  "linked_unknown": 54,
+  "suppressed": true,
+  "source": "inspection"
  }
 ]

@@ -1,0 +1,48 @@
+{
+ "gearuptogrow.com/mental-wellness/burnout-symptoms": [
+  {
+   "day": "2026-12-29",
+   "kind": "internal_links",
+   "google": {
+    "week": "2026-12-14",
+    "clicks": 0.0,
+    "impressions": 0.0
+   },
+   "bing": {
+    "week": "2026-12-21",
+    "clicks": 0.0,
+    "impressions": 0.0
+   },
+   "inspection": {
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+    "last_crawl": "",
+    "inspected": "2026-12-28"
+   }
+  }
+ ],
+ "gearuptogrow.com/habits": [
+  {
+   "day": "2026-12-29",
+   "kind": "internal_links",
+   "google": {
+    "week": "2026-12-14",
+    "clicks": 0.0,
+    "impressions": 6.0
+   },
+   "bing": {
+    "week": "2026-12-21",
+    "clicks": 0.0,
+    "impressions": 0.0
+   },
+   "inspection": {
+    "verdict": "PASS",
+    "coverage": "Submitted and indexed",
+    "indexing_state": "INDEXING_ALLOWED",
+    "last_crawl": "2026-12-23",
+    "inspected": "2026-12-28"
+   }
+  }
+ ]
+}

@@ -58,15 +58,15 @@
  },
  "391": {
   "handler": "prepare.article_schema",
-  "day": "2026-12-27",
+  "day": "2026-12-29",
   "status": "done",
-  "summary": "Article JSON-LD prepared for 4 of 4 page(s)",
+  "summary": "Article JSON-LD prepared for 12 of 12 page(s)",
   "prepared": "data/prepared/plantastichaven.com/article-schema-391.json",
   "closed": false,
-  "covered": 4,
-  "of": 4,
-  "prepared_items": 4,
-  "batch_seconds": 0.296635,
+  "covered": 12,
+  "of": 12,
+  "prepared_items": 12,
+  "batch_seconds": 2.694073,
   "batch_rows": 1
  }
 }

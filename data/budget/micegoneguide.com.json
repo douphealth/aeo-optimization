@@ -1,11 +1,12 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
   "internal_404": 1,
-  "internal_redirect": 2
+  "internal_links": 1,
+  "content_tier_a": 1
  },
  "used": {},
  "done": [
@@ -24,12 +25,28 @@
    "granted": true
   },
   {
+   "kind": "internal_links",
+   "url": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+   "value": 2.1,
+   "basis": "planned fix",
+   "target": "https://micegoneguide.com/electronic-and-ultrasonic-pest-repellers/",
+   "granted": true
+  },
+  {
+   "kind": "content_tier_a",
+   "url": "https://micegoneguide.com/diseases-from-mice/",
+   "value": 0.4,
+   "basis": "answer-first summary",
+   "claims": false,
+   "granted": true
+  },
+  {
    "kind": "internal_redirect",
    "url": "https://micegoneguide.com/about-us/",
    "value": 0.0,
    "basis": "planned fix",
    "target": null,
-   "granted": true
+   "granted": false
   },
   {
    "kind": "internal_redirect",
@@ -37,8 +54,8 @@
    "value": 0.0,
    "basis": "planned fix",
    "target": null,
-   "granted": true
+   "granted": false
   }
  ],
- "bids_total": 3
+ "bids_total": 5
 }

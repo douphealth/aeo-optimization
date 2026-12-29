@@ -183,17 +183,46 @@
    "status": 200,
    "by": "header+meta",
    "source": "live look"
+  },
+  "https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/": {
+   "url": "https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/",
+   "day": "2026-12-29",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/": {
+   "url": "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/",
+   "day": "2026-12-29",
+   "state": "noindex",
+   "status": 200,
+   "by": "header+meta",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/": {
+   "url": "https://mysticaldigits.com/exploring-the-meaning-of-angel-numbers-in-numerology/",
+   "day": "2026-12-29",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://mysticaldigits.com/angel-numbers/",
+   "hop": "permanent",
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-28",
-  "links": 45,
-  "pages": 4,
-  "sources": 18,
+  "day": "2026-12-29",
+  "links": 67,
+  "pages": 5,
+  "sources": 22,
   "top": [
    [
     "https://mysticaldigits.com/attitude-number-insights/",
     32
+   ],
+   [
+    "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
+    22
    ],
    [
     "https://mysticaldigits.com/daily-numerology-insights/",

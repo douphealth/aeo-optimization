@@ -111,10 +111,24 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://gearuptogrow.com/personal-development/stop-comparing-yourself/": {
+   "url": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
+   "day": "2026-12-29",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://gearuptogrow.com/personal-development/self-improvement-steps/": {
+   "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+   "day": "2026-12-29",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "links": 6,
   "pages": 1,
   "sources": 4,

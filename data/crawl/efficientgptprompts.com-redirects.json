@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "links": [
   {
    "source": "https://efficientgptprompts.com/",
@@ -8,7 +8,7 @@
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/biographical-story-ideas/",
@@ -17,7 +17,7 @@
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/episodic-series-concepts/",
@@ -26,7 +26,7 @@
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/fantasy-kingdom-story-ideas/",
@@ -35,7 +35,7 @@
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/heist-and-conspiracy-plots/",
@@ -44,7 +44,7 @@
    "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/holiday-themed-story-prompts/",
@@ -53,7 +53,7 @@
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
@@ -62,7 +62,7 @@
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/mythical-creatures-prompts-for-children/",
@@ -71,7 +71,7 @@
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   },
   {
    "source": "https://efficientgptprompts.com/nature-and-environment-story-ideas/",
@@ -80,16 +80,7 @@
    "location": "https://efficientgptprompts.com/lost-civilizations-and-ancient-mysteries/",
    "final_status": 200,
    "final_canonical_self": true,
-   "checked": "2026-12-26"
-  },
-  {
-   "source": "https://efficientgptprompts.com/social-issue-exploration/",
-   "href": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-   "status": 301,
-   "location": "https://efficientgptprompts.com/epic-quests-and-heroic-journeys/",
-   "final_status": 200,
-   "final_canonical_self": true,
-   "checked": "2026-12-26"
+   "checked": "2026-12-29"
   }
  ]
 }

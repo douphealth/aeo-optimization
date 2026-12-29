@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "row": 395,
  "patches": [
   {
@@ -138,6 +138,446 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/suunto-vertical-vs-suunto-vertical-2",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/suunto-vertical-vs-suunto-vertical-2#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/suunto-vertical-vs-suunto-vertical-2",
+    "headline": "Suunto Vertical vs Vertical 2",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/suunto-race-vs-suunto-race-2",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/suunto-race-vs-suunto-race-2#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/suunto-race-vs-suunto-race-2",
+    "headline": "Suunto Race vs Race 2",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra",
+    "headline": "Samsung Galaxy Watch 8 vs Galaxy Watch Ultra",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-8",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-8#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-7-vs-samsung-galaxy-watch-8",
+    "headline": "Samsung Galaxy Watch 7 vs Galaxy Watch 8",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8",
+    "headline": "Google Pixel Watch 4 vs Samsung Galaxy Watch 8",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-google-pixel-watch-5",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-google-pixel-watch-5#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-google-pixel-watch-5",
+    "headline": "Google Pixel Watch 4 vs Pixel Watch 5",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-google-pixel-watch-4",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-google-pixel-watch-4#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-3-vs-google-pixel-watch-4",
+    "headline": "Google Pixel Watch 3 vs Pixel Watch 4",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-race",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-race#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-instinct-3-vs-suunto-race",
+    "headline": "Garmin Instinct 3 Solar vs Suunto Race",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-965-vs-garmin-forerunner-970",
+    "headline": "Garmin Forerunner 965 vs Forerunner 970",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-970",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-970#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-970",
+    "headline": "Garmin Forerunner 570 vs Forerunner 970",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-965",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-965#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-570-vs-garmin-forerunner-965",
+    "headline": "Garmin Forerunner 570 vs Forerunner 965",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-970",
+    "headline": "Garmin Forerunner 265 vs Forerunner 970",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-965",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-965#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-965",
+    "headline": "Garmin Forerunner 265 vs Forerunner 965",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-570",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-570#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-265-vs-garmin-forerunner-570",
+    "headline": "Garmin Forerunner 265 vs Forerunner 570",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-forerunner-165-vs-garmin-forerunner-70",
+    "headline": "Garmin Forerunner 165 vs Forerunner 70",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-suunto-vertical",
+    "headline": "Garmin fēnix 8 vs Suunto Vertical",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-970",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-970#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-970",
+    "headline": "Garmin fēnix 8 vs Forerunner 970",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-965",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-965#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/garmin-fenix-8-vs-garmin-forerunner-965",
+    "headline": "Garmin fēnix 8 vs Forerunner 965",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-vertical",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-vertical#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-vertix-2s-vs-suunto-vertical",
+    "headline": "Coros Vertix 2S vs Suunto Vertical",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-garmin-forerunner-570",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-garmin-forerunner-570#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-garmin-forerunner-570",
+    "headline": "Coros PACE 4 vs Garmin Forerunner 570",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
   }
  ]
 }

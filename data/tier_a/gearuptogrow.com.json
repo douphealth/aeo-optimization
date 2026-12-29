@@ -1,5 +1,5 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "picked": [],
  "skipped": [
   {
@@ -7,28 +7,20 @@
    "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
   },
   {
-   "url": "https://gearuptogrow.com/learning/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
-   "url": "https://gearuptogrow.com/productivity/end-procrastination/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
-  },
-  {
    "url": "https://gearuptogrow.com/personal-development/journaling-self-improvement/",
    "reason": "in the content_tier_a holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)"
   }
  ],
  "owner": [],
- "candidates": 4,
+ "candidates": 2,
  "ymyl_pages": 0,
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 2.0,
-  "plan": 0.1,
+  "reads": 0.0,
+  "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 2,
-  "seconds": 4.5
+  "posts_read": 0,
+  "seconds": 0.6
  }
 }

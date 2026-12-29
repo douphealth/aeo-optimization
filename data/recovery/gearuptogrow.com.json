@@ -4817,7 +4817,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -4844,10 +4847,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/goal-achievement": {
    "url": "https://gearuptogrow.com/personal-development/goal-achievement/",
@@ -4880,7 +4886,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -4907,10 +4916,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/personal-development/morning-routine": {
    "url": "https://gearuptogrow.com/personal-development/morning-routine/",
@@ -4943,7 +4955,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     },
@@ -5002,10 +5017,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "gearuptogrow.com/mental-wellness/growth-mindset": {
    "url": "https://gearuptogrow.com/mental-wellness/growth-mindset/",
@@ -5182,15 +5200,15 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-25",
-       "state": null,
-       "inspected": null,
+       "state": "Discovered - currently not indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       },
@@ -5223,8 +5241,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -5250,8 +5268,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "URL is unknown to Google",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -5260,7 +5278,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/health/mental-health-sleep": {
    "url": "https://gearuptogrow.com/health/mental-health-sleep/",
@@ -5502,15 +5520,15 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-25",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       },
@@ -5544,7 +5562,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -5561,15 +5582,15 @@
    "checks": {
     "7": {
      "due": "2026-12-18",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-25",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     },
@@ -5613,8 +5634,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -5643,13 +5664,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/learning-development/self-expression": {
    "url": "https://gearuptogrow.com/learning-development/self-expression/",
@@ -5684,8 +5705,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-29",
        "changed": null,
        "direction": "unknown"
       }
@@ -5714,8 +5735,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "URL is unknown to Google",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -5748,13 +5769,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-29",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/productivity/ditch-todo-lists": {
    "url": "https://gearuptogrow.com/productivity/ditch-todo-lists/",
@@ -5782,15 +5803,15 @@
       },
       "14": {
        "due": "2026-12-14",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-16",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-29",
        "changed": null,
        "direction": "unknown"
       }
@@ -5812,20 +5833,20 @@
     },
     "14": {
      "due": "2026-12-14",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-16",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-29",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "gearuptogrow.com/productivity/deep-work-schedule-examples": {
    "url": "https://gearuptogrow.com/productivity/deep-work-schedule-examples/",
@@ -5918,8 +5939,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "Discovered - currently not indexed",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -5945,8 +5966,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "Discovered - currently not indexed",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -5983,8 +6004,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -6010,8 +6031,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -6178,8 +6199,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -6205,8 +6226,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -6243,8 +6264,8 @@
       },
       "14": {
        "due": "2026-12-19",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -6270,8 +6291,8 @@
     },
     "14": {
      "due": "2026-12-19",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-20",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },

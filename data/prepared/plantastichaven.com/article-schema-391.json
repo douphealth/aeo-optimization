@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "row": 391,
  "patches": [
   {
@@ -73,6 +73,150 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-27"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-care-tips/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/plant-care-tips/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/plant-care-tips/",
+    "headline": "Plant Care Tips by Email",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/10/plantastichaven-home-hero-shelf.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-care-starter/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/plant-care-starter/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/plant-care-starter/",
+    "headline": "Houseplant Problem-Solving Guide",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-09-21",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/plantastichaven-com-plant-care-starter.png?lm=6AB20999"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-care-plan/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/plant-care-plan/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/plant-care-plan/",
+    "headline": "Free Houseplant Care Planner: Personalized Watering & Light Schedules",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-05-02",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/08/ph-care-plan-how-it-works.webp?lm=6A8B51A0"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/plant-care-checklist/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/plant-care-checklist/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/plant-care-checklist/",
+    "headline": "Free Indoor Plant Care Checklist (Printable + PDF)",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2025/07/Watering_plant_visible_roots.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/how-often-to-water-indoor-plants/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/how-often-to-water-indoor-plants/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/how-often-to-water-indoor-plants/",
+    "headline": "How Often to Water Indoor Plants: Check by Species, Pot and Soil",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/ph-checking-soil-moisture-depth-1200x675-1.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/easy-indoor-plants-for-beginners/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/easy-indoor-plants-for-beginners/",
+    "headline": "5 Easy Houseplants for Beginners: Choose by Light, Watering and Pets",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/ph-spider-plant-beginner-houseplant-1200x675-1.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/care-guides/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/care-guides/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/care-guides/",
+    "headline": "Indoor Plant Care Guides",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-04-24",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/10/plantastichaven-home-hero-shelf.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://plantastichaven.com/best-indoor-plants/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://plantastichaven.com/best-indoor-plants/#article",
+    "mainEntityOfPage": "https://plantastichaven.com/best-indoor-plants/",
+    "headline": "Best Indoor Plants for Your Light, Space and Pet Household",
+    "publisher": {
+     "@id": "https://plantastichaven.com/#organization"
+    },
+    "datePublished": "2026-03-13",
+    "dateModified": "2026-12-25",
+    "image": "https://plantastichaven.com/wp-content/uploads/2026/09/ph-best-indoor-plants-living-room-1200x675-1.jpg"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-29"
   }
  ]
 }

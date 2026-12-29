@@ -1,5 +1,5 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "free": 3,
  "code": "",
  "frees_on": null,
@@ -7,9 +7,7 @@
   "internal_404": 1,
   "internal_links": 2
  },
- "used": {
-  "internal_links": 1
- },
+ "used": {},
  "done": [
   "fix",
   "prune",
@@ -35,11 +33,19 @@
   },
   {
    "kind": "internal_links",
-   "url": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
-   "value": 0.05,
+   "url": "https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/",
+   "value": 0.25,
    "basis": "planned fix",
-   "target": "https://mysticaldigits.com/angel-number-333-meaning-in-career-and-money/",
+   "target": "https://mysticaldigits.com/exploring-the-personality-traits-of-number-6-in-numerology/",
    "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+   "value": 0.07,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+   "granted": false
   },
   {
    "kind": "internal_links",
@@ -51,12 +57,36 @@
   },
   {
    "kind": "internal_links",
+   "url": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "value": 0.03,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/numerology-quantum-consciousness/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/calculate-your-psychic-number-with-our-calculator/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
    "url": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
    "value": 0.0,
    "basis": "planned fix",
    "target": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
    "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://mysticaldigits.com/life-path-calculation-methods-compared/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://mysticaldigits.com/life-path-calculation-methods-compared/",
+   "granted": false
   }
  ],
- "bids_total": 5
+ "bids_total": 9
 }

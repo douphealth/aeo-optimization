@@ -1,9 +1,13 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "picked": [],
  "skipped": [
   {
    "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+   "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+  },
+  {
+   "url": "https://efficientgptprompts.com/prompt-testing-methodology/",
    "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
   },
   {
@@ -132,7 +136,7 @@
   }
  ],
  "owner": [],
- "candidates": 32,
+ "candidates": 33,
  "claims_remembered": 1,
  "ymyl_pages": 1,
  "counts": {

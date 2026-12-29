@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "version": 1,
  "site": "gearuptofit.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-28",
-   "end": "2026-12-25",
+   "start": "2026-11-29",
+   "end": "2026-12-26",
    "age_days": 3,
    "queries": 5,
    "pages": 5,
@@ -17,25 +17,25 @@
    "status": "ok",
    "start": "2026-11-27",
    "end": "2026-12-24",
-   "age_days": 4,
+   "age_days": 5,
    "page_queries": 350,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-23",
-   "end": "2026-12-27",
+   "start": "2026-11-24",
+   "end": "2026-12-28",
    "age_days": 1,
    "stale": false
   },
   "audit": {
    "status": "ok",
    "pages": 638,
-   "important": 33,
+   "important": 34,
    "checked_oldest": "2026-12-20",
-   "checked_newest": "2026-12-28",
-   "age_days": 8,
+   "checked_newest": "2026-12-29",
+   "age_days": 9,
    "v2_rows": 638,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 27,
+   "age_days": 28,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-28"
+   "updated": "2026-12-29"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,12 +80,12 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-23",
-   "end": "2026-12-27"
+   "start": "2026-11-24",
+   "end": "2026-12-28"
   },
   "period_basis": "the GA4 pull's window",
-  "sessions": 57,
-  "pages_with_sessions": 25,
+  "sessions": 58,
+  "pages_with_sessions": 26,
   "unattributed_sessions": 3,
   "pages": [
    {
@@ -114,13 +114,13 @@
    },
    {
     "url": "https://gearuptofit.com/watch-match",
-    "sessions": 8,
+    "sessions": 7,
     "key_events": 0,
-    "assistant_channel": 8,
-    "first": "2026-11-23",
+    "assistant_channel": 7,
+    "first": "2026-11-26",
     "last": "2026-12-03",
     "sources": {
-     "chatgpt.com": 8
+     "chatgpt.com": 7
     },
     "google_index": "URL is unknown to Google"
    },
@@ -143,6 +143,18 @@
     "assistant_channel": 2,
     "first": "2026-12-02",
     "last": "2026-12-02",
+    "sources": {
+     "claude.ai": 2
+    },
+    "google_index": "URL is unknown to Google"
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/why-is-it-important-to-assess-flexibility",
+    "sessions": 2,
+    "key_events": 0,
+    "assistant_channel": 2,
+    "first": "2026-12-28",
+    "last": "2026-12-28",
     "sources": {
      "claude.ai": 2
     },
@@ -219,25 +231,13 @@
      "l.meta.ai": 1
     },
     "google_index": "URL is unknown to Google"
-   },
-   {
-    "url": "https://gearuptofit.com/review/adidas-adizero-dropset-pro",
-    "sessions": 1,
-    "key_events": 0,
-    "assistant_channel": 1,
-    "first": "2026-12-02",
-    "last": "2026-12-02",
-    "sources": {
-     "chatgpt.com": 1
-    },
-    "google_index": "URL is unknown to Google"
    }
   ],
-  "pages_more": 13,
+  "pages_more": 14,
   "google_index": {
    "note": "AI-assistant landing pages by Google's URL Inspection verdict (as of each inspection date)",
-   "inspected": 19,
-   "not_indexed": 18,
+   "inspected": 20,
+   "not_indexed": 19,
    "not_inspected": 6
   },
   "top_search_pages_without": {
@@ -255,7 +255,7 @@
      "impressions": 616
     },
     {
-     "url": "https://gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
+     "url": "https://www.gearuptofit.com/weight-loss/how-to-lose-weight-in-2-weeks/",
      "clicks": 23,
      "impressions": 652
     },
@@ -270,7 +270,7 @@
      "impressions": 439
     },
     {
-     "url": "https://gearuptofit.com/fitness/fascia-release-methods/",
+     "url": "https://gearuptofit.com/fitness/fascia-release-methods",
      "clicks": 11,
      "impressions": 259
     },
@@ -856,7 +856,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 4,
+  "age_days": 5,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -870,11 +870,11 @@
  },
  "original_evidence": {
   "label": "heuristic: signals the crawler detected in the page HTML (first-person testing statements, own and camera photos, byline, numbers or tables, dates; methodology on best/vs/review pages). Not detected is not proof of absence, and none of these is a Google ranking factor.",
-  "checked": 32,
-  "listed": 12,
+  "checked": 33,
+  "listed": 13,
   "unknown_rows": 0,
-  "known": 32,
-  "listed_known": 12,
+  "known": 33,
+  "listed_known": 13,
   "first_hand_unknown": 0,
   "no_byline": 0,
   "pages": [
@@ -894,6 +894,20 @@
    },
    {
     "url": "https://gearuptofit.com/fitness/treadmill-workouts-for-beginners/",
+    "intent": "",
+    "ai_sessions": 2,
+    "clicks": 0,
+    "impressions": 0,
+    "missing": [
+     "first_hand",
+     "own_images"
+    ],
+    "unknown": [],
+    "no_first_hand": true,
+    "in_quality_exposed": false
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/why-is-it-important-to-assess-flexibility/",
     "intent": "",
     "ai_sessions": 2,
     "clicks": 0,
@@ -1036,29 +1050,15 @@
     "unknown": [],
     "no_first_hand": true,
     "in_quality_exposed": true
-   },
-   {
-    "url": "https://gearuptofit.com/fitness/strength-training-with-dumbbells-at-home-for-women-over-60/",
-    "intent": "",
-    "ai_sessions": 0,
-    "clicks": 4,
-    "impressions": 57,
-    "missing": [
-     "first_hand",
-     "own_images"
-    ],
-    "unknown": [],
-    "no_first_hand": true,
-    "in_quality_exposed": false
    }
   ],
-  "pages_more": 0
+  "pages_more": 1
  },
  "answer_extraction": {
   "label": "extractability heuristic, not a ranking factor: can an answer engine lift a self-contained answer from the lead (first 70 words) and the visible FAQ answers. Google's AI features need no special markup; nothing here asks for FAQ or other schema.",
-  "checked": 32,
+  "checked": 33,
   "lead": {
-   "yes": 25,
+   "yes": 26,
    "partly": 6,
    "no": 1,
    "unknown": 0
@@ -1235,27 +1235,27 @@
  },
  "ai_access": {
   "status": "measured",
-  "checked": 36,
-  "ok": 36,
+  "checked": 37,
+  "ok": 37,
   "unconfirmed": 0,
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-28",
+  "crawled": "2026-12-29",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "measured",
   "period": {
-   "start": "2026-11-30",
-   "end": "2026-12-27"
+   "start": "2026-12-01",
+   "end": "2026-12-28"
   },
   "prior": {
-   "start": "2026-11-02",
-   "end": "2026-11-29"
+   "start": "2026-11-03",
+   "end": "2026-11-30"
   },
-  "sessions": 47,
-  "prior_sessions": 40,
+  "sessions": 48,
+  "prior_sessions": 41,
   "by_source": [
    {
     "source": "chatgpt.com",
@@ -1264,13 +1264,13 @@
    },
    {
     "source": "claude.ai",
-    "sessions": 3,
+    "sessions": 5,
     "prior": 4
    },
    {
     "source": "perplexity",
-    "sessions": 3,
-    "prior": 3
+    "sessions": 2,
+    "prior": 4
    }
   ],
   "pages": [
@@ -1332,6 +1332,18 @@
     "google_verdict": "URL is unknown to Google",
     "bing_ai_citations": null,
     "answer_first": false,
+    "crawlers_ok": true
+   },
+   {
+    "url": "https://gearuptofit.com/fitness/why-is-it-important-to-assess-flexibility",
+    "sessions": 2,
+    "sources": [
+     "claude.ai"
+    ],
+    "google_index": "not_indexed",
+    "google_verdict": "URL is unknown to Google",
+    "bing_ai_citations": null,
+    "answer_first": true,
     "crawlers_ok": true
    },
    {
@@ -1399,18 +1411,6 @@
     "sessions": 1,
     "sources": [
      "chatgpt.com"
-    ],
-    "google_index": "not_indexed",
-    "google_verdict": "URL is unknown to Google",
-    "bing_ai_citations": null,
-    "answer_first": true,
-    "crawlers_ok": true
-   },
-   {
-    "url": "https://gearuptofit.com/review/apple-watch-ultra-4",
-    "sessions": 1,
-    "sources": [
-     "perplexity"
     ],
     "google_index": "not_indexed",
     "google_verdict": "URL is unknown to Google",
@@ -1516,10 +1516,10 @@
    }
   ],
   "eligible": {
-   "checked": 33,
+   "checked": 34,
    "eligible": 0,
    "index_and_crawl": 1,
-   "answer_first": 17
+   "answer_first": 18
   },
   "bing_ai": {
    "status": "missing",
@@ -1533,12 +1533,12 @@
     "url": "https://gearuptofit.com/watch-match",
     "prior": 8,
     "recent": 0,
-    "note": "8 AI sessions 2026-11-16..2026-12-13, none since 2026-12-14; Google: URL is unknown to Google (2026-12-21); AI crawlers: GPTBot 200; last edit: unknown"
+    "note": "8 AI sessions 2026-11-17..2026-12-14, none since 2026-12-15; Google: URL is unknown to Google (2026-12-28); AI crawlers: GPTBot 200; last edit: unknown"
    }
   ],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -1587,7 +1587,7 @@
    "page": "https://gearuptofit.com/running/how-to-start-running-from-scratch-the-smart-guide",
    "owner": "owner",
    "effort": "S",
-   "evidence": "GA4 2026-11-30..2026-12-27: 8 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
+   "evidence": "GA4 2026-12-01..2026-12-28: 8 AI-assistant sessions (chatgpt.com); URL Inspection: URL is unknown to Google",
    "metric": "ai_sessions",
    "value": 8,
    "est": "est. 8 ai sessions at stake (measured demand on this page, not a forecast)",
@@ -1741,6 +1741,6 @@
    "rank": 10
   }
  ],
- "actions_total": 37,
- "actions_new": 36
+ "actions_total": 38,
+ "actions_new": 37
 }

@@ -1,12 +1,15 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
-  "internal_404": 1
+  "internal_404": 1,
+  "internal_links": 2
  },
- "used": {},
+ "used": {
+  "internal_links": 2
+ },
  "done": [
   "fix",
   "prune",
@@ -21,7 +24,39 @@
    "value": 0.0,
    "basis": "reserved for broken links the link pass finds",
    "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://gearuptogrow.com/habits/",
+   "value": 7.22,
+   "basis": "planned fix",
+   "target": "https://gearuptogrow.com/habits/",
+   "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "value": 0.15,
+   "basis": "planned fix",
+   "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+   "granted": true
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://gearuptogrow.com/focus-habit-reset/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://gearuptogrow.com/focus-habit-reset/",
+   "granted": false
+  },
+  {
+   "kind": "internal_links",
+   "url": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "value": 0.0,
+   "basis": "planned fix",
+   "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+   "granted": false
   }
  ],
- "bids_total": 1
+ "bids_total": 5
 }

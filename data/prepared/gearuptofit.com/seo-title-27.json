@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "row": 27,
  "proposals": [
   {
@@ -3412,6 +3412,278 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/how-to-gain-weight-with-a-fast-metabolism/ \"title=High-Calorie Nutrient-Dense Foods for Healthy Weight Gain\"",
    "checked": "2026-12-28"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra",
+   "current": "Samsung Galaxy Watch 8 vs Galaxy Watch Ultra: Which Should You Buy?",
+   "title": "Samsung Galaxy Watch 8 vs Galaxy Watch Ultra",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra",
+    "decision": "set",
+    "note": "{\"title\": \"Samsung Galaxy Watch 8 vs Galaxy Watch Ultra\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/watch-match/compare/samsung-galaxy-watch-8-vs-samsung-galaxy-watch-ultra \"title=Samsung Galaxy Watch 8 vs Galaxy Watch Ultra\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8",
+   "current": "Google Pixel Watch 4 vs Samsung Galaxy Watch 8: Which Should You Buy?",
+   "title": "Google Pixel Watch 4 vs Samsung Galaxy Watch 8",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8",
+    "decision": "set",
+    "note": "{\"title\": \"Google Pixel Watch 4 vs Samsung Galaxy Watch 8\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/watch-match/compare/google-pixel-watch-4-vs-samsung-galaxy-watch-8 \"title=Google Pixel Watch 4 vs Samsung Galaxy Watch 8\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+   "current": "High-Intensity Treadmill Workout for Rapid Fat Loss Success | GearUpToFit",
+   "title": "High-Intensity Treadmill Workout for Rapid Fat Loss Success",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/running/treadmill-weight-loss-workout/",
+    "decision": "set",
+    "note": "{\"title\": \"High-Intensity Treadmill Workout for Rapid Fat Loss Success\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/running/treadmill-weight-loss-workout/ \"title=High-Intensity Treadmill Workout for Rapid Fat Loss Success\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
+   "current": "Adjustable CrossFit Jump Rope Tricks for Better Workouts | GearUpToFit",
+   "title": "Adjustable CrossFit Jump Rope Tricks for Better Workouts",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-crossfit-skipping-rope/",
+    "decision": "set",
+    "note": "{\"title\": \"Adjustable CrossFit Jump Rope Tricks for Better Workouts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-crossfit-skipping-rope/ \"title=Adjustable CrossFit Jump Rope Tricks for Better Workouts\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/asics-novablast-6/",
+   "current": "ASICS Novablast 6 Review 2026: Fit, Ride, Cushioning, Pros & Cons | GearUpToFit",
+   "title": "ASICS Novablast 6 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/asics-novablast-6/",
+    "decision": "set",
+    "note": "{\"title\": \"ASICS Novablast 6 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/asics-novablast-6/ \"title=ASICS Novablast 6 Review 2026\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+   "current": "Apple Watch Ultra 4 Review: Worth $799 for Runners in 2026? | GearUpToFit",
+   "title": "Apple Watch Ultra 4 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/apple-watch-ultra-4/",
+    "decision": "set",
+    "note": "{\"title\": \"Apple Watch Ultra 4 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-ultra-4/ \"title=Apple Watch Ultra 4 Review\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-series-12/",
+   "current": "Apple Watch Series 12 Review: Worth It for Runners in 2026? | GearUpToFit",
+   "title": "Apple Watch Series 12 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/apple-watch-series-12/",
+    "decision": "set",
+    "note": "{\"title\": \"Apple Watch Series 12 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-series-12/ \"title=Apple Watch Series 12 Review\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-gtr-4-review/",
+   "current": "7 Shocking Secrets About the Amazfit GTR 4 Smartwatch Revealed | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
+   "current": "Adidas UltraBoost 19 Review: Discover Built-in Performance Secrets | GearUpToFit",
+   "title": "Adidas UltraBoost 19 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Adidas UltraBoost 19 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-ultra-boost-uncaged-review/ \"title=Adidas UltraBoost 19 Review\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+   "current": "7 Proven Vegetarian Meals for Rapid Weight Loss in 2025 | GearUpToFit",
+   "title": "7 Proven Vegetarian Meals for Rapid Weight Loss in 2025",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Proven Vegetarian Meals for Rapid Weight Loss in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/vegetarian-meals-for-weight-loss/ \"title=7 Proven Vegetarian Meals for Rapid Weight Loss in 2025\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/ranking-the-best-choline-supplements/",
+   "current": "2025 Guide: Top 7 Choline Supplements for Brain and Liver Health | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/post-workout-protein-shakes-recipes/",
+   "current": "Muscle Recovery Drinks That Work Fast: The Truth Revealed | GearUpToFit",
+   "title": "Muscle Recovery Drinks That Work Fast: The Truth Revealed",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/post-workout-protein-shakes-recipes/",
+    "decision": "set",
+    "note": "{\"title\": \"Muscle Recovery Drinks That Work Fast: The Truth Revealed\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/post-workout-protein-shakes-recipes/ \"title=Muscle Recovery Drinks That Work Fast: The Truth Revealed\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/",
+   "current": "Healthy Sports Snacks for Kids: Easy Ideas for Game Day | GearUpToFit",
+   "title": "Healthy Sports Snacks for Kids: Easy Ideas for Game Day",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/",
+    "decision": "set",
+    "note": "{\"title\": \"Healthy Sports Snacks for Kids: Easy Ideas for Game Day\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/21-nutritious-sports-snacks-for-kids/ \"title=Healthy Sports Snacks for Kids: Easy Ideas for Game Day\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
+   "current": "7 Best Fish Oil Supplements: Purity and Potency Compared | GearUpToFit",
+   "title": "7 Best Fish Oil Supplements: Purity and Potency Compared",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/",
+    "decision": "set",
+    "note": "{\"title\": \"7 Best Fish Oil Supplements: Purity and Potency Compared\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/health/supplements/ranking-the-best-fish-oil-supplements/ \"title=7 Best Fish Oil Supplements: Purity and Potency Compared\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/stretching-101-a-beginners-guide-to-flexibility-and-mobility/",
+   "current": "Shocking Goal Setting Tips for Beginners to Improve Flexibility Fast | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": false,
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/high-calorie-healthy-foods/",
+   "current": "High-Calorie Nutrient-Dense Foods for Healthy Weight Gain | GearUpToFit",
+   "title": "High-Calorie Nutrient-Dense Foods for Healthy Weight Gain",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/high-calorie-healthy-foods/",
+    "decision": "set",
+    "note": "{\"title\": \"High-Calorie Nutrient-Dense Foods for Healthy Weight Gain\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/high-calorie-healthy-foods/ \"title=High-Calorie Nutrient-Dense Foods for Healthy Weight Gain\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/healthy-weight-management-strategies/",
+   "current": "Weight Loss Success Tips for 2025: Proven Strategies to Reach Your Goals | GearUpToFit",
+   "title": "Weight Loss Success Tips for 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/healthy-weight-management-strategies/",
+    "decision": "set",
+    "note": "{\"title\": \"Weight Loss Success Tips for 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/healthy-weight-management-strategies/ \"title=Weight Loss Success Tips for 2025\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/best-tasting-protein-powders/",
+   "current": "Top Tasting Protein Powders 2025: Secrets to Great Flavors | GearUpToFit",
+   "title": "Top Tasting Protein Powders 2025: Secrets to Great Flavors",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/best-tasting-protein-powders/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Tasting Protein Powders 2025: Secrets to Great Flavors\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/best-tasting-protein-powders/ \"title=Top Tasting Protein Powders 2025: Secrets to Great Flavors\"",
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-energy-supplements-for-chronic-fatigue/",
+   "current": "7 Natural Energy Boosters That Work Instantly for Better Focus | GearUpToFit",
+   "title": null,
+   "how": "no title from the page's own words fits 60 characters and passes the grounding checks",
+   "ymyl_or_product": true,
+   "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/",
+   "current": "Best Creatine for Men in 2025: Top Supplements for Muscle Growth | GearUpToFit",
+   "title": "Best Creatine for Men in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Creatine for Men in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/ \"title=Best Creatine for Men in 2025\"",
+   "checked": "2026-12-29"
   }
  ]
 }

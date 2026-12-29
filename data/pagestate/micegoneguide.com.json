@@ -115,7 +115,7 @@
   },
   "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/": {
    "url": "https://micegoneguide.com/verified-mouse-control-tools-safety-gear/",
-   "day": "2026-12-27",
+   "day": "2026-12-29",
    "state": "noindex",
    "status": 200,
    "by": "header+meta",
@@ -135,10 +135,17 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://micegoneguide.com/diseases-from-mice/": {
+   "url": "https://micegoneguide.com/diseases-from-mice/",
+   "day": "2026-12-29",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "links": 2,
   "pages": 1,
   "sources": 2,

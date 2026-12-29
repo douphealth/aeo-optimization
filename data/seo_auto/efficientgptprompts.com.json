@@ -1,5 +1,5 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "kinds": [
   "seo_title",
   "seo_description"
@@ -24,8 +24,8 @@
   "pages": 2,
   "suffix": "",
   "site_clicks": 1,
-  "site_expected": 12.8,
-  "ratio": 0.64,
+  "site_expected": 12.1,
+  "ratio": 0.654,
   "ctr_suppressed": true
  },
  "counts": {

@@ -44,26 +44,26 @@
   "next": "2027-01-04"
  },
  "https://efficientgptprompts.com/body-horror-writing-ideas/": {
-  "day": "2026-12-22",
-  "operation_id": "7cf1fc6b0d484e1e89d14775fdc5c25c",
+  "day": "2026-12-29",
+  "operation_id": "548546ecb850d42ca07f99ecea66e433",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-29"
+  "next": "2027-01-05"
  },
  "https://efficientgptprompts.com/the-art-of-war-conflict-and-resolution-prompts/": {
-  "day": "2026-12-22",
-  "operation_id": "c8b30333643c1db492a680e362b7f405",
+  "day": "2026-12-29",
+  "operation_id": "a3d5ce517759bd189a0bc1aa8b1c51e6",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-29"
+  "next": "2027-01-05"
  },
  "https://efficientgptprompts.com/coming-of-age-story-inspirations/": {
   "day": "2026-12-23",

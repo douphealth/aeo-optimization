@@ -1,35 +1,5 @@
 date,query,country,clicks,impressions
 2026-12-08,productivity hub,usa,1,1
-2026-12-05,active recall,sgp,0,1
-2026-12-05,active recall explained,usa,0,1
-2026-12-05,best habit tracker app,usa,0,4
-2026-12-05,best to do app,che,0,1
-2026-12-05,best to do list app,gbr,0,1
-2026-12-05,best to do list app,usa,0,3
-2026-12-05,best to do list apps,usa,0,1
-2026-12-05,best todo list app,che,0,1
-2026-12-05,block time scheduling,usa,0,1
-2026-12-05,browser productivity tool,usa,0,1
-2026-12-05,content switching productivity solutions,deu,0,1
-2026-12-05,content switching productivity solutions,gbr,0,3
-2026-12-05,content switching productivity solutions,usa,0,1
-2026-12-05,context switching,usa,0,1
-2026-12-05,context switching in communication,gbr,0,1
-2026-12-05,context-switching,usa,0,1
-2026-12-05,habit hub booster,fra,0,1
-2026-12-05,habit hub booster,ita,0,1
-2026-12-05,reduce context switching slack teams,deu,0,1
-2026-12-05,reduce context switching slack teams,gbr,0,1
-2026-12-05,reduce context switching slack teams,usa,0,2
-2026-12-05,spaced repetition schedule,can,0,1
-2026-12-05,spaced repetition schedule,gbr,0,1
-2026-12-05,spaced repetition schedule,sgp,0,1
-2026-12-05,spaced repetition schedule,usa,0,1
-2026-12-05,time blocking schedule,usa,0,1
-2026-12-05,to do list extension,usa,0,1
-2026-12-05,weekly mission review framework,can,0,1
-2026-12-05,weekly review,usa,0,2
-2026-12-05,while taking a break at your workstation you switch,usa,0,1
 2026-12-06,active recall,sgp,0,1
 2026-12-06,activerecall,lka,0,1
 2026-12-06,again later summary,usa,0,1
@@ -1087,3 +1057,58 @@ date,query,country,clicks,impressions
 2026-12-25,what is dysfunctional stacking,gha,0,1
 2026-12-25,what is the difference between stress and burnout,usa,0,1
 2026-12-25,which is better for study,ind,0,1
+2026-12-26,best free habit tracker,are,0,1
+2026-12-26,best free routine app,usa,0,1
+2026-12-26,block timing,usa,0,1
+2026-12-26,burnout and stress difference,usa,0,1
+2026-12-26,content review checklist,deu,0,1
+2026-12-26,content switching productivity solutions,deu,0,1
+2026-12-26,content switching productivity solutions,gbr,0,1
+2026-12-26,content switching productivity solutions,usa,0,1
+2026-12-26,context shifting,usa,0,1
+2026-12-26,context switching,usa,0,1
+2026-12-26,context switching in communication,deu,0,1
+2026-12-26,context switching in communication,gbr,0,1
+2026-12-26,context switching in communication,usa,0,1
+2026-12-26,context-switching,usa,0,1
+2026-12-26,cost of context switching,gbr,0,1
+2026-12-26,cost of context switching,usa,0,3
+2026-12-26,daily spacing review,fra,0,1
+2026-12-26,day blocking,usa,0,1
+2026-12-26,does monitoring goal progress promote goal attainment,usa,0,1
+2026-12-26,easy to use individual gtd planner free,usa,0,2
+2026-12-26,form habit,usa,0,1
+2026-12-26,free apps for habit tracking,usa,0,1
+2026-12-26,free habit tracking app,usa,0,1
+2026-12-26,free productivity templates,usa,0,1
+2026-12-26,free weekly review for men,can,0,1
+2026-12-26,goal achievement,gbr,0,1
+2026-12-26,how to administer goal,pry,0,1
+2026-12-26,how to manage achievement,pry,0,1
+2026-12-26,how to sprout discipline,vnm,0,1
+2026-12-26,how to study effectively,lka,0,1
+2026-12-26,how to use active recall method,usa,0,1
+2026-12-26,my personal growth plan,usa,0,1
+2026-12-26,personal growth plan,usa,0,1
+2026-12-26,personal growth plan examples,usa,0,1
+2026-12-26,planning for achievement,usa,0,1
+2026-12-26,productivity plan template,usa,0,1
+2026-12-26,productivity templates,usa,0,3
+2026-12-26,ragged repeat review,vnm,0,1
+2026-12-26,reduce context switching sales,usa,0,1
+2026-12-26,reduce context switching slack teams,deu,0,2
+2026-12-26,reduce context switching slack teams,gbr,0,1
+2026-12-26,reduce context switching slack teams,usa,0,2
+2026-12-26,smart study tips,usa,0,2
+2026-12-26,spaced repetition intervals,usa,0,1
+2026-12-26,spurious repeat review,phl,0,1
+2026-12-26,stale spacing review,ven,0,1
+2026-12-26,stress and burnout difference,usa,0,1
+2026-12-26,stress vs burnout,usa,0,1
+2026-12-26,time blocking,hun,0,1
+2026-12-26,time blocking,pol,0,1
+2026-12-26,weekly review,usa,0,2
+2026-12-26,weekly review commitments,can,0,1
+2026-12-26,weekly review template,usa,0,1
+2026-12-26,what is dysfunctional stack,ind,0,1
+2026-12-26,what is dysfunctional stacking,ind,0,1

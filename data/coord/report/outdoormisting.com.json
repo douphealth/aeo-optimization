@@ -1,6 +1,6 @@
 {
  "domain": "outdoormisting.com",
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -110,10 +110,8 @@
   }
  },
  "inspect_today": {
-  "left": 1748,
-  "used": {
-   "douphealth/aeo-optimization": 2
-  },
+  "left": 1750,
+  "used": {},
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

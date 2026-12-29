@@ -1,4 +1,6 @@
 query,device,clicks,impressions,position
+5 day mouse rule,DESKTOP,0,1,90
+all natural mice repellent,DESKTOP,0,1,60
 allergic reaction to mice,DESKTOP,0,5,61.8
 allergic reaction to mouse droppings,DESKTOP,0,3,72
 allergic to mice,DESKTOP,0,3,66
@@ -10,42 +12,52 @@ allergy to mouse droppings,DESKTOP,0,7,70.71
 apartment mice,DESKTOP,0,1,91
 are electronic mouse repellents effective,DESKTOP,0,1,72
 are mice harmful to humans,DESKTOP,0,5,74.4
-are mouse droppings hard or soft,DESKTOP,0,1,84
+are mouse droppings hard or soft,DESKTOP,0,2,84
 are mouse traps humane,DESKTOP,0,9,75.11
 are mouse traps inhumane,MOBILE,0,1,50
+are rats worse than mice,DESKTOP,0,1,82
 are snap traps humane,DESKTOP,0,4,42.75
 are sticky mouse traps humane,DESKTOP,0,1,84
+at home mouse traps,DESKTOP,0,1,44
 at what age can mice reproduce,DESKTOP,0,2,53.5
 attic mice,DESKTOP,0,1,66
-attic mice removal,DESKTOP,0,9,41.89
-attic mice removal,MOBILE,0,22,73.32
-attic mice removal,TABLET,0,6,76.67
+attic mice removal,DESKTOP,0,10,41.9
+attic mice removal,MOBILE,0,21,72.48
+attic mice removal,TABLET,0,7,74.43
 attic mouse control,DESKTOP,0,2,51.5
 attic mouse removal,DESKTOP,0,1,45
+bait for mouse glue trap,DESKTOP,0,1,61
+bait on mouse trap,DESKTOP,0,2,61.5
 best bait for a mouse trap,DESKTOP,0,2,90.5
 best bait for humane mouse traps,DESKTOP,0,1,85
+best bait for mice glue traps,DESKTOP,0,1,70
 best bait for mice trap,DESKTOP,0,1,91
-best bait for mouse glue trap,DESKTOP,0,1,64
+best bait for mouse glue trap,DESKTOP,0,2,66
 best bait for mouse snap traps,DESKTOP,0,1,45
-best bait for mouse traps australia,DESKTOP,0,1,76
+best bait for mouse traps australia,DESKTOP,0,2,72
 best bait for mouse traps uk,DESKTOP,0,1,76
 best bait for snap traps,DESKTOP,0,1,82
+best bait for victor mouse trap,DESKTOP,0,1,79
+best bait to put on mouse trap,DESKTOP,0,2,91
 best bait to put on mouse traps,DESKTOP,0,1,87
-best baits for mouse traps,DESKTOP,0,2,61.5
+best baits for mouse traps,DESKTOP,0,3,69.33
 best food bait for mice,DESKTOP,0,1,68
-best food for a mouse trap,DESKTOP,0,1,72
+best food for a mouse trap,DESKTOP,0,2,77.5
 best food for a mousetrap,DESKTOP,0,1,68
 best food for catching mice,DESKTOP,0,1,81
 best food for mice trap,DESKTOP,0,1,77
 best food for mice traps,DESKTOP,0,1,57
 best food for mouse bait,DESKTOP,0,1,63
-best food for mouse trap,DESKTOP,0,1,87
+best food for mouse trap,DESKTOP,0,4,73.75
 best food for mouse traps,DESKTOP,0,2,88.5
 best food in mouse trap,DESKTOP,0,1,72
 best food on mouse trap,DESKTOP,0,1,68
 best food to attract mice,DESKTOP,0,2,69
 best food to put in a mousetrap,DESKTOP,0,2,47
+best food to put on a mouse trap,DESKTOP,0,1,74
+best food to put on mouse trap,DESKTOP,0,1,80
 best forage for mice,DESKTOP,0,1,62
+best home made mouse trap,DESKTOP,0,1,43
 best homemade mouse trap,DESKTOP,0,2,46
 best homemade mouse traps,DESKTOP,0,2,42.5
 best in home mouse traps,DESKTOP,0,1,7
@@ -54,24 +66,27 @@ best mice bait food,DESKTOP,0,1,52
 best mice bait for traps,DESKTOP,0,1,88
 best mice trap food,DESKTOP,0,1,73
 best mouse attractant,DESKTOP,0,1,64
+best mouse bait,DESKTOP,0,1,59
 best mouse bait food,DESKTOP,0,1,84
+best mouse bait for glue traps,DESKTOP,0,1,73
 best mouse food for trap,DESKTOP,0,1,55
 best mouse trap bait,DESKTOP,0,1,85
 best mouse trap diy,DESKTOP,0,1,44
 best mouse trap food,DESKTOP,0,4,70.75
 best mouse trap for garage,DESKTOP,0,1,11
-best mouse trap for home with pets,DESKTOP,0,2,47
+best mouse trap for home with pets,DESKTOP,0,1,54
 best mouse trap for small mice,MOBILE,0,1,15
 best mouse traps for garage,DESKTOP,0,1,6
 best mouse traps for home,DESKTOP,0,2,38.5
-best mouse traps for home,MOBILE,0,1,13
 best mouse traps for home with kids,MOBILE,0,2,49.5
 best mouse traps for house,DESKTOP,0,1,62
-best mouse traps for kitchen,DESKTOP,0,2,25.5
+best mouse traps for kitchen,DESKTOP,0,1,39
 best mousetrap bait,DESKTOP,0,3,81.33
 best no see mouse traps,DESKTOP,0,2,23
-best place for mouse traps,DESKTOP,0,3,69.67
-best place to put mouse traps,DESKTOP,0,2,72
+best place for mouse traps,DESKTOP,0,4,69.5
+best place to place mouse traps,DESKTOP,0,1,74
+best place to put a mouse trap,DESKTOP,0,1,71
+best place to put mouse traps,DESKTOP,0,3,70
 best place to put rat traps,MOBILE,0,1,67
 best place to set mouse traps,DESKTOP,0,1,72
 best places to put mouse traps,DESKTOP,0,5,60.2
@@ -82,20 +97,25 @@ best snap trap for mice,DESKTOP,0,1,10
 best steel wool for mice,DESKTOP,0,1,4
 best steel wool to keep mice out,DESKTOP,0,1,7
 best thing to put in a mousetrap,DESKTOP,0,1,65
+best thing to put on a mouse trap,DESKTOP,0,1,88
 best thing to put on a mousetrap,DESKTOP,0,1,63
+best to put on mouse trap,DESKTOP,0,1,83
 best traps for mice in house,DESKTOP,0,1,61
 best way get rid mice attic,DESKTOP,0,1,36
 best way to bait a mouse trap,DESKTOP,0,2,84.5
 best way to catch mice in garage,DESKTOP,0,1,72
+best way to clean up mouse droppings,DESKTOP,0,1,91
+best way to clean up mouse poop,DESKTOP,0,1,85
 best way to clean up rat droppings,DESKTOP,0,1,88
 best way to eliminate mice,MOBILE,0,1,6
 best way to exterminate mice,MOBILE,0,1,6
-best way to get mice out of attic,DESKTOP,0,1,11
+best way to get mice out of attic,DESKTOP,0,2,51.5
 best way to get mice out of car,DESKTOP,0,3,80.33
 best way to get rid of mice,DESKTOP,0,1,8
 best way to get rid of mice,MOBILE,0,1,6
 best way to get rid of mice in apartment,DESKTOP,0,1,74
 best way to get rid of mice in attic,DESKTOP,0,6,61.17
+best way to get rid of mice in car,DESKTOP,0,1,74
 best way to get rid of mice in the attic,DESKTOP,0,2,35
 best way to get rid of mice in the garage,DESKTOP,0,1,78
 best way to get rid of mice in the walls,DESKTOP,0,1,100
@@ -104,8 +124,10 @@ best way to get rid of mice in your attic,DESKTOP,0,2,73
 best way to get rid of mice in your garage,DESKTOP,0,1,89
 best way to kill mice in attic,DESKTOP,0,2,42.5
 best way to kill mice in walls,DESKTOP,0,1,91
+best way to place mouse traps,DESKTOP,0,1,78
 best way to plug mouse holes,DESKTOP,0,1,57
 best way to remove mice from attic,DESKTOP,0,1,87
+best way to seal holes from mice,DESKTOP,0,1,56
 best way to seal mouse holes,DESKTOP,0,1,59
 black droppings with white tip,DESKTOP,0,1,96
 breeding cycle of mice,DESKTOP,0,1,56
@@ -132,7 +154,7 @@ can you list mouse and rat trap brands that provide excellent convenience?,DESKT
 can you vacuum mouse droppings,DESKTOP,0,1,83
 can you vacuum mouse poop after disinfecting,DESKTOP,0,1,86
 catching mice in attic,DESKTOP,0,1,69
-clean mouse droppings,DESKTOP,0,1,89
+clean mouse droppings,DESKTOP,0,2,86
 clean mouse poop,DESKTOP,0,1,93
 clean rodent droppings,DESKTOP,0,2,95
 clean up mouse droppings,DESKTOP,0,3,91.67
@@ -144,9 +166,10 @@ cleaning after mice infestation,DESKTOP,0,1,93
 cleaning mice,DESKTOP,0,1,91
 cleaning mice droppings,DESKTOP,0,2,96.5
 cleaning mice droppings,MOBILE,0,4,99
-cleaning mouse droppings,DESKTOP,0,3,90.67
+cleaning mouse droppings,DESKTOP,0,4,90.75
 cleaning mouse droppings in garage,DESKTOP,0,1,80
 cleaning mouse droppings in garage,MOBILE,0,4,84.75
+cleaning mouse droppings safely,DESKTOP,0,1,98
 cleaning mouse poop,DESKTOP,0,1,76
 cleaning mouse urine,DESKTOP,0,1,100
 cleaning up after mice,DESKTOP,0,4,87.5
@@ -171,6 +194,7 @@ dangers of inhaling mice pee or poop,DESKTOP,0,1,1
 deer mice droppings pictures,DESKTOP,0,1,89
 deer mouse droppings pictures,DESKTOP,0,1,88
 difference between mouse rat,DESKTOP,0,1,10
+difference of mice and rats,DESKTOP,0,1,73
 disease by mouse,DESKTOP,0,1,48
 diseases mice carry,DESKTOP,0,1,96
 disinfectant for mice droppings,DESKTOP,0,1,87
@@ -178,6 +202,7 @@ disinfecting after mice,DESKTOP,0,1,99
 diy humane mouse trap,DESKTOP,0,1,56
 diy mice traps,DESKTOP,0,1,44
 diy mouse trap,DESKTOP,0,2,43.5
+diy natural mouse repellent,DESKTOP,0,1,73
 do catch and release mouse traps work,MOBILE,0,1,18
 do electronic devices keep mice away,DESKTOP,0,1,77
 do electronic mice deterrents work,DESKTOP,0,2,81.5
@@ -188,15 +213,16 @@ do electronic mouse repellents work,DESKTOP,0,1,80
 do electronic mouse repellers work,DESKTOP,0,1,81
 do high frequency mouse repellents work,DESKTOP,0,1,86
 do humane mouse traps really work?,DESKTOP,0,1,9
-do humane mouse traps work,DESKTOP,0,7,38.29
+do humane mouse traps work,DESKTOP,0,6,43.17
 do humane mouse traps work,MOBILE,0,2,33
 do it yourself mouse traps,DESKTOP,0,1,45
 do mice carry diseases,DESKTOP,0,1,65
 do mice dislike peppermint,DESKTOP,0,2,89.5
-do mice eat flour,DESKTOP,0,2,40
+do mice eat flour,DESKTOP,0,4,45.25
 do mice eat rice,DESKTOP,0,1,10
 do mice hate mint,DESKTOP,0,1,86
 do mice hate peppermint,DESKTOP,0,1,91
+do mice have nests,DESKTOP,0,1,88
 do mice lay eggs,DESKTOP,0,2,48.5
 do mice like cashews,DESKTOP,0,1,45
 do mice like nuts,DESKTOP,0,1,44
@@ -214,6 +240,9 @@ do ultrasonic mice repellers work,DESKTOP,0,2,84
 do ultrasonic mouse deterrents work,DESKTOP,0,1,79
 do ultrasonic mouse repellent work,DESKTOP,0,1,72
 do ultrasonic mouse repellents work,DESKTOP,0,5,82
+does a mouse grow up to be a rat,DESKTOP,0,1,98
+does dog food attract mice,DESKTOP,0,1,53
+does mice carry diseases,DESKTOP,0,1,99
 does mint deter mice,DESKTOP,0,2,9.5
 does mint oil keep mice away,DESKTOP,0,1,84
 does mint oil repel mice,DESKTOP,0,5,81.8
@@ -228,7 +257,7 @@ does peppermint oil deter mice,DESKTOP,0,2,86
 does peppermint oil keep mice away,DESKTOP,0,3,87.33
 does peppermint oil really deter mice,DESKTOP,0,2,90
 does peppermint oil really repel mice,DESKTOP,0,1,94
-does peppermint oil repel mice,DESKTOP,0,1,90
+does peppermint oil repel mice,DESKTOP,0,3,90.67
 does peppermint oil repel mice and rats,DESKTOP,0,3,92.33
 does peppermint oil repel rodents,DESKTOP,0,3,87
 does peppermint oil work for mice,DESKTOP,0,2,89
@@ -243,6 +272,9 @@ does ultrasonic pest repeller work on mice,DESKTOP,0,2,83
 door hoe klein gaatje kan een muis,DESKTOP,0,4,56
 door hoe klein gat kan een muis,DESKTOP,0,4,57.75
 droppings of mice,DESKTOP,0,1,65
+dry mouse,DESKTOP,0,1,70
+epa registered disinfectant for mouse droppings,DESKTOP,0,1,83
+epa-registered disinfectant for mouse droppings,DESKTOP,0,1,79
 eucalyptus oil mice,DESKTOP,0,1,90
 evaluate the attic cats on mice in the attic,DESKTOP,0,1,1
 evaluate the attic cats on mice in the attic,MOBILE,0,1,2
@@ -267,7 +299,7 @@ gestation mice,DESKTOP,0,1,50
 gestation mouse,DESKTOP,0,1,60
 gestation of mice,DESKTOP,0,1,51
 gestation period for a mouse,DESKTOP,0,1,57
-gestation period for mice,DESKTOP,0,2,55
+gestation period for mice,DESKTOP,0,3,57.33
 gestation period for mouse,DESKTOP,0,1,54
 gestation period in mice,DESKTOP,0,2,59
 gestation period mice,DESKTOP,0,1,64
@@ -305,31 +337,34 @@ getting rid of mice in attic,DESKTOP,0,4,49.75
 getting rid of mice in the attic,DESKTOP,0,1,67
 getting rid of mice in the walls,DESKTOP,0,2,93.5
 getting rid of mice in walls,DESKTOP,0,1,91
-getting rid of rodents in walls,MOBILE,0,1,87
 good food for mouse traps,DESKTOP,0,2,60
 good mouse bait,DESKTOP,0,1,88
 green mouse poop,DESKTOP,0,1,74
+green rat poop,DESKTOP,0,1,96
 grey mouse in house,DESKTOP,0,1,5
-health risks of mice,MOBILE,0,3,94.33
+health risks of mice,MOBILE,0,4,95.25
 health risks of mice,TABLET,0,3,99
 health risks of mice infestation,DESKTOP,0,1,95
-health risks of mice infestation,MOBILE,0,7,93.71
+health risks of mice infestation,MOBILE,0,8,93.75
 health risks of mice infestation,TABLET,0,2,93
 home made humane mouse trap,DESKTOP,0,1,52
 home made mice traps,DESKTOP,0,2,39
+home made mouse trap,DESKTOP,0,1,44
 home made mouse traps,DESKTOP,0,2,42.5
 home remedies for mice in walls,DESKTOP,0,1,30
 homemade live mouse trap,DESKTOP,0,1,48
-homemade mice trap,DESKTOP,0,4,33.5
-homemade mice traps,DESKTOP,0,1,42
+homemade mice trap,DESKTOP,0,5,34.8
+homemade mice traps,DESKTOP,0,2,41
 homemade mouse catcher,DESKTOP,0,1,35
 homemade mouse repellent,DESKTOP,0,1,74
+homemade mouse repellents,DESKTOP,0,1,74
 homemade mouse trap,DESKTOP,0,2,43
 homemade mouse trap designs,DESKTOP,0,1,45
 homemade mouse traps,DESKTOP,0,2,48.5
 homemade shrew trap,DESKTOP,0,1,50
 homemade traps for mice,DESKTOP,0,1,45
 house mouse nest,DESKTOP,0,1,100
+how are mice getting in my attic,DESKTOP,0,3,9
 how big are mice droppings,DESKTOP,0,1,88
 how big are mouse droppings,DESKTOP,0,4,93.5
 how big is mouse poop,DESKTOP,0,2,83.5
@@ -341,6 +376,7 @@ how can i get rid of mice in my apartment,DESKTOP,0,1,97
 how can i get rid of mice in my attic,DESKTOP,0,2,79
 how can i stop mice from getting into my attic?,DESKTOP,0,1,8
 how can you get rid of mice,DESKTOP,0,1,8
+how can you tell if you have mice,DESKTOP,0,1,11
 how do exterminators get rid of mice in walls,DESKTOP,0,1,96
 how do humane mouse traps work,DESKTOP,0,2,83
 how do i choose the right mouse trap for my home?,DESKTOP,0,1,33
@@ -369,7 +405,7 @@ how do you get a mouse out of your wall,DESKTOP,0,2,98.5
 how do you get mice out of your car,DESKTOP,0,2,82.5
 how do you get rid of mice,DESKTOP,0,1,6
 how do you get rid of mice,MOBILE,0,1,9
-how do you get rid of mice in the attic,DESKTOP,0,5,53.8
+how do you get rid of mice in the attic,DESKTOP,0,5,56.4
 how do you get rid of mice in the walls,DESKTOP,0,6,70
 how do you get rid of mice in walls,DESKTOP,0,2,73
 how do you get rid of mice in your apartment,DESKTOP,0,2,98
@@ -381,6 +417,7 @@ how do you know if mice are in your walls,DESKTOP,0,1,8
 how does a mouse reproduce,DESKTOP,0,1,65
 how does mice poop look like,DESKTOP,0,2,78.5
 how does mouse poop look like,DESKTOP,0,1,84
+how effective is peppermint oil against mice,DESKTOP,0,1,80
 how far apart should mouse traps be placed,MOBILE,0,2,54.5
 how far away to release a mouse,DESKTOP,0,1,43
 how fast do baby mice grow,DESKTOP,0,2,47
@@ -399,30 +436,31 @@ how long does it take to get rid of mice,DESKTOP,0,1,56
 how long is mouse gestation,DESKTOP,0,1,64
 how long is mouse pregnancy,DESKTOP,0,1,65
 how many babies do mice have in one litter,DESKTOP,0,1,49
-how many bait stations do i need,DESKTOP,0,1,11
-how many mouse traps do i need,DESKTOP,0,1,86
+how many mouse traps do i need,DESKTOP,0,2,77.5
+how many mouse traps should i set,DESKTOP,0,3,70.67
 how many young do mice have,DESKTOP,0,1,58
 how mice get into attic,DESKTOP,0,1,10
 how mice get into attic,MOBILE,0,1,6
-how much does a mouse poop,DESKTOP,0,2,90
+how much does a mouse poop,DESKTOP,0,3,91
 how small a gap can a mouse get through,DESKTOP,0,6,60.67
 how small a hole can a mouse fit through,DESKTOP,0,3,57.67
 how small a hole can a mouse get in,DESKTOP,0,1,56
 how small a hole can a mouse get through,DESKTOP,0,6,57.67
 how small a hole can a mouse get through uk,DESKTOP,0,1,58
-how small a hole can mice get through,DESKTOP,0,2,56.5
+how small a hole can mice get through,DESKTOP,0,1,61
 how small can a mouse fit through,DESKTOP,0,1,46
 how small can mice fit through,DESKTOP,0,2,54
 how small gap can a mouse get through,DESKTOP,0,1,59
 how small of a gap can a mouse fit through,DESKTOP,0,1,44
-how small of a hole can a mouse fit through,DESKTOP,0,3,54.67
+how small of a hole can a mouse fit through,DESKTOP,0,2,55
 how small of a hole can a mouse fit through,MOBILE,0,1,11
-how small of a hole can a mouse get through,DESKTOP,0,3,60
+how small of a hole can a mouse get through,DESKTOP,0,2,61.5
 how small of a hole can mice get through,DESKTOP,0,1,65
 how small of a space can a mouse fit through,DESKTOP,0,1,57
 how small of a space can mice fit through,DESKTOP,0,1,69
 how small of hole can a mouse get in,DESKTOP,0,1,54
 how small.of a hole can a mouse fit through,DESKTOP,0,1,59
+how to bait a mouse trap with peanut butter,DESKTOP,0,9,52.33
 how to best get rid of mice,MOBILE,0,3,7.33
 how to block mouse holes,DESKTOP,0,1,72
 how to catch a mouse diy,DESKTOP,0,1,48
@@ -434,24 +472,31 @@ how to catch a mouse in your car,DESKTOP,0,2,67
 how to catch mice in walls,DESKTOP,0,1,100
 how to catch mouse in car,DESKTOP,0,2,65
 how to clean a mouse trap,DESKTOP,0,1,58
+how to clean after mice,DESKTOP,0,1,79
 how to clean attic after mice,DESKTOP,0,7,47.57
-how to clean mice,DESKTOP,0,1,87
+how to clean mice,DESKTOP,0,2,91.5
 how to clean mice droppings,DESKTOP,0,2,90
 how to clean mice droppings safely,DESKTOP,0,2,95
+how to clean mice poop,DESKTOP,0,1,89
 how to clean mice urine,DESKTOP,0,2,90
 how to clean mouse droppings,DESKTOP,0,5,91.6
 how to clean mouse droppings,MOBILE,0,4,4
 how to clean mouse droppings in garage,DESKTOP,0,1,77
 how to clean mouse droppings safely,DESKTOP,0,1,96
+how to clean mouse poop,DESKTOP,0,1,92
 how to clean mouse poop from carpet,DESKTOP,0,1,72
 how to clean mouse poop safely,DESKTOP,0,1,89
 how to clean mouse traps,DESKTOP,0,2,64.5
 how to clean mouse urine,DESKTOP,0,1,90
 how to clean up after a mouse,DESKTOP,0,1,92
+how to clean up after mice,DESKTOP,0,1,97
 how to clean up after mice droppings,DESKTOP,0,1,88
+how to clean up after mice in kitchen,DESKTOP,0,1,91
 how to clean up after mice infestation,DESKTOP,0,1,96
-how to clean up mice droppings,DESKTOP,0,1,82
-how to clean up mouse droppings,DESKTOP,0,2,84
+how to clean up mice droppings,DESKTOP,0,2,84.5
+how to clean up mice poop,DESKTOP,0,1,87
+how to clean up mice poop safely,DESKTOP,0,1,82
+how to clean up mouse droppings,DESKTOP,0,3,83.67
 how to clean up mouse droppings safely,DESKTOP,0,1,90
 how to clean up mouse poop,DESKTOP,0,3,97
 how to clean up rat poison,DESKTOP,0,1,83
@@ -462,29 +507,33 @@ how to cover holes from mice,DESKTOP,0,1,57
 how to deal with mice in apartment,DESKTOP,0,1,89
 how to deal with mice in attic,DESKTOP,0,2,66
 how to deal with mice in walls,DESKTOP,0,2,93
-how to disinfect mouse droppings,DESKTOP,0,1,98
+how to disinfect after mice,DESKTOP,0,1,85
+how to disinfect mouse droppings,DESKTOP,0,2,97.5
+how to dispose of a live mouse,DESKTOP,0,2,69
 how to dispose of a mouse,DESKTOP,0,1,62
+how to dispose of mouse droppings,DESKTOP,0,1,82
+how to dispose of mouse on glue trap,DESKTOP,0,1,73
 how to effectively get rid of mice,DESKTOP,0,2,5.5
 how to effectively get rid of mice,MOBILE,0,1,8
-how to eliminate mice in attic,DESKTOP,0,2,34
+how to eliminate mice in attic,DESKTOP,0,3,43.33
 how to eliminate mice in walls,DESKTOP,0,1,99
 how to eradicate mice in walls,DESKTOP,0,2,99.5
-how to euthanize a mouse humanely,DESKTOP,0,1,37
 how to exterminate mice,DESKTOP,0,19,8.42
 how to exterminate mice,MOBILE,0,24,9.04
 how to exterminate mice in walls,DESKTOP,0,2,67.5
 how to fill holes around pipes to keep mice out,DESKTOP,0,1,83
 how to get a mouse out of a wall,DESKTOP,0,2,46
 how to get a mouse out of my car,DESKTOP,0,2,74.5
-how to get a mouse out of the wall,DESKTOP,0,3,83.33
+how to get a mouse out of the wall,DESKTOP,0,4,85.5
 how to get a mouse out of your car,DESKTOP,0,7,72.43
 how to get a mouse out of your car,MOBILE,0,1,73
 how to get a mouse out of your car quickly,DESKTOP,0,1,72
 how to get a mouse out of your wall,DESKTOP,0,1,86
 how to get a mouse out of your wall,MOBILE,0,1,8
 how to get a rodent out of the wall,DESKTOP,0,1,100
-how to get mice out of a long island attic,DESKTOP,0,14,45.71
+how to get mice out of a long island attic,DESKTOP,0,14,49.14
 how to get mice out of attic,DESKTOP,0,8,36.38
+how to get mice out of attic and walls,DESKTOP,0,1,54
 how to get mice out of car,DESKTOP,0,5,77.8
 how to get mice out of car dashboard,DESKTOP,0,1,70
 how to get mice out of car vents,DESKTOP,0,2,71
@@ -492,18 +541,21 @@ how to get mice out of ceiling,DESKTOP,0,4,7
 how to get mice out of garage,DESKTOP,0,2,91.5
 how to get mice out of my car,DESKTOP,0,2,75.5
 how to get mice out of my walls,DESKTOP,0,1,99
-how to get mice out of the walls,DESKTOP,0,28,86.93
-how to get mice out of walls,DESKTOP,0,16,70.56
+how to get mice out of the walls,DESKTOP,0,27,86.56
+how to get mice out of walls,DESKTOP,0,17,72.29
 how to get mice out of walls,MOBILE,0,2,56.5
 how to get mice out of walls fast,DESKTOP,0,1,90
 how to get mice out of walls in house,DESKTOP,0,1,94
 how to get mice out of your apartment,DESKTOP,0,1,96
+how to get mice out of your attic,DESKTOP,0,1,70
 how to get mice out of your attic,MOBILE,0,2,8.5
 how to get mice out of your car,DESKTOP,0,5,80.4
 how to get mice out of your walls,DESKTOP,0,1,97
 how to get mice smell out of car,DESKTOP,0,1,61
+how to get mouse out of car,DESKTOP,0,1,64
 how to get mouse out of garage,DESKTOP,0,2,81.5
 how to get mouse out of wall,DESKTOP,0,4,80.5
+how to get mouse out of walls,DESKTOP,0,1,83
 how to get mouse smell out of a car,DESKTOP,0,1,59
 how to get mouse smell out of car,DESKTOP,0,2,62
 how to get mouse smell out of car vents,DESKTOP,0,1,42
@@ -513,6 +565,8 @@ how to get rid of a mouse in a wall,DESKTOP,0,1,79
 how to get rid of a mouse in an apartment,DESKTOP,0,1,77
 how to get rid of a mouse in apartment,DESKTOP,0,1,99
 how to get rid of a mouse in my car,DESKTOP,0,2,83.5
+how to get rid of a mouse in the attic,DESKTOP,0,1,25
+how to get rid of a mouse in the garage,DESKTOP,0,1,92
 how to get rid of a mouse in the wall,DESKTOP,0,4,81.75
 how to get rid of a mouse in your apartment,DESKTOP,0,1,95
 how to get rid of a mouse in your attic,DESKTOP,0,2,68.5
@@ -527,9 +581,9 @@ how to get rid of critters in the walls,DESKTOP,0,2,46
 how to get rid of critters in the walls,MOBILE,0,1,8
 how to get rid of field mice in garage,DESKTOP,0,1,94
 how to get rid of house mice,DESKTOP,0,4,8
-how to get rid of mice,DESKTOP,0,29,12.93
+how to get rid of mice,DESKTOP,0,26,10.19
 how to get rid of mice,MOBILE,0,1,9
-how to get rid of mice from attic,DESKTOP,0,1,61
+how to get rid of mice from attic,DESKTOP,0,2,62.5
 how to get rid of mice from car,DESKTOP,0,1,73
 how to get rid of mice in a flat,DESKTOP,0,1,7
 how to get rid of mice in a vehicle,DESKTOP,0,2,80
@@ -538,30 +592,31 @@ how to get rid of mice in an apartment,DESKTOP,0,2,87
 how to get rid of mice in an attic,DESKTOP,0,1,60
 how to get rid of mice in apartment,DESKTOP,0,3,95.33
 how to get rid of mice in apartment building,DESKTOP,0,1,91
-how to get rid of mice in attic,DESKTOP,0,12,43
+how to get rid of mice in attic,DESKTOP,0,9,52.78
 how to get rid of mice in attic,MOBILE,0,2,88
 how to get rid of mice in attic and walls,DESKTOP,0,1,34
-how to get rid of mice in attic crawl space,DESKTOP,0,18,52.83
+how to get rid of mice in attic crawl space,DESKTOP,0,19,53.37
 how to get rid of mice in attic meridian id,DESKTOP,0,1,19
 how to get rid of mice in attic nampa id,DESKTOP,0,1,13
 how to get rid of mice in attic under insulation,DESKTOP,0,13,49.15
-how to get rid of mice in car,DESKTOP,0,6,70.17
+how to get rid of mice in car,DESKTOP,0,5,70.6
 how to get rid of mice in car engine,DESKTOP,0,2,74.5
 how to get rid of mice in cars,DESKTOP,0,3,82
 how to get rid of mice in cavity walls,DESKTOP,0,1,83
 how to get rid of mice in ceiling without access,DESKTOP,0,1,64
+how to get rid of mice in garage fast,DESKTOP,0,1,91
 how to get rid of mice in insulation,DESKTOP,0,1,58
 how to get rid of mice in my apartment,DESKTOP,0,1,98
 how to get rid of mice in my attic,DESKTOP,0,5,49.4
 how to get rid of mice in my car,DESKTOP,0,2,79
 how to get rid of mice in my walls,DESKTOP,0,2,99.5
-how to get rid of mice in the attic,DESKTOP,0,10,44.8
+how to get rid of mice in the attic,DESKTOP,0,8,46.75
 how to get rid of mice in the garage,DESKTOP,0,2,89.5
-how to get rid of mice in the walls,DESKTOP,0,24,53.38
+how to get rid of mice in the walls,DESKTOP,0,23,53.61
 how to get rid of mice in the walls fast,DESKTOP,0,1,97
 how to get rid of mice in vehicle,DESKTOP,0,2,79.5
 how to get rid of mice in wall cavity,DESKTOP,0,1,77
-how to get rid of mice in walls,DESKTOP,0,13,73.31
+how to get rid of mice in walls,DESKTOP,0,15,71.73
 how to get rid of mice in walls,MOBILE,0,3,65.33
 how to get rid of mice in walls and attic,DESKTOP,0,1,1
 how to get rid of mice in walls and ceilings,DESKTOP,0,3,94.33
@@ -580,13 +635,13 @@ how to get rid of mouse,MOBILE,0,4,8.25
 how to get rid of mouse droppings,DESKTOP,0,2,89
 how to get rid of mouse from car,DESKTOP,0,1,73
 how to get rid of mouse in apartment,DESKTOP,0,3,91
-how to get rid of mouse in attic,DESKTOP,0,6,44.17
+how to get rid of mouse in attic,DESKTOP,0,3,61.33
 how to get rid of mouse in backyard,DESKTOP,0,1,65
-how to get rid of mouse in car,DESKTOP,0,6,73.83
+how to get rid of mouse in car,DESKTOP,0,5,73.2
 how to get rid of mouse in car engine,DESKTOP,0,1,73
-how to get rid of mouse in garage,DESKTOP,0,1,77
+how to get rid of mouse in garage,DESKTOP,0,2,85
 how to get rid of mouse in home,DESKTOP,0,3,7.67
-how to get rid of mouse in wall,DESKTOP,0,4,71
+how to get rid of mouse in wall,DESKTOP,0,3,64.33
 how to get rid of mouse in walls,DESKTOP,0,1,99
 how to get rid of mouse poop,DESKTOP,0,1,89
 how to get rid of mouse smell in car,DESKTOP,0,1,56
@@ -601,7 +656,7 @@ how to get rid of rodents in walls,DESKTOP,0,10,88.4
 how to get rodent out of wall,DESKTOP,0,1,89
 how to get rodents out of walls,DESKTOP,0,3,95.33
 how to humanely trap a mouse,DESKTOP,0,1,64
-how to keep mice out of attic,DESKTOP,0,3,45.33
+how to keep mice out of attic,DESKTOP,0,4,56.25
 how to keep mice out of car engine compartment,DESKTOP,0,2,72
 how to keep mice out of car hood,DESKTOP,0,1,4
 how to keep mice out of engine bay,DESKTOP,0,1,66
@@ -609,6 +664,7 @@ how to keep mice out of your car engine,DESKTOP,0,1,74
 how to keep rodents out of your car,DESKTOP,0,1,12
 how to kill mice in apartment,DESKTOP,0,1,90
 how to kill mice in attic,DESKTOP,0,1,68
+how to kill mice in garage,DESKTOP,0,1,96
 how to kill mouse in wall,DESKTOP,0,1,48
 how to know how many mice are in your house,MOBILE,0,1,11
 how to know if mice are gone,DESKTOP,0,1,86
@@ -623,20 +679,24 @@ how to plug mice holes,DESKTOP,0,1,57
 how to plug mouse holes,DESKTOP,0,2,58
 how to prevent mice from getting into your car,DESKTOP,0,1,29
 how to prevent mice in attic,MOBILE,0,1,10
+how to properly clean up mouse droppings,DESKTOP,0,1,88
 how to remove a mouse,DESKTOP,0,6,80.83
 how to remove a mouse from your car,DESKTOP,0,2,73.5
 how to remove a mouse from your house,DESKTOP,0,1,96
 how to remove mice from attic,DESKTOP,0,5,61.6
 how to remove mice from car,DESKTOP,0,2,73
 how to remove mice from walls,DESKTOP,0,1,93
+how to remove mouse,DESKTOP,0,1,79
+how to remove mouse from car,DESKTOP,0,1,55
 how to remove rodents from attic,DESKTOP,0,1,6
-how to rid attic of mice,DESKTOP,0,2,64.5
+how to rid attic of mice,DESKTOP,0,1,61
 how to rid mice from car,DESKTOP,0,1,77
+how to rid mice in attic,DESKTOP,0,1,69
 how to seal a mouse hole,DESKTOP,0,1,70
-how to seal holes to keep mice out,MOBILE,0,1,72
+how to seal holes to keep mice out,MOBILE,0,2,76.5
 how to seal house from mice,DESKTOP,0,1,26
 how to seal mice entry points,DESKTOP,0,4,83
-how to seal mouse entry points,DESKTOP,0,8,76.62
+how to seal mouse entry points,DESKTOP,0,9,75.78
 how to seal mouse holes,DESKTOP,0,1,70
 how to set snap mouse trap,DESKTOP,0,1,70
 how to stop mice scratching in walls,DESKTOP,0,2,84
@@ -644,10 +704,11 @@ how to use a humane mouse trap,MOBILE,0,1,45
 how to use humane mouse trap,DESKTOP,0,1,50
 how to use peppermint oil to repel mice,DESKTOP,0,1,81
 human mouse trap,DESKTOP,0,1,52
+humane diy mouse trap,DESKTOP,0,1,56
 humane homemade mouse trap,DESKTOP,0,2,49
 humane mice,DESKTOP,0,1,72
 humane mouse control,DESKTOP,0,1,1
-humane mouse trap,DESKTOP,0,6,31.33
+humane mouse trap,DESKTOP,0,5,36.4
 humane mouse trap how far to release,DESKTOP,0,1,61
 humane mouse traps,DESKTOP,0,2,53
 humane mouse traps,MOBILE,0,1,2
@@ -661,13 +722,13 @@ humanely trap mice,MOBILE,0,1,6
 "i found droppings in my home in madison, wi. how can i tell if i have mice or rats?",DESKTOP,0,1,10
 "i found droppings in my home in salt lake city, ut. how can i tell if i have mice or rats?",DESKTOP,0,3,9.33
 "i found droppings in my home in savannah, ga. how can i tell if i have mice or rats?",DESKTOP,0,1,1
+"i found droppings in my home in wichita, ks. how can i tell if i have mice or rats?",DESKTOP,0,1,1
 i have mice in my attic,DESKTOP,0,2,77.5
 i think i have a mouse in my house,DESKTOP,0,4,2
 i think i saw a mouse in my house,DESKTOP,0,2,9.5
 identify mouse droppings,DESKTOP,0,1,81
 if a mouse is in your house,DESKTOP,0,1,7
 illnesses caused by mice,DESKTOP,0,2,53
-images mouse droppings,DESKTOP,0,1,6
 images of mouse droppings,DESKTOP,0,1,90
 inhumane mouse trap,DESKTOP,0,1,41
 is mice pee toxic,DESKTOP,0,1,11
@@ -677,16 +738,18 @@ is mouse urine harmful,DESKTOP,0,3,57.33
 is mouse urine toxic to humans,DESKTOP,0,1,17
 is peppermint oil good for getting rid of mice,DESKTOP,0,2,83.5
 itchy mice,DESKTOP,0,1,68
+keep mice out of attic,DESKTOP,0,1,69
 kill mice in walls,DESKTOP,0,1,97
-kill mouse in wall,DESKTOP,0,2,92.5
 killing mice in walls,DESKTOP,0,3,93.33
 life cycle of a mouse,DESKTOP,0,1,58
 life cycle of a mouse for kids,DESKTOP,0,1,50
 life cycle of mice,DESKTOP,0,1,55
 life cycle of mouse,DESKTOP,0,1,57
 life stages of a mouse,DESKTOP,0,1,57
+litter of mice,DESKTOP,0,1,58
 litter of mice,MOBILE,0,1,1
 lysol for mouse droppings,MOBILE,0,1,68
+make mouse trap at home,DESKTOP,0,1,42
 maple valley mouse control,MOBILE,0,1,44
 mice allergies,DESKTOP,0,1,83
 mice allergy,DESKTOP,0,1,91
@@ -695,8 +758,8 @@ mice allergy symptoms,DESKTOP,0,1,86
 mice and insulation,DESKTOP,0,1,78
 mice and peppermint oil,DESKTOP,0,1,82
 mice apartment,DESKTOP,0,3,81.33
-mice apartment,MOBILE,0,4,83.25
-mice attic,DESKTOP,0,4,38
+mice apartment,MOBILE,0,5,83.4
+mice attic,DESKTOP,0,3,48
 mice attic removal,DESKTOP,0,3,42.33
 mice attic removal,MOBILE,0,1,38
 mice behind walls,DESKTOP,0,1,92
@@ -707,6 +770,7 @@ mice breeding cycle,DESKTOP,0,1,54
 mice clean up,DESKTOP,0,3,87.67
 mice cleaning,DESKTOP,0,1,84
 mice cleanup,DESKTOP,0,1,45
+mice control,DESKTOP,0,1,21
 mice deterrent natural,DESKTOP,0,3,72
 mice deterrent peppermint oil,DESKTOP,0,1,11
 mice diseases,DESKTOP,0,4,25.75
@@ -716,7 +780,7 @@ mice droppings images,DESKTOP,0,1,74
 mice droppings in attic,DESKTOP,0,2,49
 mice droppings in garage,DESKTOP,0,1,68
 mice droppings look like,DESKTOP,0,2,83.5
-mice droppings size,DESKTOP,0,1,81
+mice droppings size,DESKTOP,0,2,85.5
 mice excrement,DESKTOP,0,1,68
 mice extermination methods,DESKTOP,0,5,8
 mice food for traps,DESKTOP,0,1,92
@@ -729,7 +793,7 @@ mice holes,DESKTOP,0,2,9
 mice holes in insulation,MOBILE,0,1,32
 mice in an apartment,DESKTOP,0,2,91.5
 mice in apartment,DESKTOP,0,3,90.67
-mice in attic,DESKTOP,0,99,26.72
+mice in attic,DESKTOP,0,98,27.69
 mice in attic,MOBILE,0,19,14.68
 mice in attic and walls,DESKTOP,0,2,74
 mice in attic but not in house,DESKTOP,0,1,4
@@ -740,7 +804,7 @@ mice in attic insulation,DESKTOP,0,11,56.45
 mice in attic insulation removal cost,MOBILE,0,1,20
 mice in attic pest control,DESKTOP,0,1,11
 mice in attic pest control,MOBILE,0,1,9
-mice in attic removal,DESKTOP,0,27,44.15
+mice in attic removal,DESKTOP,0,26,45.42
 mice in attic removal,MOBILE,0,8,29
 mice in attic what to do,DESKTOP,0,1,61
 mice in attics,DESKTOP,0,1,63
@@ -750,15 +814,14 @@ mice in basement insulation,DESKTOP,0,1,70
 mice in car,DESKTOP,0,1,84
 mice in car engine,DESKTOP,0,1,75
 mice in car interior,DESKTOP,0,1,73
-mice in car vents,MOBILE,0,2,60.5
 mice in car what to do,DESKTOP,0,1,83
 mice in cars how to get rid,DESKTOP,0,1,77
 mice in cavity wall,DESKTOP,0,1,82
 mice in cavity walls,DESKTOP,0,1,84
 mice in engine compartment,DESKTOP,0,1,84
 mice in food,DESKTOP,0,1,69
-mice in garage,DESKTOP,0,1,88
-mice in insulation,DESKTOP,0,5,60.4
+mice in garage,DESKTOP,0,2,80
+mice in insulation,DESKTOP,0,4,73
 mice in my apartment,DESKTOP,0,1,92
 mice in my attic,DESKTOP,0,2,46
 mice in my attic,MOBILE,0,1,10
@@ -766,17 +829,20 @@ mice in my car,DESKTOP,0,1,72
 mice in my walls what to do,DESKTOP,0,2,52.5
 mice in the apartment,DESKTOP,0,1,74
 mice in the attic,DESKTOP,0,9,37.33
-mice in the attic insulation,DESKTOP,0,1,59
+mice in the attic insulation,DESKTOP,0,1,71
+mice in the attic removal,DESKTOP,0,1,51
 mice in the attic what to do,DESKTOP,0,2,71.5
 mice in the cavity walls getting rid of,DESKTOP,0,1,96
 mice in the wall,DESKTOP,0,1,10
 mice in the wall,MOBILE,0,1,10
+mice in the walls,MOBILE,0,1,4
 mice in the walls how to get rid,DESKTOP,0,2,94.5
+mice in the walls what to do,DESKTOP,0,1,98
 mice in wall cavity,DESKTOP,0,2,86.5
 mice in walls,DESKTOP,0,5,27
 mice in walls how to get rid of,DESKTOP,0,1,99
 mice in walls removal,DESKTOP,0,4,54.25
-mice in walls what to do,DESKTOP,0,2,66
+mice in walls what to do,DESKTOP,0,1,92
 mice in your attic,MOBILE,0,1,10
 mice infestation health risks,MOBILE,0,1,127
 mice infestation in attic,DESKTOP,0,1,67
@@ -791,12 +857,12 @@ mice litters,DESKTOP,0,1,59
 mice living in walls,DESKTOP,0,1,9
 mice love peanut butter,DESKTOP,0,1,67
 mice multiply how fast,DESKTOP,0,1,60
-mice nest,DESKTOP,0,5,83.2
-mice nest in car,DESKTOP,0,1,72
+mice nest,DESKTOP,0,6,84.33
 mice nest in home,DESKTOP,0,1,90
 mice nest in wall,DESKTOP,0,1,89
 mice nesting in attic insulation,MOBILE,0,1,47
-mice nesting in car,DESKTOP,0,35,84.29
+mice nesting in car,DESKTOP,0,34,84.97
+mice nests,DESKTOP,0,1,90
 mice peppermint,MOBILE,0,1,8
 mice peppermint oil myth,DESKTOP,0,1,95
 mice poop,DESKTOP,0,1,10
@@ -809,10 +875,12 @@ mice pregnancy length,DESKTOP,0,1,63
 mice problem in apartment,DESKTOP,0,1,88
 mice proofing,DESKTOP,0,1,84
 mice rats difference,DESKTOP,0,1,80
-mice removal from attic,DESKTOP,0,2,31.5
+mice removal from attic,DESKTOP,0,6,24.67
 mice repellent natural,DESKTOP,0,1,68
 mice reproduce,DESKTOP,0,1,58
+mice reproduction cycle,DESKTOP,0,1,51
 mice reproduction time,DESKTOP,0,1,59
+mice reproductive cycle,DESKTOP,0,1,53
 mice sneezing,DESKTOP,0,1,49
 mice trap homemade,DESKTOP,0,1,43
 mice traps diy,DESKTOP,0,1,43
@@ -825,12 +893,13 @@ mouse allergy,DESKTOP,0,3,9.67
 mouse allergy symptoms,DESKTOP,0,11,71.09
 mouse apartment,DESKTOP,0,1,99
 mouse avoider,DESKTOP,0,1,59
+mouse bait for snap traps,DESKTOP,0,1,67
 mouse bait for traps,DESKTOP,0,1,79
 mouse bait peanut butter,DESKTOP,0,2,46
 mouse birth,DESKTOP,0,2,60.5
-mouse control,DESKTOP,0,300,31.12
-mouse control,MOBILE,0,769,43.23
-mouse control,TABLET,0,9,48.67
+mouse control,DESKTOP,0,337,30.82
+mouse control,MOBILE,0,800,42.73
+mouse control,TABLET,0,11,46.09
 mouse controll,DESKTOP,0,1,23
 mouse cycle,DESKTOP,0,1,66
 mouse dander,DESKTOP,0,1,93
@@ -839,21 +908,21 @@ mouse deterrent peppermint oil,DESKTOP,0,1,59
 mouse deterrents natural,DESKTOP,0,1,89
 mouse diseases,DESKTOP,0,4,31
 mouse disposal,DESKTOP,0,1,90
+mouse dropping clean up,DESKTOP,0,1,95
 mouse dropping cleanup,DESKTOP,0,1,89
 mouse dropping pictures,MOBILE,0,1,80
-mouse droppings clean up,DESKTOP,0,2,85
+mouse droppings clean up,DESKTOP,0,3,88.67
 mouse droppings health risk,DESKTOP,0,1,92
 mouse droppings how to clean,DESKTOP,0,1,97
 mouse droppings in attic,DESKTOP,0,1,61
 mouse droppings in attic insulation,DESKTOP,0,1,71
 mouse droppings look like,DESKTOP,0,4,79.75
-mouse droppings pictures,DESKTOP,0,1,88
+mouse droppings pictures,DESKTOP,0,3,78.67
 mouse droppings removal,DESKTOP,0,2,92.5
 mouse droppings size,DESKTOP,0,1,85
 mouse entry repair,MOBILE,0,3,71
 mouse eradication,DESKTOP,0,2,6
 mouse eradication,MOBILE,0,1,7
-mouse evidence,DESKTOP,0,1,75
 mouse extermination methods,DESKTOP,0,1,10
 mouse extraction,MOBILE,0,1,66
 mouse feces cleanup,DESKTOP,0,3,89.67
@@ -862,7 +931,7 @@ mouse feces pictures,DESKTOP,0,1,89
 mouse gestation,DESKTOP,0,3,61.33
 mouse gestation period,DESKTOP,0,4,60.25
 mouse growth stages,DESKTOP,0,1,50
-mouse health problems,DESKTOP,0,3,80.33
+mouse health problems,DESKTOP,0,4,84.75
 mouse help,DESKTOP,0,2,49
 mouse help,MOBILE,0,1,6
 mouse hole in wall,DESKTOP,0,1,7
@@ -882,10 +951,9 @@ mouse in garage,DESKTOP,0,1,96
 mouse in my car how to get it out,DESKTOP,0,2,73.5
 mouse in the attic,DESKTOP,0,2,10
 mouse in the walls how to get rid of,DESKTOP,0,2,88
-mouse in vehicle,DESKTOP,0,1,88
 mouse in wall cavity,DESKTOP,0,1,75
 mouse in wall cavity,MOBILE,0,2,25
-mouse in wall what to do,DESKTOP,0,9,82.22
+mouse in wall what to do,DESKTOP,0,11,83
 mouse in walls what to do,DESKTOP,0,1,94
 mouse infestation health risks,DESKTOP,0,2,74
 mouse infestation in attic,DESKTOP,0,1,63
@@ -895,7 +963,7 @@ mouse life cycle,DESKTOP,0,2,48
 mouse life cycle stages,DESKTOP,0,3,49.33
 mouse lifecycle,DESKTOP,0,1,60
 mouse maintenance,DESKTOP,0,1,85
-mouse nest,DESKTOP,0,1,75
+mouse nest,DESKTOP,0,2,72.5
 mouse nest in car,DESKTOP,0,4,83.75
 mouse nest in insulation,DESKTOP,0,2,77.5
 mouse peanut butter,DESKTOP,0,1,57
@@ -906,7 +974,7 @@ mouse poop allergy,DESKTOP,0,7,73
 mouse poop clean up,DESKTOP,0,6,91.83
 mouse poop clean up,MOBILE,0,9,94.44
 mouse poop identification,DESKTOP,0,1,97
-mouse poop images,DESKTOP,0,4,83.75
+mouse poop images,DESKTOP,0,5,82.8
 mouse poop look like,DESKTOP,0,3,78.33
 mouse poop photo,DESKTOP,0,1,88
 mouse poop pictures,DESKTOP,0,2,89
@@ -917,7 +985,8 @@ mouse rash,DESKTOP,0,4,83.25
 mouse rash,MOBILE,0,1,97
 mouse remove,DESKTOP,0,3,77.67
 mouse repellent natural,DESKTOP,0,2,71
-mouse reproductive cycle,DESKTOP,0,1,64
+mouse reproduction cycle,DESKTOP,0,3,49.67
+mouse reproductive cycle,DESKTOP,0,3,54.33
 mouse shit,DESKTOP,0,1,27
 mouse stuck in wall,DESKTOP,0,2,90.5
 mouse tail vs rat tail,DESKTOP,0,1,10
@@ -937,6 +1006,7 @@ mouse trap placement,DESKTOP,0,2,72.5
 mouse trap placement against wall,MOBILE,0,2,59.5
 mouse trap with peanut butter,DESKTOP,0,1,31
 mouse trapped in wall,DESKTOP,0,1,64
+mouse traps are not working,DESKTOP,0,1,58
 mouse traps diy,DESKTOP,0,2,41
 mouse traps homemade,DESKTOP,0,1,40
 mouse traps humane,DESKTOP,0,2,22.5
@@ -948,34 +1018,39 @@ natural deterrent for mice,DESKTOP,0,3,83
 natural deterrent for mice,MOBILE,0,1,69
 natural deterrents for mice,DESKTOP,0,1,83
 natural mice deterrent,DESKTOP,0,3,80.67
-natural mice deterrents,DESKTOP,0,4,83.5
+natural mice deterrents,DESKTOP,0,5,81.8
 natural mice deterrents,MOBILE,0,3,86
-natural mice deterrents,TABLET,0,1,87
-natural mice repellent,DESKTOP,0,3,69
+natural mice deterrents,TABLET,0,2,86
+natural mice repellent,DESKTOP,0,4,70.25
 natural mice repellents,DESKTOP,0,2,67.5
 natural mouse deterrent,DESKTOP,0,1,76
 natural mouse deterrent,MOBILE,0,1,71
-natural mouse deterrent for house,DESKTOP,0,1,70
+natural mouse deterrent for house,DESKTOP,0,2,67
 natural mouse deterrents,DESKTOP,0,1,88
 natural mouse repellent,DESKTOP,0,7,75.86
 natural mouse repellent recipe,DESKTOP,0,1,72
 natural mouse repellents,DESKTOP,0,2,80.5
 natural repellent for mice,DESKTOP,0,1,78
+natural repellent for mice and rats,DESKTOP,0,1,76
 natural repellents for mice,DESKTOP,0,1,81
 natural rodent repellent,DESKTOP,0,2,67.5
 natural rodent repellents,DESKTOP,0,1,74
 natural scents that repel mice,DESKTOP,0,1,88
 nest of mice,TABLET,0,1,85
 no kill homemade mouse trap,DESKTOP,0,6,42.33
+norway rat vs house mouse,DESKTOP,0,1,55
+norway rat vs mouse,DESKTOP,0,2,51
 parts of a mouse trap,DESKTOP,0,2,72.5
 parts of a mousetrap,DESKTOP,0,1,70
 peanut butter for mice,DESKTOP,0,1,52
 peanut butter for mouse traps,DESKTOP,0,1,34
+peanut butter for rat traps,DESKTOP,0,1,74
 peanut butter mice bait,DESKTOP,0,3,39.67
 peanut butter mouse bait,DESKTOP,0,1,48
 peanut butter mouse trap,DESKTOP,0,3,40.33
 peanut butter scented glue traps,MOBILE,0,1,26
 peppermint deterrent for mice,DESKTOP,0,1,19
+peppermint essential oil for mice,DESKTOP,0,1,69
 peppermint essential oil mice,DESKTOP,0,1,86
 peppermint extract and mice,DESKTOP,0,1,88
 peppermint for mice,DESKTOP,0,1,72
@@ -986,6 +1061,7 @@ peppermint oil for mice,DESKTOP,0,9,34.33
 peppermint oil for mice,MOBILE,0,3,8.33
 peppermint oil for mice repellent,DESKTOP,0,1,67
 peppermint oil get rid mice,DESKTOP,0,3,86
+peppermint oil mice repellent,DESKTOP,0,1,68
 peppermint oil mouse,DESKTOP,0,1,72
 peppermint oil mouse deterrent,DESKTOP,0,2,71.5
 peppermint oil mouse repellent,DESKTOP,0,2,61.5
@@ -994,7 +1070,8 @@ pest control mice in attic,DESKTOP,0,1,12
 pest dropping identification,DESKTOP,0,1,92
 pest droppings,DESKTOP,0,1,9
 pest droppings identification chart,DESKTOP,0,1,95
-pics of mouse droppings,DESKTOP,0,1,90
+pics of mouse droppings,DESKTOP,0,2,89
+picture of mouse poop,DESKTOP,0,1,97
 pictures of mice droppings,DESKTOP,0,2,84
 pictures of mouse droppings,DESKTOP,0,2,82
 pictures of rodent droppings,DESKTOP,0,1,92
@@ -1006,6 +1083,7 @@ rash from mouse,DESKTOP,0,1,86
 rash from mouse droppings,DESKTOP,0,1,88
 rat droppings in attic insulation,DESKTOP,0,2,8
 rat droppings size,DESKTOP,0,1,7
+rat infested insulation removal,MOBILE,0,1,27
 rat stuck in wall cavity,DESKTOP,0,1,27
 rat vs mice size,DESKTOP,0,1,52
 rats & mice,DESKTOP,0,1,86
@@ -1027,10 +1105,9 @@ rodent contamination cleaning,DESKTOP,0,9,95.78
 rodent disinfectant,DESKTOP,0,1,83
 rodent dropping clean up,DESKTOP,0,1,97
 rodent dropping cleanup,MOBILE,0,1,30
-rodent droppings,DESKTOP,0,1,14
 rodent droppings cleanup,DESKTOP,0,2,98
 rodent droppings identification,DESKTOP,0,1,78
-rodent droppings with white tip,DESKTOP,0,2,92.5
+rodent droppings with white tip,DESKTOP,0,3,93.67
 rodent in the wall,DESKTOP,0,1,84
 rodent in wall,DESKTOP,0,1,9
 rodent insulation removal,DESKTOP,0,1,9
@@ -1039,6 +1116,7 @@ rodent poop chart,DESKTOP,0,1,89
 rodent poop identification,DESKTOP,0,2,88
 rodent poop identifier,DESKTOP,0,1,92
 rodent poop with white tip,DESKTOP,0,1,86
+rodent removal from walls,DESKTOP,0,5,5.8
 rodent repellent natural,DESKTOP,0,1,78
 rodents in wall,DESKTOP,0,1,97
 rodents in walls how remove,DESKTOP,0,2,76.5
@@ -1051,11 +1129,11 @@ safely clean up mouse droppings,DESKTOP,0,2,90
 safest way to clean up mouse droppings,DESKTOP,0,1,90
 seal holes from mice,DESKTOP,0,1,63
 sealing holes for mice,DESKTOP,0,3,63.67
+sealing mouse entry points,DESKTOP,0,1,74
 sealing mouse holes,DESKTOP,0,1,68
 seen a mouse in my house,DESKTOP,0,2,2
-signs of mice,DESKTOP,0,3,89.33
+signs of mice,DESKTOP,0,2,96
 signs of mice infestation,DESKTOP,0,2,94
-signs of mice infestation,MOBILE,0,1,90
 signs of mice queens,DESKTOP,0,1,91
 size of mouse droppings,DESKTOP,0,2,88
 size of mouse poop,DESKTOP,0,1,71
@@ -1067,15 +1145,18 @@ snap trap,DESKTOP,0,3,68.33
 snap trap mouse,DESKTOP,0,1,50
 snap trap mouse trap,DESKTOP,0,10,44.5
 snap traps,DESKTOP,0,2,46
+snap traps for mice,DESKTOP,0,1,43
 sonic mouse traps do they work,DESKTOP,0,1,85
 steel wool grade for mice,DESKTOP,0,12,4.17
 steel wool in weep holes,DESKTOP,0,1,11
-steel wool or copper mesh for mice,DESKTOP,0,1,76
+steel wool or copper mesh for mice,DESKTOP,0,2,74
 steel wool vs copper wool,DESKTOP,0,1,70
 super froppings,MOBILE,0,1,71
 symptoms of mice allergy,DESKTOP,0,1,99
 the best way to get rid of mice,DESKTOP,0,1,6
 things that attract mice,DESKTOP,0,1,79
+top 10 homemade mouse traps,DESKTOP,0,1,49
+ultrasonic mice repellent do they work,DESKTOP,0,1,84
 ultrasonic mice repeller do they work,DESKTOP,0,1,88
 ultrasonic mouse repellent do they work,DESKTOP,0,1,77
 ultrasonic mouse repellent does it work,DESKTOP,0,2,95
@@ -1086,6 +1167,7 @@ using peppermint oil to get rid of mice,DESKTOP,0,2,91.5
 vacuum mouse droppings,DESKTOP,0,1,89
 vacuum mouse poop,DESKTOP,0,2,77.5
 vacuuming mouse droppings,DESKTOP,0,1,88
+vacuuming mouse poop,DESKTOP,0,1,85
 vehicle treatment mice,MOBILE,0,1,81
 what are mice allergic to,DESKTOP,0,1,62
 what attracts mice the most,DESKTOP,0,2,47.5
@@ -1109,10 +1191,14 @@ what do mouse urine stains look like,DESKTOP,0,1,85
 what do rodent droppings look like,DESKTOP,0,2,86
 what do you bait a mouse trap with,DESKTOP,0,1,93
 what do you bait mouse traps with,DESKTOP,0,1,99
+what do you put in a mouse trap,DESKTOP,0,1,91
+what do you put on a mouse trap,DESKTOP,0,1,69
+what do you put on mouse traps,DESKTOP,0,1,55
 what does a field mouse nest look like,DESKTOP,0,1,93
 what does a house mouse nest look like,DESKTOP,0,3,92.67
 what does a mouse dropping look like,DESKTOP,0,3,88.33
 what does a mouse nest look like,DESKTOP,0,3,88.67
+what does deer mouse poop look like,DESKTOP,0,1,96
 what does field mice poop look like,DESKTOP,0,1,77
 what does mice don't like,DESKTOP,0,1,76
 what does mice droppings look like,DESKTOP,0,1,84
@@ -1126,6 +1212,7 @@ what does mouse feces look like,DESKTOP,0,1,83
 what does mouse pee look like,DESKTOP,0,2,80.5
 what does mouse poop look like,DESKTOP,0,7,67.43
 what does mouse poop look like,MOBILE,0,1,27
+what does mouse poop look like when squished,DESKTOP,0,1,85
 what does old mouse poop look like,DESKTOP,0,1,71
 what does peppermint oil do to mice,DESKTOP,0,1,87
 what does rodent urine look like,DESKTOP,0,1,84
@@ -1133,6 +1220,7 @@ what food attracts mice,DESKTOP,0,5,47
 what food attracts mice to traps,DESKTOP,0,2,69
 what food do mice like,DESKTOP,0,5,57.8
 what food is irresistible to mice,DESKTOP,0,1,48
+what food works best for mouse traps,DESKTOP,0,1,59
 what foods attract mice,DESKTOP,0,1,56
 what gap can a mouse get through,MOBILE,0,1,17
 what grade of steel wool for rats,DESKTOP,0,1,2
@@ -1156,13 +1244,15 @@ what is the best way to get rid of mice,DESKTOP,0,5,7
 what is the gestation period for mice,DESKTOP,0,1,64
 what is the smallest hole a mouse can get through,DESKTOP,0,1,67
 what kind of food do mice like,DESKTOP,0,1,67
+what mouse droppings look like,DESKTOP,0,1,91
+what mouse poop looks like,DESKTOP,0,1,91
 what natural smells do mice hate,DESKTOP,0,1,73
 what naturally repels mice,DESKTOP,0,1,73
+what should i put on a mouse trap,DESKTOP,0,1,70
 what size gap can a mouse get through,DESKTOP,0,1,51
 what size gap can mice fit through,DESKTOP,0,1,53
 what size hole can a mouse fit through,DESKTOP,0,4,58.5
 what size hole can a mouse get in,MOBILE,0,1,20
-what size hole can a mouse get through,DESKTOP,0,1,54
 what size hole can mice fit through,DESKTOP,0,2,60.5
 what steel wool is best for mice,DESKTOP,0,1,5
 what to bait mouse trap with,DESKTOP,0,1,73
@@ -1174,17 +1264,21 @@ what to do about mice in walls,DESKTOP,0,3,63.67
 what to do if i find mouse droppings,DESKTOP,0,1,93
 what to do if you find evidence of mice,MOBILE,0,1,97
 what to do if you find mice droppings,DESKTOP,0,3,88.33
-what to do if you have mice in your walls,DESKTOP,0,1,4
+what to do if you have mice in your walls,DESKTOP,0,2,52
 what to do if you have mice in your walls,MOBILE,0,1,4
 what to do if you hear mice in the walls,DESKTOP,0,1,46
 what to do if you hear mice in your walls,DESKTOP,0,1,92
 what to do when you find mouse droppings,DESKTOP,0,1,95
+what to put in a mouse trap,DESKTOP,0,1,86
 what to put in a mousetrap,DESKTOP,0,1,59
 what to put in mouse trap as bait,DESKTOP,0,1,97
 what to put in mouse traps as bait,DESKTOP,0,1,68
+what to put on a mouse trap,DESKTOP,0,1,88
 what to put on a mousetrap,DESKTOP,0,1,61
+what to put on mouse trap,DESKTOP,0,1,71
 what to put on mouse traps,DESKTOP,0,1,73
 what to put on mouse traps for bait,DESKTOP,0,1,62
+what to put on mouse traps to catch mice,DESKTOP,0,9,67.89
 what to use to bait a mouse trap,DESKTOP,0,1,91
 what type of steel wool for mice,DESKTOP,0,1,11
 what's the best bait for mouse traps,DESKTOP,0,1,91
@@ -1195,11 +1289,14 @@ when do mice breed,DESKTOP,0,1,73
 when do mice mate,DESKTOP,0,3,51.33
 when do mice reproduce,DESKTOP,0,1,56
 where do mice nest,DESKTOP,0,1,89
+where do mice nest in house,DESKTOP,0,1,100
 where to place mouse trap,DESKTOP,0,1,62
-where to place mouse traps,DESKTOP,0,6,76
+where to place mouse traps,DESKTOP,0,5,77.8
 where to place mouse traps,MOBILE,0,3,74.33
 where to place mouse traps in attic,DESKTOP,0,1,79
-where to place mouse traps in house,DESKTOP,0,1,71
+where to place mouse traps in house,DESKTOP,0,2,69.5
+where to place rat traps,DESKTOP,0,1,81
+where to place traps,DESKTOP,0,1,62
 where to put bait on mouse trap,DESKTOP,0,1,63
 where to put mouse trap,DESKTOP,0,1,58
 where to put mouse traps,DESKTOP,0,3,75
@@ -1209,6 +1306,7 @@ where to put rat traps,DESKTOP,0,1,92
 where to release mouse,DESKTOP,0,1,4
 where to set mouse traps,DESKTOP,0,3,80.33
 which grade steel wool for mice,DESKTOP,0,1,7
+which is bigger rat or mouse,DESKTOP,0,1,72
 "which mouse and rat trap brands are recognized for their clean, hygienic designs and operation?",DESKTOP,0,4,8
 which mouse trap is best for everyday use?,DESKTOP,0,1,3
 which types of rodent traps work best indoors?,DESKTOP,0,1,11

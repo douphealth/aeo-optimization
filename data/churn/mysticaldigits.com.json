@@ -1,18 +1,18 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "source": "corpus",
  "window_days": 7,
  "total": 589,
- "redated": 100,
- "by_others": 100,
- "share": 0.17,
+ "redated": 88,
+ "by_others": 88,
+ "share": 0.149,
  "threshold": 0.2,
  "over": false,
  "examples": [
-  "https://mysticaldigits.com/life-path-calculation-methods-compared/",
   "https://mysticaldigits.com/angel-number-666-meaning/",
   "https://mysticaldigits.com/angel-number-1221-meaning/",
   "https://mysticaldigits.com/angel-number-1010-meaning/",
-  "https://mysticaldigits.com/angel-number-444-meaning-love-twin-flames-career/"
+  "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
+  "https://mysticaldigits.com/life-path-number-calculator/"
  ]
 }

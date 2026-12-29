@@ -1,6 +1,6 @@
 # Outdoor Misting — AEO master doc
 
-_Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/outdoormisting.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -21,7 +21,7 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | 23 | add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ | monetization | grouped | open | 2026-11-28 |  |
 | 24 | add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-climates/ | monetization | grouped | open | 2026-11-28 |  |
 | 316 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 412 | Consolidate "outdoor cooling system" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | agent | open | 2026-12-28 |  |
+| 412 | Consolidate "outdoor cooling system" onto /popular-outdoor-cooling-brands/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-12-28 |  |
 | 416 | add a specific answer for these 12 questions to /popular-outdoor-cooling-brands/, inside the sections that cover them: "what outdoor cooling devices are most en | seo:questions | grouped | open | 2026-12-28 |  |
 | 139 | add internal links to 5 pages that need them (plan: data/links/outdoormisting.com.json) · the fixer adds them where the anchor already appears | links | owner | open | 2026-12-01 |  |
 | 368 | Push "best outdoor cooling system" from position 9.8 onto page 1: expand /popular-outdoor-cooling-brands/ and add internal links. | gsc:page1_opportunity | grouped | open | 2026-12-21 |  |
@@ -45,8 +45,6 @@ _Generated 2026-12-28 from data/ by the AEO engine. Do not edit by hand: change 
 | 201 | replace the intro on https://www.outdoormisting.com/outdoor-cooling-solutions/ with the drafted answer to "Ultimate Guide to Outdoor Cooling Solutions in 2025" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 202 | replace the intro on https://www.outdoormisting.com/how-evaporative-coolers-work/ with the drafted answer to "evaporative cooling" | docs pass | unassigned | done | 2026-12-01 | 2026-12-01 |
 | 93 | Search Console reads 41 URLs from the sitemaps but 21 are content pages: drop feeds, tag/category and other non-content sitemaps from the index | index:sitemap_bloat | Eng | done | 2026-11-30 | 2026-11-30 |
-| 8 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /popular-outdoor-cooling-brands/ | seo:striking | agent | done | 2026-11-28 | 2026-11-28 |
-| 9 | answer "outdoor cooling solutions" in its own H2 with a 40-60 word direct answer, and use the query in the title on /future-trends-outdoor-cooling-solutions/ | seo:striking | agent | done | 2026-11-28 | 2026-11-28 |
 
 ## Alert log
 
@@ -116,6 +114,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-29 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-24 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit refused unauthenticated reads (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -145,7 +144,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-28_
+_Week to 2026-12-29_
 
 ## Docs answerability
 

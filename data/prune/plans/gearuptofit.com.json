@@ -1,16 +1,16 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "share": 0.002,
  "blockers": [],
  "skipped": {
   "homepage": 1,
-  "edited within 90 days": 52,
-  "affiliate value (ACE evidence)": 388,
-  "affiliate links (commercial value)": 94,
+  "edited within 90 days": 54,
+  "affiliate value (ACE evidence)": 389,
+  "affiliate links (commercial value)": 91,
   "Bing clicks": 1,
-  "GA4 visits in 90 days": 4,
-  "published within 180 days": 48,
-  "published date unknown": 39,
+  "GA4 visits in 90 days": 6,
+  "published within 180 days": 47,
+  "published date unknown": 38,
   "trust or utility page": 11
  },
  "utility": [],

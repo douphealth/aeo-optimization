@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "urls": {
   "plantastichaven.com/category/monstera": {
    "url": "https://plantastichaven.com/category/monstera/",
@@ -10,6 +10,11 @@
    "url": "https://plantastichaven.com/transform-your-home-with-philodendrons/",
    "left": "2026-12-20",
    "stale_since": "2026-12-20"
+  },
+  "plantastichaven.com/category/snake-plants": {
+   "url": "https://plantastichaven.com/category/snake-plants/",
+   "left": "2026-12-29",
+   "stale_since": ""
   }
  }
 }

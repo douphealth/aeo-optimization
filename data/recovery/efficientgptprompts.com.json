@@ -11110,7 +11110,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -11137,10 +11140,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence": {
    "url": "https://efficientgptprompts.com/young-adult-fiction-exploring-the-complexities-of-adolescence/",
@@ -11554,8 +11560,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -11585,7 +11591,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -11616,8 +11625,8 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
@@ -11657,8 +11666,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -11687,13 +11696,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Excluded by ‘noindex’ tag",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/magical-realism-in-love-stories": {
    "url": "https://efficientgptprompts.com/magical-realism-in-love-stories/",
@@ -11728,8 +11737,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -11758,13 +11767,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Excluded by ‘noindex’ tag",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/flash-fiction-horror-prompts": {
    "url": "https://efficientgptprompts.com/flash-fiction-horror-prompts/",
@@ -11799,8 +11808,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -11829,13 +11838,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/ancient-magic-and-forgotten-spells": {
    "url": "https://efficientgptprompts.com/ancient-magic-and-forgotten-spells/",
@@ -11941,8 +11950,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -11971,13 +11980,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Excluded by ‘noindex’ tag",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies": {
    "url": "https://efficientgptprompts.com/ethical-dilemmas-in-advanced-sci-fi-societies/",
@@ -12225,8 +12234,8 @@
       },
       "28": {
        "due": "2026-12-28",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       }
@@ -12255,13 +12264,13 @@
     },
     "28": {
      "due": "2026-12-28",
-     "state": null,
-     "inspected": null,
+     "state": "Excluded by ‘noindex’ tag",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/love-in-the-time-of-war": {
    "url": "https://efficientgptprompts.com/love-in-the-time-of-war/",
@@ -12367,7 +12376,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12394,10 +12406,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-impact-of-technology-on-society": {
    "url": "https://efficientgptprompts.com/the-impact-of-technology-on-society/",
@@ -12432,7 +12447,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12459,10 +12477,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/coming-of-age-ya-story-prompts": {
    "url": "https://efficientgptprompts.com/coming-of-age-ya-story-prompts/",
@@ -12497,7 +12518,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12524,10 +12548,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing": {
    "url": "https://efficientgptprompts.com/freewriting-unlocking-your-unconscious-mind-through-stream-of-consciousness-writing/",
@@ -12562,7 +12589,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12589,10 +12619,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners": {
    "url": "https://efficientgptprompts.com/ancient-asian-dynasties-emperors-and-commoners/",
@@ -12627,7 +12660,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12654,10 +12690,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/life-balance-journal-prompts": {
    "url": "https://efficientgptprompts.com/life-balance-journal-prompts/",
@@ -12692,7 +12731,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12719,10 +12761,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/dystopian-society-scenarios": {
    "url": "https://efficientgptprompts.com/dystopian-society-scenarios/",
@@ -12757,7 +12802,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12784,10 +12832,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/celebrating-everyday-moments": {
    "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
@@ -12822,7 +12873,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -12849,10 +12903,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/space-opera-drama-prompts": {
    "url": "https://efficientgptprompts.com/space-opera-drama-prompts/",
@@ -12907,15 +12964,15 @@
      "checks": {
       "7": {
        "due": "2026-12-18",
-       "state": "Excluded by ‘noindex’ tag",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-25",
-       "state": null,
-       "inspected": null,
+       "state": "Excluded by ‘noindex’ tag",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       },
@@ -12951,7 +13008,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/magical-artifacts-and-their-powers": {
    "url": "https://efficientgptprompts.com/magical-artifacts-and-their-powers/",
@@ -12972,15 +13029,15 @@
      "checks": {
       "7": {
        "due": "2026-12-19",
-       "state": "indexed",
-       "inspected": "2026-12-21",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-26",
-       "state": null,
-       "inspected": null,
+       "state": "indexed",
+       "inspected": "2026-12-28",
        "changed": null,
        "direction": "unknown"
       },
@@ -12999,15 +13056,15 @@
    "checks": {
     "7": {
      "due": "2026-12-19",
-     "state": "indexed",
-     "inspected": "2026-12-21",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-26",
-     "state": null,
-     "inspected": null,
+     "state": "indexed",
+     "inspected": "2026-12-28",
      "changed": null,
      "direction": "unknown"
     },
@@ -13016,7 +13073,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/journey-through-time-prompts": {
    "url": "https://efficientgptprompts.com/journey-through-time-prompts/",
@@ -13045,7 +13102,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13069,14 +13129,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/victorian-era-horror-writing-prompts": {
    "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
@@ -13105,7 +13168,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13129,14 +13195,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-influence-of-celebrity-culture-on-society": {
    "url": "https://efficientgptprompts.com/the-influence-of-celebrity-culture-on-society/",
@@ -13165,7 +13234,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13189,14 +13261,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings": {
    "url": "https://efficientgptprompts.com/the-art-of-worldbuilding-creating-immersive-and-believable-settings/",
@@ -13225,7 +13300,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13281,14 +13359,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/middle-school-debate-topics": {
    "url": "https://efficientgptprompts.com/middle-school-debate-topics/",
@@ -13317,7 +13398,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13341,14 +13425,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-mystery-of-the-night-sky": {
    "url": "https://efficientgptprompts.com/the-mystery-of-the-night-sky/",
@@ -13377,7 +13464,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13401,14 +13491,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/pirate-adventure-writing-prompts": {
    "url": "https://efficientgptprompts.com/pirate-adventure-writing-prompts/",
@@ -13437,7 +13530,10 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-12",
@@ -13461,14 +13557,17 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-12",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-art-of-letting-go": {
    "url": "https://efficientgptprompts.com/the-art-of-letting-go/",
@@ -13503,7 +13602,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -13530,10 +13632,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/the-symphony-of-the-streets": {
    "url": "https://efficientgptprompts.com/the-symphony-of-the-streets/",
@@ -13568,7 +13673,10 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     }
@@ -13595,10 +13703,352 @@
     },
     "28": {
      "due": "2026-12-29",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/renaissance-italy-art-politics-and-power": {
+   "url": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://efficientgptprompts.com/renaissance-italy-art-politics-and-power/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:efficientgptprompts.com/renaissance-italy-art-politics-and-power>efficientgptprompts.com/renaissance-italy-art-politics-and-power@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/the-fabric-of-friendship": {
+   "url": "https://efficientgptprompts.com/the-fabric-of-friendship/",
+   "repairs": [
+    {
+     "kind": "faq_schema",
+     "from": "https://efficientgptprompts.com/the-fabric-of-friendship/",
+     "live_at": "2026-12-01",
+     "op_id": "fix:faq_schema:efficientgptprompts.com/the-fabric-of-friendship>efficientgptprompts.com/the-fabric-of-friendship@2026-12-01",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-05",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-08",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-15",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2026-12-29",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-01",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-08",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-15",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2026-12-29",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    }
+   },
+   "inspect_queued": true
+  },
+  "efficientgptprompts.com/cosmic-encounters-alien-prompts": {
+   "url": "https://efficientgptprompts.com/cosmic-encounters-alien-prompts/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/alien-encounter-ya-story-prompts/",
+     "live_at": "2026-12-09T03:41:07Z",
+     "op_id": "fix:internal_links:efficientgptprompts.com/alien-encounter-ya-story-prompts>efficientgptprompts.com/cosmic-encounters-alien-prompts@2026-12-09T03:41:07Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-11",
+     "verification_source": "live_fix_record",
+     "cause": "noindex",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-16",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-23",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2027-01-06",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/alien-and-space-creature-stories/",
+     "live_at": "2026-12-10T03:45:22Z",
+     "op_id": "fix:internal_links:efficientgptprompts.com/alien-and-space-creature-stories>efficientgptprompts.com/cosmic-encounters-alien-prompts@2026-12-10T03:45:22Z",
+     "attribution": "legacy_fix_record",
+     "verified_at": "2026-12-11",
+     "verification_source": "live_fix_record",
+     "cause": "noindex",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-17",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-24",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2027-01-07",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-09",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-16",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-23",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2027-01-06",
      "state": null
     }
    },
    "inspect_queued": false
+  },
+  "efficientgptprompts.com/magical-world-prompts-for-kids": {
+   "url": "https://efficientgptprompts.com/magical-world-prompts-for-kids/",
+   "repairs": [
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/ya-mythology-and-legend-prompts/",
+     "live_at": "2026-12-15T03:32:20Z",
+     "request_id": "73d85d156953",
+     "op_id": "da5252e91bc4078d",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-15T03:32:20Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-22",
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-25",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-29",
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
+      },
+      "28": {
+       "due": "2027-01-12",
+       "state": null
+      }
+     }
+    },
+    {
+     "kind": "internal_links",
+     "from": "https://efficientgptprompts.com/superhero-adventure-prompts-for-kids/",
+     "live_at": "2026-12-16T03:45:46Z",
+     "request_id": "d44b7ddb5128",
+     "op_id": "cde38190bc4f000a",
+     "attribution": "exact_request",
+     "verified_at": "2026-12-16T03:45:46Z",
+     "verification_source": "live_fix_record",
+     "cause": "crawled_not_indexed",
+     "baseline": {
+      "state": null,
+      "inspected": null
+     },
+     "checks": {
+      "7": {
+       "due": "2026-12-23",
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-25",
+       "changed": null,
+       "direction": "unknown"
+      },
+      "14": {
+       "due": "2026-12-30",
+       "state": null
+      },
+      "28": {
+       "due": "2027-01-13",
+       "state": null
+      }
+     }
+    }
+   ],
+   "first_live": "2026-12-15",
+   "baseline": {
+    "state": null,
+    "inspected": null
+   },
+   "checks": {
+    "7": {
+     "due": "2026-12-22",
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-25",
+     "changed": null,
+     "direction": "unknown"
+    },
+    "14": {
+     "due": "2026-12-29",
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
+    },
+    "28": {
+     "due": "2027-01-12",
+     "state": null
+    }
+   },
+   "inspect_queued": true
   }
  }
 }

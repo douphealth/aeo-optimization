@@ -1474,5 +1474,90 @@
   "post_id": 4284,
   "href": "https://gearuptogrow.com/mental-wellness/mental-clarity/",
   "detail": "the link to https://gearuptogrow.com/mental-wellness/mental-clarity/ is a Link Whisper keyword link (keyword \"How to Improve Mental Clarity When Your Mind Feels Crowded\"): change its address in the plugin's keyword settings; the engine never edits it (the plugin re-adds it on save and moves the post's modified date)"
+ },
+ {
+  "date": "2026-12-29",
+  "url": "",
+  "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "no published post has an anchor phrase in a linkable paragraph (99 posts searched, 0 read again); /productivity/time-management/: this engine wrote the page with internal_redirect on 2026-12-05: one kind per page for 28 days keeps both measurable (until 2027-01-03, C36.F); Related line: 0 post(s) at relevance 0.30+; best relevance 0.29",
+  "anchors_sig": "8e092f1694",
+  "related_verdict": {
+   "best": 0.29,
+   "near": {
+    "gearuptogrow.com/personal-development/journaling-self-improvement": "36b3b8a938",
+    "gearuptogrow.com/personal-development/development-plan": "245f087efe",
+    "gearuptogrow.com/mental-wellness": "e52f70917c",
+    "gearuptogrow.com/productivity/mental-clarity-guide": "9467c8cce0",
+    "gearuptogrow.com/personal-development/self-improvement-steps": "78ba0d0d22",
+    "gearuptogrow.com/mental-wellness/mental-wellness-guide": "0fe33d7b16",
+    "gearuptogrow.com/productivity/productivity-and-success": "e04a3e67af",
+    "gearuptogrow.com/personal-development/life-management": "85f6e2f517",
+    "gearuptogrow.com/personal-development": "2afc3d3977",
+    "gearuptogrow.com/mental-wellness/mental-evolution": "a7d47397c9"
+   },
+   "posts": "b6e8c26213"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/life-management/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "target not linked: in the internal_links holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)",
+  "anchors_sig": "b242736d30"
+ },
+ {
+  "date": "2026-12-29",
+  "url": "https://gearuptogrow.com/personal-development/stop-comparing-yourself/",
+  "target": "https://gearuptogrow.com/mental-wellness/burnout-symptoms/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"next step\" → https://gearuptogrow.com/mental-wellness/burnout-symptoms/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "c288fd64ac",
+  "anchor": "next step",
+  "how": "pair",
+  "post_id": 1023,
+  "backup": "backups/gearuptogrow.com/1023-2026-12-29-internal_links.html.gz",
+  "request_id": "8ead79f1f705",
+  "op_id": "ea71c042e57f7f89",
+  "kept_modified": true,
+  "at": "2026-12-29T03:39:18Z",
+  "live_status": 200,
+  "intervention_id": "54b4285878c81b169c49301608d26329",
+  "actor": "fixer",
+  "workflow_run": "52441761115"
+ },
+ {
+  "date": "2026-12-29",
+  "url": "https://gearuptogrow.com/personal-development/self-improvement-steps/",
+  "target": "https://gearuptogrow.com/habits/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"Habit formation\" → https://gearuptogrow.com/habits/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "3a9de060e1",
+  "anchor": "Habit formation",
+  "how": "exact",
+  "post_id": 1164,
+  "backup": "backups/gearuptogrow.com/1164-2026-12-29-internal_links.html.gz",
+  "request_id": "ac7dcdbe9399",
+  "op_id": "6ac59feac34873fc",
+  "kept_modified": true,
+  "at": "2026-12-29T03:39:23Z",
+  "live_status": 200,
+  "intervention_id": "838a2b419f143566fff876d4079168bf",
+  "actor": "fixer",
+  "workflow_run": "52441761115"
+ },
+ {
+  "date": "2026-12-29",
+  "url": "",
+  "target": "https://gearuptogrow.com/personal-development/",
+  "fix": "internal_links",
+  "result": "skipped",
+  "detail": "target not linked: in the internal_links holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)",
+  "anchors_sig": "75a380f5e3"
  }
 ]

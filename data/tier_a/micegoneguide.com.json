@@ -1,5 +1,5 @@
 {
- "day": "2026-12-28",
+ "day": "2026-12-29",
  "picked": [],
  "skipped": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "url": "https://micegoneguide.com/diseases-from-mice/",
-   "reason": "this engine wrote the page with faq_schema on 2026-11-30: one kind per page for 28 days keeps both measurable (until 2026-12-29, C36.F)"
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
    "url": "https://micegoneguide.com/safely-remove-mice/",
@@ -21,10 +21,10 @@
  "counts": {},
  "timing": {
   "select": 0.0,
-  "reads": 0.0,
+  "reads": 0.8,
   "plan": 0.0,
   "writes": 0.0,
-  "posts_read": 0,
-  "seconds": 1.1
+  "posts_read": 1,
+  "seconds": 3.0
  }
 }
