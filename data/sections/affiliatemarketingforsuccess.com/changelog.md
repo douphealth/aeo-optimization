@@ -1,3 +1,13 @@
+- 2026-12-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-31
+- 2026-12-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: GSC inspection queued for 2026-12-31
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/spreadsimple-review/; re-check of an open row; fixes: shorten the title (83 chars); shorten the meta description (336 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/; re-check of an open row; fixes: shorten the title (70 chars)
 - 2026-12-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-30
 - 2026-12-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/; indexing: GSC inspection queued for 2026-12-30
 - 2026-12-28 GSC inspection of https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/: URL is unknown to Google

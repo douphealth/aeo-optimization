@@ -1,0 +1,219 @@
+{
+ "day": "2026-12-29",
+ "slot": "afternoon",
+ "steps": {
+  "control": {
+   "applied": []
+  },
+  "publish-index": {
+   "gearuptofit.com": {
+    "urls": 40,
+    "need_fix": 34,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 50,
+    "pending_checks": 211,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 17,
+    "kinds": 2,
+    "rows_closed": 0,
+    "rows_updated": 3,
+    "seconds": 36.5
+   },
+   "plantastichaven.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 3,
+    "indexed": 2,
+    "rechecked": 6,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 2,
+    "seconds": 1.7
+   },
+   "micegoneguide.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "rechecked": 1,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 2,
+    "seconds": 4.3
+   },
+   "gearuptogrow.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "rechecked": 2,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 0,
+    "seconds": 3.6
+   },
+   "affiliatemarketingforsuccess.com": {
+    "urls": 2,
+    "need_fix": 0,
+    "indexed": 0,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "pending_checks": 0,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 8,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 2,
+    "seconds": 5.5
+   },
+   "frenchyfab.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "rechecked": 20,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 2,
+    "seconds": 12.6
+   },
+   "mysticaldigits.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "rechecked": 19,
+    "kinds": 0,
+    "rows_closed": 0,
+    "rows_updated": 3,
+    "seconds": 15.0
+   },
+   "outdoormisting.com": {
+    "urls": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 0,
+    "indexed": 0,
+    "seconds": 3.6
+   },
+   "efficientgptprompts.com": {
+    "urls": 40,
+    "need_fix": 1,
+    "indexed": 16,
+    "submit": "not used",
+    "unverifiable": 0,
+    "engine_saves_skipped": 0,
+    "inspected": 50,
+    "pending_checks": 138,
+    "recovered": 0,
+    "recovery_pending": 0,
+    "rechecked": 1,
+    "kinds": 1,
+    "rows_closed": 0,
+    "rows_updated": 2,
+    "seconds": 26.4
+   }
+  }
+ },
+ "attempt": 1,
+ "step_seconds": {
+  "control": 0.0,
+  "publish-index": 36.5
+ },
+ "step_requests": {
+  "control": {
+   "total": 0,
+   "by_host": {}
+  },
+  "publish-index": {
+   "total": 641,
+   "by_host": {
+    "gearuptofit.com": 200,
+    "efficientgptprompts.com": 128,
+    "mysticaldigits.com": 94,
+    "frenchyfab.com": 75,
+    "affiliatemarketingforsuccess.com": 47,
+    "plantastichaven.com": 38,
+    "gearuptogrow.com": 26,
+    "micegoneguide.com": 18
+   }
+  }
+ },
+ "errors": [],
+ "seconds": 37,
+ "finished": "2026-12-29T13:05:45+00:00",
+ "swept_attributed": 0,
+ "routed": {
+  "priority": {
+   "P3": 144,
+   "P4": 60,
+   "P1": 6,
+   "P2": 4
+  },
+  "executor": {
+   "owner": 168,
+   "info": 34,
+   "auto": 12
+  },
+  "held": 0,
+  "closed": 0,
+  "expired": 0,
+  "grouped": {
+   "groups": 21,
+   "grouped": 96,
+   "dissolved": 0
+  },
+  "execution": {
+   "by_execution": {
+    "HUMAN_APPROVAL_REQUIRED": 168,
+    "MONITOR": 34,
+    "AUTO_EXECUTE": 12
+   },
+   "owner_visible": 80,
+   "auto_rows": 12,
+   "auto_with_handler": 12,
+   "engine_prepared": 49
+  },
+  "groups": 0,
+  "seconds": 1.1
+ },
+ "outcomes": {
+  "day": "2026-12-29",
+  "open": 214,
+  "owner": 80,
+  "unrouted": 0,
+  "rate": 0.374,
+  "by_execution": {
+   "HUMAN_APPROVAL_REQUIRED": 168,
+   "MONITOR": 34,
+   "AUTO_EXECUTE": 12
+  },
+  "closed_7d": {
+   "engine": 2,
+   "owner": 0,
+   "unknown": 13,
+   "housekeeping": 0,
+   "other_writer": 5,
+   "autonomous_rate": 1.0,
+   "autonomous_rate_label": "conditional: engine / (engine + owner) among attributed closes only; unknown closes are not in it",
+   "attributed": 7,
+   "attribution_coverage": 0.35,
+   "attribution_label": "7 of 20 non-housekeeping closes say who did the work",
+   "recorded_closer": 20,
+   "unknown_by_module": {
+    "seo": 4,
+    "aeo.modules.indexation": 3,
+    "gsc": 3,
+    "monetization": 1,
+    "bing": 1,
+    "aeo.priority": 1
+   }
+  }
+ }
+}

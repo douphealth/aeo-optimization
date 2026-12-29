@@ -27,8 +27,8 @@ _Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change 
 | 407 | Build on momentum for "best soil for string of pearls": strengthen the ranking page or create a dedicated page. | gsc:rising_query | grouped | open | 2026-12-28 |  |
 | 64 | Consolidate "how to grow philodendron" onto /transform-your-home-with-philodendrons/; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 125 | Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content for "plants similar to spider plant". | gsc:declining_page | grouped | open | 2026-11-30 |  |
-| 357 | shorten the title on 7 new/updated page(s), e.g. /preventing-drooping-leaves-in-philodendrons/ | publish-to-index | owner | open | 2026-12-16 |  |
-| 391 | add Article/BlogPosting schema on 12 new/updated page(s), e.g. /plant-care-tips/ | publish-to-index | owner | open | 2026-12-21 |  |
+| 357 | shorten the title on 7 new/updated page(s), e.g. /snake-plant-yellow-leaves/ | publish-to-index | owner | open | 2026-12-16 |  |
+| 391 | add Article/BlogPosting schema on 12 new/updated page(s), e.g. /yellow-leaves-on-houseplants/ | publish-to-index | owner | open | 2026-12-21 |  |
 | 310 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
 | 386 | add a relevant affiliate recommendation, display ads or an email opt-in on /heart-shaped-leaves/ | monetization | grouped | open | 2026-12-21 |  |
 | 413 | add a specific answer for these 8 questions to /how-to-propagate-philodendron-selloum/, inside the sections that cover them: "how to propagate selloum"; "how to | seo:questions | grouped | open | 2026-12-28 |  |
@@ -128,6 +128,15 @@ Non-overlapping estimate: **+90 organic clicks a month** across 18 pages after c
 
 ## Changelog
 
+- 2026-12-29 GSC inspection of https://plantastichaven.com/white-princess-philodendron-care/: indexed
+- 2026-12-29 GSC inspection of https://plantastichaven.com/winter-houseplant-care-guide/: Crawled - currently not indexed
+- 2026-12-29 GSC inspection of https://plantastichaven.com/yellow-leaves-on-houseplants/: indexed
+- 2026-12-29 rechecked https://plantastichaven.com/monstera-not-splitting/; re-check of an open row; fixes: shorten the title (72 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/monstera-yellow-leaves/; re-check of an open row; fixes: shorten the title (66 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/plant-light-requirements/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-29 rechecked https://plantastichaven.com/snake-plant-light-requirements/; re-check of an open row; fixes: shorten the title (70 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/snake-plant-yellow-leaves/; re-check of an open row; fixes: shorten the title (69 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/yellow-leaves-on-houseplants/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-28 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: GSC indexed
 - 2026-12-28 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: GSC not inspected
 - 2026-12-28 published https://plantastichaven.com/philodendron-mayoi/; indexing: GSC indexed
@@ -199,16 +208,7 @@ Non-overlapping estimate: **+90 organic clicks a month** across 18 pages after c
 - 2026-12-27 published https://plantastichaven.com/house-plants-with-variegated-leaves/; indexing: GSC indexed
 - 2026-12-27 published https://plantastichaven.com/how-to-stake-philodendron/; indexing: GSC indexed
 - 2026-12-27 published https://plantastichaven.com/white-princess-philodendron-care/; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://plantastichaven.com/how-to-repot-a-philodendron/; indexing: GSC indexed
-- 2026-12-27 published https://plantastichaven.com/pet-friendly-houseplants/; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://plantastichaven.com/monstera-care-guide/; indexing: GSC indexed
-- 2026-12-27 published https://plantastichaven.com/transplanting-spider-plants/; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://plantastichaven.com/plant-house-nursery/; indexing: GSC inspection queued for 2026-12-27
-- 2026-12-27 published https://plantastichaven.com/african-house-plants/; indexing: GSC indexed
-- 2026-12-27 published https://plantastichaven.com/is-your-spider-plant-dying/; indexing: GSC indexed
-- 2026-12-27 published https://plantastichaven.com/choosing-the-perfect-pot-for-your-spider-plant/; indexing: GSC indexed
-- 2026-12-27 published https://plantastichaven.com/plant-room-in-house/; indexing: GSC inspection queued for 2026-12-27
-_… 793 older lines in data/sections/plantastichaven.com/_
+_… 802 older lines in data/sections/plantastichaven.com/_
 
 ## Entity audit
 

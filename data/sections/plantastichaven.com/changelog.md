@@ -1,3 +1,12 @@
+- 2026-12-29 GSC inspection of https://plantastichaven.com/white-princess-philodendron-care/: indexed
+- 2026-12-29 GSC inspection of https://plantastichaven.com/winter-houseplant-care-guide/: Crawled - currently not indexed
+- 2026-12-29 GSC inspection of https://plantastichaven.com/yellow-leaves-on-houseplants/: indexed
+- 2026-12-29 rechecked https://plantastichaven.com/monstera-not-splitting/; re-check of an open row; fixes: shorten the title (72 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/monstera-yellow-leaves/; re-check of an open row; fixes: shorten the title (66 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/plant-light-requirements/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-29 rechecked https://plantastichaven.com/snake-plant-light-requirements/; re-check of an open row; fixes: shorten the title (70 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/snake-plant-yellow-leaves/; re-check of an open row; fixes: shorten the title (69 chars)
+- 2026-12-29 rechecked https://plantastichaven.com/yellow-leaves-on-houseplants/; re-check of an open row; fixes: add Article/BlogPosting schema
 - 2026-12-28 published https://plantastichaven.com/rare-philodendron-varieties/; indexing: GSC indexed
 - 2026-12-28 published https://plantastichaven.com/houseplants-for-mental-health/; indexing: GSC not inspected
 - 2026-12-28 published https://plantastichaven.com/philodendron-mayoi/; indexing: GSC indexed

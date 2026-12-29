@@ -19,11 +19,11 @@ _Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change 
 |---|---|---|---|---|---|---|
 | 155 | Stop bulk date changes: 8 of 72 posts (11%) on affiliatemarketingforsuccess.com changed their sitemap date on 2026-12-25 without an engine save. Change a page's | quality | grouped | open | 2026-12-01 |  |
 | 285 | unpublished or noindexed: confirm the 3 page(s) that left the sitemap are meant to be gone, e.g. https://affiliatemarketingforsuccess.com/affiliate-marketing/bu | crawler monitor | owner | open | 2026-12-08 |  |
-| 59 | shorten the title on 16 new/updated page(s), e.g. /seo/programmatic-seo/ | publish-to-index | owner | open | 2026-11-29 |  |
+| 59 | shorten the title on 16 new/updated page(s), e.g. /web-hosting/best-wordpress-hosting-affiliate-sites/ | publish-to-index | owner | open | 2026-11-29 |  |
 | 80 | 66 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | owner | open | 2026-11-30 |  |
 | 81 | concentrate: Google indexes 1 of 88 URLs (1%). Merge or noindex the weakest 2 (thin or low-scoring) and point internal links at the best 20 not-indexed pages | index:concentrate | owner | open | 2026-11-30 |  |
 | 313 | canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) | entity audit | grouped | open | 2026-12-10 |  |
-| 361 | shorten the meta description on 3 new/updated page(s), e.g. /disclaimer/ | publish-to-index | owner | open | 2026-12-18 |  |
+| 361 | shorten the meta description on 3 new/updated page(s), e.g. /review/spreadsimple-review/ | publish-to-index | owner | open | 2026-12-18 |  |
 | 400 | set an og:image from the page, not the site logo on 1 new/updated page(s), e.g. /email-marketing/getresponse-review-2025/ | publish-to-index | owner | open | 2026-12-23 |  |
 | 17 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /affiliate-marketing/best-email-marketing-tools-affiliate-marketers/ | monetization | grouped | open | 2026-11-28 |  |
 | 351 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /ai/perplexity-ai-affiliate-marketing/ | monetization | grouped | open | 2026-12-14 |  |
@@ -157,6 +157,16 @@ Non-overlapping estimate: **+2873 organic clicks a month** across 42 pages after
 
 ## Changelog
 
+- 2026-12-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-31
+- 2026-12-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: GSC inspection queued for 2026-12-31
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/; re-check of an open row; fixes: set an og:image from the page, not the site logo
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/blogify-ai-review/; re-check of an open row; fixes: shorten the title (68 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/copy-ai-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/marketmuse-review/; re-check of an open row; fixes: shorten the title (94 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/; re-check of an open row; fixes: shorten the title (77 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/review/spreadsimple-review/; re-check of an open row; fixes: shorten the title (83 chars); shorten the meta description (336 chars)
+- 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/web-hosting/best-wordpress-hosting-affiliate-sites/; re-check of an open row; fixes: shorten the title (70 chars)
 - 2026-12-28 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-30
 - 2026-12-28 published https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/; indexing: GSC inspection queued for 2026-12-30
 - 2026-12-28 GSC inspection of https://affiliatemarketingforsuccess.com/make-money-online/how-to-make-money-with-clickbank-the-ultimate-guide/: URL is unknown to Google
@@ -227,17 +237,7 @@ Non-overlapping estimate: **+2873 organic clicks a month** across 42 pages after
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
 - 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/compliance/: Crawled - currently not indexed
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/: Crawled - currently not indexed
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-many-affiliate-programs-should-i-join-guide/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/originality-ai-review/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/prompt-engineering-nlp/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/convertkit-pricing/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/: URL is unknown to Google
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/privacy-policy/: URL is unknown to Google
-_… 317 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 327 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 
