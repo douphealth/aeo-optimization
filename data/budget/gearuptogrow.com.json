@@ -1,5 +1,5 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "free": 3,
  "code": "",
  "frees_on": null,
@@ -28,17 +28,9 @@
   {
    "kind": "internal_links",
    "url": "https://gearuptogrow.com/habits/",
-   "value": 7.22,
+   "value": 7.12,
    "basis": "planned fix",
    "target": "https://gearuptogrow.com/habits/",
-   "granted": true
-  },
-  {
-   "kind": "internal_links",
-   "url": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
-   "value": 0.15,
-   "basis": "planned fix",
-   "target": "https://gearuptogrow.com/mental-wellness/journaling-benefits/",
    "granted": true
   },
   {
@@ -47,7 +39,7 @@
    "value": 0.0,
    "basis": "planned fix",
    "target": "https://gearuptogrow.com/focus-habit-reset/",
-   "granted": false
+   "granted": true
   },
   {
    "kind": "internal_links",
@@ -58,5 +50,5 @@
    "granted": false
   }
  ],
- "bids_total": 5
+ "bids_total": 4
 }

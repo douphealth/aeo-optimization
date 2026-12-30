@@ -1,18 +1,18 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "source": "corpus",
  "window_days": 7,
  "total": 471,
- "redated": 426,
- "by_others": 426,
- "share": 0.904,
+ "redated": 12,
+ "by_others": 12,
+ "share": 0.025,
  "threshold": 0.2,
- "over": true,
+ "over": false,
  "examples": [
-  "https://efficientgptprompts.com/ai-prompt-templates-for-ecommerce-brands-2026-guide/",
-  "https://efficientgptprompts.com/best-ai-prompts-for-founders-2026-guide/",
-  "https://efficientgptprompts.com/best-ai-prompts-for-agencies-2026-guide/",
-  "https://efficientgptprompts.com/cta-copy-prompt/",
-  "https://efficientgptprompts.com/outreach-email-prompt/"
+  "https://efficientgptprompts.com/sales-email-prompt/",
+  "https://efficientgptprompts.com/deserted-location-horror-scenarios/",
+  "https://efficientgptprompts.com/cozy-mystery-story-prompts/",
+  "https://efficientgptprompts.com/magical-realism-writing-prompts/",
+  "https://efficientgptprompts.com/a-story-that-breaks-the-fourth-wall-and-interacts-with-the-reader/"
  ]
 }

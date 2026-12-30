@@ -1,0 +1,25 @@
+{
+ "efficientgptprompts.com/offer-positioning-prompt": [
+  {
+   "day": "2026-12-30",
+   "kind": "seo_title",
+   "google": {
+    "week": "2026-12-21",
+    "clicks": 0.0,
+    "impressions": 0.0
+   },
+   "bing": {
+    "week": "2026-12-21",
+    "clicks": 0.0,
+    "impressions": 0.0
+   },
+   "inspection": {
+    "verdict": "PASS",
+    "coverage": "Submitted and indexed",
+    "indexing_state": "INDEXING_ALLOWED",
+    "last_crawl": "2026-12-21",
+    "inspected": "2026-12-28"
+   }
+  }
+ ]
+}

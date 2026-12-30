@@ -1,5 +1,5 @@
 query,device,clicks,impressions,position
-best outdoor cooling system,DESKTOP,1,58,9.88
+best outdoor cooling system,DESKTOP,1,61,9.66
 acoustics for humid areas,DESKTOP,0,2,81.5
 advanced air cooling innovation trends,DESKTOP,0,1,44
 alfresco cooling,DESKTOP,0,2,73.5
@@ -24,11 +24,11 @@ cool exterior review,MOBILE,0,1,2
 cool outside review,MOBILE,0,12,8.58
 cooler humidity,DESKTOP,0,2,55
 cooling by brand,DESKTOP,0,6,19.5
-cooling by brand,MOBILE,0,8,17.38
+cooling by brand,MOBILE,0,7,19.71
 cooling concepts,DESKTOP,0,1,80
 cooling effects,DESKTOP,0,1,84
 cooling fan for outside,DESKTOP,0,2,20.5
-cooling options for outdoor events with limited power,DESKTOP,0,3,6
+cooling options for outdoor events with limited power,DESKTOP,0,4,7.5
 cooling outdoor,DESKTOP,0,16,20.06
 cooling outdoor patio,DESKTOP,0,1,9
 cooling outside,DESKTOP,0,2,28.5
@@ -38,78 +38,85 @@ cooling system outdoor,DESKTOP,0,1,12
 cooling system upgrade solution,DESKTOP,0,1,53
 cooling systems for outdoors,DESKTOP,0,14,23.29
 cooling systems for outdoors,MOBILE,0,1,12
-customized cooling solution,DESKTOP,0,16,60.56
+customized cooling solution,DESKTOP,0,15,60.13
 direct evaporative cooling system,DESKTOP,0,1,8
 do misting systems work in high humidity,DESKTOP,0,1,44
 does evaporative cooling use gas,DESKTOP,0,1,71
 eco-friendly cooling,DESKTOP,0,1,30
 eco-friendly cooling solutions,DESKTOP,0,1,15
-eco-friendly cooling solutions,MOBILE,0,3,71.33
-emerging trends in sustainable cooling,MOBILE,0,4,71
+elevated cooling portable outdoor breathable,DESKTOP,0,1,15
+elevated cooling portable outdoor breathable,MOBILE,0,1,14
+emerging trends in sustainable cooling,MOBILE,0,5,76.2
 environmental cooling,MOBILE,0,1,20
 environmental cooling systems,DESKTOP,0,5,30.4
 environmentally friendly cooling,DESKTOP,0,1,29
 evap cooling system,DESKTOP,0,1,85
 evaporatieve koeling,DESKTOP,0,1,94
 evaporating cooling,DESKTOP,0,1,94
-evaporation cooling,DESKTOP,0,2,87
+evaporation cooling,DESKTOP,0,3,87.33
 evaporational cooling,DESKTOP,0,1,90
 evaporative air conditioning how it works,DESKTOP,0,1,76
 evaporative air cooler how does it work,DESKTOP,0,1,82
 evaporative air cooler how it works,DESKTOP,0,2,79.5
-evaporative cooler definition,DESKTOP,0,12,93.75
-evaporative cooler definition,MOBILE,0,13,90.54
+evaporative cooler definition,DESKTOP,0,12,93.67
+evaporative cooler definition,MOBILE,0,14,91.29
 evaporative cooler definition,TABLET,0,5,91.8
 evaporative cooler efficiency,DESKTOP,0,3,70.67
 evaporative cooler how it works,DESKTOP,0,1,77
-evaporative cooler working principle,MOBILE,0,6,80.33
+evaporative cooler working principle,MOBILE,0,4,75.5
 evaporative coolers,DESKTOP,0,1,44
-evaporative cooling,DESKTOP,0,46,85.39
+evaporative cooling,DESKTOP,0,46,85.24
 evaporative cooling,MOBILE,0,9,96.22
 evaporative cooling,TABLET,0,5,110.2
 evaporative cooling benefits,DESKTOP,0,2,91
 evaporative cooling diggers rest,DESKTOP,0,1,93
 evaporative cooling effect,DESKTOP,0,1,99
-evaporative cooling efficiency,DESKTOP,0,9,74.89
+evaporative cooling efficiency,DESKTOP,0,10,75.2
 evaporative cooling examples,DESKTOP,0,5,88
 evaporative cooling explained,DESKTOP,0,1,92
-evaporative cooling guide,DESKTOP,0,3,76.33
-evaporative cooling market,DESKTOP,0,14,94.57
-evaporative cooling system,DESKTOP,0,10,81.7
+evaporative cooling guide,DESKTOP,0,4,77.25
+evaporative cooling how it works,DESKTOP,0,1,78
+evaporative cooling market,DESKTOP,0,15,94.87
+evaporative cooling system,DESKTOP,0,11,81.82
 evaporative cooling system for home,DESKTOP,0,1,9
 evaporative cooling techniques,DESKTOP,0,1,85
-evaporative cooling technology,DESKTOP,0,3,81.67
+evaporative cooling technology,DESKTOP,0,1,84
 evaporative cooling weather,DESKTOP,0,1,87
 evaporative refrigeration,DESKTOP,0,1,90
 evaporative roof cooling systems,DESKTOP,0,1,60
 evaporitive cooling,DESKTOP,0,1,86
-examples of evaporative cooling,DESKTOP,0,1,86
+example of evaporative cooling,DESKTOP,0,1,74
+examples of evaporative cooling,DESKTOP,0,2,82.5
 explain evaporative cooling,DESKTOP,0,1,100
 future cooling solution,MOBILE,0,1,33
 future of outdoor cooling,DESKTOP,0,1,17
 geeo air cooler for humid regions,DESKTOP,0,2,59.5
 halting turn review,MOBILE,0,1,9
 heating is to evaporation as cooling is to,DESKTOP,0,1,73
+how an evaporative cooler works,DESKTOP,0,1,78
 how do evap coolers work,DESKTOP,0,1,65
 how do evaporative air conditioners work,DESKTOP,0,1,25
-how do evaporative coolers work,DESKTOP,0,25,72.88
+how do evaporative air coolers work,DESKTOP,0,1,81
+how do evaporative coolers work,DESKTOP,0,27,73.04
 how do evaporative cooling systems work,DESKTOP,0,3,71.33
 how does a evaporative air cooler work,DESKTOP,0,1,48
 how does an evap cooler work,DESKTOP,0,1,85
 how does an evaporative air cooler work,DESKTOP,0,1,82
 how does an evaporative cooler work,DESKTOP,0,1,70
 how does an evaporative cooler work,MOBILE,0,3,66.33
-how does evaporative air conditioning work,DESKTOP,0,1,66
+how does evaporative air conditioning work,DESKTOP,0,2,69.5
+how does evaporative air cooler work,DESKTOP,0,1,89
 how does evaporative cooler work,DESKTOP,0,1,82
 how does evaporative cooling work,DESKTOP,0,5,75
 how does evaporative cooling work,MOBILE,0,2,77.5
+how effective is evaporative cooling,DESKTOP,0,1,81
 how evaporative air conditioning works,DESKTOP,0,1,76
 how evaporative air cooler works,DESKTOP,0,2,67
-how evaporative coolers work,DESKTOP,0,1,19
+how evaporative coolers work,DESKTOP,0,2,46.5
 how much does ducted evaporative cooling cost to run,DESKTOP,0,1,69
 how much does it cost to run evaporative cooling,DESKTOP,0,1,77
 how swamp coolers work,DESKTOP,0,1,24
-how to cool a patio,MOBILE,0,2,46.5
+how to cool a patio,MOBILE,0,3,50
 how to cool outdoor spaces,DESKTOP,0,5,57.4
 how to cool outdoors,DESKTOP,0,2,66.5
 how to deal with humidity outside,DESKTOP,0,5,32
@@ -130,31 +137,33 @@ open air cooling system,DESKTOP,0,1,53
 outdoor air conditioner for humid climate,DESKTOP,0,1,16
 outdoor air conditioner for humid climate,MOBILE,0,2,10
 outdoor air cooler for humid climate,DESKTOP,0,1,14
+outdoor air cooling,DESKTOP,0,1,35
 outdoor air cooling,MOBILE,0,1,1
 outdoor air cooling system,DESKTOP,0,7,8.71
+outdoor air solutions,DESKTOP,0,3,6
 outdoor cabinet cooling solutions,DESKTOP,0,5,21
 outdoor communication equipment cooling solution,DESKTOP,0,1,55
 outdoor cool,DESKTOP,0,1,27
-outdoor cooling,DESKTOP,0,168,16.5
-outdoor cooling,MOBILE,0,20,14.2
+outdoor cooling,DESKTOP,0,177,16.01
+outdoor cooling,MOBILE,0,20,14.25
 outdoor cooling fan,DESKTOP,0,2,14.5
 outdoor cooling fan,MOBILE,0,2,13
 outdoor cooling options,DESKTOP,0,2,8.5
 outdoor cooling options,MOBILE,0,3,2.67
 outdoor cooling products,DESKTOP,0,3,28.67
-outdoor cooling solution,DESKTOP,0,2,3.5
-outdoor cooling solutions,DESKTOP,0,166,12.92
+outdoor cooling solution,DESKTOP,0,1,3
+outdoor cooling solutions,DESKTOP,0,172,12.7
 outdoor cooling solutions,MOBILE,0,25,10.2
 outdoor cooling solutions,TABLET,0,1,3
-outdoor cooling station,DESKTOP,0,5,23.8
+outdoor cooling station,DESKTOP,0,7,20.43
 outdoor cooling station,MOBILE,0,1,11
-outdoor cooling system,DESKTOP,0,860,27.76
-outdoor cooling system,MOBILE,0,59,12
+outdoor cooling system,DESKTOP,0,869,28.24
+outdoor cooling system,MOBILE,0,59,11.95
 outdoor cooling system,TABLET,0,2,11
-outdoor cooling systems,DESKTOP,0,132,18.46
-outdoor cooling systems,MOBILE,0,15,18.73
+outdoor cooling systems,DESKTOP,0,136,18.79
+outdoor cooling systems,MOBILE,0,16,19.44
 outdoor cooling technology,DESKTOP,0,9,9.78
-outdoor cooling technology,MOBILE,0,9,9.78
+outdoor cooling technology,MOBILE,0,9,10.78
 outdoor event cooling,DESKTOP,0,11,19
 outdoor humidification,DESKTOP,0,2,51
 outdoor power infrastructure cooling system,DESKTOP,0,2,85.5
@@ -165,31 +174,33 @@ outside fans that cool,DESKTOP,0,3,15
 outside fans that cool,MOBILE,0,3,19.33
 patio cooling,DESKTOP,0,8,41.88
 patio cooling solutions,DESKTOP,0,4,8.25
-patio cooling systems,DESKTOP,0,11,29.36
-portable outdoor cooling,MOBILE,0,3,17.67
+patio cooling systems,DESKTOP,0,13,26.69
+portable outdoor cooling,DESKTOP,0,1,15
+portable outdoor cooling,MOBILE,0,3,18.33
 portable outdoor cooling system,DESKTOP,0,2,18
 portable outdoor cooling system,MOBILE,0,1,15
 reconnect air cooler for humid regions,DESKTOP,0,4,73.5
 rectitude air cooler for humid regions,DESKTOP,0,3,52
-spot cooling solutions,DESKTOP,0,38,52.05
+spot cooling solutions,DESKTOP,0,35,51.51
 sumir air cooler for humid regions,DESKTOP,0,1,70
 summer cooling solutions,DESKTOP,0,1,1
 sustainable cooling for leisure activities,DESKTOP,0,2,77.5
 sustainable cooling for winter sports,DESKTOP,0,3,95
 sustainable cooling for winter sports,MOBILE,0,3,87.67
 sustainable cooling for winter sports,TABLET,0,1,100
-sustainable cooling solution,DESKTOP,0,9,66.33
-sustainable cooling solution,MOBILE,0,7,65.57
+sustainable cooling solution,DESKTOP,0,7,66.43
+sustainable cooling solution,MOBILE,0,5,65.6
 sustainable cooling solutions,DESKTOP,0,10,68.8
 sustainable cooling solutions,MOBILE,0,1,77
 sustainable industrial cooling solutions,DESKTOP,0,1,89
-sustainble cooling for leisure activities,DESKTOP,0,25,77.68
-sustainble cooling for leisure activities,MOBILE,0,24,74.12
+sustainble cooling for leisure activities,DESKTOP,0,26,78.15
+sustainble cooling for leisure activities,MOBILE,0,24,74.08
 sustainble cooling for leisure activities,TABLET,0,5,81.8
 top home cooling gadgets for summer,DESKTOP,0,3,3.67
 tropical cooling,DESKTOP,0,1,30
 types of evaporative cooling system,DESKTOP,0,1,88
 urban plus air cooler for humid regions,DESKTOP,0,1,78
+ventizio cooling,DESKTOP,0,2,31
 water evaporation cooling system,DESKTOP,0,4,76.75
 water evaporative cooling,DESKTOP,0,1,92
 we need outdoor cooling devices that are easy to store. what options are available?,DESKTOP,0,4,4
@@ -200,5 +211,5 @@ what is an evaporative cooler,DESKTOP,0,1,97
 what is an evaporative cooling system,DESKTOP,0,2,87
 what is an evaporator cooler,DESKTOP,0,2,97.5
 what is evaporative cooling system,DESKTOP,0,1,90
-what outdoor cooling devices are most energy efficient for my backyard?,DESKTOP,0,14,4.64
+what outdoor cooling devices are most energy efficient for my backyard?,DESKTOP,0,15,4.4
 who offers reliable cooling maintenance during summer?,DESKTOP,0,1,12

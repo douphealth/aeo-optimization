@@ -1,5 +1,5 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "free": 3,
  "code": "",
  "frees_on": null,
@@ -7,7 +7,9 @@
   "internal_404": 1,
   "internal_links": 2
  },
- "used": {},
+ "used": {
+  "internal_links": 2
+ },
  "done": [
   "fix",
   "prune",

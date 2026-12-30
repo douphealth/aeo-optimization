@@ -208,17 +208,44 @@
    "final": "https://mysticaldigits.com/angel-numbers/",
    "hop": "permanent",
    "source": "live look"
+  },
+  "https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/": {
+   "url": "https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/",
+   "day": "2026-12-30",
+   "state": "redirect",
+   "status": 301,
+   "final": "https://mysticaldigits.com/life-path-number-compatibility/",
+   "hop": "permanent",
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/": {
+   "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
+  },
+  "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/": {
+   "url": "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-29",
-  "links": 67,
-  "pages": 5,
-  "sources": 22,
+  "day": "2026-12-30",
+  "links": 92,
+  "pages": 7,
+  "sources": 30,
   "top": [
    [
     "https://mysticaldigits.com/attitude-number-insights/",
     32
+   ],
+   [
+    "https://mysticaldigits.com/electional-astrology-for-weddings-2025-guide/",
+    22
    ],
    [
     "https://mysticaldigits.com/discover-the-power-of-numerology-in-personal-development/",
@@ -231,6 +258,10 @@
    [
     "https://mysticaldigits.com/decode-your-personality-birth-number-7/",
     4
+   ],
+   [
+    "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/",
+    3
    ],
    [
     "https://mysticaldigits.com/compatibility-between-life-path-5-and-8/",

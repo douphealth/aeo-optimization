@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-30",
  "proposals": [
   {
    "url": "https://mysticaldigits.com/how-to-use-astrology-dice/",
@@ -12,7 +12,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 47.0
+    "ga4_sessions": 43.0
    },
    "proposal": "lift noindex on /how-to-use-astrology-dice/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -30,7 +30,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 2.0,
-    "ga4_sessions": 41.0
+    "ga4_sessions": 38.0
    },
    "proposal": "no noindex is served on /what-zodiac-sign-was-jesus/: list it in the sitemap only",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -48,27 +48,9 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 3.0,
-    "ga4_sessions": 29.0
+    "ga4_sessions": 26.0
    },
    "proposal": "no noindex is served on /the-meaning-and-significance-of-master-numbers-in-numerology/: list it in the sitemap only",
-   "decision": "one per URL (never bulk); the engine changes nothing",
-   "checked": "2026-12-22",
-   "robots_field": false
-  },
-  {
-   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
-   "noindex_served": false,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record)",
-   "triage_noindex": null,
-   "inlinks": 0,
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 35.0
-   },
-   "proposal": "no noindex is served on /the-zodiac-signs-and-their-animals/: list it in the sitemap only",
    "decision": "one per URL (never bulk); the engine changes nothing",
    "checked": "2026-12-22",
    "robots_field": false
@@ -84,9 +66,27 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions": 41.0
+    "ga4_sessions": 37.0
    },
    "proposal": "lift noindex on /the-truth-about-zodiac-signs/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  },
+  {
+   "url": "https://mysticaldigits.com/the-zodiac-signs-and-their-animals/",
+   "noindex_served": false,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record)",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 1.0,
+    "ga4_sessions": 35.0
+   },
+   "proposal": "no noindex is served on /the-zodiac-signs-and-their-animals/: list it in the sitemap only",
    "decision": "one per URL (never bulk); the engine changes nothing",
    "checked": "2026-12-22",
    "robots_field": false
@@ -102,7 +102,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 4.0,
-    "ga4_sessions": 5.0
+    "ga4_sessions": 4.0
    },
    "proposal": "lift noindex on /numerology-in-friendship-and-social-connections/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -128,24 +128,6 @@
    "robots_field": false
   },
   {
-   "url": "https://mysticaldigits.com/numerology-for-creativity-2/",
-   "noindex_served": true,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
-   "triage_noindex": null,
-   "inlinks": 0,
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 2.0,
-    "ga4_sessions": 10.0
-   },
-   "proposal": "lift noindex on /numerology-for-creativity-2/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing",
-   "checked": "2026-12-22",
-   "robots_field": false
-  },
-  {
    "url": "https://mysticaldigits.com/numerology-predictions-how-to-use-numerology-to-forecast-your-future/",
    "noindex_served": true,
    "seo_plugin_field": "index",
@@ -159,6 +141,24 @@
     "ga4_sessions": 9.0
    },
    "proposal": "lift noindex on /numerology-predictions-how-to-use-numerology-to-forecast-your-future/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  },
+  {
+   "url": "https://mysticaldigits.com/numerology-for-creativity-2/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 2.0,
+    "ga4_sessions": 7.0
+   },
+   "proposal": "lift noindex on /numerology-for-creativity-2/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",
    "checked": "2026-12-22",
    "robots_field": false
@@ -246,7 +246,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 1.0,
-    "ga4_sessions": 11.0
+    "ga4_sessions": 10.0
    },
    "proposal": "lift noindex on /the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -272,21 +272,21 @@
    "robots_field": false
   },
   {
-   "url": "https://mysticaldigits.com/the-numerology-of-your-pet-what-does-your-animals-number-reveal/",
-   "noindex_served": true,
+   "url": "https://mysticaldigits.com/the-intriguing-secrets-behind-1212-numerology/",
+   "noindex_served": false,
    "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "set_by": "not the engine (no prune record)",
    "triage_noindex": null,
    "inlinks": 0,
    "demand": {
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 18.0
+    "bing_clicks": 1.0,
+    "ga4_sessions": 8.0
    },
-   "proposal": "lift noindex on /the-numerology-of-your-pet-what-does-your-animals-number-reveal/ and list it in the sitemap",
+   "proposal": "no noindex is served on /the-intriguing-secrets-behind-1212-numerology/: list it in the sitemap only",
    "decision": "one per URL (never bulk); the engine changes nothing",
-   "checked": "2026-12-22",
+   "checked": "2026-12-30",
    "robots_field": false
   },
   {
@@ -326,24 +326,6 @@
    "robots_field": false
   },
   {
-   "url": "https://mysticaldigits.com/cultural-numerology/",
-   "noindex_served": true,
-   "seo_plugin_field": "index",
-   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
-   "triage_noindex": null,
-   "inlinks": 0,
-   "demand": {
-    "gsc_clicks": 0.0,
-    "gsc_impressions": 0.0,
-    "bing_clicks": 0.0,
-    "ga4_sessions": 14.0
-   },
-   "proposal": "lift noindex on /cultural-numerology/ and list it in the sitemap",
-   "decision": "one per URL (never bulk); the engine changes nothing",
-   "checked": "2026-12-22",
-   "robots_field": false
-  },
-  {
    "url": "https://mysticaldigits.com/how-to-use-numerology-to-plan-important-events-like-weddings/",
    "noindex_served": true,
    "seo_plugin_field": "index",
@@ -362,6 +344,24 @@
    "robots_field": false
   },
   {
+   "url": "https://mysticaldigits.com/cultural-numerology/",
+   "noindex_served": true,
+   "seo_plugin_field": "index",
+   "set_by": "not the engine (no prune record) and not the SEO plugin's field: a theme, plugin or snippet setting",
+   "triage_noindex": null,
+   "inlinks": 0,
+   "demand": {
+    "gsc_clicks": 0.0,
+    "gsc_impressions": 0.0,
+    "bing_clicks": 0.0,
+    "ga4_sessions": 12.0
+   },
+   "proposal": "lift noindex on /cultural-numerology/ and list it in the sitemap",
+   "decision": "one per URL (never bulk); the engine changes nothing",
+   "checked": "2026-12-22",
+   "robots_field": false
+  },
+  {
    "url": "https://mysticaldigits.com/numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/",
    "noindex_served": false,
    "seo_plugin_field": "index",
@@ -372,7 +372,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 13.0
+    "ga4_sessions": 10.0
    },
    "proposal": "no noindex is served on /numerology-meanings-how-to-interpret-the-meaning-of-numbers-in-your-life/: list it in the sitemap only",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -390,7 +390,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 10.0
+    "ga4_sessions": 9.0
    },
    "proposal": "lift noindex on /the-mystical-meaning-of-number-9-in-numerology/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",
@@ -408,7 +408,7 @@
     "gsc_clicks": 0.0,
     "gsc_impressions": 0.0,
     "bing_clicks": 0.0,
-    "ga4_sessions": 9.0
+    "ga4_sessions": 8.0
    },
    "proposal": "lift noindex on /numerology-in-literature/ and list it in the sitemap",
    "decision": "one per URL (never bulk); the engine changes nothing",

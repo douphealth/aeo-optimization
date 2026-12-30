@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "row": 27,
  "proposals": [
   {
@@ -3684,6 +3684,306 @@
    },
    "command": "python -m aeo decide seo_meta https://gearuptofit.com/health/supplements/ranking-the-best-creatine-for-men/ \"title=Best Creatine for Men in 2025\"",
    "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/review/pixel-watch-5/",
+   "current": "Google Pixel Watch 5 Review 2026: Price, Battery, Specs & vs Galaxy Watch | GearUpToFit",
+   "title": "Google Pixel Watch 5 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/pixel-watch-5/",
+    "decision": "set",
+    "note": "{\"title\": \"Google Pixel Watch 5 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/pixel-watch-5/ \"title=Google Pixel Watch 5 Review 2026\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-vomero-plus/",
+   "current": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses | GearUpToFit",
+   "title": "Nike Vomero Plus Review: Cushioning, Fit and Best Uses",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nike-vomero-plus/",
+    "decision": "set",
+    "note": "{\"title\": \"Nike Vomero Plus Review: Cushioning, Fit and Best Uses\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-vomero-plus/ \"title=Nike Vomero Plus Review: Cushioning, Fit and Best Uses\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+   "current": "Nike Pegasus Turbo Review: ZoomX Performance and Durability | GearUpToFit",
+   "title": "Nike Pegasus Turbo Review: ZoomX Performance and Durability",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nike-pegasus-turbo-review/",
+    "decision": "set",
+    "note": "{\"title\": \"Nike Pegasus Turbo Review: ZoomX Performance and Durability\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-pegasus-turbo-review/ \"title=Nike Pegasus Turbo Review: ZoomX Performance and Durability\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/nike-pegasus-42/",
+   "current": "Nike Pegasus 42 Review 2026: Best Everyday Running Shoe for Beginners? | GearUpToFit",
+   "title": "Nike Pegasus 42 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/nike-pegasus-42/",
+    "decision": "set",
+    "note": "{\"title\": \"Nike Pegasus 42 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/nike-pegasus-42/ \"title=Nike Pegasus 42 Review 2026\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-instinct-3/",
+   "current": "Garmin Instinct 3 Review: Features, Battery and AMOLED vs MIP | GearUpToFit",
+   "title": "Garmin Instinct 3 Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-instinct-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Instinct 3 Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-instinct-3/ \"title=Garmin Instinct 3 Review\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-70/",
+   "current": "Garmin Forerunner 70 Review 2026: Best Beginner Running Watch? | GearUpToFit",
+   "title": "Garmin Forerunner 70 Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-forerunner-70/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 70 Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-forerunner-70/ \"title=Garmin Forerunner 70 Review 2026\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+   "current": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS | GearUpToFit",
+   "title": "Garmin Forerunner 170 Music Review 2026: Offline Music & GPS",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-forerunner-170-music/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 170 Music Review 2026: Offline Music & GPS\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-forerunner-170-music/ \"title=Garmin Forerunner 170 Music Review 2026: Offline Music & GPS\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-forerunner-165/",
+   "current": "Garmin Forerunner 165 Review (2026): Specs, Price & vs 265 | GearUpToFit",
+   "title": "Garmin Forerunner 165 Review (2026): Specs, Price & vs 265",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-forerunner-165/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Forerunner 165 Review (2026): Specs, Price & vs 265\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-forerunner-165/ \"title=Garmin Forerunner 165 Review (2026): Specs, Price & vs 265\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/",
+   "current": "Garmin Fenix 8 vs Enduro 3: Battery, Features and Value Compared | GearUpToFit",
+   "title": "Garmin Fenix 8 vs Enduro 3",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Fenix 8 vs Enduro 3\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-8-vs-enduro-3/ \"title=Garmin Fenix 8 vs Enduro 3\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+   "current": "Garmin Fenix 8 Pro Review 2026: LTE, Satellite, MicroLED and Value | GearUpToFit",
+   "title": "Garmin Fenix 8 Pro Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/garmin-fenix-8-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"Garmin Fenix 8 Pro Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/garmin-fenix-8-pro/ \"title=Garmin Fenix 8 Pro Review 2026\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/fitbit-air/",
+   "current": "Google Fitbit Air Review 2026: Screenless Tracker, Features and Value | GearUpToFit",
+   "title": "Google Fitbit Air Review 2026",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/fitbit-air/",
+    "decision": "set",
+    "note": "{\"title\": \"Google Fitbit Air Review 2026\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/fitbit-air/ \"title=Google Fitbit Air Review 2026\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
+   "current": "Best Walking Pads for Weight Loss: Ranked by Real Fat-Loss Use | GearUpToFit",
+   "title": "Best Walking Pads for Weight Loss",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-walking-pads-for-weight-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Best Walking Pads for Weight Loss\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-walking-pads-for-weight-loss/ \"title=Best Walking Pads for Weight Loss\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+   "current": "Top Affordable Smartwatches for Seniors in 2025: Features & Benefits | GearUpToFit",
+   "title": "Top Affordable Smartwatches for Seniors in 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/best-smartwatches-for-seniors/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Affordable Smartwatches for Seniors in 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/best-smartwatches-for-seniors/ \"title=Top Affordable Smartwatches for Seniors in 2025\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/",
+   "current": "Apple Watch Series 11 vs Ultra 3: Which One Suits Your Needs Best? | GearUpToFit",
+   "title": "Apple Watch Series 11 vs Ultra 3",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/",
+    "decision": "set",
+    "note": "{\"title\": \"Apple Watch Series 11 vs Ultra 3\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/apple-watch-ultra-3-vs-apple-watch-series-11/ \"title=Apple Watch Series 11 vs Ultra 3\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+   "current": "Amazfit T-Rex 3 Pro 44mm Review: GPS Accuracy & Power Features | GearUpToFit",
+   "title": "Amazfit T-Rex 3 Pro 44mm Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/amazfit-t-rex-3-pro/",
+    "decision": "set",
+    "note": "{\"title\": \"Amazfit T-Rex 3 Pro 44mm Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/amazfit-t-rex-3-pro/ \"title=Amazfit T-Rex 3 Pro 44mm Review\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/review/adidas-evo-sl/",
+   "current": "adidas Adizero Evo SL Review: Fast, Plate-Free Daily Trainer for 2026 | GearUpToFit",
+   "title": "adidas Adizero Evo SL Review",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/review/adidas-evo-sl/",
+    "decision": "set",
+    "note": "{\"title\": \"adidas Adizero Evo SL Review\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/review/adidas-evo-sl/ \"title=adidas Adizero Evo SL Review\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
+   "current": "Broiler Eggs Nutrition Facts: Are They Healthy for You? | GearUpToFit",
+   "title": "Broiler Eggs Nutrition Facts",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/",
+    "decision": "set",
+    "note": "{\"title\": \"Broiler Eggs Nutrition Facts\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/nutrition/are-broiler-eggs-good-for-your-health-or-not/ \"title=Broiler Eggs Nutrition Facts\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+   "current": "Thermogenic Supplements for Fat Loss: A Buyer's Guide | GearUpToFit",
+   "title": "Thermogenic Supplements for Fat Loss: A Buyer's Guide",
+   "how": "brand suffix dropped: the title fits 60 characters without it",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/",
+    "decision": "set",
+    "note": "{\"title\": \"Thermogenic Supplements for Fat Loss: A Buyer's Guide\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/health/supplements/best-thermogenic-supplements-for-fat-loss/ \"title=Thermogenic Supplements for Fat Loss: A Buyer's Guide\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+   "current": "Top Vitamins for Instant Energy Boost: Natural Ways to Feel Refreshed | GearUpToFit",
+   "title": "Top Vitamins for Instant Energy Boost",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/",
+    "decision": "set",
+    "note": "{\"title\": \"Top Vitamins for Instant Energy Boost\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/health/ranking-the-best-vitamins-for-energy-and-tiredness/ \"title=Top Vitamins for Instant Energy Boost\"",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+   "current": "Kettlebell vs Dumbbell Workouts 2025: Pros, Cons & Training Tips | GearUpToFit",
+   "title": "Kettlebell vs Dumbbell Workouts 2025",
+   "how": "the current title's leading part",
+   "ymyl_or_product": true,
+   "decision": {
+    "kind": "seo_meta",
+    "target": "https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/",
+    "decision": "set",
+    "note": "{\"title\": \"Kettlebell vs Dumbbell Workouts 2025\"}"
+   },
+   "command": "python -m aeo decide seo_meta https://gearuptofit.com/fitness/kettlebells-vs-dumbbells/ \"title=Kettlebell vs Dumbbell Workouts 2025\"",
+   "checked": "2026-12-30"
   }
  ]
 }

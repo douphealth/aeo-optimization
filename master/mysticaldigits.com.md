@@ -1,6 +1,6 @@
 # Mystical Digits — AEO master doc
 
-_Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/mysticaldigits.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -8,7 +8,7 @@ _Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change 
 - AI answers (7 days): 0 · named 0 · cited 0
 - Alerts (7 days): 0 lost · 0 takeovers · 0 wins · 0 new sources
 - Crawlers: 149 sitemap URLs · AI tokens blocked in robots.txt: none · llms.txt 200
-- Open actions: 17
+- Open actions: 18
 - Google index: 46/149 sitemap URLs indexed (31%) · 45 crawled-not-indexed · 40 discovered · 15 unknown (inspected 2026-12-28)
 - Search Console 2026-11-28..2026-12-25: 0 clicks · 50 impressions · position 19.4 · 0 findings (period-over-period (api))
 - 90-day plan: +1717 organic clicks/month est. (non-overlapping, after confidence haircuts)
@@ -43,6 +43,7 @@ _Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change 
 | 382 | lift noindex (and list in the sitemap) on the 51 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them | triage:noindex | grouped | open | 2026-12-21 |  |
 | 394 | lift noindex (and list in the sitemap) on the 51 live posts outside the sitemap that have search history or 3+ links from indexable pages, or 301 them (one ask  | group:noindex | owner | open | 2026-12-22 |  |
 | 402 | 3 link(s) the engine leaves alone: set by a plugin (e.g. a Link Whisper keyword link) or back in their posts after a fix: the link to https://mysticaldigits.com | fix | owner | open | 2026-12-27 |  |
+| 421 | Google's crawl of the sitemap fell: 30% of its URLs crawled within 30 days of inspection on 2026-12-30, against 63% on 2026-12-07: check Search Console > Settin | index:crawl_dropped | owner | open | 2026-12-30 |  |
 | 379 | 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers them too | bing:bing_outside_sitemap | owner | done | 2026-12-21 | 2026-12-28 |
 | 353 | add a relevant affiliate recommendation, display ads or an email opt-in on /the-enigmatic-life-path-17-8/ | monetization | owner | done | 2026-12-14 | 2026-12-21 |
 | 224 | shorten the meta description on 1 new/updated page(s), e.g. /numerology-house-number-1-meaning/ | publish-to-index | watch | done | 2026-12-03 | 2026-12-18 |
@@ -281,6 +282,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-29 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -311,7 +313,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-29_
+_Week to 2026-12-30_
 
 ## Docs answerability
 

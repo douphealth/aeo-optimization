@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "version": 1,
  "site": "frenchyfab.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-29",
-   "end": "2026-12-26",
+   "start": "2026-11-30",
+   "end": "2026-12-27",
    "age_days": 3,
-   "queries": 19,
+   "queries": 20,
    "pages": 43,
    "stale": false
   },
@@ -17,15 +17,15 @@
    "status": "ok",
    "start": "2026-11-27",
    "end": "2026-12-24",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 240,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-24",
-   "end": "2026-12-28",
+   "start": "2026-11-25",
+   "end": "2026-12-29",
    "age_days": 1,
    "stale": false
   },
@@ -34,8 +34,8 @@
    "pages": 141,
    "important": 24,
    "checked_oldest": "2026-12-25",
-   "checked_newest": "2026-12-29",
-   "age_days": 4,
+   "checked_newest": "2026-12-30",
+   "age_days": 5,
    "v2_rows": 141,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 28,
+   "age_days": 29,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-29"
+   "updated": "2026-12-30"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-24",
-   "end": "2026-12-28"
+   "start": "2026-11-25",
+   "end": "2026-12-29"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -437,13 +437,13 @@
    },
    {
     "url": "https://frenchyfab.com/the-origins-of-the-french-bulldog-breed/",
-    "impressions": 58,
+    "impressions": 60,
     "clicks": 0,
-    "queries": 12,
+    "queries": 13,
     "intents": {
      "core": {
-      "queries": 9,
-      "impressions": 16
+      "queries": 10,
+      "impressions": 18
      },
      "what": {
       "queries": 2,
@@ -666,7 +666,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 5,
   "conflicts": 0,
   "by_owner": {},
@@ -1022,18 +1022,18 @@
   "robots_blocked_ai": [
    "Applebot-Extended"
   ],
-  "crawled": "2026-12-29",
+  "crawled": "2026-12-30",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-12-01",
-   "end": "2026-12-28"
+   "start": "2026-12-02",
+   "end": "2026-12-29"
   },
   "prior": {
-   "start": "2026-11-03",
-   "end": "2026-11-30"
+   "start": "2026-11-04",
+   "end": "2026-12-01"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -1074,7 +1074,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",

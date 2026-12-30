@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "row": 395,
  "patches": [
   {
@@ -578,6 +578,358 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-29"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-coros-pace-pro",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-coros-pace-pro#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-4-vs-coros-pace-pro",
+    "headline": "Coros PACE 4 vs PACE Pro",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-4-pro-vs-garmin-forerunner-970",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-4-pro-vs-garmin-forerunner-970#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-4-pro-vs-garmin-forerunner-970",
+    "headline": "Coros PACE 4 Pro vs Garmin Forerunner 970",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-165",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-165#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-garmin-forerunner-165",
+    "headline": "Coros Pace 3 vs Garmin Forerunner 165",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-pro",
+    "headline": "Coros Pace 3 vs PACE Pro",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/coros-pace-3-vs-coros-pace-4",
+    "headline": "Coros Pace 3 vs PACE 4",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-4-vs-garmin-fenix-9-pro",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-4-vs-garmin-fenix-9-pro#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-4-vs-garmin-fenix-9-pro",
+    "headline": "Apple Watch Ultra 4 vs Garmin fēnix 9 Pro",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-garmin-fenix-8",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-garmin-fenix-8#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-garmin-fenix-8",
+    "headline": "Apple Watch Ultra 3 vs Garmin fēnix 8",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-3-vs-apple-watch-ultra-4",
+    "headline": "Apple Watch Ultra 3 vs Ultra 4",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-garmin-fenix-8",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-garmin-fenix-8#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-ultra-2-vs-garmin-fenix-8",
+    "headline": "Apple Watch Ultra 2 vs Garmin fēnix 8",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-venu-4",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-venu-4#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-garmin-venu-4",
+    "headline": "Apple Watch Series 11 vs Garmin Venu 4",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-ultra-2",
+    "headline": "Apple Watch Series 11 vs Ultra 2",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-series-11-vs-apple-watch-series-12",
+    "headline": "Apple Watch Series 11 vs Series 12",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-ultra-3",
+    "headline": "Apple Watch Series 10 vs Ultra 3",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/apple-watch-series-10-vs-apple-watch-series-11",
+    "headline": "Apple Watch Series 10 vs Series 11",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-garmin-instinct-3",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-garmin-instinct-3#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/amazfit-t-rex-3-vs-garmin-instinct-3",
+    "headline": "Amazfit T-Rex 3 vs Garmin Instinct 3 Solar",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
+  },
+  {
+   "url": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max#article",
+    "mainEntityOfPage": "https://gearuptofit.com/watch-match/compare/amazfit-active-2-vs-amazfit-active-max",
+    "headline": "Amazfit Active 2 vs Active Max",
+    "publisher": {
+     "@id": "https://gearuptofit.com/#organization"
+    },
+    "datePublished": "2026-12-25",
+    "dateModified": "2026-12-25",
+    "author": {
+     "@type": "Person",
+     "name": "GearUpToFit"
+    },
+    "image": "https://gearuptofit.com/wp-content/uploads/2025/07/Group_of_runners_sunset_trail_run.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
   }
  ]
 }

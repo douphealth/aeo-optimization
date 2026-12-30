@@ -1,5 +1,5 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -210,15 +210,15 @@
   }
  ],
  "content": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "year": 2026,
   "audited": 149,
-  "wordpress_day": "2026-12-23",
+  "wordpress_day": "2026-12-30",
   "wordpress_posts": 561,
   "wordpress_complete": true,
-  "stale_year_pages": 94,
-  "claim_pages": 39,
-  "refreshable_pages": 104,
+  "stale_year_pages": 88,
+  "claim_pages": 38,
+  "refreshable_pages": 98,
   "info_only_pages": 0,
   "pages": [
    {
@@ -437,37 +437,6 @@
      {
       "kind": "money",
       "text": "I spent $47,000 on courses to learn what I'm telling you for free.",
-      "source": "wordpress"
-     }
-    ],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
-    "title": "Celebrity Numerology: What Their Numbers Reveal | Mystical Digits",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025 Celebrity Numerology Trends: What's Changing",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [
-     {
-      "kind": "money",
-      "text": "Look, I spent 14 years and $127,453.21 chasing numerology secrets from Hollywood to Mumbai before I cracked the code.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "money",
-      "text": "I read books, watched videos, even paid $5,000 for a private session with a “famous numerologist” who told me my life path was “special.” Spoiler: it wasn't.",
-      "source": "wordpress"
-     },
-     {
-      "kind": "money",
-      "text": "Look, I spent over $127,000 and 14 years proving celebrity numerology works.",
       "source": "wordpress"
      }
     ],
@@ -1712,51 +1681,6 @@
     "refreshable": true
    },
    {
-    "url": "https://mysticaldigits.com/unveiling-the-secrets-of-master-number-33-in-life-paths/",
-    "title": "Master Number 33 Life Path: Guide [2026] | Mystical Digits",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "Understanding Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits Core Power",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "How to Calculate Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits Personality Traits",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits in 2025",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits Compatibility",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2024,
-      "text": "Master Number 33 Life Path: Ultimate Guide [2024] | Mystical Digits Career Paths",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
     "url": "https://mysticaldigits.com/astrological-number-a-guide-to-understanding-its-significance/",
     "title": "Astrological Numbers 2026: Cosmic Digits & Your Life Path",
     "source": "wordpress",
@@ -1835,45 +1759,6 @@
     "refreshable": true
    },
    {
-    "url": "https://mysticaldigits.com/numerology-marriage-compatibility/",
-    "title": "Uniting Souls: The 2026 Blueprint to Numerology Marriage Compatibility…",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How We Got Here: The 2025 Energetic Pivot",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025 Compatibility Matrix (Updated)",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Your Numerology Reading For 2025: Spotlight on Marriage Milestones",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Cut Through Noise: Top 8 People Also Ask Questions (2025 Edition)",
-      "source": "wordpress"
-     },
-     {
-      "where": "intro",
-      "year": 2025,
-      "text": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://affiliatemarketingforsuccess.com/numerology-marriage-compatibility\"},\"headline\":\"Uniting Sou",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
     "url": "https://mysticaldigits.com/the-essence-and-significance-of-numerology-number-four-revealed/",
     "title": "Numerology Number 4 in 2026: The Blueprint for Structure, Income &…",
     "source": "wordpress",
@@ -1906,39 +1791,6 @@
       "where": "intro",
       "year": 2024,
       "text": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://mysticaldigits.com/numerology-number-4-meaning-stability-success-2024\"},\"headline\":\"Numerolo",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/",
-    "title": "Explore the Power of Numerology Through Birth Date",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Birth Date Numerology Predictions for 2025: The 9 Universal Year",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Career Path Based on Birth Date Numerology: 2025 Hot Zones",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Personal Year Number Birth Date Hack: 2025 Walk-Through",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Lucky Numbers From Birth Date Numerology: 2025 Daily Plays",
       "source": "wordpress"
      }
     ],
@@ -2104,33 +1956,6 @@
       "where": "h2",
       "year": 2025,
       "text": "2025 Trends: Where Astrology Is Headed",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
-    "title": "Astrology And Self Discovery Guide (2026 Insights)",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "How Can I Use 2025 Astrological Transits for My Self-Development?",
-      "source": "wordpress"
-     },
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Which 2025 Astrology Apps Are Best for Self-Discovery and Why?",
-      "source": "wordpress"
-     },
-     {
-      "where": "intro",
-      "year": 2025,
-      "text": "This guide uses 2025 astrological trends.",
       "source": "wordpress"
      }
     ],
@@ -2396,6 +2221,27 @@
     "refreshable": true
    },
    {
+    "url": "https://mysticaldigits.com/astrology-and-self-discovery/",
+    "title": "Astrology And Self Discovery Guide (2026 Insights)",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "How Can I Use 2025 Astrological Transits for My Self-Development?",
+      "source": "wordpress"
+     },
+     {
+      "where": "intro",
+      "year": 2025,
+      "text": "This guide uses the 2025 transits as examples.",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
     "url": "https://mysticaldigits.com/astrology-for-beginners-guide-unlock-the-mysteries-of-the-stars/",
     "title": "Astrology for Beginners Guide 2026: Understand the Stars & Start Reading…",
     "source": "wordpress",
@@ -2494,6 +2340,27 @@
       "where": "h2",
       "year": 2025,
       "text": "2025 Energy Forecast: Turning Scattered into Strategic",
+      "source": "wordpress"
+     }
+    ],
+    "claims": [],
+    "refreshable": true
+   },
+   {
+    "url": "https://mysticaldigits.com/explore-the-power-of-numerology-through-birth-date/",
+    "title": "Explore the Power of Numerology Through Birth Date",
+    "source": "wordpress",
+    "stale_years": [
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Birth Date Numerology Predictions for 2025: The 9 Universal Year",
+      "source": "wordpress"
+     },
+     {
+      "where": "h2",
+      "year": 2025,
+      "text": "Personal Year Number Birth Date Hack: 2025 Walk-Through",
       "source": "wordpress"
      }
     ],
@@ -2888,21 +2755,6 @@
     "refreshable": true
    },
    {
-    "url": "https://mysticaldigits.com/karmic-debt-number-13-in-past-lives/",
-    "title": "Karmic Debt Number 13: Past Lives Guide | Mystical Digits",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "2025 Trends: How Karmic Debt 13 Is Evolving",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
     "url": "https://mysticaldigits.com/lilith-in-astrology/",
     "title": "Lilith in Astrology: A Guide to the Dark Moon (2026 Update)",
     "source": "wordpress",
@@ -2911,21 +2763,6 @@
       "where": "intro",
       "year": 2023,
       "text": "Welcome to the cosmic rollercoaster ride of The Dark Moon Unveiled: Lilith in Astrology for 2023 !",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/number-30-in-numerology-discover-its-hidden-meaning/",
-    "title": "Number 30 in Numerology: The 2026 Guide to Creative Power, Love & Career…",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Final 2025 Action Plan for 30s",
       "source": "wordpress"
      }
     ],
@@ -3001,21 +2838,6 @@
       "where": "h2",
       "year": 2025,
       "text": "2025 Energy Forecast for 3s",
-      "source": "wordpress"
-     }
-    ],
-    "claims": [],
-    "refreshable": true
-   },
-   {
-    "url": "https://mysticaldigits.com/the-secret-meaning-of-your-birthday-number/",
-    "title": "Birthday Number Meaning: Reflection Prompts for Your Birth Date",
-    "source": "wordpress",
-    "stale_years": [
-     {
-      "where": "h2",
-      "year": 2025,
-      "text": "Birthday Number Ritual for 2025 (Takes 4 Minutes)",
       "source": "wordpress"
      }
     ],

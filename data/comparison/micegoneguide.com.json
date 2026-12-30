@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-30",
  "mode": "no_ai",
  "competitors": [],
  "pages": [
@@ -8,23 +8,23 @@
    "title": "Steel Wool vs Copper Mesh for Mice: Rust, Durability & Use",
    "modified": "2026-12-16",
    "stale": false,
-   "impressions": 135.0,
+   "impressions": 117.0,
    "clicks": 1.0,
-   "competitors": []
-  },
-  {
-   "url": "https://micegoneguide.com/review-methodology/",
-   "title": "Review Methodology | Mice Gone Guide",
-   "modified": "2026-10-03",
-   "stale": false,
-   "impressions": 1.0,
-   "clicks": 0.0,
    "competitors": []
   },
   {
    "url": "https://micegoneguide.com/rats-vs-mice-whats-the-difference/",
    "title": "Rats vs Mice: Key Differences in Signs, Size, and Behavior",
    "modified": "2026-12-18",
+   "stale": false,
+   "impressions": 31.0,
+   "clicks": 0.0,
+   "competitors": []
+  },
+  {
+   "url": "https://micegoneguide.com/review-methodology/",
+   "title": "Review Methodology | Mice Gone Guide",
+   "modified": "2026-10-03",
    "stale": false,
    "impressions": 0,
    "clicks": 0,

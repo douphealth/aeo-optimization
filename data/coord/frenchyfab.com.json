@@ -2,11 +2,11 @@
  "schema": "portfolio-coord/1",
  "repo": "douphealth/aeo-optimization",
  "domain": "frenchyfab.com",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "keep_days": 30,
  "acts": ["bing","indexnow","inspect","edit"],
  "covers": ["bing","edit","inspect"],
- "usage": {"bing":{"2026-11-30":89,"2026-12-01":61,"2026-12-02":11,"2026-12-08":1,"2026-12-09":1,"2026-12-10":18,"2026-12-11":3,"2026-12-12":10,"2026-12-14":1,"2026-12-16":11,"2026-12-17":6,"2026-12-19":4,"2026-12-21":4,"2026-12-22":1,"2026-12-23":39,"2026-12-24":3,"2026-12-25":39,"2026-12-26":12},"edit":{"2026-11-30":24,"2026-12-01":22,"2026-12-03":1,"2026-12-05":3,"2026-12-09":7,"2026-12-10":8,"2026-12-11":5,"2026-12-13":1,"2026-12-14":2,"2026-12-15":15,"2026-12-16":9},"inspect":{"2026-12-08":11,"2026-12-11":29,"2026-12-12":24,"2026-12-13":35,"2026-12-15":1,"2026-12-16":3,"2026-12-17":9,"2026-12-18":36,"2026-12-19":4,"2026-12-20":23,"2026-12-21":26,"2026-12-22":4,"2026-12-23":1,"2026-12-24":32,"2026-12-25":25,"2026-12-26":38,"2026-12-27":18,"2026-12-28":14,"2026-12-29":1}},
+ "usage": {"bing":{"2026-11-30":89,"2026-12-01":61,"2026-12-02":11,"2026-12-08":1,"2026-12-09":1,"2026-12-10":18,"2026-12-11":3,"2026-12-12":10,"2026-12-14":1,"2026-12-16":11,"2026-12-17":6,"2026-12-19":4,"2026-12-21":4,"2026-12-22":1,"2026-12-23":39,"2026-12-24":3,"2026-12-25":39,"2026-12-26":12},"edit":{"2026-11-30":24,"2026-12-01":22,"2026-12-03":1,"2026-12-05":3,"2026-12-09":7,"2026-12-10":8,"2026-12-11":5,"2026-12-13":1,"2026-12-14":2,"2026-12-15":15,"2026-12-16":9},"inspect":{"2026-12-08":11,"2026-12-11":29,"2026-12-12":24,"2026-12-13":35,"2026-12-15":1,"2026-12-16":3,"2026-12-17":9,"2026-12-18":36,"2026-12-19":4,"2026-12-20":23,"2026-12-21":26,"2026-12-22":4,"2026-12-23":1,"2026-12-24":32,"2026-12-25":25,"2026-12-26":38,"2026-12-27":18,"2026-12-28":14,"2026-12-29":1,"2026-12-30":2}},
  "leases": [],
  "claims": [
   {"kind":"bing","url":"https://frenchyfab.com/","day":"2026-12-22","detail":"Bing URL Submission API"},
@@ -391,9 +391,9 @@
   {"kind":"inspect","url":"https://frenchyfab.com/travel-essentials-for-french-bulldog-owners/","day":"2026-12-08","detail":"NEUTRAL"},
   {"kind":"inspect","url":"https://frenchyfab.com/understanding-common-health-issues-in-french-bulldogs/","day":"2026-12-20","detail":"PASS"},
   {"kind":"inspect","url":"https://frenchyfab.com/understanding-skin-allergies-in-french-bulldogs/","day":"2026-12-21","detail":"NEUTRAL"},
-  {"kind":"inspect","url":"https://frenchyfab.com/what-can-french-bulldogs-not-eat/","day":"2026-12-16","detail":"NEUTRAL"},
+  {"kind":"inspect","url":"https://frenchyfab.com/what-can-french-bulldogs-not-eat/","day":"2026-12-30","detail":"NEUTRAL"},
   {"kind":"inspect","url":"https://frenchyfab.com/why-do-french-bulldogs-have-no-tail/","day":"2026-12-13","detail":"NEUTRAL"},
-  {"kind":"inspect","url":"https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/","day":"2026-12-20","detail":"NEUTRAL"},
+  {"kind":"inspect","url":"https://frenchyfab.com/why-do-french-bulldogs-sleep-so-much/","day":"2026-12-30","detail":"NEUTRAL"},
   {"kind":"inspect","url":"https://frenchyfab.com/why-french-bulldogs-fart-so-much/","day":"2026-12-26","detail":"URL is unknown to Google"}
  ]
 }

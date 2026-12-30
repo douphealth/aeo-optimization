@@ -7580,7 +7580,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -7789,7 +7792,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -9276,7 +9282,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -9490,8 +9499,8 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       }
@@ -9520,13 +9529,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-30",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits": {
    "url": "https://frenchyfab.com/are-french-bulldogs-protective-of-owners-temperament-traits/",
@@ -9696,15 +9705,15 @@
       },
       "14": {
        "due": "2026-12-15",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-16",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "28": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       }
@@ -9726,20 +9735,20 @@
     },
     "14": {
      "due": "2026-12-15",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-16",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "28": {
      "due": "2026-12-29",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-30",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "frenchyfab.com/choosing-the-right-french-bulldog-breeder": {
    "url": "https://frenchyfab.com/choosing-the-right-french-bulldog-breeder/",
@@ -10206,7 +10215,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -10304,7 +10316,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -10600,7 +10615,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -10698,7 +10716,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -10959,7 +10980,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -10983,14 +11007,17 @@
     },
     "14": {
      "due": "2026-12-30",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-13",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   }
  }
 }

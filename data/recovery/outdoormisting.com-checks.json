@@ -66,15 +66,15 @@
   "next": "2027-01-05"
  },
  "https://www.outdoormisting.com/cost-efficiency-outdoor-cooling-solutions/": {
-  "day": "2026-12-23",
-  "operation_id": "ea03bfd86b79e18472df04894c19efba",
+  "day": "2026-12-30",
+  "operation_id": "cd2a5178f20a370c665eb7f285a7c71f",
   "owner": null,
   "before": 200,
   "http": 200,
   "state": "reachable",
   "scope": "HTTP only",
   "failures": 0,
-  "next": "2026-12-30"
+  "next": "2027-01-06"
  },
  "https://www.outdoormisting.com/troubleshooting-outdoor-cooling-solutions/": {
   "day": "2026-12-23",
@@ -119,5 +119,16 @@
   "scope": "HTTP only",
   "failures": 0,
   "next": "2027-01-01"
+ },
+ "https://www.outdoormisting.com/comparing-outdoor-cooling-technologies": {
+  "day": "2026-12-30",
+  "operation_id": "d141eef1de06ba4258576b2b50dc88c1",
+  "owner": null,
+  "before": null,
+  "http": 200,
+  "state": "reachable",
+  "scope": "HTTP only",
+  "failures": 0,
+  "next": "2027-01-06"
  }
 }

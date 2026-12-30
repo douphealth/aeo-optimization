@@ -103,10 +103,31 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://efficientgptprompts.com/offer-positioning-prompt/": {
+   "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "seo-auto's live look"
+  },
+  "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/": {
+   "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "seo-auto's live look"
+  },
+  "https://efficientgptprompts.com/prompt-testing-methodology/": {
+   "url": "https://efficientgptprompts.com/prompt-testing-methodology/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "links": 0,
   "pages": 0,
   "sources": 0,

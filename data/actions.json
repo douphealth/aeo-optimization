@@ -1227,7 +1227,7 @@
    "https://gearuptofit.com/review/garmin-venu-sq-2/",
    "https://gearuptofit.com/review/garmin-tactix-delta-solar/"
   ],
-  "route": "engine prepare.seo_title 2026-12-29: 229 of 260 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 260 of 438 page(s) covered so far, 178 next run",
+  "route": "engine prepare.seo_title 2026-12-30: 249 of 280 title(s) proposed from the page's own words (seo_auto's grounding checks), each a one-click seo_meta decision; 280 of 439 page(s) covered so far, 159 next run",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "prepare.seo_title",
   "risk": "low",
@@ -1236,10 +1236,10 @@
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
   "prepared": "data/prepared/gearuptofit.com/seo-title-27.json",
-  "index_evidence": 387,
+  "index_evidence": 390,
   "freshness": 1.0,
-  "cost_seconds": 8.631426,
-  "cost_basis": "prepare.seo_title · 2026-12-29 · mean of 1 rows"
+  "cost_seconds": 7.762917,
+  "cost_basis": "prepare.seo_title · 2026-12-30 · mean of 1 rows"
  },
  {
   "id": 28,
@@ -3327,7 +3327,7 @@
   "site": "efficientgptprompts.com",
   "action": "47 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
   "source": "index:discovery",
-  "owner": "watch",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -3339,16 +3339,16 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 1 clicks/28d at 30% conf. (161/467 indexed · value measured: 10 clicks over 161 indexed pages in 28 days)",
   "confidence": "low",
-  "executor": "info",
-  "priority": "P4",
+  "executor": "auto",
+  "priority": "P3",
   "last_seen": "2026-12-28",
-  "route": "auto_fix internal_links leaves this row: other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)",
-  "execution": "MONITOR",
-  "handler": "",
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
   "risk": "low",
-  "state": "measuring",
-  "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
   "freshness": 1.0,
   "history": [
    {
@@ -3366,7 +3366,8 @@
     "action": "61 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only",
     "evidence": "147/470 indexed"
    }
-  ]
+  ],
+  "execution_since": "2026-12-30"
  },
  {
   "id": 96,
@@ -3780,7 +3781,7 @@
   "site": "efficientgptprompts.com",
   "action": "add internal links to 22 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears",
   "source": "links",
-  "owner": "watch",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -3792,16 +3793,16 @@
   "unit": "clicks/28d",
   "basis": "plan: 22 gaps, est. 1201 clicks/28d at 35% conf. (recovery: crawled_not_indexed (confirmed))",
   "confidence": "low",
-  "executor": "info",
-  "priority": "P4",
+  "executor": "auto",
+  "priority": "P1",
   "last_seen": "2026-12-28",
-  "route": "auto_fix internal_links leaves this row: other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)",
-  "execution": "MONITOR",
-  "handler": "",
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
   "risk": "low",
-  "state": "measuring",
-  "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
   "freshness": 1.0,
   "history": [
    {
@@ -3819,7 +3820,8 @@
     "action": "add internal links to 74 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears",
     "evidence": "70 not indexed · 0 orphans"
    }
-  ]
+  ],
+  "execution_since": "2026-12-30"
  },
  {
   "id": 111,
@@ -4029,7 +4031,7 @@
   "site": "efficientgptprompts.com",
   "action": "119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
   "source": "index:stale_verdicts",
-  "owner": "watch",
+  "owner": "agent",
   "status": "open",
   "added": "2026-11-30",
   "done": "",
@@ -4041,16 +4043,16 @@
   "unit": "clicks/28d",
   "basis": "plan: est. 2 clicks/28d at 30% conf. (161/467 indexed · value measured: 10 clicks over 161 indexed pages in 28 days)",
   "confidence": "low",
-  "executor": "info",
-  "priority": "P4",
+  "executor": "auto",
+  "priority": "P3",
   "last_seen": "2026-12-28",
-  "route": "auto_fix internal_links leaves this row: other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)",
-  "execution": "MONITOR",
-  "handler": "",
+  "route": "auto_fix internal_links on this site",
+  "execution": "AUTO_EXECUTE",
+  "handler": "fix:internal_links",
   "risk": "low",
-  "state": "measuring",
-  "validation": "the watched number changes or the row's module stops raising it",
-  "rollback": "nothing to undo: read-only (no write to the site or any third party)",
+  "state": "approved",
+  "validation": "a cache-bypassing re-fetch shows the change (fixer result 'live'); impact measures the pages after",
+  "rollback": "`aeo unlink <source> <target> --site D` (one backup per fix in backups/)",
   "freshness": 1.0,
   "history": [
    {
@@ -4068,7 +4070,8 @@
     "action": "122 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-13) are indexable now: get them recrawled (fresh sitemap lastmod, links from indexed pages, Request indexing for the busiest in Search Console)",
     "evidence": "147/470 indexed"
    }
-  ]
+  ],
+  "execution_since": "2026-12-30"
  },
  {
   "id": 117,
@@ -5327,7 +5330,7 @@
   "validation": "the watched number changes or the row's module stops raising it",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "blocker": true,
-  "freshness": 1.0
+  "freshness": 0.7
  },
  {
   "id": 155,
@@ -5345,7 +5348,7 @@
   "last_seen": "2026-12-27",
   "value": 0.0,
   "unit": "clicks/28d",
-  "basis": "GSC 28d clicks on 7 of the 8 posts redated by hand on 2026-12-25 (risk, not a measured loss)",
+  "basis": "GSC 28d clicks on 6 of the 8 posts redated by hand on 2026-12-25 (risk, not a measured loss)",
   "confidence": "low",
   "executor": "info",
   "priority": "P4",
@@ -5572,7 +5575,7 @@
   "evidence": "refresh r-3426-20261130 published without them · not written by the engine: the title was changed by hand since the draft: never written over",
   "impact": 0.0,
   "key": "refresh-seo:r-3426-20261130",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -5643,7 +5646,7 @@
   "evidence": "refresh r-3442-20261130 published without them · not written by the engine: title: no heading or page sentence says this (in 'Best Indoor Plants for Aircon Rooms, AC Offices and Dry Air')",
   "impact": 0.0,
   "key": "refresh-seo:r-3442-20261130",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -5714,7 +5717,7 @@
   "evidence": "2 published refreshes with no first-hand material",
   "impact": 0.0,
   "key": "refresh-evidence:plantastichaven.com",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "value": null,
   "unit": null,
   "basis": "refresh follow-up; unvalued",
@@ -7333,11 +7336,11 @@
   "validation": "Article/BlogPosting JSON-LD per page from the page's own fields",
   "rollback": "nothing to undo: read-only (no write to the site or any third party)",
   "execution_since": "2026-12-10",
-  "route": "engine prepare.article_schema 2026-12-23: Article JSON-LD prepared for 11 of 11 page(s)",
+  "route": "engine prepare.article_schema 2026-12-30: Article JSON-LD prepared for 12 of 12 page(s)",
   "prepared": "data/prepared/efficientgptprompts.com/article-schema-228.json",
   "freshness": 1.0,
-  "cost_seconds": 1.57642,
-  "cost_basis": "prepare.article_schema · 2026-12-23 · mean of 1 rows"
+  "cost_seconds": 0.150831,
+  "cost_basis": "prepare.article_schema · 2026-12-30 · mean of 1 rows"
  },
  {
   "id": 229,
@@ -7477,10 +7480,10 @@
   "added": "2026-12-04",
   "done": "",
   "link": "https://frenchyfab.com/robots.txt",
-  "evidence": "2026-12-29: e.g. /",
+  "evidence": "2026-12-30: e.g. /",
   "impact": 20.0,
   "key": "robots policy frenchyfab.com",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "value": null,
   "unit": null,
   "basis": "AI visibility: too few sessions to judge",
@@ -7488,10 +7491,6 @@
   "executor": "owner",
   "priority": "P3",
   "history": [
-   {
-    "day": "2026-12-19",
-    "evidence": "2026-12-19: e.g. /"
-   },
    {
     "day": "2026-12-20",
     "action": "robots.txt on frenchyfab.com opts Google-Extended (140 of 140 sitemap paths), Applebot-Extended (140 of 140 sitemap paths) out: these tokens govern AI model training (Google-Extended also Gemini grounding), not search inclusion or ranking; keep them if that is your policy, else remove the Disallow (the engine never edits robots.txt)",
@@ -7529,6 +7528,10 @@
    {
     "day": "2026-12-28",
     "evidence": "2026-12-28: e.g. /"
+   },
+   {
+    "day": "2026-12-29",
+    "evidence": "2026-12-29: e.g. /"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -8641,7 +8644,7 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "route": "engine research.noindex 2026-12-22: 3 post(s) checked: noindex served on 2, not on 1, 0 not judged; 3 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 2 post(s) checked: noindex served on 1, not on 1, 0 not judged; 2 per-URL proposals; 1 answered by a look of the last 28 days",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
@@ -8666,8 +8669,8 @@
   ],
   "execution_since": "2026-12-21",
   "prepared": "data/prepared/gearuptogrow.com/noindex-lift.json",
-  "cost_seconds": 1.0574725,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 2 rows",
+  "cost_seconds": 1.0193875,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 392
  },
  {
@@ -8739,7 +8742,7 @@
   "confidence": "low",
   "executor": "owner",
   "priority": "P3",
-  "route": "engine research.noindex 2026-12-22: 25 post(s) checked: noindex served on 19, not on 6, 0 not judged; 25 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 25 post(s) checked: noindex served on 18, not on 7, 0 not judged; 25 per-URL proposals; 24 answered by a look of the last 28 days",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "research.noindex",
   "risk": "low",
@@ -8764,8 +8767,8 @@
   ],
   "execution_since": "2026-12-21",
   "prepared": "data/prepared/mysticaldigits.com/noindex-lift.json",
-  "cost_seconds": 5.848051333333333,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 3 rows",
+  "cost_seconds": 0.57131,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 394
  },
  {
@@ -9784,7 +9787,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent",
-  "evidence": "2026-12-29: https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent (unpublished in WordPress (draft), researched 2026-12-26); research of 1 dropped page(s): unpublished in WordPress (draft) 1",
+  "evidence": "2026-12-30: https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent (unpublished in WordPress (draft), researched 2026-12-26); research of 1 dropped page(s): unpublished in WordPress (draft) 1",
   "impact": 50.0,
   "key": "crawler sitemap_drop gearuptogrow.com",
   "last_seen": "2026-12-19",
@@ -9809,10 +9812,6 @@
   "execution_since": "2026-12-10",
   "route": "engine research.sitemap_drops 2026-12-26: 1 URL(s) out of the sitemap, 1 fetched this run; causes: 1 unpublished in WordPress (draft). Most demand: /productivity/how-to-prioritize-tasks-when-everything-feels-urgent (Google 0 clicks/0 impr. (16 mo), Bing 0 clicks, GA4 20 sessions (90 d))",
   "history": [
-   {
-    "day": "2026-12-09",
-    "evidence": "2026-12-13: https://gearuptogrow.com/mental-wellness/chronic-stress (noindex, researched 2026-12-10); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex, researched 2026-12-10); https://gearuptogrow.com/personal-development/self-improvement (noindex, researched 2026-12-10); research of 3 dropped page(s): noindex 3"
-   },
    {
     "day": "2026-12-09",
     "evidence": "2026-12-14: https://gearuptogrow.com/mental-wellness/chronic-stress (noindex, researched 2026-12-10); https://gearuptogrow.com/mental-wellness/gratitude-power (noindex, researched 2026-12-10); https://gearuptogrow.com/personal-development/self-improvement (noindex, researched 2026-12-10); research of 3 dropped page(s): noindex 3"
@@ -9851,6 +9850,10 @@
    {
     "day": "2026-12-19",
     "evidence": "2026-12-28: https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent (unpublished in WordPress (draft), researched 2026-12-26); research of 1 dropped page(s): unpublished in WordPress (draft) 1"
+   },
+   {
+    "day": "2026-12-19",
+    "evidence": "2026-12-29: https://gearuptogrow.com/productivity/how-to-prioritize-tasks-when-everything-feels-urgent (unpublished in WordPress (draft), researched 2026-12-26); research of 1 dropped page(s): unpublished in WordPress (draft) 1"
    }
   ],
   "prepared": "data/research/gearuptogrow.com/sitemap-drops.json",
@@ -9876,7 +9879,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://frenchyfab.com/addressing-french-bulldog-stubbornness",
-  "evidence": "2026-12-29: https://frenchyfab.com/addressing-french-bulldog-stubbornness (redirects to /french-bulldog-behavior-modification/, researched 2026-12-26); https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy (unpublished in WordPress (draft), researched 2026-12-26); https://frenchyfab.com/french-bulldog-dietary-supplements-guide (unpublished in WordPress (draft), researched 2026-12-26); research of 14 dropped page(s): unpublished in WordPress (draft) 10, redirects 4",
+  "evidence": "2026-12-30: https://frenchyfab.com/addressing-french-bulldog-stubbornness (redirects to /french-bulldog-behavior-modification/, researched 2026-12-26); https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy (unpublished in WordPress (draft), researched 2026-12-26); https://frenchyfab.com/french-bulldog-dietary-supplements-guide (unpublished in WordPress (draft), researched 2026-12-26); research of 14 dropped page(s): unpublished in WordPress (draft) 10, redirects 4",
   "impact": 50.0,
   "key": "crawler sitemap_drop frenchyfab.com",
   "last_seen": "2026-12-19",
@@ -9909,10 +9912,6 @@
   "execution_since": "2026-12-10",
   "route": "engine research.sitemap_drops 2026-12-26: 14 URL(s) out of the sitemap, 14 fetched this run; causes: 10 unpublished in WordPress (draft); 4 redirects. Most demand: /french-bulldog-dietary-supplements-guide (Google 0 clicks/2 impr. (16 mo), Bing 32 clicks, GA4 11 sessions (90 d)); /french-bulldog-feeding-guide (Google 0 clicks/2 impr. (16 mo",
   "history": [
-   {
-    "day": "2026-12-08",
-    "evidence": "2026-12-13: https://frenchyfab.com/french-bulldog-names-2025-guide (noindex, researched 2026-12-10); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex, researched 2026-12-10); research of 2 dropped page(s): noindex 2"
-   },
    {
     "day": "2026-12-08",
     "evidence": "2026-12-14: https://frenchyfab.com/french-bulldog-names-2025-guide (noindex, researched 2026-12-10); https://frenchyfab.com/french-bulldog-skin-fold-yeast-infection (noindex, researched 2026-12-10); research of 2 dropped page(s): noindex 2"
@@ -9951,6 +9950,10 @@
    {
     "day": "2026-12-19",
     "evidence": "2026-12-28: https://frenchyfab.com/addressing-french-bulldog-stubbornness (redirects to /french-bulldog-behavior-modification/, researched 2026-12-26); https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy (unpublished in WordPress (draft), researched 2026-12-26); https://frenchyfab.com/french-bulldog-dietary-supplements-guide (unpublished in WordPress (draft), researched 2026-12-26); research of 14 dropped page(s): unpublished in WordPress (draft) 10, redirects 4"
+   },
+   {
+    "day": "2026-12-19",
+    "evidence": "2026-12-29: https://frenchyfab.com/addressing-french-bulldog-stubbornness (redirects to /french-bulldog-behavior-modification/, researched 2026-12-26); https://frenchyfab.com/baby-proofing-your-home-for-a-french-bulldog-puppy (unpublished in WordPress (draft), researched 2026-12-26); https://frenchyfab.com/french-bulldog-dietary-supplements-guide (unpublished in WordPress (draft), researched 2026-12-26); research of 14 dropped page(s): unpublished in WordPress (draft) 10, redirects 4"
    }
   ],
   "prepared": "data/research/frenchyfab.com/sitemap-drops.json",
@@ -10041,7 +10044,7 @@
   "added": "2026-12-08",
   "done": "",
   "link": "https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business",
-  "evidence": "2026-12-29: https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business (redirects to /affiliate-marketing/beginners-guide/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog (redirects to /affiliate-marketing/building-an-affiliate-marketing-website/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host (redirects to /web-hosting/best-wordpress-hosting-a; research of 5 dropped page(s): redirects 4, unpublished in WordPress (draft) 1",
+  "evidence": "2026-12-30: https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business (redirects to /affiliate-marketing/beginners-guide/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog (redirects to /affiliate-marketing/building-an-affiliate-marketing-website/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host (redirects to /web-hosting/best-wordpress-hosting-a; research of 5 dropped page(s): redirects 4, unpublished in WordPress (draft) 1",
   "impact": 50.0,
   "key": "crawler sitemap_drop affiliatemarketingforsuccess.com",
   "last_seen": "2026-12-23",
@@ -10066,10 +10069,6 @@
   "executor": "owner",
   "priority": "P3",
   "history": [
-   {
-    "day": "2026-12-10",
-    "evidence": "2026-12-14: https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex, researched 2026-12-10); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex, researched 2026-12-10); research of 2 dropped page(s): noindex 2"
-   },
    {
     "day": "2026-12-10",
     "evidence": "2026-12-15: https://affiliatemarketingforsuccess.com/review/kinsta-wordpress-hosting-review (noindex, researched 2026-12-10); https://affiliatemarketingforsuccess.com/review/writesonic-vs-seowriting-ai (noindex, researched 2026-12-10); research of 2 dropped page(s): noindex 2"
@@ -10110,6 +10109,10 @@
    {
     "day": "2026-12-23",
     "evidence": "2026-12-28: https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business (redirects to /affiliate-marketing/beginners-guide/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog (redirects to /affiliate-marketing/building-an-affiliate-marketing-website/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host (redirects to /web-hosting/best-wordpress-hosting-a; research of 5 dropped page(s): redirects 4, unpublished in WordPress (draft) 1"
+   },
+   {
+    "day": "2026-12-23",
+    "evidence": "2026-12-29: https://affiliatemarketingforsuccess.com/affiliate-marketing/build-an-affiliate-marketing-business (redirects to /affiliate-marketing/beginners-guide/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/blogging/start-affiliate-marketing-blog (redirects to /affiliate-marketing/building-an-affiliate-marketing-website/, researched 2026-12-26); https://affiliatemarketingforsuccess.com/how-to-start/how-to-choose-a-web-host (redirects to /web-hosting/best-wordpress-hosting-a; research of 5 dropped page(s): redirects 4, unpublished in WordPress (draft) 1"
    }
   ],
   "execution": "HUMAN_APPROVAL_REQUIRED",
@@ -10742,7 +10745,7 @@
    }
   ],
   "blocker": true,
-  "freshness": 1.0,
+  "freshness": 0.7,
   "cost_seconds": 52.818764,
   "cost_basis": "research.sitemap_drops · 2026-12-26 · mean of 1 rows"
  },
@@ -10759,7 +10762,7 @@
   "evidence": "#151 Stop bulk date changes: 48 of 405 posts (12%) on gearuptofit.com changed their sitemap date on 2026-12-25 with [2026-12-21: 14 posts by hand; 2026-12-23: 8 posts by hand; 2026-12-24: 50 posts ] | #155 Stop bulk date changes: 8 of 72 posts (11%) on affiliatemarketingforsuccess.com changed their sitemap date on  [2026-12-22: 22 posts by hand; 2026-12-23: 1 posts by hand; 2026-12-24: 7 posts b] | #323 Stop bulk date changes: 391 of 443 posts (88%) on efficientgptprompts.com changed their sitemap date on 2026-1 [2026-12-18: 433 posts by hand; 2026-12-20: 212 posts by hand; 2026-12-21: 54 pos] | #152 Stop bulk date changes: 87 of 134 posts (65%) on plantastichaven.com changed their sitemap date on 2026-12-25  [2026-12-20: 33 posts by hand; 2026-12-22: 10 posts by hand; 2026-12-23: 36 posts] | #154 Stop bulk date changes: 25 of 56 posts (45%) on gearuptogrow.com changed their sitemap date on 2026-12-20 with [2026-12-15: 13 posts by hand; 2026-12-16: 3 posts by hand; 2026-12-17: 2 posts b] | #157 Stop bulk date changes: 16 of 126 posts (13%) on frenchyfab.com changed their sitemap date on 2026-12-25 witho [2026-12-20: 4 posts by hand; 2026-12-22: 31 posts by hand; 2026-12-23: 9 posts b] | #158 Stop bulk date changes: 40 of 125 posts (32%) on mysticaldigits.com changed their sitemap date on 2026-12-22 w [2026-12-18: 84 posts by hand; 2026-12-20: 43 posts by hand; 2026-12-21: 14 posts] | #209 Stop bulk date changes: 24 of 30 posts (80%) on micegoneguide.com changed their sitemap date on 2026-12-18 wit [2026-12-11: 3 posts by hand; 2026-12-15: 11 posts by hand; 2026-12-16: 10 posts ]",
   "impact": 0.0,
   "key": "group bulk-dates",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-21",
@@ -11105,7 +11108,7 @@
   "evidence": "#12 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /running/cool-down-stretches-outd [commercial intent, no affiliate links] | #137 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /fitness/the-best-sports-to-play- [commercial intent, no affiliate links] | #348 add a relevant affiliate recommendation, display ads or an email opt-in on /fitness/10-health-benefits-of-wear [demand 6, earns nothing] | #349 put the top pick next to the answer on /fitness/low-impact-workout/ [304 sessions, 1 affiliate links, 0 affiliate clicks in 28 days; the engine check] | #385 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /watch-match/compare/garmin-forer [commercial intent, no affiliate links] | #271 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [44 clicks on Amazon links in GA4 (2026-11-30 to 2026-12-27); robots.txt: Amazonb]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -11345,7 +11348,7 @@
   "evidence": "#406 Build on momentum for \"how to care for string of pearls\": strengthen the ranking page or create a dedicated pa [Impr +14778%, pos ↓0.9 · est. 59 clicks/28d] | #125 Check /plants-that-look-like-spider-plants/ for recent edits, indexing or canonical changes; refresh content f [clicks 68→21 · Avg position 4.9→9.2; impressions −51% · observed loss 47 clicks/] | #407 Build on momentum for \"best soil for string of pearls\": strengthen the ranking page or create a dedicated page [New this period · est. 26 clicks/28d] | #124 Push \"string of pearls indoor care\" from position 8.58 onto page 1: expand /string-of-pearls-plant-care/ and a [position 8.58 · 361 impr. · 0 clicks · est. 22 clicks/28d] | #239 Check /dripping-water-in-philodendron-plants/ for recent edits, indexing or canonical changes; refresh content [clicks 60→12 · Avg position 4.0→5.2; impressions −58% · observed loss 48 clicks/] | #413 add a specific answer for these 8 questions to /how-to-propagate-philodendron-selloum/, inside the sections th [143 impressions, position 9.3] | #414 answer \"when to plant philodendron\" directly in the section that covers it (its first one or two sentences) on [114 impressions, position 5.6] | #415 answer \"difference between fish tank and houseplant\" directly in the section that covers it (its first one or  [60 impressions, position 7.0] | #341 add a specific answer for these 12 questions to /houseplants-for-low-light/, inside the sections that cover th [328 impressions, position 60.4] | #340 answer \"fish tank vs houseplant\" directly in the section that covers it (its first one or two sentences) on /h [89 impressions, position 7.7] | #162 Add your own first-hand evidence to the 2 Claude-written refreshes published without any (no revert needed). / [2 published refreshes with no fir",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -11624,7 +11627,7 @@
   "evidence": "#14 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /california-house-plants/ [commercial intent, no affiliate links] | #350 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [1 clicks on Amazon links in GA4 (2026-11-30 to 2026-12-27); robots.txt: Amazonbo] | #386 add a relevant affiliate recommendation, display ads or an email opt-in on /heart-shaped-leaves/ [demand 6, earns nothing] | #419 add a relevant affiliate recommendation, display ads or an email opt-in on /blue-house-plants/ [demand 5, earns nothing]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -11749,7 +11752,7 @@
   "evidence": "#343 add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-attic-under-insulation/, inside the [750 impressions, position 18.7] | #245 add a specific answer for these 12 questions to /can-mice-climb-walls/, inside the sections that cover them: \" [171 impressions, position 6.0] | #373 add a specific answer for these 12 questions to /how-to-get-rid-of-mice-in-walls/, inside the sections that co [252 impressions, position 75.4] | #408 Build on momentum for \"mouse control\": strengthen the ranking page or create a dedicated page. [New this period · est. 3 clicks/28d]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -11874,7 +11877,7 @@
   "evidence": "#409 Build on momentum for \"habit formation\": strengthen the ranking page or create a dedicated page. [New this period · est. 8 clicks/28d] | #248 add a specific answer for these 12 questions to /productivity/best-habit-tracker-apps/, inside the sections th [119 impressions, position 12.8] | #249 add a specific answer for these 12 questions to /productivity/weekly-review-checklist/, inside the sections th [252 impressions, position 49.3] | #250 add a specific answer for these 12 questions to /productivity/best-todo-list-apps/, inside the sections that c [361 impressions, position 28.6] | #410 Build on momentum for \"productivity hub\": strengthen the ranking page or create a dedicated page. [Impr +843%, pos ↓0.3 · est. 1 clicks/28d] | #411 Build on momentum for \"reduce context switching slack teams\": strengthen the ranking page or create a dedicate [Impr +10000%, pos ↑14.8 · est. 0 clicks/28d]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12043,7 +12046,7 @@
   "evidence": "#15 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-todo-list-apps [commercial intent, no affiliate links] | #16 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /productivity/best-habit-tracker- [commercial intent, no affiliate links] | #274 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [35 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12140,7 +12143,7 @@
   "evidence": "#17 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /affiliate-marketing/best-email-m [commercial intent, no affiliate links] | #275 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /affiliate-marketing/best-affilia [commercial intent, no affiliate links] | #351 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /ai/perplexity-ai-affiliate-marke [commercial intent, no affiliate links] | #276 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [2 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12328,7 +12331,7 @@
   "evidence": "#19 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /review-methodology/ [commercial intent, no affiliate links] | #20 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /cost-of-owning-a-french-bulldog/ [commercial intent, no affiliate links] | #277 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [10 clicks on Amazon links in GA4 (2026-11-30 to 2026-12-27); robots.txt: Amazonb] | #352 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /best-pet-insurance-for-french-bu [commercial intent, no affiliate links]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12446,7 +12449,7 @@
   "evidence": "#22 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /best-numerology-calculator/ [commercial intent, no affiliate links] | #278 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [81 audited pages link to Amazon; robots.txt: Amazonbot allowed] | #354 add a relevant affiliate recommendation, display ads or an email opt-in on /the-zodiac-signs-in-other-cultures [demand 6, earns nothing] | #420 add a relevant affiliate recommendation, display ads or an email opt-in on /chaldean-numerology-calculator/ [demand 6, earns nothing]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12575,7 +12578,7 @@
   "evidence": "#416 add a specific answer for these 12 questions to /popular-outdoor-cooling-brands/, inside the sections that cov [76 impressions, position 7.7] | #368 Push \"best outdoor cooling system\" from position 9.8 onto page 1: expand /popular-outdoor-cooling-brands/ and  [position 9.8 · 59 impr. · 1 clicks · est. 3 clicks/28d] | #417 add a specific answer for these 12 questions to /how-evaporative-coolers-work/, inside the sections that cover [66 impressions, position 67.9]",
   "impact": 0.0,
   "key": "group content",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12694,7 +12697,7 @@
   "evidence": "#23 add a relevant affiliate recommendation, display ads or an email opt-in on /popular-outdoor-cooling-brands/ [demand 46, earns nothing] | #24 add a relevant affiliate recommendation, display ads or an email opt-in on /outdoor-cooling-solutions-humid-cl [demand 12, earns nothing] | #279 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [1 audited pages link to Amazon; robots.txt: Amazonbot allowed]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -12906,7 +12909,7 @@
   "evidence": "#281 check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites [40 audited pages link to Amazon; robots.txt: Amazonbot allowed] | #388 add a relevant affiliate recommendation, display ads or an email opt-in on /boarding-school-ya-story-prompts/ [demand 6, earns nothing] | #389 add 2-3 recommended products (with rel=\"sponsored\" links) near the answer on /claude-project-instructions-lega [commercial intent, no affiliate links]",
   "impact": 0.0,
   "key": "group monetization",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -13016,9 +13019,9 @@
   "impact": 15.0,
   "key": "entity canonical missing gearuptofit.com",
   "last_seen": "2026-12-24",
-  "value": 48.0,
+  "value": 40.0,
   "unit": "ai_sessions/28d",
-  "basis": "GA4 28d: 48 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "GA4 28d: 40 AI-assistant sessions on the whole site (site-wide fix)",
   "confidence": "low",
   "executor": "owner",
   "priority": "P2",
@@ -13519,7 +13522,7 @@
   "evidence": "#309 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #313 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 2 profile(s); 0 link back to the site] | #314 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 1 link back to the site] | #315 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #317 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #312 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 3 profile(s); 0 link back to the site] | #310 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 1 profile(s); 0 link back to the site] | #311 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)] | #316 canonical facts missing (add entity: description, founder, founding_year, sameAs to sites.yaml) [homepage Organization sameAs lists 0 profile(s)]",
   "impact": 0.0,
   "key": "group entity-facts",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-18",
@@ -13592,7 +13595,7 @@
     "source": "entity audit",
     "link": "https://gearuptofit.com/",
     "priority": "P2",
-    "value": 48.0,
+    "value": 40.0,
     "unit": "ai_sessions/28d",
     "confidence": "low",
     "executor": "owner",
@@ -13714,10 +13717,10 @@
   ],
   "prepared": "data/prepared/gearuptofit.com/entity-facts.json",
   "priority": "P2",
-  "value": 48.0,
+  "value": 40.0,
   "unit": "ai_sessions/28d",
   "confidence": "low",
-  "basis": "best of 9 members: #309 GA4 28d: 48 AI-assistant sessions on the whole site (site-wide fix)",
+  "basis": "best of 9 members: #309 GA4 28d: 40 AI-assistant sessions on the whole site (site-wide fix)",
   "executor": "owner",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
@@ -13751,7 +13754,7 @@
   "evidence": "#258 238 of 313 published posts (76%) are live outside the sitemap; 17 of 20 sampled answer noindex (est. 202 noind [1/88 indexed] | #265 lift noindex (and list in the sitemap) on the 13 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-21: 238 of 313 posts outside the sitemap · e.g.]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -13839,7 +13842,7 @@
   "evidence": "#255 727 of 1169 published posts (62%) are live outside the sitemap; 20 of 20 sampled answer noindex (est. 727 noin [1/638 indexed] | #260 10 pages earn Bing clicks but are missing from the sitemap: add the ones that should rank, so Google discovers [27 Bing clicks; e.g. /nutrition/nutrition-plan-for-an-athlete/, /running/how-to-] | #261 lift noindex (and list in the sitemap) on the 8 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-21: 727 of 1169 posts outside the sitemap · e.g]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-10",
@@ -14045,7 +14048,7 @@
   "added": "2026-12-12",
   "done": "",
   "link": "https://efficientgptprompts.com/fantasy-adventure-quests",
-  "evidence": "2026-12-29: https://efficientgptprompts.com/fantasy-adventure-quests (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/lost-civilization-adventure-prompts (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/technology-and-society-essay-prompts (unpublished in WordPress (draft), researched 2026-12-28); research of 4 dropped page(s): unpublished in WordPress (draft) 3, noindex 1",
+  "evidence": "2026-12-30: https://efficientgptprompts.com/fantasy-adventure-quests (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/lost-civilization-adventure-prompts (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/technology-and-society-essay-prompts (unpublished in WordPress (draft), researched 2026-12-28); research of 4 dropped page(s): unpublished in WordPress (draft) 3, noindex 1",
   "impact": 50.0,
   "key": "crawler sitemap_drop efficientgptprompts.com",
   "last_seen": "2026-12-23",
@@ -14064,10 +14067,6 @@
    }
   ],
   "history": [
-   {
-    "day": "2026-12-12",
-    "evidence": "2026-12-14: https://efficientgptprompts.com/ai-revenue-operator-pack (unpublished in WordPress (trash), researched 2026-12-12); https://efficientgptprompts.com/product/ai-revenue-operator-pack-product (redirects to /ai-prompt-library/, researched 2026-12-12); research of 2 dropped page(s): unpublished in WordPress (trash) 1, redirects 1"
-   },
    {
     "day": "2026-12-12",
     "evidence": "2026-12-15: https://efficientgptprompts.com/ai-revenue-operator-pack (unpublished in WordPress (trash), researched 2026-12-12); https://efficientgptprompts.com/product/ai-revenue-operator-pack-product (redirects to /ai-prompt-library/, researched 2026-12-12); research of 2 dropped page(s): unpublished in WordPress (trash) 1, redirects 1"
@@ -14111,6 +14110,10 @@
    {
     "day": "2026-12-23",
     "evidence": "2026-12-28: https://efficientgptprompts.com/fantasy-adventure-quests (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/lost-civilization-adventure-prompts (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/technology-and-society-essay-prompts (unpublished in WordPress (draft), researched 2026-12-28); research of 4 dropped page(s): unpublished in WordPress (draft) 3, noindex 1"
+   },
+   {
+    "day": "2026-12-23",
+    "evidence": "2026-12-29: https://efficientgptprompts.com/fantasy-adventure-quests (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/lost-civilization-adventure-prompts (unpublished in WordPress (draft), researched 2026-12-28); https://efficientgptprompts.com/technology-and-society-essay-prompts (unpublished in WordPress (draft), researched 2026-12-28); research of 4 dropped page(s): unpublished in WordPress (draft) 3, noindex 1"
    }
   ],
   "drop_causes": [
@@ -14168,7 +14171,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14197,7 +14200,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14226,7 +14229,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14255,7 +14258,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14284,7 +14287,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14313,7 +14316,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14342,7 +14345,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14371,7 +14374,7 @@
   "evidence": "0 revenue, purchases and ad revenue in every channel; 0 ad impressions",
   "impact": 0.0,
   "key": "revenue ga4 no revenue tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -14400,7 +14403,7 @@
   "evidence": "#325 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #326 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #327 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #328 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #329 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #330 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #331 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions] | #332 GA4 records no revenue: link AdSense or Ad Manager in GA4 (Admin > Product links) or send purchase / ad_impres [0 revenue, purchases and ad revenue in every channel; 0 ad impressions]",
   "impact": 0.0,
   "key": "group revenue-tracking",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-12",
@@ -16013,7 +16016,7 @@
  {
   "id": 365,
   "site": "frenchyfab.com",
-  "action": "Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-29, against 19% on 2026-12-07: watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks",
+  "action": "Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-30, against 19% on 2026-12-07: watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks",
   "source": "index:crawl_resumed",
   "owner": "owner",
   "status": "open",
@@ -16023,7 +16026,7 @@
   "evidence": "crawl_recency 18.6% → 48.9% (URL Inspection)",
   "impact": 0.0,
   "key": "index-crawl_resumed",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "execution": "HUMAN_APPROVAL_REQUIRED",
   "handler": "",
   "risk": "medium",
@@ -16074,6 +16077,10 @@
     "day": "2026-12-28",
     "action": "Google is crawling the sitemap again: 48% of its URLs crawled within 30 days of inspection on 2026-12-28, against 19% on 2026-12-07: watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks",
     "evidence": "49/141 indexed"
+   },
+   {
+    "day": "2026-12-29",
+    "action": "Google is crawling the sitemap again: 49% of its URLs crawled within 30 days of inspection on 2026-12-29, against 19% on 2026-12-07: watch Search Console > Pages and Crawl stats; judge indexing again once it holds for two weeks"
    }
   ]
  },
@@ -16110,7 +16117,7 @@
   "confidence": "medium",
   "executor": "owner",
   "priority": "P3",
-  "freshness": 1.0,
+  "freshness": 0.7,
   "blocker": true,
   "index_evidence": 1,
   "history": [
@@ -16503,10 +16510,10 @@
   "executor": "owner",
   "priority": "P3",
   "freshness": 1.0,
-  "route": "engine research.noindex 2026-12-22: 2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals; 2 answered by a look of the last 28 days",
   "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
-  "cost_seconds": 0.9068215,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 2 rows",
+  "cost_seconds": 0.0044475,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 393,
   "history": [
    {
@@ -16617,10 +16624,10 @@
   "executor": "owner",
   "priority": "P3",
   "freshness": 1.0,
-  "route": "engine research.noindex 2026-12-22: 2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals; 2 answered by a look of the last 28 days",
   "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
-  "cost_seconds": 0.9068215,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 2 rows",
+  "cost_seconds": 0.0044475,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 393
  },
  {
@@ -16680,10 +16687,10 @@
   "executor": "owner",
   "priority": "P3",
   "freshness": 1.0,
-  "route": "engine research.noindex 2026-12-22: 25 post(s) checked: noindex served on 19, not on 6, 0 not judged; 25 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 25 post(s) checked: noindex served on 18, not on 7, 0 not judged; 25 per-URL proposals; 24 answered by a look of the last 28 days",
   "prepared": "data/prepared/mysticaldigits.com/noindex-lift.json",
-  "cost_seconds": 5.848051333333333,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 3 rows",
+  "cost_seconds": 0.57131,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 394,
   "history": [
    {
@@ -16720,10 +16727,10 @@
   "executor": "owner",
   "priority": "P3",
   "freshness": 1.0,
-  "route": "engine research.noindex 2026-12-22: 3 post(s) checked: noindex served on 2, not on 1, 0 not judged; 3 per-URL proposals",
+  "route": "engine research.noindex 2026-12-30: 2 post(s) checked: noindex served on 1, not on 1, 0 not judged; 2 per-URL proposals; 1 answered by a look of the last 28 days",
   "prepared": "data/prepared/gearuptogrow.com/noindex-lift.json",
-  "cost_seconds": 1.0574725,
-  "cost_basis": "research.noindex · 2026-12-22 · mean of 2 rows",
+  "cost_seconds": 1.0193875,
+  "cost_basis": "research.noindex · 2026-12-30 · mean of 2 rows",
   "grouped_into": 392,
   "history": [
    {
@@ -17118,7 +17125,7 @@
   "evidence": "#257 29 of 84 published posts (34%) are live outside the sitemap; 17 of 20 sampled answer noindex (est. 25 noindexe [42/80 indexed] | #383 lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-21: 29 of 84 posts outside the sitemap · e.g. /]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-22",
@@ -17197,7 +17204,7 @@
   "evidence": "#377 15 of 140 published posts (11%) are live outside the sitemap; 4 of 15 sampled answer noindex (est. 4 noindexed [49/141 indexed] | #380 lift noindex (and list in the sitemap) on the 2 live posts outside the sitemap that have search history or 3+  [WordPress REST post list 2026-12-21: 15 of 140 posts outside the sitemap · e.g. ]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-22",
@@ -17275,7 +17282,7 @@
   "evidence": "#259 445 of 560 published posts (80%) are live outside the sitemap; 16 of 20 sampled answer noindex (est. 356 noind [46/149 indexed] | #382 lift noindex (and list in the sitemap) on the 51 live posts outside the sitemap that have search history or 3+ [WordPress REST post list 2026-12-21: 445 of 560 posts outside the sitemap · e.g.]",
   "impact": 0.0,
   "key": "group noindex",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-22",
@@ -17419,10 +17426,10 @@
   "priority": "P3",
   "freshness": 1.0,
   "index_evidence": 42,
-  "route": "engine prepare.article_schema 2026-12-29: Article JSON-LD prepared for 27 of 27 page(s); 27 of 43 page(s) covered so far, 16 next run",
+  "route": "engine prepare.article_schema 2026-12-30: Article JSON-LD prepared for 43 of 43 page(s)",
   "prepared": "data/prepared/gearuptofit.com/article-schema-395.json",
-  "cost_seconds": 2.180459,
-  "cost_basis": "prepare.article_schema · 2026-12-29 · mean of 1 rows",
+  "cost_seconds": 2.919597,
+  "cost_basis": "prepare.article_schema · 2026-12-30 · mean of 1 rows",
   "history": [
    {
     "day": "2026-12-22",
@@ -17855,7 +17862,7 @@
   "evidence": "#401 serve GPTBot the full page on 43 new/updated page(s), e.g. /weight-loss/what-to-wear-in-a-sauna-to-lose-weight [2026-12-26: 1 pages] | #1 drop \"| GearUpToFit\" from the SEO title template (fixes 380 titles over 65 characters at once) [380 of 403 long titles end with \"| GearUpToFit\"; unvalued] | #262 301-merge 38 live posts outside the sitemap into the sitemap page with the same slug topic, after checking eac [WordPress REST post list 2026-12-21: 727 of 1169 posts outside the sitemap · e.g]",
   "impact": 0.0,
   "key": "group low-value",
-  "last_seen": "2026-12-29",
+  "last_seen": "2026-12-30",
   "history": [
    {
     "day": "2026-12-27",
@@ -17968,9 +17975,9 @@
   "state": "proposed",
   "validation": "the owner closes it, or the module that raised it stops finding it",
   "rollback": "the owner's change, undone by the owner",
-  "value": 6.0,
+  "value": 4.0,
   "unit": "ai_sessions/28d",
-  "basis": "GA4 28d: 6 AI-assistant sessions on 1 page(s)",
+  "basis": "GA4 28d: 4 AI-assistant sessions on 1 page(s)",
   "confidence": "medium",
   "executor": "owner",
   "priority": "P3",
@@ -18442,5 +18449,33 @@
   "priority": "P3",
   "freshness": 1.0,
   "grouped_into": 304
+ },
+ {
+  "id": 421,
+  "site": "mysticaldigits.com",
+  "action": "Google's crawl of the sitemap fell: 30% of its URLs crawled within 30 days of inspection on 2026-12-30, against 63% on 2026-12-07: check Search Console > Settings > Crawl stats (host status, response codes) and Security & Manual actions",
+  "source": "index:crawl_dropped",
+  "owner": "owner",
+  "status": "open",
+  "added": "2026-12-30",
+  "done": "",
+  "link": "",
+  "evidence": "crawl_recency 63.3% → 29.5% (URL Inspection)",
+  "impact": 0.0,
+  "key": "index-crawl_dropped",
+  "last_seen": "2026-12-30",
+  "execution": "HUMAN_APPROVAL_REQUIRED",
+  "handler": "",
+  "risk": "medium",
+  "state": "proposed",
+  "validation": "the owner closes it, or the module that raised it stops finding it",
+  "rollback": "the owner's change, undone by the owner",
+  "value": null,
+  "unit": null,
+  "basis": "crawl_dropped: indexation finding with no click estimate the data supports",
+  "confidence": "low",
+  "executor": "owner",
+  "priority": "P3",
+  "freshness": 1.0
  }
 ]

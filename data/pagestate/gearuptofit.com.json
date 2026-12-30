@@ -55,7 +55,7 @@
   },
   "https://gearuptofit.com/contact/": {
    "url": "https://gearuptofit.com/contact/",
-   "day": "2026-12-18",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"
@@ -69,7 +69,7 @@
   },
   "https://gearuptofit.com/corrections-policy/": {
    "url": "https://gearuptofit.com/corrections-policy/",
-   "day": "2026-12-18",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"
@@ -107,7 +107,7 @@
   },
   "https://gearuptofit.com/editorial-standards/": {
    "url": "https://gearuptofit.com/editorial-standards/",
-   "day": "2026-12-18",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"
@@ -122,7 +122,7 @@
   },
   "https://gearuptofit.com/medical-disclaimer/": {
    "url": "https://gearuptofit.com/medical-disclaimer/",
-   "day": "2026-12-18",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"
@@ -160,7 +160,7 @@
   },
   "https://gearuptofit.com/watch-match/about": {
    "url": "https://gearuptofit.com/watch-match/about",
-   "day": "2026-12-19",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"
@@ -174,7 +174,7 @@
   },
   "https://gearuptofit.com/terms-of-service/": {
    "url": "https://gearuptofit.com/terms-of-service/",
-   "day": "2026-12-19",
+   "day": "2026-12-30",
    "state": "ok",
    "status": 200,
    "source": "live look"

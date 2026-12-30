@@ -1,6 +1,6 @@
 {
  "domain": "mysticaldigits.com",
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "siblings": {
   "douphealth/amazon-optimization": {
    "state": "ok",
@@ -110,8 +110,10 @@
   }
  },
  "inspect_today": {
-  "left": 1750,
-  "used": {},
+  "left": 1748,
+  "used": {
+   "douphealth/aeo-optimization": 2
+  },
   "unknown": [
    "douphealth/index-engine",
    "douphealth/backlink-command-center"

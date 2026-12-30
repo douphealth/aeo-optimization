@@ -1,14 +1,14 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "picked": [],
  "skipped": [
   {
-   "url": "https://micegoneguide.com/natural-mouse-repellents/",
-   "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
+   "url": "https://micegoneguide.com/best-bait-for-mouse-traps/",
+   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
   },
   {
-   "url": "https://micegoneguide.com/diseases-from-mice/",
-   "reason": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay); summary: the page already opens with an answer"
+   "url": "https://micegoneguide.com/natural-mouse-repellents/",
+   "reason": "this engine wrote the page with internal_links on 2026-12-10: one kind per page for 28 days keeps both measurable (until 2027-01-08, C36.F)"
   },
   {
    "url": "https://micegoneguide.com/safely-remove-mice/",
@@ -16,15 +16,29 @@
   }
  ],
  "owner": [],
+ "sections": [
+  {
+   "url": "https://micegoneguide.com/role-of-cats-in-controlling-mice-populations/",
+   "findings": [
+    {
+     "type": "duplicate_heading",
+     "heading": "related guides",
+     "count": 2
+    }
+   ]
+  }
+ ],
  "candidates": 3,
- "ymyl_pages": 1,
- "counts": {},
+ "ymyl_pages": 0,
+ "counts": {
+  "sections_flagged": 1
+ },
  "timing": {
-  "select": 0.0,
-  "reads": 0.8,
+  "select": 0.1,
+  "reads": 0.7,
   "plan": 0.0,
   "writes": 0.0,
   "posts_read": 1,
-  "seconds": 3.0
+  "seconds": 2.3
  }
 }

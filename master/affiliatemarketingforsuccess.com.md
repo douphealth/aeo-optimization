@@ -1,6 +1,6 @@
 # Affiliate Marketing for Success — AEO master doc
 
-_Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/affiliatemarketingforsuccess.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -252,21 +252,21 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ | 3.0 | 0.0 | 2026-10-03 | — |
-| https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ | 1.0 | 0.0 | 2026-10-03 | — |
+| https://affiliatemarketingforsuccess.com/review/marketmuse-review/ | 1.0 | 0.0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/affiliate-marketing/frase-vs-surfer/ | 0 | 0 | 2026-09-08 · stale | — |
 | https://affiliatemarketingforsuccess.com/ai/agility-writer-review/ | 0 | 0 | 2026-11-30 | — |
 | https://affiliatemarketingforsuccess.com/ai/originality-ai-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/ai/surfer-seo-alternatives/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/email-marketing/getresponse-review-2025/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review-methodology-affiliate-marketing-for-success/ | 0 | 0 | 2026-10-25 | — |
+| https://affiliatemarketingforsuccess.com/review/awin-formerly-shareasale-vs-impact/ | 0 | 0 | 2026-10-03 | — |
 | https://affiliatemarketingforsuccess.com/review/blogify-ai-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/bramework-review/ | 0 | 0 | 2026-12-17 | — |
 | https://affiliatemarketingforsuccess.com/review/clickfunnels/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/copy-ai-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/copy-ai-vs-katteb/ | 0 | 0 | 2026-12-15 | — |
+| https://affiliatemarketingforsuccess.com/review/getresponse-vs-mailchimp/ | 0 | 0 | 2026-10-03 | — |
 | https://affiliatemarketingforsuccess.com/review/lasso-vs-pretty-links-vs-thirstyaffiliates/ | 0 | 0 | 2026-10-03 | — |
-| https://affiliatemarketingforsuccess.com/review/marketmuse-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/namehero-hosting-review/ | 0 | 0 | 2026-12-22 | — |
 | https://affiliatemarketingforsuccess.com/review/neuronwriter-review/ | 0 | 0 | 2026-11-30 | — |
 | https://affiliatemarketingforsuccess.com/review/pictory-ai-review/ | 0 | 0 | 2026-12-22 | — |
@@ -290,6 +290,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-29 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -320,7 +321,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-29_
+_Week to 2026-12-30_
 
 ## Docs answerability
 

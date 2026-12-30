@@ -11179,7 +11179,10 @@
       },
       "28": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     },
@@ -11238,10 +11241,13 @@
     },
     "28": {
      "due": "2026-12-30",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "efficientgptprompts.com/cyberpunk-ya-writing-ideas": {
    "url": "https://efficientgptprompts.com/cyberpunk-ya-writing-ideas/",
@@ -12802,8 +12808,8 @@
       },
       "28": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       }
@@ -12832,13 +12838,13 @@
     },
     "28": {
      "due": "2026-12-29",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-30",
      "changed": null,
      "direction": "unknown"
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/celebrating-everyday-moments": {
    "url": "https://efficientgptprompts.com/celebrating-everyday-moments/",
@@ -13102,8 +13108,8 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "URL is unknown to Google",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       },
@@ -13129,8 +13135,8 @@
     },
     "14": {
      "due": "2026-12-29",
-     "state": null,
-     "inspected": null,
+     "state": "URL is unknown to Google",
+     "inspected": "2026-12-30",
      "changed": null,
      "direction": "unknown"
     },
@@ -13139,7 +13145,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "efficientgptprompts.com/victorian-era-horror-writing-prompts": {
    "url": "https://efficientgptprompts.com/victorian-era-horror-writing-prompts/",
@@ -13335,7 +13341,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14014,7 +14023,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",

@@ -1,6 +1,6 @@
 # EfficientGPTPrompts — AEO master doc
 
-_Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/efficientgptprompts.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -25,10 +25,10 @@ _Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change 
 | 228 | add Article/BlogPosting schema on 12 new/updated page(s), e.g. /product/24-hour-ai-revenue-audit/ | publish-to-index | owner | open | 2026-12-03 |  |
 | 388 | add a relevant affiliate recommendation, display ads or an email opt-in on /boarding-school-ya-story-prompts/ | monetization | grouped | open | 2026-12-21 |  |
 | 389 | add 2-3 recommended products (with rel="sponsored" links) near the answer on /claude-project-instructions-legal-contract-redlining/ | monetization | grouped | open | 2026-12-21 |  |
-| 95 | 47 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | watch | open | 2026-11-30 |  |
-| 116 | 119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | watch | open | 2026-11-30 |  |
+| 95 | 47 URLs are unknown to Google or not crawled yet: add links to them from indexed pages (see the internal-link plan) and keep the sitemap to indexable URLs only | index:discovery | agent | open | 2026-11-30 |  |
+| 116 | 119 pages Google last crawled with noindex or an error (2026-05-08 to 2026-09-11) are indexable now: get them recrawled (fresh sitemap lastmod, links from index | index:stale_verdicts | agent | open | 2026-11-30 |  |
 | 96 | concentrate: Google indexes 161 of 467 URLs (34%). Merge or noindex the weakest 13 (thin or low-scoring) and point internal links at the best 20 not-indexed pag | index:concentrate | owner | open | 2026-11-30 |  |
-| 110 | add internal links to 22 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | watch | open | 2026-11-30 |  |
+| 110 | add internal links to 22 pages that need them (plan: data/links/efficientgptprompts.com.json) · the fixer adds them where the anchor already appears | links | agent | open | 2026-11-30 |  |
 | 281 | check eligibility for Amazon Content Partners (contentpartners.amazon.com): Amazon's Amazonbot page says sites that allow Amazonbot in robots.txt may be eligibl | monetization | grouped | open | 2026-12-07 |  |
 | 130 | Consolidate "prompt score" onto /; merge or redirect the competing URLs after an intent check. | gsc:cannibalization | owner | open | 2026-11-30 |  |
 | 308 | Monetization: 3 page ideas to decide (an affiliate pick, ads or an opt-in) on efficientgptprompts.com | group:monetization | owner | open | 2026-12-10 |  |
@@ -255,6 +255,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-29 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -285,7 +286,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-29_
+_Week to 2026-12-30_
 
 ## Docs answerability
 

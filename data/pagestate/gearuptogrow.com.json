@@ -125,10 +125,17 @@
    "state": "ok",
    "status": 200,
    "source": "live look"
+  },
+  "https://gearuptogrow.com/productivity/mental-clarity-guide/": {
+   "url": "https://gearuptogrow.com/productivity/mental-clarity-guide/",
+   "day": "2026-12-30",
+   "state": "ok",
+   "status": 200,
+   "source": "live look"
   }
  },
  "links_to_noindexed": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "links": 6,
   "pages": 1,
   "sources": 4,

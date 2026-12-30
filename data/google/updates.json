@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29T03:36:34Z",
+ "fetched": "2026-12-30T03:50:37Z",
  "updates": [
   {
    "id": "AXrqxXXdtSjj3672ux7X",
@@ -123,6 +123,13 @@
   }
  ],
  "docs": [
+  {
+   "date": "2026-12-29",
+   "title": "Thank you, 2026! (With extra confetti and rubber chickens!)",
+   "url": "https://developers.google.com/search/blog/2026/12/thank-you-2026",
+   "source": "blog",
+   "first_seen": "2026-12-30"
+  },
   {
    "date": "2026-12-11",
    "title": "Updated UGC Fresh Data Program eligibility criteria for forum and Q&A platforms",
@@ -535,13 +542,6 @@
    "url": "https://developers.google.com/crawling/docs/crawl-budget",
    "source": "crawling",
    "first_seen": "2026-07-22"
-  },
-  {
-   "date": "2026-07-16",
-   "title": "Updating the NotebookLM user agent",
-   "url": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers#gemini-notebook",
-   "source": "crawling",
-   "first_seen": "2026-07-16"
   }
  ]
 }

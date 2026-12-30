@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-30",
  "row": 228,
  "patches": [
   {
@@ -192,6 +192,24 @@
    },
    "why": "built only from the page's own title, H1, dates, author and image",
    "checked": "2026-12-23"
+  },
+  {
+   "url": "https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/",
+   "jsonld": {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/#article",
+    "mainEntityOfPage": "https://efficientgptprompts.com/product/24-hour-ai-revenue-audit/",
+    "headline": "24-Hour AI Revenue Audit — Website, Offer & AI Workflow Action Plan",
+    "publisher": {
+     "@id": "https://efficientgptprompts.com/#organization"
+    },
+    "datePublished": "2026-04-28",
+    "dateModified": "2026-12-18",
+    "image": "https://efficientgptprompts.com/wp-content/uploads/2026/12/egp-ai-revenue-audit.webp"
+   },
+   "why": "built only from the page's own title, H1, dates, author and image",
+   "checked": "2026-12-30"
   }
  ]
 }

@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "version": 1,
  "site": "efficientgptprompts.com",
  "label": "GEO/AEO evidence. 'measured' sections come from GA4, Search Console, Bing and the crawler; 'heuristic' sections are engine heuristics, not Google ranking factors. Word counts and markup are not used as signals.",
  "sources": {
   "gsc": {
    "status": "ok",
-   "start": "2026-11-29",
-   "end": "2026-12-26",
+   "start": "2026-11-30",
+   "end": "2026-12-27",
    "age_days": 3,
-   "queries": 224,
-   "pages": 81,
+   "queries": 226,
+   "pages": 82,
    "stale": false
   },
   "bing": {
    "status": "ok",
    "start": "2026-11-27",
    "end": "2026-12-24",
-   "age_days": 5,
+   "age_days": 6,
    "page_queries": 233,
    "stale": false
   },
   "ga4": {
    "status": "ok",
    "file": "ai_referrals.csv",
-   "start": "2026-11-24",
-   "end": "2026-12-28",
+   "start": "2026-11-25",
+   "end": "2026-12-29",
    "age_days": 1,
    "stale": false
   },
@@ -33,9 +33,9 @@
    "status": "ok",
    "pages": 467,
    "important": 24,
-   "checked_oldest": "2026-12-23",
-   "checked_newest": "2026-12-29",
-   "age_days": 6,
+   "checked_oldest": "2026-12-25",
+   "checked_newest": "2026-12-30",
+   "age_days": 5,
    "v2_rows": 467,
    "full_text": false,
    "stale": false
@@ -43,20 +43,20 @@
   "entity": {
    "status": "ok",
    "updated": "2026-12-24",
-   "age_days": 5,
+   "age_days": 6,
    "stale": false
   },
   "answerability": {
    "status": "ok",
    "updated": "2026-12-01",
-   "age_days": 28,
+   "age_days": 29,
    "drafts": 0,
    "stale": false
   },
   "comparison": {
    "status": "ok",
    "updated": "2026-12-23",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false
   },
   "answers": {
@@ -68,7 +68,7 @@
   },
   "quality": {
    "status": "ok",
-   "updated": "2026-12-29"
+   "updated": "2026-12-30"
   },
   "bing_ai": {
    "status": "missing",
@@ -80,8 +80,8 @@
   "status": "measured",
   "source": "GA4 sessions: the AI Assistant channel or a known AI source (ai_referrals.csv)",
   "period": {
-   "start": "2026-11-24",
-   "end": "2026-12-28"
+   "start": "2026-11-25",
+   "end": "2026-12-29"
   },
   "period_basis": "the GA4 pull's window",
   "sessions": 1,
@@ -115,7 +115,7 @@
     {
      "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
      "clicks": 4,
-     "impressions": 61
+     "impressions": 57
     },
     {
      "url": "https://efficientgptprompts.com/coming-of-age-story-inspirations/",
@@ -125,12 +125,12 @@
     {
      "url": "https://promptgrade.efficientgptprompts.com/",
      "clicks": 1,
-     "impressions": 121
+     "impressions": 118
     },
     {
      "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
      "clicks": 1,
-     "impressions": 103
+     "impressions": 100
     },
     {
      "url": "https://efficientgptprompts.com/heros-journey-narrative-prompts/",
@@ -145,7 +145,7 @@
     {
      "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
      "clicks": 0,
-     "impressions": 103
+     "impressions": 104
     },
     {
      "url": "https://efficientgptprompts.com/magical-school-ya-story-prompts/",
@@ -174,13 +174,13 @@
   "pages": [
    {
     "url": "https://promptgrade.efficientgptprompts.com/",
-    "impressions": 121,
+    "impressions": 118,
     "clicks": 1,
     "queries": 6,
     "intents": {
      "core": {
       "queries": 6,
-      "impressions": 54
+      "impressions": 51
      }
     },
     "coverage": "unknown",
@@ -194,7 +194,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/dialogue-driven-scenes/",
-    "impressions": 103,
+    "impressions": 104,
     "clicks": 0,
     "queries": 10,
     "intents": {
@@ -218,7 +218,7 @@
    },
    {
     "url": "https://efficientgptprompts.com/fantasy-adventure-quests/",
-    "impressions": 103,
+    "impressions": 100,
     "clicks": 1,
     "queries": 13,
     "intents": {
@@ -314,14 +314,53 @@
     "unknown_impressions": 0
    },
    {
+    "url": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
+    "impressions": 58,
+    "clicks": 1,
+    "queries": 5,
+    "intents": {
+     "examples": {
+      "queries": 3,
+      "impressions": 5
+     },
+     "core": {
+      "queries": 2,
+      "impressions": 4
+     }
+    },
+    "coverage": "lead+faq",
+    "coverage_confidence": "low",
+    "seen": 1,
+    "not_seen": [
+     {
+      "q": "prince and princess fairy tale ideas for a children's story",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 7.0,
+      "seen": false
+     },
+     {
+      "q": "princess book ideas",
+      "intent": "examples",
+      "impressions": 1,
+      "position": 8.0,
+      "seen": false
+     }
+    ],
+    "not_seen_total": 2,
+    "not_seen_impressions": 2,
+    "unknown_total": 0,
+    "unknown_impressions": 0
+   },
+   {
     "url": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
-    "impressions": 61,
+    "impressions": 57,
     "clicks": 4,
     "queries": 10,
     "intents": {
      "core": {
       "queries": 4,
-      "impressions": 10
+      "impressions": 6
      },
      "examples": {
       "queries": 4,
@@ -428,45 +467,6 @@
     ],
     "not_seen_total": 4,
     "not_seen_impressions": 14,
-    "unknown_total": 0,
-    "unknown_impressions": 0
-   },
-   {
-    "url": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
-    "impressions": 54,
-    "clicks": 1,
-    "queries": 5,
-    "intents": {
-     "examples": {
-      "queries": 3,
-      "impressions": 5
-     },
-     "core": {
-      "queries": 2,
-      "impressions": 4
-     }
-    },
-    "coverage": "lead+faq",
-    "coverage_confidence": "low",
-    "seen": 1,
-    "not_seen": [
-     {
-      "q": "prince and princess fairy tale ideas for a children's story",
-      "intent": "examples",
-      "impressions": 1,
-      "position": 7.0,
-      "seen": false
-     },
-     {
-      "q": "princess book ideas",
-      "intent": "examples",
-      "impressions": 1,
-      "position": 8.0,
-      "seen": false
-     }
-    ],
-    "not_seen_total": 2,
-    "not_seen_impressions": 2,
     "unknown_total": 0,
     "unknown_impressions": 0
    },
@@ -607,7 +607,7 @@
  "entity_consistency": {
   "status": "measured",
   "updated": "2026-12-24",
-  "age_days": 5,
+  "age_days": 6,
   "surfaces": 3,
   "conflicts": 0,
   "by_owner": {},
@@ -649,7 +649,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 4,
-    "impressions": 61,
+    "impressions": 57,
     "missing": [
      "first_hand",
      "own_images",
@@ -709,7 +709,7 @@
     "intent": "",
     "ai_sessions": 0,
     "clicks": 0,
-    "impressions": 103,
+    "impressions": 104,
     "missing": [
      "first_hand",
      "own_images",
@@ -735,11 +735,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://efficientgptprompts.com/star-crossed-lovers/",
+    "url": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 1,
-    "impressions": 55,
+    "impressions": 58,
     "missing": [
      "first_hand",
      "own_images",
@@ -750,11 +750,11 @@
     "in_quality_exposed": false
    },
    {
-    "url": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
+    "url": "https://efficientgptprompts.com/star-crossed-lovers/",
     "intent": "",
     "ai_sessions": 0,
     "clicks": 1,
-    "impressions": 54,
+    "impressions": 55,
     "missing": [
      "first_hand",
      "own_images",
@@ -894,18 +894,18 @@
   "problems": [],
   "note": "problem: GPTBot refused or challenged while Googlebot is not, or an empty shell while Googlebot gets the full page; unconfirmed: a timeout, an error, a refusal Googlebot gets too, or a shell with no Googlebot page to compare",
   "robots_blocked_ai": [],
-  "crawled": "2026-12-29",
+  "crawled": "2026-12-30",
   "problems_more": 0
  },
  "ai_visibility": {
   "status": "too_few",
   "period": {
-   "start": "2026-12-01",
-   "end": "2026-12-28"
+   "start": "2026-12-02",
+   "end": "2026-12-29"
   },
   "prior": {
-   "start": "2026-11-03",
-   "end": "2026-11-30"
+   "start": "2026-11-04",
+   "end": "2026-12-01"
   },
   "sessions": 1,
   "prior_sessions": 0,
@@ -946,7 +946,7 @@
   "losses": [],
   "losses_status": "evaluated",
   "losses_reason": null,
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
  },
  "measurement": {
   "direct_citations": "direct AI citation measurement: unavailable (owner decision 2026-12-09)",
@@ -995,10 +995,10 @@
    "page": "https://efficientgptprompts.com/dialogue-driven-scenes/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 103 impressions, 0 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 104 impressions, 0 clicks",
    "metric": "impressions",
-   "value": 103,
-   "est": "est. 103 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 104,
+   "est": "est. 104 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1021,20 +1021,36 @@
    "rank": 2
   },
   {
+   "key": "geo:original_evidence:efficientgptprompts.com/princess-and-prince-story-prompts",
+   "kind": "original_evidence",
+   "action": "on /princess-and-prince-story-prompts/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 58 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 58,
+   "est": "est. 58 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 3
+  },
+  {
    "key": "geo:original_evidence:efficientgptprompts.com/boarding-school-ya-story-prompts",
    "kind": "original_evidence",
    "action": "on /boarding-school-ya-story-prompts/, add what you tested, measured or photographed yourself",
    "page": "https://efficientgptprompts.com/boarding-school-ya-story-prompts/",
    "owner": "owner",
    "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 61 impressions, 4 clicks",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 57 impressions, 4 clicks",
    "metric": "impressions",
-   "value": 61,
-   "est": "est. 61 impressions at stake (measured demand on this page, not a forecast)",
+   "value": 57,
+   "est": "est. 57 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
-   "rank": 3
+   "rank": 4
   },
   {
    "key": "geo:original_evidence:efficientgptprompts.com/star-crossed-lovers",
@@ -1047,22 +1063,6 @@
    "metric": "impressions",
    "value": 55,
    "est": "est. 55 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 4
-  },
-  {
-   "key": "geo:original_evidence:efficientgptprompts.com/princess-and-prince-story-prompts",
-   "kind": "original_evidence",
-   "action": "on /princess-and-prince-story-prompts/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/princess-and-prince-story-prompts/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images, numbers or tables; 54 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 54,
-   "est": "est. 54 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,
@@ -1117,22 +1117,6 @@
    "rank": 8
   },
   {
-   "key": "geo:original_evidence:efficientgptprompts.com/historical-fiction-prompts-for-ya",
-   "kind": "original_evidence",
-   "action": "on /historical-fiction-prompts-for-ya/, add what you tested, measured or photographed yourself",
-   "page": "https://efficientgptprompts.com/historical-fiction-prompts-for-ya/",
-   "owner": "owner",
-   "effort": "M",
-   "evidence": "heuristic, not detected by the crawler: first hand, own images; 25 impressions, 1 clicks",
-   "metric": "impressions",
-   "value": 25,
-   "est": "est. 25 impressions at stake (measured demand on this page, not a forecast)",
-   "confidence": "low",
-   "status": "new",
-   "existing_action": null,
-   "rank": 9
-  },
-  {
    "key": "geo:original_evidence:efficientgptprompts.com/mystery-island-exploration-stories",
    "kind": "original_evidence",
    "action": "on /mystery-island-exploration-stories/, add what you tested, measured or photographed yourself",
@@ -1143,6 +1127,22 @@
    "metric": "impressions",
    "value": 25,
    "est": "est. 25 impressions at stake (measured demand on this page, not a forecast)",
+   "confidence": "low",
+   "status": "new",
+   "existing_action": null,
+   "rank": 9
+  },
+  {
+   "key": "geo:original_evidence:efficientgptprompts.com/historical-fiction-prompts-for-ya",
+   "kind": "original_evidence",
+   "action": "on /historical-fiction-prompts-for-ya/, add what you tested, measured or photographed yourself",
+   "page": "https://efficientgptprompts.com/historical-fiction-prompts-for-ya/",
+   "owner": "owner",
+   "effort": "M",
+   "evidence": "heuristic, not detected by the crawler: first hand, own images; 24 impressions, 1 clicks",
+   "metric": "impressions",
+   "value": 24,
+   "est": "est. 24 impressions at stake (measured demand on this page, not a forecast)",
    "confidence": "low",
    "status": "new",
    "existing_action": null,

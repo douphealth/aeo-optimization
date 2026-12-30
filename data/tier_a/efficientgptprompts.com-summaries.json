@@ -548,5 +548,15 @@
   "date": "2026-12-24",
   "url": "https://efficientgptprompts.com/the-role-of-leadership-in-organizational-success/",
   "problem": "the title asks no question (the audit's title and H1)"
+ },
+ "efficientgptprompts.com/folklore-and-myth-horror-prompts": {
+  "date": "2026-12-30",
+  "url": "https://efficientgptprompts.com/folklore-and-myth-horror-prompts/",
+  "problem": "no sentence of the page's own prose answers the title"
+ },
+ "efficientgptprompts.com/prompt-testing-methodology": {
+  "date": "2026-12-30",
+  "url": "https://efficientgptprompts.com/prompt-testing-methodology/",
+  "problem": "no sentence of the page's own prose answers the title"
  }
 }

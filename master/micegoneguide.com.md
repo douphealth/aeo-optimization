@@ -1,6 +1,6 @@
 # Mice Gone Guide — AEO master doc
 
-_Generated 2026-12-29 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
+_Generated 2026-12-30 from data/ by the AEO engine. Do not edit by hand: change sites.yaml, data/panel/micegoneguide.com.yaml, or close actions with `python -m aeo done <id>`._
 
 ## Status at a glance
 
@@ -209,9 +209,9 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 | page | impressions | clicks | last changed | competitors named |
 |---|---|---|---|---|
-| https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/ | 135.0 | 1.0 | 2026-12-16 | — |
-| https://micegoneguide.com/review-methodology/ | 1.0 | 0.0 | 2026-10-03 | — |
-| https://micegoneguide.com/rats-vs-mice-whats-the-difference/ | 0 | 0 | 2026-12-18 | — |
+| https://micegoneguide.com/steel-wool-vs-copper-mesh-for-mice/ | 117.0 | 1.0 | 2026-12-16 | — |
+| https://micegoneguide.com/rats-vs-mice-whats-the-difference/ | 31.0 | 0.0 | 2026-12-18 | — |
+| https://micegoneguide.com/review-methodology/ | 0 | 0 | 2026-10-03 | — |
 
 ## Weekly results
 
@@ -229,6 +229,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Reddit log
 
+- 2026-12-30 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-29 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-28 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
 - 2026-12-25 · suggested: none · cited threads this week: 0 · fresh-target research skipped: Reddit blocked unauthenticated reads on 2026-12-24 (HTTP 403 blocked by network security); next try after 7 days (no approved Reddit API access, REDDIT_CLIENT_ID/SECRET)
@@ -259,7 +260,7 @@ _AI answer tracking is not used (owner decision): which competitors AI answers n
 
 ## Cited Reddit threads (weekly)
 
-_Week to 2026-12-29_
+_Week to 2026-12-30_
 
 ## Docs answerability
 

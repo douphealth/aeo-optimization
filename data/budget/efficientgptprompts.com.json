@@ -1,12 +1,14 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "free": 3,
  "code": "",
  "frees_on": null,
  "quota": {
   "internal_404": 1
  },
- "used": {},
+ "used": {
+  "seo_title": 1
+ },
  "done": [
   "fix",
   "prune",

@@ -1,18 +1,33 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "kinds": [
   "seo_title",
   "seo_description"
  ],
- "picked": [],
- "skipped": [
+ "picked": [
   {
    "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
-   "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
-  },
+   "query": "",
+   "gap": 0.0,
+   "changes": [
+    {
+     "kind": "seo_title",
+     "before": "Offer Positioning Prompt: B2B Messaging Workflow | EfficientGPTPrompts",
+     "after": "Offer Positioning Prompt: B2B Messaging Workflow",
+     "reasons": [
+      "truncated"
+     ],
+     "how": "brand suffix dropped: the title fits 60 characters without it"
+    }
+   ],
+   "result": "live"
+  }
+ ],
+ "skipped": [
   {
    "url": "https://efficientgptprompts.com/ai-crisis-management-prompts-pr-brand-safety/",
-   "reason": "other writers re-dated 426 of 471 posts on this site in 7 days (90% > 20%): this engine's non-urgent edits wait until the site settles (C36.E)"
+   "kind": "seo_description",
+   "reason": "its first answer-like sentence is too long and has no clause end to cut at"
   }
  ],
  "candidates": 2,
@@ -24,13 +39,14 @@
   "pages": 2,
   "suffix": "",
   "site_clicks": 1,
-  "site_expected": 12.1,
-  "ratio": 0.654,
+  "site_expected": 10.6,
+  "ratio": 0.685,
   "ctr_suppressed": true
  },
  "counts": {
   "candidates": 2,
-  "written": 0,
-  "live": 0
+  "seo_title_live": 1,
+  "written": 1,
+  "live": 1
  }
 }

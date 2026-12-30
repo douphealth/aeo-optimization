@@ -61,22 +61,22 @@
  },
  "377": {
   "handler": "research.noindex",
-  "day": "2026-12-22",
+  "day": "2026-12-30",
   "status": "done",
-  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals; 2 answered by a look of the last 28 days",
   "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
   "closed": false,
-  "batch_seconds": 1.813643,
+  "batch_seconds": 0.008895,
   "batch_rows": 2
  },
  "380": {
   "handler": "research.noindex",
-  "day": "2026-12-22",
+  "day": "2026-12-30",
   "status": "done",
-  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals",
+  "summary": "2 post(s) checked: noindex served on 2, not on 0, 0 not judged; 2 per-URL proposals; 2 answered by a look of the last 28 days",
   "prepared": "data/prepared/frenchyfab.com/noindex-lift.json",
   "closed": false,
-  "batch_seconds": 1.813643,
+  "batch_seconds": 0.008895,
   "batch_rows": 2
  },
  "398": {

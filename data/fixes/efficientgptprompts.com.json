@@ -2572,5 +2572,75 @@
   "result": "skipped",
   "detail": "no published post has an anchor phrase in a linkable paragraph (481 posts searched, 0 read again); /love-beyond-time-time-travel-romance/: no anchor phrase in its text; Related line: 2 post(s) at relevance 0.30+ (links it already or is full 2); best relevance 0.32",
   "anchors_sig": "8193940fbe"
+ },
+ {
+  "id": "sa-efficientgptprompts-6599-20261230",
+  "date": "2026-12-30",
+  "url": "https://efficientgptprompts.com/offer-positioning-prompt/",
+  "fix": "seo_title",
+  "post_id": 6599,
+  "kind": "posts",
+  "result": "live",
+  "detail": "SEO title written (brand suffix dropped: the title fits 60 characters without it); confirmed on a cache-bypassing fetch",
+  "before": {
+   "title": ""
+  },
+  "served_before": "Offer Positioning Prompt: B2B Messaging Workflow | EfficientGPTPrompts",
+  "after": {
+   "title": "Offer Positioning Prompt: B2B Messaging Workflow"
+  },
+  "reasons": [
+   "truncated"
+  ],
+  "how": "brand suffix dropped: the title fits 60 characters without it",
+  "query": "",
+  "impressions": 0,
+  "clicks": 0,
+  "expected_clicks": 0.0,
+  "backup": "backups/efficientgptprompts.com/6599-2026-12-30-seo_auto.json",
+  "at": "2026-12-30T03:54:03+00:00",
+  "kept_modified": true,
+  "live_status": 200
+ },
+ {
+  "id": "ta-efficientgptprompts-1654-20261230",
+  "fix": "content_tier_a",
+  "date": "2026-12-30",
+  "url": "https://efficientgptprompts.com/the-disguised-heirs-revenge/",
+  "post_id": 1654,
+  "kind": "posts",
+  "edits": [
+   {
+    "type": "summary_added",
+    "after": "The first group sets up the disguise, the second plays out the revenge, and the third asks what happens when the plan meets affection, doubt or someone who has guessed.",
+    "method": "extractive",
+    "copied_from": {
+     "tested": 11,
+     "paragraph": 0,
+     "section": "",
+     "score": 3.0,
+     "overlap": "2/3",
+     "sentences": 1
+    }
+   }
+  ],
+  "ymyl": false,
+  "words_before": 1315,
+  "words_after": 1345,
+  "modified_before": "2026-12-22T06:18:41",
+  "note": "no removable claim: no sentence is a first-person money claim stated as the author's own fact (quoted, hypothetical, negated, a third party's, a disclosure or a purchase story stay)",
+  "backup": "backups/efficientgptprompts.com/1654-2026-12-30-content_tier_a.html.gz",
+  "result": "live",
+  "before_sha": "fdfc1f6732d152ae1cf00cc40d9218f7f7f20ea7",
+  "new_sha": "b60d73950d3789ad336326e95f98e88ed381d998",
+  "at": "2026-12-30T03:54:44+00:00",
+  "kept_modified": true,
+  "request_id": "b654d95bff17",
+  "op_id": "d6ea7cc5065938a5",
+  "after_sha": "b60d73950d3789ad336326e95f98e88ed381d998",
+  "modified_after": "2026-12-22T06:18:41",
+  "http_status": 200,
+  "verified": true,
+  "detail": "every change confirmed on the live page"
  }
 ]

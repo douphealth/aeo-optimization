@@ -4829,7 +4829,7 @@
   "target": "https://mysticaldigits.com/numerology-stress-management/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"stress management\" → https://mysticaldigits.com/numerology-stress-management/; the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there)",
+  "detail": "\"stress management\" → https://mysticaldigits.com/numerology-stress-management/; the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there); re-check window ended (14 days after the save, 14 look(s)); last seen 2026-12-29: the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there; never confirmed live",
   "anchors_sig": "850fc432f6",
   "anchor": "stress management",
   "how": "exact",
@@ -4845,7 +4845,9 @@
   "actor": "fixer",
   "workflow_run": "49454827135",
   "rechecked": "2026-12-29",
-  "rechecks": 14
+  "rechecks": 14,
+  "final": "re-check window ended (14 days after the save, 14 look(s)); last seen 2026-12-29: the address redirects to https://mysticaldigits.com/the-mystical-meaning-of-number-9-in-numerology/: the saved post is not the page served there; never confirmed live",
+  "final_on": "2026-12-30"
  },
  {
   "date": "2026-12-15",
@@ -5214,7 +5216,7 @@
   "target": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Personal Year Number Calculator: How to Find Yours\" → https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/ (no anchor phrase in any post); the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there)",
+  "detail": "\"Related: Personal Year Number Calculator: How to Find Yours\" → https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/ (no anchor phrase in any post); the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there); re-check window ended (14 days after the save, 14 look(s)); last seen 2026-12-29: the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there; never confirmed live",
   "anchors_sig": "64f23b8a5f",
   "anchor": "Personal Year Number Calculator: How to Find Yours",
   "how": "related",
@@ -5230,7 +5232,9 @@
   "actor": "fixer",
   "workflow_run": "49454827135",
   "rechecked": "2026-12-29",
-  "rechecks": 14
+  "rechecks": 14,
+  "final": "re-check window ended (14 days after the save, 14 look(s)); last seen 2026-12-29: the address redirects to https://mysticaldigits.com/angel-number-1212-meaning/: the saved post is not the page served there; never confirmed live",
+  "final_on": "2026-12-30"
  },
  {
   "date": "2026-12-15",
@@ -5339,7 +5343,7 @@
   "url": "https://mysticaldigits.com/astrology-numerology-and-life-path-numbers/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-30 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/expression-number-profiles/": "https://mysticaldigits.com/numerology-calculators/"
   },
@@ -5361,8 +5365,8 @@
   "intervention_id": "5f3019023184412a4723754e10ad23e0",
   "actor": "fixer",
   "workflow_run": "49711827757",
-  "rechecked": "2026-12-29",
-  "rechecks": 13
+  "rechecked": "2026-12-30",
+  "rechecks": 14
  },
  {
   "date": "2026-12-16",
@@ -5396,7 +5400,7 @@
   "url": "https://mysticaldigits.com/cafe-astrology-numerology-insights-into-your-destiny/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-30 (the address redirects to https://mysticaldigits.com/life-path-number-calculator/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/love-compatibility-profiles/": "https://mysticaldigits.com/compatibility/"
   },
@@ -5418,8 +5422,8 @@
   "intervention_id": "9650eb6c0bf52f5e990afd97f50202ef",
   "actor": "fixer",
   "workflow_run": "49711827757",
-  "rechecked": "2026-12-29",
-  "rechecks": 13
+  "rechecked": "2026-12-30",
+  "rechecks": 14
  },
  {
   "date": "2026-12-16",
@@ -5453,7 +5457,7 @@
   "url": "https://mysticaldigits.com/celebrate-your-special-day-with-numerology-insights/",
   "fix": "internal_redirect",
   "result": "saved",
-  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/: the saved post is not the page served there)",
+  "detail": "1 internal links now point at the final address instead of a 301/308 redirect; the address redirects to https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-30 (the address redirects to https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/: the saved post is not the page served there)",
   "redirects": {
    "https://mysticaldigits.com/numerology-chart-for-special-day/": "https://mysticaldigits.com/astrology/"
   },
@@ -5475,8 +5479,8 @@
   "intervention_id": "fa8749a2d2909cffbe23ebc2d2262167",
   "actor": "fixer",
   "workflow_run": "49711827757",
-  "rechecked": "2026-12-29",
-  "rechecks": 13
+  "rechecked": "2026-12-30",
+  "rechecks": 14
  },
  {
   "date": "2026-12-16",
@@ -5693,7 +5697,7 @@
   "target": "https://mysticaldigits.com/life-path-number-compatibility/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"compatibility chart\" → https://mysticaldigits.com/life-path-number-compatibility/; the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there)",
+  "detail": "\"compatibility chart\" → https://mysticaldigits.com/life-path-number-compatibility/; the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-30 (the address redirects to https://mysticaldigits.com/the-power-of-life-path-number-1-2/: the saved post is not the page served there)",
   "anchors_sig": "c1273ddae1",
   "anchor": "compatibility chart",
   "how": "exact",
@@ -5708,8 +5712,8 @@
   "intervention_id": "021c3dce82452d11cdf27c118ee8406b",
   "actor": "fixer",
   "workflow_run": "49711827757",
-  "rechecked": "2026-12-29",
-  "rechecks": 13
+  "rechecked": "2026-12-30",
+  "rechecks": 14
  },
  {
   "date": "2026-12-16",
@@ -5902,7 +5906,7 @@
   "target": "https://mysticaldigits.com/the-role-of-birthdays-in-relationships/",
   "fix": "internal_links",
   "result": "saved",
-  "detail": "\"Related: Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships\" → https://mysticaldigits.com/the-role-of-birthdays-in-relationships/ (no anchor phrase in any post); the address redirects to https://mysticaldigits.com/life-path-number-compatibility/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-29 (the address redirects to https://mysticaldigits.com/life-path-number-compatibility/: the saved post is not the page served there)",
+  "detail": "\"Related: Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships\" → https://mysticaldigits.com/the-role-of-birthdays-in-relationships/ (no anchor phrase in any post); the address redirects to https://mysticaldigits.com/life-path-number-compatibility/: the saved post is not the page served there; not confirmed on a cache-bypassing fetch on 2026-12-30 (the address redirects to https://mysticaldigits.com/life-path-number-compatibility/: the saved post is not the page served there)",
   "anchors_sig": "1cabd3150c",
   "anchor": "Birthday Number Compatibility: What Your Birth Day Can Suggest in Relationships",
   "how": "related",
@@ -5917,8 +5921,8 @@
   "intervention_id": "132b4023d28eafc801105231b0fff594",
   "actor": "fixer",
   "workflow_run": "49711827757",
-  "rechecked": "2026-12-29",
-  "rechecks": 13
+  "rechecked": "2026-12-30",
+  "rechecks": 14
  },
  {
   "id": "ta-mysticaldigits-4569-20261216",
@@ -6250,5 +6254,78 @@
   "result": "skipped",
   "detail": "target not linked: in the internal_links holdout (20% of pages, seeded): never written by this kind, it is the control that makes the kind's effect measurable (C36.F)",
   "anchors_sig": "92d5b55c85"
+ },
+ {
+  "date": "2026-12-30",
+  "url": "https://mysticaldigits.com/expression-number-insight/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "this engine wrote the page with internal_links on 2026-12-09: one kind per page for 28 days keeps both measurable (until 2027-01-07, C36.F)"
+ },
+ {
+  "date": "2026-12-30",
+  "url": "https://mysticaldigits.com/find-your-perfect-match-with-compatibility-numbers-guide/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "not saved: the page's public address redirects to https://mysticaldigits.com/life-path-number-compatibility/ (live look, 2026-12-30): a save there never goes live (C36.C)",
+  "redirects": {
+   "https://mysticaldigits.com/calculate-your-personal-year-with-numerology/": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/"
+  },
+  "links": 1,
+  "hrefs": {
+   "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/": 1
+  },
+  "changed": [
+   "https://mysticaldigits.com/calculate-your-personal-year-with-numerology/"
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "url": "https://mysticaldigits.com/finding-harmony-compatibility-life-path-3-and-8/",
+  "fix": "internal_redirect",
+  "result": "skipped",
+  "detail": "this engine wrote the page with meta_trim on 2026-12-06: one kind per page for 28 days keeps both measurable (until 2027-01-04, C36.F)"
+ },
+ {
+  "date": "2026-12-30",
+  "url": "https://mysticaldigits.com/the-numerology-of-your-money-how-to-attract-abundance/",
+  "target": "https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/",
+  "fix": "internal_links",
+  "result": "saved",
+  "detail": "\"lottery numbers\" → https://mysticaldigits.com/how-to-pick-lottery-numbers-using-numerology/; not visible on the live page yet, on a cache-bypassing fetch",
+  "anchors_sig": "00aac909a8",
+  "anchor": "lottery numbers",
+  "how": "exact",
+  "post_id": 6554,
+  "backup": "backups/mysticaldigits.com/6554-2026-12-30-internal_links.html.gz",
+  "request_id": "7290585f79c1",
+  "op_id": "02ab09d771e0d0e8",
+  "kept_modified": true,
+  "at": "2026-12-30T03:53:33Z",
+  "live_status": 200,
+  "intervention_id": "e557452a11856968ef1c669f8f737139",
+  "actor": "fixer",
+  "workflow_run": "52673635494"
+ },
+ {
+  "date": "2026-12-30",
+  "url": "https://mysticaldigits.com/angel-number-555-meaning-love-career-money/",
+  "target": "https://mysticaldigits.com/career-best-suited-for-life-path-5/",
+  "fix": "internal_links",
+  "result": "live",
+  "detail": "\"money habit\" → https://mysticaldigits.com/career-best-suited-for-life-path-5/; confirmed on a cache-bypassing fetch",
+  "anchors_sig": "365fc2d197",
+  "anchor": "money habit",
+  "how": "pair",
+  "post_id": 15414,
+  "backup": "backups/mysticaldigits.com/15414-2026-12-30-internal_links.html.gz",
+  "request_id": "d9d1d4775d38",
+  "op_id": "9ceaff09a81c98de",
+  "kept_modified": true,
+  "at": "2026-12-30T03:53:43Z",
+  "live_status": 200,
+  "intervention_id": "9c6c26a5652d4331078cff2c92bfa945",
+  "actor": "fixer",
+  "workflow_run": "52673635494"
  }
 ]

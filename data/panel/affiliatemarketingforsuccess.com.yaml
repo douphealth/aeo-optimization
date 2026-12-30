@@ -88,6 +88,64 @@ changes:
 - date: '2026-11-28'
   note: panel created with 16 questions (baseline starts)
 proposals:
+- date: '2026-12-30'
+  status: awaiting owner
+  quota:
+    used: 0
+    per_day: 0
+    days_left: 2
+    added_per_day: 0
+    projected: 0
+    quota: 413
+  items:
+  - n: 1
+    kind: ADD
+    new: How long until have profit as an affiliate marketer
+    monitor: buyer
+    from: how long until have profit as an affiliate marketer
+    source: search 6 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 2
+    kind: ADD
+    new: Grammarly ai detector vs turnitin
+    monitor: buyer
+    from: grammarly ai detector vs turnitin
+    source: search 5 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 3
+    kind: ADD
+    new: Is grammarly considered ai in turnitin
+    monitor: buyer
+    from: is grammarly considered ai in turnitin
+    source: search 4 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 4
+    kind: ADD
+    new: What is amazon looking for when they review my platform as a amazon affiliate but you are starting out
+    monitor: buyer
+    from: what is amazon looking for when they review my platform as a amazon affiliate but you are starting out
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 5
+    kind: ADD
+    new: What are youtube afflite links
+    monitor: buyer
+    from: what are youtube afflite links
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
+  - n: 6
+    kind: ADD
+    new: Grammarly ai checker vs turnitin
+    monitor: buyer
+    from: grammarly ai checker vs turnitin
+    source: search 2 impr.
+    why: buyer language not covered by the panel
+    cost: 0
 - date: '2026-12-23'
   status: awaiting owner
   quota:

@@ -2,10 +2,10 @@
  "gsc": {
   "source": "api",
   "property": "sc-domain:efficientgptprompts.com",
-  "start": "2026-11-29",
-  "end": "2026-12-26",
-  "prior_start": "2026-11-01",
-  "prior_end": "2026-11-28",
+  "start": "2026-11-30",
+  "end": "2026-12-27",
+  "prior_start": "2026-11-02",
+  "prior_end": "2026-11-29",
   "pages_prior": true
  },
  "ga4": {
@@ -15,8 +15,8 @@
    "546666742"
   ],
   "streams": "primary",
-  "start": "2026-11-24",
-  "end": "2026-12-28",
+  "start": "2026-11-25",
+  "end": "2026-12-29",
   "channels": [
    "AI Assistant",
    "source regex"
@@ -26,49 +26,49 @@
  "bing": {
   "source": "api",
   "site_url": "https://efficientgptprompts.com/",
-  "pulled": "2026-12-29",
+  "pulled": "2026-12-30",
   "weeks": 4,
   "start": "2026-11-27",
   "end": "2026-12-24",
-  "pages_all_start": "2025-09-05",
+  "pages_all_start": "2025-09-12",
   "pages_all_end": "2026-12-24",
-  "pages_all_weeks": 68,
-  "daily_end": "2026-12-27",
+  "pages_all_weeks": 67,
+  "daily_end": "2026-12-28",
   "crawl_end": "2026-12-28",
   "crawl_ok": true,
   "site_clicks_in_window": 38,
   "page_clicks_in_window": 37,
   "page_queries_pulled": "2026-12-26",
   "page_queries_complete": true,
-  "links_day": "2026-12-23",
+  "links_day": "2026-12-30",
   "links_complete": true,
   "links_pages": 1,
   "links_total_pages": 0
  },
  "sitemaps": {
   "source": "github:douphealth/amazon-optimization",
-  "pulled": "2026-12-29"
+  "pulled": "2026-12-30"
  },
  "bingcrawl": {
   "source": "api",
-  "pulled": "2026-12-29",
+  "pulled": "2026-12-30",
   "crawl_end": "2026-12-28"
  },
  "index": {
   "source": "api",
   "property": "sc-domain:efficientgptprompts.com",
-  "inspected": "2026-12-29",
+  "inspected": "2026-12-30",
   "count": 492
  },
  "page_daily": {
   "source": "api",
   "property": "sc-domain:efficientgptprompts.com",
-  "start": "2026-08-29",
-  "end": "2026-12-26",
-  "pulled": "2026-12-29",
-  "settled_through": "2026-12-24",
+  "start": "2026-08-30",
+  "end": "2026-12-27",
+  "pulled": "2026-12-30",
+  "settled_through": "2026-12-25",
   "days_fetched": 3,
-  "rows": 2065
+  "rows": 2044
  },
  "brand": {
   "status": "unsupported",
@@ -79,18 +79,18 @@
  "ga4_affiliate": {
   "source": "api",
   "property": "546666742",
-  "start": "2026-12-01",
-  "end": "2026-12-28",
-  "pulled": "2026-12-29",
+  "start": "2026-12-02",
+  "end": "2026-12-29",
+  "pulled": "2026-12-30",
   "outbound_clicks": 0,
   "affiliate_clicks": 0
  },
  "ga4_revenue": {
   "source": "api",
   "property": "546666742",
-  "start": "2026-11-29",
-  "end": "2026-12-26",
-  "pulled": "2026-12-29",
+  "start": "2026-11-30",
+  "end": "2026-12-27",
+  "pulled": "2026-12-30",
   "currency": "USD",
   "aligned_with": "gsc"
  },
@@ -98,14 +98,14 @@
   "546666742": {
    "status": "ok",
    "http": 200,
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "history": {
     "start": "2026-10-03",
-    "end": "2026-12-28"
+    "end": "2026-12-29"
    },
    "fetched": {
-    "start": "2026-12-25",
-    "end": "2026-12-28"
+    "start": "2026-12-26",
+    "end": "2026-12-29"
    },
    "sessions_fetched": 0,
    "role": "stream"
@@ -116,7 +116,7 @@
   "properties": [
    "546666742"
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
  },
  "history_16m": {
   "source": "api",
@@ -138,6 +138,7 @@
   "start": "2026-09-30",
   "end": "2026-12-28",
   "pulled": "2026-12-29",
-  "complete": true
+  "complete": true,
+  "not_asked": []
  }
 }

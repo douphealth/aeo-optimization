@@ -1,5 +1,5 @@
 {
- "day": "2026-12-29",
+ "day": "2026-12-30",
  "site_signals": {
   "about": true,
   "editorial_policy": true,
@@ -8,12 +8,6 @@
  },
  "edit_velocity": {
   "days": [
-   {
-    "date": "2026-12-16",
-    "modified": 1,
-    "share": 0.014,
-    "engine": 0
-   },
    {
     "date": "2026-12-17",
     "modified": 9,
@@ -85,6 +79,12 @@
     "modified": 2,
     "share": 0.028,
     "engine": 0
+   },
+   {
+    "date": "2026-12-29",
+    "modified": 2,
+    "share": 0.028,
+    "engine": 0
    }
   ],
   "max_share": 0.306,
@@ -95,7 +95,7 @@
    "owner_modified": 8,
    "engine": 0,
    "posts": 72,
-   "visible": 7,
+   "visible": 6,
    "clicks_28d": 0,
    "urls": [
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/",
@@ -103,8 +103,7 @@
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-pinterest/",
     "https://affiliatemarketingforsuccess.com/affiliate-marketing/affiliate-marketing-on-instagram/",
     "https://affiliatemarketingforsuccess.com/how-to-start/most-suitable-affiliate-program/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/",
-    "https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/"
+    "https://affiliatemarketingforsuccess.com/affiliate-marketing/how-to-track-and-measure-your-affiliate-marketing-performance/"
    ]
   }
  },
@@ -133,7 +132,7 @@
   }
  ],
  "content": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "year": 2026,
   "audited": 88,
   "wordpress_day": "2026-12-16",

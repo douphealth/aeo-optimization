@@ -7970,7 +7970,10 @@
       },
       "28": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       }
      }
     },
@@ -8029,10 +8032,13 @@
     },
     "28": {
      "due": "2026-12-30",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean": {
    "url": "https://mysticaldigits.com/the-numerology-of-angel-numbers-what-do-angel-numbers-mean/?utm_source=wp-content-optimizer&utm_medium=internal-link&utm_campaign=content-hub-automation",
@@ -10825,8 +10831,8 @@
       },
       "14": {
        "due": "2026-12-20",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-20",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
@@ -10928,8 +10934,8 @@
       },
       "14": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       },
@@ -10955,8 +10961,8 @@
     },
     "14": {
      "due": "2026-12-20",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-20",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
@@ -10965,7 +10971,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers": {
    "url": "https://mysticaldigits.com/the-numerology-of-celebrities-what-can-we-learn-from-their-numbers/",
@@ -12366,7 +12372,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -13628,15 +13637,15 @@
      "checks": {
       "7": {
        "due": "2026-12-22",
-       "state": "Crawled - currently not indexed",
-       "inspected": "2026-12-22",
+       "state": null,
+       "inspected": null,
        "changed": null,
        "direction": "unknown"
       },
       "14": {
        "due": "2026-12-29",
-       "state": null,
-       "inspected": null,
+       "state": "Crawled - currently not indexed",
+       "inspected": "2026-12-30",
        "changed": null,
        "direction": "unknown"
       },
@@ -13655,15 +13664,15 @@
    "checks": {
     "7": {
      "due": "2026-12-22",
-     "state": "Crawled - currently not indexed",
-     "inspected": "2026-12-22",
+     "state": null,
+     "inspected": null,
      "changed": null,
      "direction": "unknown"
     },
     "14": {
      "due": "2026-12-29",
-     "state": null,
-     "inspected": null,
+     "state": "Crawled - currently not indexed",
+     "inspected": "2026-12-30",
      "changed": null,
      "direction": "unknown"
     },
@@ -13672,7 +13681,7 @@
      "state": null
     }
    },
-   "inspect_queued": true
+   "inspect_queued": false
   },
   "mysticaldigits.com/numerology-shadow-work": {
    "url": "https://mysticaldigits.com/numerology-shadow-work/",
@@ -13736,7 +13745,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -13900,7 +13912,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -13998,7 +14013,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14096,7 +14114,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14128,7 +14149,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14292,7 +14316,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14390,7 +14417,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14554,7 +14584,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14718,7 +14751,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -14816,7 +14852,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -15011,7 +15050,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -15035,14 +15077,17 @@
     },
     "14": {
      "due": "2026-12-30",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-13",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology": {
    "url": "https://mysticaldigits.com/how-to-find-your-personal-year-number-in-numerology/",
@@ -15071,7 +15116,10 @@
       },
       "14": {
        "due": "2026-12-30",
-       "state": null
+       "state": null,
+       "inspected": null,
+       "changed": null,
+       "direction": "unknown"
       },
       "28": {
        "due": "2027-01-13",
@@ -15095,14 +15143,17 @@
     },
     "14": {
      "due": "2026-12-30",
-     "state": null
+     "state": null,
+     "inspected": null,
+     "changed": null,
+     "direction": "unknown"
     },
     "28": {
      "due": "2027-01-13",
      "state": null
     }
    },
-   "inspect_queued": false
+   "inspect_queued": true
   },
   "mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology": {
    "url": "https://mysticaldigits.com/calculate-your-birthdays-hidden-secrets-with-numerology/",
