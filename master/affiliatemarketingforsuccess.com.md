@@ -157,6 +157,8 @@ Non-overlapping estimate: **+2873 organic clicks a month** across 42 pages after
 
 ## Changelog
 
+- 2026-12-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2027-01-01
+- 2026-12-30 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/: Crawled - currently not indexed
 - 2026-12-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-31
 - 2026-12-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: GSC inspection queued for 2026-12-31
 - 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)
@@ -235,9 +237,7 @@ Non-overlapping estimate: **+2873 organic clicks a month** across 42 pages after
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/affiliate-marketing/zero-click-affiliate-marketing/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/blogging/how-to-write-a-high-ranking-blog-post/; indexing: GSC inspection queued for 2026-12-26
 - 2026-12-24 published https://affiliatemarketingforsuccess.com/; indexing: GSC inspection queued for 2026-12-26
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/beginners-guide/: Crawled - currently not indexed
-- 2026-12-24 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/building-an-affiliate-marketing-website/: URL is unknown to Google
-_… 327 older lines in data/sections/affiliatemarketingforsuccess.com/_
+_… 329 older lines in data/sections/affiliatemarketingforsuccess.com/_
 
 ## Entity audit
 

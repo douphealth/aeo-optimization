@@ -1,3 +1,5 @@
+- 2026-12-30 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2027-01-01
+- 2026-12-30 GSC inspection of https://affiliatemarketingforsuccess.com/affiliate-marketing/how-long-it-takes-to-become-an-affiliate-marketer/: Crawled - currently not indexed
 - 2026-12-29 published https://affiliatemarketingforsuccess.com/blog/; indexing: GSC inspection queued for 2026-12-31
 - 2026-12-29 published https://affiliatemarketingforsuccess.com/affiliate-marketing/join-the-best-affiliate-networks/; indexing: GSC inspection queued for 2026-12-31
 - 2026-12-29 rechecked https://affiliatemarketingforsuccess.com/affiliate-marketing/best-ai-writing-tools-affiliate-marketers/; re-check of an open row; fixes: shorten the title (67 chars)

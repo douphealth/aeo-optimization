@@ -1,3 +1,7 @@
+- 2026-12-30 rechecked https://plantastichaven.com/alexios-papaioannou-founder-of-plantastichaven/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-30 rechecked https://plantastichaven.com/houseplant-pest-control/; re-check of an open row; fixes: add Article/BlogPosting schema
+- 2026-12-30 rechecked https://plantastichaven.com/snake-plant-care-guide/; re-check of an open row; fixes: shorten the title (70 chars)
+- 2026-12-30 rechecked https://plantastichaven.com/snake-plant-mushy-leaves/; re-check of an open row; fixes: shorten the title (68 chars)
 - 2026-12-29 GSC inspection of https://plantastichaven.com/white-princess-philodendron-care/: indexed
 - 2026-12-29 GSC inspection of https://plantastichaven.com/winter-houseplant-care-guide/: Crawled - currently not indexed
 - 2026-12-29 GSC inspection of https://plantastichaven.com/yellow-leaves-on-houseplants/: indexed
